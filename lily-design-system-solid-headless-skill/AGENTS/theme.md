@@ -97,6 +97,10 @@ and `care-card`, `data-variant` on `status-light`, `data-value` on the RAG parts
 `.class[data-*]` selector whose attribute neither the owning Svelte component nor a Svelte helper renders, unless it is
 listed with a reason (a theme's own documented variant that the consumer sets, such as NHS Wales `data-tone`).
 
+A state is never shown by colour alone, nor by shape alone. A theme may round or square the corners of a pressed, expanded or
+checked control, as Material 3 does, if something plainer shows the state too: a bar, a tick, a border, or the open menu. A
+pressed button has a bar along its lower edge in every theme ([spec/theme](../spec/theme/index.md#shape-and-state)).
+
 ### Component-scoped variables
 
 The first customization pilot exposes variables on `:where(.button)`, `:where(.alert)`, `:where(.card)`,

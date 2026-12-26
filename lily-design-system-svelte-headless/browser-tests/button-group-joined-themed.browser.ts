@@ -82,6 +82,7 @@ test.each(names)(
             off.boxShadow,
         );
         expect(on.boxShadow).toContain("inset");
+        expect(on.backgroundImage, "one bar, not a lone button's as well").toBe("none");
         // The inner corners are square; the outer ones are the theme's.
         expect(getComputedStyle(next).borderStartStartRadius).toBe("0px");
     },

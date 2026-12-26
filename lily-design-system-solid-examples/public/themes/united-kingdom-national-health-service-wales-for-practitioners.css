@@ -8774,7 +8774,19 @@
  * stay, and the focused button is raised above its neighbours so its focus
  * ring is never covered. Who is pressed, and whether several may be, stays the
  * caller's. :where() keeps specificity at zero, so any consumer rule wins.
+ *
+ * A pressed button outside such a set has the same bar (tasks.md P92-T5): in 15
+ * of the 74 themes its fill alone is under 3:1 against an unpressed one. It is
+ * a background image, not a shadow, because some themes draw focus with
+ * box-shadow, and it stays under forced colours.
  * ========================================================================= */
+
+:where(.button, :is([class$="-button"], [class*="-button "]))[aria-pressed="true"]:where(:not(.button-group > *)) {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 50% 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 0.1875rem;
+}
 
 :where(.button-group:has(> [aria-pressed])) {
     display: inline-flex;

@@ -99,8 +99,8 @@ Task status filter:
 ## Keyboard Interactions
 
 - Tab: Moves focus into the segment group
-- Arrow Left / Arrow Right: Consumer should implement arrow key navigation between segments (following the radiogroup pattern)
-- Space / Enter: Consumer should implement activation of the focused segment
+- Arrow keys: Move to the next or previous segment and check it, wrapping, swapped in right-to-left; each change clicks the segment, which is how your code hears of it
+- Space / Enter: Check the focused segment
 
 ## ARIA
 
@@ -113,6 +113,7 @@ Task status filter:
 - Use SegmentGroup for filter toggles like "All / Active / Completed" in a task manager.
 - Use SegmentGroup for display density controls such as "Compact / Normal / Spacious".
 - Use SegmentGroup when you want a custom segmented control appearance beyond standard radio buttons.
+- Use SegmentGroup for what Material 3 calls a connected button group, when it makes one choice. If each button is pressed or not on its own, use ButtonGroup with `aria-pressed` buttons.
 
 ## When Not to Use
 
@@ -122,7 +123,7 @@ Task status filter:
 
 ## Headless
 
-The SegmentGroup headless component provides a `<div>` with `role="radiogroup"` and `aria-label` for accessible group naming. It expects children with `role="radio"` and `aria-checked` attributes. The consumer provides all visual styling, selection state management, and keyboard navigation between segments.
+The SegmentGroup headless component provides a `<div>` with `role="radiogroup"` and `aria-label` for accessible group naming. It expects children with `role="radio"` and `aria-checked` attributes. It moves the focus between segments with the arrow keys. The consumer provides all visual styling and keeps which segment is checked.
 
 ## Styles
 
@@ -139,7 +140,7 @@ The consumer provides all CSS styling. The component renders with a `.segment-gr
 ## Advice
 
 - **Designers**: Give the segmented control a clear visual boundary and ensure the active segment has a prominent selected state (e.g., filled background vs. outlined).
-- **Developers**: Implement arrow key navigation between segments following the WAI-ARIA radio group pattern, and manage roving tabindex so only the selected segment receives focus via Tab.
+- **Developers**: The arrow keys and the single tab stop are built in; set `aria-checked` on the chosen segment as each one is clicked.
 
 ## Composition
 

@@ -17,7 +17,7 @@ discoverable — for example "Save / Save as…", "Send / Schedule send", or
 - The group's `aria-label` is set from the `label` prop
 - The primary button: `<button class="split-button-primary" type="button">{primaryLabel}</button>`
 - The menu trigger: `<button class="split-button-menu-trigger" type="button" aria-haspopup="menu" aria-expanded={menuOpen} aria-label={menuLabel}></button>`
-- The menu container: `<div class="split-button-menu" hidden={!menuOpen}>{children}</div>`
+- The menu container: `<div class="split-button-menu" popover="auto">{children}</div>`; the browser opens and closes it, and `menuOpen` follows
 - The headless component renders no visual chevron — consumers may slot/style their own
 - Keeps the primary action and dropdown as separate buttons so each has its own focus and click target
 
@@ -74,8 +74,8 @@ Disabled split button:
 
 - Tab: Move focus through the primary button, then the menu trigger
 - Enter / Space on the primary button: Fire `onPrimaryClick`
-- Enter / Space on the menu trigger: Toggle `onMenuToggle`
-- Escape: The consumer's menu component handles closing
+- Enter / Space on the menu trigger: Toggle the menu, and fire `onMenuToggle`
+- Escape, or a click outside: Close the menu
 
 ## ARIA
 
@@ -110,6 +110,9 @@ Consumer CSS targets `.split-button`, `.split-button-primary`,
 `.split-button-menu-trigger`, and `.split-button-menu` for visual styling and
 positioning.
 
+While the menu is open, the trigger has `aria-expanded="true"`: style the open state on that, for example by rounding its corners
+as Material 3 does. It is not a checked or pressed state.
+
 ## Testing
 
 - Verify the component renders a `<div>` with class `split-button` and `role="group"`
@@ -125,7 +128,7 @@ positioning.
 ## Advice
 
 - **Designers**: Make the primary action visually dominant and the dropdown trigger a smaller adjacent affordance. Keep menu items to a short list of related variants.
-- **Developers**: The component does not manage menu state — the consumer owns `menuOpen` and decides when to close (Escape, outside click, item selection). Pair with the Menu component for built-in keyboard navigation inside the menu.
+- **Developers**: The component opens and closes the menu itself, on Escape, a click outside or a chosen item; bind `menuOpen` to follow it. Pair with the Menu component for keyboard navigation inside the menu.
 
 ## Related components
 

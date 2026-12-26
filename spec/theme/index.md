@@ -477,6 +477,38 @@ with: the element lands on its final state at once, never an invisible dialog, a
 tests every theme in Chromium, Firefox and WebKit, including a preference changed mid-fade. The Roadmaps editor's own
 section-to-section move keeps its own geometry and timing; that is the app's.
 
+## Shape and state
+
+Added 2026-12-26 (tasks.md P92-T5), from [Material 3 Expressive](../lessons/google-material-3-expressive/index.md), which morphs a
+control's corners as its state changes.
+
+A theme may change `border-radius` on `[aria-pressed="true"]`, `[aria-expanded="true"]` or `[aria-checked="true"]` (`:checked`
+on a native radio or checkbox, which has no `aria-checked`). Three conditions:
+
+- **Something plainer shows the state too**: a bar, a tick, a border, a heavier weight, or the menu that opened. A few pixels of
+  corner are easy to miss, and a fill alone is colour alone (WCAG 1.4.1) unless the two fills are 3:1 apart.
+- **The attribute carries the state**, never a class. The component sets it, so a screen reader hears what the corners show.
+- **The change is timed with `--lily-duration-fast`** and `--lily-ease-state`, so it is instant under reduced motion.
+
+```css
+.split-button-menu-trigger {
+  border-radius: var(--lily-radius-sm);
+  transition: border-radius var(--lily-duration-fast) var(--lily-ease-state);
+}
+.split-button-menu-trigger[aria-expanded="true"] {
+  border-radius: var(--lily-radius-lg);
+}
+```
+
+Material's names, in Lily's: a connected button group that makes one choice is `segment-group` (`aria-checked`), and one whose
+buttons are pressed each on its own is a `button-group` of `aria-pressed` buttons; a split button's open state is `aria-expanded`
+on its trigger, not checked or pressed.
+
+Checking the themes against this found a lone pressed button (`aria-pressed`, outside a joined set) shown by its fill alone, and in
+15 of the 74 themes under 3:1 from an unpressed one (1.16:1 in `retro`). The shared "Joined buttons" section now gives every
+pressed button the bar a joined set has. `browser-tests/pressed-button-themed.browser.ts` checks it in every theme, in Chromium,
+Firefox and WebKit.
+
 ## Acceptance criteria
 
 - [x] No headless component contains a hardcoded hex / named colour / RGB / HSL literal.

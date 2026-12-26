@@ -4922,10 +4922,15 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       docs/accessibility-recipes, the recipe `recipes/tool-bar/hides-on-scroll.html`, and `/hiding-tool-bar.html` in the HTML examples
       app with `e2e/hiding-tool-bar.spec.ts` (three browsers). From Compose's floating toolbar, which stays expanded under TalkBack's
       touch exploration.
-- [ ] **P92-T5 Shape with state, never shape alone.** A note in the theme docs: a theme may change `border-radius` on
-      `[aria-pressed="true"]`, `[aria-expanded="true"]` or `[aria-checked="true"]` as Material morphs corners, with the
-      state also shown another way (WCAG 1.4.1). Map Material's connected button group to `segment-group` and the
-      split button's open state to `aria-expanded` in the docs.
+- [x] **P92-T5 Shape with state, never shape alone.** Done 2026-12-26: the rule in AGENTS/theme.md and
+      [spec/theme](spec/theme/index.md#shape-and-state), with Material's connected button group mapped to `segment-group` or a
+      `button-group` of pressed buttons, and the split button's open state to `aria-expanded`. Checking the themes found a lone
+      pressed button shown by colour alone, under 3:1 in 15 of 74: all 74 now draw the bar a joined set has
+      (`pressed-button-themed.browser.ts`, three browsers). The `segment-group` and `split-button` pages no longer tell the reader
+      to write the keyboard and closing behaviour the components have.
+- [ ] **P92-T5b Garbled usage examples.** The Prettier reformat of 2026-10-28 (`5668261515`) broke the examples with `{...}`
+      attributes in 33 components' `index.md` (`checked="{mode" ="" ="" ="grid" }`), and so the site's pages. Restore them from
+      before that commit, in a fence Prettier leaves alone or formats correctly, with a check that fails on a garbled one.
 
 Declined, with the reasons in the lessons page: an M3E reference theme, shape assets and morphing, press-to-widen as
 behaviour, hide-on-scroll as a component feature.

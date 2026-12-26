@@ -1,5 +1,5 @@
 bundle	bytes	gzip bytes	gzip added	gzip as separate files
 tokens of both schemes	45159	7004	7004	10653
-+ controls	88368	13673	6669	18351
-+ forms	98595	16654	2981	21790
-+ record-editor	112727	17738	1084	25631
++ controls	88663	13722	6718	18400
++ forms	98890	16716	2994	21839
++ record-editor	113022	17796	1080	25680

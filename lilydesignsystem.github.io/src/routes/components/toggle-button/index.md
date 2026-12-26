@@ -107,6 +107,8 @@ This headless component provides a native `<button>` with `aria-pressed` and `ar
 
 The consumer provides all CSS styling. The component renders with a `.toggle-button` class for targeting. No default styles are included — this is a fully headless component.
 
+Style the pressed state on `[aria-pressed="true"]`, and show it by more than colour or corner shape (WCAG 1.4.1). The reference themes draw a bar along the button's lower edge.
+
 ## Testing
 
 - Verify the component renders a `<button>` element with class `toggle-button`
