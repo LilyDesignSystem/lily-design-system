@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Kolonnas {header} rediģēšana atcelta",
     "undoAnnouncement": "{header} atjaunots uz {text}",
     "redoAnnouncement": "{header} atkal iestatīts uz {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Kolonna {header} tiek saglabāta",
+    "saveFailed": "Kolonnu {header} neizdevās saglabāt"
   },
   "kanban-board": {
     "cardCount": "Kartītes: {count}",

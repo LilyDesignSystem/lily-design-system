@@ -118,7 +118,9 @@
     "editCancelAnnouncement": "Edit of {header} cancelled",
     "undoAnnouncement": "{header} restored to {text}",
     "redoAnnouncement": "{header} set again to {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Saving {header}",
+    "saveFailed": "{header} was not saved"
   },
   "kanban-board": {
     "cardCount": "Cards: {count}",

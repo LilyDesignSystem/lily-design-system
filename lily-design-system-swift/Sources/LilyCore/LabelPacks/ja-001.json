@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} の編集を取り消しました",
     "undoAnnouncement": "{header} を {text} に戻しました",
     "redoAnnouncement": "{header} を再度 {text} に設定しました",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} を保存中",
+    "saveFailed": "{header} を保存できませんでした"
   },
   "kanban-board": {
     "cardCount": "カード数: {count}",

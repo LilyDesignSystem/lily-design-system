@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Hætt við breytingu á {header}",
     "undoAnnouncement": "{header} fært aftur í {text}",
     "redoAnnouncement": "{header} stillt aftur á {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Vista {header}",
+    "saveFailed": "Ekki tókst að vista {header}"
   },
   "kanban-board": {
     "cardCount": "Spjöld: {count}",

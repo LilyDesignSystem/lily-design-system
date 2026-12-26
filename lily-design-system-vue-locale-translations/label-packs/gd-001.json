@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Chaidh deasachadh {header} a chur dheth",
     "undoAnnouncement": "Chaidh {header} aiseag gu {text}",
     "redoAnnouncement": "Chaidh {header} a shuidheachadh a-rithist gu {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "A’ sàbhaladh {header}",
+    "saveFailed": "Cha b’ urrainn {header} a shàbhaladh"
   },
   "kanban-board": {
     "cardCount": "Cairtean: {count}",

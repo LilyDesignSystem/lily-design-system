@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Veeru {header} muutmine tühistatud",
     "undoAnnouncement": "{header} taastatud: {text}",
     "redoAnnouncement": "{header} määratud uuesti: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Veergu {header} salvestatakse",
+    "saveFailed": "Veergu {header} ei õnnestunud salvestada"
   },
   "kanban-board": {
     "cardCount": "Kaarte: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} चे संपादन रद्द केले",
     "undoAnnouncement": "{header} पुन्हा {text} केले",
     "redoAnnouncement": "{header} पुन्हा {text} वर सेट केले",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} जतन करत आहे",
+    "saveFailed": "{header} जतन करता आले नाही"
   },
   "kanban-board": {
     "cardCount": "कार्डे: {count}",

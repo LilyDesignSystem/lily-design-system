@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Pengeditan {header} dibatalkan",
     "undoAnnouncement": "{header} dikembalikan ke {text}",
     "redoAnnouncement": "{header} diatur kembali ke {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Menyimpan {header}",
+    "saveFailed": "{header} tidak dapat disimpan"
   },
   "kanban-board": {
     "cardCount": "Kartu: {count}",

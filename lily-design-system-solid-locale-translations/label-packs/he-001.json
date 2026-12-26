@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "עריכת {header} בוטלה",
     "undoAnnouncement": "{header} שוחזר ל-{text}",
     "redoAnnouncement": "{header} הוגדר שוב ל-{text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "שומר את {header}",
+    "saveFailed": "לא ניתן היה לשמור את {header}"
   },
   "kanban-board": {
     "cardCount": "כרטיסים: {count}",

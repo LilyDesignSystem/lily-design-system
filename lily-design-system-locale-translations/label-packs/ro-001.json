@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Editarea {header} a fost anulată",
     "undoAnnouncement": "{header} a fost restabilit la {text}",
     "redoAnnouncement": "{header} a fost setat din nou la {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Se salvează {header}",
+    "saveFailed": "{header} nu a putut fi salvat"
   },
   "kanban-board": {
     "cardCount": "Carduri: {count}",

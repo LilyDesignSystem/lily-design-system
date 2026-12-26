@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Urejanje stolpca {header} preklicano",
     "undoAnnouncement": "{header} obnovljeno na {text}",
     "redoAnnouncement": "{header} ponovno nastavljeno na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Shranjevanje stolpca {header}",
+    "saveFailed": "Stolpca {header} ni bilo mogoče shraniti"
   },
   "kanban-board": {
     "cardCount": "Kartice: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} 편집이 취소되었습니다",
     "undoAnnouncement": "{header}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{header}을(를) 다시 {text}(으)로 설정했습니다",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} 저장 중",
+    "saveFailed": "{header}을(를) 저장하지 못했습니다"
   },
   "kanban-board": {
     "cardCount": "카드: {count}장",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "已取消编辑{header}",
     "undoAnnouncement": "{header}已恢复为 {text}",
     "redoAnnouncement": "{header}已重新设置为 {text}",
-    "editError": "{header}：{message}"
+    "editError": "{header}：{message}",
+    "savingEdit": "正在保存{header}",
+    "saveFailed": "无法保存{header}"
   },
   "kanban-board": {
     "cardCount": "卡片：{count}",

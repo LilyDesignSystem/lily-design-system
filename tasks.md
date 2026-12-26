@@ -4745,7 +4745,7 @@ model, fuzzy ranking, a feature registry with gated types, devtools.
 From [spec/lessons/mui/react-data-grid](spec/lessons/mui/react-data-grid/index.md), in priority order. Nothing built
 yet. Svelte first, then the other nine data-grid catalogs.
 
-- [ ] **P89-T1 A save that can fail.** `onCellEdit` may return a promise. Until it settles the cell is `aria-busy` and
+- [x] **P89-T1 A save that can fail.** `onCellEdit` may return a promise. Until it settles the cell is `aria-busy` and
       the editor stays open; a rejection keeps the draft, sets `aria-invalid`, shows the consumer's error text (from the
       rejection, or `messages.saveFailed`) and announces it; a resolution commits and closes. Undo records only saves that
       succeeded. Verify: a test where a rejected save leaves the old value in `rows` and the draft in the editor, and one
@@ -4753,8 +4753,11 @@ yet. Svelte first, then the other nine data-grid catalogs.
       Progress (2026-12-26): Svelte done (spec §8.170–§8.173, six tests, `e2e/slow-save.spec.ts`). Radio choices, undo and redo wait
       and can fail too. An `Error`'s message is not shown, only text. React, Solid, Vue and Angular the same day (`cellEditHandler` in Vue
       and Angular, whose events return nothing). HTML, Nunjucks and Web Components too, for the `onCellEdit` property, and Blazor with
-      `CellEditHandler` (Alpine's grid does not edit). Left: `savingEdit` and `saveFailed` in the 64 label packs as drafts. The
-      kanban board, calendar and Gantt chart also edit in place and do not wait for a promise.
+      `CellEditHandler` (Alpine's grid does not edit). Both messages are in the 64 label
+      packs, 63 of them unreviewed drafts. The kanban board, calendar and Gantt chart are P89-T1b.
+- [ ] **P89-T1b The same for the other boards.** The kanban board (field edits), calendar and Gantt chart also edit in place and
+      do not wait for a promise. Give them the grid's behaviour (spec/data-grid §8.170 to §8.173): busy until the save settles, the
+      draft or old value kept and the failure said when it does not. Svelte first, then the ports. Verify: the grid's tests, ported.
 - [ ] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

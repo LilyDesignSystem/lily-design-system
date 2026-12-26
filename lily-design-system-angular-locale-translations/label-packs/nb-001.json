@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Redigering av {header} avbrutt",
     "undoAnnouncement": "{header} gjenopprettet til {text}",
     "redoAnnouncement": "{header} satt på nytt til {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Lagrer {header}",
+    "saveFailed": "{header} kunne ikke lagres"
   },
   "kanban-board": {
     "cardCount": "Kort: {count}",

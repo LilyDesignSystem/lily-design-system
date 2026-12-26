@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "أُلغي تعديل {header}",
     "undoAnnouncement": "أُعيد {header} إلى {text}",
     "redoAnnouncement": "عُيّن {header} مرة أخرى إلى {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "جارٍ حفظ {header}",
+    "saveFailed": "تعذّر حفظ {header}"
   },
   "kanban-board": {
     "cardCount": "البطاقات: {count}",

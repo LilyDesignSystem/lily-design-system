@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} సవరణ రద్దు చేయబడింది",
     "undoAnnouncement": "{header} తిరిగి {text} గా మార్చబడింది",
     "redoAnnouncement": "{header} మళ్లీ {text} గా సెట్ చేయబడింది",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ను సేవ్ చేస్తోంది",
+    "saveFailed": "{header} ను సేవ్ చేయడం సాధ్యం కాలేదు"
   },
   "kanban-board": {
     "cardCount": "కార్డులు: {count}",

@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "{header} 个编辑已经取消",
     "undoAnnouncement": "{header} 恢复成 {text} 了",
     "redoAnnouncement": "{header} 重新设成 {text} 了",
-    "editError": "{header}:{message}"
+    "editError": "{header}:{message}",
+    "savingEdit": "正在保存 {header}",
+    "saveFailed": "{header} 保存勿了"
   },
   "kanban-board": {
     "cardCount": "卡片:{count}",

@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Редагування {header} скасовано",
     "undoAnnouncement": "{header} відновлено до {text}",
     "redoAnnouncement": "{header} знову встановлено на {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Збереження {header}",
+    "saveFailed": "{header} не вдалося зберегти"
   },
   "kanban-board": {
     "cardCount": "Картки: {count}",

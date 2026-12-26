@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Se canceló la edición de {header}",
     "undoAnnouncement": "{header} se restauró a {text}",
     "redoAnnouncement": "{header} se volvió a establecer en {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Guardando {header}",
+    "saveFailed": "No se pudo guardar {header}"
   },
   "kanban-board": {
     "cardCount": "Tarjetas: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} szerkesztése megszakítva",
     "undoAnnouncement": "{header} visszaállítva erre: {text}",
     "redoAnnouncement": "{header} újra beállítva erre: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} mentése",
+    "saveFailed": "{header} nem menthető"
   },
   "kanban-board": {
     "cardCount": "Kártyák: {count}",

@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Kinansela ang pag-edit ng {header}",
     "undoAnnouncement": "Ibinalik ang {header} sa {text}",
     "redoAnnouncement": "Itinakda muli ang {header} sa {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Sine-save ang {header}",
+    "saveFailed": "Hindi mai-save ang {header}"
   },
   "kanban-board": {
     "cardCount": "Mga card: {count}",

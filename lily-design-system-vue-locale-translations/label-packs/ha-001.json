@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "An soke gyaran {header}",
     "undoAnnouncement": "An dawo da {header} zuwa {text}",
     "redoAnnouncement": "An sake saita {header} zuwa {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ana ajiye {header}",
+    "saveFailed": "Ba a iya ajiye {header} ba"
   },
   "kanban-board": {
     "cardCount": "Katuna: {count}",

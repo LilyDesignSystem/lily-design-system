@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "ຍົກເລີກການແກ້ໄຂ {header} ແລ້ວ",
     "undoAnnouncement": "ຄືນ {header} ເປັນ {text} ແລ້ວ",
     "redoAnnouncement": "ຕັ້ງ {header} ຄືນໃໝ່ເປັນ {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "ກຳລັງບັນທຶກ {header}",
+    "saveFailed": "ບັນທຶກ {header} ບໍ່ໄດ້"
   },
   "kanban-board": {
     "cardCount": "ບັດ: {count}",

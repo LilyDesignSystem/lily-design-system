@@ -234,5 +234,7 @@ public static class DataGridLabelPack
         RollupDescription = pack.Fn<string>(H, "rollupDescription", h => new[] { ("header", (object?)h) }),
         EditCancelAnnouncement = pack.Fn<string>(H, "editCancelAnnouncement", h => new[] { ("header", (object?)h) }),
         EditError = pack.Fn<string, string>(H, "editError", (h, m) => new[] { ("header", (object?)h), ("message", m) }),
+        SavingEdit = pack.Fn<string>(H, "savingEdit", h => new[] { ("header", (object?)h) }),
+        SaveFailed = pack.Fn<string>(H, "saveFailed", h => new[] { ("header", (object?)h) }),
     };
 }

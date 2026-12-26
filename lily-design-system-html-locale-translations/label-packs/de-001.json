@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Bearbeitung von {header} abgebrochen",
     "undoAnnouncement": "{header} auf {text} zurückgesetzt",
     "redoAnnouncement": "{header} erneut auf {text} gesetzt",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} wird gespeichert",
+    "saveFailed": "{header} konnte nicht gespeichert werden"
   },
   "kanban-board": {
     "cardCount": "Karten: {count}",

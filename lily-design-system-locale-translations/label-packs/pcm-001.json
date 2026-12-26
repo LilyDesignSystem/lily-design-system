@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Dem cancel di edit of {header}",
     "undoAnnouncement": "Dem return {header} to {text}",
     "redoAnnouncement": "Dem set {header} again to {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Dem dey save {header}",
+    "saveFailed": "{header} no fit save"
   },
   "kanban-board": {
     "cardCount": "Cards: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Η επεξεργασία του {header} ακυρώθηκε",
     "undoAnnouncement": "Το πεδίο {header} επανήλθε σε {text}",
     "redoAnnouncement": "Το πεδίο {header} ορίστηκε ξανά σε {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Αποθήκευση του πεδίου {header}",
+    "saveFailed": "Το πεδίο {header} δεν μπόρεσε να αποθηκευτεί"
   },
   "kanban-board": {
     "cardCount": "Κάρτες: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Redigering af {header} annulleret",
     "undoAnnouncement": "{header} gendannet til {text}",
     "redoAnnouncement": "{header} sat til {text} igen",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Gemmer {header}",
+    "saveFailed": "{header} kunne ikke gemmes"
   },
   "kanban-board": {
     "cardCount": "Kort: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Sarakkeen {header} muokkaus peruttu",
     "undoAnnouncement": "{header} palautettu arvoon {text}",
     "redoAnnouncement": "{header} asetettu uudelleen arvoon {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Tallennetaan saraketta {header}",
+    "saveFailed": "Saraketta {header} ei voitu tallentaa"
   },
   "kanban-board": {
     "cardCount": "Kortteja: {count}",

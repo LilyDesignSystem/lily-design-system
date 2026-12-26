@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Panyuntingan {header} dibatalake",
     "undoAnnouncement": "{header} dibalekake dadi {text}",
     "redoAnnouncement": "{header} disetel maneh dadi {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Lagi nyimpen {header}",
+    "saveFailed": "{header} ora bisa disimpen"
   },
   "kanban-board": {
     "cardCount": "Kertu: {count}",

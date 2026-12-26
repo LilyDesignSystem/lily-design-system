@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `savingEdit` and `saveFailed` (a cell edit that is being saved, or was not) and `hiddenSort` (what orders the rows while that column is hidden) for the data grid, in all 64 packs (unreviewed drafts except English; tasks.md P89-T1, P100-T3).
+
 ## 0.4.0 — 2026-12-10
 
 - **Added:** the filter's `undoClearAll` ("Undo") and `allRestored` ("Conditions restored") in all 64 label packs (tasks.md P48-T11); 63 are unreviewed drafts, like the rest.

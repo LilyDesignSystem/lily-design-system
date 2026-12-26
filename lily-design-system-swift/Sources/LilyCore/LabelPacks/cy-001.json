@@ -119,7 +119,9 @@
     "editCancelAnnouncement": "Diddymwyd golygu {header}",
     "undoAnnouncement": "Adferwyd {header} i {text}",
     "redoAnnouncement": "Gosodwyd {header} eto i {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Yn cadw {header}",
+    "saveFailed": "Methwyd cadw {header}"
   },
   "kanban-board": {
     "cardCount": "Cardiau: {count}",

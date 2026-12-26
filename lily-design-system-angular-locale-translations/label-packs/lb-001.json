@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "D'Ännere vun {header} ass ofgebrach",
     "undoAnnouncement": "{header} op {text} zréckgesat",
     "redoAnnouncement": "{header} nees op {text} gesat",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} gëtt gespäichert",
+    "saveFailed": "{header} konnt net gespäichert ginn"
   },
   "kanban-board": {
     "cardCount": "Kaarten: {count}",

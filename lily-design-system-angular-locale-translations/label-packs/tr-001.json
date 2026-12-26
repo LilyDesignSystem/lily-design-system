@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} düzenlemesi iptal edildi",
     "undoAnnouncement": "{header} değeri {text} olarak geri yüklendi",
     "redoAnnouncement": "{header} değeri yeniden {text} olarak ayarlandı",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} kaydediliyor",
+    "saveFailed": "{header} kaydedilemedi"
   },
   "kanban-board": {
     "cardCount": "Kartlar: {count}",

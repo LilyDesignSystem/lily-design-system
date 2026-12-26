@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} திருத்தம் ரத்து செய்யப்பட்டது",
     "undoAnnouncement": "{header} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{header} மீண்டும் {text} ஆக அமைக்கப்பட்டது",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ஐ சேமிக்கிறது",
+    "saveFailed": "{header} ஐ சேமிக்க முடியவில்லை"
   },
   "kanban-board": {
     "cardCount": "அட்டைகள்: {count}",

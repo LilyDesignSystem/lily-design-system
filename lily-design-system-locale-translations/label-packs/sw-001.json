@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Uhariri wa {header} umeghairiwa",
     "undoAnnouncement": "{header} imerejeshwa kuwa {text}",
     "redoAnnouncement": "{header} imewekwa tena kuwa {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Inahifadhi {header}",
+    "saveFailed": "{header} haikuweza kuhifadhiwa"
   },
   "kanban-board": {
     "cardCount": "Kadi: {count}",

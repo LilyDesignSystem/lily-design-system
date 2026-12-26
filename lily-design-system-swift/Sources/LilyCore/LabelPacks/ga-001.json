@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Cealaíodh eagarthóireacht {header}",
     "undoAnnouncement": "Athchóiríodh {header} go {text}",
     "redoAnnouncement": "Socraíodh {header} arís go {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} á shábháil",
+    "saveFailed": "Níorbh fhéidir {header} a shábháil"
   },
   "kanban-board": {
     "cardCount": "Cártaí: {count}",

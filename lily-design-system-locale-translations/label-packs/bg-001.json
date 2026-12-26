@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Редактирането на {header} е отменено",
     "undoAnnouncement": "{header} е възстановено на {text}",
     "redoAnnouncement": "{header} е зададено отново на {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} се запазва",
+    "saveFailed": "{header} не можа да бъде запазено"
   },
   "kanban-board": {
     "cardCount": "Карти: {count}",

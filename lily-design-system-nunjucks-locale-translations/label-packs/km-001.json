@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "បានបោះបង់ការកែសម្រួល {header}",
     "undoAnnouncement": "បានស្តារ {header} ទៅ {text}",
     "redoAnnouncement": "បានកំណត់ {header} ឡើងវិញទៅ {text}",
-    "editError": "{header}៖ {message}"
+    "editError": "{header}៖ {message}",
+    "savingEdit": "កំពុងរក្សាទុក {header}",
+    "saveFailed": "មិនអាចរក្សាទុក {header} បានទេ"
   },
   "kanban-board": {
     "cardCount": "កាត៖ {count}",

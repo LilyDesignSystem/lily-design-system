@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header}-এর সম্পাদনা বাতিল হয়েছে",
     "undoAnnouncement": "{header} আগের মান {text}-এ ফিরিয়ে আনা হয়েছে",
     "redoAnnouncement": "{header} আবার {text}-এ সেট করা হয়েছে",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} সংরক্ষণ করা হচ্ছে",
+    "saveFailed": "{header} সংরক্ষণ করা যায়নি"
   },
   "kanban-board": {
     "cardCount": "কার্ড: {count}",

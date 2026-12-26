@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "ویرایش {header} لغو شد",
     "undoAnnouncement": "{header} به {text} بازگردانده شد",
     "redoAnnouncement": "{header} دوباره روی {text} تنظیم شد",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "در حال ذخیرهٔ {header}",
+    "saveFailed": "{header} ذخیره نشد"
   },
   "kanban-board": {
     "cardCount": "کارت‌ها: {count}",

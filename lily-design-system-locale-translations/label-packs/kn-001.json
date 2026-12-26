@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "{header} ಸಂಪಾದನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ",
     "undoAnnouncement": "{header} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{header} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{header} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ"
   },
   "kanban-board": {
     "cardCount": "ಕಾರ್ಡ್‌ಗಳು: {count}",

@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `savingEdit` and `saveFailed` (a cell edit that is being saved, or was not) and `hiddenSort` (what orders the rows while that column is hidden) for the data grid, in all 64 packs (unreviewed drafts except English; tasks.md P89-T1, P100-T3).
+
 ## 0.11.0 — 2026-12-24
 
 - **Added:** words for `DateField`, `Combobox`, `FileUpload`, the password toggle and pagination in all 64 packs (unreviewed drafts except English), and the helpers `dateFieldMessages`, `comboboxMessages`, `fileUploadMessages`, `passwordToggleMessages` and `paginationMessages` (tasks.md P86-T11).

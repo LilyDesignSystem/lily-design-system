@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Stulpelio {header} redagavimas atšauktas",
     "undoAnnouncement": "{header} atkurta į {text}",
     "redoAnnouncement": "{header} vėl nustatyta į {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Išsaugomas stulpelis {header}",
+    "saveFailed": "Nepavyko išsaugoti stulpelio {header}"
   },
   "kanban-board": {
     "cardCount": "Kortelės: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Bewerken van {header} geannuleerd",
     "undoAnnouncement": "{header} hersteld naar {text}",
     "redoAnnouncement": "{header} opnieuw ingesteld op {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} wordt opgeslagen",
+    "saveFailed": "{header} kon niet worden opgeslagen"
   },
   "kanban-board": {
     "cardCount": "Kaarten: {count}",

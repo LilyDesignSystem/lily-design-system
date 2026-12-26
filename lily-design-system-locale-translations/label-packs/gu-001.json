@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} નું સંપાદન રદ કર્યું",
     "undoAnnouncement": "{header} પાછું {text} કર્યું",
     "redoAnnouncement": "{header} ફરીથી {text} પર સેટ કર્યું",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} સાચવી રહ્યા છીએ",
+    "saveFailed": "{header} સાચવી શકાયું નથી"
   },
   "kanban-board": {
     "cardCount": "કાર્ડ: {count}",

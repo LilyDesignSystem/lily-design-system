@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Изменение столбца «{header}» отменено",
     "undoAnnouncement": "Значение «{header}» восстановлено: {text}",
     "redoAnnouncement": "Значение «{header}» снова установлено: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Столбец «{header}» сохраняется",
+    "saveFailed": "Не удалось сохранить столбец «{header}»"
   },
   "kanban-board": {
     "cardCount": "Карточек: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Modifica di {header} annullata",
     "undoAnnouncement": "{header} ripristinato a {text}",
     "redoAnnouncement": "{header} impostato di nuovo a {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Salvataggio di {header}",
+    "saveFailed": "Impossibile salvare {header}"
   },
   "kanban-board": {
     "cardCount": "Schede: {count}",

@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "{header} zutabearen edizioa bertan behera utzi da",
     "undoAnnouncement": "{header} lehengoratu da: {text}",
     "redoAnnouncement": "{header} berriro ezarri da: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} gordetzen",
+    "saveFailed": "{header} ezin izan da gorde"
   },
   "kanban-board": {
     "cardCount": "Txartelak: {count}",

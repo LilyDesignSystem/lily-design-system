@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Đã hủy sửa {header}",
     "undoAnnouncement": "Đã khôi phục {header} về {text}",
     "redoAnnouncement": "Đã đặt lại {header} thành {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Đang lưu {header}",
+    "saveFailed": "Không thể lưu {header}"
   },
   "kanban-board": {
     "cardCount": "Thẻ: {count}",

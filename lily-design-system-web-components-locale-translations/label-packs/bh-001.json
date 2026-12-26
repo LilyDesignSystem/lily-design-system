@@ -106,7 +106,9 @@
     "editCancelAnnouncement": "{header} के बदलाव रद्द कइल गइल",
     "undoAnnouncement": "{header} फेर से {text} कइल गइल",
     "redoAnnouncement": "{header} फेर से {text} पर रखल गइल",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} के सहेजल जात बा",
+    "saveFailed": "{header} के ना सहेजल जा सकल"
   },
   "kanban-board": {
     "cardCount": "कार्ड: {count}",

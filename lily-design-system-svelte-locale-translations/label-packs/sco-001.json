@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Edit o {header} cancelt",
     "undoAnnouncement": "{header} pit back tae {text}",
     "redoAnnouncement": "{header} set again tae {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Savin {header}",
+    "saveFailed": "{header} cuidnae be saved"
   },
   "kanban-board": {
     "cardCount": "Cairds: {count}",

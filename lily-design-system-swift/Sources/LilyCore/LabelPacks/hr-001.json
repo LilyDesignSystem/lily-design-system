@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Uređivanje stupca {header} otkazano",
     "undoAnnouncement": "{header} vraćeno na {text}",
     "redoAnnouncement": "{header} ponovno postavljeno na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Spremanje stupca {header}",
+    "saveFailed": "Stupac {header} nije bilo moguće spremiti"
   },
   "kanban-board": {
     "cardCount": "Kartice: {count}",

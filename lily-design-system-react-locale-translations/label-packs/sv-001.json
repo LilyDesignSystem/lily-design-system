@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Redigeringen av {header} avbröts",
     "undoAnnouncement": "{header} återställd till {text}",
     "redoAnnouncement": "{header} satt till {text} igen",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Sparar {header}",
+    "saveFailed": "{header} kunde inte sparas"
   },
   "kanban-board": {
     "cardCount": "Kort: {count}",

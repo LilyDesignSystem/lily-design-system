@@ -91,6 +91,8 @@ export const SPEC: Record<LabelHelper, Record<string, string[]>> = {
         undoAnnouncement: ["header", "text"],
         redoAnnouncement: ["header", "text"],
         editError: ["header", "message"],
+        savingEdit: ["header"],
+        saveFailed: ["header"],
     },
     "kanban-board": {
         cardCount: ["count"],

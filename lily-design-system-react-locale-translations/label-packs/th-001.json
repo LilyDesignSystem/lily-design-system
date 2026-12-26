@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "ยกเลิกการแก้ไข {header} แล้ว",
     "undoAnnouncement": "คืนค่า {header} เป็น {text} แล้ว",
     "redoAnnouncement": "ตั้งค่า {header} เป็น {text} อีกครั้งแล้ว",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "กำลังบันทึก {header}",
+    "saveFailed": "ไม่สามารถบันทึก {header}"
   },
   "kanban-board": {
     "cardCount": "การ์ด: {count}",

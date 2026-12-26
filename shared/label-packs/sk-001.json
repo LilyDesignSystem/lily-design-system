@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "Úprava stĺpca {header} zrušená",
     "undoAnnouncement": "{header} obnovené na {text}",
     "redoAnnouncement": "{header} znova nastavené na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ukladá sa {header}",
+    "saveFailed": "{header} sa nepodarilo uložiť"
   },
   "kanban-board": {
     "cardCount": "Karty: {count}",

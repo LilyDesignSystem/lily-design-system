@@ -105,7 +105,9 @@
     "editCancelAnnouncement": "L-editjar ta' {header} ġie kkanċellat",
     "undoAnnouncement": "{header} reġa' ġie ripristinat għal {text}",
     "redoAnnouncement": "{header} reġa' ġie ssettjat għal {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Qed jiġi ssejvjat {header}",
+    "saveFailed": "{header} ma setax jiġi ssejvjat"
   },
   "kanban-board": {
     "cardCount": "Karti: {count}",

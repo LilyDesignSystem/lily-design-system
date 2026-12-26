@@ -61,7 +61,9 @@
     "editCancelAnnouncement": "Golyans {header} hepkorrys",
     "undoAnnouncement": "{header} restorys dhe {text}",
     "redoAnnouncement": "{header} gorrys arta dhe {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ow kwitha {header}",
+    "saveFailed": "Ny yllis gwitha {header}"
   },
   "kanban-board": {
     "cardCount": "Kardys: {count}",
