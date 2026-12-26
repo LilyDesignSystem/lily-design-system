@@ -39,6 +39,58 @@
       "fn": "wheelTypeaheadIndex",
       "args": [
         [
+          { "label": "Alfa", "value": "a" },
+          { "label": "Álpha", "value": "b", "disabled": true },
+          { "label": "Alpine", "value": "c" }
+        ],
+        1,
+        "a"
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          { "label": "Alfa", "value": "a" },
+          { "label": "Álpha", "value": "b", "disabled": true },
+          { "label": "Alpine", "value": "c" }
+        ],
+        1,
+        "al"
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          { "label": "Alfa", "value": "a" },
+          { "label": "Álpha", "value": "b", "disabled": true },
+          { "label": "Alpine", "value": "c" }
+        ],
+        2,
+        "áa"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
+          { "label": "Alfa", "value": "a" },
+          { "label": "Álpha", "value": "b", "disabled": true },
+          { "label": "Alpine", "value": "c" }
+        ],
+        0,
+        "alph"
+      ],
+      "expected": -1
+    },
+    {
+      "fn": "wheelTypeaheadIndex",
+      "args": [
+        [
           { "label": "A", "value": "0", "disabled": true },
           { "label": "Éast", "value": "1" },
           { "label": "East", "value": "2", "disabled": true }
