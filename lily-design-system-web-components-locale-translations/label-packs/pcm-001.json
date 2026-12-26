@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} for {total} rows match",
     "selectionAnnouncement": "{count} don select",
     "columnMoveAnnouncement": "Dem move {header} go position {position} for {count}",
+    "columnMoveHint": "Alt (Option for Mac) and di left or right arrow key dey move dis column",
+    "columnMoveBlocked": "{header} no fit move pass dis place",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Dem change {header} to {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "Dem cancel di edit of {header}",
     "undoAnnouncement": "Dem return {header} to {text}",
     "redoAnnouncement": "Dem set {header} again to {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Dem dey save {header}",
+    "saveFailed": "{header} no fit save"
   },
   "kanban-board": {
     "cardCount": "Cards: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: dem change {field} to {text}",
     "editInvalid": "{card}: di value for {field} no correct",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: dem dey save {field}",
+    "saveFailed": "{card}: {field} no fit save",
+    "savingTitle": "{title}: dem dey save di title",
+    "saveTitleFailed": "{title}: di title no fit save",
     "fieldUndoAnnouncement": "{card}: dem return {field} to {text}",
     "fieldRedoAnnouncement": "{card}: dem set {field} again to {text}",
     "titleEditor": "Edit title: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: dem change {field} to {text}",
     "editInvalid": "{event}: di value for {field} no correct",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: dem dey save {field}",
+    "saveFailed": "{event}: {field} no fit save",
     "undoAnnouncement": "{event}: dem return {field} to {text}",
     "redoAnnouncement": "{event}: dem set {field} again to {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: dem change {field} to {text}",
     "editInvalid": "{task}: di value for {field} no correct",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: dem dey save {field}",
+    "saveFailed": "{task}: {field} no fit save",
     "undoAnnouncement": "{task}: dem return {field} to {text}",
     "redoAnnouncement": "{task}: dem set {field} again to {text}"
   },

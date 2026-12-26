@@ -102,6 +102,8 @@
     },
     "selectionAnnouncement": "{count} selected",
     "columnMoveAnnouncement": "{header} moved to position {position} of {count}",
+    "columnMoveHint": "Alt (Option on a Mac) and the left or right arrow key move this column",
+    "columnMoveBlocked": "{header} cannot move any further",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} changed to {value}",
@@ -118,7 +120,9 @@
     "editCancelAnnouncement": "Edit of {header} cancelled",
     "undoAnnouncement": "{header} restored to {text}",
     "redoAnnouncement": "{header} set again to {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Saving {header}",
+    "saveFailed": "{header} was not saved"
   },
   "kanban-board": {
     "cardCount": "Cards: {count}",
@@ -166,6 +170,10 @@
     "editAnnouncement": "{card}: {field} changed to {text}",
     "editInvalid": "{card}: the value for {field} is not valid",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: saving {field}",
+    "saveFailed": "{card}: {field} was not saved",
+    "savingTitle": "{title}: saving the title",
+    "saveTitleFailed": "{title}: the title was not saved",
     "fieldUndoAnnouncement": "{card}: {field} restored to {text}",
     "fieldRedoAnnouncement": "{card}: {field} set again to {text}",
     "titleEditor": "Edit title: {title}",
@@ -208,6 +216,8 @@
     "editAnnouncement": "{event}: {field} changed to {text}",
     "editInvalid": "{event}: the value for {field} is not valid",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: saving {field}",
+    "saveFailed": "{event}: {field} was not saved",
     "undoAnnouncement": "{event}: {field} restored to {text}",
     "redoAnnouncement": "{event}: {field} set again to {text}"
   },
@@ -255,6 +265,8 @@
     "editAnnouncement": "{task}: {field} changed to {text}",
     "editInvalid": "{task}: the value for {field} is not valid",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: saving {field}",
+    "saveFailed": "{task}: {field} was not saved",
     "undoAnnouncement": "{task}: {field} restored to {text}",
     "redoAnnouncement": "{task}: {field} set again to {text}"
   },

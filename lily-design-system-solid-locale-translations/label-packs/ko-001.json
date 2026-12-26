@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total}개 행 중 {matches}개 일치",
     "selectionAnnouncement": "{count}개 선택됨",
     "columnMoveAnnouncement": "{header} 열을 {count}개 중 {position}번째로 이동했습니다",
+    "columnMoveHint": "Alt(Mac에서는 Option)와 왼쪽 또는 오른쪽 화살표 키로 이 열을 이동합니다",
+    "columnMoveBlocked": "{header} 열을 더 이동할 수 없습니다",
     "editCell": "{header} 편집, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header}을(를) {value}(으)로 변경했습니다",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} 편집이 취소되었습니다",
     "undoAnnouncement": "{header}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{header}을(를) 다시 {text}(으)로 설정했습니다",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} 저장 중",
+    "saveFailed": "{header}을(를) 저장하지 못했습니다"
   },
   "kanban-board": {
     "cardCount": "카드: {count}장",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{card}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} 저장 중",
+    "saveFailed": "{card}: {field}을(를) 저장하지 못했습니다",
+    "savingTitle": "{title}: 제목 저장 중",
+    "saveTitleFailed": "{title}: 제목을 저장하지 못했습니다",
     "fieldUndoAnnouncement": "{card}: {field}을(를) {text}(으)로 되돌렸습니다",
     "fieldRedoAnnouncement": "{card}: {field}을(를) 다시 {text}(으)로 설정했습니다",
     "titleEditor": "제목 편집: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{event}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} 저장 중",
+    "saveFailed": "{event}: {field}을(를) 저장하지 못했습니다",
     "undoAnnouncement": "{event}: {field}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{event}: {field}을(를) 다시 {text}(으)로 설정했습니다"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field}을(를) {text}(으)로 변경했습니다",
     "editInvalid": "{task}: {field}의 값이 올바르지 않습니다",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} 저장 중",
+    "saveFailed": "{task}: {field}을(를) 저장하지 못했습니다",
     "undoAnnouncement": "{task}: {field}을(를) {text}(으)로 되돌렸습니다",
     "redoAnnouncement": "{task}: {field}을(를) 다시 {text}(으)로 설정했습니다"
   },

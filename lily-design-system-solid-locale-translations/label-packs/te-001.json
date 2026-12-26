@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} వరుసలలో {matches} సరిపోతున్నాయి",
     "selectionAnnouncement": "{count} ఎంచుకోబడ్డాయి",
     "columnMoveAnnouncement": "{header} స్థానం {position} / {count} కు తరలించబడింది",
+    "columnMoveHint": "Alt (Mac లో Option) మరియు ఎడమ లేదా కుడి బాణం కీ ఈ నిలువు వరుసను తరలిస్తుంది",
+    "columnMoveBlocked": "{header} ను ఇంకా తరలించలేము",
     "editCell": "{header} సవరించండి, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} విలువ {value} గా మార్చబడింది",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} సవరణ రద్దు చేయబడింది",
     "undoAnnouncement": "{header} తిరిగి {text} గా మార్చబడింది",
     "redoAnnouncement": "{header} మళ్లీ {text} గా సెట్ చేయబడింది",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ను సేవ్ చేస్తోంది",
+    "saveFailed": "{header} ను సేవ్ చేయడం సాధ్యం కాలేదు"
   },
   "kanban-board": {
     "cardCount": "కార్డులు: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} విలువ {text} గా మార్చబడింది",
     "editInvalid": "{card}: {field} విలువ చెల్లదు",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ను సేవ్ చేస్తోంది",
+    "saveFailed": "{card}: {field} ను సేవ్ చేయడం సాధ్యం కాలేదు",
+    "savingTitle": "{title}: శీర్షికను సేవ్ చేస్తోంది",
+    "saveTitleFailed": "{title}: శీర్షికను సేవ్ చేయడం సాధ్యం కాలేదు",
     "fieldUndoAnnouncement": "{card}: {field} తిరిగి {text} గా మార్చబడింది",
     "fieldRedoAnnouncement": "{card}: {field} మళ్లీ {text} గా సెట్ చేయబడింది",
     "titleEditor": "శీర్షికను సవరించండి: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} విలువ {text} గా మార్చబడింది",
     "editInvalid": "{event}: {field} విలువ చెల్లదు",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ను సేవ్ చేస్తోంది",
+    "saveFailed": "{event}: {field} ను సేవ్ చేయడం సాధ్యం కాలేదు",
     "undoAnnouncement": "{event}: {field} తిరిగి {text} గా మార్చబడింది",
     "redoAnnouncement": "{event}: {field} మళ్లీ {text} గా సెట్ చేయబడింది"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} విలువ {text} గా మార్చబడింది",
     "editInvalid": "{task}: {field} విలువ చెల్లదు",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ను సేవ్ చేస్తోంది",
+    "saveFailed": "{task}: {field} ను సేవ్ చేయడం సాధ్యం కాలేదు",
     "undoAnnouncement": "{task}: {field} తిరిగి {text} గా మార్చబడింది",
     "redoAnnouncement": "{task}: {field} మళ్లీ {text} గా సెట్ చేయబడింది"
   },

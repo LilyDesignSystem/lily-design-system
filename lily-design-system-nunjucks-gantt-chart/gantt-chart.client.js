@@ -81,7 +81,16 @@ import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
 import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
-import { EMPTY_HISTORY, historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
+import { warnMissingProp } from "./dev-warning";
+import {
+    EMPTY_HISTORY,
+    handOverEdit,
+    historyKey,
+    recordEdit,
+    redoEdit,
+    saveErrorText,
+    undoEdit,
+} from "./edit-history";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead";
 import { civilDateToDate } from "./cell-types";
 import { dependencyPath } from "./dependency-arrows";
@@ -121,7 +130,7 @@ function applyTemplate(template, taskLabel) {
  * @param {{
  *   onTaskChange?: (taskId: string, start: string, end: string, percentComplete?: number) => void,
  *   fieldHooks?: Record<string, Record<string, unknown>>,
- *   onFieldEdit?: (edit: { taskId: string, fieldId: string, value: unknown, previous: unknown }) => void,
+ *   onFieldEdit?: (edit: { taskId: string, fieldId: string, value: unknown, previous: unknown }) => unknown,
  *   onExport?: (file: { format: string, filename: string, taskCount: number, blob: Blob }) => boolean | void,
  *   onTaskSelect?: (taskId: string | undefined) => void,
  *   labels?: {
@@ -1351,14 +1360,139 @@ export function initGanttChart(root, opts = {}) {
     /** @type {{ taskId: string, fieldId: string, draft: unknown, editor: HTMLElement, button: HTMLElement } | null} */
     let editingField = null;
 
+    /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
+    /** @type {{ taskId: string, fieldId: string } | null} */
+    let saving = null;
+    /** The message beside a field whose save failed. */
+    let saveError = null;
+    let destroyed = false;
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    function waitsForSave() {
+        if (!saving) return false;
+        announce(savingText(saving));
+        return true;
+    }
+
+    function savingText({ taskId, fieldId }) {
+        const task = labelOf(taskId);
+        const field = fieldDef(fieldId).header;
+        return labelText("savingEdit", { task, field }, task, field);
+    }
+
+    /** Takes the message of the last failed save away: the value has changed, or is being saved again. */
+    function clearSaveError() {
+        if (!saveError) return;
+        const editor = saveError.previousElementSibling;
+        if (editor && editor.matches("input, select")) editor.removeAttribute("aria-describedby");
+        saveError.remove();
+        saveError = null;
+    }
+
+    /**
+     * Hands an edit to the consumer and waits for a promise it returns. `host` holds the value and is busy meanwhile; `editor` is what
+     * the person is in, if anything. `saved` runs once the edit is certain, and `after` follows it unless the person has left the editor.
+     */
+    function save({ at, host, editor, call, saved, failure, after }) {
+        clearSaveError();
+        const busy = (on) => {
+            saving = on ? at : null;
+            if (host && on) host.setAttribute("aria-busy", "true");
+            else if (host) host.removeAttribute("aria-busy");
+            if (!editor) return;
+            if (editor.tagName === "INPUT") editor.readOnly = on;
+            else if (on) editor.setAttribute("aria-disabled", "true");
+            else editor.removeAttribute("aria-disabled");
+        };
+        const certain = handOverEdit(call, {
+            busy,
+            waiting: () => {
+                // Cleared first, so the same failure twice is announced twice.
+                if (statusEl) statusEl.textContent = "";
+                announce(savingText(at));
+            },
+            settle: (finish) => {
+                if (destroyed) return;
+                const inEditor = !!editor && document.activeElement === editor;
+                finish();
+                if (inEditor && !editingField && after) after();
+            },
+            saved,
+            refused: (reason) => {
+                const { text, said, label, id, className } = failure(reason);
+                if (editor) editor.setAttribute("aria-invalid", "true");
+                if (text) {
+                    saveError = document.createElement("span");
+                    saveError.className = className;
+                    saveError.id = id;
+                    saveError.textContent = text;
+                    if (editor) {
+                        editor.setAttribute("aria-describedby", id);
+                        editor.after(saveError);
+                    } else if (host) host.append(saveError);
+                }
+                announce(said ?? text);
+                warnMissingProp("GanttChart", label, text, "A save failed and nothing says so.");
+            },
+        });
+        if (certain && after) after();
+    }
+
+    /** Hands over a field's edit, or its undo or redo. */
+    function saveField({ taskId, fieldId, value, previous }, host, editor, saved, after) {
+        const task = labelOf(taskId);
+        const field = fieldDef(fieldId).header;
+        const edit = { taskId, fieldId, value, previous };
+        save({
+            at: edit,
+            host,
+            editor,
+            call: () => {
+                const result =
+                    typeof opts.onFieldEdit === "function" ? opts.onFieldEdit(edit) : undefined;
+                root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
+                return result;
+            },
+            saved,
+            failure: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    labelText("saveFailed", { task, field }, task, field),
+                );
+                const said =
+                    text === reason
+                        ? labelText(
+                              "editRefused",
+                              { task, field, message: text },
+                              task,
+                              field,
+                              text,
+                          )
+                        : undefined;
+                return {
+                    text,
+                    said,
+                    label: "labels.saveFailed",
+                    id: `${root.id || "gantt-chart"}-fe-${taskId}-${fieldId}`,
+                    className: "gantt-chart-field-error",
+                };
+            },
+            after,
+        });
+    }
+
     function startFieldEdit(taskId, fieldId) {
+        if (waitsForSave()) return;
         const f = fieldDef(fieldId);
         const row = taskRowFor(taskId);
         if (!f || !row || readonly) return;
         const td = fieldCellOf(row, fieldId);
         const button = td && td.querySelector("[data-lily-gantt-chart-field-button]");
         if (!td || !button) return;
-        if (editingField) commitFieldEdit(false);
+        if (editingField) commitFieldEdit();
+        // The value there was refused, or is being saved: its editor stays, and there is only one.
+        if (editingField) return editingField.editor.focus({ preventScroll: true });
+        clearSaveError();
         const data = dataTasks.get(taskId);
         const kind = editorKind(f);
         let editor;
@@ -1392,14 +1526,21 @@ export function initGanttChart(root, opts = {}) {
         editor.value = String(draft == null ? "" : draft);
         editingField = { taskId, fieldId, draft: editor.value, editor, button };
         editor.addEventListener("input", () => {
+            if (saving) return;
             if (editingField) editingField.draft = editor.value;
             editor.removeAttribute("aria-invalid");
+            clearSaveError();
         });
         editor.addEventListener("keydown", onFieldEditorKeydown);
         if (kind === "select" || kind === "radio") {
             editor.addEventListener("change", () => {
+                // A select has no read-only state, so a choice made during a save is put back.
+                if (waitsForSave()) {
+                    editor.value = editingField.draft;
+                    return;
+                }
                 if (editingField) editingField.draft = editor.value;
-                if (commitFieldEdit()) focusActiveCell();
+                commitAndFocus();
             });
         }
         editor.addEventListener("blur", () => commitFieldEdit());
@@ -1417,23 +1558,25 @@ export function initGanttChart(root, opts = {}) {
     /** Put the value button back in place of the editor. */
     function closeFieldEditor() {
         if (!editingField) return null;
+        clearSaveError();
         const closing = editingField;
         editingField = null;
         closing.editor.replaceWith(closing.button);
         return closing;
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    function commitFieldEdit() {
-        if (!editingField) return true;
-        const { taskId, fieldId, draft } = editingField;
+    /** Accept the edit and go back to the cell. */
+    function commitAndFocus() {
+        commitFieldEdit(focusActiveCell);
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    function commitFieldEdit(after) {
+        if (!editingField || waitsForSave()) return;
+        const { taskId, fieldId, draft, editor } = editingField;
         const f = fieldDef(fieldId);
         const data = dataTasks.get(taskId);
-        if (!f || !data) {
-            closeFieldEditor();
-            return true;
-        }
-        const outcome = evaluateEdit(f, data.values, draft);
+        const outcome = f && data ? evaluateEdit(f, data.values, draft) : {};
         if (outcome.invalid) {
             editingField.editor.setAttribute("aria-invalid", "true");
             const refused = outcome.message
@@ -1452,70 +1595,81 @@ export function initGanttChart(root, opts = {}) {
                         ? fill(template, { task: labelOf(taskId), field: f.header })
                         : undefined),
             );
-            return false;
+            return;
         }
-        const closing = closeFieldEditor();
-        if (outcome.changed) {
-            data.values[fieldId] = outcome.value;
-            history = recordEdit(history, {
-                ownerId: taskId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            if (closing) closing.button.textContent = outcome.text;
-            const edit = { taskId, fieldId, value: outcome.value, previous: outcome.previous };
-            if (typeof opts.onFieldEdit === "function") opts.onFieldEdit(edit);
-            root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
-            const template = (config.labels || {}).editAnnouncement;
-            if (template)
-                announce(
-                    fill(template, { task: labelOf(taskId), field: f.header, value: outcome.text }),
-                );
+        if (!outcome.changed) {
+            closeFieldEditor();
+            if (after) after();
+            return;
         }
-        return true;
+        const { value, previous } = outcome;
+        const text = fieldText(f, { ...data.values, [fieldId]: value });
+        const saved = () => {
+            data.values[fieldId] = value;
+            history = recordEdit(history, { ownerId: taskId, fieldId, value, previous });
+            const closing = closeFieldEditor();
+            if (closing) closing.button.textContent = text;
+            const task = labelOf(taskId);
+            announce(
+                labelText(
+                    "editAnnouncement",
+                    { task, field: f.header, value: text },
+                    task,
+                    f.header,
+                    text,
+                ),
+            );
+        };
+        saveField({ taskId, fieldId, value, previous }, editor.closest("td"), editor, saved, after);
     }
 
     /** Accepted field edits for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `onFieldEdit` / `fieldedit`. */
     let history = EMPTY_HISTORY;
 
     function stepHistory(direction) {
+        if (waitsForSave()) return;
         const step = direction === "undo" ? undoEdit(history) : redoEdit(history);
         if (!step.record) return;
-        history = step.history;
         const { ownerId, fieldId, value, previous } = step.record;
         const f = fieldDef(fieldId);
         const data = dataTasks.get(ownerId);
         const row = taskRowFor(ownerId);
-        if (!f || !data || !row) return;
+        if (!f || !data || !row) {
+            history = step.history;
+            return;
+        }
         const restored = direction === "undo" ? previous : value;
-        data.values[fieldId] = restored;
-        const text = fieldText(f, data.values);
+        const replaced = direction === "undo" ? value : previous;
+        const text = fieldText(f, { ...data.values, [fieldId]: restored });
         const td = fieldCellOf(row, fieldId);
         const valueEl = td && (td.querySelector("[data-lily-gantt-chart-field-button]") || td);
-        if (valueEl) valueEl.textContent = text;
-        const edit = {
-            taskId: ownerId,
-            fieldId,
-            value: restored,
-            previous: direction === "undo" ? value : previous,
+        const saved = () => {
+            // A step whose save failed is still there to try again.
+            history = step.history;
+            data.values[fieldId] = restored;
+            if (valueEl) valueEl.textContent = text;
+            const task = labelOf(ownerId);
+            announce(
+                labelText(
+                    direction === "undo" ? "fieldUndoAnnouncement" : "fieldRedoAnnouncement",
+                    { task, field: f.header, value: text },
+                    task,
+                    f.header,
+                    text,
+                ),
+            );
         };
-        if (typeof opts.onFieldEdit === "function") opts.onFieldEdit(edit);
-        root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
-        const name = direction === "undo" ? "fieldUndoAnnouncement" : "fieldRedoAnnouncement";
-        announce(
-            labelText(
-                name,
-                { task: labelOf(ownerId), field: f.header, value: text },
-                labelOf(ownerId),
-                f.header,
-                text,
-            ),
+        saveField(
+            { taskId: ownerId, fieldId, value: restored, previous: replaced },
+            td,
+            null,
+            saved,
         );
     }
 
     function cancelFieldEdit() {
-        if (closeFieldEditor()) focusActiveCell();
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!waitsForSave() && closeFieldEditor()) focusActiveCell();
     }
 
     function onFieldEditorKeydown(event) {
@@ -1525,7 +1679,7 @@ export function initGanttChart(root, opts = {}) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            if (commitFieldEdit()) focusActiveCell();
+            commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             cancelFieldEdit();
@@ -1546,7 +1700,7 @@ export function initGanttChart(root, opts = {}) {
             const next = neighbourField(editable, fieldId, event.shiftKey);
             if (next) {
                 event.preventDefault();
-                if (commitFieldEdit()) startFieldEdit(taskId, next.id);
+                commitFieldEdit(() => startFieldEdit(taskId, next.id));
             } else {
                 commitFieldEdit();
             }
@@ -1704,6 +1858,7 @@ export function initGanttChart(root, opts = {}) {
         getSelectedTaskId: selectedId,
         collapsedTaskIds,
         destroy: () => {
+            destroyed = true;
             root.removeEventListener("click", onRootClick);
             if (virtualEl) virtualEl.removeEventListener("scroll", onScroll);
             if (arrowObserver) arrowObserver.disconnect();

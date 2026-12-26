@@ -89,6 +89,8 @@
     "filterAnnouncement": "Pasuje wierszy: {matches} z {total}",
     "selectionAnnouncement": "Zaznaczono: {count}",
     "columnMoveAnnouncement": "Kolumna {header} przeniesiona na pozycję {position} z {count}",
+    "columnMoveHint": "Alt (Option na Macu) i strzałka w lewo lub w prawo przenoszą tę kolumnę",
+    "columnMoveBlocked": "Kolumny {header} nie można przenieść dalej",
     "editCell": "Edytuj: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} zmieniono na {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Anulowano edycję: {header}",
     "undoAnnouncement": "Przywrócono {header}: {text}",
     "redoAnnouncement": "Ponownie ustawiono {header}: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Zapisywanie: {header}",
+    "saveFailed": "Nie udało się zapisać: {header}"
   },
   "kanban-board": {
     "cardCount": "Karty: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} zmieniono na {text}",
     "editInvalid": "{card}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: zapisywanie pola {field}",
+    "saveFailed": "{card}: nie udało się zapisać pola {field}",
+    "savingTitle": "{title}: zapisywanie tytułu",
+    "saveTitleFailed": "{title}: nie udało się zapisać tytułu",
     "fieldUndoAnnouncement": "{card}: przywrócono {field}: {text}",
     "fieldRedoAnnouncement": "{card}: ponownie ustawiono {field}: {text}",
     "titleEditor": "Edytuj tytuł: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} zmieniono na {text}",
     "editInvalid": "{event}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: zapisywanie pola {field}",
+    "saveFailed": "{event}: nie udało się zapisać pola {field}",
     "undoAnnouncement": "{event}: przywrócono {field}: {text}",
     "redoAnnouncement": "{event}: ponownie ustawiono {field}: {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} zmieniono na {text}",
     "editInvalid": "{task}: wartość pola {field} jest nieprawidłowa",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: zapisywanie pola {field}",
+    "saveFailed": "{task}: nie udało się zapisać pola {field}",
     "undoAnnouncement": "{task}: przywrócono {field}: {text}",
     "redoAnnouncement": "{task}: ponownie ustawiono {field}: {text}"
   },

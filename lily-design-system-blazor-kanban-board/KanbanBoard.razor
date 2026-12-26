@@ -223,10 +223,18 @@
                                     {
                                         <input id="@TitleEditorId" class="kanban-board-title-editor" type="text"
                                                aria-label="@(Labels.TitleEditor is not null ? Labels.TitleEditor(ResolveCardLabel(currentCard)) : ResolveCardLabel(currentCard))"
+                                               aria-busy="@(_saves.IsSaving(currentCard.Id, TitleField) ? "true" : null)"
+                                               aria-invalid="@(titleEditing.Invalid ? "true" : null)"
+                                               aria-describedby="@(titleEditing.Error is not null ? TitleErrorId : null)"
+                                               readonly="@(_saves.Saving is not null)"
                                                value="@titleEditing.Draft"
                                                @oninput="@(e => SetTitleDraft(e.Value?.ToString() ?? ""))"
                                                @onkeydown="OnTitleEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                               @onblur="@(() => CommitTitleEditAsync(false))" />
+                                               @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnTitleEditorBlurAsync" />
+                                        @if (titleEditing.Error is { } titleFailure)
+                                        {
+                                            <span class="kanban-board-title-error" id="@TitleErrorId">@titleFailure</span>
+                                        }
                                     }
                                     else if (CardTemplate is not null)
                                     {
@@ -271,15 +279,18 @@
                                             {
                                                 var draft = _fieldEditing!.Draft;
                                                 var kind = TypedFields.EditorOf(field);
-                                                <span class="kanban-board-card-field" data-field="@field.Id" data-editing="">
+                                                <span class="kanban-board-card-field" data-field="@field.Id" data-editing="" aria-busy="@(_saves.IsSaving(currentCard.Id, field.Id) ? "true" : null)">
                                                     <span class="kanban-board-card-field-name" id="@nameId">@field.Header</span>@(" ")
                                                     @if (kind == DataGridEditor.Select)
                                                     {
                                                         <select id="@EditorId" class="kanban-board-field-editor" aria-label="@field.Header"
+                                                                aria-invalid="@(_fieldEditing is { Invalid: true } ? "true" : null)"
+                                                                aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                                                aria-disabled="@(_saves.Saving is null ? null : "true")"
                                                                 value="@draft"
                                                                 @onchange="OnFieldSelectChangedAsync"
                                                                 @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                                @onblur="@(() => CommitFieldEditAsync(false))">
+                                                                @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync">
                                                             <option value=""></option>
                                                             @foreach (var option in field.Options ?? Array.Empty<DataGridOption>())
                                                             {
@@ -294,16 +305,22 @@
                                                                type="@(kind == DataGridEditor.Number ? "number" : kind == DataGridEditor.Date ? "date" : kind == DataGridEditor.Time ? "time" : "text")"
                                                                inputmode="@(kind == DataGridEditor.Number ? "decimal" : null)"
                                                                aria-label="@field.Header"
+                                                               aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
+                                                               readonly="@(_saves.Saving is not null)"
                                                                value="@draft"
                                                                @oninput="@(e => SetFieldDraft(e.Value?.ToString() ?? ""))"
                                                                @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                               @onblur="@(() => CommitFieldEditAsync(false))" />
+                                                               @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync" />
+                                                    }
+                                                    @if (_fieldEditing is { Error: { } failure })
+                                                    {
+                                                        <span class="kanban-board-field-error" id="@FieldErrorId">@failure</span>
                                                     }
                                                 </span>
                                             }
                                             else if (text.Length > 0 || editable)
                                             {
-                                                <span class="kanban-board-card-field" data-field="@field.Id" data-type="@field.Type.ToString().ToLowerInvariant()">
+                                                <span class="kanban-board-card-field" data-field="@field.Id" data-type="@field.Type.ToString().ToLowerInvariant()" aria-busy="@(_saves.IsSaving(currentCard.Id, field.Id) ? "true" : null)">
                                                     <span class="kanban-board-card-field-name" id="@nameId">@field.Header</span>@(" ")
                                                     @if (editable)
                                                     {
@@ -313,6 +330,10 @@
                                                     else
                                                     {
                                                         <span class="kanban-board-card-field-value">@text</span>
+                                                    }
+                                                    @if (_saves.FailureOf(currentCard.Id, field.Id) is { } failed)
+                                                    {
+                                                        <span class="kanban-board-field-error">@failed</span>
                                                     }
                                                 </span>
                                             }

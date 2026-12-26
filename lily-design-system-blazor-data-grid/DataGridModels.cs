@@ -184,6 +184,20 @@ public sealed record DataGridCellContext(object? Value, string Formatted, DataGr
 /// <summary>What a person editor receives: the current value, and the two ways out.</summary>
 public sealed record DataGridPersonEditorContext(object? Value, Action<object?> Commit, Action Cancel);
 
+/// <summary>
+/// Throw this from <c>CellEditHandler</c> to say in the cell, in the person's language, why their edit was not saved. Any other
+/// exception shows <c>Labels.SaveFailed</c>, because its message is for developers.
+/// </summary>
+public sealed class DataGridSaveException : Exception
+{
+    /// <summary>A failed save, with the reason the person reads.</summary>
+    public DataGridSaveException(string reason, Exception? innerException = null) : base(reason, innerException)
+        => Reason = string.IsNullOrWhiteSpace(reason) ? null : reason;
+
+    /// <summary>What the person reads, or null for <c>Labels.SaveFailed</c>.</summary>
+    public string? Reason { get; }
+}
+
 /// <summary>What <c>OnCellEdit</c> receives after a cell edit is committed.</summary>
 public sealed record DataGridCellEdit(string RowId, DataGridRow Row, string ColumnId, object? Value, object? Previous);
 
@@ -422,6 +436,10 @@ public sealed record DataGridLabels
     /// <summary>Shown above the rows, and read with the table's description, while the column that orders the rows is hidden: (column header, direction). Without it no text says what orders them.</summary>
     public Func<string, DataGridSortDirection, string>? HiddenSort { get; init; }
     public Func<string, int, int, string>? ColumnMoveAnnouncement { get; init; }
+    /// <summary>Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so.</summary>
+    public string? ColumnMoveHint { get; init; }
+    /// <summary>Announced when a column is already at the end it was asked to move past: (header).</summary>
+    public Func<string, string>? ColumnMoveBlocked { get; init; }
     public Func<string, string, string>? EditCell { get; init; }
     public Func<string, string>? CellEditor { get; init; }
     public Func<string, string, string>? EditAnnouncement { get; init; }
@@ -444,6 +462,10 @@ public sealed record DataGridLabels
     /// <summary>The edited value changed externally. Falls back to EditCancelAnnouncement.</summary>
     public Func<string, string>? EditConflict { get; init; }
     public Func<string, string, string>? EditError { get; init; }
+    /// <summary>Announced when <c>CellEditHandler</c> starts a save, and again when something is tried that has to wait for it: (column header).</summary>
+    public Func<string, string>? SavingEdit { get; init; }
+    /// <summary>Shown in the cell and announced when that save fails with no reason of its own: (column header).</summary>
+    public Func<string, string>? SaveFailed { get; init; }
 }
 
 /// <summary>Virtualization settings: the grid renders only the rows in view, in a scroll region of <c>Height</c> px.</summary>

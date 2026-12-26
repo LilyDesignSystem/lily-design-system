@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { resetDevWarnings, warnDeprecated, warnMissingName, warnMissingProp } from "./dev-warning";
+import {
+    resetDevWarnings,
+    warnDeprecated,
+    warnMissingName,
+    warnMissingProp,
+    warnRenamedProp,
+} from "./dev-warning";
 
 afterEach(() => {
     vi.restoreAllMocks();
@@ -100,6 +106,24 @@ describe("development warnings", () => {
         (globalThis as { lilyWarnings?: unknown }).lilyWarnings = false;
         warnMissingName("C");
         expect(spy).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe("a prop passed under its old name (tasks.md P99-T17)", () => {
+    test("it is reported once, with the new name, even when its value is undefined", () => {
+        const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
+        warnRenamedProp("Thing", "labels", "messages", { labels: undefined });
+        warnRenamedProp("Thing", "labels", "messages", { labels: {} });
+        expect(spy).toHaveBeenCalledOnce();
+        expect(spy.mock.calls[0][0]).toBe(
+            "[Lily] Thing ignores labels: the prop is now called messages. Rename it.",
+        );
+    });
+
+    test("other props are not reported", () => {
+        const spy = vi.spyOn(console, "warn").mockImplementation(() => {});
+        warnRenamedProp("Thing", "labels", "messages", { id: "a" });
+        expect(spy).not.toHaveBeenCalled();
     });
 });
 

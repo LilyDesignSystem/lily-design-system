@@ -45,6 +45,8 @@
     "filterAnnouncement": "{total} ಸಾಲುಗಳಲ್ಲಿ {matches} ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ",
     "selectionAnnouncement": "{count} ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ",
     "columnMoveAnnouncement": "{header} ಅನ್ನು {count} ರಲ್ಲಿ {position} ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ",
+    "columnMoveHint": "Alt (Mac ನಲ್ಲಿ Option) ಮತ್ತು ಎಡ ಅಥವಾ ಬಲ ಬಾಣದ ಕೀ ಈ ಕಾಲಮ್ ಅನ್ನು ಸರಿಸುತ್ತದೆ",
+    "columnMoveBlocked": "{header} ಅನ್ನು ಇನ್ನೂ ಮುಂದೆ ಸರಿಸಲಾಗುವುದಿಲ್ಲ",
     "editCell": "{header}, {rowLabel} ಸಂಪಾದಿಸಿ",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ಅನ್ನು {value} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "{header} ಸಂಪಾದನೆಯನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ",
     "undoAnnouncement": "{header} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{header} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{header} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ"
   },
   "kanban-board": {
     "cardCount": "ಕಾರ್ಡ್‌ಗಳು: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{card}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{card}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
+    "savingTitle": "{title}: ಶೀರ್ಷಿಕೆಯನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveTitleFailed": "{title}: ಶೀರ್ಷಿಕೆಯನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "fieldUndoAnnouncement": "{card}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "fieldRedoAnnouncement": "{card}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ",
     "titleEditor": "ಶೀರ್ಷಿಕೆ ಸಂಪಾದಿಸಿ: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{event}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{event}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "undoAnnouncement": "{event}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{event}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: {field} ಅನ್ನು {text} ಗೆ ಬದಲಿಸಲಾಗಿದೆ",
     "editInvalid": "{task}: {field} ಗಾಗಿ ಮೌಲ್ಯ ಮಾನ್ಯವಾಗಿಲ್ಲ",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ",
+    "saveFailed": "{task}: {field} ಅನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ",
     "undoAnnouncement": "{task}: {field} ಅನ್ನು {text} ಗೆ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ",
     "redoAnnouncement": "{task}: {field} ಅನ್ನು ಮತ್ತೆ {text} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ"
   },

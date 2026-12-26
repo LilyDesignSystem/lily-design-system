@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} / {total} riviä täsmää",
     "selectionAnnouncement": "{count} valittu",
     "columnMoveAnnouncement": "Sarake {header} siirretty paikkaan {position} / {count}",
+    "columnMoveHint": "Alt (Macissa Optio) ja vasen tai oikea nuolinäppäin siirtävät tätä saraketta",
+    "columnMoveBlocked": "Saraketta {header} ei voi siirtää pidemmälle",
     "editCell": "Muokkaa: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} muutettu arvoon {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Sarakkeen {header} muokkaus peruttu",
     "undoAnnouncement": "{header} palautettu arvoon {text}",
     "redoAnnouncement": "{header} asetettu uudelleen arvoon {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Tallennetaan saraketta {header}",
+    "saveFailed": "Saraketta {header} ei voitu tallentaa"
   },
   "kanban-board": {
     "cardCount": "Kortteja: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} muutettu arvoon {text}",
     "editInvalid": "{card}: kentän {field} arvo ei kelpaa",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: tallennetaan kenttää {field}",
+    "saveFailed": "{card}: kenttää {field} ei voitu tallentaa",
+    "savingTitle": "{title}: tallennetaan otsikkoa",
+    "saveTitleFailed": "{title}: otsikkoa ei voitu tallentaa",
     "fieldUndoAnnouncement": "{card}: {field} palautettu arvoon {text}",
     "fieldRedoAnnouncement": "{card}: {field} asetettu uudelleen arvoon {text}",
     "titleEditor": "Muokkaa otsikkoa: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} muutettu arvoon {text}",
     "editInvalid": "{event}: kentän {field} arvo ei kelpaa",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: tallennetaan kenttää {field}",
+    "saveFailed": "{event}: kenttää {field} ei voitu tallentaa",
     "undoAnnouncement": "{event}: {field} palautettu arvoon {text}",
     "redoAnnouncement": "{event}: {field} asetettu uudelleen arvoon {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} muutettu arvoon {text}",
     "editInvalid": "{task}: kentän {field} arvo ei kelpaa",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: tallennetaan kenttää {field}",
+    "saveFailed": "{task}: kenttää {field} ei voitu tallentaa",
     "undoAnnouncement": "{task}: {field} palautettu arvoon {text}",
     "redoAnnouncement": "{task}: {field} asetettu uudelleen arvoon {text}"
   },

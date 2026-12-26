@@ -123,8 +123,9 @@ const specSource = fs.readFileSync(path.join(top, "shared", "label-pack.ts"), "u
 const specStart = specSource.indexOf("export const SPEC");
 const specBody = specSource.slice(specSource.indexOf("= {", specStart) + 2, specSource.indexOf("\n};", specStart) + 3);
 const SPEC = new Function(`return ${specBody}`)();
-// Labels a port has not received yet (none today). Add `"helper": ["key"]` here only while a Svelte feature is being ported.
-const KNOWN_GAPS = {};
+// Labels a port has not received yet, as `"<catalog> <helper>": ["key"]`: only while a Svelte feature is being ported. A gap that has
+// closed fails the check, so it comes off the list. These two wait for the Gantt chart's save that can fail (tasks.md P89-T1b).
+const KNOWN_GAPS = { "html gantt-chart": ["savingEdit", "saveFailed"], "web-components gantt-chart": ["savingEdit", "saveFailed"] };
 // Last arguments a helper always passes and the packs do not say. Making them optional in the type would only weaken it.
 const NOT_SAID = { "data-grid": { selectionAnnouncement: 1 } }; // how many selected rows a filter hides (tasks.md P100-T2)
 const MAIN = {
@@ -195,7 +196,10 @@ if (english) {
       const keys = [...Object.keys(english.common ?? {}).filter((k) => common.includes(k)), ...Object.keys(english[helper] ?? {})];
       for (let key of new Set(keys)) {
         if (key === "operators") key = "operatorName";
-        if (fw !== "svelte" && (KNOWN_GAPS[helper] ?? []).includes(key)) continue;
+        if ((KNOWN_GAPS[`${fw} ${helper}`] ?? []).includes(key)) {
+          if (key in props) errors.push(`${fw} ${helper}: KNOWN_GAPS lists "${key}", which the helper's labels type now has: take it off the list`);
+          continue;
+        }
         if (!(key in props)) { errors.push(`${fw} ${helper}: the pack has "${key}" but the helper's labels type does not`); continue; }
         const want = (SPEC[helper] ?? {})[key];
         if (want) {

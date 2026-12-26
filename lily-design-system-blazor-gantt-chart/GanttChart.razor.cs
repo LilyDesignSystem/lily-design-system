@@ -195,6 +195,12 @@ public sealed record GanttLabels
     /// <summary>Announced when a field's <c>Validate</c> refused the value: (task label, field header, the reason).</summary>
     public Func<string, string, string, string>? EditRefused { get; init; }
 
+    /// <summary>Announced when <c>FieldEditHandler</c> starts a save, and again when something is tried that has to wait for it: (task label, field header).</summary>
+    public Func<string, string, string>? SavingEdit { get; init; }
+
+    /// <summary>Shown beside a field, and announced, when its save failed: (task label, field header).</summary>
+    public Func<string, string, string>? SaveFailed { get; init; }
+
     /// <summary>Announced after a field-edit undo: (task label, field header, the restored text).</summary>
     public Func<string, string, string, string>? FieldUndoAnnouncement { get; init; }
 
@@ -292,15 +298,23 @@ public partial class GanttChart : ComponentBase
     /// <summary>
     /// Typed fields: a column per field between the task name and the timeline, read from <c>task.Values</c>. A field is a
     /// <see cref="DataGridColumn"/>: its <c>Type</c> fills in the display, edit and export defaults as in the data grid. A field edits in
-    /// place (click the value, or F2 on the task's row for the first editable field) when its <c>Editable</c> is set and <c>OnFieldEdit</c> has a handler.
+    /// place (click the value, or F2 on the task's row for the first editable field) when its <c>Editable</c> is set and <c>OnFieldEdit</c> or <c>FieldEditHandler</c> is given.
     /// </summary>
     [Parameter] public IReadOnlyList<DataGridColumn>? Fields { get; set; }
 
     /// <summary>Culture name (BCP 47) for number and date fields. Never defaulted.</summary>
     [Parameter] public string? Locale { get; set; }
 
-    /// <summary>Raised with each accepted field edit. The consumer updates <c>Tasks</c>. Fields are editable only with a handler (and not <c>Readonly</c>).</summary>
+    /// <summary>Raised with each accepted field edit. The consumer updates <c>Tasks</c>. Fields are editable only with this or <c>FieldEditHandler</c> (and not <c>Readonly</c>).</summary>
     [Parameter] public EventCallback<GanttFieldEdit> OnFieldEdit { get; set; }
+
+    /// <summary>
+    /// Saves a field edit, for a save that can fail. While its task runs the field is <c>aria-busy</c> and its editor stays open;
+    /// <see cref="OnFieldEdit"/> is raised once it has succeeded, and is where to update <c>Tasks</c>. A task that faults or is cancelled
+    /// keeps the draft and says so with <c>Labels.SaveFailed</c>, or with your own reason when it throws <see cref="DataGridSaveException"/>.
+    /// Log other exceptions yourself: none of their text is shown, and they are not passed on.
+    /// </summary>
+    [Parameter] public Func<GanttFieldEdit, Task>? FieldEditHandler { get; set; }
 
     /// <summary>The search text: shows only the tasks whose label and field text contain every word (any order, ignoring case and diacritics). Bindable: <c>@bind-SearchValue</c>.</summary>
     [Parameter] public string SearchValue { get; set; } = "";
@@ -692,22 +706,71 @@ public partial class GanttChart : ComponentBase
         }
     }
 
-    private bool IsFieldEditable(DataGridColumn field) => OnFieldEdit.HasDelegate && !Readonly && TypedFields.IsEditable(field);
+    private bool CanEditFields => OnFieldEdit.HasDelegate || FieldEditHandler is not null;
+
+    private bool IsFieldEditable(DataGridColumn field) => CanEditFields && !Readonly && TypedFields.IsEditable(field);
 
     /// <summary>The field being edited: the draft is the editor's text.</summary>
-    private sealed record FieldEditing(string TaskId, string FieldId, string Draft, bool Invalid = false);
+    private sealed record FieldEditing(string TaskId, string FieldId, string Draft, bool Invalid = false, string? Error = null);
 
     private FieldEditing? _fieldEditing;
     private bool _focusEditorPending;
 
     private string EditorId => $"{_baseId}-field-editor";
 
+    private readonly FieldSaves _saves = new();
+    private string FieldErrorId => $"{_baseId}-field-error";
+
+    /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
+    private bool WaitsForSave()
+    {
+        if (_saves.Saving is not { } at) return false;
+        Announce(SavingText(at.Owner, at.Field));
+        return true;
+    }
+
+    private string? SavingText(string ownerId, string fieldId)
+    {
+        var task = TaskById.GetValueOrDefault(ownerId);
+        if (task is null) return null;
+        return ResolvedFields.FirstOrDefault(f => f.Id == fieldId) is { } field ? Labels.SavingEdit?.Invoke(ResolveTaskLabel(task), field.Header) : null;
+    }
+
+    /// <summary>A save under way is drawn at once. The words are cleared first, so the same failure twice is announced twice.</summary>
+    private void ShowSaving(string ownerId, string fieldId)
+    {
+        _statusMessage = SavingText(ownerId, fieldId) ?? "";
+        StateHasChanged();
+    }
+
+    /// <summary>Hands an edit to <see cref="FieldEditHandler"/> and waits. Returns false when the save failed: the draft stays, and the field says so.</summary>
+    private async Task<bool> SaveFieldAsync(GanttFieldEdit edit, string title, string header)
+    {
+        var (saved, reason) = await _saves.RunAsync(edit.TaskId, edit.FieldId, FieldEditHandler is null ? null : () => FieldEditHandler(edit), () => ShowSaving(edit.TaskId, edit.FieldId));
+        if (saved) return true;
+        var text = reason ?? Labels.SaveFailed?.Invoke(title, header) ?? "";
+        if (_fieldEditing is { } current && current.TaskId == edit.TaskId && current.FieldId == edit.FieldId)
+            _fieldEditing = current with { Invalid = true, Error = text.Length > 0 ? text : null };
+        else _saves.Failed = (edit.TaskId, edit.FieldId, text);
+        Announce(reason is null ? text : Labels.EditRefused?.Invoke(title, header, reason) ?? reason);
+        return false;
+    }
+
+    private Task OnFieldEditorBlurAsync()
+    {
+        if (_saves.HoldsBlur()) return Task.CompletedTask;
+        _saves.EditorLeft = true;
+        return CommitFieldEditAsync(false);
+    }
+
     private bool IsEditingField(GanttTask task, DataGridColumn field)
         => _fieldEditing is { } e && e.TaskId == task.Id && e.FieldId == field.Id;
 
     private void StartFieldEdit(GanttTask task, DataGridColumn field)
     {
-        if (!IsFieldEditable(field)) return;
+        if (!IsFieldEditable(field) || WaitsForSave()) return;
+        _saves.Failed = null;
+        _saves.EditorLeft = false;
         _editingTaskId = null;
         _fieldEditing = new FieldEditing(task.Id, field.Id, TypedFields.Draft(field, task.Values));
         _focusEditorPending = true;
@@ -715,7 +778,7 @@ public partial class GanttChart : ComponentBase
 
     private void SetFieldDraft(string draft)
     {
-        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false };
+        if (_fieldEditing is not null) _fieldEditing = _fieldEditing with { Draft = draft, Invalid = false, Error = null };
     }
 
     /// <summary>Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged.</summary>
@@ -723,6 +786,7 @@ public partial class GanttChart : ComponentBase
     {
         var current = _fieldEditing;
         if (current is null) return true;
+        if (WaitsForSave()) return false;
         var task = TaskById.TryGetValue(current.TaskId, out var found) ? found : null;
         var field = ResolvedFields.FirstOrDefault(x => x.Id == current.FieldId);
         if (task is null || field is null)
@@ -739,11 +803,19 @@ public partial class GanttChart : ComponentBase
                 : Labels.EditInvalid?.Invoke(ResolveTaskLabel(task), field.Header));
             return false;
         }
+        var edit = new GanttFieldEdit(task.Id, field.Id, outcome.Value, outcome.Previous);
+        if (outcome.Changed)
+        {
+            var save = SaveFieldAsync(edit, ResolveTaskLabel(task), field.Header);
+            var waited = !save.IsCompleted;
+            if (!await save) return false;
+            if (waited && _saves.EditorLeft) refocus = false;
+        }
         _fieldEditing = null;
         if (outcome.Changed)
         {
             _fieldHistory = _fieldHistory.Record(new EditRecord(task.Id, field.Id, outcome.Value, outcome.Previous));
-            await OnFieldEdit.InvokeAsync(new GanttFieldEdit(task.Id, field.Id, outcome.Value, outcome.Previous));
+            await OnFieldEdit.InvokeAsync(edit);
             Announce(Labels.EditAnnouncement?.Invoke(ResolveTaskLabel(task), field.Header, outcome.Text));
         }
         if (refocus) _focusCellPending = true;
@@ -752,7 +824,7 @@ public partial class GanttChart : ComponentBase
 
     private void CancelFieldEdit()
     {
-        if (_fieldEditing is null) return;
+        if (_fieldEditing is null || WaitsForSave()) return; // a save under way cannot be called back
         _fieldEditing = null;
         _focusCellPending = true;
     }
@@ -766,8 +838,26 @@ public partial class GanttChart : ComponentBase
         else if (args.Key == "Escape") CancelFieldEdit();
     }
 
+    private async Task PutSelectBackAsync()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({System.Text.Json.JsonSerializer.Serialize(EditorId)});if(e)e.value={System.Text.Json.JsonSerializer.Serialize(_fieldEditing?.Draft ?? "")};}})()");
+        }
+        catch
+        {
+            // ignore prerender / interop failure
+        }
+    }
+
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
     {
+        if (WaitsForSave())
+        {
+            // A select has no read-only state, so a choice made during a save is put back.
+            await PutSelectBackAsync();
+            return;
+        }
         SetFieldDraft(e.Value?.ToString() ?? "");
         await CommitFieldEditAsync(true);
     }
@@ -1158,6 +1248,7 @@ public partial class GanttChart : ComponentBase
     /// <summary>Put an earlier field value back (or re-apply one), reported through <c>OnFieldEdit</c> like any edit: the consumer owns the data.</summary>
     private async Task StepFieldHistoryAsync(string action)
     {
+        if (WaitsForSave()) return;
         var step = action == "undo" ? _fieldHistory.UndoStep() : _fieldHistory.RedoStep();
         if (step.Record is not { } record) return;
         var task = TaskById.GetValueOrDefault(record.OwnerId);
@@ -1171,11 +1262,18 @@ public partial class GanttChart : ComponentBase
             Announce(Labels.FieldUndoSkipped?.Invoke(ResolveTaskLabel(task), field.Header));
             return;
         }
-        _fieldHistory = step.History;
-        if (task is null || field is null) return;
+        if (task is null || field is null)
+        {
+            _fieldHistory = step.History;
+            return;
+        }
         var restored = action == "undo" ? record.Previous : record.Value;
         var replaced = action == "undo" ? record.Value : record.Previous;
-        await OnFieldEdit.InvokeAsync(new GanttFieldEdit(task.Id, field.Id, restored, replaced));
+        var edit = new GanttFieldEdit(task.Id, field.Id, restored, replaced);
+        // A step whose save failed is still there to try again.
+        if (!await SaveFieldAsync(edit, ResolveTaskLabel(task), field.Header)) return;
+        _fieldHistory = step.History;
+        await OnFieldEdit.InvokeAsync(edit);
         var text = restored is null ? "" : Convert.ToString(restored, System.Globalization.CultureInfo.InvariantCulture) ?? "";
         Announce((action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(ResolveTaskLabel(task), field.Header, text));
         _focusCellPending = true;
@@ -1196,7 +1294,7 @@ public partial class GanttChart : ComponentBase
         var ctrlOrMeta = args.CtrlKey || args.MetaKey;
 
         var logical = GridMotion.LogicalKey(args.Key, Rtl);
-        if (OnFieldEdit.HasDelegate && !Readonly && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } historyAction)
+        if (CanEditFields && !Readonly && EditHistory.KeyAction(args.Key, args.CtrlKey, args.MetaKey, args.ShiftKey, args.AltKey) is { } historyAction)
         {
             await StepFieldHistoryAsync(historyAction);
             return;
@@ -1212,7 +1310,7 @@ public partial class GanttChart : ComponentBase
             }
         }
 
-        if (args.Key == "F2" && OnFieldEdit.HasDelegate)
+        if (args.Key == "F2" && CanEditFields)
         {
             // F2: edit the task's first editable field (the keyboard twin of clicking its value).
             var first = ResolvedFields.FirstOrDefault(IsFieldEditable);
@@ -1291,6 +1389,7 @@ public partial class GanttChart : ComponentBase
 
     protected override void OnParametersSet()
     {
+        _saves.KeepEditor(_fieldEditing is not null);
         // A new Tasks can remove the row the cursor named.
         _focusedRow = ActiveRow;
         _focusedCol = ActiveCol;
@@ -1347,6 +1446,11 @@ public partial class GanttChart : ComponentBase
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (await _saves.EditorLeftAfterRenderAsync(JS, EditorId))
+        {
+            await OnFieldEditorBlurAsync();
+            StateHasChanged();
+        }
         await MeasureArrowsAsync();
         if (_scrollToPending is { } scrollTo)
         {

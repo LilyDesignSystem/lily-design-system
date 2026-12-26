@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} righe su {total} corrispondono",
     "selectionAnnouncement": "{count} selezionate",
     "columnMoveAnnouncement": "{header} spostata alla posizione {position} di {count}",
+    "columnMoveHint": "Alt (Opzione su Mac) e freccia sinistra o destra spostano questa colonna",
+    "columnMoveBlocked": "{header} non può essere spostata oltre",
     "editCell": "Modifica {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} modificato in {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Modifica di {header} annullata",
     "undoAnnouncement": "{header} ripristinato a {text}",
     "redoAnnouncement": "{header} impostato di nuovo a {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Salvataggio di {header}",
+    "saveFailed": "Impossibile salvare {header}"
   },
   "kanban-board": {
     "cardCount": "Schede: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} modificato in {text}",
     "editInvalid": "{card}: il valore di {field} non è valido",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: salvataggio di {field}",
+    "saveFailed": "{card}: impossibile salvare {field}",
+    "savingTitle": "{title}: salvataggio del titolo",
+    "saveTitleFailed": "{title}: impossibile salvare il titolo",
     "fieldUndoAnnouncement": "{card}: {field} ripristinato a {text}",
     "fieldRedoAnnouncement": "{card}: {field} impostato di nuovo a {text}",
     "titleEditor": "Modifica titolo: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} modificato in {text}",
     "editInvalid": "{event}: il valore di {field} non è valido",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: salvataggio di {field}",
+    "saveFailed": "{event}: impossibile salvare {field}",
     "undoAnnouncement": "{event}: {field} ripristinato a {text}",
     "redoAnnouncement": "{event}: {field} impostato di nuovo a {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} modificato in {text}",
     "editInvalid": "{task}: il valore di {field} non è valido",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: salvataggio di {field}",
+    "saveFailed": "{task}: impossibile salvare {field}",
     "undoAnnouncement": "{task}: {field} ripristinato a {text}",
     "redoAnnouncement": "{task}: {field} impostato di nuovo a {text}"
   },

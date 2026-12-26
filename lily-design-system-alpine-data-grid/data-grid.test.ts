@@ -132,6 +132,38 @@ describe("filter", () => {
     });
 });
 
+describe("rows that could not be loaded", () => {
+    test("§8.156, §8.157 failed replaces every row and the empty text, in one alert", async () => {
+        for (const rows of [[], ROWS]) {
+            await mount({ rows, failed: "Not loaded" });
+            expect(document.querySelectorAll("tbody tr")).toHaveLength(1);
+            const alert = document.querySelector(".data-grid-failed [role='alert']");
+            expect(alert?.textContent).toBe("Not loaded");
+            expect(document.querySelector(".data-grid-empty")).toBeNull();
+            expect(document.querySelector("table")?.hasAttribute("data-failed")).toBe(true);
+            expect(document.querySelector("table")?.getAttribute("aria-rowcount")).toBe("1");
+            state().setFilter("ali");
+            await tick();
+            expect(document.querySelector(".data-grid-failed [role='alert']")).toBe(alert);
+            state().setFilter("");
+            state().failed = "";
+            await tick();
+            expect(document.querySelector("[role='alert']")).toBeNull();
+            expect(document.querySelector("table")?.hasAttribute("data-failed")).toBe(false);
+            expect(names()).toHaveLength(rows.length);
+        }
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        await mount({ failed: "Not loaded" });
+        const stops = () => document.querySelectorAll<HTMLElement>("table [tabindex='0']");
+        stops()[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        await tick();
+        expect(stops()).toHaveLength(1);
+        expect(stops()[0].closest("thead")).not.toBeNull();
+    });
+});
+
 describe("sort", () => {
     test("click cycles ascending, descending, off, with aria-sort and an announcement", async () => {
         await mount();

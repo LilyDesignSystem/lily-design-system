@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} lignes sur {total} correspondent",
     "selectionAnnouncement": "{count} sélectionnées",
     "columnMoveAnnouncement": "{header} déplacée à la position {position} sur {count}",
+    "columnMoveHint": "Alt (Option sur Mac) et la flèche gauche ou droite déplacent cette colonne",
+    "columnMoveBlocked": "{header} ne peut pas être déplacée plus loin",
     "editCell": "Modifier {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} modifié : {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Modification de {header} annulée",
     "undoAnnouncement": "{header} rétabli à {text}",
     "redoAnnouncement": "{header} de nouveau défini à {text}",
-    "editError": "{header} : {message}"
+    "editError": "{header} : {message}",
+    "savingEdit": "Enregistrement de {header}",
+    "saveFailed": "{header} n'a pas pu être enregistré"
   },
   "kanban-board": {
     "cardCount": "Cartes : {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card} : {field} modifié : {text}",
     "editInvalid": "{card} : la valeur de {field} n'est pas valide",
     "editRefused": "{card} : {field} : {message}",
+    "savingEdit": "{card} : enregistrement de {field}",
+    "saveFailed": "{card} : {field} n'a pas pu être enregistré",
+    "savingTitle": "{title} : enregistrement du titre",
+    "saveTitleFailed": "{title} : le titre n'a pas pu être enregistré",
     "fieldUndoAnnouncement": "{card} : {field} rétabli à {text}",
     "fieldRedoAnnouncement": "{card} : {field} de nouveau défini à {text}",
     "titleEditor": "Modifier le titre : {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event} : {field} modifié : {text}",
     "editInvalid": "{event} : la valeur de {field} n'est pas valide",
     "editRefused": "{event} : {field} : {message}",
+    "savingEdit": "{event} : enregistrement de {field}",
+    "saveFailed": "{event} : {field} n'a pas pu être enregistré",
     "undoAnnouncement": "{event} : {field} rétabli à {text}",
     "redoAnnouncement": "{event} : {field} de nouveau défini à {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task} : {field} modifié : {text}",
     "editInvalid": "{task} : la valeur de {field} n'est pas valide",
     "editRefused": "{task} : {field} : {message}",
+    "savingEdit": "{task} : enregistrement de {field}",
+    "saveFailed": "{task} : {field} n'a pas pu être enregistré",
     "undoAnnouncement": "{task} : {field} rétabli à {text}",
     "redoAnnouncement": "{task} : {field} de nouveau défini à {text}"
   },

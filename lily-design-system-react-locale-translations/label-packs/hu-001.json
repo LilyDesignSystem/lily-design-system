@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} sor egyezik a(z) {total} sorból",
     "selectionAnnouncement": "{count} kijelölve",
     "columnMoveAnnouncement": "{header} áthelyezve a(z) {position}. helyre ({count} közül)",
+    "columnMoveHint": "Az Alt (Macen Option) és a bal vagy jobb nyílbillentyű áthelyezi ezt az oszlopot",
+    "columnMoveBlocked": "{header} nem helyezhető tovább",
     "editCell": "{header} szerkesztése, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} módosítva erre: {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} szerkesztése megszakítva",
     "undoAnnouncement": "{header} visszaállítva erre: {text}",
     "redoAnnouncement": "{header} újra beállítva erre: {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} mentése",
+    "saveFailed": "{header} nem menthető"
   },
   "kanban-board": {
     "cardCount": "Kártyák: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} módosítva erre: {text}",
     "editInvalid": "{card}: a(z) {field} értéke érvénytelen",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} mentése",
+    "saveFailed": "{card}: {field} nem menthető",
+    "savingTitle": "{title}: a cím mentése",
+    "saveTitleFailed": "{title}: a cím nem menthető",
     "fieldUndoAnnouncement": "{card}: {field} visszaállítva erre: {text}",
     "fieldRedoAnnouncement": "{card}: {field} újra beállítva erre: {text}",
     "titleEditor": "Cím szerkesztése: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} módosítva erre: {text}",
     "editInvalid": "{event}: a(z) {field} értéke érvénytelen",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} mentése",
+    "saveFailed": "{event}: {field} nem menthető",
     "undoAnnouncement": "{event}: {field} visszaállítva erre: {text}",
     "redoAnnouncement": "{event}: {field} újra beállítva erre: {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} módosítva erre: {text}",
     "editInvalid": "{task}: a(z) {field} értéke érvénytelen",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} mentése",
+    "saveFailed": "{task}: {field} nem menthető",
     "undoAnnouncement": "{task}: {field} visszaállítva erre: {text}",
     "redoAnnouncement": "{task}: {field} újra beállítva erre: {text}"
   },

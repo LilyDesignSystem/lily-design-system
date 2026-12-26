@@ -320,7 +320,7 @@ describe("KanbanBoard — focus, tab stop and move edge cases", () => {
         expect(tabbableCells()[0].getAttribute("data-col")).toBe("1");
     });
 
-    test("§8.13 without labels.moveButton there is no unnamed button; the menu is named by the card and Escape refocuses the cell", async () => {
+    test("§8.13 without messages.moveButton there is no unnamed button; the menu is named by the card and Escape refocuses the cell", async () => {
         render(KanbanBoard, { props: { label: "Sprint board", columns: COLUMNS, cards: CARDS } });
         expect(document.querySelector(".kanban-board-move-button")).toBeNull();
         const cell = tabbableCells()[0] as HTMLElement;

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} ओळींपैकी {matches} जुळतात",
     "selectionAnnouncement": "{count} निवडल्या",
     "columnMoveAnnouncement": "{header} स्थान {position} / {count} वर हलवला",
+    "columnMoveHint": "Alt (Mac वर Option) आणि डावी किंवा उजवी बाण कळ हा स्तंभ हलवते",
+    "columnMoveBlocked": "{header} आणखी पुढे हलवता येत नाही",
     "editCell": "{header} संपादित करा, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} चे मूल्य {value} केले",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} चे संपादन रद्द केले",
     "undoAnnouncement": "{header} पुन्हा {text} केले",
     "redoAnnouncement": "{header} पुन्हा {text} वर सेट केले",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} जतन करत आहे",
+    "saveFailed": "{header} जतन करता आले नाही"
   },
   "kanban-board": {
     "cardCount": "कार्डे: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} चे मूल्य {text} केले",
     "editInvalid": "{card}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} जतन करत आहे",
+    "saveFailed": "{card}: {field} जतन करता आले नाही",
+    "savingTitle": "{title}: शीर्षक जतन करत आहे",
+    "saveTitleFailed": "{title}: शीर्षक जतन करता आले नाही",
     "fieldUndoAnnouncement": "{card}: {field} पुन्हा {text} केले",
     "fieldRedoAnnouncement": "{card}: {field} पुन्हा {text} वर सेट केले",
     "titleEditor": "शीर्षक संपादित करा: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} चे मूल्य {text} केले",
     "editInvalid": "{event}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} जतन करत आहे",
+    "saveFailed": "{event}: {field} जतन करता आले नाही",
     "undoAnnouncement": "{event}: {field} पुन्हा {text} केले",
     "redoAnnouncement": "{event}: {field} पुन्हा {text} वर सेट केले"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} चे मूल्य {text} केले",
     "editInvalid": "{task}: {field} चे मूल्य अवैध आहे",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} जतन करत आहे",
+    "saveFailed": "{task}: {field} जतन करता आले नाही",
     "undoAnnouncement": "{task}: {field} पुन्हा {text} केले",
     "redoAnnouncement": "{task}: {field} पुन्हा {text} वर सेट केले"
   },

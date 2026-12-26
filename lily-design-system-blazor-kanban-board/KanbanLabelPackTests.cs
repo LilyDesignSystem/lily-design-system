@@ -44,7 +44,7 @@ public class KanbanLabelPackTests
                 l.CollapseColumn!(Column, true), l.CollapseColumn!(Column, false), l.AddCard!(Column), l.EmptyColumn!(Column), l.MovePending!("C", "D"),
                 l.MoveFailed!("C", "D", new Exception("x")), l.CollapseLane!(Lane, true), l.CollapseLane!(Lane, false), l.LaneCount!(Lane, 2),
                 l.MoveManyAnnouncement!(2, "D"), l.UndoAnnouncement!("C", "D"), l.UndoManyAnnouncement!(2), l.ColumnMoveAnnouncement!("D", 1, 2),
-                l.ExportAnnouncement!(DataGridExportFormat.Tsv, 2, "f"), l.EditAnnouncement!("C", "F", "T"), l.EditInvalid!("C", "F"), l.EditRefused!("C", "F", "M"),
+                l.ExportAnnouncement!(DataGridExportFormat.Tsv, 2, "f"), l.EditAnnouncement!("C", "F", "T"), l.EditInvalid!("C", "F"), l.EditRefused!("C", "F", "M"), l.SavingEdit!("C", "F"), l.SaveFailed!("C", "F"), l.SavingTitle!("C"), l.SaveTitleFailed!("C"),
                 l.FieldUndoAnnouncement!("C", "F", "T"), l.FieldRedoAnnouncement!("C", "F", "T"), l.SearchAnnouncement!(1, 2), l.CopyAnnouncement!(2),
             };
             foreach (var o in outputs)

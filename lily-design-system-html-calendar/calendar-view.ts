@@ -44,13 +44,16 @@ import {
 import { civilDateToDate } from "./cell-types.js";
 import { highlightSegments, matchesSearch } from "./search-text.js";
 import { isRtl, logicalKey } from "./direction.js";
+import { warnMissingProp } from "./dev-warning.js";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history.js";
 import {
@@ -186,6 +189,10 @@ export type CalendarViewLabels = {
     editInvalid?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (event title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (eventTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `onFieldEdit` returns a promise, and again when something is tried that has to wait for it: (event title, field header). */
+    savingEdit?: (eventTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (event title, field header). */
+    saveFailed?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (event title, field header, the restored text). */
     undoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (event title, field header, the text). */
@@ -243,7 +250,7 @@ export type CalendarViewProps = {
     onDayClick?: (isoDate: string) => void;
     onEventClick?: (calendarEvent: CalendarEvent) => void;
     eventFields?: CalendarEventField[];
-    onFieldEdit?: (edit: CalendarFieldEdit) => void;
+    onFieldEdit?: (edit: CalendarFieldEdit) => unknown;
     editableFields?: boolean;
     exportFilename?: string;
     exportScope?: "period" | "all";
@@ -338,6 +345,10 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
 
 const VIEWS: CalendarViewMode[] = ["day", "week", "four-week", "month", "agenda"];
 
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { eventId: string; fieldId: string; error?: string };
+type Editor = HTMLInputElement | HTMLSelectElement;
+
 /** Custom-element class implementing `<calendar-view>`. */
 export class CalendarView extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -392,13 +403,24 @@ export class CalendarView extends HTMLElement {
     #draggingEventId: string | null = null;
     #eventFields: CalendarEventField[] | undefined;
     #resolvedFields: { locale: string | undefined; fields: ResolvedField[] } | null = null;
-    #onFieldEdit: ((edit: CalendarFieldEdit) => void) | undefined;
+    #onFieldEdit: ((edit: CalendarFieldEdit) => unknown) | undefined;
     #editableFields = false;
     #exportFilename = "calendar";
     #exportScope: "period" | "all" = "period";
     #onExport: ((file: CalendarExport) => boolean | void) | undefined;
+    /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
+    #saving: SaveAt | null = null;
+    #saveError: SaveAt | null = null;
+    /** Set while a redraw replaces the content: Chromium sends a blur when the open editor goes, and it must not commit. */
+    #replacing = false;
     /** The field being edited, if any: the draft is the editor's text, kept current by the editor's own events (no re-render per keystroke). */
-    #editing: { eventId: string; fieldId: string; draft: Draft; invalid?: boolean } | null = null;
+    #editing: {
+        eventId: string;
+        fieldId: string;
+        draft: Draft;
+        invalid?: boolean;
+        error?: string;
+    } | null = null;
     #filter?: (event: CalendarEvent) => boolean;
     #eventCompare?: (a: CalendarEvent, b: CalendarEvent) => number;
     #searchText?: (event: CalendarEvent) => string;
@@ -701,10 +723,10 @@ export class CalendarView extends HTMLElement {
     }
 
     /** Called with each accepted field edit; the consumer updates `events`. Setting it turns field editing on. The `fieldedit` event reports the same edit. */
-    get onFieldEdit(): ((edit: CalendarFieldEdit) => void) | undefined {
+    get onFieldEdit(): ((edit: CalendarFieldEdit) => unknown) | undefined {
         return this.#onFieldEdit;
     }
-    set onFieldEdit(fn: ((edit: CalendarFieldEdit) => void) | undefined) {
+    set onFieldEdit(fn: ((edit: CalendarFieldEdit) => unknown) | undefined) {
         this.#onFieldEdit = fn;
         this.#render();
     }
@@ -1095,8 +1117,158 @@ export class CalendarView extends HTMLElement {
             ?.focus({ preventScroll: true });
     }
 
+    #isAt(at: SaveAt | null, eventId: string, fieldId: string): boolean {
+        return at?.eventId === eventId && at.fieldId === fieldId;
+    }
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    #waitsForSave(): boolean {
+        const at = this.#saving;
+        if (!at) return false;
+        const calendarEvent = this.#events.find((e) => e.id === at.eventId);
+        const f = this.#resolved().find((x) => x.id === at.fieldId);
+        if (calendarEvent && f)
+            this.#announceNow(this.#labels.savingEdit?.(this.#eventTitle(calendarEvent), f.header));
+        return true;
+    }
+
+    /** Says that a save is under way, on the open editor itself: drawing it again would make a screen reader read it out anew. */
+    #showSaving(message: string | undefined): void {
+        // Cleared first, so the same failure twice is announced twice.
+        this.#statusMessage = message ?? "";
+        const status = this.querySelector(".calendar-view-status");
+        if (status) status.textContent = this.#statusMessage;
+        const at = this.#saving!;
+        const editor = this.querySelector<Editor>(".calendar-view-field-editor");
+        if (!editor || !this.#isAt(this.#editing, at.eventId, at.fieldId)) return this.#render();
+        (editor.closest("[data-field]") ?? editor).setAttribute("aria-busy", "true");
+        this.#lock(editor);
+    }
+
+    #lock(editor: Editor): void {
+        if (editor instanceof HTMLInputElement) editor.readOnly = true;
+        else editor.setAttribute("aria-disabled", "true"); // a select has no read-only state
+    }
+
+    /**
+     * Puts on an editor what is known about its value: that it is invalid, why its save failed, and that a save is under way. The
+     * function returned takes the message away: called when the person changes the value.
+     */
+    #dressEditor(
+        editor: Editor,
+        state: { invalid?: boolean; error?: string },
+        errorId: string,
+        errorClass: string,
+    ): () => void {
+        if (this.#saving) this.#lock(editor);
+        if (state.invalid) editor.setAttribute("aria-invalid", "true");
+        const error = state.error ? this.#errorNode(state.error, errorId, errorClass) : null;
+        if (error) {
+            editor.setAttribute("aria-describedby", errorId);
+            editor.after(error);
+        }
+        return () => {
+            state.invalid = false;
+            state.error = undefined;
+            editor.removeAttribute("aria-invalid");
+            editor.removeAttribute("aria-describedby");
+            error?.remove();
+        };
+    }
+
+    #errorNode(text: string, id: string, className: string): HTMLElement {
+        const error = document.createElement("span");
+        error.className = className;
+        error.id = id;
+        error.textContent = text;
+        return error;
+    }
+
+    /**
+     * Reports an edit through `onFieldEdit` and the `fieldedit` event. `saved` runs once the edit is certain, and returns what to
+     * announce; `after` follows it, unless the person has left the editor while the save ran.
+     */
+    #report(
+        calendarEvent: CalendarEvent,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => string | undefined,
+        after?: () => void,
+    ): void {
+        const at = { eventId: calendarEvent.id, fieldId: f.id };
+        const edit: CalendarFieldEdit = { ...at, value, previous };
+        this.#saveError = null;
+        const save = (): unknown => {
+            const result = this.#onFieldEdit?.(edit);
+            this.dispatchEvent(
+                new CustomEvent<CalendarFieldEdit>("fieldedit", {
+                    detail: edit,
+                    bubbles: true,
+                    composed: true,
+                }),
+            );
+            return result;
+        };
+        const certain = handOverEdit(save, {
+            busy: (on) => (this.#saving = on ? at : null),
+            waiting: () =>
+                this.#showSaving(
+                    this.#labels.savingEdit?.(this.#eventTitle(calendarEvent), f.header),
+                ),
+            settle: (finish) => this.#settle(finish, after),
+            saved: () => {
+                const message = saved();
+                this.#render();
+                // After the redraw: a new live region that arrives with its words is not read out.
+                this.#announceNow(message);
+            },
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    this.#labels.saveFailed?.(this.#eventTitle(calendarEvent), f.header),
+                );
+                if (this.#editing && this.#isAt(this.#editing, at.eventId, at.fieldId))
+                    this.#editing = { ...this.#editing, error: text, invalid: true };
+                else this.#saveError = { ...at, error: text };
+                this.#render();
+                this.#announceNow(
+                    text === reason
+                        ? (this.#labels.editRefused?.(
+                              this.#eventTitle(calendarEvent),
+                              f.header,
+                              text,
+                          ) ?? text)
+                        : text,
+                );
+                if (this.isConnected)
+                    warnMissingProp(
+                        "CalendarView",
+                        "labels.saveFailed",
+                        text,
+                        "A save failed and nothing says so.",
+                    );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: `after` only if the person is still in the editor. */
+    #settle(finish: () => void, after?: () => void): void {
+        const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+        const inEditor = this.contains(active) && !!active?.matches(".calendar-view-field-editor");
+        finish();
+        if (inEditor && !this.#editing) after?.();
+    }
+
+    /** Leaving an editor commits it. */
+    #onEditorBlur(): void {
+        if (!this.#replacing) this.#commitFieldEdit();
+    }
+
     #startFieldEdit(calendarEvent: CalendarEvent, f: ResolvedField): void {
-        if (!this.#isFieldEditable(f)) return;
+        if (!this.#isFieldEditable(f) || this.#waitsForSave()) return;
+        this.#saveError = null;
         this.#editing = {
             eventId: calendarEvent.id,
             fieldId: f.id,
@@ -1115,17 +1287,24 @@ export class CalendarView extends HTMLElement {
             editor.select();
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    #commitFieldEdit(refocus = true): boolean {
+    /** Accept the edit and go back to the field's button. */
+    #commitAndFocus(): void {
+        if (!this.#editing) return;
+        const { eventId, fieldId } = this.#editing;
+        this.#commitFieldEdit(() => this.#focusFieldButton(eventId, fieldId));
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    #commitFieldEdit(after?: () => void): void {
         const current = this.#editing;
-        if (!current) return true;
+        if (!current || this.#waitsForSave()) return;
         const { eventId, fieldId, draft } = current;
         const calendarEvent = this.#events.find((e) => e.id === eventId);
         const f = this.#resolved().find((x) => x.id === fieldId);
         if (!calendarEvent || !f) {
             this.#editing = null;
             this.#render();
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, calendarEvent.values, draft);
         if (outcome.invalid) {
@@ -1144,44 +1323,40 @@ export class CalendarView extends HTMLElement {
             this.querySelector<HTMLElement>(".calendar-view-field-editor")?.focus({
                 preventScroll: true,
             });
-            return false;
+            return;
         }
-        this.#editing = null;
-        if (outcome.changed) {
-            this.#history = recordEdit(this.#history, {
-                ownerId: eventId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            const edit: CalendarFieldEdit = {
-                eventId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            };
-            this.#onFieldEdit?.(edit);
-            this.dispatchEvent(
-                new CustomEvent<CalendarFieldEdit>("fieldedit", {
-                    detail: edit,
-                    bubbles: true,
-                    composed: true,
-                }),
-            );
-            this.#statusMessage =
-                this.#labels.editAnnouncement?.(
+        if (!outcome.changed) {
+            this.#editing = null;
+            this.#render();
+            return after?.();
+        }
+        const { value, previous, text } = outcome;
+        this.#report(
+            calendarEvent,
+            f,
+            value,
+            previous,
+            () => {
+                this.#editing = null;
+                this.#history = recordEdit(this.#history, {
+                    ownerId: eventId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                return this.#labels.editAnnouncement?.(
                     this.#eventTitle(calendarEvent),
                     f.header,
-                    outcome.text,
-                ) ?? this.#statusMessage;
-        }
-        this.#render();
-        if (refocus) this.#focusFieldButton(eventId, fieldId);
-        return true;
+                    text,
+                );
+            },
+            after,
+        );
     }
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     #stepHistory(direction: "undo" | "redo"): void {
+        if (this.#waitsForSave()) return;
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? this.#history.undo : this.#history.redo;
@@ -1198,8 +1373,8 @@ export class CalendarView extends HTMLElement {
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.#history, now) : redoEdit(this.#history, now);
-        this.#history = step.history;
         if (step.skipped) {
+            this.#history = step.history;
             if (calendarEvent && f)
                 this.#announceNow(
                     this.#labels.undoSkipped?.(this.#eventTitle(calendarEvent), f.header),
@@ -1207,34 +1382,22 @@ export class CalendarView extends HTMLElement {
             return;
         }
         if (!step.record || !calendarEvent || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        const edit: CalendarFieldEdit = {
-            eventId: ownerId,
-            fieldId,
-            value: restored,
-            previous: replaced,
-        };
-        this.#onFieldEdit?.(edit);
-        this.dispatchEvent(
-            new CustomEvent<CalendarFieldEdit>("fieldedit", {
-                detail: edit,
-                bubbles: true,
-                composed: true,
-            }),
-        );
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(calendarEvent.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        this.#announceNow(
-            (direction === "undo"
-                ? this.#labels.undoAnnouncement
-                : this.#labels.redoAnnouncement)?.(this.#eventTitle(calendarEvent), f.header, text),
-        );
+        this.#report(calendarEvent, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            this.#history = step.history;
+            return (
+                direction === "undo" ? this.#labels.undoAnnouncement : this.#labels.redoAnnouncement
+            )?.(this.#eventTitle(calendarEvent), f.header, text);
+        });
     }
 
     /** Undo / redo from anywhere in the calendar except inside a field editor (which keeps the browser's own undo). */
@@ -1254,7 +1417,8 @@ export class CalendarView extends HTMLElement {
 
     #cancelFieldEdit(): void {
         const current = this.#editing;
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || this.#waitsForSave()) return;
         this.#editing = null;
         this.#render();
         this.#focusFieldButton(current.eventId, current.fieldId);
@@ -1267,7 +1431,7 @@ export class CalendarView extends HTMLElement {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            this.#commitFieldEdit();
+            this.#commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             this.#cancelFieldEdit();
@@ -1282,13 +1446,13 @@ export class CalendarView extends HTMLElement {
             );
             if (calendarEvent && next) {
                 event.preventDefault();
-                if (this.#commitFieldEdit(false))
-                    this.#startFieldEdit(
-                        this.#events.find((e) => e.id === calendarEvent.id) ?? calendarEvent,
-                        next,
-                    );
+                this.#commitFieldEdit(() => {
+                    // Looked up again, so the next field starts from what the save left.
+                    const now = this.#events.find((e) => e.id === current.eventId);
+                    if (now) this.#startFieldEdit(now, next);
+                });
             } else {
-                this.#commitFieldEdit(false);
+                this.#commitFieldEdit();
             }
         }
     }
@@ -1297,6 +1461,7 @@ export class CalendarView extends HTMLElement {
     #fieldNode(calendarEvent: CalendarEvent, f: ResolvedField): HTMLElement | null {
         const text = fieldText(f, calendarEvent.values);
         const editable = this.#isFieldEditable(f);
+        const errorId = `calendar-view-fe-${calendarEvent.id}-${f.id}`;
         const nameId = `calendar-view-fn-${calendarEvent.id}-${f.id}`;
         const valueId = `calendar-view-fv-${calendarEvent.id}-${f.id}`;
         const editing = this.#editing;
@@ -1306,6 +1471,8 @@ export class CalendarView extends HTMLElement {
         const span = document.createElement("span");
         span.className = "calendar-view-event-field";
         span.setAttribute("data-field", f.id);
+        if (this.#isAt(this.#saving, calendarEvent.id, f.id))
+            span.setAttribute("aria-busy", "true");
         const name = document.createElement("span");
         name.className = "calendar-view-event-field-name";
         name.id = nameId;
@@ -1319,7 +1486,6 @@ export class CalendarView extends HTMLElement {
                 const select = document.createElement("select");
                 select.className = "calendar-view-field-editor";
                 select.setAttribute("aria-label", f.editLabel ?? f.header);
-                if (editing.invalid) select.setAttribute("aria-invalid", "true");
                 const blank = document.createElement("option");
                 blank.value = "";
                 select.appendChild(blank);
@@ -1333,16 +1499,27 @@ export class CalendarView extends HTMLElement {
                 select.value = String(editing.draft ?? "");
                 select.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
                 select.addEventListener("change", () => {
+                    // A select has no read-only state, so a choice made during a save is put back.
+                    if (this.#waitsForSave()) {
+                        select.value = String(editing.draft ?? "");
+                        return;
+                    }
+                    answered();
                     editing.draft = select.value;
-                    this.#commitFieldEdit();
+                    this.#commitAndFocus();
                 });
-                select.addEventListener("blur", () => this.#commitFieldEdit(false));
+                select.addEventListener("blur", () => this.#onEditorBlur());
                 span.appendChild(select);
+                const answered = this.#dressEditor(
+                    select,
+                    editing,
+                    errorId,
+                    "calendar-view-field-error",
+                );
             } else {
                 const input = document.createElement("input");
                 input.className = "calendar-view-field-editor";
                 input.setAttribute("aria-label", f.editLabel ?? f.header);
-                if (editing.invalid) input.setAttribute("aria-invalid", "true");
                 input.type =
                     kind === "number"
                         ? "number"
@@ -1354,13 +1531,18 @@ export class CalendarView extends HTMLElement {
                 if (kind === "number") input.setAttribute("inputmode", "decimal");
                 input.value = String(editing.draft ?? "");
                 input.addEventListener("input", () => {
+                    answered();
                     editing.draft = input.value;
-                    editing.invalid = false;
-                    input.removeAttribute("aria-invalid");
                 });
                 input.addEventListener("keydown", (e) => this.#onEditorKeydown(e));
-                input.addEventListener("blur", () => this.#commitFieldEdit(false));
+                input.addEventListener("blur", () => this.#onEditorBlur());
                 span.appendChild(input);
+                const answered = this.#dressEditor(
+                    input,
+                    editing,
+                    errorId,
+                    "calendar-view-field-error",
+                );
             }
             return span;
         }
@@ -1380,6 +1562,9 @@ export class CalendarView extends HTMLElement {
             value.textContent = text;
             span.appendChild(value);
         }
+        const failed =
+            this.#isAt(this.#saveError, calendarEvent.id, f.id) && this.#saveError?.error;
+        if (failed) span.append(this.#errorNode(failed, errorId, "calendar-view-field-error"));
         return span;
     }
 
@@ -1754,6 +1939,32 @@ export class CalendarView extends HTMLElement {
         return button;
     }
 
+    /**
+     * A redraw replaces the content, which would send focus to the page. Note the agenda control that has it (an open editor, with its
+     * caret, or a button of an event); the function returned gives focus to its replacement.
+     */
+    #keepFocus(): () => void {
+        const active = (this.getRootNode() as Document | ShadowRoot).activeElement;
+        const key = this.contains(active) && active?.closest<HTMLElement>("[data-event-key]");
+        if (!key || !(active instanceof HTMLElement)) return () => {};
+        const alike = (item: Element | undefined) =>
+            Array.from(item?.getElementsByClassName(active.classList[0] ?? "") ?? []);
+        const field = active.closest<HTMLElement>("[data-field]")?.dataset.field;
+        const caret = active instanceof HTMLInputElement ? active.selectionStart : null;
+        return () => {
+            const item = Array.from(this.querySelectorAll<HTMLElement>("[data-event-key]")).find(
+                (el) => el.dataset.eventKey === key.dataset.eventKey,
+            );
+            const target = alike(item).find(
+                (el) => el.closest<HTMLElement>("[data-field]")?.dataset.field === field,
+            );
+            if (!(target instanceof HTMLElement)) return;
+            target.focus({ preventScroll: true });
+            if (caret !== null && target instanceof HTMLInputElement)
+                target.setSelectionRange(caret, caret);
+        };
+    }
+
     #render(): void {
         if (!this.isConnected) return;
 
@@ -2017,7 +2228,11 @@ export class CalendarView extends HTMLElement {
             agendaStatus.setAttribute("aria-live", "polite");
             agendaStatus.textContent = this.#statusMessage;
             root.appendChild(agendaStatus);
+            const restoreFocus = this.#keepFocus();
+            this.#replacing = true;
             this.replaceChildren(root);
+            this.#replacing = false;
+            restoreFocus();
             return;
         }
 

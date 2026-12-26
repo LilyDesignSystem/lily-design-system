@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a save that can fail. `onFieldEdit` may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1b).
+- **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
+- **Fixed:** in Chromium, new events arriving while someone was typing saved the half-typed value and closed the editor; in every browser the editor lost focus. The editor keeps its draft, its focus and its caret (P89-T1b).
+- **Fixed:** the words that say an edit was made arrived inside a new live region, which many screen readers do not read out. They are now put into it once it is there (P89-T1b).
+
 ## 0.7.3 — 2026-12-25
 
 - **Fixed:** Excel exports preserve dates outside 1900–9999 as ISO text and keep whole Unicode characters when shortening worksheet names.

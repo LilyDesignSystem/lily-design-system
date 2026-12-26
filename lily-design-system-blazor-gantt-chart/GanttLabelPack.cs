@@ -49,6 +49,8 @@ public static class GanttLabelPack
             EditAnnouncement = pack.Fn<string, string, string>(H, "editAnnouncement", (t, f, x) => new[] { ("task", (object?)t), ("field", f), ("text", x) }),
             EditInvalid = pack.Fn<string, string>(H, "editInvalid", (t, f) => new[] { ("task", (object?)t), ("field", f) }),
             EditRefused = pack.Fn<string, string, string>(H, "editRefused", (t, f, m) => new[] { ("task", (object?)t), ("field", f), ("message", m) }),
+            SavingEdit = pack.Fn<string, string>(H, "savingEdit", (o, f) => new[] { ("task", (object?)o), ("field", f) }),
+            SaveFailed = pack.Fn<string, string>(H, "saveFailed", (o, f) => new[] { ("task", (object?)o), ("field", f) }),
             // The Blazor Gantt names these FieldUndoAnnouncement / FieldRedoAnnouncement; the pack, like Svelte, undoAnnouncement / redoAnnouncement.
             FieldUndoAnnouncement = pack.Fn<string, string, string>(H, "undoAnnouncement", (t, f, x) => new[] { ("task", (object?)t), ("field", f), ("text", x) }),
             FieldRedoAnnouncement = pack.Fn<string, string, string>(H, "redoAnnouncement", (t, f, x) => new[] { ("task", (object?)t), ("field", f), ("text", x) }),

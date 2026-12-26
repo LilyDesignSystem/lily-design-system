@@ -181,6 +181,8 @@
                        typed word (case, diacritics and word order ignored), marks the match in the label, and announces the count
                        (`labels.searchAnnouncement`, tokens {matched}, {total}). `search` (macro param) is its start value.
                        labels.editRefused — template, tokens {task}, {field}, {message} (a field's `validate` refused the value);
+                       labels.savingEdit / labels.saveFailed — tokens {task}, {field}: said while `onFieldEdit`'s promise is awaited,
+                       and shown by the field and said when it rejects with no text of its own;
                        labels.fieldUndoAnnouncement / fieldRedoAnnouncement — tokens {task}, {field}, {value}; labels.copy — plain
                        string: a button that puts the export on the clipboard; labels.copyAnnouncement — token {count};
                        labels.copyFailed — plain string. Client option onCopy({ text, rowCount }) (return false to take over).
@@ -476,7 +478,7 @@
   {%- if labels.exportExcel -%}{%- set exportHtml = exportHtml ~ '<button type="button" class="gantt-chart-export-button" data-gantt-export-format="xlsx"' ~ ('' if tasks | length else ' disabled') ~ '>' ~ (labels.exportExcel | e) ~ '</button>' -%}{%- endif -%}
   {%- set exportHtml = exportHtml ~ '</div>' -%}
 {%- endif -%}
-{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, exportFilename: opts.exportFilename | default("gantt-chart"), exportScope: opts.exportScope | default("all"), tasks: tasks, labels: { pluralCategories: labels.pluralCategories, exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement } } | dump) -%}
+{%- set configJson = ({ fields: fieldDefs, locale: opts.locale, editableFields: opts.editableFields, exportFilename: opts.exportFilename | default("gantt-chart"), exportScope: opts.exportScope | default("all"), tasks: tasks, labels: { pluralCategories: labels.pluralCategories, exportHeaders: labels.exportHeaders, exportAnnouncement: labels.exportAnnouncement, editAnnouncement: labels.editAnnouncement, editInvalid: labels.editInvalid, editRefused: labels.editRefused, savingEdit: labels.savingEdit, saveFailed: labels.saveFailed, fieldUndoAnnouncement: labels.fieldUndoAnnouncement, fieldRedoAnnouncement: labels.fieldRedoAnnouncement, copyAnnouncement: labels.copyAnnouncement, copyFailed: labels.copyFailed, searchAnnouncement: labels.searchAnnouncement } } | dump) -%}
 <div
   class="gantt-chart{% if opts.classes %} {{ opts.classes }}{% endif %}"
   data-lily-gantt-chart-root

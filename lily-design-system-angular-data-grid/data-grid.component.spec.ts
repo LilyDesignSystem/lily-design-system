@@ -4,6 +4,7 @@ import { fireEvent as domFireEvent, screen, within } from "@testing-library/dom"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { DataGrid, type DataGridColumn, type DataGridLabels } from "./data-grid.component";
+import { resetDevWarnings } from "./dev-warning";
 
 /** The consumer templates the grid takes (an Angular grid cannot take render functions). */
 @Component({
@@ -13,6 +14,7 @@ import { DataGrid, type DataGridColumn, type DataGridLabels } from "./data-grid.
     <ng-template #widget let-ctx><span><a class="w-link" [href]="'#' + ctx.formatted">{{ ctx.formatted }}</a><input class="w-input" [value]="ctx.formatted" /></span></ng-template>
     <ng-template #headerCell let-column><span class="h-icon">★ {{ column.header }}</span></ng-template>
     <ng-template #empty><span class="e-text">Nobody here</span></ng-template>
+    <ng-template #failed><span class="x-text">Not loaded</span></ng-template>
     <ng-template #footer let-ctx><tr class="f-row"><td>{{ ctx.rows.length }} rows</td></tr></ng-template>
     <ng-template #totalFooter let-ctx><tr class="f-row"><td class="f-page">{{ ctx.rows.length }}</td><td class="f-all">{{ ctx.allRows.length }}</td><td class="f-sum">{{ ctx.aggregate("amount", "sum") }}</td></tr></ng-template>
     <ng-template #personEditor let-ctx><button type="button" data-capture (click)="capture(ctx)">save</button><button type="button" data-pick (click)="ctx.commit({ id: 'b', name: 'Bo' })">pick</button></ng-template>
@@ -23,6 +25,7 @@ class Templates {
     readonly widget = viewChild.required<TemplateRef<unknown>>("widget");
     readonly headerCell = viewChild.required<TemplateRef<unknown>>("headerCell");
     readonly empty = viewChild.required<TemplateRef<unknown>>("empty");
+    readonly failed = viewChild.required<TemplateRef<unknown>>("failed");
     readonly footer = viewChild.required<TemplateRef<unknown>>("footer");
     readonly totalFooter = viewChild.required<TemplateRef<unknown>>("totalFooter");
     capture = (_ctx: unknown) => {};
@@ -962,6 +965,59 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         expect(bodyRows()).toHaveLength(0);
     });
 
+    test("§8.156 `failed` replaces every row and `empty`, in one alert", () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: ROWS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        expect(cell.querySelector('[role="alert"] .x-text')?.textContent).toBe("Not loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, and a paged grid counts only its header row", () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: [], pageSize: 1, labels: LABELS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        expect(document.querySelector(".data-grid-empty")).toBeNull();
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        render(DataGrid, {
+            props: {
+                ...{ label: "Users", columns: COLUMNS, rows: ROWS },
+                empty: tpl().empty(),
+                failed: tpl().failed(),
+            },
+        });
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
+    test("§8.156 the rows come back when `failed` is taken away", async () => {
+        const props = { label: "Users", columns: COLUMNS, rows: ROWS };
+        const { rerender } = render(DataGrid, { props: { ...props, failed: tpl().failed() } });
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        await rerender({ ...props, failed: undefined });
+        expect(document.querySelector(".data-grid-failed")).toBeNull();
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
+        expect(bodyRows()).toHaveLength(2);
+    });
+
     test("§8.32 a footer snippet renders in a tfoot, and busy sets aria-busy", () => {
         render(DataGrid, {
             props: {
@@ -1095,6 +1151,58 @@ describe("DataGrid — column reordering (§8.40–§8.45)", () => {
         await fireEvent.focusIn(header("C"));
         await fireEvent.keyDown(header("C"), { key: "ArrowLeft", altKey: true });
         expect(headers()).toEqual(["A", "B", "C"]);
+    });
+
+    test("§8.174 a movable header says which keys move it, in words that are not on screen", async () => {
+        const words = {
+            ...labels,
+            columnMoveHint: "Alt and an arrow key",
+            rollupDescription: () => "A sum",
+        };
+        const columns: DataGridColumn[] = [
+            cols[0],
+            { ...cols[1], type: "rollup", aggregate: "sum" },
+            cols[2],
+        ];
+        const heads = () => Array.from(document.querySelectorAll<HTMLElement>("thead th"));
+        const described = (th: HTMLElement) =>
+            (th.getAttribute("aria-describedby") ?? "")
+                .split(" ")
+                .filter(Boolean)
+                .map((id) => document.getElementById(id)!.textContent!.trim());
+        render(DataGrid, { props: { label: "G", columns, rows: rows3, labels: words } });
+        expect(heads().map(described)).toEqual([
+            ["Alt and an arrow key"],
+            ["A sum", "Alt and an arrow key"],
+            [],
+        ]);
+        expect(document.getElementById(heads()[0].getAttribute("aria-describedby")!)!.hidden).toBe(
+            true,
+        );
+        // The keys do nothing in a plain table, or with one column, so neither says they do.
+        document.body.replaceChildren();
+        render(DataGrid, {
+            props: { label: "G", columns, rows: rows3, labels: words, mode: "table" },
+        });
+        expect(heads().map(described)).toEqual([[], ["A sum"], []]);
+        document.body.replaceChildren();
+        render(DataGrid, { props: { label: "G", columns: [cols[0]], rows: rows3, labels: words } });
+        expect(heads().map(described)).toEqual([[]]);
+    });
+
+    test("§8.175 Alt+Arrow at either end says that the column cannot move further", async () => {
+        const words = { ...labels, columnMoveBlocked: (h: string) => `${h} is at the end` };
+        const status = () => document.querySelector("[aria-live]")!.textContent!.trim();
+        render(DataGrid, { props: { label: "G", columns: cols, rows: rows3, labels: words } });
+        await fireEvent.focusIn(header("A"));
+        await fireEvent.keyDown(header("A"), { key: "ArrowLeft", altKey: true });
+        expect(status()).toBe("A is at the end");
+        expect(headers()).toEqual(["A", "B", "C"]);
+        for (const says of ["A is column 2 of 3", "A is column 3 of 3", "A is at the end"]) {
+            await fireEvent.keyDown(header("A"), { key: "ArrowRight", altKey: true });
+            expect(status()).toBe(says);
+        }
+        expect(header("A").getAttribute("tabindex")).toBe("0");
     });
 
     test("column drag cancellation leaves the next unrelated drop alone", async () => {
@@ -4704,5 +4812,194 @@ describe("P100: what a saved view, a filter and live data may do to the rows", (
         setup({ holdOrder: true });
         await fireEvent.click(screen.getByRole("button", { name: "Wait" }));
         expect(names()).toEqual(["Cy", "Bo", "Ann"]);
+    });
+});
+
+describe("DataGrid — a save that can fail (§8.170–§8.173, tasks.md P89-T1)", () => {
+    const COLS: DataGridColumn[] = [
+        { id: "name", header: "Name", editable: true },
+        { id: "dose", header: "Dose", editable: true, editor: "number" },
+        {
+            id: "route",
+            header: "Route",
+            type: "radio",
+            editable: true,
+            options: [
+                { id: "oral", label: "Oral" },
+                { id: "iv", label: "IV" },
+            ],
+        },
+    ];
+    const SAVE: DataGridLabels = {
+        editAnnouncement: (h, v) => `${h} is now ${v}`,
+        editError: (h, m) => `${h}: ${m}`,
+        savingEdit: (h) => `Saving ${h}`,
+        saveFailed: (h) => `${h} was not saved`,
+        undoAnnouncement: (h, v) => `${h} back to ${v}`,
+    };
+    const cell = (col: number) =>
+        document.querySelector<HTMLElement>(`.data-table-body [data-row="0"][data-col="${col}"]`)!;
+    const status = () => document.querySelector(".data-grid-status")!.textContent;
+    const editor = () => document.querySelector<HTMLInputElement>(".data-grid-cell-editor");
+
+    /** A grid whose saves wait for `answer`, and whose rows change only when one succeeds, as a server's would. */
+    function mount(labels: DataGridLabels = SAVE) {
+        const pending: { resolve: () => void; reject: (reason?: unknown) => void }[] = [];
+        let rows = [{ name: "Ann", dose: 5, route: "oral" }];
+        const onCellEdit = vi.fn((edit: { columnId: string; value: unknown }) =>
+            new Promise<void>((resolve, reject) => pending.push({ resolve, reject })).then(() => {
+                rows = [{ ...rows[0], [edit.columnId]: edit.value }];
+                return view.rerender({ rows });
+            }),
+        );
+        const view = render(DataGrid, {
+            props: {
+                label: "G",
+                columns: COLS,
+                rows,
+                cellEditHandler: onCellEdit,
+                labels,
+                warnMissingLabels: false,
+            },
+        });
+        const answer = async (how: "resolve" | "reject", reason?: unknown) => {
+            pending.shift()![how](reason);
+            await new Promise((resolve) => setTimeout(resolve));
+            await nextTick();
+        };
+        return { onCellEdit, answer, view };
+    }
+    async function type(col: number, value: string) {
+        await fireEvent.keyDown(cell(col), { key: "F2" });
+        await fireEvent.input(editor()!, { target: { value } });
+        await fireEvent.keyDown(editor()!, { key: "Enter" });
+    }
+
+    test("§8.170 the cell is busy and its editor open until the save settles; then it closes, and can be undone", async () => {
+        const { onCellEdit, answer } = mount();
+        await type(0, "Bea");
+        expect(cell(0).getAttribute("aria-busy")).toBe("true");
+        expect(editor()!.value).toBe("Bea");
+        expect(editor()!.readOnly).toBe(true);
+        expect(document.activeElement).toBe(editor());
+        expect(status()).toBe("Saving Name");
+        await answer("resolve");
+        expect(editor()).toBeNull();
+        expect(cell(0).hasAttribute("aria-busy")).toBe(false);
+        expect(cell(0).textContent).toContain("Bea");
+        expect(document.activeElement).toBe(cell(0));
+        expect(status()).toBe("Name is now Bea");
+        await fireEvent.keyDown(cell(0), { key: "z", ctrlKey: true });
+        expect(onCellEdit).toHaveBeenLastCalledWith(
+            expect.objectContaining({ value: "Ann", previous: "Bea" }),
+        );
+    });
+
+    test("§8.171 a save that fails keeps the draft, marks it invalid and says so; it is not undone, and can be tried again", async () => {
+        const { onCellEdit, answer } = mount();
+        await type(0, "Bea");
+        await answer("reject", new Error("Failed to fetch"));
+        expect(editor()!.value).toBe("Bea");
+        expect(editor()!.readOnly).toBe(false);
+        expect(editor()!.getAttribute("aria-invalid")).toBe("true");
+        const error = document.getElementById(editor()!.getAttribute("aria-describedby")!);
+        expect(error!.textContent).toBe("Name was not saved");
+        expect(status()).toBe("Name was not saved");
+        expect(cell(0).hasAttribute("aria-busy")).toBe(false);
+        // Tried again, it fails for the server's own reason, then works.
+        await fireEvent.keyDown(editor()!, { key: "Enter" });
+        await answer("reject", "Taken by another ward");
+        expect(document.querySelector(".data-grid-cell-error")!.textContent).toBe(
+            "Taken by another ward",
+        );
+        expect(status()).toBe("Name: Taken by another ward");
+        expect(onCellEdit).toHaveBeenCalledTimes(2);
+        await fireEvent.keyDown(editor()!, { key: "Escape" });
+        expect(cell(0).textContent).toContain("Ann");
+        await fireEvent.keyDown(cell(0), { key: "z", ctrlKey: true });
+        expect(onCellEdit).toHaveBeenCalledTimes(2);
+    });
+
+    test("§8.172 one save at a time: Enter, blur, Escape, another cell and an undo all wait for it", async () => {
+        const { onCellEdit, answer } = mount();
+        await type(0, "Bea");
+        await fireEvent.keyDown(editor()!, { key: "Enter" });
+        await fireEvent.blur(editor()!);
+        await fireEvent.keyDown(editor()!, { key: "Escape" });
+        await fireEvent.keyDown(cell(1), { key: "F2" });
+        await fireEvent.dblClick(cell(1));
+        await fireEvent.keyDown(cell(1), { key: "z", ctrlKey: true });
+        await fireEvent.click(within(cell(2)).getByRole("radio", { name: "IV" }));
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(within(cell(2)).getByRole<HTMLInputElement>("radio", { name: "Oral" }).checked).toBe(
+            true,
+        );
+        expect(editor()!.value).toBe("Bea");
+        expect(cell(1).querySelector("input")).toBeNull();
+        await answer("resolve");
+        await type(1, "7");
+        expect(onCellEdit).toHaveBeenLastCalledWith(expect.objectContaining({ value: 7 }));
+    });
+
+    test("§8.173 a radio choice or an undo that fails keeps the old value and says so in the cell", async () => {
+        const { onCellEdit, answer } = mount();
+        const radio = (name: string) =>
+            within(cell(2)).getByRole<HTMLInputElement>("radio", { name });
+        await fireEvent.click(radio("IV"));
+        expect(cell(2).getAttribute("aria-busy")).toBe("true");
+        expect(radio("Oral").checked).toBe(true);
+        await answer("reject");
+        expect(radio("Oral").checked).toBe(true);
+        expect(cell(2).querySelector(".data-grid-cell-error")!.textContent).toBe(
+            "Route was not saved",
+        );
+        await fireEvent.click(radio("IV"));
+        expect(document.querySelector(".data-grid-cell-error")).toBeNull();
+        await answer("resolve");
+        expect(radio("IV").checked).toBe(true);
+        // The undo fails, so it is still there to try again.
+        for (const how of ["reject", "resolve"] as const) {
+            await fireEvent.keyDown(cell(0), { key: "z", ctrlKey: true });
+            expect(onCellEdit).toHaveBeenLastCalledWith(
+                expect.objectContaining({ columnId: "route", value: "oral" }),
+            );
+            await answer(how);
+            expect(radio(how === "reject" ? "IV" : "Oral").checked).toBe(true);
+            expect(status()).toBe(how === "reject" ? "Route was not saved" : "Route back to Oral");
+        }
+    });
+
+    test("§8.171 a failure with no words is reported to the developer, and a grid taken away stays quiet", async () => {
+        resetDevWarnings();
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const about = () => warn.mock.calls.filter((c) => String(c[0]).includes("saveFailed"));
+        const { answer, view } = mount({});
+        await type(0, "Bea");
+        await answer("reject", new Error("Failed to fetch"));
+        expect(editor()!.getAttribute("aria-invalid")).toBe("true");
+        expect(document.querySelector(".data-grid-cell-error")).toBeNull();
+        expect(about()).toHaveLength(1);
+        resetDevWarnings();
+        await fireEvent.keyDown(editor()!, { key: "Enter" });
+        view.unmount();
+        await answer("reject");
+        expect(about()).toHaveLength(1);
+        warn.mockRestore();
+    });
+
+    test("§8.170 an edit is committed once when the consumer's own code takes the focus", async () => {
+        const onCellEdit = vi.fn(() => (document.activeElement as HTMLElement).blur());
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: COLS,
+                rows: [{ name: "Ann" }],
+                cellEditHandler: onCellEdit,
+                warnMissingLabels: false,
+            },
+        });
+        await type(0, "Bea");
+        expect(onCellEdit).toHaveBeenCalledTimes(1);
+        expect(editor()).toBeNull();
     });
 });

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} de {total} filas coinciden",
     "selectionAnnouncement": "{count} seleccionadas",
     "columnMoveAnnouncement": "{header} se movió a la posición {position} de {count}",
+    "columnMoveHint": "Alt (Opción en Mac) y la flecha izquierda o derecha mueven esta columna",
+    "columnMoveBlocked": "{header} no se puede mover más",
     "editCell": "Editar {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} cambió a {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Se canceló la edición de {header}",
     "undoAnnouncement": "{header} se restauró a {text}",
     "redoAnnouncement": "{header} se volvió a establecer en {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Guardando {header}",
+    "saveFailed": "No se pudo guardar {header}"
   },
   "kanban-board": {
     "cardCount": "Tarjetas: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} cambió a {text}",
     "editInvalid": "{card}: el valor de {field} no es válido",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: guardando {field}",
+    "saveFailed": "{card}: no se pudo guardar {field}",
+    "savingTitle": "{title}: guardando el título",
+    "saveTitleFailed": "{title}: no se pudo guardar el título",
     "fieldUndoAnnouncement": "{card}: {field} se restauró a {text}",
     "fieldRedoAnnouncement": "{card}: {field} se volvió a establecer en {text}",
     "titleEditor": "Editar título: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} cambió a {text}",
     "editInvalid": "{event}: el valor de {field} no es válido",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: guardando {field}",
+    "saveFailed": "{event}: no se pudo guardar {field}",
     "undoAnnouncement": "{event}: {field} se restauró a {text}",
     "redoAnnouncement": "{event}: {field} se volvió a establecer en {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} cambió a {text}",
     "editInvalid": "{task}: el valor de {field} no es válido",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: guardando {field}",
+    "saveFailed": "{task}: no se pudo guardar {field}",
     "undoAnnouncement": "{task}: {field} se restauró a {text}",
     "redoAnnouncement": "{task}: {field} se volvió a establecer en {text}"
   },

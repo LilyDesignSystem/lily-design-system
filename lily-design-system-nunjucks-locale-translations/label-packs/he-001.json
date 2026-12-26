@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} מתוך {total} שורות תואמות",
     "selectionAnnouncement": "{count} נבחרו",
     "columnMoveAnnouncement": "{header} הועבר למיקום {position} מתוך {count}",
+    "columnMoveHint": "Alt (Option ב-Mac) עם חץ שמאלה או ימינה מזיז את העמודה הזו",
+    "columnMoveBlocked": "לא ניתן להזיז את {header} עוד",
     "editCell": "עריכת {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} שונה ל-{value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "עריכת {header} בוטלה",
     "undoAnnouncement": "{header} שוחזר ל-{text}",
     "redoAnnouncement": "{header} הוגדר שוב ל-{text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "שומר את {header}",
+    "saveFailed": "לא ניתן היה לשמור את {header}"
   },
   "kanban-board": {
     "cardCount": "כרטיסים: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: {field} שונה ל-{text}",
     "editInvalid": "{card}: הערך של {field} אינו תקין",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: שומר את {field}",
+    "saveFailed": "{card}: לא ניתן היה לשמור את {field}",
+    "savingTitle": "{title}: שומר את הכותרת",
+    "saveTitleFailed": "{title}: לא ניתן היה לשמור את הכותרת",
     "fieldUndoAnnouncement": "{card}: {field} שוחזר ל-{text}",
     "fieldRedoAnnouncement": "{card}: {field} הוגדר שוב ל-{text}",
     "titleEditor": "עריכת כותרת: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: {field} שונה ל-{text}",
     "editInvalid": "{event}: הערך של {field} אינו תקין",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: שומר את {field}",
+    "saveFailed": "{event}: לא ניתן היה לשמור את {field}",
     "undoAnnouncement": "{event}: {field} שוחזר ל-{text}",
     "redoAnnouncement": "{event}: {field} הוגדר שוב ל-{text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: {field} שונה ל-{text}",
     "editInvalid": "{task}: הערך של {field} אינו תקין",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: שומר את {field}",
+    "saveFailed": "{task}: לא ניתן היה לשמור את {field}",
     "undoAnnouncement": "{task}: {field} שוחזר ל-{text}",
     "redoAnnouncement": "{task}: {field} הוגדר שוב ל-{text}"
   },

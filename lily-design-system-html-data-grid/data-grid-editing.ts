@@ -12,6 +12,7 @@ import {
     type TypedColumn,
 } from "./cell-types";
 import { contentKeys, sameValue as sameHistoryValue } from "./edit-history";
+export { isPendingSave, saveErrorText } from "./edit-history";
 
 export type EditableColumn<Row> = {
     type?: string;

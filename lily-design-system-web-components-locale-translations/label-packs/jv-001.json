@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} saka {total} larik cocog",
     "selectionAnnouncement": "{count} dipilih",
     "columnMoveAnnouncement": "{header} dipindhah menyang posisi {position} saka {count}",
+    "columnMoveHint": "Alt (Option ing Mac) lan tombol panah kiwa utawa tengen mindhah kolom iki",
+    "columnMoveBlocked": "{header} ora bisa dipindhah luwih adoh",
     "editCell": "Sunting {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} diowahi dadi {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Panyuntingan {header} dibatalake",
     "undoAnnouncement": "{header} dibalekake dadi {text}",
     "redoAnnouncement": "{header} disetel maneh dadi {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Lagi nyimpen {header}",
+    "saveFailed": "{header} ora bisa disimpen"
   },
   "kanban-board": {
     "cardCount": "Kertu: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} diowahi dadi {text}",
     "editInvalid": "{card}: nilai {field} ora bener",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: lagi nyimpen {field}",
+    "saveFailed": "{card}: {field} ora bisa disimpen",
+    "savingTitle": "{title}: lagi nyimpen irah-irahan",
+    "saveTitleFailed": "{title}: irah-irahan ora bisa disimpen",
     "fieldUndoAnnouncement": "{card}: {field} dibalekake dadi {text}",
     "fieldRedoAnnouncement": "{card}: {field} disetel maneh dadi {text}",
     "titleEditor": "Sunting irah-irahan: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} diowahi dadi {text}",
     "editInvalid": "{event}: nilai {field} ora bener",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: lagi nyimpen {field}",
+    "saveFailed": "{event}: {field} ora bisa disimpen",
     "undoAnnouncement": "{event}: {field} dibalekake dadi {text}",
     "redoAnnouncement": "{event}: {field} disetel maneh dadi {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} diowahi dadi {text}",
     "editInvalid": "{task}: nilai {field} ora bener",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: lagi nyimpen {field}",
+    "saveFailed": "{task}: {field} ora bisa disimpen",
     "undoAnnouncement": "{task}: {field} dibalekake dadi {text}",
     "redoAnnouncement": "{task}: {field} disetel maneh dadi {text}"
   },

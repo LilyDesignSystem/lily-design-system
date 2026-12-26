@@ -831,6 +831,70 @@ describe("DataGrid — empty, footer, busy (§8.31, §8.32)", () => {
         expect(bodyRows()).toHaveLength(0);
     });
 
+    const failed = () => <span class="x-text">Not loaded</span>;
+
+    test("§8.156 `failed` replaces every row and `empty`, in one alert", () => {
+        render(() => (
+            <DataGrid
+                {...{ label: "Users", columns: COLUMNS, rows: ROWS }}
+                empty={empty}
+                failed={failed()}
+            />
+        ));
+        expect(bodyRows()).toHaveLength(1);
+        expect(bodyRows()[0].classList.contains("data-grid-failed-row")).toBe(true);
+        const cell = document.querySelector(".data-grid-failed")!;
+        expect(cell.getAttribute("colspan")).toBe("2");
+        expect(cell.querySelector('[role="alert"] .x-text')?.textContent).toBe("Not loaded");
+        expect(document.querySelectorAll('[role="alert"]')).toHaveLength(1);
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(true);
+    });
+
+    test("§8.157 failed and empty never render together, and a paged grid counts only its header row", () => {
+        render(() => (
+            <DataGrid
+                {...{ label: "Users", columns: COLUMNS, rows: [], pageSize: 1, labels: LABELS }}
+                empty={empty}
+                failed={failed()}
+            />
+        ));
+        expect(document.querySelector(".data-grid-empty")).toBeNull();
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        expect(document.querySelector(".data-table")!.getAttribute("aria-rowcount")).toBe("1");
+    });
+
+    test("§8.169 a grid that failed keeps one tab stop, on its header row", async () => {
+        render(() => (
+            <DataGrid
+                {...{ label: "Users", columns: COLUMNS, rows: ROWS }}
+                empty={empty}
+                failed={failed()}
+            />
+        ));
+        await fireEvent.keyDown(tabbableCells()[0], { key: "ArrowDown" });
+        expect(tabbableCells()).toHaveLength(1);
+        expect(tabbableCells()[0].closest("thead")).not.toBeNull();
+    });
+
+    test("§8.156 the rows come back when `failed` is taken away", () => {
+        const [error, setError] = createSignal(true);
+        render(() => (
+            <DataGrid
+                label="Users"
+                columns={COLUMNS}
+                rows={ROWS}
+                empty={empty}
+                failed={error() && failed()}
+            />
+        ));
+        expect(document.querySelector(".data-grid-failed")).not.toBeNull();
+        setError(false);
+        flush();
+        expect(document.querySelector(".data-grid-failed")).toBeNull();
+        expect(document.querySelector(".data-table")!.hasAttribute("data-failed")).toBe(false);
+        expect(bodyRows()).toHaveLength(2);
+    });
+
     test("§8.32 a `footer` render prop renders in a tfoot, and busy sets aria-busy", () => {
         renderGrid({ label: "Users", columns: COLUMNS, rows: ROWS, footer, busy: true });
         expect(document.querySelector("tfoot .f-row")?.textContent).toBe("2 rows");
@@ -1028,6 +1092,56 @@ describe("DataGrid — column reordering and pinned columns (§8.40–§8.46)", 
         fireEvent.focus(header("C"));
         fireEvent.keyDown(header("C"), { key: "ArrowLeft", altKey: true });
         expect(headers()).toEqual(["A", "B", "C"]);
+    });
+
+    test("§8.174 a movable header says which keys move it, in words that are not on screen", () => {
+        const words = {
+            ...labels,
+            columnMoveHint: "Alt and an arrow key",
+            rollupDescription: () => "A sum",
+        };
+        const columns: DataGridColumn[] = [
+            cols[0],
+            { ...cols[1], type: "rollup", aggregate: "sum" },
+            cols[2],
+        ];
+        const heads = () => Array.from(document.querySelectorAll<HTMLElement>("thead th"));
+        const described = (th: HTMLElement) =>
+            (th.getAttribute("aria-describedby") ?? "")
+                .split(" ")
+                .filter(Boolean)
+                .map((id) => document.getElementById(id)!.textContent!.trim());
+        renderGrid({ label: "G", columns, rows: rows3, labels: words });
+        expect(heads().map(described)).toEqual([
+            ["Alt and an arrow key"],
+            ["A sum", "Alt and an arrow key"],
+            [],
+        ]);
+        expect(document.getElementById(heads()[0].getAttribute("aria-describedby")!)!.hidden).toBe(
+            true,
+        );
+        // The keys do nothing in a plain table, or with one column, so neither says they do.
+        document.body.replaceChildren();
+        renderGrid({ label: "G", columns, rows: rows3, labels: words, mode: "table" });
+        expect(heads().map(described)).toEqual([[], ["A sum"], []]);
+        document.body.replaceChildren();
+        renderGrid({ label: "G", columns: [cols[0]], rows: rows3, labels: words });
+        expect(heads().map(described)).toEqual([[]]);
+    });
+
+    test("§8.175 Alt+Arrow at either end says that the column cannot move further", () => {
+        const words = { ...labels, columnMoveBlocked: (h: string) => `${h} is at the end` };
+        const status = () => document.querySelector("[aria-live]")!.textContent!.trim();
+        renderGrid({ label: "G", columns: cols, rows: rows3, labels: words });
+        fireEvent.focus(header("A"));
+        fireEvent.keyDown(header("A"), { key: "ArrowLeft", altKey: true });
+        expect(status()).toBe("A is at the end");
+        expect(headers()).toEqual(["A", "B", "C"]);
+        for (const says of ["A is column 2 of 3", "A is column 3 of 3", "A is at the end"]) {
+            fireEvent.keyDown(header("A"), { key: "ArrowRight", altKey: true });
+            expect(status()).toBe(says);
+        }
+        expect(header("A").getAttribute("tabindex")).toBe("0");
     });
 
     test("column drag cancellation leaves the next unrelated drop alone", async () => {

@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} 行中 {matches} 行が一致",
     "selectionAnnouncement": "{count} 件を選択",
     "columnMoveAnnouncement": "{header} を {count} 列中 {position} 番目に移動しました",
+    "columnMoveHint": "Alt（Mac では Option）と左右の矢印キーでこの列を移動します",
+    "columnMoveBlocked": "{header} はこれ以上移動できません",
     "editCell": "{header} を編集、{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} を {value} に変更しました",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} の編集を取り消しました",
     "undoAnnouncement": "{header} を {text} に戻しました",
     "redoAnnouncement": "{header} を再度 {text} に設定しました",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} を保存中",
+    "saveFailed": "{header} を保存できませんでした"
   },
   "kanban-board": {
     "cardCount": "カード数: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} を {text} に変更しました",
     "editInvalid": "{card}: {field} の値が無効です",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} を保存中",
+    "saveFailed": "{card}: {field} を保存できませんでした",
+    "savingTitle": "{title}: タイトルを保存中",
+    "saveTitleFailed": "{title}: タイトルを保存できませんでした",
     "fieldUndoAnnouncement": "{card}: {field} を {text} に戻しました",
     "fieldRedoAnnouncement": "{card}: {field} を再度 {text} に設定しました",
     "titleEditor": "タイトルを編集: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} を {text} に変更しました",
     "editInvalid": "{event}: {field} の値が無効です",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} を保存中",
+    "saveFailed": "{event}: {field} を保存できませんでした",
     "undoAnnouncement": "{event}: {field} を {text} に戻しました",
     "redoAnnouncement": "{event}: {field} を再度 {text} に設定しました"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} を {text} に変更しました",
     "editInvalid": "{task}: {field} の値が無効です",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} を保存中",
+    "saveFailed": "{task}: {field} を保存できませんでした",
     "undoAnnouncement": "{task}: {field} を {text} に戻しました",
     "redoAnnouncement": "{task}: {field} を再度 {text} に設定しました"
   },

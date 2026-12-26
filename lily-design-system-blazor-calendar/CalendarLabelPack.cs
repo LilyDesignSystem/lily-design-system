@@ -48,6 +48,8 @@ public static class CalendarLabelPack
             EditAnnouncement = pack.Fn<string, string, string>(H, "editAnnouncement", (e, f, t) => new[] { ("event", (object?)e), ("field", f), ("text", t) }),
             EditInvalid = pack.Fn<string, string>(H, "editInvalid", (e, f) => new[] { ("event", (object?)e), ("field", f) }),
             EditRefused = pack.Fn<string, string, string>(H, "editRefused", (e, f, m) => new[] { ("event", (object?)e), ("field", f), ("message", m) }),
+            SavingEdit = pack.Fn<string, string>(H, "savingEdit", (o, f) => new[] { ("event", (object?)o), ("field", f) }),
+            SaveFailed = pack.Fn<string, string>(H, "saveFailed", (o, f) => new[] { ("event", (object?)o), ("field", f) }),
             // The Blazor calendar names these FieldUndoAnnouncement / FieldRedoAnnouncement; the pack, like Svelte, undoAnnouncement / redoAnnouncement.
             FieldUndoAnnouncement = pack.Fn<string, string, string>(H, "undoAnnouncement", (e, f, t) => new[] { ("event", (object?)e), ("field", f), ("text", t) }),
             FieldRedoAnnouncement = pack.Fn<string, string, string>(H, "redoAnnouncement", (e, f, t) => new[] { ("event", (object?)e), ("field", f), ("text", t) }),

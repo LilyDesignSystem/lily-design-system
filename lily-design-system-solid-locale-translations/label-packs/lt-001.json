@@ -89,6 +89,8 @@
     "filterAnnouncement": "Atitinka eilučių: {matches} iš {total}",
     "selectionAnnouncement": "Pasirinkta: {count}",
     "columnMoveAnnouncement": "Stulpelis {header} perkeltas į poziciją {position} iš {count}",
+    "columnMoveHint": "Alt („Mac“ – Option) ir rodyklė kairėn arba dešinėn perkelia šį stulpelį",
+    "columnMoveBlocked": "Stulpelio {header} toliau perkelti negalima",
     "editCell": "Redaguoti: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} pakeista į {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Stulpelio {header} redagavimas atšauktas",
     "undoAnnouncement": "{header} atkurta į {text}",
     "redoAnnouncement": "{header} vėl nustatyta į {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Išsaugomas stulpelis {header}",
+    "saveFailed": "Nepavyko išsaugoti stulpelio {header}"
   },
   "kanban-board": {
     "cardCount": "Kortelės: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} pakeista į {text}",
     "editInvalid": "{card}: lauko {field} reikšmė negalioja",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: išsaugomas laukas {field}",
+    "saveFailed": "{card}: nepavyko išsaugoti lauko {field}",
+    "savingTitle": "{title}: išsaugomas pavadinimas",
+    "saveTitleFailed": "{title}: nepavyko išsaugoti pavadinimo",
     "fieldUndoAnnouncement": "{card}: {field} atkurta į {text}",
     "fieldRedoAnnouncement": "{card}: {field} vėl nustatyta į {text}",
     "titleEditor": "Redaguoti pavadinimą: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} pakeista į {text}",
     "editInvalid": "{event}: lauko {field} reikšmė negalioja",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: išsaugomas laukas {field}",
+    "saveFailed": "{event}: nepavyko išsaugoti lauko {field}",
     "undoAnnouncement": "{event}: {field} atkurta į {text}",
     "redoAnnouncement": "{event}: {field} vėl nustatyta į {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} pakeista į {text}",
     "editInvalid": "{task}: lauko {field} reikšmė negalioja",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: išsaugomas laukas {field}",
+    "saveFailed": "{task}: nepavyko išsaugoti lauko {field}",
     "undoAnnouncement": "{task}: {field} atkurta į {text}",
     "redoAnnouncement": "{task}: {field} vėl nustatyta į {text}"
   },

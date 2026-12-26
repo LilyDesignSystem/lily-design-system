@@ -80,6 +80,11 @@
     {
         <p class="data-grid-hidden-sort" id="@HiddenSortId">@hiddenSort</p>
     }
+    @if (MoveHintId is { } moveHint)
+    {
+        @* Hidden from everyone, and still read as a header's description. *@
+        <span id="@moveHint" hidden>@Labels.ColumnMoveHint</span>
+    }
 
     @if (Scroll)
     {
@@ -127,6 +132,7 @@
                    aria-describedby="@DescribedBy"
                    aria-rowcount="@(IsGrid ? RowCount?.ToString() : null)"
                    aria-busy="@(Busy ? "true" : null)"
+                   data-failed="@(Failed is null ? null : "")"
                    @onkeydown="@(IsGrid ? OnGridKeyDownAsync : NoKeys)">
             @if (!string.IsNullOrEmpty(Caption))
             {
@@ -161,7 +167,7 @@
                                      data-align="@AlignName(column)" data-cell-type="@TypeName(column)" data-pinned="@PinnedName(column)"
                                      tabindex="@(IsGrid ? (ActiveRow == -1 && ActiveCol == headCol ? "0" : "-1") : null)"
                                      aria-sort="@AriaSortFor(column)"
-                                     aria-describedby="@(column.Type == DataGridCellType.Rollup && Labels.RollupDescription is not null ? $"{_gridId}-{column.Id}-description" : null)"
+                                     aria-describedby="@HeaderDescription(column)"
                                      style="@CellStyle(column)"
                                      draggable="@(column.Movable ? "true" : null)"
                                      @ondragstart="@(() => OnHeaderDragStart(column))"
@@ -258,6 +264,7 @@
                                                    aria-label="@(Labels.CellEditor?.Invoke(column.Header) ?? column.Header)"
                                                    aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                    aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                   readonly="@(_saving is not null)"
                                                    value="@editing.Draft"
                                                    @oninput="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                    @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true" />
@@ -265,6 +272,7 @@
                                                     aria-label="@(Labels.TimeZone?.Invoke(column.Header) ?? column.Header)"
                                                     aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                     aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                    aria-disabled="@(_saving is null ? null : "true")"
                                                     value="@editing.Zone"
                                                     @onchange="@(e => SetZone(e.Value?.ToString() ?? ""))"
                                                     @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true">
@@ -281,10 +289,11 @@
                                                 aria-label="@label"
                                                 aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                 aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                                aria-disabled="@(_saving is null ? null : "true")"
                                                 value="@editing.Draft"
                                                 @onchange="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                 @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                                @onblur="CommitEditAsync">
+                                                @onfocus="@(() => _editorLeft = false)" @onblur="OnEditorBlurAsync">
                                             <option value=""></option>
                                             @foreach (var option in (column.Options ?? Array.Empty<DataGridOption>()).Where(o => o.Group is null))
                                             {
@@ -310,10 +319,11 @@
                                                aria-label="@label"
                                                aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                aria-describedby="@(editing.Error is not null ? errorId : null)"
+                                               readonly="@(_saving is not null)"
                                                value="@editing.Draft"
                                                @oninput="@(e => SetDraft(e.Value?.ToString() ?? ""))"
                                                @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true"
-                                               @onblur="CommitEditAsync" />
+                                               @onfocus="@(() => _editorLeft = false)" @onblur="OnEditorBlurAsync" />
                                     }
                                     @if (editing.Error is not null)
                                     {
@@ -419,6 +429,10 @@
                                                 @onclick="@(() => StartEdit(entry, column))"></button>
                                     }
                                 }
+                                @if (SaveErrorOf(entry, column) is { } failure)
+                                {
+                                    <span class="data-grid-cell-error">@failure</span>
+                                }
                             </text>;
                             @if (column.RowHeader)
                             {
@@ -435,7 +449,15 @@
                         }
                     </DataTableRow>
                 }
-                @if (_pageEntries.Count == 0 && Empty is not null)
+                @if (Failed is not null)
+                {
+                    <DataTableRow CssClass="data-grid-failed-row">
+                        <DataTableTD CssClass="data-grid-failed" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")" tabindex="@(IsGrid ? "-1" : null)">
+                            <div class="data-grid-failed-message" role="alert">@Failed</div>
+                        </DataTableTD>
+                    </DataTableRow>
+                }
+                else if (_pageEntries.Count == 0 && Empty is not null)
                 {
                     <DataTableRow CssClass="data-grid-empty-row">
                         <DataTableTD CssClass="data-grid-empty" colspan="@(LastCol + 1)" role="@(IsGrid ? "gridcell" : "cell")" tabindex="@(IsGrid ? "-1" : null)">@Empty</DataTableTD>

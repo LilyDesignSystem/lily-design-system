@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} от {total} реда съвпадат",
     "selectionAnnouncement": "Избрани: {count}",
     "columnMoveAnnouncement": "{header} е преместена на позиция {position} от {count}",
+    "columnMoveHint": "Alt (Option на Mac) и стрелка наляво или надясно премества тази колона",
+    "columnMoveBlocked": "{header} не може да бъде преместена по-нататък",
     "editCell": "Редактиране на {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} е променено на {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Редактирането на {header} е отменено",
     "undoAnnouncement": "{header} е възстановено на {text}",
     "redoAnnouncement": "{header} е зададено отново на {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} се запазва",
+    "saveFailed": "{header} не можа да бъде запазено"
   },
   "kanban-board": {
     "cardCount": "Карти: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} е променено на {text}",
     "editInvalid": "{card}: стойността на {field} е невалидна",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} се запазва",
+    "saveFailed": "{card}: {field} не можа да бъде запазено",
+    "savingTitle": "{title}: заглавието се запазва",
+    "saveTitleFailed": "{title}: заглавието не можа да бъде запазено",
     "fieldUndoAnnouncement": "{card}: {field} е възстановено на {text}",
     "fieldRedoAnnouncement": "{card}: {field} е зададено отново на {text}",
     "titleEditor": "Редактиране на заглавието: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} е променено на {text}",
     "editInvalid": "{event}: стойността на {field} е невалидна",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} се запазва",
+    "saveFailed": "{event}: {field} не можа да бъде запазено",
     "undoAnnouncement": "{event}: {field} е възстановено на {text}",
     "redoAnnouncement": "{event}: {field} е зададено отново на {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} е променено на {text}",
     "editInvalid": "{task}: стойността на {field} е невалидна",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} се запазва",
+    "saveFailed": "{task}: {field} не можа да бъде запазено",
     "undoAnnouncement": "{task}: {field} е възстановено на {text}",
     "redoAnnouncement": "{task}: {field} е зададено отново на {text}"
   },

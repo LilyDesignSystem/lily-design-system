@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} o {total} rows match",
     "selectionAnnouncement": "{count} selectit",
     "columnMoveAnnouncement": "{header} muived tae position {position} o {count}",
+    "columnMoveHint": "Alt (Option on a Mac) and the left or richt arrae key muives this column",
+    "columnMoveBlocked": "{header} cannae muive ony faurer",
     "editCell": "Edit {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} chynged tae {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "Edit o {header} cancelt",
     "undoAnnouncement": "{header} pit back tae {text}",
     "redoAnnouncement": "{header} set again tae {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Savin {header}",
+    "saveFailed": "{header} cuidnae be saved"
   },
   "kanban-board": {
     "cardCount": "Cairds: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: {field} chynged tae {text}",
     "editInvalid": "{card}: the value for {field} isnae valid",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: savin {field}",
+    "saveFailed": "{card}: {field} cuidnae be saved",
+    "savingTitle": "{title}: savin the title",
+    "saveTitleFailed": "{title}: the title cuidnae be saved",
     "fieldUndoAnnouncement": "{card}: {field} pit back tae {text}",
     "fieldRedoAnnouncement": "{card}: {field} set again tae {text}",
     "titleEditor": "Edit title: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: {field} chynged tae {text}",
     "editInvalid": "{event}: the value for {field} isnae valid",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: savin {field}",
+    "saveFailed": "{event}: {field} cuidnae be saved",
     "undoAnnouncement": "{event}: {field} pit back tae {text}",
     "redoAnnouncement": "{event}: {field} set again tae {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: {field} chynged tae {text}",
     "editInvalid": "{task}: the value for {field} isnae valid",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: savin {field}",
+    "saveFailed": "{task}: {field} cuidnae be saved",
     "undoAnnouncement": "{task}: {field} pit back tae {text}",
     "redoAnnouncement": "{task}: {field} set again tae {text}"
   },

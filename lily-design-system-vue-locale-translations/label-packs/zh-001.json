@@ -89,6 +89,8 @@
     "filterAnnouncement": "共 {total} 行，{matches} 行匹配",
     "selectionAnnouncement": "已选择 {count} 项",
     "columnMoveAnnouncement": "已将{header}移到第 {position} 位，共 {count} 列",
+    "columnMoveHint": "Alt（Mac 上为 Option）加左右方向键可移动此列",
+    "columnMoveBlocked": "{header}无法再移动",
     "editCell": "编辑{header}，{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header}已更改为 {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "已取消编辑{header}",
     "undoAnnouncement": "{header}已恢复为 {text}",
     "redoAnnouncement": "{header}已重新设置为 {text}",
-    "editError": "{header}：{message}"
+    "editError": "{header}：{message}",
+    "savingEdit": "正在保存{header}",
+    "saveFailed": "无法保存{header}"
   },
   "kanban-board": {
     "cardCount": "卡片：{count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}：{field}已更改为 {text}",
     "editInvalid": "{card}：{field}的值无效",
     "editRefused": "{card}：{field}：{message}",
+    "savingEdit": "{card}：正在保存{field}",
+    "saveFailed": "{card}：无法保存{field}",
+    "savingTitle": "{title}：正在保存标题",
+    "saveTitleFailed": "{title}：无法保存标题",
     "fieldUndoAnnouncement": "{card}：{field}已恢复为 {text}",
     "fieldRedoAnnouncement": "{card}：{field}已重新设置为 {text}",
     "titleEditor": "编辑标题：{title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}：{field}已更改为 {text}",
     "editInvalid": "{event}：{field}的值无效",
     "editRefused": "{event}：{field}：{message}",
+    "savingEdit": "{event}：正在保存{field}",
+    "saveFailed": "{event}：无法保存{field}",
     "undoAnnouncement": "{event}：{field}已恢复为 {text}",
     "redoAnnouncement": "{event}：{field}已重新设置为 {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}：{field}已更改为 {text}",
     "editInvalid": "{task}：{field}的值无效",
     "editRefused": "{task}：{field}：{message}",
+    "savingEdit": "{task}：正在保存{field}",
+    "saveFailed": "{task}：无法保存{field}",
     "undoAnnouncement": "{task}：{field}已恢复为 {text}",
     "redoAnnouncement": "{task}：{field}已重新设置为 {text}"
   },

@@ -52,7 +52,16 @@ import { pluralForm } from "./plural-form";
 import { isRtl, logicalKey } from "./direction";
 import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
-import { EMPTY_HISTORY, historyKey, recordEdit, redoEdit, undoEdit } from "./edit-history";
+import { warnMissingProp } from "./dev-warning";
+import {
+    EMPTY_HISTORY,
+    handOverEdit,
+    historyKey,
+    recordEdit,
+    redoEdit,
+    saveErrorText,
+    undoEdit,
+} from "./edit-history";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead";
 import {
     draftOf,
@@ -65,6 +74,9 @@ import {
     neighbourField,
     resolveFields,
 } from "./typed-fields";
+
+/** What a save holds in place of a field's id while a title is saved. */
+const TITLE = "";
 
 function escapeAttrValue(value) {
     return String(value).replace(/["\\]/g, "\\$&");
@@ -92,7 +104,7 @@ function textOf(el) {
  *   onLaneCollapseChange?: (collapsedLanes: string[]) => void,
  *   onAddCard?: (columnId: string) => void,
  *   fieldHooks?: Record<string, Record<string, unknown>>,
- *   onFieldEdit?: (edit: { cardId: string, fieldId: string, value: unknown, previous: unknown }) => void,
+ *   onFieldEdit?: (edit: { cardId: string, fieldId: string, value: unknown, previous: unknown }) => unknown,
  *   onExport?: (file: { format: string, filename: string, cardCount: number, blob: Blob }) => boolean | void,
  *   labels?: {
  *     moveAnnouncement?: (cardTitle: string, columnTitle: string, position?: number, total?: number) => string,
@@ -1494,7 +1506,130 @@ export function initKanbanBoard(root, opts = {}) {
     /** @type {{ cardId: string, fieldId: string, draft: unknown, editor: HTMLElement, button: HTMLElement } | null} */
     let editing = null;
 
+    /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
+    /** @type {{ cardId: string, fieldId: string } | null} */
+    let saving = null;
+    /** The message beside a field or title whose save failed. */
+    let saveError = null;
+    let destroyed = false;
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    function waitsForSave() {
+        if (!saving) return false;
+        announce(savingText(saving));
+        return true;
+    }
+
+    function savingText({ cardId, fieldId }) {
+        const card = cardTitleOf(cardId);
+        if (fieldId === TITLE) return labelText("savingTitle", { title: card }, card);
+        const field = fieldDef(fieldId).header;
+        return labelText("savingEdit", { card, field }, card, field);
+    }
+
+    /** Takes the message of the last failed save away: the value has changed, or is being saved again. */
+    function clearSaveError() {
+        if (!saveError) return;
+        const editor = saveError.previousElementSibling;
+        if (editor && editor.matches("input, select")) editor.removeAttribute("aria-describedby");
+        saveError.remove();
+        saveError = null;
+    }
+
+    /**
+     * Hands an edit to the consumer and waits for a promise it returns. `host` holds the value and is busy meanwhile; `editor` is what
+     * the person is in, if anything. `saved` runs once the edit is certain, and `after` follows it unless the person has left the editor.
+     */
+    function save({ at, host, editor, call, saved, failure, after }) {
+        clearSaveError();
+        const busy = (on) => {
+            saving = on ? at : null;
+            if (host && on) host.setAttribute("aria-busy", "true");
+            else if (host) host.removeAttribute("aria-busy");
+            if (!editor) return;
+            if (editor.tagName === "INPUT") editor.readOnly = on;
+            else if (on) editor.setAttribute("aria-disabled", "true");
+            else editor.removeAttribute("aria-disabled");
+        };
+        const certain = handOverEdit(call, {
+            busy,
+            waiting: () => {
+                // Cleared first, so the same failure twice is announced twice.
+                if (statusEl) statusEl.textContent = "";
+                announce(savingText(at));
+            },
+            settle: (finish) => {
+                if (destroyed) return;
+                const inEditor = !!editor && document.activeElement === editor;
+                finish();
+                if (inEditor && !editing && !titleEditing && after) after();
+            },
+            saved,
+            refused: (reason) => {
+                const { text, said, label, id, className } = failure(reason);
+                if (editor) editor.setAttribute("aria-invalid", "true");
+                if (text) {
+                    saveError = document.createElement("span");
+                    saveError.className = className;
+                    saveError.id = id;
+                    saveError.textContent = text;
+                    if (editor) {
+                        editor.setAttribute("aria-describedby", id);
+                        editor.after(saveError);
+                    } else if (host) host.append(saveError);
+                }
+                announce(said ?? text);
+                warnMissingProp("KanbanBoard", label, text, "A save failed and nothing says so.");
+            },
+        });
+        if (certain && after) after();
+    }
+
+    /** Hands over a field's edit, or its undo or redo. */
+    function saveField({ cardId, fieldId, value, previous }, host, editor, saved, after) {
+        const card = cardTitleOf(cardId);
+        const field = fieldDef(fieldId).header;
+        const edit = { cardId, fieldId, value, previous };
+        save({
+            at: edit,
+            host,
+            editor,
+            call: () => {
+                const result =
+                    typeof opts.onFieldEdit === "function" ? opts.onFieldEdit(edit) : undefined;
+                root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
+                return result;
+            },
+            saved,
+            failure: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    labelText("saveFailed", { card, field }, card, field),
+                );
+                const said =
+                    text === reason
+                        ? labelText(
+                              "editRefused",
+                              { card, field, message: text },
+                              card,
+                              field,
+                              text,
+                          )
+                        : undefined;
+                return {
+                    text,
+                    said,
+                    label: "labels.saveFailed",
+                    id: `${root.id || "kanban-board"}-fe-${cardId}-${fieldId}`,
+                    className: "kanban-board-field-error",
+                };
+            },
+            after,
+        });
+    }
+
     function startFieldEdit(cardId, fieldId) {
+        if (waitsForSave()) return;
         const f = fieldDef(fieldId);
         const cell = cellForCard(cardId);
         if (!f || !cell || isReadonly() || cell.hasAttribute("data-locked")) return;
@@ -1503,7 +1638,10 @@ export function initKanbanBoard(root, opts = {}) {
         );
         const button = span && span.querySelector("[data-lily-kanban-board-field-button]");
         if (!span || !button) return;
-        if (editing) commitFieldEdit(false);
+        if (editing) commitFieldEdit();
+        // The value there was refused, or is being saved: its editor stays, and there is only one.
+        if (editing) return editing.editor.focus({ preventScroll: true });
+        clearSaveError();
         const data = dataCards.get(cardId);
         const kind = editorKind(f);
         let editor;
@@ -1537,17 +1675,24 @@ export function initKanbanBoard(root, opts = {}) {
         editor.value = String(draft == null ? "" : draft);
         editing = { cardId, fieldId, draft: editor.value, editor, button };
         editor.addEventListener("input", () => {
+            if (saving) return;
             if (editing) editing.draft = editor.value;
             editor.removeAttribute("aria-invalid");
+            clearSaveError();
         });
         editor.addEventListener("keydown", onEditorKeydown);
         if (kind === "select" || kind === "radio") {
             editor.addEventListener("change", () => {
+                // A select has no read-only state, so a choice made during a save is put back.
+                if (waitsForSave()) {
+                    editor.value = editing.draft;
+                    return;
+                }
                 if (editing) editing.draft = editor.value;
-                commitFieldEdit(true);
+                commitAndFocus();
             });
         }
-        editor.addEventListener("blur", () => commitFieldEdit(false));
+        editor.addEventListener("blur", () => commitFieldEdit());
         span.setAttribute("data-editing", "");
         button.replaceWith(editor);
         editor.focus({ preventScroll: true });
@@ -1564,6 +1709,7 @@ export function initKanbanBoard(root, opts = {}) {
     /** Put the value button back in place of the editor. */
     function closeEditor() {
         if (!editing) return null;
+        clearSaveError();
         const closing = editing;
         editing = null;
         const span = closing.editor.parentElement;
@@ -1572,17 +1718,20 @@ export function initKanbanBoard(root, opts = {}) {
         return closing;
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    function commitFieldEdit(refocus) {
-        if (!editing) return true;
-        const { cardId, fieldId, draft } = editing;
+    /** Accept the edit and go back to the card. */
+    function commitAndFocus() {
+        if (!editing) return;
+        const { cardId } = editing;
+        commitFieldEdit(() => focusCardTarget(cardId));
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    function commitFieldEdit(after) {
+        if (!editing || waitsForSave()) return;
+        const { cardId, fieldId, draft, editor } = editing;
         const f = fieldDef(fieldId);
         const data = dataCards.get(cardId);
-        if (!f || !data) {
-            closeEditor();
-            return true;
-        }
-        const outcome = evaluateEdit(f, data.values, draft);
+        const outcome = f && data ? evaluateEdit(f, data.values, draft) : {};
         if (outcome.invalid) {
             editing.editor.setAttribute("aria-invalid", "true");
             const refused = outcome.message
@@ -1601,39 +1750,32 @@ export function initKanbanBoard(root, opts = {}) {
                         ? fill(template, { card: cardTitleOf(cardId), field: f.header })
                         : undefined),
             );
-            return false;
+            return;
         }
-        const closing = closeEditor();
-        if (outcome.changed) {
-            data.values[fieldId] = outcome.value;
-            history = recordEdit(history, {
-                ownerId: cardId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            if (closing) closing.button.textContent = outcome.text;
-            const edit = { cardId, fieldId, value: outcome.value, previous: outcome.previous };
-            if (typeof opts.onFieldEdit === "function") opts.onFieldEdit(edit);
-            root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
-            const template =
-                (opts.labels || {}).editAnnouncement &&
-                typeof opts.labels.editAnnouncement === "function"
-                    ? null
-                    : (config.labels || {}).editAnnouncement;
-            if (template)
-                announce(
-                    fill(template, {
-                        card: cardTitleOf(cardId),
-                        field: f.header,
-                        value: outcome.text,
-                    }),
-                );
-            else if (opts.labels && typeof opts.labels.editAnnouncement === "function")
-                announce(opts.labels.editAnnouncement(cardTitleOf(cardId), f.header, outcome.text));
+        if (!outcome.changed) {
+            closeEditor();
+            if (after) after();
+            return;
         }
-        if (refocus) focusCardTarget(cardId);
-        return true;
+        const { value, previous } = outcome;
+        const text = fieldText(f, { ...data.values, [fieldId]: value });
+        const saved = () => {
+            data.values[fieldId] = value;
+            history = recordEdit(history, { ownerId: cardId, fieldId, value, previous });
+            const closing = closeEditor();
+            if (closing) closing.button.textContent = text;
+            const card = cardTitleOf(cardId);
+            announce(
+                labelText(
+                    "editAnnouncement",
+                    { card, field: f.header, value: text },
+                    card,
+                    f.header,
+                    text,
+                ),
+            );
+        };
+        saveField({ cardId, fieldId, value, previous }, editor.parentElement, editor, saved, after);
     }
 
     /** Accepted field edits, for Ctrl/Cmd+Z once there is no move left to undo. The consumer owns the data, so an undo is reported through `onFieldEdit` / `fieldedit`. */
@@ -1641,6 +1783,7 @@ export function initKanbanBoard(root, opts = {}) {
 
     /** Put an earlier field value back, or re-apply it, through `onFieldEdit` and the `fieldedit` event. */
     function stepHistory(direction) {
+        if (waitsForSave()) return;
         const stack = direction === "undo" ? history.undo : history.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1649,8 +1792,8 @@ export function initKanbanBoard(root, opts = {}) {
         const locked = !!owner && owner.hasAttribute("data-locked");
         const now = locked ? { current: undefined, equals: () => false } : undefined;
         const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
-        history = step.history;
         if (step.skipped) {
+            history = step.history;
             const title = cardTitleOf(top.ownerId);
             const header = fieldDef(top.fieldId).header;
             announce(labelText("fieldUndoSkipped", { card: title, field: header }, title, header));
@@ -1659,15 +1802,17 @@ export function initKanbanBoard(root, opts = {}) {
         const { ownerId, fieldId, value, previous } = step.record;
         const f = fieldDef(fieldId);
         const data = dataCards.get(ownerId);
-        if (!f || !data) return;
+        if (!f || !data) {
+            history = step.history;
+            return;
+        }
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        data.values[fieldId] = restored;
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
-                  ? f.format(restored, { ...data.values })
+                  ? f.format(restored, { ...data.values, [fieldId]: restored })
                   : String(restored);
         const cell = cellForCard(ownerId);
         const target =
@@ -1678,23 +1823,33 @@ export function initKanbanBoard(root, opts = {}) {
         const valueEl =
             target &&
             target.querySelector(".kanban-board-field-button, .kanban-board-card-field-value");
-        if (valueEl) valueEl.textContent = text;
-        const edit = { cardId: ownerId, fieldId, value: restored, previous: replaced };
-        if (typeof opts.onFieldEdit === "function") opts.onFieldEdit(edit);
-        root.dispatchEvent(new CustomEvent("fieldedit", { detail: edit, bubbles: true }));
-        const name = direction === "undo" ? "fieldUndoAnnouncement" : "fieldRedoAnnouncement";
-        announce(
-            labelText(
-                name,
-                { card: cardTitleOf(ownerId), field: f.header, value: text },
-                cardTitleOf(ownerId),
-                f.header,
-                text,
-            ),
+        const saved = () => {
+            // A step whose save failed is still there to try again.
+            history = step.history;
+            data.values[fieldId] = restored;
+            if (valueEl) valueEl.textContent = text;
+            const card = cardTitleOf(ownerId);
+            announce(
+                labelText(
+                    direction === "undo" ? "fieldUndoAnnouncement" : "fieldRedoAnnouncement",
+                    { card, field: f.header, value: text },
+                    card,
+                    f.header,
+                    text,
+                ),
+            );
+        };
+        saveField(
+            { cardId: ownerId, fieldId, value: restored, previous: replaced },
+            target,
+            null,
+            saved,
         );
     }
 
     function cancelFieldEdit() {
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (waitsForSave()) return;
         const closing = closeEditor();
         if (closing) focusCardTarget(closing.cardId);
     }
@@ -1712,7 +1867,7 @@ export function initKanbanBoard(root, opts = {}) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            commitFieldEdit(true);
+            commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             cancelFieldEdit();
@@ -1733,9 +1888,9 @@ export function initKanbanBoard(root, opts = {}) {
             const next = neighbourField(editable, fieldId, event.shiftKey);
             if (next) {
                 event.preventDefault();
-                if (commitFieldEdit(false)) startFieldEdit(cardId, next.id);
+                commitFieldEdit(() => startFieldEdit(cardId, next.id));
             } else {
-                commitFieldEdit(false);
+                commitFieldEdit();
             }
         }
     }
@@ -1759,7 +1914,12 @@ export function initKanbanBoard(root, opts = {}) {
     function startTitleEdit(cardId) {
         const cell = cellForCard(cardId);
         if (!isTitleEditable(cell)) return false;
+        // A double click inside the open editor chooses a word.
+        if (titleEditing && titleEditing.cardId === cardId) return true;
+        if (waitsForSave()) return true;
         if (titleEditing) commitTitleEdit(false);
+        if (titleEditing) return true;
+        clearSaveError();
         const handle = cell.querySelector("[data-lily-kanban-board-card-handle]");
         const original =
             (dataCards.get(cardId) || {}).title ??
@@ -1772,6 +1932,10 @@ export function initKanbanBoard(root, opts = {}) {
         input.value = original;
         const named = labelText("titleEditor", { title: original }, original);
         input.setAttribute("aria-label", named || original);
+        input.addEventListener("input", () => {
+            input.removeAttribute("aria-invalid");
+            clearSaveError();
+        });
         input.addEventListener("keydown", onTitleEditorKeydown);
         input.addEventListener("blur", () => commitTitleEdit(false));
         handle.removeAttribute("draggable");
@@ -1786,6 +1950,7 @@ export function initKanbanBoard(root, opts = {}) {
     function closeTitleEditor(title) {
         const current = titleEditing;
         if (!current) return null;
+        clearSaveError();
         titleEditing = null;
         current.handle.setAttribute("data-original-title", title);
         current.handle.replaceChildren(document.createTextNode(title));
@@ -1798,37 +1963,53 @@ export function initKanbanBoard(root, opts = {}) {
     }
 
     function commitTitleEdit(refocus) {
-        const current = titleEditing;
-        if (!current) return;
-        const title = current.input.value.trim();
-        const changed = title !== "" && title !== current.original;
-        closeTitleEditor(changed ? title : current.original);
-        if (changed) {
-            const data = dataCards.get(current.cardId);
-            if (data) data.title = title;
-            const cell = cellForCard(current.cardId);
-            if (cell) {
-                const searchText = [
-                    title,
-                    data && data.subtitle ? data.subtitle : "",
-                    ...((data && data.badges) || []),
-                ].join(" ");
-                cell.setAttribute("data-lily-kanban-board-search-text", searchText);
-            }
-            const edit = { cardId: current.cardId, title, previous: current.original };
-            if (typeof opts.onTitleEdit === "function") opts.onTitleEdit(edit);
-            root.dispatchEvent(new CustomEvent("titleedit", { detail: edit, bubbles: true }));
-            announce(
-                labelText(
-                    "titleEditAnnouncement",
-                    { previous: current.original, title },
-                    current.original,
-                    title,
-                ),
-            );
-            highlightTitles(searchQuery());
+        if (!titleEditing || waitsForSave()) return;
+        const { cardId, input, original: previous } = titleEditing;
+        const title = input.value.trim();
+        const after = refocus ? () => focusCardTarget(cardId) : undefined;
+        if (title === "" || title === previous) {
+            closeTitleEditor(previous);
+            if (after) after();
+            return;
         }
-        if (refocus) focusCardTarget(current.cardId);
+        const edit = { cardId, title, previous };
+        save({
+            at: { cardId, fieldId: TITLE },
+            host: input,
+            editor: input,
+            call: () => {
+                const result =
+                    typeof opts.onTitleEdit === "function" ? opts.onTitleEdit(edit) : undefined;
+                root.dispatchEvent(new CustomEvent("titleedit", { detail: edit, bubbles: true }));
+                return result;
+            },
+            saved: () => {
+                closeTitleEditor(title);
+                const data = dataCards.get(cardId);
+                if (data) data.title = title;
+                const cell = cellForCard(cardId);
+                if (cell) {
+                    const searchText = [
+                        title,
+                        data && data.subtitle ? data.subtitle : "",
+                        ...((data && data.badges) || []),
+                    ].join(" ");
+                    cell.setAttribute("data-lily-kanban-board-search-text", searchText);
+                }
+                announce(labelText("titleEditAnnouncement", { previous, title }, previous, title));
+                highlightTitles(searchQuery());
+            },
+            failure: (reason) => ({
+                text: saveErrorText(
+                    reason,
+                    labelText("saveTitleFailed", { title: previous }, previous),
+                ),
+                label: "labels.saveTitleFailed",
+                id: `${root.id || "kanban-board"}-title-error`,
+                className: "kanban-board-title-error",
+            }),
+            after,
+        });
     }
 
     function onTitleEditorKeydown(event) {
@@ -1839,6 +2020,7 @@ export function initKanbanBoard(root, opts = {}) {
             commitTitleEdit(true);
         } else if (event.key === "Escape") {
             event.preventDefault();
+            if (waitsForSave()) return;
             const closing = closeTitleEditor(titleEditing ? titleEditing.original : "");
             if (closing) focusCardTarget(closing.cardId);
         }
@@ -1968,6 +2150,7 @@ export function initKanbanBoard(root, opts = {}) {
         columnOrder: columnIds,
         undo,
         destroy: () => {
+            destroyed = true;
             menus.forEach((entry) => entry.keyboard.destroy());
             table.removeEventListener("keydown", onGridKeydown);
             table.removeEventListener("focusin", onGridFocusin);

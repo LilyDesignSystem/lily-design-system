@@ -40,6 +40,7 @@
       onFieldEdit({eventId, fieldId, value, previous}) (an agenda field is editable only when it is set: the client can see its
       own option), exportFilename ("calendar"), exportScope ("period" or "all"), onExport(file) (return false to take over the
       download); labels.editAnnouncement(eventTitle, fieldHeader, text), labels.editInvalid(eventTitle, fieldHeader),
+      labels.savingEdit and labels.saveFailed(eventTitle, fieldHeader) (while `onFieldEdit`'s promise is awaited, and when it rejects),
       labels.exportAnnouncement(format, eventCount, filename). `renderDay` / `renderAgendaDay` get `fieldText(event, fieldId)`.
       The client fires `fieldedit` and `exportfile` on the root too.
     Macro params: labels.export, labels.exportCsv / exportTsv / exportExcel (plain strings; each gates its button) and

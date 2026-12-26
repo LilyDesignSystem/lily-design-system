@@ -89,6 +89,8 @@
     "filterAnnouncement": "Atbilst rindas: {matches} no {total}",
     "selectionAnnouncement": "Atlasīts: {count}",
     "columnMoveAnnouncement": "Kolonna {header} pārvietota uz {position}. pozīciju no {count}",
+    "columnMoveHint": "Alt (Mac datorā Option) un kreisā vai labā bultiņa pārvieto šo kolonnu",
+    "columnMoveBlocked": "Kolonnu {header} nevar pārvietot tālāk",
     "editCell": "Rediģēt: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} mainīts uz {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Kolonnas {header} rediģēšana atcelta",
     "undoAnnouncement": "{header} atjaunots uz {text}",
     "redoAnnouncement": "{header} atkal iestatīts uz {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Kolonna {header} tiek saglabāta",
+    "saveFailed": "Kolonnu {header} neizdevās saglabāt"
   },
   "kanban-board": {
     "cardCount": "Kartītes: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} mainīts uz {text}",
     "editInvalid": "{card}: lauka {field} vērtība nav derīga",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: lauks {field} tiek saglabāts",
+    "saveFailed": "{card}: lauku {field} neizdevās saglabāt",
+    "savingTitle": "{title}: nosaukums tiek saglabāts",
+    "saveTitleFailed": "{title}: nosaukumu neizdevās saglabāt",
     "fieldUndoAnnouncement": "{card}: {field} atjaunots uz {text}",
     "fieldRedoAnnouncement": "{card}: {field} atkal iestatīts uz {text}",
     "titleEditor": "Rediģēt nosaukumu: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} mainīts uz {text}",
     "editInvalid": "{event}: lauka {field} vērtība nav derīga",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: lauks {field} tiek saglabāts",
+    "saveFailed": "{event}: lauku {field} neizdevās saglabāt",
     "undoAnnouncement": "{event}: {field} atjaunots uz {text}",
     "redoAnnouncement": "{event}: {field} atkal iestatīts uz {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} mainīts uz {text}",
     "editInvalid": "{task}: lauka {field} vērtība nav derīga",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: lauks {field} tiek saglabāts",
+    "saveFailed": "{task}: lauku {field} neizdevās saglabāt",
     "undoAnnouncement": "{task}: {field} atjaunots uz {text}",
     "redoAnnouncement": "{task}: {field} atkal iestatīts uz {text}"
   },

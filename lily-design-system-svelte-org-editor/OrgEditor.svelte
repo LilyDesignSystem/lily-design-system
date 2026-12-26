@@ -3,6 +3,7 @@
     lang="ts"
 >
     import type { Snippet } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     import { TOOL_IDS, type ToolId } from "./org-format.js";
 
     export type Messages = Partial<Record<ToolId, string>>;
@@ -119,6 +120,9 @@
         class: className = "",
         ...restProps
     }: Props = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("OrgEditor", "labels", "messages", restProps));
 
     let textarea: HTMLTextAreaElement | undefined = $state(undefined);
 

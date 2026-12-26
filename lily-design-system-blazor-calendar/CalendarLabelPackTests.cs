@@ -31,7 +31,7 @@ public class CalendarLabelPackTests
             var outputs = new List<string>
             {
                 l.WeekNumber!(3), l.EventMoveAnnouncement!(new CalendarEvent { Id = "e1", Title = "T" }, "d"), l.ExportAnnouncement!(DataGridExportFormat.Xlsx, 2, "f"),
-                l.EditAnnouncement!("E", "F", "T"), l.EditInvalid!("E", "F"), l.EditRefused!("E", "F", "M"), l.FieldUndoAnnouncement!("E", "F", "T"),
+                l.EditAnnouncement!("E", "F", "T"), l.EditInvalid!("E", "F"), l.EditRefused!("E", "F", "M"), l.SavingEdit!("C", "F"), l.SaveFailed!("C", "F"), l.FieldUndoAnnouncement!("E", "F", "T"),
                 l.FieldRedoAnnouncement!("E", "F", "T"), l.SearchAnnouncement!(1, 2), l.CopyAnnouncement!(2),
             };
             foreach (var mode in Enum.GetValues<CalendarViewMode>()) { outputs.Add(l.Previous!(mode)); outputs.Add(l.Next!(mode)); }

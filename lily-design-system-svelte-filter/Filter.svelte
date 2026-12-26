@@ -75,7 +75,7 @@
         /** Called with the new filter after every change. */
         onChange?: (group: FilterGroup) => void;
         messages: FilterMessages;
-        /** Show the filter written out in this format under the builder (JSON, SQL, MongoDB or OData). Needs `labels.output`. */
+        /** Show the filter written out in this format under the builder (JSON, SQL, MongoDB or OData). Needs `messages.output`. */
         format?: FilterOutputFormat;
         /** SQL dialect for `format="sql"`. Default `ansi`. */
         dialect?: SqlDialect;
@@ -90,6 +90,7 @@
 
 <script lang="ts">
     import { tick, untrack } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     import {
         EMPTY_FILTER,
         addNode,
@@ -119,6 +120,9 @@
         class: className = "",
         ...restProps
     }: Props = $props();
+
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("Filter", "labels", "messages", restProps));
 
     let statusMessage = $state("");
     let rootEl: HTMLDivElement | undefined = $state();

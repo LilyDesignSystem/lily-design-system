@@ -224,6 +224,10 @@ export type DataGridMessages = {
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     /** Announced after a column moves: (header, 1-based position among the visible columns, how many are visible). */
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     /** Accessible name of a cell's edit button: (column header, row label). Gates the button (for pointer and table-mode use). */
     editCell?: (header: string, rowLabel: string) => string;
     /** Accessible name of the cell editor's field. Defaults to the column header. */
@@ -279,7 +283,11 @@ export type DataGridMessages = {
      * header). Without it the step is dropped silently. P80-T2.
      */
     undoSkipped?: (header: string) => string;
-    /** Announced when `validate` refuses a value: (column header, the message). */
+    /** Announced when `onCellEdit` returns a promise, and again when something is tried that has to wait for it: (column header). */
+    savingEdit?: (header: string) => string;
+    /** Shown in the cell and announced when that promise rejects with no text of its own: (column header). */
+    saveFailed?: (header: string) => string;
+    /** Announced when `validate` refuses a value, or a save fails with its own reason: (column header, the message). */
     editError?: (header: string, message: string) => string;
 };
 
@@ -408,8 +416,12 @@ export type Props = {
         columnId: string;
         fileId: string;
     }) => void;
-    /** Called after a cell edit is committed. The consumer updates `rows`; the grid never mutates them. */
-    onCellEdit?: (edit: DataGridCellEdit) => void;
+    /**
+     * Called when a cell edit is committed. The consumer updates `rows`; the grid never mutates them. Return a promise when the
+     * save can fail: the cell is `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft
+     * and says so (§8.170). Reject with text to give the person your own reason.
+     */
+    onCellEdit?: (edit: DataGridCellEdit) => unknown;
     /**
      * Renders only the rows in view, in a scroll region of `height` px (needs `scroll`). Every row is assumed
      * `rowHeight` px tall; Lily measures nothing. `aria-rowcount` and every row's `aria-rowindex` are always set,

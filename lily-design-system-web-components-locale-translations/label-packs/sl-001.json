@@ -89,6 +89,8 @@
     "filterAnnouncement": "Ujemajočih se vrstic: {matches} od {total}",
     "selectionAnnouncement": "Izbranih: {count}",
     "columnMoveAnnouncement": "Stolpec {header} premaknjen na mesto {position} od {count}",
+    "columnMoveHint": "Alt (Option v Macu) in puščica levo ali desno premakneta ta stolpec",
+    "columnMoveBlocked": "Stolpca {header} ni mogoče premakniti dlje",
     "editCell": "Uredi: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} spremenjeno v {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Urejanje stolpca {header} preklicano",
     "undoAnnouncement": "{header} obnovljeno na {text}",
     "redoAnnouncement": "{header} ponovno nastavljeno na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Shranjevanje stolpca {header}",
+    "saveFailed": "Stolpca {header} ni bilo mogoče shraniti"
   },
   "kanban-board": {
     "cardCount": "Kartice: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} spremenjeno v {text}",
     "editInvalid": "{card}: vrednost polja {field} ni veljavna",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: shranjevanje polja {field}",
+    "saveFailed": "{card}: polja {field} ni bilo mogoče shraniti",
+    "savingTitle": "{title}: shranjevanje naslova",
+    "saveTitleFailed": "{title}: naslova ni bilo mogoče shraniti",
     "fieldUndoAnnouncement": "{card}: {field} obnovljeno na {text}",
     "fieldRedoAnnouncement": "{card}: {field} ponovno nastavljeno na {text}",
     "titleEditor": "Uredi naslov: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} spremenjeno v {text}",
     "editInvalid": "{event}: vrednost polja {field} ni veljavna",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: shranjevanje polja {field}",
+    "saveFailed": "{event}: polja {field} ni bilo mogoče shraniti",
     "undoAnnouncement": "{event}: {field} obnovljeno na {text}",
     "redoAnnouncement": "{event}: {field} ponovno nastavljeno na {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} spremenjeno v {text}",
     "editInvalid": "{task}: vrednost polja {field} ni veljavna",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: shranjevanje polja {field}",
+    "saveFailed": "{task}: polja {field} ni bilo mogoče shraniti",
     "undoAnnouncement": "{task}: {field} obnovljeno na {text}",
     "redoAnnouncement": "{task}: {field} ponovno nastavljeno na {text}"
   },

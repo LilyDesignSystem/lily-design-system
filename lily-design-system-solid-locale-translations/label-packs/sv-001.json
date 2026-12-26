@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} av {total} rader matchar",
     "selectionAnnouncement": "{count} markerade",
     "columnMoveAnnouncement": "{header} flyttad till position {position} av {count}",
+    "columnMoveHint": "Alt (Alternativ på Mac) och vänster eller höger piltangent flyttar den här kolumnen",
+    "columnMoveBlocked": "{header} kan inte flyttas längre",
     "editCell": "Redigera {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ändrad till {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Redigeringen av {header} avbröts",
     "undoAnnouncement": "{header} återställd till {text}",
     "redoAnnouncement": "{header} satt till {text} igen",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Sparar {header}",
+    "saveFailed": "{header} kunde inte sparas"
   },
   "kanban-board": {
     "cardCount": "Kort: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} ändrad till {text}",
     "editInvalid": "{card}: värdet för {field} är ogiltigt",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: sparar {field}",
+    "saveFailed": "{card}: {field} kunde inte sparas",
+    "savingTitle": "{title}: sparar rubriken",
+    "saveTitleFailed": "{title}: rubriken kunde inte sparas",
     "fieldUndoAnnouncement": "{card}: {field} återställd till {text}",
     "fieldRedoAnnouncement": "{card}: {field} satt till {text} igen",
     "titleEditor": "Redigera rubrik: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} ändrad till {text}",
     "editInvalid": "{event}: värdet för {field} är ogiltigt",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: sparar {field}",
+    "saveFailed": "{event}: {field} kunde inte sparas",
     "undoAnnouncement": "{event}: {field} återställd till {text}",
     "redoAnnouncement": "{event}: {field} satt till {text} igen"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} ändrad till {text}",
     "editInvalid": "{task}: värdet för {field} är ogiltigt",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: sparar {field}",
+    "saveFailed": "{task}: {field} kunde inte sparas",
     "undoAnnouncement": "{task}: {field} återställd till {text}",
     "redoAnnouncement": "{task}: {field} satt till {text} igen"
   },

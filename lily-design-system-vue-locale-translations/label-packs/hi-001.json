@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} पंक्तियों में से {matches} मेल खाती हैं",
     "selectionAnnouncement": "{count} चुनी गईं",
     "columnMoveAnnouncement": "{header} को {count} में से स्थान {position} पर ले जाया गया",
+    "columnMoveHint": "Alt (Mac पर Option) और बाईं या दाईं तीर कुंजी इस कॉलम को खिसकाती है",
+    "columnMoveBlocked": "{header} को और आगे नहीं ले जाया जा सकता",
     "editCell": "{header} संपादित करें, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} को {value} में बदला गया",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} का संपादन रद्द किया गया",
     "undoAnnouncement": "{header} को वापस {text} किया गया",
     "redoAnnouncement": "{header} को फिर से {text} पर सेट किया गया",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} को सहेजा जा रहा है",
+    "saveFailed": "{header} को नहीं सहेजा जा सका"
   },
   "kanban-board": {
     "cardCount": "कार्ड: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} को {text} में बदला गया",
     "editInvalid": "{card}: {field} का मान मान्य नहीं है",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{card}: {field} को नहीं सहेजा जा सका",
+    "savingTitle": "{title}: शीर्षक सहेजा जा रहा है",
+    "saveTitleFailed": "{title}: शीर्षक नहीं सहेजा जा सका",
     "fieldUndoAnnouncement": "{card}: {field} को वापस {text} किया गया",
     "fieldRedoAnnouncement": "{card}: {field} को फिर से {text} पर सेट किया गया",
     "titleEditor": "शीर्षक संपादित करें: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} को {text} में बदला गया",
     "editInvalid": "{event}: {field} का मान मान्य नहीं है",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{event}: {field} को नहीं सहेजा जा सका",
     "undoAnnouncement": "{event}: {field} को वापस {text} किया गया",
     "redoAnnouncement": "{event}: {field} को फिर से {text} पर सेट किया गया"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} को {text} में बदला गया",
     "editInvalid": "{task}: {field} का मान मान्य नहीं है",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} को सहेजा जा रहा है",
+    "saveFailed": "{task}: {field} को नहीं सहेजा जा सका",
     "undoAnnouncement": "{task}: {field} को वापस {text} किया गया",
     "redoAnnouncement": "{task}: {field} को फिर से {text} पर सेट किया गया"
   },

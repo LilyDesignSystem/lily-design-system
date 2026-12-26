@@ -89,6 +89,8 @@
     "filterAnnouncement": "{matches} af {total} rækker matcher",
     "selectionAnnouncement": "{count} markeret",
     "columnMoveAnnouncement": "{header} flyttet til position {position} af {count}",
+    "columnMoveHint": "Alt (Option på Mac) og venstre eller højre piletast flytter denne kolonne",
+    "columnMoveBlocked": "{header} kan ikke flyttes længere",
     "editCell": "Rediger {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} ændret til {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Redigering af {header} annulleret",
     "undoAnnouncement": "{header} gendannet til {text}",
     "redoAnnouncement": "{header} sat til {text} igen",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Gemmer {header}",
+    "saveFailed": "{header} kunne ikke gemmes"
   },
   "kanban-board": {
     "cardCount": "Kort: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} ændret til {text}",
     "editInvalid": "{card}: værdien for {field} er ugyldig",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: gemmer {field}",
+    "saveFailed": "{card}: {field} kunne ikke gemmes",
+    "savingTitle": "{title}: gemmer titlen",
+    "saveTitleFailed": "{title}: titlen kunne ikke gemmes",
     "fieldUndoAnnouncement": "{card}: {field} gendannet til {text}",
     "fieldRedoAnnouncement": "{card}: {field} sat til {text} igen",
     "titleEditor": "Rediger titel: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} ændret til {text}",
     "editInvalid": "{event}: værdien for {field} er ugyldig",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: gemmer {field}",
+    "saveFailed": "{event}: {field} kunne ikke gemmes",
     "undoAnnouncement": "{event}: {field} gendannet til {text}",
     "redoAnnouncement": "{event}: {field} sat til {text} igen"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} ændret til {text}",
     "editInvalid": "{task}: værdien for {field} er ugyldig",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: gemmer {field}",
+    "saveFailed": "{task}: {field} kunne ikke gemmes",
     "undoAnnouncement": "{task}: {field} gendannet til {text}",
     "redoAnnouncement": "{task}: {field} sat til {text} igen"
   },

@@ -3,6 +3,7 @@
     module
 >
     import type { Snippet } from "svelte";
+    import { warnRenamedProp } from "./dev-warning";
     import { IconButton } from "@lilydesignsystem/svelte-headless";
     // Only the trigger button composes a headless primitive here.
     // headless `Dialog` renders `{#if open}<dialog ...>` — the element is
@@ -954,6 +955,9 @@
         ...restProps
     }: Props = $props();
 
+    // `labels` is now `messages` (tasks.md P87-T5, P99-T17). Said before anything reads `messages`, which may be missing.
+    untrack(() => warnRenamedProp("DateTimePicker", "labels", "messages", restProps));
+
     // $props.id() is the same on the server and in the browser, so the ids hydrate; a module-level counter ran on
     // across server requests while the browser started again at 1 (P86-T1).
     const instanceId = $props.id();
@@ -1219,7 +1223,7 @@
 
     /**
      * `aria-describedby` for the field: the consumer's hint, plus — while
-     * invalid, with `labels.invalid` supplied — the status region, for the
+     * invalid, with `messages.invalid` supplied — the status region, for the
      * assistive technologies that read `aria-describedby` but not the
      * newer `aria-errormessage`.
      */

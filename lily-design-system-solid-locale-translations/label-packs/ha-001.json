@@ -89,6 +89,8 @@
     "filterAnnouncement": "Layuka {matches} cikin {total} sun yi daidai",
     "selectionAnnouncement": "An zaɓi {count}",
     "columnMoveAnnouncement": "An mayar da {header} zuwa matsayi na {position} cikin {count}",
+    "columnMoveHint": "Alt (Option a Mac) da maɓallin kibiya na hagu ko dama suna matsar da wannan ginshiƙi",
+    "columnMoveBlocked": "Ba za a iya ƙara matsar da {header} ba",
     "editCell": "Gyara {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "An canja {header} zuwa {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "An soke gyaran {header}",
     "undoAnnouncement": "An dawo da {header} zuwa {text}",
     "redoAnnouncement": "An sake saita {header} zuwa {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ana ajiye {header}",
+    "saveFailed": "Ba a iya ajiye {header} ba"
   },
   "kanban-board": {
     "cardCount": "Katuna: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: an canja {field} zuwa {text}",
     "editInvalid": "{card}: ƙimar {field} ba ta da inganci",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ana ajiye {field}",
+    "saveFailed": "{card}: ba a iya ajiye {field} ba",
+    "savingTitle": "{title}: ana ajiye take",
+    "saveTitleFailed": "{title}: ba a iya ajiye take ba",
     "fieldUndoAnnouncement": "{card}: an dawo da {field} zuwa {text}",
     "fieldRedoAnnouncement": "{card}: an sake saita {field} zuwa {text}",
     "titleEditor": "Gyara take: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: an canja {field} zuwa {text}",
     "editInvalid": "{event}: ƙimar {field} ba ta da inganci",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ana ajiye {field}",
+    "saveFailed": "{event}: ba a iya ajiye {field} ba",
     "undoAnnouncement": "{event}: an dawo da {field} zuwa {text}",
     "redoAnnouncement": "{event}: an sake saita {field} zuwa {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: an canja {field} zuwa {text}",
     "editInvalid": "{task}: ƙimar {field} ba ta da inganci",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ana ajiye {field}",
+    "saveFailed": "{task}: ba a iya ajiye {field} ba",
     "undoAnnouncement": "{task}: an dawo da {field} zuwa {text}",
     "redoAnnouncement": "{task}: an sake saita {field} zuwa {text}"
   },

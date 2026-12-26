@@ -6,6 +6,8 @@ All notable changes to this package. Format follows
 
 ## Unreleased
 
+- **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
+
 ## 0.4.1 — 2026-12-25
 
 - **Fixed:** Recheck pending dates when validation rules change. Closing a picker that becomes read-only or disabled prevents an open dialog from committing changes.

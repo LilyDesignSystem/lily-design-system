@@ -12,6 +12,8 @@ import {
     numberInputType,
     parseLocaleNumber,
     sameValue,
+    isPendingSave,
+    saveErrorText,
 } from "./data-grid-editing";
 
 describe("edits respect the available choices at commit time", () => {
@@ -100,6 +102,22 @@ test("radio changes are editable for history but have no draft editor", () => {
     expect(usesCellEditor(radio)).toBe(false);
     expect(usesCellEditor({ type: "select", editable: true })).toBe(true);
     expect(usesCellEditor({ type: "select", editable: false })).toBe(false);
+});
+
+describe("a save that can fail (tasks.md P89-T1)", () => {
+    test("isPendingSave knows a promise, or anything with a then, from a plain return value", () => {
+        expect(isPendingSave(Promise.resolve())).toBe(true);
+        expect(isPendingSave({ then: () => undefined })).toBe(true);
+        for (const value of [undefined, null, 3, "text", {}, { then: 1 }])
+            expect(isPendingSave(value)).toBe(false);
+    });
+
+    test("saveErrorText shows text meant for the person, and never an Error's message", () => {
+        expect(saveErrorText("Taken by another ward", "Not saved")).toBe("Taken by another ward");
+        for (const reason of [new Error("Failed to fetch"), undefined, "", "  ", 500])
+            expect(saveErrorText(reason, "Not saved")).toBe("Not saved");
+        expect(saveErrorText(new Error("Failed to fetch"), undefined)).toBe("");
+    });
 });
 
 describe("isEditableColumn", () => {

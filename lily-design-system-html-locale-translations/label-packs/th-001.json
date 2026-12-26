@@ -45,6 +45,8 @@
     "filterAnnouncement": "ตรงกัน {matches} จาก {total} แถว",
     "selectionAnnouncement": "เลือกแล้ว {count}",
     "columnMoveAnnouncement": "ย้าย {header} ไปตำแหน่งที่ {position} จาก {count}",
+    "columnMoveHint": "Alt (Option บน Mac) และปุ่มลูกศรซ้ายหรือขวาใช้ย้ายคอลัมน์นี้",
+    "columnMoveBlocked": "ไม่สามารถย้าย {header} ต่อไปได้อีก",
     "editCell": "แก้ไข {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "เปลี่ยน {header} เป็น {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "ยกเลิกการแก้ไข {header} แล้ว",
     "undoAnnouncement": "คืนค่า {header} เป็น {text} แล้ว",
     "redoAnnouncement": "ตั้งค่า {header} เป็น {text} อีกครั้งแล้ว",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "กำลังบันทึก {header}",
+    "saveFailed": "ไม่สามารถบันทึก {header}"
   },
   "kanban-board": {
     "cardCount": "การ์ด: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{card}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: กำลังบันทึก {field}",
+    "saveFailed": "{card}: ไม่สามารถบันทึก {field}",
+    "savingTitle": "{title}: กำลังบันทึกชื่อเรื่อง",
+    "saveTitleFailed": "{title}: ไม่สามารถบันทึกชื่อเรื่อง",
     "fieldUndoAnnouncement": "{card}: คืนค่า {field} เป็น {text} แล้ว",
     "fieldRedoAnnouncement": "{card}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว",
     "titleEditor": "แก้ไขชื่อเรื่อง: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{event}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: กำลังบันทึก {field}",
+    "saveFailed": "{event}: ไม่สามารถบันทึก {field}",
     "undoAnnouncement": "{event}: คืนค่า {field} เป็น {text} แล้ว",
     "redoAnnouncement": "{event}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: เปลี่ยน {field} เป็น {text} แล้ว",
     "editInvalid": "{task}: ค่าของ {field} ไม่ถูกต้อง",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: กำลังบันทึก {field}",
+    "saveFailed": "{task}: ไม่สามารถบันทึก {field}",
     "undoAnnouncement": "{task}: คืนค่า {field} เป็น {text} แล้ว",
     "redoAnnouncement": "{task}: ตั้งค่า {field} เป็น {text} อีกครั้งแล้ว"
   },

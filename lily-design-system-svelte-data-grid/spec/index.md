@@ -460,6 +460,8 @@ role="rowheader">`.
   P91-T1).
 - §8.157 `failed` and `empty` never render together; with `failed`, a paged,
   virtual or unknown-count grid's `aria-rowcount` is 1, the header row.
+- §8.169 With `failed`, no body cell is there to hold the tab stop, so it is on the
+  header row, whatever `rows` still holds and whichever key is pressed.
 - §8.158 A Shift range runs from the row clicked before it, kept by its id, so
   sorting or filtering between the two clicks does not move the start to
   another row. When that row is no longer shown, a Shift click selects only the
@@ -467,6 +469,17 @@ role="rowheader">`.
 - §8.159 An undo or redo whose column can no longer be edited is dropped like
   one whose cell changed since: nothing is reported, and `messages.undoSkipped`
   is announced when given (tasks.md P98-T5).
+- §8.170 When `onCellEdit` returns a promise, the cell is `aria-busy` and its
+  editor stays open and read-only until the promise settles. When it resolves,
+  the edit closes, joins the undo history and is announced; when it returns
+  anything else, that happens at once (tasks.md P89-T1).
+- §8.171 When it rejects, the editor keeps the draft with `aria-invalid` and the
+  reason: the rejection when it is text, else `messages.saveFailed`. It is
+  announced, is not in the undo history, and Enter tries again.
+- §8.172 One save runs at a time. Enter, blur, Escape, an edit of another cell and
+  an undo do nothing until it settles, and `messages.savingEdit` is announced.
+- §8.173 A radio choice, undo or redo that fails keeps the old value and shows the
+  reason in the cell. The undo or redo is still there to try again.
 - §8.33 The table sits in a `data-grid-scroll` region named by `label`
   unless `scroll` is `false`; the region is a tab stop only in table mode.
 - §8.34 `Enter` on a body cell without a widget, and a click outside any
@@ -613,6 +626,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 
 - `validate` and `aria-invalid` on a refused cell were already there; undo and redo are new.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onCellEdit`** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onCellEdit`. `messages.undoAnnouncement(header, text)` / `messages.redoAnnouncement(header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
+- **A save that can fail** (§8.170–§8.173, 2026-12-26, tasks.md P89-T1). A grid that closes an editor before the server has answered shows a value that may never have been stored. So `onCellEdit` may return a promise, and nothing says "saved" until it resolves. An `Error`'s message is not shown: it is for developers ("Failed to fetch") and in no particular language, so a consumer who wants the person to read the reason rejects with text. A save under way cannot be called back, so Escape waits too; a consumer whose server may never answer sets a time limit and rejects. The rejection is handled by the grid, so log it before passing it on. In development a failure with no words at all is reported (`messages.saveFailed`). `isPendingSave` and `saveErrorText` in `shared/data-grid-editing.ts` hold the rule. React and Solid wait for `onCellEdit` in the same way. A Vue event and an Angular output return nothing, so those two take a `cellEditHandler`, called after the event. The HTML, Nunjucks and Web Components grids wait for the `onCellEdit` property, not for a `celledit` listener. The Blazor grid takes a `CellEditHandler` that returns a `Task`, and raises `OnCellEdit` only once it has succeeded: an `EventCallback` hides a cancelled task, which is what a request that times out becomes. It passes on an exception thrown before there is a task, and shows the text of a `DataGridSaveException` only.
 - **Undo never overwrites a later change** (rule, 2026-12-12, tasks.md P80-T2). Before a step is applied, the grid reads the cell's value now. Undo applies only while the cell still holds the value that edit left (`record.value`), redo only while it holds what the undo left (`record.previous`). The column must also still be editable (P98-T5, §8.159). Otherwise the row was changed since, by someone else or from outside, or the person may no longer edit it, so the grid applies nothing and calls no `onCellEdit`, drops the step (it goes on neither stack) and announces `messages.undoSkipped` only when the consumer gave it. `undoEdit` / `redoEdit` in `shared/edit-history.ts` take `{ current }` for this and return the dropped step as `skipped`. Tests §8.153–§8.155. Wired in the Svelte, React, Solid, Vue, Angular, Web Components, HTML and Nunjucks grids; Blazor since 2026-12-24 (P98-T5); the Alpine grid has no undo.
 
 ## Defaults, locale, fields, labels and direction (0.10.0, 2026-10-17)
@@ -626,6 +640,8 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **A saved view survives a change of shape** (tasks.md P80-T5). What `storageKey` restores is checked entry by entry (`readViewState`): a width that is not a positive number, an entry for a column the grid no longer has, and a sort that is not `{ columnId, direction }` are dropped, and the rest is kept; unreadable text is ignored without an error. The view is saved with `version: 1`. A view saved before versions has the same fields and is read as version 0; one from another version goes to `storageUpgrade(saved, version)`, which returns it in today's shape (checked like any saved view) or null to ignore it, and is ignored when there is no hook.
 - **Field-specific search.** `filterField` (bindable, `onFilterFieldChange`) limits the text filter to one column; `messages.searchField` (the select's name) with `messages.searchAllFields` (its first option) shows the select, listing the filterable columns. Without a field the whole row is searched.
 - **`movableColumns`** makes every column movable (Alt+Arrow on the header, or drag), unless a column's `movable` is `false`.
+- **Which keys move a column** (§8.174, P89-T2). In grid mode, with two or more visible columns, `messages.columnMoveHint` is the description (`aria-describedby`) of every movable header, beside a rollup's own. It is one `hidden` element for the grid, so it is not on screen and not read on its own. It is one sentence that names both keys, "Alt (Option on a Mac)", because the server cannot know the person's machine. Without it nothing says which keys.
+- **A column that cannot move further** (§8.175, P89-T2). Alt+Arrow at either end moves nothing, keeps the focus and announces `messages.columnMoveBlocked(header)`.
 - **Right-to-left.** The horizontal arrows are visual, so in a right-to-left layout (the nearest `dir`, else the computed direction) ArrowLeft goes to the next cell and ArrowRight to the previous, and Alt+Arrow moves a column the way the arrow points. Vertical keys, Home, End and the page keys do not change. The pure `isRtl` / `logicalKey` are exported.
 - **Labels.** `DataGridMessages` is the one bundle of every string. What each feature needs is listed in `CONTROL_LABELS` (labels that _name a control_) and `ANNOUNCEMENT_LABELS` (live-region messages), and `requiredLabels(features)` / `missingLabels(features, labels)` compute it, so an app can assert in a test that its bundle for a locale is complete. In development the grid logs once, naming the labels its features call for that `messages` leaves out (`warnMissingLabels={false}` silences it; it never logs in production). Lily has no English fallback: a missing label is a control with no name or an announcement never made. `sortAnnouncement` receives the ARIA token (`ascending`, `descending`, `none`), which the bundle turns into its own words.
 - **Row attributes.** `rowAttrs(row)` returns attributes spread onto each body row — the way to put test ids (`data-testid`), data attributes and other hooks on rows (`rowAttrs={(row) => ({ "data-testid": `row-${row.id}` })}`); `rowClass` does the same for classes, and a column's `cellAttrs` / `cellClass` for cells.
@@ -636,7 +652,7 @@ Tests §8.117–§8.148.
 
 Criteria §8.162–§8.168, tasks.md P100-T1 to P100-T6.
 
-**Not split (P100-T8).** The grid adds 30.2 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
+**Not split (P100-T8).** The grid adds 31.4 kB gzipped to a page (2026-12-26, `import-sizes.tsv` in `svelte-headless`). The template uses every
 module, so splitting it would save nothing; only the export code (about 5 kB) could load later, and a copy that waits for a
 download can lose the click that permits it.
 

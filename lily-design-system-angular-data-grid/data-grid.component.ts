@@ -116,7 +116,10 @@ import {
     isInvalidEdit,
     parseEdit,
     sameValue,
+    isPendingSave,
+    saveErrorText,
 } from "./data-grid-editing";
+import { warnMissingProp } from "./dev-warning";
 import { buildExportRows } from "./data-grid-export";
 import {
     chooseRadio,
@@ -364,6 +367,10 @@ export type DataGridLabels = {
     /** Shown above the rows, and read with the table's description, while a column that orders the rows is hidden: (column header, direction). Without it no text says what orders them. */
     hiddenSort?: (header: string, direction: DataGridSortDirection) => string;
     columnMoveAnnouncement?: (header: string, position: number, count: number) => string;
+    /** Says which keys move a column, read with each movable header (in grid mode, where the keys work): "Alt (Option on a Mac) and the left or right arrow key move this column". Without it nothing says so. */
+    columnMoveHint?: string;
+    /** Announced when a column is already at the end it was asked to move past: (header). */
+    columnMoveBlocked?: (header: string) => string;
     editCell?: (header: string, rowLabel: string) => string;
     cellEditor?: (header: string) => string;
     editAnnouncement?: (header: string, value: string) => string;
@@ -385,6 +392,11 @@ export type DataGridLabels = {
     editCancelAnnouncement?: (header: string) => string;
     /** A newer value replaced the one being edited. Defaults to the cancellation announcement. */
     editConflict?: (header: string) => string;
+    /** Announced when `cellEditHandler` returns a promise, and again when something is tried that has to wait for it: (column header). */
+    savingEdit?: (header: string) => string;
+    /** Shown in the cell and announced when that promise rejects with no text of its own: (column header). */
+    saveFailed?: (header: string) => string;
+    /** Announced when `validate` refuses a value, or a save fails with its own reason: (column header, the message). */
     editError?: (header: string, message: string) => string;
 };
 
@@ -400,6 +412,9 @@ export type DataGridFooterContext = {
 };
 
 export type DataGridEntry = { row: DataGridRow; id: string };
+
+/** A cell, and what it says when a save failed with no editor open (a radio choice, an undo). */
+type SaveAt = { rowId: string; columnId: string; text?: string };
 
 type Editing = CellDraft & {
     rowId: string;
@@ -516,6 +531,10 @@ export class DataGridAttrs {
       @for (hiddenSort of hiddenSorts(); track hiddenSort.id) {
         <p class="data-grid-hidden-sort" [id]="hiddenSort.id">{{ hiddenSort.text }}</p>
       }
+      @if (moveHintId(); as moveHint) {
+        <!-- Hidden from everyone, and still read as a header's description. -->
+        <span [id]="moveHint" hidden>{{ labels().columnMoveHint }}</span>
+      }
       @if (scroll()) {
         <!-- A scrollable region must be reachable by keyboard (WCAG 2.1.1); in grid mode a roving cell is already a tab stop. -->
         <div
@@ -603,7 +622,7 @@ export class DataGridAttrs {
                 [attr.tabindex]="isGrid() ? (activeRow() === -1 && activeCol() === colOffset() + i ? 0 : -1) : null"
                 [attr.aria-sort]="ariaSortFor(column)"
                 [attr.data-sort-order]="sortOrderFor(column)"
-                [attr.aria-describedby]="column.type === 'rollup' && labels().rollupDescription ? gridId + '-' + column.id + '-description' : null"
+                [attr.aria-describedby]="headerDescription(column)"
                 [attr.style]="cellStyle(column)"
                 [attr.draggable]="isMovable(column) ? 'true' : null"
                 (dragstart)="onHeaderDragStart(column, $event)"
@@ -711,6 +730,7 @@ export class DataGridAttrs {
                       [attr.data-error]="column.errorOf?.(entry.row) !== undefined ? '' : null"
                       [attr.data-empty]="isMissing(ctx.value) ? '' : null"
                       [attr.data-editing]="isEditingCell(entry, column) ? '' : null"
+                      [attr.aria-busy]="isAt(saving(), entry.id, column.id) ? 'true' : null"
                       [attr.tabindex]="isGrid() ? (activeRow() === item.index && activeCol() === colOffset() + colIndex ? 0 : -1) : null"
                       [attr.style]="cellStyle(column)"
                       [lilyDataGridAttrs]="column.cellAttrs?.(ctx)"
@@ -724,7 +744,15 @@ export class DataGridAttrs {
               </tr>
             }
           }
-          @if (pageEntries().length === 0 && empty(); as emptyTemplate) {
+          @if (failed(); as failedTemplate) {
+            <tr lily-data-table-row className="data-grid-failed-row">
+              <td lily-data-table-td className="data-grid-failed" [attr.colspan]="lastCol() + 1" [attr.role]="isGrid() ? 'gridcell' : 'cell'">
+                <div class="data-grid-failed-message" role="alert">
+                  <ng-container *ngTemplateOutlet="failedTemplate" />
+                </div>
+              </td>
+            </tr>
+          } @else if (pageEntries().length === 0 && empty(); as emptyTemplate) {
             <tr lily-data-table-row className="data-grid-empty-row">
               <td lily-data-table-td className="data-grid-empty" [attr.colspan]="lastCol() + 1" [attr.role]="isGrid() ? 'gridcell' : 'cell'">
                 <ng-container *ngTemplateOutlet="emptyTemplate" />
@@ -759,6 +787,7 @@ export class DataGridAttrs {
               [attr.aria-label]="labels().cellEditor?.(column.header) ?? column.header"
               [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
               [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
+              [readOnly]="!!saving()"
               [value]="editing.draft"
               (input)="setDraft($event)"
               (keydown)="onEditorKeydown($event)"
@@ -768,6 +797,7 @@ export class DataGridAttrs {
               [attr.aria-label]="labels().timeZone?.(column.header) ?? column.header"
               [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
               [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
+              [attr.aria-disabled]="saving() ? 'true' : null"
               (change)="setZone($event)"
               (keydown)="onEditorKeydown($event)"
             >
@@ -782,6 +812,7 @@ export class DataGridAttrs {
             [attr.aria-label]="labels().cellEditor?.(column.header) ?? column.header"
             [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
             [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
+            [attr.aria-disabled]="saving() ? 'true' : null"
             (change)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
             (blur)="onEditorBlur()"
@@ -807,6 +838,7 @@ export class DataGridAttrs {
             [attr.aria-label]="(column.type === 'formula' ? labels().formulaEditor?.(column.header) : undefined) ?? labels().cellEditor?.(column.header) ?? column.header"
             [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
             [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
+            [readOnly]="!!saving()"
             [value]="editing.draft"
             (input)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
@@ -919,6 +951,7 @@ export class DataGridAttrs {
           ></button>
         }
       }
+      @if (isAt(saveError(), entry.id, column.id) && saveError()?.text; as failure) {<span class="data-grid-cell-error">{{ failure }}</span>}
     </ng-template>
   `,
 })
@@ -981,6 +1014,11 @@ export class DataGrid {
     readonly activateRows = input<boolean>(false);
     /** Shown in one row spanning every column when no row is to be shown. */
     readonly empty = input<TemplateRef<void> | undefined>(undefined);
+    /**
+     * The consumer's words when the rows could not be loaded. They replace every row and `empty`, in one `role="alert"`:
+     * a load that failed is never shown as "no rows" (§8.156).
+     */
+    readonly failed = input<TemplateRef<void> | undefined>(undefined);
     /** Rendered inside a `<tfoot>`: a template receiving `{ columns, rows }` as `$implicit`. */
     readonly footer = input<TemplateRef<{ $implicit: DataGridFooterContext }> | undefined>(
         undefined,
@@ -999,6 +1037,12 @@ export class DataGrid {
     readonly exportHandler = input<((file: DataGridExport) => boolean | void) | undefined>(
         undefined,
     );
+    /**
+     * Called when a cell edit is committed, after the `cellEdit` output, for a save that can fail. Return a promise: the cell is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so (§8.170). Reject
+     * with text to give the person your own reason.
+     */
+    readonly cellEditHandler = input<((edit: DataGridCellEdit) => unknown) | undefined>(undefined);
     /** Called before a copy puts text on the clipboard. Return `false` to take over (nothing is copied). The `copy` output fires first. */
     readonly copyHandler = input<
         ((copy: { text: string; rowCount: number }) => boolean | void) | undefined
@@ -1209,6 +1253,26 @@ export class DataGrid {
         }));
     });
 
+    /** The id of the words that say which keys move a column, when there are such words and a column to move (P89-T2). */
+    protected readonly moveHintId = computed(() => {
+        const visible = this.visibleColumns();
+        return this.isGrid() &&
+            this.labels().columnMoveHint &&
+            visible.length > 1 &&
+            visible.some((column) => this.isMovable(column))
+            ? `${this.gridId}-column-move-hint`
+            : null;
+    });
+    /** What a header is read with: what its rollup is, and which keys move it. */
+    protected headerDescription(column: DataGridColumn): string | null {
+        const ids: string[] = [];
+        if (column.type === "rollup" && this.labels().rollupDescription)
+            ids.push(`${this.gridId}-${column.id}-description`);
+        const moveHint = this.moveHintId();
+        if (moveHint && this.isMovable(column)) ids.push(moveHint);
+        return ids.join(" ") || null;
+    }
+
     private readonly plan = computed(() =>
         pagePlan(this.sortedEntries().length, this.page(), this.pageSize()),
     );
@@ -1225,27 +1289,27 @@ export class DataGrid {
         () => this.colOffset() + this.visibleColumns().length - 1,
     );
 
+    /** A grid whose rows could not be loaded shows none of them, whatever `rows` still holds. */
+    private readonly shownRows = computed(() => (this.failed() ? 0 : this.pageEntries().length));
+
     // The roving position clamped to the cells that exist now.
     private readonly roving = computed(() =>
-        clampRoving(
-            this.focusedRow(),
-            this.focusedCol(),
-            this.pageEntries().length,
-            this.lastCol(),
-        ),
+        clampRoving(this.focusedRow(), this.focusedCol(), this.shownRows(), this.lastCol()),
     );
     protected readonly activeRow = computed(() => this.roving().row);
     protected readonly activeCol = computed(() => this.roving().col);
 
     protected readonly indexed = computed(() => !!this.pageSize() || !!this.virtualize());
     private readonly rowCount = computed(() =>
-        this.rowCountUnknown()
-            ? -1
-            : this.pageSize()
-              ? this.sortedEntries().length + 1
-              : this.virtualize()
-                ? this.pageEntries().length + 1
-                : undefined,
+        this.failed() && (this.rowCountUnknown() || this.pageSize() || this.virtualize())
+            ? 1
+            : this.rowCountUnknown()
+              ? -1
+              : this.pageSize()
+                ? this.sortedEntries().length + 1
+                : this.virtualize()
+                  ? this.pageEntries().length + 1
+                  : undefined,
     );
 
     protected readonly renderItems = computed(() => {
@@ -1253,7 +1317,7 @@ export class DataGrid {
         // Angular tracks both old and new items during reconciliation. An old
         // index can refer to another record or be past the end of the new page.
         return windowItems(
-            entries.length,
+            this.shownRows(),
             () => this.activeRow(),
             () => this.scrollTop(),
             this.virtualize(),
@@ -1325,6 +1389,7 @@ export class DataGrid {
 
     constructor() {
         inject(DestroyRef).onDestroy(this.resize.stop);
+        inject(DestroyRef).onDestroy(() => (this.gone = true));
         inject(DestroyRef).onDestroy(this.columnDrag.stop);
         // When the rows on the page change, the roving position follows its record by id; a record that has left the
         // page leaves the position where it is, clamped (§8.150).
@@ -1361,6 +1426,7 @@ export class DataGrid {
             ].join(" ");
             const count = this.rowCount();
             const busy = this.busy();
+            const failed = !!this.failed();
             this.sortedEntries();
             this.pageEntries();
             this.visibleColumns();
@@ -1377,6 +1443,7 @@ export class DataGrid {
                     else table.removeAttribute("aria-rowcount");
                     if (busy) table.setAttribute("aria-busy", "true");
                     else table.removeAttribute("aria-busy");
+                    table.toggleAttribute("data-failed", failed);
                 },
                 { injector: this.injector },
             );
@@ -1787,12 +1854,12 @@ export class DataGrid {
     }
 
     protected isEditingCell(entry: DataGridEntry, column: DataGridColumn): boolean {
-        const e = this.editingState();
-        return !!e && e.rowId === entry.id && e.columnId === column.id;
+        return this.isAt(this.editingState(), entry.id, column.id);
     }
 
     protected startEdit(entry: DataGridEntry, column: DataGridColumn, typed?: string): void {
-        if (!usesCellEditor(column)) return;
+        if (!usesCellEditor(column) || this.waitsForSave()) return;
+        this.saveError.set(null);
         this.editingState.set({
             rowId: entry.id,
             columnId: column.id,
@@ -1819,11 +1886,86 @@ export class DataGrid {
         );
     }
 
+    // One save at a time, so its answer always has a cell to go back to (§8.170).
+    /** Set when the grid is destroyed, so the answer to a save no longer reaches it. */
+    private gone = false;
+    protected readonly saving = signal<SaveAt | null>(null);
+    protected readonly saveError = signal<SaveAt | null>(null);
+
+    protected isAt(at: SaveAt | Editing | null, rowId: string, columnId: string): boolean {
+        return at?.rowId === rowId && at.columnId === columnId;
+    }
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    private waitsForSave(): boolean {
+        const at = this.saving();
+        if (!at) return false;
+        const column = this.resolvedColumns().find((c) => c.id === at.columnId);
+        if (column) this.announce(this.labels().savingEdit?.(column.header));
+        return true;
+    }
+
+    /**
+     * Reports an edit: `cellEdit`, then `cellEditHandler`. `saved` runs once it is certain: at once, or when the promise the handler returned resolves.
+     * Until then the cell is busy, and a rejection keeps the draft and says so. Returns whether it is certain already.
+     */
+    private report(edit: DataGridCellEdit, column: DataGridColumn, saved: () => void): boolean {
+        const at = { rowId: edit.rowId, columnId: edit.columnId };
+        this.saveError.set(null);
+        // Set before the call: whatever it does (a dialog that takes the focus, say) must not commit the edit again.
+        this.saving.set(at);
+        let result: unknown;
+        try {
+            this.cellEdit.emit(edit);
+            result = this.cellEditHandler()?.(edit);
+        } finally {
+            if (!isPendingSave(result)) this.saving.set(null);
+        }
+        if (!isPendingSave(result)) {
+            saved();
+            return true;
+        }
+        // Cleared first, so the same failure twice is announced twice.
+        this.statusMessage.set(this.labels().savingEdit?.(column.header) ?? "");
+        const settle = (finish: () => void): void => {
+            if (this.gone) return; // the grid is gone
+            const inEditor = !!this.rootRef()
+                .nativeElement.querySelector("[data-editing]")
+                ?.contains(document.activeElement);
+            this.saving.set(null);
+            finish();
+            if (inEditor && !this.editingState()) this.focusActiveCell();
+        };
+        result.then(
+            () => settle(saved),
+            (reason: unknown) => settle(() => this.refuseSave(at, column, reason)),
+        );
+        return false;
+    }
+
+    private refuseSave(at: SaveAt, column: DataGridColumn, reason: unknown): void {
+        const text = saveErrorText(reason, this.labels().saveFailed?.(column.header));
+        const current = this.editingState();
+        if (current && this.isAt(current, at.rowId, at.columnId))
+            this.editingState.set({ ...current, error: text || undefined, invalid: true });
+        else this.saveError.set({ ...at, text });
+        this.announce(
+            text === reason ? (this.labels().editError?.(column.header, text) ?? text) : text,
+        );
+        warnMissingProp(
+            "DataGrid",
+            "labels.saveFailed",
+            text,
+            "A save failed and nothing says so.",
+        );
+    }
+
     /** Accepted cell edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through the `cellEdit` output like any edit. */
     private history: EditHistory = EMPTY_HISTORY;
 
     /** Put an earlier cell value back, or re-apply it, through `cellEdit`. */
     private stepHistory(direction: "undo" | "redo"): void {
+        if (this.waitsForSave()) return;
         // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be
         // editable (P98-T5), or the step is dropped.
         const stack = direction === "undo" ? this.history.undo : this.history.redo;
@@ -1840,8 +1982,8 @@ export class DataGrid {
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.history, now) : redoEdit(this.history, now);
-        this.history = step.history;
         if (step.skipped) {
+            this.history = step.history;
             if (column) this.announce(this.labels().undoSkipped?.(column.header));
             return;
         }
@@ -1849,23 +1991,33 @@ export class DataGrid {
         const { value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        this.cellEdit.emit({
-            rowId: entry.id,
-            row: entry.row,
-            columnId: column.id,
-            value: restored,
-            previous: replaced,
-        });
-        const text = column.format ? column.format(restored, entry.row) : String(restored ?? "");
-        this.announce(
-            (direction === "undo"
-                ? this.labels().undoAnnouncement
-                : this.labels().redoAnnouncement)?.(column.header, text),
+        this.report(
+            {
+                rowId: entry.id,
+                row: entry.row,
+                columnId: column.id,
+                value: restored,
+                previous: replaced,
+            },
+            column,
+            () => {
+                // Only now: a step whose save failed is still there to try again.
+                this.history = step.history;
+                const text = column.format
+                    ? column.format(restored, entry.row)
+                    : String(restored ?? "");
+                this.announce(
+                    (direction === "undo"
+                        ? this.labels().undoAnnouncement
+                        : this.labels().redoAnnouncement)?.(column.header, text),
+                );
+            },
         );
     }
 
-    /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused. */
+    /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused or still being saved. */
     protected commitValue(entry: DataGridEntry, column: DataGridColumn, value: unknown): boolean {
+        if (this.waitsForSave()) return false;
         const message = column.validate?.(value, entry.row);
         const previous = heldValue(column, entry.row, defaultAccessor);
         const invalidType = isInvalidEdit(column, value, previous);
@@ -1878,29 +2030,29 @@ export class DataGrid {
             this.announce(this.labels().editError?.(column.header, text));
             return false;
         }
-        this.editingState.set(null);
-        if (!sameValue(value, previous)) {
-            this.history = recordEdit(this.history, {
-                ownerId: entry.id,
-                fieldId: column.id,
-                value,
-                previous,
-            });
-            this.cellEdit.emit({
-                rowId: entry.id,
-                row: entry.row,
-                columnId: column.id,
-                value,
-                previous,
-            });
-            this.announce(
-                this.labels().editAnnouncement?.(
-                    column.header,
-                    column.format ? column.format(value, entry.row) : String(value ?? ""),
-                ),
-            );
+        if (sameValue(value, previous)) {
+            this.editingState.set(null);
+            return true;
         }
-        return true;
+        return this.report(
+            { rowId: entry.id, row: entry.row, columnId: column.id, value, previous },
+            column,
+            () => {
+                this.editingState.set(null);
+                this.history = recordEdit(this.history, {
+                    ownerId: entry.id,
+                    fieldId: column.id,
+                    value,
+                    previous,
+                });
+                this.announce(
+                    this.labels().editAnnouncement?.(
+                        column.header,
+                        column.format ? column.format(value, entry.row) : String(value ?? ""),
+                    ),
+                );
+            },
+        );
     }
 
     private commitEdit(choice?: { value: unknown }): void {
@@ -1927,7 +2079,8 @@ export class DataGrid {
 
     private cancelEdit(conflict = false): void {
         const current = this.editingState();
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || this.waitsForSave()) return;
         this.editingState.set(null);
         const column = this.resolvedColumns().find((c) => c.id === current.columnId);
         if (column)
@@ -1971,7 +2124,10 @@ export class DataGrid {
 
     protected setDraft(event: Event): void {
         const current = this.editingState();
-        if (current)
+        // A select has no read-only state, so a choice made during a save is put back.
+        if (current && this.saving())
+            (event.target as HTMLInputElement | HTMLSelectElement).value = current.draft;
+        else if (current)
             this.editingState.set({
                 ...current,
                 draft: (event.target as HTMLInputElement | HTMLSelectElement).value,
@@ -1982,7 +2138,9 @@ export class DataGrid {
 
     protected setZone(event: Event): void {
         const current = this.editingState();
-        if (current)
+        if (current && this.saving())
+            (event.target as HTMLSelectElement).value = current.zone ?? "";
+        else if (current)
             this.editingState.set({
                 ...current,
                 zone: (event.target as HTMLSelectElement).value,
@@ -2114,6 +2272,7 @@ export class DataGrid {
                 const delta = key === "ArrowRight" ? 1 : -1;
                 if (this.moveColumn(column.id, activeCol - colOffset + delta))
                     this.moveFocus(-1, activeCol + delta);
+                else this.announce(this.labels().columnMoveBlocked?.(column.header));
                 return;
             }
         }

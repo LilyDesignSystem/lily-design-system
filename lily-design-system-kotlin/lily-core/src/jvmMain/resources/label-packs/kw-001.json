@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} a {total} rew a gessenva",
     "selectionAnnouncement": "{count} dewisys",
     "columnMoveAnnouncement": "{header} gwaynys dhe savla {position} a {count}",
+    "columnMoveHint": "Alt (Option war Mac) ha’n seth kledh po dyghow a wra gwaya an goloven ma",
+    "columnMoveBlocked": "Ny yll {header} gwaya pella",
     "editCell": "Golya {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} chanjys dhe {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "Golyans {header} hepkorrys",
     "undoAnnouncement": "{header} restorys dhe {text}",
     "redoAnnouncement": "{header} gorrys arta dhe {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ow kwitha {header}",
+    "saveFailed": "Ny yllis gwitha {header}"
   },
   "kanban-board": {
     "cardCount": "Kardys: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: {field} chanjys dhe {text}",
     "editInvalid": "{card}: ny yw an gwerth rag {field} ewn",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ow kwitha {field}",
+    "saveFailed": "{card}: ny yllis gwitha {field}",
+    "savingTitle": "{title}: ow kwitha an titel",
+    "saveTitleFailed": "{title}: ny yllis gwitha an titel",
     "fieldUndoAnnouncement": "{card}: {field} restorys dhe {text}",
     "fieldRedoAnnouncement": "{card}: {field} gorrys arta dhe {text}",
     "titleEditor": "Golya titel: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: {field} chanjys dhe {text}",
     "editInvalid": "{event}: ny yw an gwerth rag {field} ewn",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ow kwitha {field}",
+    "saveFailed": "{event}: ny yllis gwitha {field}",
     "undoAnnouncement": "{event}: {field} restorys dhe {text}",
     "redoAnnouncement": "{event}: {field} gorrys arta dhe {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: {field} chanjys dhe {text}",
     "editInvalid": "{task}: ny yw an gwerth rag {field} ewn",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ow kwitha {field}",
+    "saveFailed": "{task}: ny yllis gwitha {field}",
     "undoAnnouncement": "{task}: {field} restorys dhe {text}",
     "redoAnnouncement": "{task}: {field} gorrys arta dhe {text}"
   },

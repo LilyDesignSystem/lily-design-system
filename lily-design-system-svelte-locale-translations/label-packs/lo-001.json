@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} ຈາກ {total} ແຖວກົງກັນ",
     "selectionAnnouncement": "ເລືອກແລ້ວ {count}",
     "columnMoveAnnouncement": "ຍ້າຍ {header} ໄປຕຳແໜ່ງ {position} ຈາກ {count}",
+    "columnMoveHint": "Alt (Option ໃນ Mac) ແລະ ປຸ່ມລູກສອນຊ້າຍ ຫຼື ຂວາ ຍ້າຍຖັນນີ້",
+    "columnMoveBlocked": "{header} ບໍ່ສາມາດຍ້າຍຕໍ່ໄປໄດ້",
     "editCell": "ແກ້ໄຂ {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "ປ່ຽນ {header} ເປັນ {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "ຍົກເລີກການແກ້ໄຂ {header} ແລ້ວ",
     "undoAnnouncement": "ຄືນ {header} ເປັນ {text} ແລ້ວ",
     "redoAnnouncement": "ຕັ້ງ {header} ຄືນໃໝ່ເປັນ {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "ກຳລັງບັນທຶກ {header}",
+    "saveFailed": "ບັນທຶກ {header} ບໍ່ໄດ້"
   },
   "kanban-board": {
     "cardCount": "ບັດ: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: ປ່ຽນ {field} ເປັນ {text}",
     "editInvalid": "{card}: ຄ່າສຳລັບ {field} ບໍ່ຖືກຕ້ອງ",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ກຳລັງບັນທຶກ {field}",
+    "saveFailed": "{card}: ບັນທຶກ {field} ບໍ່ໄດ້",
+    "savingTitle": "{title}: ກຳລັງບັນທຶກຫົວຂໍ້",
+    "saveTitleFailed": "{title}: ບັນທຶກຫົວຂໍ້ບໍ່ໄດ້",
     "fieldUndoAnnouncement": "{card}: ຄືນ {field} ເປັນ {text} ແລ້ວ",
     "fieldRedoAnnouncement": "{card}: ຕັ້ງ {field} ຄືນໃໝ່ເປັນ {text}",
     "titleEditor": "ແກ້ໄຂຫົວຂໍ້: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: ປ່ຽນ {field} ເປັນ {text}",
     "editInvalid": "{event}: ຄ່າສຳລັບ {field} ບໍ່ຖືກຕ້ອງ",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ກຳລັງບັນທຶກ {field}",
+    "saveFailed": "{event}: ບັນທຶກ {field} ບໍ່ໄດ້",
     "undoAnnouncement": "{event}: ຄືນ {field} ເປັນ {text} ແລ້ວ",
     "redoAnnouncement": "{event}: ຕັ້ງ {field} ຄືນໃໝ່ເປັນ {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: ປ່ຽນ {field} ເປັນ {text}",
     "editInvalid": "{task}: ຄ່າສຳລັບ {field} ບໍ່ຖືກຕ້ອງ",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ກຳລັງບັນທຶກ {field}",
+    "saveFailed": "{task}: ບັນທຶກ {field} ບໍ່ໄດ້",
     "undoAnnouncement": "{task}: ຄືນ {field} ເປັນ {text} ແລ້ວ",
     "redoAnnouncement": "{task}: ຕັ້ງ {field} ຄືນໃໝ່ເປັນ {text}"
   },

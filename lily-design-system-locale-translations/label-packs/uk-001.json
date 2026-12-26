@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} з {total} рядків збігаються",
     "selectionAnnouncement": "Вибрано: {count}",
     "columnMoveAnnouncement": "{header} переміщено на позицію {position} з {count}",
+    "columnMoveHint": "Alt (Option на Mac) і стрілка вліво або вправо переміщують цей стовпець",
+    "columnMoveBlocked": "{header} не можна перемістити далі",
     "editCell": "Редагувати {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} змінено на {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "Редагування {header} скасовано",
     "undoAnnouncement": "{header} відновлено до {text}",
     "redoAnnouncement": "{header} знову встановлено на {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Збереження {header}",
+    "saveFailed": "{header} не вдалося зберегти"
   },
   "kanban-board": {
     "cardCount": "Картки: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: {field} змінено на {text}",
     "editInvalid": "{card}: значення для {field} недійсне",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: збереження {field}",
+    "saveFailed": "{card}: {field} не вдалося зберегти",
+    "savingTitle": "{title}: збереження назви",
+    "saveTitleFailed": "{title}: назву не вдалося зберегти",
     "fieldUndoAnnouncement": "{card}: {field} відновлено до {text}",
     "fieldRedoAnnouncement": "{card}: {field} знову встановлено на {text}",
     "titleEditor": "Редагувати назву: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: {field} змінено на {text}",
     "editInvalid": "{event}: значення для {field} недійсне",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: збереження {field}",
+    "saveFailed": "{event}: {field} не вдалося зберегти",
     "undoAnnouncement": "{event}: {field} відновлено до {text}",
     "redoAnnouncement": "{event}: {field} знову встановлено на {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: {field} змінено на {text}",
     "editInvalid": "{task}: значення для {field} недійсне",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: збереження {field}",
+    "saveFailed": "{task}: {field} не вдалося зберегти",
     "undoAnnouncement": "{task}: {field} відновлено до {text}",
     "redoAnnouncement": "{task}: {field} знову встановлено на {text}"
   },

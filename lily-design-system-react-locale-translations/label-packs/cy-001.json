@@ -103,6 +103,8 @@
     "filterAnnouncement": "{matches} o {total} rhes yn cyfateb",
     "selectionAnnouncement": "{count} wedi'u dewis",
     "columnMoveAnnouncement": "Symudwyd {header} i safle {position} o {count}",
+    "columnMoveHint": "Mae Alt (Option ar Mac) a'r saeth chwith neu dde yn symud y golofn hon",
+    "columnMoveBlocked": "Ni ellir symud {header} ymhellach",
     "editCell": "Golygu {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Newidiwyd {header} i {value}",
@@ -119,7 +121,9 @@
     "editCancelAnnouncement": "Diddymwyd golygu {header}",
     "undoAnnouncement": "Adferwyd {header} i {text}",
     "redoAnnouncement": "Gosodwyd {header} eto i {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Yn cadw {header}",
+    "saveFailed": "Methwyd cadw {header}"
   },
   "kanban-board": {
     "cardCount": "Cardiau: {count}",
@@ -179,6 +183,10 @@
     "editAnnouncement": "{card}: newidiwyd {field} i {text}",
     "editInvalid": "{card}: nid yw gwerth {field} yn ddilys",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: yn cadw {field}",
+    "saveFailed": "{card}: methwyd cadw {field}",
+    "savingTitle": "{title}: yn cadw'r teitl",
+    "saveTitleFailed": "{title}: methwyd cadw'r teitl",
     "fieldUndoAnnouncement": "{card}: adferwyd {field} i {text}",
     "fieldRedoAnnouncement": "{card}: gosodwyd {field} eto i {text}",
     "titleEditor": "Golygu'r teitl: {title}",
@@ -221,6 +229,8 @@
     "editAnnouncement": "{event}: newidiwyd {field} i {text}",
     "editInvalid": "{event}: nid yw gwerth {field} yn ddilys",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: yn cadw {field}",
+    "saveFailed": "{event}: methwyd cadw {field}",
     "undoAnnouncement": "{event}: adferwyd {field} i {text}",
     "redoAnnouncement": "{event}: gosodwyd {field} eto i {text}"
   },
@@ -268,6 +278,8 @@
     "editAnnouncement": "{task}: newidiwyd {field} i {text}",
     "editInvalid": "{task}: nid yw gwerth {field} yn ddilys",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: yn cadw {field}",
+    "saveFailed": "{task}: methwyd cadw {field}",
     "undoAnnouncement": "{task}: adferwyd {field} i {text}",
     "redoAnnouncement": "{task}: gosodwyd {field} eto i {text}"
   },

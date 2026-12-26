@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} ក្នុងចំណោម {total} ជួរដេកត្រូវគ្នា",
     "selectionAnnouncement": "បានជ្រើសរើស {count}",
     "columnMoveAnnouncement": "បានផ្លាស់ប្តូរ {header} ទៅទីតាំង {position} នៃ {count}",
+    "columnMoveHint": "Alt (Option លើ Mac) និងគ្រាប់ចុចព្រួញឆ្វេង ឬស្តាំ ផ្លាស់ទីជួរឈរនេះ",
+    "columnMoveBlocked": "មិនអាចផ្លាស់ទី {header} បន្តទៀតបានទេ",
     "editCell": "កែសម្រួល {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "បានប្តូរ {header} ទៅ {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "បានបោះបង់ការកែសម្រួល {header}",
     "undoAnnouncement": "បានស្តារ {header} ទៅ {text}",
     "redoAnnouncement": "បានកំណត់ {header} ឡើងវិញទៅ {text}",
-    "editError": "{header}៖ {message}"
+    "editError": "{header}៖ {message}",
+    "savingEdit": "កំពុងរក្សាទុក {header}",
+    "saveFailed": "មិនអាចរក្សាទុក {header} បានទេ"
   },
   "kanban-board": {
     "cardCount": "កាត៖ {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}៖ បានប្តូរ {field} ទៅ {text}",
     "editInvalid": "{card}៖ តម្លៃសម្រាប់ {field} មិនត្រឹមត្រូវទេ",
     "editRefused": "{card}៖ {field}៖ {message}",
+    "savingEdit": "{card}៖ កំពុងរក្សាទុក {field}",
+    "saveFailed": "{card}៖ មិនអាចរក្សាទុក {field} បានទេ",
+    "savingTitle": "{title}៖ កំពុងរក្សាទុកចំណងជើង",
+    "saveTitleFailed": "{title}៖ មិនអាចរក្សាទុកចំណងជើងបានទេ",
     "fieldUndoAnnouncement": "{card}៖ បានស្តារ {field} ទៅ {text}",
     "fieldRedoAnnouncement": "{card}៖ បានកំណត់ {field} ឡើងវិញទៅ {text}",
     "titleEditor": "កែសម្រួលចំណងជើង៖ {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}៖ បានប្តូរ {field} ទៅ {text}",
     "editInvalid": "{event}៖ តម្លៃសម្រាប់ {field} មិនត្រឹមត្រូវទេ",
     "editRefused": "{event}៖ {field}៖ {message}",
+    "savingEdit": "{event}៖ កំពុងរក្សាទុក {field}",
+    "saveFailed": "{event}៖ មិនអាចរក្សាទុក {field} បានទេ",
     "undoAnnouncement": "{event}៖ បានស្តារ {field} ទៅ {text}",
     "redoAnnouncement": "{event}៖ បានកំណត់ {field} ឡើងវិញទៅ {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}៖ បានប្តូរ {field} ទៅ {text}",
     "editInvalid": "{task}៖ តម្លៃសម្រាប់ {field} មិនត្រឹមត្រូវទេ",
     "editRefused": "{task}៖ {field}៖ {message}",
+    "savingEdit": "{task}៖ កំពុងរក្សាទុក {field}",
+    "saveFailed": "{task}៖ មិនអាចរក្សាទុក {field} បានទេ",
     "undoAnnouncement": "{task}៖ បានស្តារ {field} ទៅ {text}",
     "redoAnnouncement": "{task}៖ បានកំណត់ {field} ឡើងវិញទៅ {text}"
   },

@@ -45,6 +45,8 @@
     "filterAnnouncement": "{total} 行入面有 {matches} 行符合",
     "selectionAnnouncement": "已揀 {count} 項",
     "columnMoveAnnouncement": "{header} 已移到第 {position} 位,共 {count} 位",
+    "columnMoveHint": "Alt(Mac 用 Option)加左右方向鍵可以移動呢欄",
+    "columnMoveBlocked": "{header} 唔可以再移",
     "editCell": "編輯 {header},{rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} 已改為 {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "已取消編輯 {header}",
     "undoAnnouncement": "{header} 已還原做 {text}",
     "redoAnnouncement": "{header} 已重新設定做 {text}",
-    "editError": "{header}:{message}"
+    "editError": "{header}:{message}",
+    "savingEdit": "正在儲存 {header}",
+    "saveFailed": "{header} 儲存唔到"
   },
   "kanban-board": {
     "cardCount": "卡片:{count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}:{field} 已改為 {text}",
     "editInvalid": "{card}:{field} 嘅值無效",
     "editRefused": "{card}:{field}:{message}",
+    "savingEdit": "{card}:正在儲存 {field}",
+    "saveFailed": "{card}:{field} 儲存唔到",
+    "savingTitle": "{title}:正在儲存標題",
+    "saveTitleFailed": "{title}:標題儲存唔到",
     "fieldUndoAnnouncement": "{card}:{field} 已還原做 {text}",
     "fieldRedoAnnouncement": "{card}:{field} 已重新設定做 {text}",
     "titleEditor": "編輯標題:{title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}:{field} 已改為 {text}",
     "editInvalid": "{event}:{field} 嘅值無效",
     "editRefused": "{event}:{field}:{message}",
+    "savingEdit": "{event}:正在儲存 {field}",
+    "saveFailed": "{event}:{field} 儲存唔到",
     "undoAnnouncement": "{event}:{field} 已還原做 {text}",
     "redoAnnouncement": "{event}:{field} 已重新設定做 {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}:{field} 已改為 {text}",
     "editInvalid": "{task}:{field} 嘅值無效",
     "editRefused": "{task}:{field}:{message}",
+    "savingEdit": "{task}:正在儲存 {field}",
+    "saveFailed": "{task}:{field} 儲存唔到",
     "undoAnnouncement": "{task}:{field} 已還原做 {text}",
     "redoAnnouncement": "{task}:{field} 已重新設定做 {text}"
   },

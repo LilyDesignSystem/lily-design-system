@@ -57,6 +57,8 @@ Bubbling `CustomEvent`s on the grid: `lily:sort` (`{ sort }`), `lily:page` (`{ p
   it covers. The `selected` export scope takes every selected row, also those a filter hides.
 - `hold()` keeps every row in place while `rows` changes. `pendingRows` (`{ added, moved, leaving }`) counts what waits, and `release()` puts the
   waiting rows in their places. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
+- `failed` takes your words when the rows could not be loaded. They replace every row and `labels.empty`, in one `role="alert"`, so a load that
+  failed is never read as "no rows". Set it back to `""` when the rows are there. The snippet has the markup.
 - `labels.hiddenSort(header, direction)` is shown above the rows, and read with the table's description, when a sorted column is hidden.
 - `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of changes and returns what it skipped, with the reason.
 

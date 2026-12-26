@@ -4745,15 +4745,51 @@ model, fuzzy ranking, a feature registry with gated types, devtools.
 From [spec/lessons/mui/react-data-grid](spec/lessons/mui/react-data-grid/index.md), in priority order. Nothing built
 yet. Svelte first, then the other nine data-grid catalogs.
 
-- [ ] **P89-T1 A save that can fail.** `onCellEdit` may return a promise. Until it settles the cell is `aria-busy` and
+- [x] **P89-T1 A save that can fail.** `onCellEdit` may return a promise. Until it settles the cell is `aria-busy` and
       the editor stays open; a rejection keeps the draft, sets `aria-invalid`, shows the consumer's error text (from the
       rejection, or `messages.saveFailed`) and announces it; a resolution commits and closes. Undo records only saves that
       succeeded. Verify: a test where a rejected save leaves the old value in `rows` and the draft in the editor, and one
       where a slow save cannot be committed twice.
-- [ ] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
+      Progress (2026-12-26): Svelte done (spec §8.170–§8.173, six tests, `e2e/slow-save.spec.ts`). Radio choices, undo and redo wait
+      and can fail too. An `Error`'s message is not shown, only text. React, Solid, Vue and Angular the same day (`cellEditHandler` in Vue
+      and Angular, whose events return nothing). HTML, Nunjucks and Web Components too, for the `onCellEdit` property, and Blazor with
+      `CellEditHandler` (Alpine's grid does not edit). Both messages are in the 64 label
+      packs, 63 of them unreviewed drafts. The kanban board, calendar and Gantt chart are P89-T1b.
+- [ ] **P89-T1b The same for the other boards.** The kanban board (field edits), calendar and Gantt chart also edit in place and
+      do not wait for a promise. Give them the grid's behaviour (spec/data-grid §8.170 to §8.173): busy until the save settles, the
+      draft or old value kept and the failure said when it does not. Svelte first, then the ports. Verify: the grid's tests, ported.
+      Progress (2026-12-26): Svelte done for all three (`slow-save.test.ts` in each), kanban titles too; the logic is
+      `handOverEdit` in `shared/edit-history.ts`. Checking it in Chromium showed that Tab from one field to the next closed the next
+      editor, because Chromium sends a blur as the old one is removed; fixed in Svelte. React done too (it never had that blur; checked in three browsers). A field that Tab opens after a save must start
+      from the record as it is then, not as it was before the save (`slow-save.test` covers it). Solid and Vue done, checked in the
+      same three browsers: Vue had the blur too, and calls the props `fieldEditHandler` and `titleEditHandler`, as an event cannot be
+      waited for; in Solid, new data had left the Gantt chart's typed fields unchanged and taken focus from an open kanban or
+      calendar editor, both fixed. Angular done: the inputs are `fieldEditHandler` and `titleEditHandler`, and its boards had the
+      same Chromium fault, fixed. HTML and Web Components done for the kanban board and calendar, through the `onFieldEdit` and
+      `onTitleEdit` properties: in Chromium, new data arriving while someone typed had saved the half-typed value, fixed.
+      Nunjucks done for all three, through the client options `onFieldEdit` and `onTitleEdit`: its calendar had thrown an error in
+      Chromium when `setEvents` ran while someone typed, fixed. Blazor done for all three, as the grid does it:
+      `FieldEditHandler` and `TitleEditHandler` save, and `OnFieldEdit` and `OnTitleEdit` follow. Checked in a Blazor Server app
+      in the same three browsers: a record arriving above the one being edited took the focus, and in Chromium saved the half-typed
+      value, fixed. `savingEdit`, `saveFailed`, `savingTitle` and `saveTitleFailed` are in all
+      64 label packs, 63 of them unreviewed drafts. Left: the HTML and Web Components Gantt chart (same fault; the Web Components
+      patch needs refreshing with it, and `KNOWN_GAPS` in `bin/check-label-packs` lists its two labels until then). `onTaskChange` in the Gantt chart does not wait either.
+- [ ] **P89-T1c A click on the next field is lost.** In the HTML kanban board, calendar and Gantt chart, clicking another field's
+      button while an editor is open saves and closes the first editor but does not open the second, and focus goes to the page
+      (Chromium, Firefox and WebKit, 2026-12-26): leaving the editor redraws the content between the press and the release, so the
+      button that was pressed is gone. The three Nunjucks boards lose the click too (checked the same day, before and after P89-T1b).
+      Check Web Components, which redraws the same way. Verify: a browser test that types in one field, clicks the next, and finds
+      its editor open and focused.
+- [ ] **P89-T1d An accepted edit is announced as it is stored, not as it is shown.** `evaluateEdit` in `shared/typed-fields.ts` gives
+      `text` as `String(value)`, so choosing "Bo" in a select whose option id is `b` announces "b", and a price loses its currency;
+      undo and redo already use `fieldText`. The Nunjucks boards do too since 2026-12-26. Fix it in the shared function for every
+      kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
+- [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is
       on the header; the blocked move is announced once.
+      Done 2026-12-26 in the nine grids that move columns (spec §8.174, §8.175); the pack says "Alt (Option on a Mac)", as a server
+      cannot know the machine. The kanban board's and Gantt chart's own keys are not described yet.
 - [ ] **P89-T3 A list layout for narrow screens.** Research and decide: a rendering of the same grid state as a list
       (each row an item, each value labelled by its column), chosen by the consumer, beside today's
       `horizontal-scroller` answer. Record the decision, the screen-reader behaviour of each, and a 320px test.
@@ -4791,14 +4827,16 @@ Declined, with the reason in the lessons page: a Material Design theme, per-comp
 
 From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-16), in priority order. Nothing built yet.
 
-- [ ] **P91-T1 Failed is not empty.** `data-grid` gets a state for rows that could not be loaded (a `failed` snippet,
+- [x] **P91-T1 Failed is not empty.** (done 2026-12-26) `data-grid` gets a state for rows that could not be loaded (a `failed` snippet,
       or `error` text, named in the P87-T5 pass): it replaces the rows and the `empty` snippet, carries `role="alert"`
       once, and keeps the toolbar so a retry control can sit there; the grid never shows `empty` while it is set. The
       healthcare guide gets the rule for any check or list: a check that failed says it failed and what to do instead,
       never "none found". Svelte first, then the nine ports. Verify: a test that `failed` and `empty` never render
       together; the guide rule with OpenEMR #15827 as its source.
-      Progress (2026-12-16): Svelte done (`failed` snippet, spec §8.156–§8.157, three tests, the healthcare guide rule); the nine
-      ports remain.
+      Progress (2026-12-16): Svelte done (`failed` snippet, spec §8.156–§8.157, three tests, the healthcare guide rule).
+      Ports done 2026-12-26: React, Solid, Vue, Angular, HTML, Nunjucks, Web Components, Blazor and Alpine, each tested. The three grids
+      that draw themselves again on every change keep the alert in the document, so a search does not repeat it. Also fixed, Svelte
+      included: a key press could leave a failed grid that still held rows with no tab stop (§8.169).
 - [ ] **P91-T2 Patient flags in the banner.** In the `/patient-banner` example and the patient banner pattern: flags as
       text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
       expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag
@@ -5552,9 +5590,11 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       jobs built the site. Fixed: ten calls pass `messages`; the calendar, grid, Gantt and kanban demos had lost their labels in
       silence, since the prop is optional there. The helpers, patient administration and worldwide tutorials (every language) and
       the Svelte label pack README taught the old prop. `bin/ci --job site-build` type-checks and prerenders the site in `ci.yml`.
-- [ ] **P99-T17 (P2) A renamed prop should fail loudly.** A Svelte helper given `labels` puts it in its rest props and renders
+- [x] **P99-T17 (P2) A renamed prop should fail loudly.** (done 2026-12-26) A Svelte helper given `labels` puts it in its rest props and renders
       `labels="[object Object]"` on the root, with no name on its controls. Advice: a development warning when `labels` is passed to
       a package that takes `messages`, for one minor release. Verify: a test per helper.
+      `warnRenamedProp` in `shared/dev-warning.ts`, called by all ten Svelte helpers that take `messages`, each with a
+      `renamed-prop.test.ts`. The data grid's and kanban board's own warnings still said `labels`; they say `messages` now.
 - [x] **P99-T18 (P1) Every unit test file runs.** (done 2026-12-24)
       Twenty test files in five Angular packages (`calendar`, `data-grid`, `gantt-chart`, `kanban-board`, `time-zone-picker`) and one in
       Nunjucks headless were outside their vitest `include`, so they had never run there. All passed once included.
@@ -5607,7 +5647,7 @@ install it, and take no code from it.
 - [x] **P100-T8 (P3) What `data-grid` costs a page.** Extend `bin/generate-import-sizes` to the grid-like Svelte helpers, minified and
       gzipped without the Svelte runtime. Then answer the question P88 left open: whether the grid is big enough to split. Verify:
       `--check` fails when a size moves.
-      Done 2026-12-26: 30.2 kB gzipped. Not split; the reason is in the Svelte spec and `BENCHMARKS.md`.
+      Done 2026-12-26: 30.6 kB gzipped. Not split; the reason is in the Svelte spec and `BENCHMARKS.md`.
 - [x] **P100-T9 (P3) "Symptom, cause, fix" in the data-grid docs.** For example: a control is missing (its label is not in `messages`);
       selection jumps after a refresh (no `rowId`); sorting is slow (`rows` in `$state`). Add a short manual check for custom cells: keyboard
       only, screen reader, 200% zoom, not colour alone. Verify: each symptom was reproduced once before it was written down.

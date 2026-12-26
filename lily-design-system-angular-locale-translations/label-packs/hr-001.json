@@ -89,6 +89,8 @@
     "filterAnnouncement": "Podudarnih redaka: {matches} od {total}",
     "selectionAnnouncement": "Odabrano: {count}",
     "columnMoveAnnouncement": "Stupac {header} premješten na položaj {position} od {count}",
+    "columnMoveHint": "Alt (Option na Macu) i strelica lijevo ili desno premještaju ovaj stupac",
+    "columnMoveBlocked": "Stupac {header} nije moguće premjestiti dalje",
     "editCell": "Uredi: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} promijenjeno u {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Uređivanje stupca {header} otkazano",
     "undoAnnouncement": "{header} vraćeno na {text}",
     "redoAnnouncement": "{header} ponovno postavljeno na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Spremanje stupca {header}",
+    "saveFailed": "Stupac {header} nije bilo moguće spremiti"
   },
   "kanban-board": {
     "cardCount": "Kartice: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} promijenjeno u {text}",
     "editInvalid": "{card}: vrijednost polja {field} nije valjana",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: spremanje polja {field}",
+    "saveFailed": "{card}: polje {field} nije bilo moguće spremiti",
+    "savingTitle": "{title}: spremanje naslova",
+    "saveTitleFailed": "{title}: naslov nije bilo moguće spremiti",
     "fieldUndoAnnouncement": "{card}: {field} vraćeno na {text}",
     "fieldRedoAnnouncement": "{card}: {field} ponovno postavljeno na {text}",
     "titleEditor": "Uredi naslov: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} promijenjeno u {text}",
     "editInvalid": "{event}: vrijednost polja {field} nije valjana",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: spremanje polja {field}",
+    "saveFailed": "{event}: polje {field} nije bilo moguće spremiti",
     "undoAnnouncement": "{event}: {field} vraćeno na {text}",
     "redoAnnouncement": "{event}: {field} ponovno postavljeno na {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} promijenjeno u {text}",
     "editInvalid": "{task}: vrijednost polja {field} nije valjana",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: spremanje polja {field}",
+    "saveFailed": "{task}: polje {field} nije bilo moguće spremiti",
     "undoAnnouncement": "{task}: {field} vraćeno na {text}",
     "redoAnnouncement": "{task}: {field} ponovno postavljeno na {text}"
   },

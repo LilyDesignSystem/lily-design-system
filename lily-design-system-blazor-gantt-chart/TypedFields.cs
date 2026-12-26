@@ -7,11 +7,107 @@
 // Ported from the canonical Svelte package's typed-fields.ts.
 
 using System.Globalization;
+using System.Text.Json;
+using Microsoft.JSInterop;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
 /// <summary>What committing a draft does: refused as invalid for the field's type, or accepted.</summary>
 internal sealed record FieldEditOutcome(bool Invalid, object? Value = null, object? Previous = null, bool Changed = false, string Text = "", string? Message = null);
+
+/// <summary>
+/// The save under way and the last one that failed, for an edit handler that returns a task (tasks.md P89-T1b). One at a time, so
+/// its answer always has a field to go back to. As in the data grid (its spec §8.170 to §8.173).
+/// </summary>
+internal sealed class FieldSaves
+{
+    /// <summary>The record and field being saved, or null.</summary>
+    internal (string Owner, string Field)? Saving { get; private set; }
+
+    /// <summary>A failure to show beside a field whose editor is not open: an undo or redo.</summary>
+    internal (string Owner, string Field, string Text)? Failed { get; set; }
+
+    /// <summary>The person moved on during a save, so the focus is not brought back.</summary>
+    internal bool EditorLeft { get; set; }
+
+    internal bool IsSaving(string owner, string field) => Saving == (owner, field);
+
+    internal string? FailureOf(string owner, string field)
+        => Failed is { Text.Length: > 0 } failed && failed.Owner == owner && failed.Field == field ? failed.Text : null;
+
+    // New data can draw the editor anew in another place: the browser drops the focus, and Chromium sends a blur as the old element
+    // goes, which must not commit a half-typed value. A blur is held until the browser has said where the focus is.
+    private int _keeping;
+    private bool _keepPending;
+    private bool _blurHeld;
+
+    /// <summary>Called when parameters arrive: an open editor that the person is in keeps the focus through the next render.</summary>
+    internal void KeepEditor(bool open)
+    {
+        if (!open || EditorLeft || _keepPending) return;
+        _keepPending = true;
+        _keeping++;
+    }
+
+    /// <summary>Whether a blur has to wait, because the render under way may have caused it.</summary>
+    internal bool HoldsBlur()
+    {
+        if (_keeping == 0) return false;
+        _blurHeld = true;
+        return true;
+    }
+
+    /// <summary>After a render: puts a dropped focus back in the editor. Returns whether the held blur was real, so its commit is due.</summary>
+    internal async Task<bool> EditorLeftAfterRenderAsync(IJSRuntime js, string editorId)
+    {
+        if (!_keepPending) return false;
+        _keepPending = false;
+        var inEditor = false;
+        try
+        {
+            inEditor = await js.InvokeAsync<bool>("eval", $"(function(){{var d=document,e=d.getElementById({JsonSerializer.Serialize(editorId)}),a=d.activeElement;if(e&&(!a||a===d.body))e.focus({{preventScroll:true}});return !!e&&d.activeElement===e;}})()");
+        }
+        catch
+        {
+            // ignore prerender / interop failure
+        }
+        _keeping--;
+        if (_keeping > 0) return false;
+        var left = _blurHeld && !inEditor;
+        _blurHeld = false;
+        return left;
+    }
+
+    /// <summary>
+    /// Runs <paramref name="save"/> and waits; <paramref name="waiting"/> is called when it does not end at once. Returns whether it
+    /// succeeded, and the reason to show when the handler gave one in a <see cref="DataGridSaveException"/>.
+    /// </summary>
+    internal async Task<(bool Saved, string? Reason)> RunAsync(string owner, string field, Func<Task>? save, Action waiting)
+    {
+        Failed = null;
+        if (save is null) return (true, null);
+        Saving = (owner, field);
+        try
+        {
+            // An exception thrown before there is a task is a mistake in the code, not a failed save, and is passed on.
+            var task = save();
+            if (!task.IsCompleted) waiting();
+            try
+            {
+                await task;
+                return (true, null);
+            }
+            catch (Exception reason)
+            {
+                return (false, (reason as DataGridSaveException)?.Reason);
+            }
+        }
+        finally
+        {
+            Saving = null;
+        }
+    }
+}
 
 internal static class TypedFields
 {

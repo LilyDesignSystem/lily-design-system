@@ -131,10 +131,18 @@ export type KanbanLabels = {
     editInvalid?: (cardTitle: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (card title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (cardTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `fieldEditHandler` returns a promise, and again when something is tried that has to wait for it: (card title, field header). */
+    savingEdit?: (cardTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (card title, field header). */
+    saveFailed?: (cardTitle: string, fieldHeader: string) => string;
     /** Accessible name of a card's title editor: (the card's current title). Defaults to the title. */
     titleEditor?: (cardTitle: string) => string;
     /** Announced after a title edit: (previous title, new title). */
     titleEditAnnouncement?: (previous: string, title: string) => string;
+    /** Announced when `titleEditHandler` returns a promise, and again when something is tried that has to wait for it: (the title it had). */
+    savingTitle?: (cardTitle: string) => string;
+    /** Shown by the title and announced when that promise rejects with no text of its own: (the title it had). */
+    saveTitleFailed?: (cardTitle: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier field value back: (card title, field header, the restored text). */
     fieldUndoAnnouncement?: (cardTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies a field edit: (card title, field header, the text). */
@@ -201,6 +209,14 @@ export type Props = {
     exportScope?: "view" | "selected";
     /** Called before the download with the finished file. Return `false` to skip the built-in download. */
     exportHandler?: (file: KanbanExport) => boolean | void;
+    /**
+     * Called with each accepted field edit, after the `field-edit` event, for a save that can fail. Return a promise: the field is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to
+     * give the person your own reason. Setting it makes fields editable, as a `field-edit` listener does.
+     */
+    fieldEditHandler?: (edit: KanbanFieldEdit) => unknown;
+    /** The same for a card's title, after the `title-edit` event. Setting it makes titles editable. */
+    titleEditHandler?: (edit: KanbanTitleEdit) => unknown;
     /** Called before a copy puts text on the clipboard. Return `false` to take over (nothing is copied). The `copy` event fires first. */
     copyHandler?: (copy: { text: string; rowCount: number }) => boolean | void;
     /** Optional visible caption, passed through to KanbanTable. */
@@ -306,11 +322,13 @@ import { edgeScroll } from "./drag-edge-scroll";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -372,6 +390,8 @@ const props = withDefaults(defineProps<Props>(), {
     exportFilename: "kanban-board",
     exportScope: "view",
     exportHandler: undefined,
+    fieldEditHandler: undefined,
+    titleEditHandler: undefined,
     copyHandler: undefined,
     labels: () => ({}),
     class: "",
@@ -410,10 +430,12 @@ const emit = defineEmits<{
 }>();
 
 // The listener's presence decides whether fields are editable, so it is read from the vnode.
-const hasFieldEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
+const hearsFieldEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
     ?.onFieldEdit;
-const hasTitleEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
+const hasFieldEdit = (): boolean => hearsFieldEdit || !!props.fieldEditHandler;
+const hearsTitleEdit = !!(getCurrentInstance()?.vnode.props as Record<string, unknown> | null)
     ?.onTitleEdit;
+const hasTitleEdit = (): boolean => hearsTitleEdit || !!props.titleEditHandler;
 
 defineSlots<{
     card?: (ctx: KanbanCardContext) => unknown;
@@ -651,18 +673,128 @@ watch(search, () => {
 // Type defaults (format, compare, export value) resolved once per `fields` / `locale` change, never per card or keystroke.
 const resolvedFields = computed(() => resolveFields(props.fields, props.locale));
 const isFieldEditable = (f: KanbanField, card: KanbanCard) =>
-    hasFieldEdit && !props.readonly && !card.locked && isEditableField(f);
+    hasFieldEdit() && !props.readonly && !card.locked && isEditableField(f);
 const fieldText = (f: ResolvedField, card: KanbanCard): string => fieldTextOf(f, card.values);
 
 /** The field being edited, if any: the draft is the editor's text. */
-const editing = ref<{ cardId: string; fieldId: string; draft: Draft; invalid?: boolean } | null>(
-    null,
-);
+const editing = ref<{
+    cardId: string;
+    fieldId: string;
+    draft: Draft;
+    invalid?: boolean;
+    error?: string;
+} | null>(null);
 /** Accepted field edits, for Ctrl/Cmd+Z once there is no move left to undo. The consumer owns the data, so an undo is reported through `field-edit`. */
 let history: EditHistory = EMPTY_HISTORY;
 
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { cardId: string; fieldId: string; error?: string };
+// One save at a time, so its answer always has a field to go back to (P89-T1b).
+const saving = ref<SaveAt | null>(null);
+const saveError = ref<SaveAt | null>(null);
+const isAt = (at: SaveAt | null, cardId: string, fieldId: string): boolean =>
+    at?.cardId === cardId && at.fieldId === fieldId;
+
+/** Whether an edit has to wait for the save under way; says which one it waits for. */
+function waitsForSave(): boolean {
+    const at = saving.value;
+    if (!at) return false;
+    const card = effectiveCards.value.find((c) => c.id === at.cardId);
+    const f = resolvedFields.value.find((x) => x.id === at.fieldId);
+    if (card && f) announce(props.labels?.savingEdit?.(resolveCardLabel(card), f.header));
+    else if (card) announce(props.labels?.savingTitle?.(resolveCardLabel(card)));
+    return true;
+}
+
+/**
+ * Reports an edit: `field-edit`, then `fieldEditHandler`. `saved` runs once the edit is certain, and then `after`, unless the person
+ * has moved on from the editor while the save ran.
+ */
+function report(
+    card: KanbanCard,
+    f: ResolvedField,
+    value: unknown,
+    previous: unknown,
+    saved: () => void,
+    after?: () => void,
+): void {
+    const at = { cardId: card.id, fieldId: f.id };
+    const edit = { ...at, value, previous };
+    saveError.value = null;
+    const save = (): unknown => {
+        emit("field-edit", edit);
+        return props.fieldEditHandler?.(edit);
+    };
+    const certain = handOverEdit(save, {
+        busy: (on) => (saving.value = on ? at : null),
+        // Cleared first, so the same failure twice is announced twice.
+        waiting: () =>
+            (statusMessage.value =
+                props.labels?.savingEdit?.(resolveCardLabel(card), f.header) ?? ""),
+        settle: (finish) => settle(".kanban-board-field-editor", finish, after),
+        saved,
+        refused: (reason) => {
+            const text = saveErrorText(
+                reason,
+                props.labels?.saveFailed?.(resolveCardLabel(card), f.header),
+            );
+            if (editing.value && isAt(editing.value, at.cardId, at.fieldId))
+                editing.value = { ...editing.value, error: text, invalid: true };
+            else saveError.value = { ...at, error: text };
+            announce(
+                text === reason
+                    ? (props.labels?.editRefused?.(resolveCardLabel(card), f.header, text) ?? text)
+                    : text,
+            );
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.saveFailed",
+                text,
+                "A save failed and nothing says so.",
+            );
+        },
+    });
+    if (certain) after?.();
+}
+
+/** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+function settle(editor: string, finish: () => void, after?: () => void): void {
+    const root = rootEl.value;
+    if (!root) return;
+    const inEditor = root.querySelector(editor) === document.activeElement;
+    finish();
+    if (inEditor && !editing.value && !editingTitle.value) after?.();
+}
+
+/** Typing in the editor answers its message. */
+function setDraft(draft: Draft): void {
+    const current = editing.value;
+    if (current) editing.value = { cardId: current.cardId, fieldId: current.fieldId, draft };
+}
+
+/** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
+function onSelectChange(event: Event): void {
+    const select = event.currentTarget as HTMLSelectElement;
+    if (waitsForSave()) {
+        select.value = editorValue(editing.value?.draft ?? "");
+        return;
+    }
+    setDraft(select.value);
+    commitAndFocus();
+}
+
+/** Leaving the editor commits it. Chromium also sends a blur when the editor is removed, by when another field may be open. */
+function onEditorBlur(cardId: string, fieldId: string): void {
+    if (editing.value && isAt(editing.value, cardId, fieldId)) commitFieldEdit();
+}
+
+/** What a field says beside it when its save failed. */
+const fieldError = (cardId: string, fieldId: string): string | undefined =>
+    [editing.value, saveError.value].find((at) => at && isAt(at, cardId, fieldId))?.error;
+
 async function startFieldEdit(card: KanbanCard, f: ResolvedField): Promise<void> {
-    if (!isFieldEditable(f, card)) return;
+    if (!isFieldEditable(f, card) || waitsForSave()) return;
+    saveError.value = null;
     openCardId.value = null;
     moveActiveIndex.value = -1;
     editing.value = { cardId: card.id, fieldId: f.id, draft: draftOf(f, card.values) };
@@ -679,16 +811,31 @@ async function startFieldEdit(card: KanbanCard, f: ResolvedField): Promise<void>
         editor.select();
 }
 
-/** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-function commitFieldEdit(refocus = true): boolean {
+/** Accept the edit and go back to the card. */
+function commitAndFocus(): void {
+    if (!editing.value) return;
+    const { cardId } = editing.value;
+    commitFieldEdit(() => void focusCard(cardId));
+}
+
+/** Tab: open the next field once the consumer's data is back in the props, so it starts from what the save left. */
+async function openNext(cardId: string, next: ResolvedField): Promise<void> {
+    await nextTick();
+    const card = effectiveCards.value.find((c) => c.id === cardId);
+    if (card) void startFieldEdit(card, next);
+}
+
+/** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+function commitFieldEdit(after?: () => void): void {
+    if (waitsForSave()) return;
     const current = editing.value;
-    if (!current) return true;
+    if (!current) return;
     const { cardId, fieldId, draft } = current;
     const card = effectiveCards.value.find((c) => c.id === cardId);
     const f = resolvedFields.value.find((x) => x.id === fieldId);
     if (!card || !f) {
         editing.value = null;
-        return true;
+        return after?.();
     }
     const outcome = evaluateEdit(f, card.values, draft);
     if (outcome.invalid) {
@@ -698,32 +845,38 @@ function commitFieldEdit(refocus = true): boolean {
                 ? props.labels?.editRefused?.(resolveCardLabel(card), f.header, outcome.message)
                 : undefined) ?? props.labels?.editInvalid?.(resolveCardLabel(card), f.header),
         );
-        return false;
+        return;
     }
-    editing.value = null;
-    if (outcome.changed) {
-        history = recordEdit(history, {
-            ownerId: cardId,
-            fieldId,
-            value: outcome.value,
-            previous: outcome.previous,
-        });
-        emit("field-edit", { cardId, fieldId, value: outcome.value, previous: outcome.previous });
-        announce(props.labels?.editAnnouncement?.(resolveCardLabel(card), f.header, outcome.text));
+    if (!outcome.changed) {
+        editing.value = null;
+        return after?.();
     }
-    if (refocus) void focusCard(cardId);
-    return true;
+    const { value, previous, text } = outcome;
+    report(
+        card,
+        f,
+        value,
+        previous,
+        () => {
+            editing.value = null;
+            history = recordEdit(history, { ownerId: cardId, fieldId, value, previous });
+            announce(props.labels?.editAnnouncement?.(resolveCardLabel(card), f.header, text));
+        },
+        after,
+    );
 }
 
 // ---- In-place title editing (`title-edit`) ----
 
 const componentSlots = useSlots();
 const isTitleEditable = (card: KanbanCard) =>
-    hasTitleEdit && !props.readonly && !card.locked && !card.href && !componentSlots.card;
-const editingTitle = ref<{ cardId: string; draft: string } | null>(null);
+    hasTitleEdit() && !props.readonly && !card.locked && !card.href && !componentSlots.card;
+const editingTitle = ref<{ cardId: string; draft: string; error?: string } | null>(null);
+/** What `saving` holds in place of a field's id while a title is saved. */
+const TITLE = "";
 
 async function startTitleEdit(card: KanbanCard): Promise<void> {
-    if (!isTitleEditable(card)) return;
+    if (!isTitleEditable(card) || waitsForSave()) return;
     openCardId.value = null;
     moveActiveIndex.value = -1;
     editingTitle.value = { cardId: card.id, draft: resolveCardLabel(card) };
@@ -735,16 +888,43 @@ async function startTitleEdit(card: KanbanCard): Promise<void> {
 
 function commitTitleEdit(refocus = true): void {
     const current = editingTitle.value;
-    if (!current) return;
-    editingTitle.value = null;
-    const card = effectiveCards.value.find((c) => c.id === current.cardId);
+    if (!current || waitsForSave()) return;
+    const { cardId } = current;
+    const card = effectiveCards.value.find((c) => c.id === cardId);
     const title = current.draft.trim();
-    if (card && title !== "" && title !== resolveCardLabel(card)) {
-        const previous = resolveCardLabel(card);
-        emit("title-edit", { cardId: current.cardId, title, previous });
-        announce(props.labels?.titleEditAnnouncement?.(previous, title));
+    const previous = card ? resolveCardLabel(card) : title;
+    const after = refocus ? () => void focusCard(cardId) : undefined;
+    if (title === "" || title === previous) {
+        editingTitle.value = null;
+        return after?.();
     }
-    if (refocus) void focusCard(current.cardId);
+    saveError.value = null;
+    const save = (): unknown => {
+        const edit = { cardId, title, previous };
+        emit("title-edit", edit);
+        return props.titleEditHandler?.(edit);
+    };
+    const certain = handOverEdit(save, {
+        busy: (on) => (saving.value = on ? { cardId, fieldId: TITLE } : null),
+        waiting: () => (statusMessage.value = props.labels?.savingTitle?.(previous) ?? ""),
+        settle: (finish) => settle(".kanban-board-title-editor", finish, after),
+        saved: () => {
+            editingTitle.value = null;
+            announce(props.labels?.titleEditAnnouncement?.(previous, title));
+        },
+        refused: (reason) => {
+            const text = saveErrorText(reason, props.labels?.saveTitleFailed?.(previous));
+            if (editingTitle.value?.cardId === cardId) editingTitle.value.error = text;
+            announce(text);
+            warnMissingProp(
+                "KanbanBoard",
+                "labels.saveTitleFailed",
+                text,
+                "A save failed and nothing says so.",
+            );
+        },
+    });
+    if (certain) after?.();
 }
 
 function onTitleEditorKeydown(event: KeyboardEvent): void {
@@ -755,6 +935,7 @@ function onTitleEditorKeydown(event: KeyboardEvent): void {
         commitTitleEdit();
     } else if (event.key === "Escape") {
         event.preventDefault();
+        if (waitsForSave()) return;
         const current = editingTitle.value;
         editingTitle.value = null;
         if (current) void focusCard(current.cardId);
@@ -765,6 +946,7 @@ function onTitleEditorKeydown(event: KeyboardEvent): void {
 function stepHistory(direction: "undo" | "redo"): void {
     // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
     // (P98-T5), or the step is dropped.
+    if (waitsForSave()) return;
     const stack = direction === "undo" ? history.undo : history.redo;
     const top = stack[stack.length - 1];
     if (!top) return;
@@ -778,32 +960,36 @@ function stepHistory(direction: "undo" | "redo"): void {
               }
             : undefined;
     const step = direction === "undo" ? undoEdit(history, now) : redoEdit(history, now);
-    history = step.history;
     if (step.skipped) {
+        history = step.history;
         if (card && f) announce(props.labels?.fieldUndoSkipped?.(resolveCardLabel(card), f.header));
         return;
     }
     if (!step.record || !card || !f) return;
-    const { ownerId, fieldId, value, previous } = step.record;
+    const { fieldId, value, previous } = step.record;
     const restored = direction === "undo" ? previous : value;
     const replaced = direction === "undo" ? value : previous;
-    emit("field-edit", { cardId: ownerId, fieldId, value: restored, previous: replaced });
     const text =
         restored === null || restored === undefined
             ? ""
             : f.format
               ? f.format(restored, { ...(card.values ?? {}), [fieldId]: restored })
               : String(restored);
-    announce(
-        (direction === "undo"
-            ? props.labels?.fieldUndoAnnouncement
-            : props.labels?.fieldRedoAnnouncement)?.(resolveCardLabel(card), f.header, text),
-    );
+    report(card, f, restored, replaced, () => {
+        // A step whose save failed is still there to try again.
+        history = step.history;
+        announce(
+            (direction === "undo"
+                ? props.labels?.fieldUndoAnnouncement
+                : props.labels?.fieldRedoAnnouncement)?.(resolveCardLabel(card), f.header, text),
+        );
+    });
 }
 
 function cancelFieldEdit(): void {
     const current = editing.value;
-    if (!current) return;
+    // A save under way cannot be called back, so its editor waits for the answer.
+    if (!current || waitsForSave()) return;
     editing.value = null;
     void focusCard(current.cardId);
 }
@@ -815,7 +1001,7 @@ function onEditorKeydown(event: KeyboardEvent): void {
     if (event.isComposing || event.keyCode === 229) return;
     if (event.key === "Enter") {
         event.preventDefault();
-        commitFieldEdit();
+        commitAndFocus();
     } else if (event.key === "Escape") {
         event.preventDefault();
         cancelFieldEdit();
@@ -832,9 +1018,9 @@ function onEditorKeydown(event: KeyboardEvent): void {
             : undefined;
         if (card && next) {
             event.preventDefault();
-            if (commitFieldEdit(false)) void startFieldEdit(card, next);
+            commitFieldEdit(() => void openNext(current.cardId, next));
         } else {
-            commitFieldEdit(false);
+            commitFieldEdit();
         }
     }
 }
@@ -1358,7 +1544,7 @@ function onGridKeydown(event: KeyboardEvent): void {
     // The horizontal arrows are visual: in a right-to-left layout the next column is on the left, so ArrowLeft goes forward.
     const key = logicalKey(event.key, isRtl(cell));
     // Ctrl/Cmd+Z undoes the last move while there is one (`undoable`), then the last field edit; Ctrl/Cmd+Shift+Z and Ctrl+Y redo field edits.
-    const historyAction = hasFieldEdit && !props.readonly ? historyKey(event) : null;
+    const historyAction = hasFieldEdit() && !props.readonly ? historyKey(event) : null;
     if (
         props.undoable &&
         ctrlOrMeta &&
@@ -1416,7 +1602,7 @@ function onGridKeydown(event: KeyboardEvent): void {
         reorderCard(event.key === "ArrowUp" ? -1 : 1);
         return;
     }
-    if (event.key === "F2" && hasTitleEdit) {
+    if (event.key === "F2" && hasTitleEdit()) {
         // F2 with title editing on: rename the card (its fields are edited by clicking them or Tab from the title).
         const card = cardAt(activeCol.value, activeRow.value);
         if (card && isTitleEditable(card)) {
@@ -1425,7 +1611,7 @@ function onGridKeydown(event: KeyboardEvent): void {
             return;
         }
     }
-    if (event.key === "F2" && hasFieldEdit) {
+    if (event.key === "F2" && hasFieldEdit()) {
         // F2: edit the card's first editable field (the keyboard twin of clicking its value).
         const card = cardAt(activeCol.value, activeRow.value);
         const first = card ? resolvedFields.value.find((f) => isFieldEditable(f, card)) : undefined;
@@ -1844,21 +2030,43 @@ function onGridKeydown(event: KeyboardEvent): void {
                                         @dragend="onCardDragEnd"
                                         @dblclick="startTitleEdit(cell.card!)"
                                     >
-                                        <input
-                                            v-if="editingTitle?.cardId === cell.card!.id"
-                                            class="kanban-board-title-editor"
-                                            type="text"
-                                            :aria-label="
-                                                labels?.titleEditor
-                                                    ? labels.titleEditor(
-                                                          resolveCardLabel(cell.card!),
-                                                      )
-                                                    : resolveCardLabel(cell.card!)
-                                            "
-                                            v-model="editingTitle.draft"
-                                            @keydown="onTitleEditorKeydown"
-                                            @blur="commitTitleEdit(false)"
-                                        />
+                                        <template v-if="editingTitle?.cardId === cell.card!.id">
+                                            <input
+                                                class="kanban-board-title-editor"
+                                                type="text"
+                                                :aria-label="
+                                                    labels?.titleEditor
+                                                        ? labels.titleEditor(
+                                                              resolveCardLabel(cell.card!),
+                                                          )
+                                                        : resolveCardLabel(cell.card!)
+                                                "
+                                                :aria-invalid="
+                                                    editingTitle.error ? 'true' : undefined
+                                                "
+                                                :aria-describedby="
+                                                    editingTitle.error
+                                                        ? `${baseId}-title-error`
+                                                        : undefined
+                                                "
+                                                :aria-busy="
+                                                    isAt(saving, cell.card!.id, TITLE)
+                                                        ? 'true'
+                                                        : undefined
+                                                "
+                                                :readonly="!!saving"
+                                                v-model="editingTitle.draft"
+                                                @input="editingTitle.error = undefined"
+                                                @keydown="onTitleEditorKeydown"
+                                                @blur="commitTitleEdit(false)"
+                                            />
+                                            <span
+                                                v-if="editingTitle.error"
+                                                :id="`${baseId}-title-error`"
+                                                class="kanban-board-title-error"
+                                                >{{ editingTitle.error }}</span
+                                            >
+                                        </template>
                                         <slot
                                             v-else-if="$slots.card"
                                             name="card"
@@ -1944,6 +2152,11 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                 "
                                                 class="kanban-board-card-field"
                                                 :data-field="f.id"
+                                                :aria-busy="
+                                                    isAt(saving, cell.card!.id, f.id)
+                                                        ? 'true'
+                                                        : undefined
+                                                "
                                                 data-editing=""
                                             >
                                                 <span
@@ -1961,17 +2174,16 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                     :aria-invalid="
                                                         editing.invalid ? 'true' : undefined
                                                     "
-                                                    :value="editorValue(editing.draft)"
-                                                    @change="
-                                                        (e) => {
-                                                            editing!.draft = (
-                                                                e.target as HTMLSelectElement
-                                                            ).value;
-                                                            commitFieldEdit();
-                                                        }
+                                                    :aria-describedby="
+                                                        editing.error
+                                                            ? `${baseId}-fe-${cell.card!.id}-${f.id}`
+                                                            : undefined
                                                     "
+                                                    :value="editorValue(editing.draft)"
+                                                    :aria-disabled="saving ? 'true' : undefined"
+                                                    @change="onSelectChange"
                                                     @keydown="onEditorKeydown"
-                                                    @blur="commitFieldEdit(false)"
+                                                    @blur="onEditorBlur(cell.card!.id, f.id)"
                                                 >
                                                     <option value=""></option>
                                                     <option
@@ -1990,6 +2202,11 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                     :aria-invalid="
                                                         editing.invalid ? 'true' : undefined
                                                     "
+                                                    :aria-describedby="
+                                                        editing.error
+                                                            ? `${baseId}-fe-${cell.card!.id}-${f.id}`
+                                                            : undefined
+                                                    "
                                                     :type="
                                                         editorKind(f) === 'number'
                                                             ? 'number'
@@ -2005,17 +2222,23 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                             : undefined
                                                     "
                                                     :value="editorValue(editing.draft)"
+                                                    :readonly="!!saving"
                                                     @input="
-                                                        (e) => {
-                                                            editing!.draft = (
-                                                                e.target as HTMLInputElement
-                                                            ).value;
-                                                            editing!.invalid = false;
-                                                        }
+                                                        (e) =>
+                                                            setDraft(
+                                                                (e.target as HTMLInputElement)
+                                                                    .value,
+                                                            )
                                                     "
                                                     @keydown="onEditorKeydown"
-                                                    @blur="commitFieldEdit(false)"
+                                                    @blur="onEditorBlur(cell.card!.id, f.id)"
                                                 />
+                                                <span
+                                                    v-if="fieldError(cell.card!.id, f.id)"
+                                                    :id="`${baseId}-fe-${cell.card!.id}-${f.id}`"
+                                                    class="kanban-board-field-error"
+                                                    >{{ fieldError(cell.card!.id, f.id) }}</span
+                                                >
                                             </span>
                                             <span
                                                 v-else-if="
@@ -2024,6 +2247,11 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                 "
                                                 class="kanban-board-card-field"
                                                 :data-field="f.id"
+                                                :aria-busy="
+                                                    isAt(saving, cell.card!.id, f.id)
+                                                        ? 'true'
+                                                        : undefined
+                                                "
                                                 :data-type="f.type ?? 'text'"
                                             >
                                                 <span
@@ -2046,6 +2274,12 @@ function onGridKeydown(event: KeyboardEvent): void {
                                                     v-else
                                                     class="kanban-board-card-field-value"
                                                     >{{ fieldText(f, cell.card!) }}</span
+                                                >
+                                                <span
+                                                    v-if="fieldError(cell.card!.id, f.id)"
+                                                    :id="`${baseId}-fe-${cell.card!.id}-${f.id}`"
+                                                    class="kanban-board-field-error"
+                                                    >{{ fieldError(cell.card!.id, f.id) }}</span
                                                 >
                                             </span>
                                         </template>

@@ -22,7 +22,7 @@ byte-for-byte copies of the Svelte modules (pure TypeScript) and ship with their
 ## 3. Angular idioms
 
 - **Models and outputs.** `selected`, `filter`, `sort`, `columnOrder` and `page` are `model()`s; notifications are outputs (`cellEdit`, `filesSelected`, `fileRemove`, `rowActivate`, `exportFile`). `exportHandler` is an input because it must return `false` to stop the save; `activateRows` stands in for "a listener is attached", which an Angular output cannot report.
-- **Templates.** `empty`, `footer` and a column's `cell`, `headerCell`, `avatar`, `personEditor` are `TemplateRef`s (context `$implicit`).
+- **Templates.** `empty`, `failed`, `footer` and a column's `cell`, `headerCell`, `avatar`, `personEditor` are `TemplateRef`s (context `$implicit`).
 - **The table root.** The headless `lily-data-table` renders a plain `<table>` with no `role`, so the grid sets `role`, `aria-rowcount` and `aria-busy` on that inner table after each render. Body cells and rows are the native `td`/`tr`, so their roles and tabindex are bound directly.
 - **Attributes.** `rowAttrs` and a column's `cellAttrs` are applied by the `lilyDataGridAttrs` directive (a template cannot spread a record). Extra attributes belong on the `<lily-data-grid>` host.
 - **Cell cache, persistence.** Each cell's value and formatted text are read once per row object and column (reset when the columns change); `storageKey` restores widths, hidden columns and sort in an effect and writes in another.

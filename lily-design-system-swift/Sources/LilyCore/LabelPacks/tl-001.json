@@ -45,6 +45,8 @@
     "filterAnnouncement": "{matches} sa {total} hilera ang tugma",
     "selectionAnnouncement": "{count} ang napili",
     "columnMoveAnnouncement": "Inilipat ang {header} sa posisyon {position} sa {count}",
+    "columnMoveHint": "Inililipat ng Alt (Option sa Mac) at ng kaliwa o kanang arrow key ang column na ito",
+    "columnMoveBlocked": "Hindi na mailipat pa ang {header}",
     "editCell": "I-edit ang {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "Binago ang {header} sa {value}",
@@ -61,7 +63,9 @@
     "editCancelAnnouncement": "Kinansela ang pag-edit ng {header}",
     "undoAnnouncement": "Ibinalik ang {header} sa {text}",
     "redoAnnouncement": "Itinakda muli ang {header} sa {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Sine-save ang {header}",
+    "saveFailed": "Hindi mai-save ang {header}"
   },
   "kanban-board": {
     "cardCount": "Mga card: {count}",
@@ -100,6 +104,10 @@
     "editAnnouncement": "{card}: binago ang {field} sa {text}",
     "editInvalid": "{card}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: sine-save ang {field}",
+    "saveFailed": "{card}: hindi mai-save ang {field}",
+    "savingTitle": "{title}: sine-save ang pamagat",
+    "saveTitleFailed": "{title}: hindi mai-save ang pamagat",
     "fieldUndoAnnouncement": "{card}: ibinalik ang {field} sa {text}",
     "fieldRedoAnnouncement": "{card}: itinakda muli ang {field} sa {text}",
     "titleEditor": "I-edit ang pamagat: {title}",
@@ -142,6 +150,8 @@
     "editAnnouncement": "{event}: binago ang {field} sa {text}",
     "editInvalid": "{event}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: sine-save ang {field}",
+    "saveFailed": "{event}: hindi mai-save ang {field}",
     "undoAnnouncement": "{event}: ibinalik ang {field} sa {text}",
     "redoAnnouncement": "{event}: itinakda muli ang {field} sa {text}"
   },
@@ -189,6 +199,8 @@
     "editAnnouncement": "{task}: binago ang {field} sa {text}",
     "editInvalid": "{task}: hindi wasto ang halaga para sa {field}",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: sine-save ang {field}",
+    "saveFailed": "{task}: hindi mai-save ang {field}",
     "undoAnnouncement": "{task}: ibinalik ang {field} sa {text}",
     "redoAnnouncement": "{task}: itinakda muli ang {field} sa {text}"
   },

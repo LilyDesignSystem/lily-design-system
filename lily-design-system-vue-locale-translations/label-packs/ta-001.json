@@ -89,6 +89,8 @@
     "filterAnnouncement": "{total} வரிசைகளில் {matches} பொருந்துகின்றன",
     "selectionAnnouncement": "{count} தேர்ந்தெடுக்கப்பட்டன",
     "columnMoveAnnouncement": "{header} நிலை {position} / {count} க்கு நகர்த்தப்பட்டது",
+    "columnMoveHint": "Alt (Mac இல் Option) மற்றும் இடது அல்லது வலது அம்புக்குறி விசை இந்த நெடுவரிசையை நகர்த்தும்",
+    "columnMoveBlocked": "{header} ஐ மேலும் நகர்த்த முடியாது",
     "editCell": "{header} ஐத் திருத்து, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} மதிப்பு {value} ஆக மாற்றப்பட்டது",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "{header} திருத்தம் ரத்து செய்யப்பட்டது",
     "undoAnnouncement": "{header} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{header} மீண்டும் {text} ஆக அமைக்கப்பட்டது",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} ஐ சேமிக்கிறது",
+    "saveFailed": "{header} ஐ சேமிக்க முடியவில்லை"
   },
   "kanban-board": {
     "cardCount": "அட்டைகள்: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{card}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{card}: {field} ஐ சேமிக்க முடியவில்லை",
+    "savingTitle": "{title}: தலைப்பைச் சேமிக்கிறது",
+    "saveTitleFailed": "{title}: தலைப்பைச் சேமிக்க முடியவில்லை",
     "fieldUndoAnnouncement": "{card}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "fieldRedoAnnouncement": "{card}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது",
     "titleEditor": "தலைப்பைத் திருத்து: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{event}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{event}: {field} ஐ சேமிக்க முடியவில்லை",
     "undoAnnouncement": "{event}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{event}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} மதிப்பு {text} ஆக மாற்றப்பட்டது",
     "editInvalid": "{task}: {field} க்கான மதிப்பு செல்லாதது",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} ஐ சேமிக்கிறது",
+    "saveFailed": "{task}: {field} ஐ சேமிக்க முடியவில்லை",
     "undoAnnouncement": "{task}: {field} மீண்டும் {text} ஆக மாற்றப்பட்டது",
     "redoAnnouncement": "{task}: {field} மீண்டும் {text} ஆக அமைக்கப்பட்டது"
   },

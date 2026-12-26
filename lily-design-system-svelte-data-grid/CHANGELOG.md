@@ -6,6 +6,12 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `messages.columnMoveHint` tells a screen reader which keys move a column, on each movable header, and `messages.columnMoveBlocked` announces that a column is already at the end (tasks.md P89-T2).
+- **Added:** a save that can fail. `onCellEdit` may return a promise; the cell is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and shows `messages.saveFailed` or your own reason. `messages.savingEdit` is announced meanwhile (spec §8.170–§8.173; tasks.md P89-T1).
+- **Changed:** an `onCellEdit` that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
+- **Fixed:** With `failed` set while `rows` still held rows, a key press could leave the grid with no tab stop. It stays on the header row (spec §8.169).
+- **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
+- **Fixed:** the warning about missing words says `messages`, not the old `labels`.
 - **Fixed:** A saved view no longer hides a column that the person cannot show again.
 - **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
 - **Fixed:** Focus stays on its record when new rows change the order, and typing in the search field no longer loses its focus to the grid.

@@ -89,6 +89,8 @@
     "filterAnnouncement": "Zodpovedá riadkov: {matches} z {total}",
     "selectionAnnouncement": "Vybrané: {count}",
     "columnMoveAnnouncement": "Stĺpec {header} presunutý na pozíciu {position} z {count}",
+    "columnMoveHint": "Alt (na Macu Option) a šípka vľavo alebo vpravo presunú tento stĺpec",
+    "columnMoveBlocked": "Stĺpec {header} nemožno presunúť ďalej",
     "editCell": "Upraviť: {header}, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} zmenené na {value}",
@@ -105,7 +107,9 @@
     "editCancelAnnouncement": "Úprava stĺpca {header} zrušená",
     "undoAnnouncement": "{header} obnovené na {text}",
     "redoAnnouncement": "{header} znova nastavené na {text}",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "Ukladá sa {header}",
+    "saveFailed": "{header} sa nepodarilo uložiť"
   },
   "kanban-board": {
     "cardCount": "Karty: {count}",
@@ -144,6 +148,10 @@
     "editAnnouncement": "{card}: {field} zmenené na {text}",
     "editInvalid": "{card}: hodnota poľa {field} nie je platná",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: ukladá sa {field}",
+    "saveFailed": "{card}: {field} sa nepodarilo uložiť",
+    "savingTitle": "{title}: ukladá sa názov",
+    "saveTitleFailed": "{title}: názov sa nepodarilo uložiť",
     "fieldUndoAnnouncement": "{card}: {field} obnovené na {text}",
     "fieldRedoAnnouncement": "{card}: {field} znova nastavené na {text}",
     "titleEditor": "Upraviť názov: {title}",
@@ -186,6 +194,8 @@
     "editAnnouncement": "{event}: {field} zmenené na {text}",
     "editInvalid": "{event}: hodnota poľa {field} nie je platná",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: ukladá sa {field}",
+    "saveFailed": "{event}: {field} sa nepodarilo uložiť",
     "undoAnnouncement": "{event}: {field} obnovené na {text}",
     "redoAnnouncement": "{event}: {field} znova nastavené na {text}"
   },
@@ -233,6 +243,8 @@
     "editAnnouncement": "{task}: {field} zmenené na {text}",
     "editInvalid": "{task}: hodnota poľa {field} nie je platná",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: ukladá sa {field}",
+    "saveFailed": "{task}: {field} sa nepodarilo uložiť",
     "undoAnnouncement": "{task}: {field} obnovené na {text}",
     "redoAnnouncement": "{task}: {field} znova nastavené na {text}"
   },

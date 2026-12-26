@@ -90,6 +90,8 @@
     "filterAnnouncement": "{total} पंक्ति में से {matches} मेल खात बा",
     "selectionAnnouncement": "{count} चुनल गइल",
     "columnMoveAnnouncement": "{header} के जगह {position} / {count} पर ले जावल गइल",
+    "columnMoveHint": "Alt (Mac पर Option) आ बायाँ चाहे दायाँ तीर कुंजी से ई कॉलम खिसकेला",
+    "columnMoveBlocked": "{header} के अउरी आगे ना ले जाइल जा सकेला",
     "editCell": "{header} बदलीं, {rowLabel}",
     "cellEditor": "{header}",
     "editAnnouncement": "{header} के मान {value} कइल गइल",
@@ -106,7 +108,9 @@
     "editCancelAnnouncement": "{header} के बदलाव रद्द कइल गइल",
     "undoAnnouncement": "{header} फेर से {text} कइल गइल",
     "redoAnnouncement": "{header} फेर से {text} पर रखल गइल",
-    "editError": "{header}: {message}"
+    "editError": "{header}: {message}",
+    "savingEdit": "{header} के सहेजल जात बा",
+    "saveFailed": "{header} के ना सहेजल जा सकल"
   },
   "kanban-board": {
     "cardCount": "कार्ड: {count}",
@@ -145,6 +149,10 @@
     "editAnnouncement": "{card}: {field} के मान {text} कइल गइल",
     "editInvalid": "{card}: {field} के मान सही नइखे",
     "editRefused": "{card}: {field}: {message}",
+    "savingEdit": "{card}: {field} के सहेजल जात बा",
+    "saveFailed": "{card}: {field} के ना सहेजल जा सकल",
+    "savingTitle": "{title}: शीर्षक सहेजल जात बा",
+    "saveTitleFailed": "{title}: शीर्षक ना सहेजल जा सकल",
     "fieldUndoAnnouncement": "{card}: {field} फेर से {text} कइल गइल",
     "fieldRedoAnnouncement": "{card}: {field} फेर से {text} पर रखल गइल",
     "titleEditor": "शीर्षक बदलीं: {title}",
@@ -187,6 +195,8 @@
     "editAnnouncement": "{event}: {field} के मान {text} कइल गइल",
     "editInvalid": "{event}: {field} के मान सही नइखे",
     "editRefused": "{event}: {field}: {message}",
+    "savingEdit": "{event}: {field} के सहेजल जात बा",
+    "saveFailed": "{event}: {field} के ना सहेजल जा सकल",
     "undoAnnouncement": "{event}: {field} फेर से {text} कइल गइल",
     "redoAnnouncement": "{event}: {field} फेर से {text} पर रखल गइल"
   },
@@ -234,6 +244,8 @@
     "editAnnouncement": "{task}: {field} के मान {text} कइल गइल",
     "editInvalid": "{task}: {field} के मान सही नइखे",
     "editRefused": "{task}: {field}: {message}",
+    "savingEdit": "{task}: {field} के सहेजल जात बा",
+    "saveFailed": "{task}: {field} के ना सहेजल जा सकल",
     "undoAnnouncement": "{task}: {field} फेर से {text} कइल गइल",
     "redoAnnouncement": "{task}: {field} फेर से {text} पर रखल गइल"
   },

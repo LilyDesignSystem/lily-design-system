@@ -7,6 +7,8 @@ import {
     onSettled,
     untrack,
     createMemo,
+    onCleanup,
+    Show,
 } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -42,13 +44,16 @@ import {
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -173,6 +178,10 @@ export type CalendarViewLabels = {
     editInvalid?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (event title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (eventTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `onFieldEdit` returns a promise, and again when something is tried that has to wait for it: (event title, field header). */
+    savingEdit?: (eventTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (event title, field header). */
+    saveFailed?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (event title, field header, the restored text). */
     undoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (event title, field header, the text). */
@@ -291,8 +300,8 @@ export type Props = Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange" | "child
     onEventClick?: (calendarEvent: CalendarEvent) => void;
     /** Typed event fields, read from `event.values`. The default agenda shows them after each event's title; a `day` render prop gets `fieldText`. Editable types edit in the agenda (click the value; Tab moves to the next). */
     eventFields?: CalendarEventField[];
-    /** Called with each accepted field edit. The consumer updates `events`. A field is editable only when this is set. */
-    onFieldEdit?: (edit: CalendarFieldEdit) => void;
+    /** Called with each accepted field edit. The consumer updates `events`. A field is editable only when this is set. Return a promise when the save can fail: the field is `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to give the person your own reason. */
+    onFieldEdit?: (edit: CalendarFieldEdit) => unknown;
     /** Base of an export's file name (`.csv`, `.tsv` or `.xlsx` is added). Default `"calendar"`. */
     exportFilename?: string;
     /** What an export holds: `"period"` (default) is the events that touch the shown period; `"all"` is every event. */
@@ -628,7 +637,10 @@ export function CalendarView(props: Props) {
               : flatDays()[0];
 
     type FieldFocus =
-        { kind: "editor" } | { kind: "field"; eventId: string; fieldId: string } | null;
+        | { kind: "editor" }
+        | { kind: "edit"; eventId: string; fieldId: string }
+        | { kind: "field"; eventId: string; fieldId: string }
+        | null;
     // Focus requests are signals, so the effect below runs once the DOM has updated; each request is a new value.
     const [fieldFocusRequest, setFieldFocusRequest] = createSignal<FieldFocus>(null);
     const pendingFieldFocus = {
@@ -645,7 +657,11 @@ export function CalendarView(props: Props) {
         untrack(() => {
             if (pendingField) {
                 const root = rootRef.current;
-                if (pendingField.kind === "editor") {
+                if (pendingField.kind === "edit") {
+                    const calendarEvent = eventById().get(pendingField.eventId);
+                    const f = resolvedFields().find((x) => x.id === pendingField.fieldId);
+                    if (calendarEvent && f) startFieldEdit(calendarEvent, f);
+                } else if (pendingField.kind === "editor") {
                     const editor = root?.querySelector<HTMLInputElement>(
                         ".calendar-view-field-editor",
                     );
@@ -672,6 +688,29 @@ export function CalendarView(props: Props) {
             }
         });
     });
+
+    // New data draws the events again, so an open editor is a new element without the focus it had, and Chromium blurs the old one as it
+    // goes. The focus and the caret are given back, and that blur commits nothing.
+    let redrawing = false;
+    createEffect(
+        () => {
+            void p.events;
+            const active = document.activeElement as HTMLInputElement | null;
+            redrawing =
+                !!rootRef.current?.contains(active) &&
+                !!active?.matches(".calendar-view-field-editor");
+            // A new object each time: an effect given the same value again does not run.
+            return { hadEditor: redrawing, caret: active?.selectionStart ?? null };
+        },
+        ({ hadEditor, caret }) => {
+            redrawing = false;
+            const root = rootRef.current;
+            if (!hadEditor || !root || root.contains(document.activeElement)) return;
+            const editor = root.querySelector<HTMLInputElement>(".calendar-view-field-editor");
+            editor?.focus({ preventScroll: true });
+            if (caret !== null) editor?.setSelectionRange(caret, caret);
+        },
+    );
 
     createEffect(cellFocusRequest, (request) => {
         if (!request) return;
@@ -1083,11 +1122,20 @@ export function CalendarView(props: Props) {
         const f = resolvedFields().find((x) => x.id === fieldId);
         return f ? eventFieldText(f, calendarEvent) : "";
     }
+    function announce(message: string | undefined): void {
+        if (message) setStatusMessage(message);
+    }
     const eventTitle = (calendarEvent: CalendarEvent): string =>
         typeof calendarEvent.title === "string" ? calendarEvent.title : calendarEvent.id;
 
     /** The field being edited, if any: the draft is the editor's text. A ref mirrors it so a blur that lands in the same event as Enter sees it cleared. */
-    type Editing = { eventId: string; fieldId: string; draft: Draft; invalid?: boolean };
+    type Editing = {
+        eventId: string;
+        fieldId: string;
+        draft: Draft;
+        invalid?: boolean;
+        error?: string;
+    };
     const [editing, setEditingState] = createSignal<Editing | null>(null);
     const editingRef: { current: Editing | null | null } = { current: null };
     function setEditing(next: Editing | null): void {
@@ -1095,8 +1143,123 @@ export function CalendarView(props: Props) {
         setEditingState(next);
     }
 
+    /** A field, and what it says when its save failed with no editor open (an undo). */
+    type SaveAt = { eventId: string; fieldId: string; error?: string };
+    // One save at a time, so its answer always has a field to go back to (P89-T1b). Handlers read the ref; the signal draws.
+    const savingRef: { current: SaveAt | null } = { current: null };
+    const [saving, setSavingState] = createSignal<SaveAt | null>(null);
+    const [saveError, setSaveError] = createSignal<SaveAt | null>(null);
+    function setSaving(next: SaveAt | null): void {
+        savingRef.current = next;
+        setSavingState(next);
+    }
+    const isAt = (at: SaveAt | null | undefined, eventId: string, fieldId: string): at is SaveAt =>
+        at?.eventId === eventId && at.fieldId === fieldId;
+    let gone = false;
+    onCleanup(() => {
+        gone = true;
+    });
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    function waitsForSave(): boolean {
+        const at = savingRef.current;
+        if (!at) return false;
+        const calendarEvent = eventById().get(at.eventId);
+        const f = resolvedFields().find((x) => x.id === at.fieldId);
+        if (calendarEvent && f)
+            announce(p.labels?.savingEdit?.(eventTitle(calendarEvent), f.header));
+        return true;
+    }
+
+    /**
+     * Hands an edit to `onFieldEdit`. `saved` runs once the edit is certain, and then `after`, unless the person has moved on from
+     * the editor while the save ran.
+     */
+    function report(
+        calendarEvent: CalendarEvent,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => void,
+        after?: () => void,
+    ): void {
+        const at = { eventId: calendarEvent.id, fieldId: f.id };
+        setSaveError(null);
+        const certain = handOverEdit(() => p.onFieldEdit?.({ ...at, value, previous }), {
+            busy: (on) => setSaving(on ? at : null),
+            // Cleared first, so the same failure twice is announced twice.
+            waiting: () =>
+                setStatusMessage(p.labels?.savingEdit?.(eventTitle(calendarEvent), f.header) ?? ""),
+            settle: (finish) => settle(".calendar-view-field-editor", finish, after),
+            saved,
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    p.labels?.saveFailed?.(eventTitle(calendarEvent), f.header),
+                );
+                const current = editingRef.current;
+                if (current && isAt(current, at.eventId, at.fieldId))
+                    setEditing({ ...current, error: text, invalid: true });
+                else setSaveError({ ...at, error: text });
+                announce(
+                    text === reason
+                        ? (p.labels?.editRefused?.(eventTitle(calendarEvent), f.header, text) ??
+                              text)
+                        : text,
+                );
+                warnMissingProp(
+                    "CalendarView",
+                    "labels.saveFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+    function settle(editor: string, finish: () => void, after?: () => void): void {
+        if (gone) return;
+        const inEditor = rootRef.current?.querySelector(editor) === document.activeElement;
+        finish();
+        if (inEditor && !editingRef.current) after?.();
+    }
+
+    /** Typing in the editor answers its message. */
+    function setDraft(draft: Draft): void {
+        const current = editingRef.current;
+        if (!current) return;
+        setEditing({ eventId: current.eventId, fieldId: current.fieldId, draft });
+    }
+
+    /** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
+    function onSelectChange(select: HTMLSelectElement): void {
+        if (waitsForSave()) {
+            select.value = String(editingRef.current?.draft ?? "");
+            return;
+        }
+        setDraft(select.value);
+        commitAndFocus();
+    }
+
+    /** What a field says beside it when its save failed. */
+    const errorAt = (eventId: string, fieldId: string): string | undefined =>
+        [editing(), saveError()].find((x) => isAt(x, eventId, fieldId))?.error;
+    const fieldError = (eventId: string, fieldId: string) => (
+        <Show when={errorAt(eventId, fieldId)}>
+            <span
+                class="calendar-view-field-error"
+                id={`${baseId}-fe-${eventId}-${fieldId}`}
+            >
+                {errorAt(eventId, fieldId)}
+            </span>
+        </Show>
+    );
+
     function startFieldEdit(calendarEvent: CalendarEvent, f: ResolvedField): void {
-        if (!isFieldEditable(f)) return;
+        if (!isFieldEditable(f) || waitsForSave()) return;
+        setSaveError(null);
         setEditing({
             eventId: calendarEvent.id,
             fieldId: f.id,
@@ -1105,50 +1268,66 @@ export function CalendarView(props: Props) {
         pendingFieldFocus.current = { kind: "editor" };
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    function commitFieldEdit(refocus = true): boolean {
+    /** Accept the edit and go back to the field's button. */
+    function commitAndFocus(): void {
         const current = editingRef.current;
-        if (!current) return true;
+        if (!current) return;
+        const { eventId, fieldId } = current;
+        commitFieldEdit(() => {
+            pendingFieldFocus.current = { kind: "field", eventId, fieldId };
+        });
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    function commitFieldEdit(after?: () => void): void {
+        if (waitsForSave()) return;
+        const current = editingRef.current;
+        if (!current) return;
         const { eventId, fieldId, draft } = current;
         const calendarEvent = eventById().get(eventId);
         const f = resolvedFields().find((x) => x.id === fieldId);
         if (!calendarEvent || !f) {
             setEditing(null);
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, calendarEvent.values, draft);
         if (outcome.invalid) {
             setEditing({ ...current, invalid: true });
-            const message =
+            announce(
                 (outcome.message
                     ? p.labels?.editRefused?.(eventTitle(calendarEvent), f.header, outcome.message)
-                    : undefined) ?? p.labels?.editInvalid?.(eventTitle(calendarEvent), f.header);
-            if (message) setStatusMessage(message);
-            return false;
-        }
-        setEditing(null);
-        if (outcome.changed) {
-            historyRef.current = recordEdit(historyRef.current, {
-                ownerId: eventId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            p.onFieldEdit?.({ eventId, fieldId, value: outcome.value, previous: outcome.previous });
-            const message = p.labels?.editAnnouncement?.(
-                eventTitle(calendarEvent),
-                f.header,
-                outcome.text,
+                    : undefined) ?? p.labels?.editInvalid?.(eventTitle(calendarEvent), f.header),
             );
-            if (message) setStatusMessage(message);
+            return;
         }
-        if (refocus) pendingFieldFocus.current = { kind: "field", eventId, fieldId };
-        return true;
+        if (!outcome.changed) {
+            setEditing(null);
+            return after?.();
+        }
+        const { value, previous, text } = outcome;
+        report(
+            calendarEvent,
+            f,
+            value,
+            previous,
+            () => {
+                setEditing(null);
+                historyRef.current = recordEdit(historyRef.current, {
+                    ownerId: eventId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                announce(p.labels?.editAnnouncement?.(eventTitle(calendarEvent), f.header, text));
+            },
+            after,
+        );
     }
 
     function cancelFieldEdit(): void {
         const current = editingRef.current;
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || waitsForSave()) return;
         setEditing(null);
         pendingFieldFocus.current = {
             kind: "field",
@@ -1164,6 +1343,7 @@ export function CalendarView(props: Props) {
     function stepHistory(direction: "undo" | "redo"): void {
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
+        if (waitsForSave()) return;
         const stack = direction === "undo" ? historyRef.current.undo : historyRef.current.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1180,8 +1360,8 @@ export function CalendarView(props: Props) {
             direction === "undo"
                 ? undoEdit(historyRef.current, now)
                 : redoEdit(historyRef.current, now);
-        historyRef.current = step.history;
         if (step.skipped) {
+            historyRef.current = step.history;
             const skipped =
                 calendarEvent && f
                     ? p.labels?.undoSkipped?.(eventTitle(calendarEvent), f.header)
@@ -1190,20 +1370,26 @@ export function CalendarView(props: Props) {
             return;
         }
         if (!step.record || !calendarEvent || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        p.onFieldEdit?.({ eventId: ownerId, fieldId, value: restored, previous: replaced });
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(calendarEvent.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        const message = (
-            direction === "undo" ? p.labels?.undoAnnouncement : p.labels?.redoAnnouncement
-        )?.(eventTitle(calendarEvent), f.header, text);
-        if (message) setStatusMessage(message);
+        report(calendarEvent, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            historyRef.current = step.history;
+            announce(
+                (direction === "undo" ? p.labels?.undoAnnouncement : p.labels?.redoAnnouncement)?.(
+                    eventTitle(calendarEvent),
+                    f.header,
+                    text,
+                ),
+            );
+        });
     }
 
     /** Undo / redo from anywhere in the calendar except inside a field editor (which keeps the browser's own undo). */
@@ -1228,7 +1414,7 @@ export function CalendarView(props: Props) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            commitFieldEdit();
+            commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             cancelFieldEdit();
@@ -1243,9 +1429,13 @@ export function CalendarView(props: Props) {
             );
             if (calendarEvent && next) {
                 event.preventDefault();
-                if (commitFieldEdit(false)) startFieldEdit(calendarEvent, next);
+                const { eventId } = current;
+                // Opened once the DOM is up to date, so it starts from what the save left, not from what it began with.
+                commitFieldEdit(() => {
+                    pendingFieldFocus.current = { kind: "edit", eventId, fieldId: next.id };
+                });
             } else {
-                commitFieldEdit(false);
+                commitFieldEdit();
             }
         }
     }
@@ -1648,6 +1838,15 @@ export function CalendarView(props: Props) {
                                                                                             data-field={attr(
                                                                                                 f.id,
                                                                                             )}
+                                                                                            aria-busy={attr(
+                                                                                                isAt(
+                                                                                                    saving(),
+                                                                                                    calendarEvent.id,
+                                                                                                    f.id,
+                                                                                                )
+                                                                                                    ? "true"
+                                                                                                    : undefined,
+                                                                                            )}
                                                                                             data-editing=""
                                                                                         >
                                                                                             <span
@@ -1676,33 +1875,38 @@ export function CalendarView(props: Props) {
                                                                                                             ? true
                                                                                                             : undefined,
                                                                                                     )}
+                                                                                                    aria-describedby={attr(
+                                                                                                        editing()
+                                                                                                            ?.error
+                                                                                                            ? `${baseId}-fe-${calendarEvent.id}-${f.id}`
+                                                                                                            : undefined,
+                                                                                                    )}
                                                                                                     value={String(
                                                                                                         editing()!
                                                                                                             .draft ??
                                                                                                             "",
                                                                                                     )}
+                                                                                                    aria-disabled={attr(
+                                                                                                        saving()
+                                                                                                            ? "true"
+                                                                                                            : undefined,
+                                                                                                    )}
                                                                                                     onChange={(
                                                                                                         e,
-                                                                                                    ) => {
-                                                                                                        setEditing(
-                                                                                                            {
-                                                                                                                ...editing()!,
-                                                                                                                draft: e
-                                                                                                                    .target
-                                                                                                                    .value,
-                                                                                                                invalid: false,
-                                                                                                            },
-                                                                                                        );
-                                                                                                        commitFieldEdit();
-                                                                                                    }}
+                                                                                                    ) =>
+                                                                                                        onSelectChange(
+                                                                                                            e.currentTarget,
+                                                                                                        )
+                                                                                                    }
                                                                                                     onKeyDown={
                                                                                                         onFieldEditorKeyDown
                                                                                                     }
-                                                                                                    onBlur={() =>
-                                                                                                        commitFieldEdit(
-                                                                                                            false,
+                                                                                                    onBlur={() => {
+                                                                                                        if (
+                                                                                                            !redrawing
                                                                                                         )
-                                                                                                    }
+                                                                                                            commitFieldEdit();
+                                                                                                    }}
                                                                                                 >
                                                                                                     <option value="" />
                                                                                                     {(
@@ -1740,6 +1944,12 @@ export function CalendarView(props: Props) {
                                                                                                             ? true
                                                                                                             : undefined,
                                                                                                     )}
+                                                                                                    aria-describedby={attr(
+                                                                                                        editing()
+                                                                                                            ?.error
+                                                                                                            ? `${baseId}-fe-${calendarEvent.id}-${f.id}`
+                                                                                                            : undefined,
+                                                                                                    )}
                                                                                                     type={
                                                                                                         kind ===
                                                                                                         "number"
@@ -1768,28 +1978,32 @@ export function CalendarView(props: Props) {
                                                                                                             .draft ??
                                                                                                             "",
                                                                                                     )}
+                                                                                                    readonly={
+                                                                                                        !!saving()
+                                                                                                    }
                                                                                                     onInput={(
                                                                                                         e,
                                                                                                     ) =>
-                                                                                                        setEditing(
-                                                                                                            {
-                                                                                                                ...editing()!,
-                                                                                                                draft: e
-                                                                                                                    .target
-                                                                                                                    .value,
-                                                                                                                invalid: false,
-                                                                                                            },
+                                                                                                        setDraft(
+                                                                                                            e
+                                                                                                                .currentTarget
+                                                                                                                .value,
                                                                                                         )
                                                                                                     }
                                                                                                     onKeyDown={
                                                                                                         onFieldEditorKeyDown
                                                                                                     }
-                                                                                                    onBlur={() =>
-                                                                                                        commitFieldEdit(
-                                                                                                            false,
+                                                                                                    onBlur={() => {
+                                                                                                        if (
+                                                                                                            !redrawing
                                                                                                         )
-                                                                                                    }
+                                                                                                            commitFieldEdit();
+                                                                                                    }}
                                                                                                 />
+                                                                                            )}
+                                                                                            {fieldError(
+                                                                                                calendarEvent.id,
+                                                                                                f.id,
                                                                                             )}
                                                                                         </span>
                                                                                     );
@@ -1804,6 +2018,15 @@ export function CalendarView(props: Props) {
                                                                                         class="calendar-view-event-field"
                                                                                         data-field={attr(
                                                                                             f.id,
+                                                                                        )}
+                                                                                        aria-busy={attr(
+                                                                                            isAt(
+                                                                                                saving(),
+                                                                                                calendarEvent.id,
+                                                                                                f.id,
+                                                                                            )
+                                                                                                ? "true"
+                                                                                                : undefined,
                                                                                         )}
                                                                                         data-type={attr(
                                                                                             f.type ??
@@ -1845,6 +2068,10 @@ export function CalendarView(props: Props) {
                                                                                                     text
                                                                                                 }
                                                                                             </span>
+                                                                                        )}
+                                                                                        {fieldError(
+                                                                                            calendarEvent.id,
+                                                                                            f.id,
                                                                                         )}
                                                                                     </span>
                                                                                 );
