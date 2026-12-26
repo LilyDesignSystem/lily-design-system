@@ -318,16 +318,17 @@
                                 }
                                 else if (column.Type == DataGridCellType.Radio && column.Editable)
                                 {
-                                    <fieldset class="data-grid-radio-group" data-grid-own-group>
+                                    <fieldset class="data-grid-radio-group" data-grid-own-group @key="RadioKey(entry, column)"
+                                              @onkeydown="@(e => OnRadioKeyDown(e, cellRow, cellCol))" @onkeydown:stopPropagation="true">
                                         <legend class="data-grid-radio-legend">@(Labels.RadioGroup?.Invoke(column.Header, RowLabelOf(entry)) ?? column.Header)</legend>
                                         @foreach (var option in column.Options ?? Array.Empty<DataGridOption>())
                                         {
                                             var optionId = option.Id;
                                             <label class="data-grid-radio-option">
-                                                <input type="radio" name="@($"{_gridId}-{entry.Id}-{column.Id}")" value="@optionId"
+                                                <input type="radio" name="@($"{_gridId}-{entry.Id.Replace("%", "%25").Replace("-", "%2D")}-{column.Id}")" value="@optionId"
                                                        checked="@(ctx.Value as string == optionId)" disabled="@option.Disabled"
                                                        tabindex="@(IsGrid ? "-1" : null)"
-                                                       @onchange="@(() => CommitValueAsync(entry, column, optionId))" />@option.Label</label>
+                                                       @onchange="@(() => ChooseRadioAsync(entry, column, optionId, cellRow, cellCol))" />@option.Label</label>
                                         }
                                     </fieldset>
                                 }

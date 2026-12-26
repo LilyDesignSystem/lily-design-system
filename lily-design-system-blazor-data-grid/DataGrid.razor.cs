@@ -206,6 +206,8 @@ public partial class DataGrid : ComponentBase
     private string? _anchorId;
     private bool _focusPending;
     private bool _focusEditorPending;
+    private string? _focusRadioCell;
+    private (string Row, string Column, object Key)? _rejectedRadio;
     // Set when typing opened the editor (EditOnType), so the caret goes after the typed key instead of selecting it.
     private bool _caretAtEnd;
     private string? _restoredKey; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
@@ -772,7 +774,7 @@ public partial class DataGrid : ComponentBase
 
     private void StartEdit(Entry entry, DataGridColumn column, string? typed = null)
     {
-        if (!IsEditable(column)) return;
+        if (!IsEditable(column) || column.Type == DataGridCellType.Radio) return;
         // A formula's editor shows the expression the row holds, not the result.
         var raw = HeldValue(column, entry.Row);
         if (column.Type == DataGridCellType.TimeZone)
@@ -859,6 +861,23 @@ public partial class DataGrid : ComponentBase
             Announce(Labels.EditAnnouncement?.Invoke(column.Header, column.Format is not null ? column.Format(value, entry.Row) : Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""));
         }
         return true;
+    }
+
+    private object? RadioKey(Entry entry, DataGridColumn column)
+        => _rejectedRadio is { } rejected && rejected.Row == entry.Id && rejected.Column == column.Id ? rejected.Key : null;
+
+    private async Task ChooseRadioAsync(Entry entry, DataGridColumn column, string option, int row, int col)
+    {
+        if (await CommitValueAsync(entry, column, option)) return;
+        // The browser toggled the group before change. Recreate the inputs so
+        // Blazor writes the unchanged checked values back to the DOM.
+        _rejectedRadio = (entry.Id, column.Id, new object());
+        _focusRadioCell = CellId(row, col);
+    }
+
+    private void OnRadioKeyDown(KeyboardEventArgs args, int row, int col)
+    {
+        if (args.Key == "Escape" && IsGrid) MoveFocus(row, col);
     }
 
     private Task CommitEditAsync() => CommitEditAsync(null, null);
@@ -1049,6 +1068,11 @@ public partial class DataGrid : ComponentBase
             case " ":
                 {
                     var (entry, column) = CurrentCell();
+                    if (entry is not null && column is { Type: DataGridCellType.Radio, Editable: true })
+                    {
+                        _focusRadioCell = CellId(ActiveRow, ActiveCol);
+                        break;
+                    }
                     if (args.Key == "Enter" && entry is not null && column is not null && IsEditable(column))
                     {
                         StartEdit(entry, column);
@@ -1186,6 +1210,11 @@ public partial class DataGrid : ComponentBase
                 var place = _caretAtEnd ? "e.setSelectionRange(e.value.length,e.value.length)" : "e.select()";
                 _caretAtEnd = false;
                 await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text'){place};}}}})()");
+            }
+            else if (_focusRadioCell is { } radioCell)
+            {
+                _focusRadioCell = null;
+                await JS.InvokeVoidAsync("eval", $"(function(){{var c=document.getElementById({JsonString(radioCell)});if(c)(c.querySelector('input[type=radio]:checked:enabled')||c.querySelector('input[type=radio]:enabled'))?.focus({{preventScroll:true}});}})()");
             }
             else if (_focusPending)
             {

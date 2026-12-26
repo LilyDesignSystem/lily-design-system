@@ -1763,6 +1763,62 @@ public class DataGridTests : TestContext
         }
     }
 
+    private static readonly DataGridColumn PriorityRadio = new()
+    {
+        Id = "p",
+        Header = "Priority",
+        Type = DataGridCellType.Radio,
+        Editable = true,
+        Options = new DataGridOption[] { new("lo", "Low"), new("hi", "High"), new("off", "Unavailable", Disabled: true) }
+    };
+
+    [Fact]
+    public void RadioCellsKeepAmbiguousIdsInSeparateGroups()
+    {
+        var cut = Render(new[] { PriorityRadio, PriorityRadio with { Id = "b-p" } },
+            new[] { R(("p", "lo"), ("b-p", "hi")), R(("p", "hi"), ("b-p", "lo")) },
+            p => p.Add(x => x.RowId, (_, index) => index == 0 ? "a-b" : "a"));
+        var groups = cut.FindAll(".data-grid-radio-group");
+        Assert.Equal(4, groups.Select(g => g.QuerySelector("input")!.GetAttribute("name")).Distinct().Count());
+        Assert.All(groups, g => Assert.Single(g.QuerySelectorAll("input[checked]")));
+    }
+
+    [Theory]
+    [InlineData("Enter")]
+    [InlineData("F2")]
+    public void RadioCellsNeverOpenASeparateTextEditor(string key)
+    {
+        var cut = Render(new[] { PriorityRadio }, new[] { R(("p", "hi")) });
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), key);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+        Assert.Equal(3, cut.FindAll(".data-grid-radio-group input").Count);
+        if (key == "Enter")
+            Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]?.ToString()?.Contains("radio") == true);
+    }
+
+    [Fact]
+    public void RadioCellsRejectUnavailableChoicesAndUndoAnAcceptedChange()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var cut = RenderEdit(edits, new DataGridLabels { EditError = (_, message) => message },
+            new[] { PriorityRadio with { Validate = (value, _) => value as string == "hi" ? "Unavailable" : null } },
+            new[] { R(("p", "lo")) });
+        cut.Find("input[value='hi']").Change(true);
+        Assert.Equal("Unavailable", Status(cut));
+        Assert.True(cut.Find("input[value='lo']").HasAttribute("checked"));
+        cut.Find("input[value='off']").Change(true);
+        Assert.Empty(edits);
+        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { PriorityRadio }));
+        cut.Find("input[value='hi']").Change(true);
+        Assert.Equal("hi", Assert.Single(edits).Value);
+        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", "hi")) }));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "z", ctrl: true);
+        Assert.Equal(2, edits.Count);
+        Assert.Equal("lo", edits[1].Value);
+    }
+
     [Fact]
     public void Section_8_91_Radio_Group_Is_A_Fieldset_With_A_Legend_One_Radio_Per_Option_A_Name_Per_Row_And_Column()
     {
