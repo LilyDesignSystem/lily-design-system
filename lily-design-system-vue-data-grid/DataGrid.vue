@@ -49,6 +49,7 @@ import {
     orderColumns,
     pagePlan,
     resolveSortKeys,
+    rowTotal,
     scrollToReveal,
     shownColumns,
     sortEntries,
@@ -389,6 +390,18 @@ export type Props = {
     selectAllScope?: "all" | "page";
     /** Rows per page. Unset disables pagination. */
     pageSize?: number;
+    /**
+     * Who filters, sorts and pages. `"client"` (default): the grid, over every row in `rows`. `"server"`: your server. The grid shows
+     * `rows` as given and in that order; the search, headers and pager only change `filter`, `filterField`, `sort`, `thenBy` and
+     * `page`, for you to load by. `rowFilter`, a column's `compare`, `nulls` and `holdOrder` then do nothing, and a selection,
+     * footer total or export covers only the rows loaded. Needs a `rowId` that reads a real key (§8.180).
+     */
+    processing?: "client" | "server";
+    /**
+     * In server mode, how many rows the server found on every page. It sets the pager and `aria-rowcount`, and says that `rows` is
+     * one page. Leave it out when `rows` is everything the server found: the grid then pages them itself.
+     */
+    totalRows?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
@@ -443,6 +456,9 @@ export function nextDataGridId(): string {
 }
 
 const MIN_COLUMN_WIDTH = 40;
+
+/** Default row id: the row's position in `rows`. */
+const positionId = (_row: DataGridRow, index: number): string => String(index);
 
 /** Default cell value reader: `row[column.id]`. */
 function defaultAccessor(column: DataGridColumn, row: DataGridRow): unknown {
@@ -504,7 +520,9 @@ const props = withDefaults(defineProps<Props>(), {
     rowFilter: undefined,
     copyHandler: undefined,
     cellEditHandler: undefined,
-    rowId: (_row: DataGridRow, index: number) => String(index),
+    rowId: positionId,
+    processing: "client",
+    totalRows: undefined,
     selectionMode: "none",
     selectAllScope: "all",
     pageSize: undefined,
@@ -613,6 +631,21 @@ const focusedCol = ref(0);
 let anchorId: string | null = null; // the row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4)
 
 const hasSelection = computed(() => props.selectionMode !== "none");
+// The rows are filtered, sorted and paged by the application's server; the grid only asks (P88-T1).
+const server = computed(() => props.processing === "server");
+watch(
+    () => server.value && props.rowId === positionId && (hasSelection.value || hasCellEdit()),
+    (needsRowId) => {
+        if (needsRowId)
+            warnMissingProp(
+                "DataGrid",
+                "rowId",
+                undefined,
+                'With processing="server", a row\'s position names another record on each page, so a selection or an edit would move to it.',
+            );
+    },
+    { immediate: true },
+);
 const colOffset = computed(() => (hasSelection.value ? 1 : 0));
 
 // Columns in display order: those named in `columnOrder` first, the rest after in their own order.
@@ -718,25 +751,28 @@ const searchIndex = computed(() =>
 );
 
 // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
-const filteredEntries = computed(() =>
-    filterRows(entries.value, {
+const filteredEntries = computed(() => {
+    if (server.value) return entries.value;
+    return filterRows(entries.value, {
         terms: searchTerms(filter.value),
         index: () => searchIndex.value,
         columnIds: filterableColumns.value.map((c) => c.id),
         field: filterField.value,
         rowFilter: props.rowFilter,
-    }),
-);
+    });
+});
 
 /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
 const sortKeys = computed(() => resolveSortKeys(sort.value, thenBy.value, columns.value));
 
 const sortRows = (list: Entry[]): Entry[] =>
-    sortEntries(list, sortKeys.value, {
-        read: (column, row) => cellFor(column, row).value,
-        locale: props.locale,
-        nulls: props.nulls,
-    });
+    server.value
+        ? list
+        : sortEntries(list, sortKeys.value, {
+              read: (column, row) => cellFor(column, row).value,
+              locale: props.locale,
+              nulls: props.nulls,
+          });
 const liveEntries = computed(() => sortRows(filteredEntries.value));
 
 // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is remembered from one reading to
@@ -744,7 +780,8 @@ const liveEntries = computed(() => sortRows(filteredEntries.value));
 let held: HeldOrder | null = null;
 const shown = computed(() => {
     const next = holdEntries({
-        hold: props.holdOrder,
+        // A server's new order is an answer to what the person asked for, so it is never held back.
+        hold: props.holdOrder && !server.value,
         key: JSON.stringify([sort.value, thenBy.value, filter.value, filterField.value]),
         held,
         live: liveEntries.value,
@@ -805,13 +842,18 @@ function headerDescription(column: DataGridColumn): string | undefined {
     return ids.join(" ") || undefined;
 }
 
-const plan = computed(() => pagePlan(sortedEntries.value.length, page.value, props.pageSize));
+const count = computed(() =>
+    rowTotal(sortedEntries.value.length, props.processing, props.totalRows),
+);
+const plan = computed(() => pagePlan(count.value.total, page.value, props.pageSize));
 const pageCount = computed(() => plan.value.pageCount);
 const clampedPage = computed(() => plan.value.page);
 const pageStart = computed(() => plan.value.start);
+// Where this page starts in `sortedEntries`: at the first, when the rows are one page already.
+const sliceStart = computed(() => (count.value.onePage ? 0 : pageStart.value));
 const pageEntries = computed(() =>
-    props.pageSize
-        ? sortedEntries.value.slice(pageStart.value, pageStart.value + props.pageSize)
+    props.pageSize && !count.value.onePage
+        ? sortedEntries.value.slice(sliceStart.value, sliceStart.value + props.pageSize)
         : sortedEntries.value,
 );
 
@@ -834,17 +876,15 @@ const activeCol = computed(() => roving.value.col);
 
 // Row position for assistive technology, only when the DOM holds a subset of the rows. Header row is 1.
 const rowCount = computed(() =>
-    hasFailed.value && (props.rowCountUnknown || props.pageSize || props.virtualize)
+    hasFailed.value && (props.rowCountUnknown || indexed.value)
         ? 1
         : props.rowCountUnknown
           ? -1
-          : props.pageSize
-            ? sortedEntries.value.length + 1
-            : props.virtualize
-              ? pageEntries.value.length + 1
-              : undefined,
+          : indexed.value
+            ? count.value.total + 1
+            : undefined,
 );
-const indexed = computed(() => !!props.pageSize || !!props.virtualize);
+const indexed = computed(() => !!props.pageSize || !!props.virtualize || count.value.onePage);
 
 // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
 const scrollTop = ref(0);
@@ -923,11 +963,38 @@ function toggleSort(column: DataGridColumn, additive = false): void {
 // Filtering
 // ---------------------------------------------------------------
 
+/** A search was asked of the server, whose rows are not here yet, so nothing true can be said of it. */
+let awaitingRows = false;
+
+/** Say what the search found: at once, or in server mode when the rows arrive (§8.182). */
+function announceFilter(): void {
+    if (server.value) awaitingRows = true;
+    // `filteredEntries` is a computed: reading it after the write gives the new count.
+    else
+        announce(
+            props.labels.filterAnnouncement?.(filteredEntries.value.length, props.rows.length),
+        );
+}
+// New rows are known by their ids: an application may well build a new array of the same rows each time it draws.
+watch(
+    [
+        () => (server.value ? JSON.stringify(entries.value.map((entry) => entry.id)) : ""),
+        () => props.totalRows,
+        () => props.busy,
+        hasFailed,
+    ],
+    () => {
+        if (props.busy || hasFailed.value || !awaitingRows) return;
+        awaitingRows = false;
+        announce(props.labels.pageStatus?.(clampedPage.value, pageCount.value, count.value.total));
+    },
+    { flush: "post" },
+);
+
 function setFilter(value: string): void {
     filter.value = value;
     page.value = 1;
-    // `filteredEntries` is a computed: reading it after the write gives the new count.
-    announce(props.labels.filterAnnouncement?.(filteredEntries.value.length, props.rows.length));
+    announceFilter();
 }
 
 /** Escape in the search field clears it. */
@@ -941,7 +1008,7 @@ function onFilterKeydown(event: KeyboardEvent): void {
 function onFilterFieldChange(event: Event): void {
     filterField.value = (event.target as HTMLSelectElement).value;
     page.value = 1;
-    announce(props.labels.filterAnnouncement?.(filteredEntries.value.length, props.rows.length));
+    announceFilter();
 }
 
 // ---------------------------------------------------------------
@@ -964,7 +1031,7 @@ function setSelected(next: string[]): void {
     );
 }
 
-/** `index` is the row's position in `sortedEntries`, not on the current page. */
+/** `index` is the row's position in `sortedEntries`: `sliceStart` plus its place on the page. */
 function toggleRow(
     index: number,
     event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
@@ -1482,7 +1549,7 @@ function activateFocusedCell(): void {
         if (activeRow.value === -1) {
             if (props.selectionMode === "multiple") toggleSelectAll();
         } else {
-            toggleRow(pageStart.value + activeRow.value);
+            toggleRow(sliceStart.value + activeRow.value);
         }
         return;
     }
@@ -2112,7 +2179,7 @@ function entryById(id: string): Entry | undefined {
                                         )
                                     "
                                     :checked="isSelected(pageEntries[item.index].id)"
-                                    @click="toggleRow(pageStart + item.index, $event)"
+                                    @click="toggleRow(sliceStart + item.index, $event)"
                                 />
                             </DataTableTD>
                             <template
@@ -2761,7 +2828,7 @@ function entryById(id: string): Entry | undefined {
                 {{ labels.previousPage }}
             </button>
             <span class="data-grid-page-status">{{
-                labels.pageStatus?.(clampedPage, pageCount, sortedEntries.length)
+                labels.pageStatus?.(clampedPage, pageCount, count.total)
             }}</span>
             <button
                 type="button"

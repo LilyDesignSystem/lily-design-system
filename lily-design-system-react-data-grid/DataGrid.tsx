@@ -57,11 +57,13 @@ import {
     orderColumns,
     pagePlan,
     resolveSortKeys,
+    rowTotal,
     scrollToReveal,
     shownColumns,
     sortEntries,
     unseenSortKeys,
     windowItems,
+    type DataGridProcessing,
 } from "./data-grid-pipeline";
 import {
     clampWidth,
@@ -458,8 +460,20 @@ export type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "children"> & {
     page?: number;
     /** Initial page when uncontrolled. */
     defaultPage?: number;
-    /** Called with the new page after every change (including the reset to 1 when the filter changes). */
+    /** Called with the new page after every change the grid makes (including the return to 1 when the filter changes). */
     onPageChange?: (page: number) => void;
+    /**
+     * Who filters, sorts and pages. `"client"` (default): the grid, over every row in `rows`. `"server"`: your server. The grid shows
+     * `rows` as given and in that order; the search, headers and pager only change `filter`, `filterField`, `sort`, `thenBy` and
+     * `page`, for you to load by. `rowFilter`, a column's `compare`, `nulls` and `holdOrder` then do nothing, and a selection,
+     * footer total or export covers only the rows loaded. Needs a `rowId` that reads a real key (§8.180).
+     */
+    processing?: DataGridProcessing;
+    /**
+     * In server mode, how many rows the server found on every page. It sets the pager and `aria-rowcount`, and says that `rows` is
+     * one page. Leave it out when `rows` is everything the server found: the grid then pages them itself.
+     */
+    totalRows?: number;
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     storageKey?: string;
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
@@ -551,6 +565,9 @@ const MIN_COLUMN_WIDTH = 40;
 const DEFAULT_SORT: DataGridSort = { columnId: "", direction: "none" };
 const NO_ROWS: string[] = [];
 
+/** Default row id: the row's position in `rows`. */
+const positionId = (_row: DataGridRow, index: number): string => String(index);
+
 /** Default cell value reader: `row[column.id]`. */
 function defaultAccessor(column: DataGridColumn, row: DataGridRow): unknown {
     return column.accessor ? column.accessor(row) : row[column.id];
@@ -591,7 +608,7 @@ export function DataGrid({
     filterField: filterFieldProp,
     defaultFilterField = "",
     onFilterFieldChange,
-    rowId = (_row: DataGridRow, index: number) => String(index),
+    rowId = positionId,
     selectionMode = "none",
     selected: selectedProp,
     defaultSelected = NO_ROWS,
@@ -614,6 +631,8 @@ export function DataGrid({
     page: pageProp,
     defaultPage = 1,
     onPageChange,
+    processing = "client",
+    totalRows,
     storageKey,
     storageUpgrade,
     onViewRestore,
@@ -642,6 +661,19 @@ export function DataGrid({
     onCopy,
     ...restProps
 }: Props): React.ReactElement {
+    // The rows are filtered, sorted and paged by the application's server; the grid only asks (P88-T1).
+    const server = processing === "server";
+    const needsRowId = server && rowId === positionId && (selectionMode !== "none" || !!onCellEdit);
+    React.useEffect(() => {
+        if (needsRowId)
+            warnMissingProp(
+                "DataGrid",
+                "rowId",
+                undefined,
+                'With processing="server", a row\'s position names another record on each page, so a selection or an edit would move to it.',
+            );
+    }, [needsRowId]);
+
     // Each column with its type's defaults filled in under its own props.
     const columns = React.useMemo(
         () => columnsProp.map((c) => resolveColumn(c, locale, rows)),
@@ -795,6 +827,7 @@ export function DataGrid({
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
     // With a field chosen, every word must be in that field's cell.
     function filterEntries(text: string, field: string = filterField): Entry[] {
+        if (server) return entries;
         return filterRows(entries, {
             terms: searchTerms(text),
             index: searchIndex,
@@ -807,7 +840,7 @@ export function DataGrid({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     const filteredEntries = React.useMemo(
         () => filterEntries(filter),
-        [entries, columns, filter, filterField, rowFilter],
+        [entries, columns, filter, filterField, rowFilter, server],
     );
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
@@ -817,6 +850,7 @@ export function DataGrid({
     );
 
     function sortRows(list: Entry[]): Entry[] {
+        if (server) return list;
         return sortEntries(list, sortKeys, {
             read: (column, row) => cellFor(column, row).value,
             locale,
@@ -826,7 +860,7 @@ export function DataGrid({
     const liveEntries = React.useMemo(
         () => sortRows(filteredEntries),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [filteredEntries, sortKeys, nulls, locale],
+        [filteredEntries, sortKeys, nulls, locale, server],
     );
 
     // `holdOrder`: the rows stay where they are while their data changes (P100-T4). The held order is kept from one commit to
@@ -836,13 +870,14 @@ export function DataGrid({
     const shown = React.useMemo(
         () =>
             holdEntries({
-                hold: holdOrder,
+                // A server's new order is an answer to what the person asked for, so it is never held back.
+                hold: holdOrder && !server,
                 key: holdKey,
                 held: heldRef.current,
                 live: liveEntries,
                 all: entries,
             }),
-        [holdOrder, holdKey, liveEntries, entries],
+        [holdOrder, server, holdKey, liveEntries, entries],
     );
     const sortedEntries = shown.entries;
     const reportedPending = React.useRef(NOTHING_PENDING);
@@ -888,14 +923,16 @@ export function DataGrid({
         return ids.join(" ") || undefined;
     }
 
-    const {
-        pageCount,
-        page: clampedPage,
-        start: pageStart,
-    } = pagePlan(sortedEntries.length, page, pageSize);
+    const { total, onePage } = rowTotal(sortedEntries.length, processing, totalRows);
+    const { pageCount, page: clampedPage, start: pageStart } = pagePlan(total, page, pageSize);
+    // Where this page starts in `sortedEntries`: at the first, when the rows are one page already.
+    const sliceStart = onePage ? 0 : pageStart;
     const pageEntries = React.useMemo(
-        () => (pageSize ? sortedEntries.slice(pageStart, pageStart + pageSize) : sortedEntries),
-        [sortedEntries, pageSize, pageStart],
+        () =>
+            pageSize && !onePage
+                ? sortedEntries.slice(sliceStart, sliceStart + pageSize)
+                : sortedEntries,
+        [sortedEntries, pageSize, onePage, sliceStart],
     );
 
     const lastCol = colOffset + visibleColumns.length - 1;
@@ -916,17 +953,15 @@ export function DataGrid({
 
     // Row position for assistive technology, only when pagination means the
     // DOM holds a subset of the rows (spec/index.md §8.21). Header row is 1.
+    const indexed = !!pageSize || !!virtualize || onePage;
     const rowCount =
-        hasFailed && (rowCountUnknown || pageSize || virtualize)
+        hasFailed && (rowCountUnknown || indexed)
             ? 1
             : rowCountUnknown
               ? -1
-              : pageSize
-                ? sortedEntries.length + 1
-                : virtualize
-                  ? pageEntries.length + 1
-                  : undefined;
-    const indexed = !!pageSize || !!virtualize;
+              : indexed
+                ? total + 1
+                : undefined;
 
     // ---- Windowing (virtualize): only the rows in view, plus the roving tab stop's row ----
     const [scrollTop, setScrollTop] = React.useState(0);
@@ -966,9 +1001,27 @@ export function DataGrid({
     }
 
     function setPage(next: number): void {
+        if (next === page) return;
         setPageState(next);
         onPageChange?.(next);
     }
+
+    /** A search was asked of the server, whose rows are not here yet, so nothing true can be said of it. */
+    const awaitingRowsRef = React.useRef(false);
+
+    /** Say what the search found: at once, or in server mode when the rows arrive (§8.182). */
+    function announceFilter(matches: () => number): void {
+        if (server) awaitingRowsRef.current = true;
+        else announce(labels.filterAnnouncement?.(matches(), rows.length));
+    }
+    // New rows are known by their ids: an application may well build a new array of the same rows on every render.
+    const arrived = server ? JSON.stringify(entries.map((entry) => entry.id)) : "";
+    React.useEffect(() => {
+        if (busy || hasFailed || !awaitingRowsRef.current) return;
+        awaitingRowsRef.current = false;
+        announce(labels.pageStatus?.(clampedPage, pageCount, total));
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [arrived, totalRows, busy, hasFailed]);
 
     // ---------------------------------------------------------------
     // Sorting
@@ -1014,14 +1067,14 @@ export function DataGrid({
         setFilterFieldState(next);
         setPage(1);
         onFilterFieldChange?.(next);
-        announce(labels.filterAnnouncement?.(filterEntries(filter, next).length, rows.length));
+        announceFilter(() => filterEntries(filter, next).length);
     }
 
     function setFilter(next: string): void {
         setFilterState(next);
         setPage(1);
         onFilterChange?.(next);
-        announce(labels.filterAnnouncement?.(filterEntries(next).length, rows.length));
+        announceFilter(() => filterEntries(next).length);
     }
 
     /** Escape in the search field clears it. */
@@ -1055,7 +1108,7 @@ export function DataGrid({
         );
     }
 
-    /** `index` is the row's position in `sortedEntries`, not on the current page. */
+    /** `index` is the row's position in `sortedEntries`: `sliceStart` plus its place on the page. */
     function toggleRow(
         index: number,
         event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
@@ -1576,7 +1629,7 @@ export function DataGrid({
             if (activeRow === -1) {
                 if (selectionMode === "multiple") toggleSelectAll();
             } else {
-                toggleRow(pageStart + activeRow);
+                toggleRow(sliceStart + activeRow);
             }
             return;
         }
@@ -2399,7 +2452,7 @@ export function DataGrid({
                                         )}
                                         checked={isSelected(id)}
                                         onChange={() => {}}
-                                        onClick={(e) => toggleRow(pageStart + rowIndex, e)}
+                                        onClick={(e) => toggleRow(sliceStart + rowIndex, e)}
                                     />
                                 </DataTableTD>
                             )}
@@ -2551,7 +2604,7 @@ export function DataGrid({
                 {labels.previousPage}
             </button>
             <span className="data-grid-page-status">
-                {labels.pageStatus?.(clampedPage, pageCount, sortedEntries.length)}
+                {labels.pageStatus?.(clampedPage, pageCount, total)}
             </span>
             <button
                 type="button"

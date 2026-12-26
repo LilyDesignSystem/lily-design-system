@@ -16,7 +16,7 @@ behaviour; it ships no CSS and no English.
 
 ## 2. Scope and non-goals
 
-As the Svelte reference §2 and §9: no row grouping, server-side sort/filter/pagination, or row
+As the Svelte reference §2 and §9: no row grouping, fetching data, or row
 drag-reorder. (Virtualization, inline cell editing, column reorder, pinning, CSV/TSV/Excel export
 and the twelve cell types shipped in 0.9.0.)
 
@@ -88,7 +88,7 @@ same section number. §8.7 reads "`onSelectionChange` fires with the new ids on 
   seeds the initial selection and the component owns it afterwards.
 - §8.R2 `filter`/`defaultFilter`, `sort`/`defaultSort` and `page`/`defaultPage` behave the
   same way; `onFilterChange`, `onSortChange` and `onPageChange` fire on every change, and a
-  filter change resets the page to 1 and reports it through `onPageChange`.
+  filter change resets the page to 1 and reports it through `onPageChange` (not when it is 1 already).
 - §8.R3 Sorting reads each row's sort key once and a filter keystroke does not reformat
   cells (§8.18 holds across re-renders).
 

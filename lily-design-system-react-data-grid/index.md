@@ -91,7 +91,7 @@ doesn't render (no baked-in English fallback).
 - **Selection**: `"none" | "single" | "multiple"`, controlled (`selected` / `onSelectionChange`) or uncontrolled (`defaultSelected`); `filter`, `sort` and `page` work the same way.
 - **Resize**: pointer drag or arrow keys on the column's resize handle.
 - **Visibility**: hiding a column removes its cells from the DOM.
-- **Pagination**: client-side, via `pageSize`.
+- **Pagination**: via `pageSize`, by the grid or by your server (`processing`).
 - **Keyboard**: WAI-ARIA APG Grid roving-tabindex — arrows move
   cell-to-cell and clamp, Home/End jump within the row,
   Ctrl+Home/Ctrl+End jump to the grid's ends, PageUp/PageDown page.
@@ -168,6 +168,7 @@ row, column }`; `format` still drives the filter.
 - **Rows that stay put while they are updated** (§8.167, P100-T4). With `holdOrder`, new rows change values in place. Rows that arrive, would move or no longer pass the filter wait, and a removed row leaves at once. `onPendingRows({ added, moved, leaving })` counts what waits. When the hold ends, the waiting rows take their places and focus stays on its record. A sort or search the person makes applies at once. It needs a `rowId` that reads a real key.
 - **A batch of changes** (§8.168, P100-T5). `applyRowChanges(rows, { add, update, remove }, rowId)` makes a feed's changes in one step and returns `{ rows, added, updated, removed, skipped }`. A change it could not make is reported with its reason: `unknown-id`, `duplicate-id` or `no-id`. It never changes the rows you pass in.
 - **Choices for a filter menu** (§8.179, P88-T4). `columnFacets(rows, column, locale)` returns `{ values, empty, min, max }`: each different value as `{ id, label, count, value }`, labelled and sorted as the column is, how many rows have none, and the lowest and highest of a number or date column. Pass the rows your other filters leave, so each count says what choosing that value would show. `values` can be the `options` of a `select` field in the `filter` helper. People and files are counted one by one, so filter those by `id` yourself.
+- **Server mode** (§8.180 to §8.183, P88-T1). `processing="server"` shows `rows` as your server filtered, sorted and paged them, in the order given. The search, headers and pager only report what the person asked for, for you to load by; the grid fetches nothing. `totalRows` sets the pager and `aria-rowcount`, and says that `rows` is one page; leave it out when `rows` is everything the server found, and the grid pages them. Give a `rowId` that reads a real key, and set `busy` as soon as you ask: a search is announced when its rows arrive, with `labels.pageStatus`, and `labels.filterAnnouncement` is not used. Select-all, footer totals, exports and undo cover only the rows loaded, and `rowFilter`, `compare`, `nulls` and `holdOrder` do nothing. When to use it, with measured numbers: [Client, virtualized or server](../lily-design-system-svelte-data-grid/index.md#client-virtualized-or-server).
 
 Example, with a pause button (WCAG 2.2.2) and one summary for each update: [`e2e/harness/LiveWaitingList.svelte`](../lily-design-system-svelte-data-grid/e2e/harness/LiveWaitingList.svelte), in the Svelte package. Common problems and a manual check for custom cells: [Symptom, cause, fix](../lily-design-system-svelte-data-grid/index.md#symptom-cause-fix).
 
@@ -181,9 +182,7 @@ Example, with a pause button (WCAG 2.2.2) and one summary for each update: [`e2e
 
 ## Non-goals (v1)
 
-Virtualization/windowing, inline cell editing, column reorder, column
-pinning, row grouping/aggregation, server-side sort/filter/pagination,
-CSV export, drag-to-reorder rows. See
+Row grouping, fetching data, drag-to-reorder rows. See
 [spec/index.md §9](./spec/index.md#9-non-goals) for why each is out —
 mostly because it requires real layout/scroll ownership that conflicts
 with this package staying headless.

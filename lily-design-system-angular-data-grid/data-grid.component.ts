@@ -89,11 +89,13 @@ import {
     orderColumns,
     pagePlan,
     resolveSortKeys,
+    rowTotal,
     scrollToReveal,
     shownColumns,
     sortEntries,
     unseenSortKeys,
     windowItems,
+    type DataGridProcessing,
 } from "./data-grid-pipeline";
 import {
     clampWidth,
@@ -433,6 +435,9 @@ export function nextDataGridId(): string {
     return `data-grid-${uid}`;
 }
 
+/** Default row id: the row's position in `rows`. */
+const positionId = (_row: DataGridRow, index: number): string => String(index);
+
 /** Default cell value reader: `row[column.id]`. */
 function defaultAccessor(column: DataGridColumn, row: DataGridRow): unknown {
     return column.accessor ? column.accessor(row) : row[column.id];
@@ -570,7 +575,7 @@ export class DataGridAttrs {
 
     <ng-template #pager>
       <button type="button" class="data-grid-page-previous" [disabled]="clampedPage() <= 1" (click)="goToPage(clampedPage() - 1)">{{ labels().previousPage }}</button>
-      <span class="data-grid-page-status">{{ labels().pageStatus?.(clampedPage(), pageCount(), sortedEntries().length) }}</span>
+      <span class="data-grid-page-status">{{ labels().pageStatus?.(clampedPage(), pageCount(), count().total) }}</span>
       <button type="button" class="data-grid-page-next" [disabled]="clampedPage() >= pageCount()" (click)="goToPage(clampedPage() + 1)">{{ labels().nextPage }}</button>
     </ng-template>
 
@@ -690,7 +695,7 @@ export class DataGridAttrs {
                       [attr.tabindex]="isGrid() ? -1 : null"
                       [attr.aria-label]="labels().selectRow?.(rowLabelOf(entry)) ?? null"
                       [checked]="isSelected(entry.id)"
-                      (click)="onRowSelectClick(pageStart() + item.index, $event)"
+                      (click)="onRowSelectClick(sliceStart() + item.index, $event)"
                     />
                   </td>
                 }
@@ -982,15 +987,25 @@ export class DataGrid {
     /** Hides rows for which it returns false (a status or date-range filter). Combines with the text filter; both must pass. */
     readonly rowFilter = input<((row: DataGridRow) => boolean) | undefined>(undefined);
     /** Derives a stable id per row. Defaults to the row's index in `rows`. */
-    readonly rowId = input<(row: DataGridRow, index: number) => string>((_row, index) =>
-        String(index),
-    );
+    readonly rowId = input<(row: DataGridRow, index: number) => string>(positionId);
     /** Row selection mode. */
     readonly selectionMode = input<DataGridSelectionMode>("none");
     /** What the select-all checkbox covers: `"all"` (default) is every row the filter leaves, on every page; `"page"` is the rows on this page. */
     readonly selectAllScope = input<"all" | "page">("all");
     /** Rows per page. Unset disables pagination. */
     readonly pageSize = input<number | undefined>(undefined);
+    /**
+     * Who filters, sorts and pages. `"client"` (default): the grid, over every row in `rows`. `"server"`: your server. The grid shows
+     * `rows` as given and in that order; the search, headers and pager only change `filter`, `filterField`, `sort`, `thenBy` and
+     * `page`, for you to load by. `rowFilter`, a column's `compare`, `nulls` and `holdOrder` then do nothing, and a selection,
+     * footer total or export covers only the rows loaded. Needs a `rowId` that reads a real key (§8.180).
+     */
+    readonly processing = input<DataGridProcessing>("client");
+    /**
+     * In server mode, how many rows the server found on every page. It sets the pager and `aria-rowcount`, and says that `rows` is
+     * one page. Leave it out when `rows` is everything the server found: the grid then pages them itself.
+     */
+    readonly totalRows = input<number | undefined>(undefined);
     /** If set, persist column widths / hidden columns / sort to localStorage. */
     readonly storageKey = input<string | undefined>(undefined);
     /** A view saved by another version: return it in today's shape, or null to ignore it (see `ViewStateUpgrade`). */
@@ -1153,6 +1168,9 @@ export class DataGrid {
         this.resolvedColumns().filter((c) => c.hidable),
     );
 
+    /** The rows are filtered, sorted and paged by the application's server; the grid only asks (P88-T1). */
+    private readonly server = computed(() => this.processing() === "server");
+
     private readonly entries = computed<DataGridEntry[]>(() => {
         const rowId = this.rowId();
         return this.rows().map((row, index) => ({ row, id: rowId(row, index) }));
@@ -1211,13 +1229,15 @@ export class DataGrid {
 
     // Every word of the filter must appear somewhere in the row (any order, any cells), ignoring case and diacritics.
     private readonly filteredEntries = computed(() =>
-        filterRows(this.entries(), {
-            terms: searchTerms(this.filter()),
-            index: () => this.searchIndex(),
-            columnIds: this.filterableColumns().map((c) => c.id),
-            field: this.filterField(),
-            rowFilter: this.rowFilter(),
-        }),
+        this.server()
+            ? this.entries()
+            : filterRows(this.entries(), {
+                  terms: searchTerms(this.filter()),
+                  index: () => this.searchIndex(),
+                  columnIds: this.filterableColumns().map((c) => c.id),
+                  field: this.filterField(),
+                  rowFilter: this.rowFilter(),
+              }),
     );
 
     /** The sort keys in order: the primary, then `thenBy`, each with a real column and a direction. */
@@ -1226,6 +1246,7 @@ export class DataGrid {
     );
 
     private sortRows(list: DataGridEntry[]): DataGridEntry[] {
+        if (this.server()) return list;
         return sortEntries(list, this.sortKeys(), {
             read: (column, row) => this.cellFor(column, row).value,
             locale: this.locale(),
@@ -1239,7 +1260,8 @@ export class DataGrid {
     private held: HeldOrder | null = null;
     private readonly shown = computed(() => {
         const next = holdEntries({
-            hold: this.holdOrder(),
+            // A server's new order is an answer to what the person asked for, so it is never held back.
+            hold: this.holdOrder() && !this.server(),
             key: JSON.stringify([this.sort(), this.thenBy(), this.filter(), this.filterField()]),
             held: this.held,
             live: this.liveEntries(),
@@ -1280,16 +1302,21 @@ export class DataGrid {
         return ids.join(" ") || null;
     }
 
+    protected readonly count = computed(() =>
+        rowTotal(this.sortedEntries().length, this.processing(), this.totalRows()),
+    );
     private readonly plan = computed(() =>
-        pagePlan(this.sortedEntries().length, this.page(), this.pageSize()),
+        pagePlan(this.count().total, this.page(), this.pageSize()),
     );
     protected readonly pageCount = computed(() => this.plan().pageCount);
     protected readonly clampedPage = computed(() => this.plan().page);
     protected readonly pageStart = computed(() => this.plan().start);
+    /** Where this page starts in `sortedEntries`: at the first, when the rows are one page already. */
+    protected readonly sliceStart = computed(() => (this.count().onePage ? 0 : this.pageStart()));
     protected readonly pageEntries = computed(() => {
         const size = this.pageSize();
-        return size
-            ? this.sortedEntries().slice(this.pageStart(), this.pageStart() + size)
+        return size && !this.count().onePage
+            ? this.sortedEntries().slice(this.sliceStart(), this.sliceStart() + size)
             : this.sortedEntries();
     });
     protected readonly lastCol = computed(
@@ -1306,17 +1333,17 @@ export class DataGrid {
     protected readonly activeRow = computed(() => this.roving().row);
     protected readonly activeCol = computed(() => this.roving().col);
 
-    protected readonly indexed = computed(() => !!this.pageSize() || !!this.virtualize());
+    protected readonly indexed = computed(
+        () => !!this.pageSize() || !!this.virtualize() || this.count().onePage,
+    );
     private readonly rowCount = computed(() =>
-        this.failed() && (this.rowCountUnknown() || this.pageSize() || this.virtualize())
+        this.failed() && (this.rowCountUnknown() || this.indexed())
             ? 1
             : this.rowCountUnknown()
               ? -1
-              : this.pageSize()
-                ? this.sortedEntries().length + 1
-                : this.virtualize()
-                  ? this.pageEntries().length + 1
-                  : undefined,
+              : this.indexed()
+                ? this.count().total + 1
+                : undefined,
     );
 
     protected readonly renderItems = computed(() => {
@@ -1422,6 +1449,34 @@ export class DataGrid {
             if (added === last.added && moved === last.moved && leaving === last.leaving) return;
             reportedPending = { added, moved, leaving };
             this.pendingRows.emit(reportedPending);
+        });
+        effect(() => {
+            this.arrived();
+            this.totalRows();
+            if (this.busy() || this.failed() || !this.awaitingRows) return;
+            this.awaitingRows = false;
+            untracked(() =>
+                this.announce(
+                    this.labels().pageStatus?.(
+                        this.clampedPage(),
+                        this.pageCount(),
+                        this.count().total,
+                    ),
+                ),
+            );
+        });
+        effect(() => {
+            if (
+                this.server() &&
+                this.rowId() === positionId &&
+                (this.selectionMode() !== "none" || this.resolvedColumns().some((c) => c.editable))
+            )
+                warnMissingProp(
+                    "DataGrid",
+                    "rowId",
+                    undefined,
+                    'With processing="server", a row\'s position names another record on each page, so a selection or an edit would move to it.',
+                );
         });
         // The headless `lily-data-table` root renders a plain <table>: give it the grid's role and counts.
         effect(() => {
@@ -1568,12 +1623,30 @@ export class DataGrid {
 
     // ---- Filtering ----
 
+    /** A search was asked of the server, whose rows are not here yet, so nothing true can be said of it. */
+    private awaitingRows = false;
+
+    /** Say what the search found: at once, or in server mode when the rows arrive (§8.182). */
+    private announceFilter(): void {
+        if (this.server()) this.awaitingRows = true;
+        else
+            this.announce(
+                this.labels().filterAnnouncement?.(
+                    this.filteredEntries().length,
+                    this.rows().length,
+                ),
+            );
+    }
+
+    /** New rows are known by their ids: an application may well build a new array of the same rows each time it draws. */
+    private readonly arrived = computed(() =>
+        this.server() ? JSON.stringify(this.entries().map((entry) => entry.id)) : "",
+    );
+
     protected setFilter(value: string): void {
         this.filter.set(value);
         this.page.set(1);
-        this.announce(
-            this.labels().filterAnnouncement?.(this.filteredEntries().length, this.rows().length),
-        );
+        this.announceFilter();
     }
 
     /** Escape in the search field clears it. */
@@ -1588,9 +1661,7 @@ export class DataGrid {
     protected onFilterFieldChange(event: Event): void {
         this.filterField.set((event.target as HTMLSelectElement).value);
         this.page.set(1);
-        this.announce(
-            this.labels().filterAnnouncement?.(this.filteredEntries().length, this.rows().length),
-        );
+        this.announceFilter();
     }
 
     // ---- Selection ----
@@ -1618,7 +1689,7 @@ export class DataGrid {
         this.toggleRow(index, e);
     }
 
-    /** `index` is the row's position in the sorted entries, not on the current page. */
+    /** `index` is the row's position in the sorted entries: `sliceStart` plus its place on the page. */
     private toggleRow(
         index: number,
         event?: { shiftKey?: boolean; ctrlKey?: boolean; metaKey?: boolean },
@@ -2177,7 +2248,7 @@ export class DataGrid {
             if (this.activeRow() === -1) {
                 if (this.selectionMode() === "multiple") this.toggleSelectAll();
             } else {
-                this.toggleRow(this.pageStart() + this.activeRow());
+                this.toggleRow(this.sliceStart() + this.activeRow());
             }
             return;
         }

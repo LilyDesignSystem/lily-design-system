@@ -9,7 +9,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/alpine-org-editor	15756	54402
 @lilydesignsystem/angular-calendar	96259	408513
 @lilydesignsystem/angular-color-picker	24805	95268
-@lilydesignsystem/angular-data-grid	146963	608104
+@lilydesignsystem/angular-data-grid	163498	669359
 @lilydesignsystem/angular-date-time-picker	71436	300689
 @lilydesignsystem/angular-filter	48736	201110
 @lilydesignsystem/angular-gantt-chart	130917	518955
@@ -155,7 +155,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/themes	5377837	36185541
 @lilydesignsystem/vue-calendar	39253	130585
 @lilydesignsystem/vue-color-picker	13631	39384
-@lilydesignsystem/vue-data-grid	57977	195116
+@lilydesignsystem/vue-data-grid	64105	213931
 @lilydesignsystem/vue-date-time-picker	25764	80959
 @lilydesignsystem/vue-filter	20452	67119
 @lilydesignsystem/vue-gantt-chart	49920	163129

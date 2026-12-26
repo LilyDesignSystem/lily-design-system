@@ -94,6 +94,7 @@ export type { ColumnFacets, FacetValue } from "./column-facets";
 export { applyRowChanges } from "./row-changes";
 export type { RowChangeResult, RowChanges, SkippedRowChange } from "./row-changes";
 export type { PendingRows } from "./data-grid-hold";
+export type { DataGridProcessing } from "./data-grid-pipeline";
 export type {
     ViewStateDrop,
     ViewStateDropReason,

@@ -1004,6 +1004,7 @@ describe("DataGrid — controlled and uncontrolled state (React)", () => {
             rows: ROWS,
             labels: LABELS,
             defaultFilter: "bob",
+            defaultPage: 2,
             onFilterChange,
             onPageChange,
         });

@@ -4718,8 +4718,9 @@ first, then the other nine data-grid catalogs.
       arrive, not from the old ones. `DataGrid.server.test.ts`, and `e2e/server-mode.spec.ts` with a slow server in Chromium, Firefox
       and WebKit. The other nine grids are P88-T1b.
 - [ ] **P88-T1b Server mode in the other data grids.** React, Vue, Solid, Angular, HTML (and so Web Components), Nunjucks, Blazor and
-      Alpine, with the tests of `DataGrid.server.test.ts`. `rowTotal` in `shared/data-grid-pipeline.ts` is shared already. Then take
-      "server-side sort/filter/pagination" off the non-goals in the React and Solid docs and `spec/helpers`.
+      Alpine, with the tests of `DataGrid.server.test.ts`. `rowTotal` in `shared/data-grid-pipeline.ts` is shared already.
+      Done 2026-12-26 in React, Solid, Vue and Angular, with the non-goals in their docs and `spec/helpers` corrected. Not yet
+      tried in a real browser outside Svelte. Left: HTML (and Web Components), Nunjucks, Blazor and Alpine.
 - [ ] **P88-T2 Skills inside the packages.** Each Svelte package ships its `SKILL.md` in its npm `files`, versioned with
       it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
       package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists

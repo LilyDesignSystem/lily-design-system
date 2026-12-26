@@ -142,6 +142,11 @@ describe("the whole set is counted, not the page (§8.181)", () => {
         expect(screen.getByRole("button", { name: "Next" }).hasAttribute("disabled")).toBe(true);
     });
 
+    test("a page longer than pageSize is shown whole: the grid cuts nothing from it", () => {
+        render(DataGrid, { ...base, pageSize: 2 });
+        expect(names()).toEqual(["Cai", "Ann", "Bea"]);
+    });
+
     test("with no total, the rows are all the server found and the grid pages them", async () => {
         render(DataGrid, { ...base, totalRows: undefined, pageSize: 2 });
         expect(names()).toEqual(["Cai", "Ann"]);
@@ -203,6 +208,20 @@ describe("what is announced (§8.182)", () => {
         expect(status(container)).toBe("");
         await rerender({ rows: [PAGE[0], PAGE[1]], totalRows: 2 });
         expect(status(container)).toBe("Page 1 of 1 (2 rows)");
+    });
+
+    test("nothing is said while loading, or when loading fails; the same rows again are an answer", async () => {
+        const failed = createRawSnippet(() => ({ render: () => "<p>Not loaded</p>" }));
+        const { container, rerender } = render(DataGrid, base);
+        await fireEvent.input(screen.getByRole("searchbox"), { target: { value: "a" } });
+        await rerender({ busy: true, totalRows: 5 });
+        expect(status(container)).toBe("");
+        await rerender({ busy: false, failed });
+        expect(status(container)).toBe("");
+        await rerender({ busy: true, failed: undefined });
+        expect(status(container)).toBe("");
+        await rerender({ busy: false });
+        expect(status(container)).toBe("Page 1 of 2 (5 rows)");
     });
 
     test("a search that failed gives no count, and the retry does", async () => {
