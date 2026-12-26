@@ -7,7 +7,8 @@
  * (CSV / TSV download, copy to clipboard). What it does not do yet: inline editing, column resize / reorder / pinning,
  * row virtualization, and the typed cell kinds of the Svelte reference (see spec/index.md).
  */
-import { clampRoving } from "./data-grid-pipeline.js";
+import { clampRoving, rowTotal } from "./data-grid-pipeline.js";
+import type { DataGridProcessing } from "./data-grid-pipeline.js";
 import { holdEntries, NOTHING_PENDING } from "./data-grid-hold.js";
 import type { HeldOrder, PendingRows } from "./data-grid-hold.js";
 import { gridMove } from "./grid-navigation.js";
@@ -49,8 +50,8 @@ export type DataGridLabels = {
     sortButton?: (header: string) => string;
     previousPage?: string;
     nextPage?: string;
-    /** "Page 2 of 5". */
-    pageStatus?: (page: number, pageCount: number) => string;
+    /** "Page 2 of 5, 47 rows". */
+    pageStatus?: (page: number, pageCount: number, rowCount: number) => string;
     empty?: string;
     exportCsv?: string;
     exportTsv?: string;
@@ -93,6 +94,20 @@ export type DataGridOptions = {
      * that failed is never shown as "no rows" (§8.156). Set `failed` back to `""` when the rows are there.
      */
     failed?: string;
+    /** The rows are being loaded: sets `aria-busy` on the table. */
+    busy?: boolean;
+    /**
+     * Who filters, sorts and pages. `"client"` (default): the grid, over every row in `rows`. `"server"`: your server. The grid
+     * shows `rows` as given and in that order; the search, headers and pager only change `filter`, `sort` and `page`, and send
+     * `lily:filter`, `lily:sort` and `lily:page`, for you to load by. `hold()` then does nothing, and a selection or export covers
+     * only the rows loaded. Needs a `rowId` that reads a real key (§8.180).
+     */
+    processing?: DataGridProcessing;
+    /**
+     * In server mode, how many rows the server found on every page. It sets the pager and `aria-rowcount`, and says that `rows` is
+     * one page. Leave it out when `rows` is everything the server found: the grid then pages them itself (§8.181).
+     */
+    totalRows?: number;
 };
 
 type Position = { row: number; col: number };
@@ -115,6 +130,11 @@ export function createDataGrid(options: DataGridOptions) {
         selectAllScope: options.selectAllScope ?? "page",
         coverageLabel: options.coverageLabel ?? "",
         failed: options.failed ?? "",
+        busy: options.busy ?? false,
+        processing: options.processing ?? ("client" as DataGridProcessing),
+        totalRows: options.totalRows,
+        /** What was loaded when a search was asked of the server, whose rows are not here yet; null when none is awaited (§8.182). */
+        askedAt: null as string | null,
         filter: "",
         sort: [] as SortKey[],
         page: 0,
@@ -133,7 +153,12 @@ export function createDataGrid(options: DataGridOptions) {
         get visibleColumns(): GridColumn[] {
             return this.columns.filter((c: GridColumn) => !this.hidden.includes(c.id));
         },
+        /** The rows are filtered, sorted and paged by the application's server; the grid only asks. */
+        get server(): boolean {
+            return this.processing === "server";
+        },
         get filteredRows(): GridRow[] {
+            if (this.server) return this.rows;
             const query = this.filter.trim();
             if (!query) return this.rows;
             return this.rows.filter((row: GridRow) =>
@@ -150,7 +175,7 @@ export function createDataGrid(options: DataGridOptions) {
                 : this.sortRows(this.filteredRows);
         },
         sortRows(rows: GridRow[]): GridRow[] {
-            if (!this.sort.length) return rows;
+            if (this.server || !this.sort.length) return rows;
             const keys = this.sort.map((k: SortKey) => ({
                 ...k,
                 col: this.columns.find((c: GridColumn) => c.id === k.id) as GridColumn,
@@ -181,19 +206,24 @@ export function createDataGrid(options: DataGridOptions) {
                 })
                 .map((entry: { row: GridRow }) => entry.row);
         },
+        /** How many rows there are to page through, and whether `rows` is one page of them already. */
+        get count(): { total: number; onePage: boolean } {
+            return rowTotal(this.sortedRows.length, this.processing, this.totalRows ?? undefined);
+        },
         get pageCount(): number {
-            return this.pageSize > 0
-                ? Math.max(1, Math.ceil(this.sortedRows.length / this.pageSize))
-                : 1;
+            return this.pageSize > 0 ? Math.max(1, Math.ceil(this.count.total / this.pageSize)) : 1;
+        },
+        /** How many rows come before this page. */
+        get pageStart(): number {
+            return this.pageSize > 0 ? this.displayedPage * this.pageSize : 0;
         },
         // Rows and page size can change without a request to navigate.
         get displayedPage(): number {
             return Math.min(Math.max(0, this.page), this.pageCount - 1);
         },
         get pageRows(): GridRow[] {
-            if (this.pageSize <= 0) return this.sortedRows;
-            const start = this.displayedPage * this.pageSize;
-            return this.sortedRows.slice(start, start + this.pageSize);
+            if (this.pageSize <= 0 || this.count.onePage) return this.sortedRows;
+            return this.sortedRows.slice(this.pageStart, this.pageStart + this.pageSize);
         },
         /** The rows in the table: none while `failed` says that they could not be loaded. */
         get shownRows(): GridRow[] {
@@ -255,6 +285,8 @@ export function createDataGrid(options: DataGridOptions) {
         },
         /** Keeps every row where it is while `rows` changes; a sort or search the person makes still applies at once. */
         hold(): void {
+            // A server's new order is an answer to what the person asked for, so it is never held back.
+            if (this.server) return;
             this.held = {
                 key: "",
                 ids: this.sortRows(this.filteredRows).map((r: GridRow) => this.id(r)),
@@ -334,18 +366,40 @@ export function createDataGrid(options: DataGridOptions) {
                         )
                       : [...others, { id: col.id, dir: next }];
             this.sort = keys;
+            const turned = this.page !== 0;
             this.page = 0;
             if (this.held) this.hold();
             this.status = this.labels.sortAnnouncement?.(col.header, next) ?? "";
             this.$dispatch?.("lily:sort", { sort: [...this.sort] });
+            if (turned) this.$dispatch?.("lily:page", { page: 0 });
         },
 
         // ---- filter and page --------------------------------------------------------------------------------------
         setFilter(value: string): void {
             this.filter = value;
+            const turned = this.page !== 0;
             this.page = 0;
             if (this.held) this.hold();
-            this.status = this.labels.filterAnnouncement?.(this.filteredRows.length) ?? "";
+            // Before the application is told: it may answer at once.
+            if (this.server) this.askedAt = this.loaded;
+            else this.status = this.labels.filterAnnouncement?.(this.filteredRows.length) ?? "";
+            this.$dispatch?.("lily:filter", { filter: value });
+            if (turned) this.$dispatch?.("lily:page", { page: 0 });
+        },
+        /** What the application has loaded, as one text to compare. New rows are known by their ids. */
+        get loaded(): string {
+            const ids = this.rows.map((r: GridRow) => this.id(r));
+            return JSON.stringify([ids, this.totalRows, this.busy, this.failed !== ""]);
+        },
+        /** Run by the snippet when what is loaded changes: says what a search found, when its rows are here. */
+        announceAnswer(): void {
+            if (this.askedAt === null || this.loaded === this.askedAt) return;
+            if (this.busy || this.failed) {
+                this.askedAt = this.loaded;
+                return;
+            }
+            this.askedAt = null;
+            this.status = this.pageLabel;
         },
         goto(page: number): void {
             this.page = Math.min(Math.max(0, page), this.pageCount - 1);
@@ -356,7 +410,13 @@ export function createDataGrid(options: DataGridOptions) {
             this.$dispatch?.("lily:page", { page: this.page });
         },
         get pageLabel(): string {
-            return this.labels.pageStatus?.(this.displayedPage + 1, this.pageCount) ?? "";
+            return (
+                this.labels.pageStatus?.(
+                    this.displayedPage + 1,
+                    this.pageCount,
+                    this.count.total,
+                ) ?? ""
+            );
         },
 
         // ---- selection --------------------------------------------------------------------------------------------

@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** server mode. `Processing="DataGridProcessing.Server"` shows `Rows` as your server filtered, sorted and paged them, and `TotalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (Svelte spec §8.180–§8.183; tasks.md P88-T1b).
+- **Changed:** `PageChanged` is no longer raised with 1 when a search changes and the page is 1 already.
 - **Added:** `DataGridFacets.Of(rows, column, locale)` lists a column's different values with their labels and counts, how many rows have none, and the lowest and highest of a number or date column, for building a filter menu (tasks.md P88-T4b).
 - **Fixed:** a column with no `Type` ignored `Locale` when it sorted, so "Ärlig" came after "Zorn" in German and "Item 10" before "Item 2". It now sorts in the language's order, as the other catalogs do; without a `Locale` nothing changes (tasks.md P88-T4b).
 - **Fixed:** leaving a cell editor with Tab or a click no longer calls the focus back to the cell. A click made while editing reaches the record it was made on, though the save re-sorts the rows: the edit is saved when the button is released. Enter after an edit that moves its row keeps the focus on that record in Firefox and Safari too (tasks.md P89-T1g).

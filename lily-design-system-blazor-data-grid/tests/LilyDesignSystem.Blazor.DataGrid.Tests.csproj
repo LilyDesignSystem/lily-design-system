@@ -34,6 +34,7 @@
     <Compile Include="..\GridModulesTests.cs" />
     <Compile Include="..\DataGridFeaturesTests.cs" />
     <Compile Include="..\DataGridLiveRowsTests.cs" />
+    <Compile Include="..\DataGridServerTests.cs" />
     <Compile Include="..\DataGridSlowSaveTests.cs" />
     <Compile Include="..\DataGridLeaveEditorTests.cs" />
     <Compile Include="..\ColumnFacetsTests.cs" />

@@ -48,7 +48,8 @@ use a spreadsheet library instead.
 
 ## Events
 
-Bubbling `CustomEvent`s on the grid: `lily:sort` (`{ sort }`), `lily:page` (`{ page }`), `lily:select` (`{ selected }`),
+Bubbling `CustomEvent`s on the grid: `lily:sort` (`{ sort }`), `lily:filter` (`{ filter }`), `lily:page` (`{ page }`, counted from 0; also
+sent when a sort or search goes back to the first page), `lily:select` (`{ selected }`),
 `lily:activate` (`{ id, row }`, Enter on a data cell).
 
 ## Selection and live rows
@@ -61,6 +62,20 @@ Bubbling `CustomEvent`s on the grid: `lily:sort` (`{ sort }`), `lily:page` (`{ p
   failed is never read as "no rows". Set it back to `""` when the rows are there. The snippet has the markup.
 - `labels.hiddenSort(header, direction)` is shown above the rows, and read with the table's description, when a sorted column is hidden.
 - `applyRowChanges(rows, { add, update, remove }, rowId)` applies a batch of changes and returns what it skipped, with the reason.
+
+## Server mode
+
+With `processing: "server"` the grid shows `rows` as your server filtered, sorted and paged them, in the order given (Svelte §8.180 to
+§8.183). The grid fetches nothing: listen for `lily:filter`, `lily:sort` and `lily:page`, load, and set the new state.
+
+- `totalRows` sets the pager and `aria-rowcount`, and says that `rows` is one page. Leave it out when `rows` is everything the server
+  found, and the grid pages them.
+- Set `busy` as soon as you ask, and give a `rowId` that reads a real key. A search is announced when its rows arrive, with
+  `labels.pageStatus(page, pageCount, rowCount)`; `labels.filterAnnouncement` is not used.
+- Select-all and exports cover only the rows loaded, and `hold()` does nothing.
+- If you pasted an earlier `snippet.html`, paste the new one: it has `announceAnswer()`, `aria-busy` and the row numbers.
+
+When to use it, with measured numbers: [Client, virtualized or server](../lily-design-system-svelte-data-grid/index.md#client-virtualized-or-server).
 
 ## Keyboard
 

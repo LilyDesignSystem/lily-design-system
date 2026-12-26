@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Added:** server mode. `processing: "server"` shows `rows` as your server filtered, sorted and paged them, and `totalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (tasks.md P88-T1b).
+- **Added:** the `lily:filter` event, `busy` (`aria-busy`), and the row count as a third argument of `labels.pageStatus`.
+- **Changed:** `lily:page` is also sent when a sort or search goes back to the first page.
+- **Fixed:** `aria-rowindex` started again at 2 on every page. Paste the new `snippet.html` to get this and server mode.
 - **Fixed:** Exporting or copying the selected rows takes every selected row, including rows a filter hides.
 - **Added:** `hold()`, `release()` and `pendingRows` keep rows in place while they are updated.
 - **Added:** `labels.hiddenSort` says what orders the rows when that column is hidden; `labels.selectionAnnouncement` announces the selection.

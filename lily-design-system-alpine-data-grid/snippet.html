@@ -11,7 +11,7 @@
   class="data-grid"
   x-data="lilyDataGrid(gridOptions)"
   x-id="['data-grid-coverage', 'data-grid-hidden-sort']"
-  x-effect="keepHold()"
+  x-effect="keepHold(); announceAnswer()"
 >
   <div class="data-grid-toolbar">
     <template x-if="labels.search">
@@ -97,9 +97,10 @@
     role="grid"
     :aria-label="labels.grid"
     :aria-describedby="[coverageLabel && $id('data-grid-coverage'), ...hiddenSorts.map(k => $id('data-grid-hidden-sort', k.id))].filter(Boolean).join(' ') || null"
-    :aria-rowcount="failed ? 1 : sortedRows.length + 1"
+    :aria-rowcount="failed ? 1 : count.total + 1"
     :aria-colcount="colCount"
     :aria-multiselectable="selectionMode === 'multiple' ? 'true' : null"
+    :aria-busy="busy ? 'true' : null"
     :data-failed="failed ? '' : null"
     @keydown="onKeydown($event)"
   >
@@ -175,7 +176,7 @@
         <tr
           class="data-table-row"
           role="row"
-          :aria-rowindex="r + 2"
+          :aria-rowindex="pageStart + r + 2"
           :aria-selected="selectable ? String(isSelected(id(row))) : null"
         >
           <template x-if="selectable">

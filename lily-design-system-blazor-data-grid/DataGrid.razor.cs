@@ -132,6 +132,20 @@ public partial class DataGrid : ComponentBase
     [Parameter] public int Page { get; set; } = 1;
     [Parameter] public EventCallback<int> PageChanged { get; set; }
 
+    /// <summary>
+    /// Who filters, sorts and pages: the grid, over every row in <c>Rows</c> (the default), or your server. In server mode the grid shows <c>Rows</c> as given and in
+    /// that order; the search, headers and pager only change <c>Filter</c>, <c>FilterField</c>, <c>Sort</c> and <c>Page</c>, for you to load by. <c>RowFilter</c>, a
+    /// column's <c>Compare</c>, <c>Nulls</c> and <c>HoldOrder</c> then do nothing, and a selection, footer total or export covers only the rows loaded. Needs a
+    /// <c>RowId</c> that reads a real key (§8.180).
+    /// </summary>
+    [Parameter] public DataGridProcessing Processing { get; set; } = DataGridProcessing.Client;
+
+    /// <summary>
+    /// In server mode, how many rows the server found on every page. It sets the pager and <c>aria-rowcount</c>, and says that <c>Rows</c> is one page. Leave it
+    /// out when <c>Rows</c> is everything the server found: the grid then pages them itself (§8.181).
+    /// </summary>
+    [Parameter] public int? TotalRows { get; set; }
+
     /// <summary>If set, persist column widths / hidden columns / sort to <c>localStorage</c> (restored after the first render, so server rendering is unaffected).</summary>
     [Parameter] public string? StorageKey { get; set; }
 
@@ -297,15 +311,22 @@ public partial class DataGrid : ComponentBase
     private string RootId => $"{_gridId}-root";
     private string ScrollId => $"{_gridId}-scroll";
     private string CellId(int row, int col) => $"{_gridId}-cell-{row}-{col}";
-    private int PageCount => PageSize is { } size && size > 0 ? Math.Max(1, (int)Math.Ceiling(_sorted.Count / (double)size)) : 1;
+    // The rows are filtered, sorted and paged by the application's server; the grid only asks (P88-T1).
+    private bool Server => Processing == DataGridProcessing.Server;
+    /// <summary>Whether <c>Rows</c> is one page of a larger set already, so nothing is cut from it.</summary>
+    private bool OnePage => Server && TotalRows is not null;
+    private int Total => OnePage ? TotalRows!.Value : _sorted.Count;
+    private int PageCount => PageSize is { } size && size > 0 ? Math.Max(1, (int)Math.Ceiling(Total / (double)size)) : 1;
     private int ClampedPage => Math.Min(Math.Max(Page, 1), PageCount);
     private int PageStart => PageSize is { } size && size > 0 ? (ClampedPage - 1) * size : 0;
+    /// <summary>Where this page starts in <c>_sorted</c>: at the first, when the rows are one page already.</summary>
+    private int SliceStart => OnePage ? 0 : PageStart;
     // A grid whose rows could not be loaded shows none of them, whatever Rows still holds.
     private int ShownRows => Failed is null ? _pageEntries.Count : 0;
     private int ActiveRow => Math.Max(-1, Math.Min(_focusedRow, ShownRows - 1));
     private int ActiveCol => Math.Max(0, Math.Min(_focusedCol, LastCol));
-    private bool Indexed => PageSize is not null || Virtualize is not null;
-    private int? RowCount => Failed is not null && (RowCountUnknown || Indexed) ? 1 : RowCountUnknown ? -1 : PageSize is not null ? _sorted.Count + 1 : Virtualize is not null ? _pageEntries.Count + 1 : null;
+    private bool Indexed => PageSize is not null || Virtualize is not null || OnePage;
+    private int? RowCount => Failed is not null && (RowCountUnknown || Indexed) ? 1 : RowCountUnknown ? -1 : Indexed ? Total + 1 : null;
     private HashSet<string> SelectedSet => new(Selected);
     private bool HasExportButtons => Labels.Copy is not null || Labels.ExportCsv is not null || Labels.ExportTsv is not null || Labels.ExportExcel is not null;
     private IReadOnlyList<DataGridColumn> HidableColumns => _resolved.Where(c => c.Hidable).ToList();
@@ -314,7 +335,11 @@ public partial class DataGrid : ComponentBase
     // Derived data
     // -------------------------------------------------------------------
 
-    protected override void OnParametersSet() => Recompute();
+    protected override void OnParametersSet()
+    {
+        Recompute();
+        AnnounceAnswer();
+    }
 
     private static object? RawValue(DataGridColumn column, DataGridRow row)
         => column.Accessor is not null ? column.Accessor(row) : row.TryGetValue(column.Id, out var value) ? value : null;
@@ -371,7 +396,7 @@ public partial class DataGrid : ComponentBase
 
         var terms = SearchText.Terms(Filter);
         var only = FilterField.Length > 0 ? _filterable.ToList().FindIndex(c => c.Id == FilterField) : -1;
-        _filtered = terms.Count == 0 && RowFilter is null
+        _filtered = Server || (terms.Count == 0 && RowFilter is null)
             ? _entries
             : _entries.Where((entry, i) =>
                 (RowFilter is null || RowFilter(entry.Row)) &&
@@ -381,11 +406,12 @@ public partial class DataGrid : ComponentBase
 
         _sorted = SortRows(_filtered);
         _pending = DataGridPendingRows.None;
-        if (HoldOrder)
+        // A server's new order is an answer to what the person asked for, so it is never held back.
+        if (HoldOrder && !Server)
             (_sorted, _held, _pending) = HeldRows.Hold(JsonSerializer.Serialize(new[] { Sort.ColumnId, Sort.Direction.ToString(), Filter, FilterField }), _held, _sorted, _entries, e => e.Id);
         else _held = null;
 
-        _pageEntries = PageSize is { } size && size > 0 ? _sorted.Skip(PageStart).Take(size).ToList() : _sorted;
+        _pageEntries = PageSize is { } size && size > 0 && !OnePage ? _sorted.Skip(SliceStart).Take(size).ToList() : _sorted;
         // The roving position follows its record by id; a record that has left the page leaves it where it is, clamped.
         if (_focusedRowId is not null)
         {
@@ -401,6 +427,7 @@ public partial class DataGrid : ComponentBase
     /// <summary>The rows in the current sort.</summary>
     private IReadOnlyList<Entry> SortRows(IReadOnlyList<Entry> list)
     {
+        if (Server) return list;
         if (Sort.Direction != DataGridSortDirection.None && Sort.ColumnId.Length > 0 && _resolved.FirstOrDefault(c => c.Id == Sort.ColumnId) is { } column)
         {
             var dir = Sort.Direction == DataGridSortDirection.Ascending ? 1 : -1;
@@ -494,11 +521,41 @@ public partial class DataGrid : ComponentBase
     private async Task OnSearchFieldChangeAsync(ChangeEventArgs args)
     {
         FilterField = args.Value?.ToString() ?? "";
+        await SearchedAsync(() => FilterFieldChanged.InvokeAsync(FilterField));
+    }
+
+    /// <summary>What was loaded when a search was asked of the server, whose rows are not here yet; null when none is awaited (§8.182).</summary>
+    private string? _askedAt;
+
+    /// <summary>What the application has loaded, as one text to compare. New rows are known by their ids: an application may well build a new list of the same rows each time it draws.</summary>
+    private string Loaded() => JsonSerializer.Serialize(new object?[] { _entries.Select(e => e.Id), TotalRows, Busy, Failed is not null });
+
+    /// <summary>What follows a search: back to page 1, tell the application, and say what was found, in server mode once it is here.</summary>
+    private async Task SearchedAsync(Func<Task> tell)
+    {
+        // Before the application is told: it may answer at once.
+        if (Server) _askedAt = Loaded();
+        var turned = Page != 1;
         Page = 1;
         Recompute();
-        await FilterFieldChanged.InvokeAsync(FilterField);
-        await PageChanged.InvokeAsync(Page);
-        Announce(Labels.FilterAnnouncement?.Invoke(_filtered.Count, Rows.Count));
+        await tell();
+        if (turned) await PageChanged.InvokeAsync(1);
+        if (!Server) Announce(Labels.FilterAnnouncement?.Invoke(_filtered.Count, Rows.Count));
+    }
+
+    /// <summary>Say what a search found, when its rows are here.</summary>
+    private void AnnounceAnswer()
+    {
+        if (_askedAt is null) return;
+        var loaded = Loaded();
+        if (loaded == _askedAt) return;
+        if (Busy || Failed is not null)
+        {
+            _askedAt = loaded;
+            return;
+        }
+        _askedAt = null;
+        Announce(Labels.PageStatus?.Invoke(ClampedPage, PageCount, Total));
     }
 
     /// <summary>Escape in the search field clears it.</summary>
@@ -512,11 +569,7 @@ public partial class DataGrid : ComponentBase
     private async Task SetFilterAsync(string value)
     {
         Filter = value;
-        Page = 1;
-        Recompute();
-        await FilterChanged.InvokeAsync(Filter);
-        await PageChanged.InvokeAsync(Page);
-        Announce(Labels.FilterAnnouncement?.Invoke(_filtered.Count, Rows.Count));
+        await SearchedAsync(() => FilterChanged.InvokeAsync(Filter));
     }
 
     // -------------------------------------------------------------------
@@ -558,7 +611,7 @@ public partial class DataGrid : ComponentBase
         else Announce(Labels.SelectionAnnouncement?.Invoke(next.Count));
     }
 
-    /// <summary><paramref name="index"/> is the row's position in the sorted entries, not on the current page.</summary>
+    /// <summary><paramref name="index"/> is the row's position in the sorted entries: <c>SliceStart</c> plus its place on the page.</summary>
     /// <summary>The row is found by its record: the click can come after a saved edit has moved it.</summary>
     private Task ToggleRowAsync(string id, bool shift, bool ctrlOrMeta)
     {
@@ -1267,7 +1320,7 @@ public partial class DataGrid : ComponentBase
             {
                 if (SelectionMode == DataGridSelectionMode.Multiple) await ToggleSelectAllAsync();
             }
-            else await ToggleRowAsync(PageStart + ActiveRow);
+            else await ToggleRowAsync(SliceStart + ActiveRow);
             return;
         }
         var column = _visible.ElementAtOrDefault(ActiveCol - ColOffset);
@@ -1590,6 +1643,15 @@ public enum DataGridExportScope
     View,
     /// <summary>Every selected row and no other, also those the filter hides, in the current sort.</summary>
     Selected,
+}
+
+/// <summary>Who filters, sorts and pages the rows (§8.180).</summary>
+public enum DataGridProcessing
+{
+    /// <summary>The grid, over every row in <c>Rows</c>.</summary>
+    Client,
+    /// <summary>The application's server; the grid shows <c>Rows</c> as given.</summary>
+    Server,
 }
 
 /// <summary>What the select-all checkbox covers.</summary>
