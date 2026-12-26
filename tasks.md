@@ -4803,9 +4803,14 @@ yet. Svelte first, then the other nine data-grid catalogs.
       went, and a focus or checkbox event finds its row by record. The last also fixed an old fault: in Firefox and WebKit, Enter
       after an edit that moved its row put the focus on another record. By mouse in Chromium, Firefox and WebKit and by touch in
       Chromium and WebKit; a test for each part, each failing without it (the checkbox's in the browser only).
-- [ ] **P89-T1h Focus after a mouse click in four data grids.** In the HTML, Nunjucks and Web Components grids a mouse click on a sort
-      button or a checkbox drops the focus to the page, as the table is drawn anew, and in Solid's a click on a sort button does.
-      Verify: the focus is on the control after the click, in Chromium and Firefox (Safari does not focus a clicked button).
+- [x] **P89-T1h Focus on a control inside a cell, in four data grids.** Done 2026-12-26 (§8.178). In the HTML, Nunjucks and Web
+      Components grids every redraw dropped the focus of any control in a cell to the page: a sort button, a checkbox, an app's own
+      button, and the resize handle, which so took one key press at a time. In Solid's, any new rows did so for the header's
+      controls. By mouse and keyboard in Chromium, Firefox and WebKit; tests in the four packages, each failing without its part.
+- [ ] **P89-T1i The same in Solid's boards.** The kanban board, Gantt chart and calendar build their columns, days and fields with a
+      plain `.map` over a memo, as Solid's data grid built its header, so new data may draw them anew and drop the focus. Focus a
+      control in each, give the board new data, and see whether the control is still in the page; key the lists with `For` where it
+      is not. Read from the code, not run. Verify: in a browser and a test per board.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

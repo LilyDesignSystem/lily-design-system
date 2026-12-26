@@ -497,6 +497,14 @@ const controlsOutsideTable = (root: Element): HTMLElement[] =>
         (control) => !control.closest("table"),
     );
 
+/** What can hold the focus inside a cell: a sort button, a checkbox, a resize handle, a consumer's own widget. */
+const controlsInCell = (cell: Element): HTMLElement[] => [
+    ...cell.querySelectorAll<HTMLElement>(`${WIDGET_SELECTOR}, [tabindex]`),
+];
+
+/** A control inside a cell, named by its record and column so it is found again wherever they are drawn next. */
+type ControlPlace = { row: string | null; column: string | null; index: number; tag: string };
+
 /** Custom-element class implementing `<lily-data-grid>`. */
 export class DataGrid extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -612,6 +620,9 @@ export class DataGrid extends HTMLElement {
     #searchIndex: string[][] = [];
     #ordered: DataGridColumn[] = [];
     #visible: DataGridColumn[] = [];
+    // The records and columns in the document, by `data-row` and `data-col`; null is the selection column.
+    #drawnRows: string[] = [];
+    #drawnColumns: (string | null)[] = [];
     #filtered: Entry[] = [];
     #sorted: Entry[] = [];
     #pageEntries: Entry[] = [];
@@ -2623,6 +2634,7 @@ export class DataGrid extends HTMLElement {
             focused.matches(".data-grid-cell-editor")
                 ? focused
                 : null;
+        const place = typing || radio ? null : this.#placeOf(focused);
         const caret = typing instanceof HTMLInputElement ? typing.selectionStart : null;
         const caretEnd = typing instanceof HTMLInputElement ? typing.selectionEnd : null;
         const live = this.#keepAlert(root, sameWords);
@@ -2632,6 +2644,9 @@ export class DataGrid extends HTMLElement {
         this.#statusEl = status;
         if (this.#virtualize && this.#scrollEl) this.#scrollEl.scrollTop = this.#scrollTop;
         this.#rendering = false;
+        this.#drawnRows = this.#pageEntries.map((entry) => entry.id);
+        this.#drawnColumns = this.#visible.map((column) => column.id);
+        if (this.#hasSelection) this.#drawnColumns.unshift(null);
         this.#normaliseWidgets();
         if (radio && !this.#pendingFocus) {
             for (const input of live.querySelectorAll<HTMLInputElement>(
@@ -2655,6 +2670,12 @@ export class DataGrid extends HTMLElement {
         }
         if (outside >= 0 && !this.#pendingFocus)
             controlsOutsideTable(live)[outside]?.focus({ preventScroll: true });
+        if (place && !this.#pendingFocus) {
+            const control = this.#controlAt(live, place);
+            control?.focus({ preventScroll: true });
+            // The control or its record is gone, or it is disabled now: the grid keeps the focus, in its active cell.
+            if (!control?.matches(":focus")) this.#pendingFocus = "cell";
+        }
         this.#applyPendingFocus();
 
         // Last, because a listener may change the grid at once.
@@ -2710,6 +2731,28 @@ export class DataGrid extends HTMLElement {
         }
         this.replaceChildren(root);
         return root;
+    }
+
+    /** Where `focused` is, when it is a control inside a cell; null for a cell itself or anything outside the table. */
+    #placeOf(focused: Element | null): ControlPlace | null {
+        const cell = focused?.closest<HTMLElement>("[data-row][data-col]");
+        if (!cell || cell === focused || !this.contains(cell)) return null;
+        return {
+            row: this.#drawnRows[Number(cell.dataset.row)] ?? null,
+            column: this.#drawnColumns[Number(cell.dataset.col)],
+            index: controlsInCell(cell).indexOf(focused as HTMLElement),
+            tag: focused!.tagName,
+        };
+    }
+
+    #controlAt(root: HTMLElement, place: ControlPlace): HTMLElement | null {
+        const row =
+            place.row === null ? -1 : this.#pageEntries.findIndex(({ id }) => id === place.row);
+        const col = this.#drawnColumns.indexOf(place.column);
+        if (place.row !== null && row < 0) return null;
+        const cell = root.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+        const control = cell && controlsInCell(cell)[place.index];
+        return control?.tagName === place.tag ? control : null;
     }
 
     #applyPendingFocus(): void {

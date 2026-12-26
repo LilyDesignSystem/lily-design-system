@@ -2374,74 +2374,81 @@ export function DataGrid(props: Props) {
                             )}
                         </DataTableTH>
                     )}
-                    {visibleColumns().map((column, i) => (
-                        <DataTableTH
-                            data-row={attr(-1)}
-                            data-col={attr(colOffset() + i)}
-                            data-align={attr(column.align)}
-                            data-cell-type={attr(column.type)}
-                            data-pinned={attr(column.pinned)}
-                            draggable={isMovable(column) ? "true" : undefined}
-                            onDragStart={(e: DragEvent) =>
-                                columnDrag.start(column.id, e, e.currentTarget as HTMLElement)
-                            }
-                            onDragOver={columnDrag.over}
-                            onDrop={(e: DragEvent) => onHeaderDrop(column.id, e)}
-                            tabindex={
-                                isGrid()
-                                    ? activeRow() === -1 && activeCol() === colOffset() + i
-                                        ? 0
-                                        : -1
-                                    : undefined
-                            }
-                            aria-sort={attr(ariaSortFor(column))}
-                            data-sort-order={attr(sortOrderFor(column))}
-                            aria-describedby={headerDescription(column)}
-                            style={cellStyle(column)}
-                        >
-                            {column.sortable ? (
-                                <button
-                                    type="button"
-                                    class="data-grid-sort-button"
-                                    data-grid-own=""
-                                    tabindex={isGrid() ? -1 : undefined}
-                                    onClick={(e) => toggleSort(column, e.shiftKey)}
-                                >
-                                    {column.headerCell
-                                        ? column.headerCell({ column })
-                                        : column.header}
-                                </button>
-                            ) : column.headerCell ? (
-                                column.headerCell({ column })
-                            ) : (
-                                column.header
-                            )}
-                            {column.type === "rollup" && p.labels.rollupDescription && (
-                                <span
-                                    class="data-grid-visually-hidden"
-                                    id={`${gridId}-${column.id}-description`}
-                                >
-                                    {p.labels.rollupDescription(column.header)}
-                                </span>
-                            )}
-                            {column.resizable && (
-                                // WAI-ARIA "window splitter" pattern: role="separator" plus tabindex/aria-valuenow is
-                                // exactly how a resize handle becomes focusable and operable.
-                                <span
-                                    class="data-grid-resize-handle"
-                                    role="separator"
-                                    data-grid-own=""
-                                    aria-orientation="vertical"
-                                    aria-label={p.labels.resizeHandle?.(column.header)}
-                                    aria-valuenow={attr(widthFor(column) ?? 120)}
-                                    aria-valuemin={attr(MIN_COLUMN_WIDTH)}
-                                    tabindex={0}
-                                    onKeyDown={(e) => onResizeKeydown(column, e)}
-                                    onPointerDown={(e) => onResizePointerDown(column, e)}
-                                />
-                            )}
-                        </DataTableTH>
-                    ))}
+                    {/* Keyed by column id, as the body's cells are: new rows make new column objects, and a header drawn anew would
+                        drop the focus of its button. */}
+                    <For
+                        each={visibleColumns()}
+                        keyed={(column) => column.id}
+                    >
+                        {(column, i) => (
+                            <DataTableTH
+                                data-row={attr(-1)}
+                                data-col={attr(colOffset() + i())}
+                                data-align={attr(column().align)}
+                                data-cell-type={attr(column().type)}
+                                data-pinned={attr(column().pinned)}
+                                draggable={isMovable(column()) ? "true" : undefined}
+                                onDragStart={(e: DragEvent) =>
+                                    columnDrag.start(column().id, e, e.currentTarget as HTMLElement)
+                                }
+                                onDragOver={columnDrag.over}
+                                onDrop={(e: DragEvent) => onHeaderDrop(column().id, e)}
+                                tabindex={
+                                    isGrid()
+                                        ? activeRow() === -1 && activeCol() === colOffset() + i()
+                                            ? 0
+                                            : -1
+                                        : undefined
+                                }
+                                aria-sort={attr(ariaSortFor(column()))}
+                                data-sort-order={attr(sortOrderFor(column()))}
+                                aria-describedby={headerDescription(column())}
+                                style={cellStyle(column())}
+                            >
+                                {column().sortable ? (
+                                    <button
+                                        type="button"
+                                        class="data-grid-sort-button"
+                                        data-grid-own=""
+                                        tabindex={isGrid() ? -1 : undefined}
+                                        onClick={(e) => toggleSort(column(), e.shiftKey)}
+                                    >
+                                        {column().headerCell
+                                            ? column().headerCell!({ column: column() })
+                                            : column().header}
+                                    </button>
+                                ) : column().headerCell ? (
+                                    column().headerCell!({ column: column() })
+                                ) : (
+                                    column().header
+                                )}
+                                {column().type === "rollup" && p.labels.rollupDescription && (
+                                    <span
+                                        class="data-grid-visually-hidden"
+                                        id={`${gridId}-${column().id}-description`}
+                                    >
+                                        {p.labels.rollupDescription(column().header)}
+                                    </span>
+                                )}
+                                {column().resizable && (
+                                    // WAI-ARIA "window splitter" pattern: role="separator" plus tabindex/aria-valuenow is
+                                    // exactly how a resize handle becomes focusable and operable.
+                                    <span
+                                        class="data-grid-resize-handle"
+                                        role="separator"
+                                        data-grid-own=""
+                                        aria-orientation="vertical"
+                                        aria-label={p.labels.resizeHandle?.(column().header)}
+                                        aria-valuenow={attr(widthFor(column()) ?? 120)}
+                                        aria-valuemin={attr(MIN_COLUMN_WIDTH)}
+                                        tabindex={0}
+                                        onKeyDown={(e) => onResizeKeydown(column(), e)}
+                                        onPointerDown={(e) => onResizePointerDown(column(), e)}
+                                    />
+                                )}
+                            </DataTableTH>
+                        )}
+                    </For>
                 </DataTableRow>
             </DataTableHead>
             <DataTableBody>
