@@ -73,13 +73,16 @@ import { highlightSegments } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
 import { gridMove, pageStepFor } from "./grid-navigation";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable";
+import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -235,6 +238,10 @@ export type GanttLabels = {
     editInvalid?: (taskLabel: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (task label, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (taskLabel: string, fieldHeader: string, message: string) => string;
+    /** Announced when `fieldEditHandler` returns a promise, and again when something is tried that has to wait for it: (task label, field header). */
+    savingEdit?: (taskLabel: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (task label, field header). */
+    saveFailed?: (taskLabel: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (task label, field header, the restored text). */
     undoAnnouncement?: (taskLabel: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (task label, field header, the text). */
@@ -277,6 +284,9 @@ export function nextGanttChartId(): string {
     uid += 1;
     return `gantt-chart-${uid}`;
 }
+
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { taskId: string; fieldId: string; error?: string };
 
 /**
  * GanttChart — a headless, interactive Gantt chart.
@@ -474,7 +484,7 @@ export function nextGanttChartId(): string {
               @for (f of resolvedFields(); track f.id) {
                 @let text = fieldText(f, row.task);
                 @let editable = isFieldEditable(f);
-                <td lily-gantt-table-td [attr.data-field]="f.id" [attr.data-type]="f.type ?? 'text'" [attr.data-align]="f.align ?? null">
+                <td lily-gantt-table-td [attr.data-field]="f.id" [attr.aria-busy]="isAt(saving(), row.task.id, f.id) ? 'true' : null" [attr.data-type]="f.type ?? 'text'" [attr.data-align]="f.align ?? null">
                   @if (editingField(); as ed) {
                     @if (ed.taskId === row.task.id && ed.fieldId === f.id) {
                       @if (kindOf(f) === "select" || kindOf(f) === "radio") {
@@ -482,7 +492,9 @@ export function nextGanttChartId(): string {
                           class="gantt-chart-field-editor"
                           [attr.aria-label]="f.editLabel ?? f.header"
                           [attr.aria-invalid]="ed.invalid ? 'true' : null"
+                          [attr.aria-describedby]="ed.error ? fieldErrorId(row.task.id, f.id) : null"
                           [value]="editorValue(ed.draft)"
+                          [attr.aria-disabled]="saving() ? 'true' : null"
                           (change)="onFieldEditorSelectChange($event)"
                           (keydown)="onFieldEditorKeydown($event)"
                           (blur)="commitFieldEdit()"
@@ -497,9 +509,11 @@ export function nextGanttChartId(): string {
                           class="gantt-chart-field-editor"
                           [attr.aria-label]="f.editLabel ?? f.header"
                           [attr.aria-invalid]="ed.invalid ? 'true' : null"
+                          [attr.aria-describedby]="ed.error ? fieldErrorId(row.task.id, f.id) : null"
                           [type]="kindOf(f) === 'number' ? 'number' : kindOf(f) === 'date' ? 'date' : kindOf(f) === 'time' ? 'time' : 'text'"
                           [attr.inputmode]="kindOf(f) === 'number' ? 'decimal' : null"
                           [value]="editorValue(ed.draft)"
+                          [readOnly]="!!saving()"
                           (input)="onFieldEditorInput($event)"
                           (keydown)="onFieldEditorKeydown($event)"
                           (blur)="commitFieldEdit()"
@@ -516,6 +530,9 @@ export function nextGanttChartId(): string {
                     <button type="button" class="gantt-chart-field-button" [id]="fieldValueId(row.task.id, f.id)" tabindex="-1" [attr.aria-labelledby]="fieldNameId(row.task.id, f.id) + ' ' + fieldValueId(row.task.id, f.id)" (click)="startFieldEdit(row.task, f)">{{ text }}</button>
                   } @else {
                     {{ text }}
+                  }
+                  @if (fieldError(row.task.id, f.id); as error) {
+                    <span class="gantt-chart-field-error" [id]="fieldErrorId(row.task.id, f.id)">{{ error }}</span>
                   }
                 </td>
               }
@@ -696,6 +713,12 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
     readonly locale = input<string | undefined>(undefined);
     /** Turns field editing on (and not `readonly`). It stands in for "a `fieldEdit` listener is attached", which an Angular output cannot report. */
     readonly editableFields = input<boolean>(false);
+    /**
+     * Called with each accepted field edit, after the `fieldEdit` output, for a save that can fail. Return a promise: the field is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to
+     * give the person your own reason. Setting it turns field editing on, as `editableFields` does.
+     */
+    readonly fieldEditHandler = input<((edit: GanttFieldEdit) => unknown) | undefined>(undefined);
     /** The file name without its extension. Default `"gantt-chart"`. */
     readonly exportFilename = input<string>("gantt-chart");
     /** What an export holds: `"all"` (default) is every task; `"visible"` leaves out the tasks under a collapsed parent. */
@@ -982,8 +1005,11 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
 
     // Type defaults (format, compare, export value) resolved once per `fields` / `locale` change, never per task or keystroke.
     protected readonly resolvedFields = computed(() => resolveFields(this.fields(), this.locale()));
+    private editsFields(): boolean {
+        return this.editableFields() || !!this.fieldEditHandler();
+    }
     protected isFieldEditable(f: GanttField): boolean {
-        return this.editableFields() && !this.readonly() && isEditableField(f);
+        return this.editsFields() && !this.readonly() && isEditableField(f);
     }
     protected fieldText(f: ResolvedField, task: GanttTask): string {
         return fieldTextOf(f, task.values);
@@ -997,6 +1023,9 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
     protected fieldNameId(taskId: string, fieldId: string): string {
         return `${this.baseId}-fn-${taskId}-${fieldId}`;
     }
+    protected fieldErrorId(taskId: string, fieldId: string): string {
+        return `${this.baseId}-fe-${taskId}-${fieldId}`;
+    }
     protected fieldValueId(taskId: string, fieldId: string): string {
         return `${this.baseId}-fv-${taskId}-${fieldId}`;
     }
@@ -1007,12 +1036,104 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
         fieldId: string;
         draft: Draft;
         invalid?: boolean;
+        error?: string;
     } | null>(null);
     /** Accepted field edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `fieldEdit` like any edit. */
     private history: EditHistory = EMPTY_HISTORY;
 
+    /** Set when the component is destroyed, so the answer to a save no longer reaches it. */
+    private gone = false;
+    private readonly goneCleanup = inject(DestroyRef).onDestroy(() => (this.gone = true));
+    // One save at a time, so its answer always has a field to go back to (P89-T1b).
+    protected readonly saving = signal<SaveAt | null>(null);
+    private readonly saveError = signal<SaveAt | null>(null);
+
+    protected isAt(at: SaveAt | null, taskId: string, fieldId: string): boolean {
+        return at?.taskId === taskId && at.fieldId === fieldId;
+    }
+
+    /** What a field says beside it when its save failed. */
+    protected fieldError(taskId: string, fieldId: string): string | undefined {
+        return [this.editingField(), this.saveError()].find((at) => this.isAt(at, taskId, fieldId))
+            ?.error;
+    }
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    private waitsForSave(): boolean {
+        const at = this.saving();
+        if (!at) return false;
+        const task = this.taskById().get(at.taskId);
+        const f = this.resolvedFields().find((x) => x.id === at.fieldId);
+        if (task && f) this.announce(this.labels().savingEdit?.(this.taskLabel()(task), f.header));
+        return true;
+    }
+
+    /**
+     * Reports an edit: `fieldEdit`, then `fieldEditHandler`. `saved` runs once the edit is certain, and then `after`, unless the
+     * person has moved on from the editor while the save ran.
+     */
+    private report(
+        task: GanttTask,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => void,
+        after?: () => void,
+    ): void {
+        const at = { taskId: task.id, fieldId: f.id };
+        const edit = { ...at, value, previous };
+        this.saveError.set(null);
+        const save = (): unknown => {
+            this.fieldEdit.emit(edit);
+            return this.fieldEditHandler()?.(edit);
+        };
+        const certain = handOverEdit(save, {
+            busy: (on) => this.saving.set(on ? at : null),
+            // Cleared first, so the same failure twice is announced twice.
+            waiting: () =>
+                this.statusMessage.set(
+                    this.labels().savingEdit?.(this.taskLabel()(task), f.header) ?? "",
+                ),
+            settle: (finish) => this.settle(".gantt-chart-field-editor", finish, after),
+            saved,
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    this.labels().saveFailed?.(this.taskLabel()(task), f.header),
+                );
+                const current = this.editingField();
+                if (current && this.isAt(current, at.taskId, at.fieldId))
+                    this.editingField.set({ ...current, error: text, invalid: true });
+                else this.saveError.set({ ...at, error: text });
+                this.announce(
+                    text === reason
+                        ? (this.labels().editRefused?.(this.taskLabel()(task), f.header, text) ??
+                              text)
+                        : text,
+                );
+                warnMissingProp(
+                    "GanttChart",
+                    "labels.saveFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+    private settle(editor: string, finish: () => void, after?: () => void): void {
+        if (this.gone) return;
+        const inEditor =
+            this.rootRef().nativeElement.querySelector(editor) === document.activeElement;
+        finish();
+        if (inEditor && !this.editingField()) after?.();
+    }
+
     protected startFieldEdit(task: GanttTask, f: ResolvedField): void {
-        if (!this.isFieldEditable(f)) return;
+        if (!this.isFieldEditable(f) || this.waitsForSave()) return;
+        this.saveError.set(null);
         this.editingTaskId.set(null);
         this.editingField.set({ taskId: task.id, fieldId: f.id, draft: draftOf(f, task.values) });
         this.cdr.detectChanges();
@@ -1032,16 +1153,30 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
         });
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    protected commitFieldEdit(): boolean {
+    /** Accept the edit and go back to the cell. */
+    private commitAndFocus(): void {
+        this.commitFieldEdit(() => this.focusActiveCell());
+    }
+
+    /** Tab: open the next field once the consumer's data is back in the inputs, so it starts from what the save left. */
+    private openNext(taskId: string, next: ResolvedField): void {
+        this.afterRender(() => {
+            const task = this.taskById().get(taskId);
+            if (task) this.startFieldEdit(task, next);
+        });
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    protected commitFieldEdit(after?: () => void): void {
+        if (this.waitsForSave()) return;
         const current = this.editingField();
-        if (!current) return true;
+        if (!current) return;
         const { taskId, fieldId, draft } = current;
         const task = this.taskById().get(taskId);
         const f = this.resolvedFields().find((x) => x.id === fieldId);
         if (!task || !f) {
             this.editingField.set(null);
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, task.values, draft);
         if (outcome.invalid) {
@@ -1051,33 +1186,39 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
                     ? this.labels().editRefused?.(this.taskLabel()(task), f.header, outcome.message)
                     : undefined) ?? this.labels().editInvalid?.(this.taskLabel()(task), f.header),
             );
-            return false;
+            return;
         }
-        this.editingField.set(null);
-        if (outcome.changed) {
-            this.history = recordEdit(this.history, {
-                ownerId: taskId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            this.fieldEdit.emit({
-                taskId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            this.announce(
-                this.labels().editAnnouncement?.(this.taskLabel()(task), f.header, outcome.text),
-            );
+        if (!outcome.changed) {
+            this.editingField.set(null);
+            return after?.();
         }
-        return true;
+        const { value, previous, text } = outcome;
+        this.report(
+            task,
+            f,
+            value,
+            previous,
+            () => {
+                this.editingField.set(null);
+                this.history = recordEdit(this.history, {
+                    ownerId: taskId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                this.announce(
+                    this.labels().editAnnouncement?.(this.taskLabel()(task), f.header, text),
+                );
+            },
+            after,
+        );
     }
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `fieldEdit`. */
     private stepHistory(direction: "undo" | "redo"): void {
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
+        if (this.waitsForSave()) return;
         const stack = direction === "undo" ? this.history.undo : this.history.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1092,48 +1233,61 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.history, now) : redoEdit(this.history, now);
-        this.history = step.history;
         if (step.skipped) {
+            this.history = step.history;
             if (task && f)
                 this.announce(this.labels().undoSkipped?.(this.taskLabel()(task), f.header));
             return;
         }
         if (!step.record || !task || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        this.fieldEdit.emit({ taskId: ownerId, fieldId, value: restored, previous: replaced });
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(task.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        this.announce(
-            (direction === "undo"
-                ? this.labels().undoAnnouncement
-                : this.labels().redoAnnouncement)?.(this.taskLabel()(task), f.header, text),
-        );
+        this.report(task, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            this.history = step.history;
+            this.announce(
+                (direction === "undo"
+                    ? this.labels().undoAnnouncement
+                    : this.labels().redoAnnouncement)?.(this.taskLabel()(task), f.header, text),
+            );
+        });
     }
 
     private cancelFieldEdit(): void {
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (this.waitsForSave()) return;
         this.editingField.set(null);
         this.focusActiveCell();
     }
 
+    /** Typing in the editor answers its message. */
     protected onFieldEditorInput(event: Event): void {
         const current = this.editingField();
         if (current)
             this.editingField.set({
-                ...current,
+                taskId: current.taskId,
+                fieldId: current.fieldId,
                 draft: (event.target as HTMLInputElement).value,
-                invalid: false,
             });
     }
 
+    /** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
     protected onFieldEditorSelectChange(event: Event): void {
+        if (this.waitsForSave()) {
+            (event.target as HTMLSelectElement).value = this.editorValue(
+                this.editingField()?.draft ?? "",
+            );
+            return;
+        }
         this.onFieldEditorInput(event);
-        if (this.commitFieldEdit()) this.focusActiveCell();
+        this.commitAndFocus();
     }
 
     protected onFieldEditorKeydown(event: KeyboardEvent): void {
@@ -1143,7 +1297,7 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            if (this.commitFieldEdit()) this.focusActiveCell();
+            this.commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             this.cancelFieldEdit();
@@ -1158,7 +1312,7 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
             );
             if (task && next) {
                 event.preventDefault();
-                if (this.commitFieldEdit()) this.startFieldEdit(task, next);
+                this.commitFieldEdit(() => this.openNext(current.taskId, next));
             } else {
                 this.commitFieldEdit();
             }
@@ -1547,13 +1701,13 @@ export class GanttChart implements AfterViewInit, AfterViewChecked {
         if (!cell) return;
         // The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes forward.
         const key = logicalKey(event.key, isRtl(cell));
-        const historyAction = this.editableFields() && !this.readonly() ? historyKey(event) : null;
+        const historyAction = this.editsFields() && !this.readonly() ? historyKey(event) : null;
         if (historyAction) {
             event.preventDefault();
             this.stepHistory(historyAction);
             return;
         }
-        if (event.key === "F2" && this.editableFields()) {
+        if (event.key === "F2" && this.editsFields()) {
             // F2: edit the task's first editable field (the keyboard twin of clicking its value).
             const row = this.rows()[this.activeRow()];
             const first = this.resolvedFields().find((f) => this.isFieldEditable(f));

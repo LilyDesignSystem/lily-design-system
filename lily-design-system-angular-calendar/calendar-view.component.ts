@@ -49,13 +49,16 @@ import {
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
 import { isRtl, logicalKey } from "./direction";
+import { warnMissingProp } from "./dev-warning";
 import {
     EMPTY_HISTORY,
+    handOverEdit,
     historyKey,
     recordEdit,
     redoEdit,
     undoEdit,
     sameValue,
+    saveErrorText,
     type EditHistory,
 } from "./edit-history";
 import {
@@ -191,6 +194,10 @@ export type CalendarViewLabels = {
     editInvalid?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced when a field's `validate` refuses a value: (event title, field header, the reason). Falls back to `editInvalid`. */
     editRefused?: (eventTitle: string, fieldHeader: string, message: string) => string;
+    /** Announced when `fieldEditHandler` returns a promise, and again when something is tried that has to wait for it: (event title, field header). */
+    savingEdit?: (eventTitle: string, fieldHeader: string) => string;
+    /** Shown by the field and announced when that promise rejects with no text of its own: (event title, field header). */
+    saveFailed?: (eventTitle: string, fieldHeader: string) => string;
     /** Announced after Ctrl/Cmd+Z puts an earlier value back: (event title, field header, the restored text). */
     undoAnnouncement?: (eventTitle: string, fieldHeader: string, text: string) => string;
     /** Announced after Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies an edit: (event title, field header, the text). */
@@ -309,6 +316,9 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
     }
     return map;
 }
+
+/** A field, and what it says when its save failed with no editor open (an undo). */
+type SaveAt = { eventId: string; fieldId: string; error?: string };
 
 /**
  * CalendarView — a headless calendar: a week, a rolling four weeks, or a
@@ -472,17 +482,19 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
                             @let editable = isFieldEditable(f);
                             @if (editing(); as ed) {
                               @if (ed.eventId === event.id && ed.fieldId === f.id) {
-                                <span class="calendar-view-event-field" [attr.data-field]="f.id" data-editing="">
+                                <span class="calendar-view-event-field" [attr.data-field]="f.id" [attr.aria-busy]="isAt(saving(), event.id, f.id) ? 'true' : null" data-editing="">
                                   <span class="calendar-view-event-field-name" [id]="fieldNameId(event.id, f.id)">{{ f.header }}</span>{{ " " }}
                                   @if (kindOf(f) === "select" || kindOf(f) === "radio") {
                                     <select
                                       class="calendar-view-field-editor"
                                       [attr.aria-label]="f.editLabel ?? f.header"
                                       [attr.aria-invalid]="ed.invalid ? 'true' : null"
+                                      [attr.aria-describedby]="ed.error ? fieldErrorId(event.id, f.id) : null"
                                       [value]="editorValue(ed.draft)"
+                                      [attr.aria-disabled]="saving() ? 'true' : null"
                                       (change)="onEditorSelectChange($event)"
                                       (keydown)="onEditorKeydown($event)"
-                                      (blur)="commitFieldEdit(false)"
+                                      (blur)="commitFieldEdit()"
                                     >
                                       <option value=""></option>
                                       @for (option of f.options ?? []; track option.id) {
@@ -494,13 +506,18 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
                                       class="calendar-view-field-editor"
                                       [attr.aria-label]="f.editLabel ?? f.header"
                                       [attr.aria-invalid]="ed.invalid ? 'true' : null"
+                                      [attr.aria-describedby]="ed.error ? fieldErrorId(event.id, f.id) : null"
                                       [type]="kindOf(f) === 'number' ? 'number' : kindOf(f) === 'date' ? 'date' : kindOf(f) === 'time' ? 'time' : 'text'"
                                       [attr.inputmode]="kindOf(f) === 'number' ? 'decimal' : null"
                                       [value]="editorValue(ed.draft)"
+                                      [readOnly]="!!saving()"
                                       (input)="onEditorInput($event)"
                                       (keydown)="onEditorKeydown($event)"
-                                      (blur)="commitFieldEdit(false)"
+                                      (blur)="commitFieldEdit()"
                                     />
+                                  }
+                                  @if (fieldError(event.id, f.id); as error) {
+                                    <span class="calendar-view-field-error" [id]="fieldErrorId(event.id, f.id)">{{ error }}</span>
                                   }
                                 </span>
                               } @else if (text !== "" || editable) {
@@ -625,7 +642,7 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
       <div class="calendar-view-status" aria-live="polite">{{ statusMessage() }}</div>
     </div>
     <ng-template #fieldView let-f="f" let-event="event" let-text="text" let-editable="editable">
-      <span class="calendar-view-event-field" [attr.data-field]="f.id" [attr.data-type]="f.type ?? 'text'">
+      <span class="calendar-view-event-field" [attr.data-field]="f.id" [attr.aria-busy]="isAt(saving(), event.id, f.id) ? 'true' : null" [attr.data-type]="f.type ?? 'text'">
         <span class="calendar-view-event-field-name" [id]="fieldNameId(event.id, f.id)">{{ f.header }}</span>{{ " " }}
         @if (editable) {
           <button
@@ -637,6 +654,9 @@ export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[
           >{{ text }}</button>
         } @else {
           <span class="calendar-view-event-field-value">{{ text }}</span>
+        }
+        @if (fieldError(event.id, f.id); as error) {
+          <span class="calendar-view-field-error" [id]="fieldErrorId(event.id, f.id)">{{ error }}</span>
         }
       </span>
     </ng-template>
@@ -706,6 +726,14 @@ export class CalendarView implements AfterViewChecked {
     readonly eventFields = input<CalendarEventField[] | undefined>(undefined);
     /** Turns field editing on. It stands in for "a `fieldEdit` listener is attached", which an Angular output cannot report. */
     readonly editableFields = input<boolean>(false);
+    /**
+     * Called with each accepted field edit, after the `fieldEdit` output, for a save that can fail. Return a promise: the field is
+     * `aria-busy` and its editor stays open until it settles, and one that rejects keeps the draft and says so. Reject with text to
+     * give the person your own reason. Setting it turns field editing on, as `editableFields` does.
+     */
+    readonly fieldEditHandler = input<((edit: CalendarFieldEdit) => unknown) | undefined>(
+        undefined,
+    );
     /** The file name without its extension. Default `"calendar"`. */
     readonly exportFilename = input<string>("calendar");
     /** What an export holds: `"period"` (default) is the events that touch the shown period; `"all"` is every event. */
@@ -904,8 +932,11 @@ export class CalendarView implements AfterViewChecked {
     protected readonly resolvedFields = computed(() =>
         resolveFields(this.eventFields(), this.locale()),
     );
+    private editsFields(): boolean {
+        return this.editableFields() || !!this.fieldEditHandler();
+    }
     protected isFieldEditable(f: CalendarEventField): boolean {
-        return this.editableFields() && isEditableField(f);
+        return this.editsFields() && isEditableField(f);
     }
     protected eventFieldText(f: ResolvedField, calendarEvent: CalendarEvent): string {
         return fieldTextOf(f, calendarEvent.values);
@@ -924,8 +955,14 @@ export class CalendarView implements AfterViewChecked {
     protected fieldNameId(eventId: string, fieldId: string): string {
         return `${this.baseId}-fn-${eventId}-${fieldId}`;
     }
+    protected fieldErrorId(eventId: string, fieldId: string): string {
+        return `${this.baseId}-fe-${eventId}-${fieldId}`;
+    }
     protected fieldValueId(eventId: string, fieldId: string): string {
         return `${this.baseId}-fv-${eventId}-${fieldId}`;
+    }
+    private announce(message: string | undefined): void {
+        if (message) this.statusMessage.set(message);
     }
     private titleOf(calendarEvent: CalendarEvent): string {
         return this.eventTitle(calendarEvent) || calendarEvent.id;
@@ -937,12 +974,108 @@ export class CalendarView implements AfterViewChecked {
         fieldId: string;
         draft: Draft;
         invalid?: boolean;
+        error?: string;
     } | null>(null);
     /** Accepted field edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `fieldEdit` like any edit. */
     private history: EditHistory = EMPTY_HISTORY;
 
+    /** Set when the component is destroyed, so the answer to a save no longer reaches it. */
+    private gone = false;
+    private readonly goneCleanup = inject(DestroyRef).onDestroy(() => (this.gone = true));
+    // One save at a time, so its answer always has a field to go back to (P89-T1b).
+    protected readonly saving = signal<SaveAt | null>(null);
+    private readonly saveError = signal<SaveAt | null>(null);
+
+    protected isAt(at: SaveAt | null, eventId: string, fieldId: string): boolean {
+        return at?.eventId === eventId && at.fieldId === fieldId;
+    }
+
+    /** What a field says beside it when its save failed. */
+    protected fieldError(eventId: string, fieldId: string): string | undefined {
+        return [this.editing(), this.saveError()].find((at) => this.isAt(at, eventId, fieldId))
+            ?.error;
+    }
+
+    /** Whether an edit has to wait for the save under way; says which one it waits for. */
+    private waitsForSave(): boolean {
+        const at = this.saving();
+        if (!at) return false;
+        const calendarEvent = this.eventById().get(at.eventId);
+        const f = this.resolvedFields().find((x) => x.id === at.fieldId);
+        if (calendarEvent && f)
+            this.announce(this.labels().savingEdit?.(this.titleOf(calendarEvent), f.header));
+        return true;
+    }
+
+    /**
+     * Reports an edit: `fieldEdit`, then `fieldEditHandler`. `saved` runs once the edit is certain, and then `after`, unless the
+     * person has moved on from the editor while the save ran.
+     */
+    private report(
+        calendarEvent: CalendarEvent,
+        f: ResolvedField,
+        value: unknown,
+        previous: unknown,
+        saved: () => void,
+        after?: () => void,
+    ): void {
+        const at = { eventId: calendarEvent.id, fieldId: f.id };
+        const edit = { ...at, value, previous };
+        this.saveError.set(null);
+        const save = (): unknown => {
+            this.fieldEdit.emit(edit);
+            return this.fieldEditHandler()?.(edit);
+        };
+        const certain = handOverEdit(save, {
+            busy: (on) => this.saving.set(on ? at : null),
+            // Cleared first, so the same failure twice is announced twice.
+            waiting: () =>
+                this.statusMessage.set(
+                    this.labels().savingEdit?.(this.titleOf(calendarEvent), f.header) ?? "",
+                ),
+            settle: (finish) => this.settle(".calendar-view-field-editor", finish, after),
+            saved,
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    this.labels().saveFailed?.(this.titleOf(calendarEvent), f.header),
+                );
+                const current = this.editing();
+                if (current && this.isAt(current, at.eventId, at.fieldId))
+                    this.editing.set({ ...current, error: text, invalid: true });
+                else this.saveError.set({ ...at, error: text });
+                this.announce(
+                    text === reason
+                        ? (this.labels().editRefused?.(
+                              this.titleOf(calendarEvent),
+                              f.header,
+                              text,
+                          ) ?? text)
+                        : text,
+                );
+                warnMissingProp(
+                    "CalendarView",
+                    "labels.saveFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+        if (certain) after?.();
+    }
+
+    /** What a settled save does: nothing once the component is gone, and `after` only if the person is still in the editor. */
+    private settle(editor: string, finish: () => void, after?: () => void): void {
+        if (this.gone) return;
+        const inEditor =
+            this.rootRef().nativeElement.querySelector(editor) === document.activeElement;
+        finish();
+        if (inEditor && !this.editing()) after?.();
+    }
+
     protected startFieldEdit(calendarEvent: CalendarEvent, f: ResolvedField): void {
-        if (!this.isFieldEditable(f)) return;
+        if (!this.isFieldEditable(f) || this.waitsForSave()) return;
+        this.saveError.set(null);
         this.editing.set({
             eventId: calendarEvent.id,
             fieldId: f.id,
@@ -986,21 +1119,41 @@ export class CalendarView implements AfterViewChecked {
         );
     }
 
-    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. Returns whether it was accepted or unchanged. */
-    protected commitFieldEdit(refocus = true): boolean {
+    /** Accept the edit and go back to the field's button. */
+    private commitAndFocus(): void {
         const current = this.editing();
-        if (!current) return true;
+        if (!current) return;
+        const { eventId, fieldId } = current;
+        this.commitFieldEdit(() => this.focusFieldButton(eventId, fieldId));
+    }
+
+    /** Tab: open the next field once the consumer's data is back in the inputs, so it starts from what the save left. */
+    private openNext(eventId: string, next: ResolvedField): void {
+        afterNextRender(
+            () => {
+                const calendarEvent = this.eventById().get(eventId);
+                if (calendarEvent) this.startFieldEdit(calendarEvent, next);
+            },
+            { injector: this.injector },
+        );
+    }
+
+    /** Accept the edit, or refuse it (keeping the editor open) when the value does not fit the field's type. `after` runs once it is accepted or unchanged. */
+    protected commitFieldEdit(after?: () => void): void {
+        if (this.waitsForSave()) return;
+        const current = this.editing();
+        if (!current) return;
         const { eventId, fieldId, draft } = current;
         const calendarEvent = this.eventById().get(eventId);
         const f = this.resolvedFields().find((x) => x.id === fieldId);
         if (!calendarEvent || !f) {
             this.editing.set(null);
-            return true;
+            return after?.();
         }
         const outcome = evaluateEdit(f, calendarEvent.values, draft);
         if (outcome.invalid) {
             this.editing.set({ ...current, invalid: true });
-            const message =
+            this.announce(
                 (outcome.message
                     ? this.labels().editRefused?.(
                           this.titleOf(calendarEvent),
@@ -1008,39 +1161,41 @@ export class CalendarView implements AfterViewChecked {
                           outcome.message,
                       )
                     : undefined) ??
-                this.labels().editInvalid?.(this.titleOf(calendarEvent), f.header);
-            if (message) this.statusMessage.set(message);
-            return false;
-        }
-        this.editing.set(null);
-        if (outcome.changed) {
-            this.history = recordEdit(this.history, {
-                ownerId: eventId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            this.fieldEdit.emit({
-                eventId,
-                fieldId,
-                value: outcome.value,
-                previous: outcome.previous,
-            });
-            const message = this.labels().editAnnouncement?.(
-                this.titleOf(calendarEvent),
-                f.header,
-                outcome.text,
+                    this.labels().editInvalid?.(this.titleOf(calendarEvent), f.header),
             );
-            if (message) this.statusMessage.set(message);
+            return;
         }
-        if (refocus) this.focusFieldButton(eventId, fieldId);
-        return true;
+        if (!outcome.changed) {
+            this.editing.set(null);
+            return after?.();
+        }
+        const { value, previous, text } = outcome;
+        this.report(
+            calendarEvent,
+            f,
+            value,
+            previous,
+            () => {
+                this.editing.set(null);
+                this.history = recordEdit(this.history, {
+                    ownerId: eventId,
+                    fieldId,
+                    value,
+                    previous,
+                });
+                this.announce(
+                    this.labels().editAnnouncement?.(this.titleOf(calendarEvent), f.header, text),
+                );
+            },
+            after,
+        );
     }
 
     /** Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (Ctrl+Y): put an earlier value back, or re-apply it, through `fieldEdit`. */
     private stepHistory(direction: "undo" | "redo"): void {
         // Never over a later change (P80-T2): the field must still hold what the step left, and still be editable
         // (P98-T5), or the step is dropped.
+        if (this.waitsForSave()) return;
         const stack = direction === "undo" ? this.history.undo : this.history.redo;
         const top = stack[stack.length - 1];
         if (!top) return;
@@ -1055,8 +1210,8 @@ export class CalendarView implements AfterViewChecked {
                 : undefined;
         const step =
             direction === "undo" ? undoEdit(this.history, now) : redoEdit(this.history, now);
-        this.history = step.history;
         if (step.skipped) {
+            this.history = step.history;
             const skipped =
                 calendarEvent && f
                     ? this.labels().undoSkipped?.(this.titleOf(calendarEvent), f.header)
@@ -1065,26 +1220,34 @@ export class CalendarView implements AfterViewChecked {
             return;
         }
         if (!step.record || !calendarEvent || !f) return;
-        const { ownerId, fieldId, value, previous } = step.record;
+        const { fieldId, value, previous } = step.record;
         const restored = direction === "undo" ? previous : value;
         const replaced = direction === "undo" ? value : previous;
-        this.fieldEdit.emit({ eventId: ownerId, fieldId, value: restored, previous: replaced });
         const text =
             restored === null || restored === undefined
                 ? ""
                 : f.format
                   ? f.format(restored, { ...(calendarEvent.values ?? {}), [fieldId]: restored })
                   : String(restored);
-        const message = (
-            direction === "undo" ? this.labels().undoAnnouncement : this.labels().redoAnnouncement
-        )?.(this.titleOf(calendarEvent), f.header, text);
-        if (message) this.statusMessage.set(message);
+        this.report(calendarEvent, f, restored, replaced, () => {
+            // A step whose save failed is still there to try again.
+            this.history = step.history;
+            this.announce(
+                (direction === "undo"
+                    ? this.labels().undoAnnouncement
+                    : this.labels().redoAnnouncement)?.(
+                    this.titleOf(calendarEvent),
+                    f.header,
+                    text,
+                ),
+            );
+        });
     }
 
     /** Undo / redo from anywhere in the calendar except inside a field editor (which keeps the browser's own undo). */
     protected onRootKeydown(event: KeyboardEvent): void {
         if (
-            !this.editableFields() ||
+            !this.editsFields() ||
             (event.target as HTMLElement).closest(
                 ".calendar-view-field-editor, input, select, textarea",
             )
@@ -1098,24 +1261,33 @@ export class CalendarView implements AfterViewChecked {
 
     private cancelFieldEdit(): void {
         const current = this.editing();
-        if (!current) return;
+        // A save under way cannot be called back, so its editor waits for the answer.
+        if (!current || this.waitsForSave()) return;
         this.editing.set(null);
         this.focusFieldButton(current.eventId, current.fieldId);
     }
 
+    /** Typing in the editor answers its message. */
     protected onEditorInput(event: Event): void {
         const current = this.editing();
         if (current)
             this.editing.set({
-                ...current,
+                eventId: current.eventId,
+                fieldId: current.fieldId,
                 draft: (event.target as HTMLInputElement).value,
-                invalid: false,
             });
     }
 
+    /** A choice commits at once. A select has no read-only state, so one made during a save is put back. */
     protected onEditorSelectChange(event: Event): void {
+        if (this.waitsForSave()) {
+            (event.target as HTMLSelectElement).value = this.editorValue(
+                this.editing()?.draft ?? "",
+            );
+            return;
+        }
         this.onEditorInput(event);
-        this.commitFieldEdit();
+        this.commitAndFocus();
     }
 
     protected onEditorKeydown(event: KeyboardEvent): void {
@@ -1125,7 +1297,7 @@ export class CalendarView implements AfterViewChecked {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === "Enter") {
             event.preventDefault();
-            this.commitFieldEdit();
+            this.commitAndFocus();
         } else if (event.key === "Escape") {
             event.preventDefault();
             this.cancelFieldEdit();
@@ -1140,9 +1312,9 @@ export class CalendarView implements AfterViewChecked {
             );
             if (calendarEvent && next) {
                 event.preventDefault();
-                if (this.commitFieldEdit(false)) this.startFieldEdit(calendarEvent, next);
+                this.commitFieldEdit(() => this.openNext(current.eventId, next));
             } else {
-                this.commitFieldEdit(false);
+                this.commitFieldEdit();
             }
         }
     }

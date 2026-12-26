@@ -4764,7 +4764,8 @@ yet. Svelte first, then the other nine data-grid catalogs.
       from the record as it is then, not as it was before the save (`slow-save.test` covers it). Solid and Vue done, checked in the
       same three browsers: Vue had the blur too, and calls the props `fieldEditHandler` and `titleEditHandler`, as an event cannot be
       waited for; in Solid, new data had left the Gantt chart's typed fields unchanged and taken focus from an open kanban or
-      calendar editor, both fixed. Left: Angular, HTML, Nunjucks, Web Components and Blazor (check each for the blur and for new data
+      calendar editor, both fixed. Angular done: the inputs are `fieldEditHandler` and `titleEditHandler`, and its boards had the
+      same Chromium fault, fixed. Left: HTML, Nunjucks, Web Components and Blazor (check each for the blur and for new data
       arriving while an editor is open), then `savingEdit`, `saveFailed`, `savingTitle` and
       `saveTitleFailed` in the 64 label packs. `onTaskChange` in the Gantt chart does not wait either.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
