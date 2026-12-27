@@ -152,7 +152,7 @@ A base rule is never duplicated: each rule is in one entry. Light and Dark (and 
 Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
 fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 
-`light` (full theme: 62245 gzip bytes)
+`light` (full theme: 62246 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |

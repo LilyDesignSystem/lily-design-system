@@ -2148,7 +2148,7 @@
             var(--lily-surface-sunken) 0
         );
     }
-    /* Spinner / loading: a turning partial ring beside the words, never around them.
+    /* Spinner / loading — a turning partial ring beside the words, never around them.
        An adopter's own aria-hidden shape replaces the ring. */
     :where(.progress-spinner, .loading) {
         display: inline-flex;
