@@ -552,3 +552,69 @@ describe("an error of the form as a whole (tasks.md P86-T6)", () => {
         expect(box()).toBeNull();
     });
 });
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `
+    <lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" errorPrefix="Error:" [custom]="outline" />
+    <ng-template #outline let-f>
+      <textarea [id]="f.id" [attr.data-label]="f.label" [attr.data-hint]="f.hint" [attr.data-hint-id]="f.hintId" [attr.data-error-id]="f.errorId" [attr.data-error-prefix]="f.errorPrefix"></textarea>
+    </ng-template>
+  `,
+})
+class OwnLabelHost {
+    draft = createRecordDraft<"outline">(
+        [{ key: "outline", kind: "custom", label: "Outline", hint: "One per row", ownLabel: true }],
+        {},
+    );
+    editor = viewChild.required(RecordEditor);
+}
+
+@Component({
+    standalone: true,
+    imports: [RecordEditor],
+    template: `<lily-record-editor [draft]="draft" label="Edit" confirmLabel="Done" cancelLabel="Cancel" errorPrefix="Gwall:" />`,
+})
+class PrefixHost {
+    draft = createRecordDraft(fields, values);
+}
+
+describe("ownLabel and errorPrefix (tasks.md P85-T4)", () => {
+    test("an ownLabel field draws its own label, hint and error; the editor draws none and passes their ids", async () => {
+        const fixture = TestBed.createComponent(OwnLabelHost);
+        fixture.detectChanges();
+        const root: HTMLElement = fixture.nativeElement;
+        const wrapper = root.querySelector('[data-key="outline"]')!;
+        expect(wrapper.querySelector(".record-editor-label, .record-editor-hint")).toBeNull();
+        const control = wrapper.querySelector("textarea")!;
+        expect({ ...control.dataset }).toEqual({
+            label: "Outline",
+            hint: "One per row",
+            hintId: `${control.id}-hint`,
+            errorId: `${control.id}-error`,
+            errorPrefix: "Error:",
+        });
+        expect(fixture.componentInstance.editor().reject({ outline: "Too deep" })).toBe("outline");
+        fixture.detectChanges();
+        expect(wrapper.querySelector(".record-editor-error")).toBeNull();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(wrapper.querySelector("textarea")),
+        );
+    });
+
+    test("errorPrefix is put before each error, in its own span, and described by the control", () => {
+        const fixture = TestBed.createComponent(PrefixHost);
+        fixture.detectChanges();
+        const root: HTMLElement = fixture.nativeElement;
+        const title = root.querySelector<HTMLInputElement>('[data-key="title"] input')!;
+        title.value = "";
+        title.dispatchEvent(new Event("input", { bubbles: true }));
+        root.querySelector<HTMLButtonElement>(".record-editor-confirm")!.click();
+        fixture.detectChanges();
+        const error = root.querySelector('[data-key="title"] .record-editor-error')!;
+        expect(error.querySelector(".record-editor-error-prefix")!.textContent).toBe("Gwall:");
+        expect(error.textContent!.replace(/\s+/g, " ").trim()).toBe("Gwall: Enter a title");
+        expect(title.getAttribute("aria-describedby")).toContain(error.id);
+    });
+});

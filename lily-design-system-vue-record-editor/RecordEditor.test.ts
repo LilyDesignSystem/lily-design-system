@@ -3,7 +3,13 @@ import { render, screen } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import { defineComponent, h, nextTick, ref } from "vue";
 import RecordEditor from "./RecordEditor.vue";
-import { createRecordDraft, required, type RecordDraft, type RecordField } from "./record-draft";
+import {
+    createRecordDraft,
+    required,
+    type RecordDraft,
+    type RecordField,
+    type RecordEditorCustomField,
+} from "./record-draft";
 
 // testing-library's render cannot infer the component's generic K, so the tests hand it a draft over string keys.
 const loose = <K extends string>(draft: RecordDraft<K>) => draft as unknown as RecordDraft<string>;
@@ -530,5 +536,74 @@ describe("an error of the form as a whole (tasks.md P86-T6)", () => {
             expect(document.activeElement).toBe(document.querySelectorAll("input")[1]),
         );
         expect(box()).toBeNull();
+    });
+});
+
+describe("ownLabel and errorPrefix (tasks.md P85-T4)", () => {
+    test("an ownLabel field draws its own label, hint and error; the editor draws none and passes their ids", async () => {
+        const draft = createRecordDraft<"outline">(
+            [
+                {
+                    key: "outline",
+                    kind: "custom",
+                    label: "Outline",
+                    hint: "One per row",
+                    ownLabel: true,
+                },
+            ],
+            {},
+        );
+        const seen: RecordEditorCustomField<"outline">[] = [];
+        const editor = ref<{ reject(errors: Record<string, string>): string | undefined }>();
+        render(
+            defineComponent({
+                setup: () => () =>
+                    h(
+                        RecordEditor,
+                        {
+                            ref: editor,
+                            draft: loose(draft),
+                            label: "Edit",
+                            confirmLabel: "Done",
+                            cancelLabel: "Cancel",
+                            errorPrefix: "Error:",
+                        },
+                        {
+                            custom: (field: RecordEditorCustomField<"outline">) => {
+                                seen.push(field);
+                                return h("textarea", { id: field.id });
+                            },
+                        },
+                    ),
+            }),
+        );
+        const wrapper = document.querySelector('[data-key="outline"]')!;
+        expect(wrapper.querySelector(".record-editor-label, .record-editor-hint")).toBeNull();
+        const id = wrapper.querySelector("textarea")!.id;
+        expect(seen[0]).toMatchObject({
+            label: "Outline",
+            hint: "One per row",
+            hintId: `${id}-hint`,
+            errorId: `${id}-error`,
+            errorPrefix: "Error:",
+        });
+        expect(editor.value!.reject({ outline: "Too deep" })).toBe("outline");
+        await nextTick();
+        expect(wrapper.querySelector(".record-editor-error")).toBeNull();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(wrapper.querySelector("textarea")),
+        );
+    });
+
+    test("errorPrefix is put before each error, in its own span, and described by the control", async () => {
+        const user = userEvent.setup();
+        setup({ errorPrefix: "Gwall:" });
+        await user.clear(screen.getByRole("textbox", { name: "Title" }));
+        await user.click(screen.getByRole("button", { name: "Done" }));
+        const title = screen.getByRole("textbox", { name: "Title" });
+        const error = document.querySelector('[data-key="title"] .record-editor-error')!;
+        expect(error.querySelector(".record-editor-error-prefix")!.textContent).toBe("Gwall:");
+        expect(error.textContent!.replace(/\s+/g, " ").trim()).toBe("Gwall: Enter a title");
+        expect(title.getAttribute("aria-describedby")).toContain(error.id);
     });
 });

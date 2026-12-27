@@ -4171,7 +4171,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       4 Playwright tests in three engines (Enter while busy, the prefix in the accessible description, midnight, a
       Today button); seven bite checks each fail a test. The other five editors pass the new custom-field arguments;
       their features follow in P85-T4.
-- [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
+- [x] P85-T4 (done 2026-12-27: the features arrived with P86-T6 on 2026-12-18; added the missing tests for an `ownLabel`
+      field and the error prefix span, and broke each of the nine P85-T3 behaviours in each of the five ports to see a test
+      fail) Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
 - [x] P85-T5 Live regions [11, 16, 20] (2026-12-15, all ten catalogs): `Badge` `live` prop (`role="status"` only when
       live; breaking, approved: a static badge has no role, or `role="img"` with a `label`); no whitespace in an empty
       `Alert` (only Svelte's had a space; `Notification` and `Toast` were already empty); `live={null}` keeps the role and
