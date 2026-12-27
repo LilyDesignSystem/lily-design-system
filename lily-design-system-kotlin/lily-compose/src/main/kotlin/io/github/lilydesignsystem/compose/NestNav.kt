@@ -46,8 +46,12 @@ public enum class NestRowState {
     Hidden,
 }
 
-/** Joins a level's values into a focus key; a control character, so no value can make two levels' keys equal. */
+/** Keep ordinary keys stable. Escape both control characters and distinguish an empty row from the root. */
 private val NEST_SEPARATOR: String = Char(31).toString()
+
+private fun nestKey(level: List<String>): String = level.joinToString(NEST_SEPARATOR) { value ->
+    if (value.isEmpty()) "\u001e0" else value.replace("\u001e", "\u001ee").replace(NEST_SEPARATOR, "\u001es")
+}
 
 /** The path to show: the longest start of [path] whose rows exist, each named by the values from the top down to it. */
 public fun LilySemantics.nestShownPath(path: List<String>, known: Set<List<String>>): List<String> {
@@ -72,13 +76,21 @@ public fun LilySemantics.nestLevelOpen(level: List<String>, path: List<String>):
     path.size >= level.size && path.subList(0, level.size) == level
 
 /** The focus key of a level's back button, which takes focus when the level opens. */
-public fun LilySemantics.nestBackFocus(level: List<String>): String = "back" + NEST_SEPARATOR + level.joinToString(NEST_SEPARATOR)
+public fun LilySemantics.nestBackFocus(level: List<String>): String = "back" + NEST_SEPARATOR + nestKey(level)
 
 /** The focus key of the button that opens a level, which takes focus when the person goes back from it. */
-public fun LilySemantics.nestOpenFocus(level: List<String>): String = "open" + NEST_SEPARATOR + level.joinToString(NEST_SEPARATOR)
+public fun LilySemantics.nestOpenFocus(level: List<String>): String = "open" + NEST_SEPARATOR + nestKey(level)
 
-/** A press asked for focus here; [press] makes a second press on the same target a change. */
-internal data class NestFocus(val key: String, val press: Int)
+/** Each press creates a new request. Re-entering a level from the app must not replay it. */
+internal class NestFocus(private val key: String) {
+    private var pending = true
+
+    fun take(target: String): Boolean {
+        if (!pending || target != key) return false
+        pending = false
+        return true
+    }
+}
 
 /** What a nest part needs from its NestNav: the shown path, its level, its row, and a way to change the path. */
 internal data class NestContext(
@@ -117,7 +129,7 @@ public fun NestNav(
                 focus = focus,
                 known = known,
                 go = { next, key ->
-                    focus = NestFocus(key, (focus?.press ?: 0) + 1)
+                    focus = NestFocus(key)
                     onPathChange(next)
                 },
             ),
@@ -187,8 +199,8 @@ public fun NestListItem(
 @Composable
 private fun nestFocus(key: String, focus: NestFocus?): Modifier {
     val requester = remember { FocusRequester() }
-    LaunchedEffect(focus) {
-        if (focus?.key == key) requester.requestFocus()
+    LaunchedEffect(focus, key) {
+        if (focus?.take(key) == true) requester.requestFocus()
     }
     // focusable(): a clickable takes no focus in touch mode, and the press that moves focus is usually a touch.
     return Modifier.focusRequester(requester).focusable()

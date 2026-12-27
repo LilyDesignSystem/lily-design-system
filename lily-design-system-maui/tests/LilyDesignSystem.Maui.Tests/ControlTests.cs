@@ -184,6 +184,58 @@ public class ControlTests
     }
 
     [Fact]
+    public void NestPathsPreserveRowBoundaries()
+    {
+        string[][] paths = [[], [""], ["", ""], ["a", "b"], ["a\u001fb"], ["a\u001esb"], ["a\u001f", "b"], ["a", "\u001fb"], ["日本語", "🪷"]];
+        Assert.Equal(paths.Length, paths.Select(LilySemantics.NestKey).Distinct().Count());
+        var known = new HashSet<string> { LilySemantics.NestKey(["a"]), LilySemantics.NestKey(["a\u001fb"]) };
+        Assert.Equal(["a"], LilySemantics.NestShownPath(["a", "b"], known));
+    }
+
+    [Fact]
+    public void OnlyTheShownNestLevelSpeaksItsCurrentLabel()
+    {
+        var (nav, open, back, _, _) = Services();
+        var root = Assert.IsType<NestList>(open.Parent!.Parent);
+        var level = Assert.IsType<NestList>(back.Parent!.Parent);
+        root.Label = "Accueil";
+        level.Label = "Tous les services";
+        Assert.Equal("Accueil", SemanticProperties.GetDescription(root));
+        Assert.Null(SemanticProperties.GetDescription(level));
+        nav.Path = ["services"];
+        Assert.Null(SemanticProperties.GetDescription(root));
+        Assert.Equal("Tous les services", SemanticProperties.GetDescription(level));
+        level.Label = "すべてのサービス";
+        root.Label = "ホーム";
+        Assert.Equal("すべてのサービス", SemanticProperties.GetDescription(level));
+        Assert.Null(SemanticProperties.GetDescription(root));
+        nav.Path = [];
+        Assert.Equal("ホーム", SemanticProperties.GetDescription(root));
+        Assert.Null(SemanticProperties.GetDescription(level));
+        Assert.Null(nav.FocusTarget);
+    }
+
+    [Fact]
+    public void RenamingANestRowReevaluatesTheBoundPathWithoutMovingFocus()
+    {
+        var (nav, open, back, _, medicines) = Services();
+        var item = Assert.IsType<NestListItem>(open.Parent);
+        nav.Path = ["care"];
+        Assert.Empty(nav.ShownPath);
+        item.Value = "care";
+        Assert.Equal(["care"], nav.ShownPath);
+        Assert.True(Shown(medicines));
+        Assert.Null(nav.FocusTarget);
+        item.Value = "appointments";
+        Assert.Empty(nav.ShownPath);
+        Assert.Equal(["care"], nav.Path);
+        Assert.False(Shown(back));
+        open.SendClicked();
+        Assert.Equal(["appointments"], nav.Path);
+        Assert.Same(back, nav.FocusTarget);
+    }
+
+    [Fact]
     public void ANestShowsOneLevel_AndFocusFollowsThePress()
     {
         var (nav, open, back, urgent, medicines) = Services();

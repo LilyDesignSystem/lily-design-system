@@ -69,6 +69,17 @@ public class NestNav : VerticalStackLayout
         }
     }
 
+    // A bound label or row name can change while the element stays in the tree.
+    internal static void PartChanged(BindableObject part, object? oldValue, object? newValue)
+    {
+        for (var parent = ((Element)part).Parent; parent is not null; parent = parent.Parent)
+        {
+            if (parent is not NestNav nav) continue;
+            nav.Update();
+            break;
+        }
+    }
+
     private void Update()
     {
         var known = new HashSet<string>();
@@ -134,7 +145,8 @@ public class NestNav : VerticalStackLayout
 public class NestList : VerticalStackLayout
 {
     /// <summary>This level's name, in the app's language; optional for the top level.</summary>
-    public static readonly BindableProperty LabelProperty = BindableProperty.Create(nameof(Label), typeof(string), typeof(NestList));
+    public static readonly BindableProperty LabelProperty = BindableProperty.Create(
+        nameof(Label), typeof(string), typeof(NestList), null, propertyChanged: NestNav.PartChanged);
 
     /// <summary>Creates a level.</summary>
     public NestList() => StyleClass = ["nest-list"];
@@ -150,7 +162,8 @@ public class NestList : VerticalStackLayout
 public class NestListItem : VerticalStackLayout
 {
     /// <summary>The row's name in the path. Required for a row that opens a level.</summary>
-    public static readonly BindableProperty ValueProperty = BindableProperty.Create(nameof(Value), typeof(string), typeof(NestListItem));
+    public static readonly BindableProperty ValueProperty = BindableProperty.Create(
+        nameof(Value), typeof(string), typeof(NestListItem), null, propertyChanged: NestNav.PartChanged);
 
     /// <summary>Creates a row.</summary>
     public NestListItem() => StyleClass = ["nest-list-item"];
