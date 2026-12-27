@@ -5194,7 +5194,7 @@ only when two applications write the same code.
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
       `CheckListItem`'s checkbox bindable so the searchable checklist can use it (done in Svelte and React); an HTML recipe for the
       people picker.
-      Fixed 2026-12-27: in Vue, a caller's `aria-describedby`, `aria-invalid`, `aria-errormessage` and name stayed on the wrapper of eleven composite controls (Combobox, Autosuggest, Editable and eight more), as did React's Editable; they now go to the focusable control through `shared/composite-aria.ts`, as in Svelte and React. Solid followed the same day. Angular, Web Components and Blazor are still to do.
+      Fixed 2026-12-27: in Vue, a caller's `aria-describedby`, `aria-invalid`, `aria-errormessage` and name stayed on the wrapper of eleven composite controls (Combobox, Autosuggest, Editable and eight more), as did React's Editable; they now go to the focusable control through `shared/composite-aria.ts`, as in Svelte and React. Solid followed the same day. Blazor followed (`CompositeAria.cs`). Angular and Web Components, where the attributes stay on the host element, are still to do.
 - [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
       examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.

@@ -7,8 +7,9 @@
     ActionBar.razor.js, generated from shared/widget-keys.ts.
 *@
 
-<div @ref="Root" class="@($"cascader {CssClass}".Trim())" data-multiple="@(Multiple ? "true" : null)" @attributes="AdditionalAttributes">
-    <button class="cascader-trigger" type="button" role="combobox" aria-haspopup="tree" aria-expanded="@(Expanded ? "true" : "false")" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" disabled="@Disabled">@(Value ?? Placeholder)</button>
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div @ref="Root" class="@($"cascader {CssClass}".Trim())" data-multiple="@(Multiple ? "true" : null)" @attributes="aria.Wrapper">
+    <button class="cascader-trigger" type="button" role="combobox" aria-haspopup="tree" aria-expanded="@(Expanded ? "true" : "false")" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" disabled="@Disabled">@(Value ?? Placeholder)</button>
     <div class="cascader-panel" popover="manual" @ref="Panel">@ChildContent</div>
 </div>
 

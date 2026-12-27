@@ -17,10 +17,11 @@
         AdditionalAttributes — spread onto the wrapper <div>.
 *@
 
-<div class="@($"multi-select-with-extras {CssClass}".Trim())" @attributes="AdditionalAttributes">
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div class="@($"multi-select-with-extras {CssClass}".Trim())" @attributes="aria.Wrapper">
     @Before
     <select multiple
-            id="@InputId" name="@Name" form="@Form" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
+            id="@InputId" name="@Name" form="@Form" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage"
             size="@Size"
             required="@Required"
             disabled="@Disabled"

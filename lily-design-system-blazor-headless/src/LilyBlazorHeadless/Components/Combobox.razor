@@ -61,16 +61,15 @@
         - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 *@
 
-<div class="@($"combobox {CssClass}".Trim())" @attributes="AdditionalAttributes">
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy, DescribedBy, Invalid); }
+<div class="@($"combobox {CssClass}".Trim())" @attributes="aria.Wrapper">
     <input
         @ref="_input"
         form="@(string.IsNullOrEmpty(Form) ? null : Form)"
         type="text"
         role="combobox"
         id="@(string.IsNullOrEmpty(InputId) ? null : InputId)"
-        aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
-        aria-describedby="@(string.IsNullOrEmpty(DescribedBy) ? null : DescribedBy)"
-        aria-invalid="@(Invalid ? "true" : null)"
+        aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage"
         aria-expanded="@_expanded.ToString().ToLowerInvariant()"
         aria-controls="@ListboxId"
         aria-autocomplete="list"
@@ -82,7 +81,7 @@
     {
         <input type="hidden" name="@Name" value="@Selected" form="@(string.IsNullOrEmpty(Form) ? null : Form)" />
     }
-    <div role="listbox" id="@ListboxId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" popover="manual" @ref="_listbox">
+    <div role="listbox" id="@ListboxId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" popover="manual" @ref="_listbox">
         @ChildContent
     </div>
     @if (ResultsLabel is not null || NoResultsLabel is not null)
@@ -96,8 +95,8 @@
     /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
     [Parameter] public string? LabelledBy { get; set; }
     /// <summary>
-    /// Ids for aria-describedby on the inner input, such as a field's description and error; AdditionalAttributes go
-    /// to the wrapper and cannot reach the input (tasks.md P96-T17).
+    /// Ids for aria-describedby on the inner input, such as a field's description and error (tasks.md P96-T17). An
+    /// aria-describedby in AdditionalAttributes is read after them.
     /// </summary>
     [Parameter] public string? DescribedBy { get; set; }
     /// <summary>aria-invalid="true" on the inner input while an error is shown.</summary>

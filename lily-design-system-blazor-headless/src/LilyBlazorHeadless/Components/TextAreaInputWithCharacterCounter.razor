@@ -20,8 +20,9 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"text-area-input-with-character-counter {CssClass}".Trim())" @attributes="AdditionalAttributes">
-    <textarea id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" aria-describedby="@_counterId" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy, _counterId); }
+<div class="@($"text-area-input-with-character-counter {CssClass}".Trim())" @attributes="aria.Wrapper">
+    <textarea id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
     <span id="@_counterId"><span aria-hidden="true">@CounterText</span><span class="screen-reader-span" role="status"><DelayedContent Content="@StatusText" Version="@_version" /></span></span>
 </div>
 
