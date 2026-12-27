@@ -5786,6 +5786,8 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       list in the app entry names stylesheets only, which took every page's entry script from 118 KB to 66 KB gzipped; a
       framework component page's image has `fetchpriority="high"`; and the Lighthouse baselines are CI's own scores, with
       two more pages. Verify: `bin/check-lighthouse`, `tests/translated-page-weight.spec.ts`.
+      CI's first run with the new floors scored `/en-us/`, the first page measured, 71 where the run before gave 98 and
+      `/fr-fr/`, the same template, gave 100: a page under its floor is now measured twice more and the median counts.
 
 - [ ] **P99-T20 (P3) Load only the current language's header and footer strings on the docs site.**
       `src/lib/i18n.ts` holds every language and every page downloads it (41 KB gzipped, more than the theme). The locale

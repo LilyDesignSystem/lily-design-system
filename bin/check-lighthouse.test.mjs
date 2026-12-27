@@ -1,7 +1,7 @@
 // bin/check-lighthouse serves the build as GitHub Pages does, checked with a stand-in for Lighthouse.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -66,4 +66,67 @@ const get = (path, accept) =>
     });
     assert.equal(result.status, 0, result.stdout + result.stderr);
     assert.match(result.stdout, /7 pages: OK/);
+});
+
+// A project whose Lighthouse gives each page the next performance score in `scores`, repeating the last.
+function scripted(t, scores) {
+    const root = mkdtempSync(join(tmpdir(), "lily-lighthouse-test-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const write = (file, text) => {
+        mkdirSync(dirname(join(root, file)), { recursive: true });
+        writeFileSync(join(root, file), text, { mode: 0o755 });
+    };
+    mkdirSync(join(root, "bin"));
+    copyFileSync(new URL("check-lighthouse", import.meta.url), join(root, "bin/check-lighthouse"));
+    write("lilydesignsystem.github.io/build/index.html", "<p>hello</p>");
+    write(
+        "lighthouse",
+        `#!/usr/bin/env node
+const fs = require("node:fs");
+const page = new URL(process.argv[2]).pathname;
+const seen = ${JSON.stringify(join(root, "seen.json"))};
+const counts = fs.existsSync(seen) ? JSON.parse(fs.readFileSync(seen)) : {};
+const n = counts[page] ?? 0;
+counts[page] = n + 1;
+fs.writeFileSync(seen, JSON.stringify(counts));
+const scores = ${JSON.stringify(scores)};
+const score = page === "/en-us/" ? scores[Math.min(n, scores.length - 1)] / 100 : 1;
+const out = process.argv.find((a) => a.startsWith("--output-path=")).slice(14);
+fs.writeFileSync(out, JSON.stringify({ categories: { performance: { score } } }));
+`,
+    );
+    const pages = [
+        "/en-us/",
+        "/fr-fr/",
+        "/components/",
+        "/components/button/",
+        "/tutorials/",
+        "/react/components/button/",
+        "/ta-001/roadmap/",
+    ];
+    write(
+        "lilydesignsystem.github.io/lighthouse-baseline.json",
+        JSON.stringify(Object.fromEntries(pages.map((page) => [page, { performance: 98 }]))),
+    );
+    const result = spawnSync(process.execPath, ["bin/check-lighthouse"], {
+        cwd: root,
+        encoding: "utf8",
+        env: { ...process.env, LIGHTHOUSE: join(root, "lighthouse"), CHROME_PATH: "unused" },
+        timeout: 60_000,
+    });
+    return { ...result, seen: JSON.parse(readFileSync(join(root, "seen.json"), "utf8")) };
+}
+
+test("one low sample is measured again, and the median of three counts", (t) => {
+    const result = scripted(t, [71, 98, 99]);
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.match(result.stdout, /\/en-us\/ is under 88 .*measuring twice more/);
+    assert.equal(result.seen["/en-us/"], 3);
+    assert.equal(result.seen["/fr-fr/"], 1);
+});
+
+test("a page that stays low still fails", (t) => {
+    const result = scripted(t, [71, 99, 72]);
+    assert.equal(result.status, 1, result.stdout + result.stderr);
+    assert.match(result.stdout, /FAIL \/en-us\/: performance 72, below its baseline of 98 less 10/);
 });

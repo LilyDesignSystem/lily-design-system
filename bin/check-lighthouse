@@ -4,7 +4,8 @@
 // Serves the built site (lilydesignsystem.github.io/build, from the site's build), runs Lighthouse on PAGES with its default
 // mobile emulation, and compares each page's four category scores with lilydesignsystem.github.io/lighthouse-baseline.json.
 // Accessibility, best practices and SEO may not fall at all; performance, which varies from run to run, may fall by up to
-// PERF_SLACK points. --update records the scores measured now (say why in the commit). Lighthouse is the pinned version
+// PERF_SLACK points. A page below that is measured twice more and the median of the three counts: the first page on a cold
+// CI runner once scored 71 where the run before gave 98, and the same template scored 100 beside it. --update records the scores measured now (say why in the commit). Lighthouse is the pinned version
 // below, installed into a temporary directory when LIGHTHOUSE is not set; Chrome is CHROME_PATH, or Playwright's Chromium.
 // The server compresses text as GitHub Pages does (tasks.md P99-T7): uncompressed, /components/ scored 68 where the
 // published page scores in the nineties.
@@ -117,8 +118,8 @@ server.listen(0, "127.0.0.1", async () => {
     const { port } = server.address();
     const bin = lighthouseBin();
     const chrome = chromePath();
-    const scores = {};
-    for (const page of PAGES) {
+    const baseline = update ? {} : JSON.parse(fs.readFileSync(BASELINE, "utf-8"));
+    const measure = async (page) => {
         const out = path.join(os.tmpdir(), `lily-lighthouse-${process.pid}.json`);
         await run(
             bin,
@@ -137,14 +138,38 @@ server.listen(0, "127.0.0.1", async () => {
         );
         const report = JSON.parse(fs.readFileSync(out, "utf-8"));
         fs.rmSync(out);
-        scores[page] = Object.fromEntries(
+        const scores = Object.fromEntries(
             Object.entries(report.categories).map(([id, c]) => [id, Math.round(c.score * 100)]),
         );
+        const timings = [
+            "first-contentful-paint",
+            "largest-contentful-paint",
+            "total-blocking-time",
+        ]
+            .map((id) => report.audits?.[id])
+            .filter(Boolean)
+            .map((audit) => `${audit.title} ${audit.displayValue}`)
+            .join(", ");
         console.log(
-            `check-lighthouse: ${page} ${Object.entries(scores[page])
+            `check-lighthouse: ${page} ${Object.entries(scores)
                 .map(([k, v]) => `${k} ${v}`)
                 .join(", ")}`,
         );
+        return { scores, timings };
+    };
+    const scores = {};
+    for (const page of PAGES) {
+        const floor = baseline[page]?.performance - PERF_SLACK;
+        const runs = [await measure(page)];
+        // False without a baseline (the floor is NaN), which the comparison below reports.
+        if (runs[0].scores.performance < floor) {
+            console.log(
+                `check-lighthouse: ${page} is under ${floor} (${runs[0].timings}); measuring twice more`,
+            );
+            runs.push(await measure(page), await measure(page));
+            runs.sort((a, b) => a.scores.performance - b.scores.performance);
+        }
+        scores[page] = runs[Math.floor(runs.length / 2)].scores;
     }
     server.close();
 
@@ -153,7 +178,6 @@ server.listen(0, "127.0.0.1", async () => {
         console.log(`check-lighthouse: recorded ${PAGES.length} pages in lighthouse-baseline.json`);
         return;
     }
-    const baseline = JSON.parse(fs.readFileSync(BASELINE, "utf-8"));
     const failures = [];
     for (const page of PAGES) {
         const want = baseline[page];
