@@ -83,6 +83,12 @@ export default function Home(): JSX.Element {
                 <li>
                     <a href="/chat-interface">Chat interface</a>
                 </li>
+                <li>
+                    <a href="/popups-in-a-modal">Popups inside a modal</a>
+                </li>
+                <li>
+                    <a href="/sortable-priorities">Put a list in order</a>
+                </li>
             </ul>
             <h2>Navigation patterns</h2>
             <ul class="composed-pages">

@@ -23,6 +23,8 @@ import ElectionInformation from "./pages/ElectionInformation";
 import RailNavDemo from "./pages/RailNavDemo";
 import NestNavDemo from "./pages/NestNavDemo";
 import TreeNavDemo from "./pages/TreeNavDemo";
+import PopupsInAModal from "./pages/PopupsInAModal";
+import SortablePriorities from "./pages/SortablePriorities";
 import ChatInterface from "./pages/ChatInterface";
 
 // One router for the app (Solid Router 2.0): routes are config objects; links are plain <a> elements, which the router
@@ -51,6 +53,8 @@ export const Router = createRouter({
         { path: "/registration", component: Registration },
         { path: "/election-information", component: ElectionInformation },
         { path: "/chat-interface", component: ChatInterface },
+        { path: "/popups-in-a-modal", component: PopupsInAModal },
+        { path: "/sortable-priorities", component: SortablePriorities },
         // Navigation patterns (tasks.md P70-T2).
         { path: "/rail-nav", component: RailNavDemo },
         { path: "/nest-nav", component: NestNavDemo },

@@ -13,9 +13,13 @@ function focused(button: HTMLElement) {
 export function restoreMoveFocus(button: HTMLElement | null, previous?: Element | null): boolean {
     if (!button?.isConnected || button.closest(":disabled, [hidden], [inert]")) return false;
     const active = focused(button);
-    if (active === button) return true;
-    if (active && active !== button.ownerDocument.body && active !== previous) return false;
-    button.focus();
+    if (active !== button) {
+        if (active && active !== button.ownerDocument.body && active !== previous) return false;
+        button.focus();
+    }
+    // Firefox lays a moved row out late, and sends a key pressed before then to <body> although the button has focus
+    // again (tasks.md P77-T1). Reading a box lays it out now.
+    button.getClientRects();
     return focused(button) === button;
 }
 

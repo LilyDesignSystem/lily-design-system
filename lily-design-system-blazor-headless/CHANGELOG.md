@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `SortableListItem` lays the moved row out as soon as it restores focus, so Firefox does not send the next key to `<body>` (tasks.md P77-T1).
 - **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown; before, what was typed was left out (tasks.md P103-T8).
 
 ## 0.18.0 — 2026-12-27

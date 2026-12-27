@@ -26,6 +26,8 @@ const routes = [
     "/rail-nav",
     "/nest-nav",
     "/tree-nav",
+    "/popups-in-a-modal",
+    "/sortable-priorities",
 ];
 
 async function expectNoHorizontalOverflow(page: import("@playwright/test").Page, label: string) {

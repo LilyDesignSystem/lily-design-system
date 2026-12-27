@@ -3654,7 +3654,7 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       bare `:hover` (a planted one fails it). The SvelteKit app's `e2e/hover-touch.spec.ts` taps a button on a Pixel 7
       profile and finds its resting colour, and hovers it with a mouse and finds the hover colour; with the old themes the
       tap test fails.
-- [ ] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
+- [x] **P76-T4 Popups opened inside a modal.** A composed page per example app with a `dialog` and a `drawer` holding
       `select`, `combobox`, `dropdown-menu`, `popover`, `tooltip` and `date-time-picker`. Verify: a Playwright spec
       operates each by keyboard and pointer; the modal stays open and focus returns inside it.
       Progress 2026-12-13: `/popups-in-a-modal` in the SvelteKit app, with `e2e/popups-in-a-modal.spec.ts` (14 checks: select,
@@ -3693,6 +3693,8 @@ From [spec/lessons/human-kit-design](spec/lessons/human-kit-design/index.md), in
       closes on any Escape keydown fails them). The app now copies `combobox/combobox.js`.
       Alpine has it too, from the plugin's components (14 checks, 140 runs pass). Building it found the Alpine popover and
       menu Escape bug above; without that fix the menu checks fail every time.
+      Done 2026-12-27: the Solid app has the page and spec (its app now installs a release with `SortableList` and the
+      current Dialog). Chromium only, as in the Svelte and React apps: WebKit on macOS does not focus a clicked opener.
 - [x] **P76-T4a The first Escape closes a popup inside a modal, in every catalog.** React, Vue, Solid, Angular, Web
       Components, Blazor, Nunjucks, HTML and Alpine: the modal overlays' Escape keydown handlers close the modal even while
       a `popover="auto"` inside it is open. Port Svelte's `popupTakesEscape` check to each. Verify: a test per catalog
@@ -3771,6 +3773,10 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       24 fail without the script and 4 of 24 without the Space part.
       Left: Solid, which waits for the solid-headless 0.7.1 publish (its app installs 0.7.0 from npm, which has no
       SortableList).
+      Solid has it too (2026-12-27), and it found a library defect in Firefox: Solid moves a row with `moveBefore`, Firefox
+      lays it out late, and a key pressed before then went to `<body>` (19 of 20 runs). `shared/sortable-focus.ts` now reads
+      the button's box after restoring, in Svelte, React, Vue, Solid, Angular and Blazor; with it the Solid app passed 40 of 40. The spec fails in WebKit and Firefox with the restore removed. Left: publish the fix, then drop the Firefox
+      `test.fixme` in the Solid app's `e2e/sortable-priorities.spec.ts`, which installs solid-headless from npm.
 - [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.

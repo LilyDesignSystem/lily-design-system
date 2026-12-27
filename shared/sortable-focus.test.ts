@@ -29,6 +29,18 @@ test("restores a dropped button after a deferred render including an aria-disabl
     expect(document.activeElement).toBe(button);
 });
 
+test("lays a moved button out at once, whether or not it kept focus, so the next key reaches it", () => {
+    const { button, field } = row();
+    const laidOut = vi.spyOn(button, "getClientRects");
+    expect(restoreMoveFocus(button)).toBe(true);
+    button.blur();
+    expect(restoreMoveFocus(button)).toBe(true);
+    expect(laidOut).toHaveBeenCalledTimes(2);
+    field.focus();
+    expect(restoreMoveFocus(button)).toBe(false);
+    expect(laidOut).toHaveBeenCalledTimes(2);
+});
+
 test("a new activation supersedes queued checks even when both buttons lose focus", async () => {
     vi.useFakeTimers();
     const { button } = row();
