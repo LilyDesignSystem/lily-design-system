@@ -20,7 +20,7 @@ const { attach } = await import("../../src/LilyBlazorHeadless/Components/Expande
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 const regionHtml =
-    '<div role="region" aria-label="Details"><input aria-label="Name"><button>Done</button></div>';
+    '<div class="expander-content" role="region" aria-label="Details"><input aria-label="Name"><button>Done</button></div>';
 
 function setup(expanded) {
     document.body.innerHTML = `<button id="outside">Elsewhere</button><div class="expander"><button>Details</button>${expanded ? regionHtml : ""}</div>`;
@@ -36,7 +36,18 @@ test("removing the region with focus inside returns focus to the trigger", async
     const { root, trigger } = setup(true);
     const handle = attach(root, false);
     root.querySelector("input").focus();
-    root.querySelector('[role="region"]').remove();
+    root.querySelector(".expander-content").remove();
+    await tick();
+    assert.equal(document.activeElement, trigger);
+    handle.dispose();
+});
+
+test("with Region off the content has no role, and focus still returns to the trigger", async () => {
+    const { root, trigger } = setup(true);
+    root.querySelector(".expander-content").removeAttribute("role");
+    const handle = attach(root, false);
+    root.querySelector("input").focus();
+    root.querySelector(".expander-content").remove();
     await tick();
     assert.equal(document.activeElement, trigger);
     handle.dispose();
@@ -46,7 +57,7 @@ test("removing the region with focus elsewhere leaves it there", async () => {
     const { root, outside } = setup(true);
     const handle = attach(root, false);
     outside.focus();
-    root.querySelector('[role="region"]').remove();
+    root.querySelector(".expander-content").remove();
     await tick();
     assert.equal(document.activeElement, outside);
     handle.dispose();
@@ -57,7 +68,7 @@ test("focusOnOpen focuses the first control of a region that appears, never at a
     trigger.focus();
     const handle = attach(root, true);
     assert.equal(document.activeElement, trigger);
-    root.querySelector('[role="region"]').remove();
+    root.querySelector(".expander-content").remove();
     await tick();
     root.insertAdjacentHTML("beforeend", regionHtml);
     await tick();
