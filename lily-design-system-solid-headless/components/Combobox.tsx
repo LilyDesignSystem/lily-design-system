@@ -246,7 +246,16 @@ export default function Combobox(props: ComboboxProps) {
             {...restProps}
         >
             <input
-                ref={(el) => (inputRef.current = el)}
+                // Listening on the field itself, before the keys module does: that one opens the list, and a delegated onInput
+                // would come only after Solid had drawn the old value back over the keystroke (tasks.md P96-T77).
+                ref={(el) => {
+                    inputRef.current = el;
+                    el.addEventListener("input", () => {
+                        takeReset();
+                        if (selected() !== "") setSelected("");
+                        change(el.value);
+                    });
+                }}
                 type="text"
                 role="combobox"
                 form={p.form}
@@ -260,11 +269,6 @@ export default function Combobox(props: ComboboxProps) {
                 aria-autocomplete="list"
                 value={value()}
                 defaultValue={value()}
-                onInput={(e) => {
-                    takeReset();
-                    if (selected() !== "") setSelected("");
-                    change(e.currentTarget.value);
-                }}
             />
             {p.name ? (
                 <input

@@ -59,15 +59,39 @@ export default function MentionsInput({
     const rootRef = React.useRef<HTMLDivElement>(null);
     const latest = React.useRef({ onExpandedChange, onQuery, onSelect });
     latest.current = { onExpandedChange, onQuery, onSelect };
-    React.useLayoutEffect(
-        () =>
-            attachMentions(rootRef.current!, {
-                onOpen: (open) => latest.current.onExpandedChange?.(open),
-                onQuery: (query) => latest.current.onQuery?.(query),
-                onSelect: (mention) => latest.current.onSelect?.(mention),
-            }),
-        [],
-    );
+    // The keys module calls back from its own input listener, which runs before React's handlers. Applied there, React
+    // would draw with the old value, write it back into the field and lose the keystroke (tasks.md P96-T77). So during an
+    // input event the calls wait for onInput, which applies them with the new text; a timer does if it never comes.
+    const held = React.useRef<(() => void)[] | null>(null);
+    const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+    const release = () => {
+        clearTimeout(timer.current);
+        const calls = held.current;
+        held.current = null;
+        calls?.forEach((call) => call());
+    };
+    React.useLayoutEffect(() => {
+        const input = rootRef.current!.querySelector("input")!;
+        // Added before the keys module's listener, so it runs first.
+        const hold = () => {
+            held.current ??= [];
+            clearTimeout(timer.current);
+            timer.current = setTimeout(release, 0);
+        };
+        input.addEventListener("input", hold);
+        const later = (call: () => void) => (held.current ? held.current.push(call) : call());
+        const detach = attachMentions(rootRef.current!, {
+            onOpen: (open) => later(() => latest.current.onExpandedChange?.(open)),
+            onQuery: (query) => later(() => latest.current.onQuery?.(query)),
+            onSelect: (mention) => latest.current.onSelect?.(mention),
+        });
+        return () => {
+            detach();
+            input.removeEventListener("input", hold);
+            clearTimeout(timer.current);
+            held.current = null;
+        };
+    }, []);
 
     return (
         <div
@@ -90,7 +114,10 @@ export default function MentionsInput({
                 value={value}
                 placeholder={placeholder}
                 disabled={disabled}
-                onInput={onInput}
+                onInput={(event) => {
+                    onInput?.(event);
+                    release();
+                }}
                 onChange={value === undefined ? undefined : () => {}}
             />
             <div

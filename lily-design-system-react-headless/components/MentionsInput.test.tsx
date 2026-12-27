@@ -1,4 +1,6 @@
 import { render, screen } from "@testing-library/react";
+import * as React from "react";
+import { flushSync } from "react-dom";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 
@@ -174,5 +176,33 @@ describe("MentionsInput", () => {
 
         await user.type(screen.getByRole("combobox"), "a");
         expect(handleInput).toHaveBeenCalled();
+    });
+
+    // A real key press runs microtasks between listeners, so the framework can draw between the component's own listener and
+    // its handler, and write the old text back; jsdom never does. A listener between them forces that draw (tasks.md P96-T77).
+    test("keeps every keystroke when React draws before its own handler", async () => {
+        function Host() {
+            const [value, setValue] = React.useState("");
+            const [open, setOpen] = React.useState(false);
+            return (
+                <Subject
+                    label="C"
+                    value={value}
+                    expanded={open}
+                    onExpandedChange={setOpen}
+                    onInput={(e) => setValue(e.currentTarget.value)}
+                >
+                    <div role="option">Ada</div>
+                </Subject>
+            );
+        }
+        const { container } = render(<Host />);
+        container
+            .querySelector(".mentions-input")!
+            .addEventListener("input", () => flushSync(() => {}));
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+        await userEvent.type(input, "@ad");
+        expect(input.value).toBe("@ad");
+        expect(input.getAttribute("aria-expanded")).toBe("true");
     });
 });

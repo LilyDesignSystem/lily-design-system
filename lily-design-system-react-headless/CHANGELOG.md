@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `MentionsInput` with a controlled `expanded` lost keystrokes in Chromium and WebKit: typing `@ad` left `d` and the list never opened. Its `onExpandedChange` and `onQuery` calls during typing now come with `onInput` (tasks.md P96-T77).
+
 ## 0.18.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).

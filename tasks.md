@@ -5326,6 +5326,8 @@ only when two applications write the same code.
       SearchInput Escape in Vue, Solid, Angular and Web Components: done 2026-12-27 (`shared/search-escape.ts`; checked in
       a modal dialog in Playwright's three engines with the Web Components element). HTML, Nunjucks, Alpine and Blazor:
       done 2026-12-27, each with its own small script around the same module.
+      The Combobox race checked 2026-12-27 by typing in three engines: Solid lost the first keystroke (P96-T77, fixed);
+      Vue, Angular and Svelte did not. Still to check: the late Dialog `open` in Vue, Solid and Angular.
       Solid done 2026-12-27: seven components took a changed `open`, `expanded`, `checked` or `pressed` prop never, not
       late (`components/followed-prop.test.tsx`), and `Expander` closed from outside now returns focus.
       Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
@@ -5371,6 +5373,10 @@ only when two applications write the same code.
 - [ ] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
       `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
       render each component and compare with the Svelte catalog's classes.
+- [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
+      handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
+      WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom
+      cannot show it, so each new test flushes from a listener on the wrapper, which is the draw a real key press allows.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

@@ -264,4 +264,16 @@ describe("Combobox", () => {
             expect(screen.getByRole("combobox").id).toBe("medicine");
         });
     });
+
+    // A real key press runs microtasks between listeners, so the framework can draw between the component's own listener and
+    // its handler, and write the old text back; jsdom never does. A listener between them forces that draw (tasks.md P96-T77).
+    test("keeps the first keystroke when Solid draws before its own handler", () => {
+        const { container } = render(() => <Subject label="Fruit">Content</Subject>);
+        container.querySelector(".combobox")!.addEventListener("input", () => flush());
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+        fireEvent.input(input, { target: { value: "a" } });
+        flush();
+        expect(input.value).toBe("a");
+        expect(input.getAttribute("aria-expanded")).toBe("true");
+    });
 });

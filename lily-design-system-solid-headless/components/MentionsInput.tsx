@@ -133,6 +133,13 @@ export default function MentionsInput(props: MentionsInputProps) {
             {...restProps}
         >
             <input
+                // On the field itself, and before the keys module's listener: that one asks the consumer to open the list, and
+                // a delegated onInput would come only after Solid had drawn the old value back over the keystroke (P96-T77).
+                ref={(el) =>
+                    el.addEventListener("input", (event) =>
+                        p.onInput?.(event as InputEvent & { currentTarget: HTMLInputElement }),
+                    )
+                }
                 class="mentions-input-control"
                 type="text"
                 role="combobox"
@@ -147,7 +154,6 @@ export default function MentionsInput(props: MentionsInputProps) {
                 defaultValue={p.value}
                 placeholder={p.placeholder}
                 disabled={p.disabled}
-                onInput={p.onInput}
             />
             <div
                 class="mentions-input-suggestions"
