@@ -4844,11 +4844,12 @@ yet. Svelte first, then the other nine data-grid catalogs.
       kanban board, calendar and Gantt chart. Verify: the announcement of a select's edit holds its label, in each catalog.
       Done 2026-12-26 in the shared function and Blazor's `TypedFields`, where the undo and redo said the stored value too. A test in
       every board of all nine catalogs, each failing without the fix.
-- [ ] **P89-T1e The same in the other seven boards.** Blazor's three are done, 2026-12-26: the commit waits on the server for the
+- [x] **P89-T1e The same in the other seven boards.** Blazor's three are done, 2026-12-26: the commit waits on the server for the
       release, which the browser follows with the click before anything is drawn again (`FieldSaves` in `TypedFields.cs`; no script).
       By mouse in Chromium, Firefox and WebKit and by touch in Chromium and WebKit; a test for each way a press ends, each failing
-      without its part of the fix. Left: the HTML and Web Components kanban boards and Gantt charts need `shared/edit-press.ts`
-      wired in, and their Web Components patches (`bin/sync-web-components-helpers.patches/`) refreshed. The data grids are P89-T1f.
+      without its part of the fix. The HTML and Web
+      Components kanban boards and Gantt charts done 2026-12-27, by mouse (held 120 ms) in the three browsers and by touch in
+      Chromium and WebKit. The data grids are P89-T1f.
       Verify: a press held for 120 ms on the next field, with one being edited, opens its editor, in three browsers.
 - [x] **P89-T1f Leaving a cell editor in the data grids.** Done 2026-12-26 in the seven JavaScript grids that edit (Alpine's has no
       editor) and Web Components. Leaving an editor pulled the focus back to its cell, so what was typed next went nowhere; a click

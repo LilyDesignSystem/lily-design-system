@@ -73,6 +73,7 @@ import { isRtl, logicalKey } from "./direction.js";
 import { gridMove, pageStepFor } from "./grid-navigation.js";
 import { unavailableIn, unavailableKinds, type Unavailable } from "./unavailable.js";
 import { warnMissingProp } from "./dev-warning.js";
+import { createEditPress } from "./edit-press.js";
 import {
     EMPTY_HISTORY,
     handOverEdit,
@@ -390,6 +391,9 @@ export class GanttChart extends HTMLElement {
     #saveError: SaveAt | null = null;
     /** Set while a redraw replaces the content: Chromium sends a blur when the open editor goes, and it must not commit. */
     #replacing = false;
+    /** A press on another control leaves the editor; the edit is saved once its click has arrived (P89-T1c). */
+    #press = createEditPress();
+    #stopPress: (() => void) | null = null;
     /** The field being edited, if any: the draft is the editor's text, kept current by the editor's own events (no re-render per keystroke). */
     #editingField: {
         taskId: string;
@@ -730,6 +734,7 @@ export class GanttChart extends HTMLElement {
     // ---- Lifecycle ----
 
     connectedCallback(): void {
+        this.#stopPress = this.#press.watch(this);
         this.#render();
     }
 
@@ -774,6 +779,8 @@ export class GanttChart extends HTMLElement {
     }
 
     disconnectedCallback(): void {
+        this.#stopPress?.();
+        this.#stopPress = null;
         this.#arrowObserver?.disconnect();
         this.#arrowObserver = undefined;
         // Nothing owns process-level listeners here; the composed
@@ -1025,7 +1032,7 @@ export class GanttChart extends HTMLElement {
 
     /** Leaving an editor commits it. */
     #onEditorBlur(): void {
-        if (!this.#replacing) this.#commitFieldEdit();
+        if (!this.#replacing) this.#press.left(() => this.#commitFieldEdit());
     }
 
     #startFieldEdit(task: GanttTask, f: ResolvedField): void {
@@ -1272,7 +1279,10 @@ export class GanttChart extends HTMLElement {
             button.setAttribute("tabindex", "-1");
             button.setAttribute("aria-labelledby", `${nameId} ${valueId}`);
             button.textContent = text;
-            button.addEventListener("click", () => this.#startFieldEdit(task, f));
+            // The click can save another field first, so the task is read when it comes.
+            button.addEventListener("click", () =>
+                this.#startFieldEdit(this.#tasks.find((t) => t.id === task.id) ?? task, f),
+            );
             td.appendChild(button);
         } else {
             td.textContent = text;

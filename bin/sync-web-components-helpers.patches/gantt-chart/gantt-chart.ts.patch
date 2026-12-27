@@ -63,7 +63,7 @@
  import {
      copyToClipboard,
      downloadBlob,
-@@ -107,7 +100,9 @@
+@@ -108,7 +101,9 @@
      type ResolvedField,
  } from "./typed-fields.js";
 
@@ -74,7 +74,7 @@
 
  /**
   * A typed field a task carries (an owner, a status, an estimate), shown as a column between the task name and the timeline and
-@@ -133,7 +128,7 @@
+@@ -134,7 +129,7 @@
      start?: string;
      /** ISO date (`YYYY-MM-DD`), inclusive. Equal to `start` means a milestone. */
      end?: string;
@@ -83,7 +83,7 @@
      percentComplete?: number;
      /** Another task's id; builds the row hierarchy. */
      parentId?: string;
-@@ -157,18 +152,25 @@
+@@ -158,18 +153,25 @@
  export type GanttTimeUnit = "day" | "week" | "month";
 
  /**
@@ -113,7 +113,7 @@
      dateTimePickerLabels?: DateTimePickerLabels;
      saveLabel?: string;
      /** Visible text on a task with `critical: true` (e.g. "Critical path"), beside its label: the state is never colour-only, and the task label itself (also used in "depends on" text) stays unchanged. */
-@@ -244,32 +246,35 @@
+@@ -245,32 +247,35 @@
      undoSkipped?: (taskLabel: string, fieldHeader: string) => string;
  };
 
@@ -160,7 +160,7 @@
      labels?: GanttLabels;
      fields?: GanttField[];
      locale?: string;
-@@ -284,13 +289,9 @@
+@@ -285,13 +290,9 @@
 
  // ---------------------------------------------------------------------
  // The chart's layout rules (civil dates, columns, hierarchy, search, column flags, zoom, moves, windowing) are in
@@ -175,7 +175,7 @@
  export type GanttColumn = LayoutColumn;
  export type GanttFlatRow = LayoutRow<GanttTask>;
 
-@@ -310,7 +311,45 @@
+@@ -311,7 +312,45 @@
      return `gantt-chart-${uid}`;
  }
 
@@ -222,7 +222,7 @@
 
  /** A field, and what it says when its save failed with no editor open (an undo). */
  type SaveAt = { taskId: string; fieldId: string; error?: string };
-@@ -323,8 +362,8 @@
+@@ -324,8 +363,8 @@
          return [
              "label",
              "caption",
@@ -232,7 +232,7 @@
              "class",
              "readonly",
              "selected-task-id",
-@@ -333,48 +372,28 @@
+@@ -334,48 +373,28 @@
          ];
      }
 
@@ -288,7 +288,7 @@
      #draggingTaskId: string | null = null;
 
      #fields: GanttField[] | undefined;
-@@ -409,9 +428,19 @@
+@@ -413,9 +432,19 @@
      #scrollTop = 0;
      #scrollEl: HTMLDivElement | null = null;
      #windowSig = "";
@@ -308,7 +308,7 @@
      // ---- Property accessors ----
 
      get label(): string {
-@@ -429,12 +458,12 @@
+@@ -433,12 +462,12 @@
          else this.removeAttribute("caption");
      }
 
@@ -326,7 +326,7 @@
      }
 
      /** The selected task's id (attribute `selected-task-id`). A click on a task's row or the `s` key on it selects (again deselects); `aria-selected`, `data-selected`. */
-@@ -463,7 +492,7 @@
+@@ -467,7 +496,7 @@
          this.#render();
      }
 
@@ -335,7 +335,7 @@
      get onCollapsedTaskIdsChange(): ((collapsedTaskIds: string[]) => void) | undefined {
          return this.#onCollapsedTaskIdsChange;
      }
-@@ -480,15 +509,51 @@
+@@ -484,15 +513,51 @@
          this.#render();
      }
 
@@ -393,7 +393,7 @@
      get markers(): GanttMarker[] {
          return [...this.#markers];
      }
-@@ -497,7 +562,6 @@
+@@ -501,7 +566,6 @@
          this.#render();
      }
 
@@ -401,7 +401,7 @@
      get isNonWorking(): ((isoDate: string) => boolean) | undefined {
          return this.#isNonWorking;
      }
-@@ -506,7 +570,6 @@
+@@ -510,7 +574,6 @@
          this.#render();
      }
 
@@ -409,7 +409,7 @@
      get weekends(): number[] | undefined {
          return this.#weekends;
      }
-@@ -566,7 +629,6 @@
+@@ -570,7 +633,6 @@
          this.#onCopy = fn;
      }
 
@@ -417,7 +417,7 @@
      get dependencyArrows(): boolean {
          return this.hasAttribute("dependency-arrows");
      }
-@@ -575,7 +637,6 @@
+@@ -579,7 +641,6 @@
          else this.removeAttribute("dependency-arrows");
      }
 
@@ -425,7 +425,7 @@
      get readonly(): boolean {
          return this.hasAttribute("readonly");
      }
-@@ -584,43 +645,6 @@
+@@ -588,43 +649,6 @@
          else this.removeAttribute("readonly");
      }
 
@@ -469,7 +469,7 @@
      /** Typed fields: a column per field between the task name and the timeline, read from `task.values`. Editable types edit in place (click the value, or F2 on the task's row for the first editable field; Tab moves to the next) when `onFieldEdit` is set or `editableFields` is on. */
      get fields(): GanttField[] | undefined {
          return this.#fields ? [...this.#fields] : undefined;
-@@ -697,20 +721,16 @@
+@@ -701,20 +725,16 @@
          return { ...this.#labels };
      }
      set labels(v: GanttLabels | undefined) {
@@ -495,7 +495,7 @@
          svg.setAttribute("class", "gantt-chart-collapse-icon");
          svg.setAttribute("viewBox", "0 0 16 16");
          svg.setAttribute("width", "0.85rem");
-@@ -721,68 +741,56 @@
+@@ -725,71 +745,59 @@
          svg.setAttribute("stroke-width", "1.8");
          svg.setAttribute("stroke-linecap", "round");
          svg.setAttribute("stroke-linejoin", "round");
@@ -509,10 +509,13 @@
 -    // ---- Lifecycle ----
 -
      connectedCallback(): void {
+         this.#stopPress = this.#press.watch(this);
          this.#render();
      }
 
 +    disconnectedCallback(): void {
++        this.#stopPress?.();
++        this.#stopPress = null;
 +        this.#arrowObserver?.disconnect();
 +        this.#arrowObserver = undefined;
 +        this.#observedTable = null;
@@ -582,6 +585,8 @@
 -    }
 -
 -    disconnectedCallback(): void {
+-        this.#stopPress?.();
+-        this.#stopPress = null;
 -        this.#arrowObserver?.disconnect();
 -        this.#arrowObserver = undefined;
 -        // Nothing owns process-level listeners here; the composed
@@ -595,7 +600,7 @@
          return generateColumns(this.#range, this.timeUnit);
      }
 
-@@ -807,7 +815,7 @@
+@@ -814,7 +822,7 @@
          return orderTasks(this.#tasks, this.#compare);
      }
 
@@ -604,7 +609,7 @@
          // Matches plus their ancestors, so a match is never shown without its context; searching ignores collapse.
          const matched = this.#matchedIds();
          const shown = matched ? withAncestors(matched, this.#taskById()) : null;
-@@ -1284,7 +1292,7 @@
+@@ -1294,7 +1302,7 @@
      #exportTasks(): GanttTask[] {
          return (
              this.#exportScope === "visible"
@@ -613,7 +618,7 @@
                  : flattenTasks(this.#orderedTasks(), new Set<string>())
          ).map((r) => r.task);
      }
-@@ -1402,7 +1410,7 @@
+@@ -1412,7 +1420,7 @@
          const v = this.#virtualize;
          if (!v || !this.#scrollEl) return;
          this.#scrollTop = this.#scrollEl.scrollTop;
@@ -622,7 +627,7 @@
          if (this.#windowIndices(rowCount).join(",") === this.#windowSig) return;
          // The rebuild replaces the cells: keep focus on the cursor's cell if it was there.
          const hadFocus =
-@@ -1413,7 +1421,9 @@
+@@ -1423,7 +1431,9 @@
          if (hadFocus) this.#focusActiveCell();
      }
 
@@ -633,7 +638,7 @@
 
      #reportCollapsed(): void {
          const ids = [...this.#collapsed];
-@@ -1436,59 +1446,53 @@
+@@ -1446,59 +1456,53 @@
          this.#collapsed = new Set(value ? this.#parentIds() : []);
          this.#reportCollapsed();
          this.#render();
@@ -717,7 +722,7 @@
          td.addEventListener("keydown", (event) => {
              // Escape cancels, unless a date picker's own dialog used it to close itself.
              if (event.key === "Escape" && !event.defaultPrevented) {
-@@ -1497,20 +1501,30 @@
+@@ -1507,20 +1511,30 @@
              }
          });
 
@@ -754,7 +759,7 @@
          td.appendChild(endPicker);
 
          this.#editPercentEl = null;
-@@ -1537,11 +1551,9 @@
+@@ -1547,11 +1561,9 @@
          saveButton.addEventListener("click", () => this.#saveEdit(task));
          td.appendChild(saveButton);
          // Save is disabled while either date is empty.
@@ -768,7 +773,7 @@
 
          const cancelButton = document.createElement("button");
          cancelButton.type = "button";
-@@ -1549,56 +1561,53 @@
+@@ -1559,56 +1571,53 @@
          cancelButton.textContent = this.#labels.cancelLabel ?? "";
          cancelButton.addEventListener("click", () => this.#cancelEdit());
          td.appendChild(cancelButton);
@@ -841,7 +846,7 @@
 
      #onHandleDragStart(task: GanttTask, edge: "start" | "end", event: DragEvent): void {
          event.stopPropagation();
-@@ -1630,15 +1639,15 @@
+@@ -1640,15 +1649,15 @@
      // ---- Keyboard shift / resize (Alt+Arrow) ----
 
      #shiftTask(task: GanttTask, delta: 1 | -1, endOnly: boolean): void {
@@ -861,7 +866,7 @@
          event.preventDefault();
          if (this.readonly) return;
          const taskId = this.#draggingTaskId ?? event.dataTransfer?.getData("text/plain");
-@@ -1649,52 +1658,65 @@
+@@ -1659,52 +1668,65 @@
          // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
          const next = task ? droppedRange(task, column, edge) : null;
          if (next) this.#applyChange(task!, next.start, next.end);
@@ -958,7 +963,7 @@
          // The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes forward.
          const key = logicalKey(event.key, isRtl(cell));
          const historyAction =
-@@ -1719,7 +1741,12 @@
+@@ -1729,7 +1751,12 @@
          if (event.altKey && (key === "ArrowLeft" || key === "ArrowRight")) {
              // Alt+Arrow shifts the task one column; Alt+Shift+Arrow moves only its end.
              const row = rows[this.#focusedRow];
@@ -972,7 +977,7 @@
                  event.preventDefault();
                  this.#shiftTask(row.task, key === "ArrowLeft" ? -1 : 1, event.shiftKey);
                  return;
-@@ -1727,7 +1754,7 @@
+@@ -1737,7 +1764,7 @@
          }
          // Type-ahead: letters typed in quick succession move to the next task whose label starts with them. A lone "s" stays the
          // select shortcut; it joins a prefix already in progress ("ds" for "Design Sprint").
@@ -981,7 +986,7 @@
              const now = Date.now();
              const continuing = this.#typeahead.prefix !== "" && now - this.#typeahead.at <= 700;
              if (continuing || (event.key !== "s" && event.key !== "S")) {
-@@ -1740,7 +1767,7 @@
+@@ -1750,7 +1777,7 @@
                  if (hit !== -1) {
                      this.#typeahead = state;
                      event.preventDefault();
@@ -990,7 +995,7 @@
                      return;
                  }
              }
-@@ -1758,7 +1785,7 @@
+@@ -1768,7 +1795,7 @@
          );
          if (move) {
              event.preventDefault();
@@ -999,7 +1004,7 @@
              return;
          }
          switch (key) {
-@@ -1766,7 +1793,7 @@
+@@ -1776,7 +1803,7 @@
              case "S": {
                  if (event.ctrlKey || event.metaKey || event.altKey) break;
                  const row = rows[this.#focusedRow];
@@ -1008,7 +1013,7 @@
                      event.preventDefault();
                      this.#selectTask(row.task.id);
                  }
-@@ -1782,9 +1809,11 @@
+@@ -1792,9 +1819,11 @@
              default:
                  break;
          }
@@ -1022,7 +1027,7 @@
 
      /**
       * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
-@@ -1816,7 +1845,15 @@
+@@ -1826,7 +1855,15 @@
      #render(): void {
          if (!this.isConnected) return;
 
@@ -1039,7 +1044,7 @@
          this.#cellEls = new Map();
          this.#rowEls = new Map();
 
-@@ -1824,6 +1861,7 @@
+@@ -1834,6 +1871,7 @@
          const root = document.createElement("div");
          root.className = `gantt-chart ${extraClass}`.trim();
          if (this.readonly) root.setAttribute("data-readonly", "");
@@ -1047,7 +1052,7 @@
 
          if (this.#labels.search) {
              const input = document.createElement("input");
-@@ -1946,8 +1984,10 @@
+@@ -1956,8 +1994,10 @@
              root.appendChild(group);
          }
 
@@ -1060,7 +1065,7 @@
          table.addEventListener("click", (event) => {
              const t = event.target as HTMLElement;
              if (
-@@ -1957,45 +1997,31 @@
+@@ -1967,45 +2007,31 @@
              const id = t.closest<HTMLElement>("[data-task-id]")?.dataset.taskId;
              if (id) this.#selectTask(id);
          });
@@ -1114,7 +1119,7 @@
          const columnMarkers = markersByColumn(columns, this.#markers);
          const columnNonWorking = nonWorkingColumns(columns, this.#isNonWorking);
          const columnWeekend = weekendColumns(columns, this.#weekends);
-@@ -2004,10 +2030,9 @@
+@@ -2014,10 +2040,9 @@
              unavailableIn(this.#unavailable, column.start, column.end),
          );
          columns.forEach((column, columnIndex) => {
@@ -1127,7 +1132,7 @@
              th.setAttribute("scope", "col");
              if (isToday) th.setAttribute("data-today", "");
              if (columnNonWorking[columnIndex]) th.setAttribute("data-non-working", "");
-@@ -2027,7 +2052,8 @@
+@@ -2037,7 +2062,8 @@
                  th.setAttribute("data-marker", markers.map((m) => m.kind ?? "marker").join(" "));
              th.appendChild(
                  document.createTextNode(
@@ -1137,7 +1142,7 @@
                  ),
              );
              for (const marker of markers) {
-@@ -2049,10 +2075,7 @@
+@@ -2059,10 +2085,7 @@
          thead.appendChild(headRow);
          table.appendChild(thead);
 
@@ -1148,7 +1153,7 @@
          const ranges = effectiveRanges(this.#tasks);
          if (this.#virtualize) table.setAttribute("aria-rowcount", String(rows.length + 1));
          const windowIdx = this.#windowIndices(rows.length);
-@@ -2074,106 +2097,101 @@
+@@ -2084,106 +2107,101 @@
              if (this.#virtualize && rowIndex - previousIdx > 1) spacer(rowIndex - previousIdx - 1);
              previousIdx = rowIndex;
              const row = rows[rowIndex];
@@ -1291,7 +1296,7 @@
                  tr.appendChild(fieldTd);
              }
 
-@@ -2182,20 +2200,17 @@
+@@ -2192,20 +2210,17 @@
                      !!start && !!end && rangesOverlap(column.start, column.end, start, end);
                  const isMilestone = inRange && start === end;
                  const isToday =
@@ -1317,7 +1322,7 @@
                  if (inRange) td.setAttribute("data-in-range", "");
                  if (isMilestone) td.setAttribute("data-milestone", "");
                  if (isToday) td.setAttribute("data-today", "");
-@@ -2212,40 +2227,40 @@
+@@ -2222,40 +2237,40 @@
                          unavailableKinds(columnUnavailable[colIndex].items) ?? "",
                      );
                  if (columnMarkers[colIndex].length) td.setAttribute("data-marker", "");
@@ -1374,7 +1379,7 @@
                          );
                          bar.appendChild(startHandle);
                      }
-@@ -2261,8 +2276,8 @@
+@@ -2271,8 +2286,8 @@
                      endHandle.className = "gantt-chart-bar-handle gantt-chart-bar-handle-end";
                      endHandle.setAttribute("draggable", "true");
                      endHandle.setAttribute("aria-hidden", "true");
@@ -1385,7 +1390,7 @@
                      );
                      td.appendChild(endHandle);
                  }
-@@ -2272,11 +2287,10 @@
+@@ -2282,11 +2297,10 @@
              });
 
              tbody.appendChild(tr);
@@ -1398,7 +1403,7 @@
          table.appendChild(tbody);
          // The scroll area is structural: a virtualized chart renders only the rows in view inside it.
          const scroll = document.createElement("div");
-@@ -2300,7 +2314,8 @@
+@@ -2310,7 +2324,8 @@
          this.#replacing = true;
          this.replaceChildren(root);
          this.#replacing = false;

@@ -36,7 +36,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-data-grid	65434	237828
 @lilydesignsystem/html-date-time-picker	33974	127264
 @lilydesignsystem/html-filter	21779	78893
-@lilydesignsystem/html-gantt-chart	51104	183493
+@lilydesignsystem/html-gantt-chart	56340	201658
 @lilydesignsystem/html-headless	465262	1889013
 @lilydesignsystem/html-headless-identifiers	28207	170264
 @lilydesignsystem/html-kanban-board	54683	204178
@@ -182,7 +182,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-data-grid	65197	236104
 @lilydesignsystem/web-components-date-time-picker	34848	130138
 @lilydesignsystem/web-components-filter	21809	79038
-@lilydesignsystem/web-components-gantt-chart	50562	182611
+@lilydesignsystem/web-components-gantt-chart	55824	200776
 @lilydesignsystem/web-components-headless	165559	997944
 @lilydesignsystem/web-components-headless-identifiers	33285	303525
 @lilydesignsystem/web-components-kanban-board	54230	206223

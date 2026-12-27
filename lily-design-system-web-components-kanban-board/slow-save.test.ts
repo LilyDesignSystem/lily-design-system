@@ -105,6 +105,10 @@ function type(value: string) {
 }
 const undo = () => key(document.querySelector("[data-card-id]")!, "z", { ctrlKey: true });
 
+/** One part of a mouse press, as the browser sends it. */
+const mouse = (target: Element, type: string) =>
+    target.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }));
+
 describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
     test("the field is busy and its editor open until the save settles", async () => {
         const { asked, settle, heard, arrived } = mount();
@@ -332,5 +336,48 @@ describe("KanbanBoard — a save that can fail (tasks.md P89-T1b)", () => {
         answers[2].reject();
         await flush();
         expect(warn).not.toHaveBeenCalled(); // nobody was there to be told
+    });
+
+    test("a press on another field keeps this one open until its click has arrived (P89-T1c)", () => {
+        const { asked } = mount();
+        button("points").click();
+        const other = button("owner");
+        mouse(other, "mousedown");
+        editor()!.blur();
+        expect(field("points").contains(editor())).toBe(true); // nothing has moved under the pointer
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        expect(field("owner").contains(editor())).toBe(true);
+        expect(asked).toHaveLength(0);
+    });
+
+    test("the click that ends a press opens the next field with what the save left (P89-T1e)", () => {
+        const { asked } = mount({ owner: "b" });
+        button("points").click();
+        put(editor()!, "8");
+        const other = button("owner");
+        mouse(other, "mousedown");
+        editor()!.blur();
+        expect(asked).toHaveLength(0);
+        mouse(other, "mouseup");
+        mouse(other, "click");
+        expect(asked).toHaveLength(1);
+        expect(editor()!.value).toBe("b");
+    });
+
+    test("a press on the card keeps the title open until the press is over (P89-T1c)", async () => {
+        const { view } = mount();
+        view.onTitleEdit = vi.fn();
+        const card = document.querySelector<HTMLElement>("[data-card-id]")!;
+        card.querySelector(".kanban-board-card-title")!.dispatchEvent(
+            new MouseEvent("dblclick", { bubbles: true }),
+        );
+        const title = () => document.querySelector<HTMLInputElement>(".kanban-board-title-editor");
+        expect(document.activeElement).toBe(title());
+        mouse(document.querySelector("[data-card-id]")!, "mousedown");
+        title()!.blur();
+        expect(title()).not.toBeNull();
+        mouse(document.querySelector("[data-card-id]")!, "mouseup");
+        await vi.waitFor(() => expect(title()).toBeNull());
     });
 });
