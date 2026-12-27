@@ -4,6 +4,7 @@ allowBuilds:
   esbuild: true
   geckodriver: true
 minimumReleaseAgeExclude:
+  - chromedriver@159.0.4
   - vite@8.4.6
 
 # mocha (via @wdio/mocha-framework) pins serialize-javascript@6.0.2,

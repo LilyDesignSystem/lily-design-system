@@ -7,3 +7,5 @@ allowBuilds:
 # to one patched version is safe.
 overrides:
   esbuild: "0.28.2"
+minimumReleaseAgeExclude:
+  - nunjucks@3.2.5
