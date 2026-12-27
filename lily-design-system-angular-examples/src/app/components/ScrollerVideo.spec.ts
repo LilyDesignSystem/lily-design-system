@@ -58,13 +58,14 @@ describe("ScrollerVideo", () => {
     });
 
     test("a muted background video, described, behind the steps", async () => {
-        const fixture = make();
+        const fixture = make({ preload: "none", roleDescription: "vidéo" });
         await fixture.whenStable();
         const root = fixture.nativeElement;
         const background = root.querySelector(".scroller-video-background");
         expect(background.getAttribute("role")).toBe("img");
         expect(background.getAttribute("aria-label")).toBe("A river");
-        expect(background.getAttribute("aria-roledescription")).toBe("scrollable video");
+        expect(background.getAttribute("aria-roledescription")).toBe("vidéo");
+        expect(background.querySelector("video").getAttribute("preload")).toBe("none");
         const video = root.querySelector("video.scroller-video-element");
         expect(video.muted).toBe(true);
         expect(video.hasAttribute("playsinline")).toBe(true);

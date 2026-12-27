@@ -8,7 +8,7 @@
 //   bin/check-registry-versions --days <n>    another number of days (0: fail for every missing version)
 //
 // Needs the full git history (a version's age is its commit's) and the network. A registry that does not answer is a failure,
-// not "missing". Packages in bin/check-package-metadata.changelog-allow.json are held on purpose and are only listed.
+// not "missing". Packages in bin/release-holds.json are held on purpose and are only listed.
 // bin/release --plan gives the order to publish in. bin/check-registry-versions.test checks this with stand-in answers.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -17,6 +17,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const git = (...args) => execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 }).trim();
+
+export function releaseHolds() {
+    return new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(top, "bin/release-holds.json"), "utf8"))));
+}
 
 /** Every published package of the repository: its manifest, id, version, and the text that sets the version. */
 export function packages() {
@@ -80,9 +84,7 @@ async function main() {
     const missing = await report(list, {
         days,
         now: Date.now(),
-        held: new Set(
-            Object.keys(JSON.parse(fs.readFileSync(path.join(top, "bin/check-package-metadata.changelog-allow.json"), "utf8"))),
-        ),
+        held: releaseHolds(),
         versionsOf: (item) => published(item),
         setAt: ({ file, set }) => Number(git("log", "-1", "--format=%ct", `-S${set}`, "--", file)) * 1000,
     });

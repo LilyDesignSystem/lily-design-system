@@ -1,0 +1,29 @@
+#!/bin/sh
+# Resolve workflow inputs before login. Both jobs use the publishers' own inventories.
+set -eu
+root="$(cd "$(dirname "$0")" && pwd)"
+target=${TARGET_INPUT:-both}
+only=${ONLY_INPUT:-}
+tag=${TAG_INPUT:-}
+fail() { echo "$*" >&2; exit 2; }
+case "$target" in both|headless|helpers) ;; *) fail "Unknown target" ;; esac
+case "$tag" in latest|*[!a-z0-9-]*|[!a-z]*) fail "Invalid npm dist-tag" ;; esac
+nuget=""
+if [ "${NUGET_INPUT:-}" = true ]; then nuget=--nuget-only; fi
+if [ -n "$only" ]; then
+  case "$only" in *[!a-z0-9-]*) fail "Invalid package directory" ;; esac
+  owner=""
+  for publisher in headless helpers; do
+    if "$root/publish-$publisher" --validate-only --only "$only" $nuget 2>/dev/null; then
+      [ -z "$owner" ] || fail "Ambiguous package: $only"
+      owner="$publisher"
+    else
+      status=$?
+      [ "$status" = 2 ] || exit "$status"
+    fi
+  done
+  [ -n "$owner" ] || fail "No package matches $only $nuget"
+  [ "$target" = both ] || [ "$target" = "$owner" ] || fail "$only belongs to $owner"
+  target="$owner"
+fi
+printf 'target=%s\nnuget_only=%s\nonly=%s\ntag=%s\n' "$target" "$nuget" "${only:+--only $only}" "${tag:+--tag $tag}"

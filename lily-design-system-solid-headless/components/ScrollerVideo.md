@@ -2,7 +2,7 @@
 
 A scrollytelling component where the user's scroll position drives the playback time of a muted `<video>`. As the user scrolls down through the scroller, currentTime advances proportionally; scrolling back up reverses it. Foreground children scroll over the sticky video the same way Scroller works.
 
-Why muted: scroll-driven scrubbing produces erratic timing that conflicts with the user expectation of audio. The `<video>` is also preload=auto so frames are seekable as soon as the user reaches the scroller; consumers who care about bandwidth can override via restProps.
+Why muted: scroll-driven scrubbing produces erratic timing that conflicts with the user expectation of audio. The `<video>` is also preload=auto so frames are seekable as soon as the user reaches the scroller; consumers who care about bandwidth can set `preload="none"`.
 
 ## Props
 
@@ -19,4 +19,4 @@ Why muted: scroll-driven scrubbing produces erratic timing that conflicts with t
 ## Accessibility
 
 - aria-label on the wrapper
-- role="img" + aria-roledescription="scrollable video" + alt on the video
+- role="img" + aria-roledescription + alt on the video

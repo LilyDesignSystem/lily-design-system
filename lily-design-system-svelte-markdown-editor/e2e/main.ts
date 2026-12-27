@@ -1,7 +1,7 @@
 import { mount } from "svelte";
 import MarkdownEditor from "../MarkdownEditor.svelte";
 
-const labels = {
+const messages = {
     heading: "Heading",
     bold: "Bold",
     italic: "Italic",
@@ -18,7 +18,7 @@ mount(MarkdownEditor, {
     props: {
         label: "Message",
         toolbarLabel: "Formatting",
-        labels,
+        messages,
         value: "hello world",
         name: "body",
     },

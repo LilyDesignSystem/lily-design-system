@@ -18,7 +18,7 @@
 //     triggers.
 //
 // The video is always muted (scroll-driven, not time-driven) and marked
-// playsinline/preload=auto, matching the canonical contract.
+// playsinline. The preload attribute defaults to auto. role-description describes the image in the page language.
 //
 // References:
 //   - components/scroller-video/index.md (canonical contract)
@@ -37,7 +37,7 @@ export class ScrollerVideo extends HTMLElement {
 
     // A change to label, offset, alt, src or class is shown (tasks.md P50-T28): a new offset tracks the steps again, a new src loads the new video.
     static get observedAttributes(): string[] {
-        return ["label", "offset", "alt", "src", "class"];
+        return ["label", "offset", "alt", "src", "class", "preload", "role-description"];
     }
 
     attributeChangedCallback(name: string): void {
@@ -62,6 +62,17 @@ export class ScrollerVideo extends HTMLElement {
             const alt = this.getAttribute("alt");
             if (alt !== null) background?.setAttribute("aria-label", alt);
             else background?.removeAttribute("aria-label");
+            return;
+        }
+        if (name === "preload") {
+            this.#video?.setAttribute("preload", this.getAttribute("preload") ?? "auto");
+            return;
+        }
+        if (name === "role-description") {
+            const background = this.querySelector(":scope > .scroller-video-background");
+            const description = this.getAttribute(name);
+            if (description) background?.setAttribute("aria-roledescription", description);
+            else background?.removeAttribute("aria-roledescription");
             return;
         }
         if (name === "src") {
@@ -91,16 +102,17 @@ export class ScrollerVideo extends HTMLElement {
         const background = document.createElement("div");
         background.className = "scroller-video-background";
         background.setAttribute("role", "img");
-        background.setAttribute("aria-roledescription", "scrollable video");
+        const description = this.getAttribute("role-description");
+        if (description) background.setAttribute("aria-roledescription", description);
         const alt = this.getAttribute("alt");
         if (alt !== null) background.setAttribute("aria-label", alt);
 
         const video = document.createElement("video");
         video.className = "scroller-video-element";
-        video.src = this.getAttribute("src") ?? "";
         video.muted = true;
         video.playsInline = true;
-        video.preload = "auto";
+        video.setAttribute("preload", this.getAttribute("preload") ?? "auto");
+        video.src = this.getAttribute("src") ?? "";
         background.appendChild(video);
         this.#video = video;
 

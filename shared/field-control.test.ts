@@ -172,3 +172,21 @@ test("a markup field whose label names no control links nothing", () => {
     expect(document.getElementById("f")!.hasAttribute("aria-describedby")).toBe(false);
     stop();
 });
+
+test("a hidden group removes its messages until it is revealed again", async () => {
+    const root = mount(`<label for="f">Name</label><input id="f" aria-describedby="counter">
+        <div hidden><section><p class="hint" id="hint">Hint</p>
+        <p class="error-message" id="error">Enter a name</p></section></div>`);
+    const input = root.querySelector("input")!;
+    const group = root.querySelector("[hidden]") as HTMLElement;
+    const stop = linkFieldMarkup(root);
+    for (const hidden of [true, false, true]) {
+        group.hidden = hidden;
+        await tick();
+        expect(input.getAttribute("aria-describedby")).toBe(
+            hidden ? "counter" : "hint error counter",
+        );
+        expect(input.getAttribute("aria-invalid")).toBe(hidden ? null : "true");
+    }
+    stop();
+});

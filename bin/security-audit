@@ -8,10 +8,9 @@
 //         (package.json without "private": true) also `pnpm audit --prod --json`, the dependencies a user installs.
 //   NuGet every published .csproj (one with a PackageId): `dotnet list package --vulnerable --include-transitive`.
 //
-// Only the advisories users can reach fail it: a high or critical advisory in a published package's production
-// dependencies, or any vulnerable NuGet package in a published project. A development dependency (a test runner, a
-// Storybook plugin) is reported, not failed: it never ships. Results are printed, and also written to
-// $GITHUB_STEP_SUMMARY in GitHub Actions; nothing is committed, since advisories change from week to week.
+// An incomplete scan always fails. A high or critical production npm advisory or any NuGet
+// vulnerability also fails the job. Development advisories appear in the report. GitHub
+// Actions receives the same report through $GITHUB_STEP_SUMMARY.
 //
 // Usage:
 //   bin/security-audit                    audit everything (about ten minutes)
@@ -23,7 +22,7 @@
 import { execFileSync, spawn } from "node:child_process";
 import { availableParallelism } from "node:os";
 import { appendFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const top = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -48,26 +47,41 @@ function findDirs(predicate, dir = top, depth = 0, out = []) {
     return out;
 }
 
-const npmDirs = only.length
-    ? only.map((d) => join(top, d)).filter((d) => existsSync(join(d, "pnpm-lock.yaml")))
+// Keep scan failures separate from advisory severity. Never copy raw tool output (which
+// may contain registry credentials) into the job summary.
+const incomplete = [];
+const selected = new Set(only.map((dir) => resolve(top, dir)));
+const npmDirs = selected.size
+    ? [...selected].filter((dir) => existsSync(join(dir, "pnpm-lock.yaml")))
     : [top, ...findDirs((d) => existsSync(join(d, "pnpm-lock.yaml")))].filter((d) => existsSync(join(d, "pnpm-lock.yaml")));
 
 // The audits are network-bound and independent, so they run side by side (LILY_AUDIT_JOBS at a time, default the core
 // count up to 8), in a pool that keeps the results in input order, so the report does not depend on timing.
-function run(cmd, args, opts) {
-    return new Promise((resolve) => {
-        const child = spawn(cmd, args, { ...opts, stdio: ["ignore", "pipe", "pipe"] });
+function run(cmd, args, cwd) {
+    return new Promise((resolve, reject) => {
+        const child = spawn(cmd, args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
         let stdout = "";
         let stderr = "";
-        child.stdout.on("data", (c) => (stdout += c));
-        child.stderr.on("data", (c) => (stderr += c));
-        child.on("error", () => resolve({ stdout, stderr, status: 1 }));
-        child.on("close", (status) => resolve({ stdout, stderr, status }));
+        child.stdout.setEncoding("utf8").on("data", (c) => (stdout += c));
+        child.stderr.setEncoding("utf8").on("data", (c) => (stderr += c));
+        child.on("error", (e) => reject(new Error(`could not start (${e.code})`)));
+        child.on("close", (status, signal) => {
+            // pnpm also returns 1 for a successful scan that found advisories.
+            if (status !== 0 && !(cmd === "pnpm" && status === 1))
+                return reject(new Error(signal ? `stopped by ${signal}` : `exit ${status}`));
+            if (/NU1900|NU1905/.test(stderr)) return reject(new Error("NuGet audit source unavailable"));
+            try {
+                resolve({ json: JSON.parse(stdout), status });
+            } catch {
+                reject(new Error("missing or invalid JSON"));
+            }
+        });
     });
 }
 
 async function pool(items, fn) {
-    const limit = Number(process.env.LILY_AUDIT_JOBS) || Math.min(8, availableParallelism());
+    const jobs = Number(process.env.LILY_AUDIT_JOBS);
+    const limit = Number.isSafeInteger(jobs) && jobs > 0 ? jobs : Math.min(8, availableParallelism());
     const results = new Array(items.length);
     let next = 0;
     await Promise.all(
@@ -81,85 +95,111 @@ async function pool(items, fn) {
     return results;
 }
 
+const record = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
 async function pnpmAudit(dir, prod) {
-    const r = await run("pnpm", ["audit", "--json", ...(prod ? ["--prod"] : [])], { cwd: dir, encoding: "utf-8" });
-    try {
-        const json = JSON.parse(r.stdout);
-        return Object.values(json.advisories ?? {}).map((a) => ({
-            module: a.module_name,
-            severity: a.severity,
-            title: a.title,
-            patched: a.patched_versions,
-            url: a.url,
-        }));
-    } catch {
-        return [{ module: "(audit)", severity: "info", title: `pnpm audit gave no JSON: ${(r.stderr || "").trim().slice(0, 160)}` }];
-    }
+    const { json, status } = await run("pnpm", ["audit", "--json", ...(prod ? ["--prod"] : [])], dir);
+    if (json?.error || json?.errors?.length || !record(json?.advisories)) throw new Error("invalid audit report");
+    const advisories = Object.values(json.advisories);
+    if (status !== 0 && !advisories.length) throw new Error(`exit ${status} without advisories`);
+    return advisories.map((a) => {
+        if (!a?.module_name || !a.title || !SEVERITIES.includes(a.severity))
+            throw new Error("invalid advisory");
+        return { module: a.module_name, severity: a.severity, title: a.title, patched: a.patched_versions, url: a.url };
+    });
 }
 
-const rows = []; // { where, kind, scope, module, severity, title, patched, fails }
 async function auditDir(dir) {
     const out = [];
     const where = relative(top, dir) || ".";
-    let pkg = {};
+    let pkg;
     try {
-        pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf-8"));
-    } catch {}
-    const published = !pkg.private && !!pkg.name;
-    const prodModules = new Set();
-    if (published) {
-        for (const a of await pnpmAudit(dir, true)) {
-            prodModules.add(`${a.module} ${a.title}`);
-            out.push({ where, kind: "npm", scope: "production", ...a, fails: failsAt(a.severity) });
-        }
+        pkg = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+    } catch {
+        // A missing manifest must not silently downgrade a production scan to tooling.
     }
-    for (const a of await pnpmAudit(dir, false)) {
-        if (prodModules.has(`${a.module} ${a.title}`)) continue;
-        out.push({ where, kind: "npm", scope: published ? "development" : "app or tooling", ...a, fails: false });
+    if (!record(pkg) || (pkg.private !== undefined && typeof pkg.private !== "boolean") || (!pkg.name && pkg.private !== true)) {
+        incomplete.push(`${where}: missing or invalid package.json`);
+        return out;
+    }
+    const published = !pkg.private;
+    const prodModules = new Set();
+    for (const prod of published ? [true, false] : [false]) {
+        try {
+            const scope = prod ? "production" : published ? "development" : "app or tooling";
+            for (const a of await pnpmAudit(dir, prod)) {
+                const key = `${a.module} ${a.title}`;
+                if (!prod && prodModules.has(key)) continue;
+                if (prod) prodModules.add(key);
+                out.push({ where, kind: "npm", scope, ...a, fails: prod && failsAt(a.severity) });
+            }
+        } catch (error) {
+            incomplete.push(`${where}: pnpm audit${prod ? " --prod" : ""} — ${error.message}`);
+        }
     }
     process.stderr.write(".");
     return out;
 }
-rows.push(...(await pool(npmDirs, auditDir)).flat());
-process.stderr.write("\n");
 
-// The published .NET projects: tracked .csproj files with a PackageId.
-const csprojs = only.length
-    ? []
-    : execFileSync("git", ["ls-files", "*.csproj"], { cwd: top, encoding: "utf-8" })
-          .split("\n")
-          .filter(Boolean)
-          .filter((p) => /<PackageId>/.test(readFileSync(join(top, p), "utf-8")));
+// A clean JSON report still names the project, even when there are no frameworks to list.
 async function auditProject(proj) {
-    const rowsOut = [];
-    const r = await run("dotnet", ["list", proj, "package", "--vulnerable", "--include-transitive"], {
-        cwd: top,
-        encoding: "utf-8",
-    });
-    const out = r.stdout || "";
-    // Lines such as "   > Some.Package      1.0.0    High    https://github.com/advisories/GHSA-..."
-    for (const line of out.split("\n")) {
-        const m = line.match(/^\s*>\s+(\S+)\s+(\S+)\s+(?:\S+\s+)?(Low|Moderate|High|Critical)\s+(\S+)/);
-        if (m) {
-            rowsOut.push({
-                where: dirname(proj),
-                kind: "nuget",
-                scope: "production",
-                module: `${m[1]} ${m[2]}`,
-                severity: m[3].toLowerCase(),
-                title: "",
-                url: m[4],
-                fails: true,
-            });
+    const { json } = await run("dotnet", ["list", proj, "package", "--vulnerable", "--include-transitive",
+        "--format", "json", "--output-version", "1"], top);
+    const project = json?.projects?.[0];
+    if (json?.version !== 1 || json.error || json.problems?.length || project?.problems?.length || !Array.isArray(json.projects) ||
+        json.projects.length !== 1 || !project?.path || resolve(top, project.path) !== join(top, proj))
+        throw new Error("invalid or incomplete project report");
+    const findings = [];
+    for (const framework of project.frameworks ?? []) {
+        if (!framework?.framework || framework.problems?.length) throw new Error("invalid framework report");
+        for (const group of ["topLevelPackages", "transitivePackages"]) {
+            for (const pkg of framework[group] ?? []) {
+                if (!pkg?.id || !pkg.resolvedVersion || !Array.isArray(pkg.vulnerabilities) || !pkg.vulnerabilities.length)
+                    throw new Error("invalid vulnerable package");
+                for (const item of pkg.vulnerabilities) {
+                    const severity = item?.severity?.toLowerCase();
+                    if (!SEVERITIES.includes(severity)) throw new Error("unknown vulnerability severity");
+                    findings.push({
+                        where: dirname(proj), kind: "nuget", scope: "production",
+                        module: `${pkg.id} ${pkg.resolvedVersion}`, severity, title: "",
+                        url: item.advisoryurl, fails: true,
+                    });
+                }
+            }
         }
     }
-    if (r.status !== 0) {
-        rowsOut.push({ where: dirname(proj), kind: "nuget", scope: "production", module: "(audit)", severity: "info", title: "dotnet list package failed", fails: false });
-    }
-    return rowsOut;
+    return findings;
 }
-// dotnet restores into obj/, so two projects that share one restore would fight; keep them in a small pool.
-rows.push(...(await pool(csprojs, auditProject)).flat());
+
+const csprojs = [];
+const matched = new Set(npmDirs);
+try {
+    const tracked = execFileSync("git", ["ls-files", "*.csproj"], { cwd: top, encoding: "utf8" });
+    for (const proj of tracked.split("\n").filter(Boolean)) {
+        const dirs = [...selected].filter((dir) => join(top, proj).startsWith(dir + sep));
+        if (selected.size && !dirs.length) continue;
+        if (!/<PackageId>/.test(readFileSync(join(top, proj), "utf8"))) continue;
+        csprojs.push(proj);
+        for (const dir of dirs) matched.add(dir);
+    }
+} catch {
+    incomplete.push("NuGet: could not enumerate tracked projects");
+}
+for (const dir of selected) {
+    if (!matched.has(dir)) incomplete.push(`${relative(top, dir) || "."}: no audit targets`);
+}
+if (!npmDirs.length && !csprojs.length && !incomplete.length) incomplete.push("No audit targets");
+
+const rows = (await pool(npmDirs, auditDir)).flat();
+process.stderr.write("\n");
+rows.push(...(await pool(csprojs, async (proj) => {
+    try {
+        return await auditProject(proj);
+    } catch (error) {
+        incomplete.push(`${proj}: dotnet — ${error.message}`);
+        return [];
+    }
+})).flat());
 
 const failing = rows.filter((r) => r.fails);
 const byScope = {};
@@ -171,19 +211,22 @@ for (const r of rows) {
 const lines = [
     `## Security audit`,
     ``,
-    `${npmDirs.length} npm lockfiles and ${csprojs.length} NuGet projects audited; fails on ${failOn} or worse in what users install.`,
+    `${npmDirs.length} npm lockfiles and ${csprojs.length} NuGet projects ${incomplete.length ? "selected" : "audited"}. Blocking advisories include production npm findings at ${failOn} or worse and all NuGet findings.`,
     ``,
     `| Scope | ${SEVERITIES.join(" | ")} |`,
     `| --- | ${SEVERITIES.map(() => "---").join(" | ")} |`,
     ...Object.entries(byScope).map(([scope, counts]) => `| ${scope} | ${SEVERITIES.map((s) => counts[s] ?? 0).join(" | ")} |`),
     ``,
 ];
+if (incomplete.length) {
+    lines.push("### Incomplete scans", "", ...incomplete.sort().map((message) => `- ${message}`), "");
+}
 if (failing.length) {
     lines.push(`### Failing (${failing.length})`, ``, `| Package | Dependency | Severity | Advisory | Fixed in |`, `| --- | --- | --- | --- | --- |`);
     for (const r of failing) lines.push(`| ${r.where} | ${r.module} | ${r.severity} | ${r.url ? `[${r.title || "advisory"}](${r.url})` : r.title} | ${r.patched ?? ""} |`);
     lines.push("");
 }
-const others = rows.filter((r) => !r.fails && r.module !== "(audit)");
+const others = rows.filter((r) => !r.fails);
 if (others.length) {
     const seen = new Map();
     for (const r of others) {
@@ -198,8 +241,7 @@ if (others.length) {
 const report = lines.join("\n") + "\n";
 console.log(report);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
-if (failing.length) {
-    console.error(`bin/security-audit: FAILED -- ${failing.length} ${failOn}-or-worse advisories in what users install`);
-    process.exit(1);
-}
-console.log("bin/security-audit: OK");
+if (incomplete.length || failing.length) {
+    console.error(`bin/security-audit: FAILED -- ${incomplete.length} scan errors, ${failing.length} blocking advisories`);
+    process.exitCode = 1;
+} else console.log("bin/security-audit: OK");

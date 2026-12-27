@@ -7,7 +7,6 @@ const html = `<div
   <div
     class="scroller-video-background"
     role="img"
-    aria-roledescription="scrollable video"
     aria-label=""
   >
     <video class="scroller-video-element" src="" muted playsinline preload="auto"></video>

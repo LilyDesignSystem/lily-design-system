@@ -30,10 +30,10 @@
 
 import { execFileSync } from "node:child_process";
 import { cpus, platform, arch } from "node:os";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { controlFailure, runSpread } from "./benchmark-controls.mjs";
+import { controlFailure, runSpread, requireCases } from "./benchmark-controls.mjs";
 
 const top = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -119,6 +119,7 @@ for (const name of chosen) {
         });
     }
     suite.before?.();
+    rmSync(join(suite.dir, suite.report), { force: true });
     if (suite.run) suite.run(suite.dir);
     else
         execFileSync("npx", ["vitest", "run", "--config", "vitest.bench.config.ts"], {
@@ -129,6 +130,7 @@ for (const name of chosen) {
     const baseline = existsSync(suite.baseline)
         ? JSON.parse(readFileSync(suite.baseline, "utf8"))
         : { cases: {} };
+    requireCases(results, Object.keys(baseline.cases));
 
     console.log(`\n== ${name}`);
     console.log(

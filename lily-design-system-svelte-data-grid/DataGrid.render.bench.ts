@@ -8,7 +8,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/svelte";
 import { tick } from "svelte";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { Bench } from "tinybench";
-import { test } from "vitest";
+import { expect, test } from "vitest";
 
 import DataGrid from "./DataGrid.svelte";
 import type { DataGridColumn } from "./DataGrid.svelte";
@@ -54,11 +54,20 @@ const WINDOWED = { label: "Medicines", columns: COLUMNS, rows: ROWS_10K, virtual
 type Case = {
     name: string;
     props: typeof FULL & { virtualize?: typeof VIRTUALIZE };
-    fn: () => Promise<void> | void;
+    fn: (verify?: boolean) => Promise<void> | void;
     setup?: () => Promise<void> | void;
 };
 
 let rerender: ((props: Record<string, unknown>) => Promise<void>) | undefined;
+
+// Run the same actions once with assertions before timing them.
+const firstCells = () =>
+    Array.from(
+        document.querySelectorAll(
+            ".data-table-body .data-table-row:not(.data-grid-spacer) .data-table-td:nth-child(2)",
+        ),
+        (cell) => Number(cell.textContent),
+    ).slice(0, 2);
 
 const CASES: Case[] = [
     {
@@ -86,10 +95,18 @@ const CASES: Case[] = [
         },
         // Three clicks move the Dose sort through ascending, descending and none, so every iteration starts unsorted:
         // one click a time made the mean depend on which state the run happened to stop in.
-        fn: async () => {
+        fn: async (verify) => {
             for (let i = 0; i < 3; i++) {
                 await fireEvent.click(screen.getByRole("button", { name: "Dose" }));
                 await tick();
+                if (verify)
+                    expect(firstCells()).toEqual(
+                        [
+                            [0, 0],
+                            [487.5, 487.5],
+                            [0, 87.5],
+                        ][i],
+                    );
             }
         },
     },
@@ -103,9 +120,11 @@ const CASES: Case[] = [
                 await r.rerender(props);
             };
         },
-        fn: async () => {
+        fn: async (verify) => {
             await rerender!({ rows: ROWS_10K_NEXT });
+            if (verify) expect(firstCells()).toEqual([12.5, 100]);
             await rerender!({ rows: ROWS_10K });
+            if (verify) expect(firstCells()).toEqual([0, 87.5]);
         },
     },
 ];
@@ -121,11 +140,14 @@ test("render benchmarks", { timeout: 600_000 }, async () => {
             ".data-table-body .data-table-row:not(.data-grid-spacer)",
         ).length;
         cleanup();
-        if (setup) await setup();
+        if (setup) {
+            await setup();
+            await fn(true);
+        }
         const runs: number[] = [];
         for (let run = 0; run < 3; run++) {
             const b = new Bench({ time: 350, warmupTime: 70, iterations: 4 });
-            b.add(name, fn);
+            b.add(name, () => fn());
             await b.run();
             // An aborted or failed task has no latency, so the result type is a union; read it as the fields used here.
             const result = b.tasks[0].result as

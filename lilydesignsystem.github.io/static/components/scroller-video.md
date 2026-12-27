@@ -24,7 +24,15 @@ This headless component uses a `<div>` element with `role="group"` and an `aria-
 - `progress`: number (bindable, default: 0) -- overall scroll progress (0-1)
 - `label`: string (required) -- accessible label describing the video story
 - `alt`: string (required) -- text alternative describing the video content
+- `preload` accepts `auto` (default), `metadata` or `none` on the video
+- `aria-roledescription` optionally describes the image role in the page language
 - `...restProps`: Any additional HTML attributes
+
+Use `preload="none"` or `preload="metadata"` to change the video element’s default of `auto`.
+The image role has no custom description by default. Supply a translation with `aria-roledescription`
+in Svelte, React, Solid or Vue, `roleDescription` in Angular or Nunjucks, `RoleDescription` in Blazor
+or `role-description` on the custom element. In HTML and Alpine, set the attributes directly on
+the video and the element with `role="img"`.
 
 ## Usage
 
@@ -63,7 +71,7 @@ This headless component uses a `<div>` element with `role="group"` and an `aria-
 ## ARIA
 
 - `role="group"` with `aria-label` on container describing the video story
-- `role="img"` with `aria-roledescription="scrollable video"` on video area
+- `role="img"` with an optional localized `aria-roledescription` on the video area
 - `alt` text provides a text alternative for non-visual access
 
 ## When to Use
@@ -102,7 +110,7 @@ The consumer provides all CSS styling. The component renders with a `.scroller-v
 - Verify video playback position maps to scroll position
 - Verify index updates as steps scroll into view
 - Verify progress updates as the user scrolls
-- Verify `role="img"` and `aria-roledescription="scrollable video"` are on the video area
+- Verify `role="img"` and `aria-roledescription` are on the video area
 - Verify pass-through attributes are applied
 
 ## Advice

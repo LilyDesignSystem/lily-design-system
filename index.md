@@ -87,7 +87,7 @@ Batteries-included web examples that demonstrate components in real apps:
 - [Solid examples](lily-design-system-solid-examples)
 - Native mobile examples: [Swift examples](lily-design-system-swift-examples), [.NET MAUI examples](lily-design-system-maui-examples)
 
-Headless versions if you want to use components with all your own styles (each ships the 486 core components; the 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
+Headless versions if you want to use components with all your own styles (full web catalogs ship 486 core components, with 451 in Web Components. The 188 national personal identifiers live in each framework's `*-headless-identifiers` add-on package):
 
 - [HTML headless](lily-design-system-html-headless)
 - [Svelte headless](lily-design-system-svelte-headless)

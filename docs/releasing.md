@@ -23,7 +23,7 @@ publishes run exclusively through [`.github/workflows/publish.yml`](../.github/w
 `workflow_dispatch` with `real: true` and human approval in the `production` environment, using OIDC Trusted Publishing and
 `--provenance`); `bin/release --publish`, `bin/publish-headless`, and `bin/publish-helpers` refuse real publishes outside
 GitHub Actions. After a batch lands on npm, refresh any dependant lockfiles (`pnpm install --lockfile-only`) and run
-`bin/check-lockfiles`. A package that `bin/check-package-metadata.changelog-allow.json` records as not yet published is held
+`bin/check-lockfiles`. A package listed in `bin/release-holds.json` is held
 back with its reason.
 
 ## Version lines
@@ -113,7 +113,8 @@ four weeks with no breaking change, before it moves to `latest`.
   `bin/check-package-metadata` (in `bin/test`) fails otherwise. A package
   not yet published is listed with a reason in
   `bin/check-package-metadata.changelog-allow.json`, and leaves the list
-  with its first release (tasks.md P48-T16).
+  with its first release (tasks.md P48-T16). This exception only affects documentation.
+  Remove a separate hold in `bin/release-holds.json` when automated publishing and overdue alerts should start.
 
 ## Two ways to consume, one source
 

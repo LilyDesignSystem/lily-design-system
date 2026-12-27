@@ -29,12 +29,13 @@ public class ScrollerVideoTests : TestContext
     [Fact]
     public void A_muted_described_video_behind_the_steps()
     {
-        var cut = Make(p => p.AddChildContent("<section>One</section>"));
+        var cut = Make(p => p.Add(x => x.Preload, "none").Add(x => x.RoleDescription, "vidéo").AddChildContent("<section>One</section>"));
         Assert.Equal("group", cut.Find("div.scroller-video").GetAttribute("role"));
         var background = cut.Find(".scroller-video-background");
         Assert.Equal("img", background.GetAttribute("role"));
         Assert.Equal("A river", background.GetAttribute("aria-label"));
-        Assert.Equal("scrollable video", background.GetAttribute("aria-roledescription"));
+        Assert.Equal("vidéo", background.GetAttribute("aria-roledescription"));
+        Assert.Equal("none", cut.Find("video").GetAttribute("preload"));
         var video = cut.Find("video.scroller-video-element");
         Assert.True(video.HasAttribute("muted"));
         Assert.True(video.HasAttribute("playsinline"));

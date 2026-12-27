@@ -5727,3 +5727,68 @@ install it, and take no code from it.
 Declined, with the reason in the lessons page: a module per feature, English fallback words, announcing every focused cell,
 red and green change flashes, virtualized columns, column and right-click menus, loading on scroll, fitting a column by double click,
 a row-number strip, reasons for a failed copy.
+
+## Phase 101 — December audit and regression review (2026-12-27)
+
+From the [26 December audit](docs/audits/2026-12-26.md) and a review of changes from 13–26 December.
+Commit IDs identify where a behavior changed. The audit also covers older defects.
+
+- [x] **P101-T1 (P0) Fail incomplete dependency scans.** A missing scanner can produce a green weekly audit and close a tracking issue.
+      Verify with offline CLI tests for missing executables, malformed reports, error responses, failed commands and mixed results.
+      Require a nonzero exit and the affected target in the summary. Check clean scans and real advisory handling separately.
+      Verified 2026-12-27 with `node --test bin/security-audit.test.mjs` and live React Headless and Blazor Data Grid scans.
+      The audit's missing-scanner example now exits 1 and names the failed scans.
+- [x] **P101-T2 (P1) Initialize each HTML Field once.** Since `56093a8572`, repeating the full snippet 20 times attaches 210 observers.
+      Verify that rendering 20 snippets and repeating initialization leaves one observer per field.
+      Verified 2026-12-27 in `shared/field-snippet.test.ts`. Running each snippet twice registered 20 observers on 20 distinct fields.
+- [x] **P101-T3 (P1) Ignore hidden validation messages.** In `shared/field-control.ts`, a message inside a hidden container can
+      mark a visible input invalid. Verify that hiding and revealing an ancestor updates both ARIA attributes across markup ports.
+      Verified 2026-12-27 with hidden-group tests in shared, Alpine and Nunjucks. The HTML port uses the same generated linker.
+- [x] **P101-T4 (P1) Separate release holds from changelog exceptions.** Review `fbcaa2c37c` and `3e113d8270`.
+      Verify that changing a documentation exception alone neither skips a MAUI push nor silences an overdue registry alert.
+      Use recording clients for both tests and preserve the intentional first-release hold.
+      Verified 2026-12-27 with recording clients. Toggling the changelog exception had no effect with or without the release hold.
+- [x] **P101-T5 (P1) Measure independent scroll runs and validate grid benchmark actions.** In `be990dfb9f`, one scroll
+      became three samples labelled as runs. Verify three fresh runs or label the segments accurately. Disable sorting, row
+      replacement and window movement in turn. Each must fail, and a missing case must prevent a baseline update.
+      Verified 2026-12-27 with an untimed replay that rejected disabled sort and replacement, a 10,000-row Chromium run
+      that failed when the window was frozen, and a partial report that left the saved baseline unchanged.
+- [x] **P101-T6 (P1) Report an actual render latency percentile.** Verify that 99 samples at 1 ms and one at 100 ms
+      give a p95 of 1 ms and a maximum of 100 ms in the Svelte benchmark.
+      Verified 2026-12-27 using the 100-sample fixture in `bin/benchmark.test` and a fresh Svelte render report with separate maxima.
+- [x] **P101-T7 (P1) Route a single-package dispatch to its owner.** Verify both documented examples with the default
+      target in dry-run and simulated real mode. Only the matching publisher should run.
+      Verified 2026-12-27 for both examples in both modes with recording clients in `bin/audit-regressions.test.mjs`.
+- [x] **P101-T8 (P1) Reject contradictory registry options.** Verify that two registry-only flags, or a NuGet-only
+      request for an npm helper, exit 2 before any build or publish call.
+      Verified 2026-12-27 with the same recording clients. Both publishers refused conflicting switches before running a client.
+- [x] **P101-T9 (P1) Fail broken package measurements.** Verify that a failed pack or malformed output names the package,
+      returns failure and leaves size records untouched. CI must reject zero measurements.
+      Verified 2026-12-27 by all five `bin/check-package-sizes.test.mjs` cases, including the unchanged records after a partial failure.
+- [x] **P101-T10 (P1) Run helper browser regressions in CI.** Cover the 13 functional specs for the Svelte grid and
+      editors plus the record editor ports. Verify a broken slow-save assertion and a broken port assertion both fail CI.
+      Verified 2026-12-27 with 132 passing Chromium tests across the five matrix entries. In disposable copies the CI command
+      failed on an incorrect save count and an incorrect React field value. The slow-save test explicitly releases the pending save.
+- [x] **P101-T11 (P1) Honor ScrollerVideo media and translation inputs.** Verify that the inner video receives
+      `preload="none"` and the inner image role receives the supplied French description in each affected port.
+      Verified 2026-12-27 in Svelte, React, Vue, Solid, Angular, Nunjucks, Web Components and Blazor.
+      HTML and Alpine now leave the optional role description to the author.
+- [x] **P101-T12 (P1) Audit requested .NET projects and invalidate stale audit results.** Verify a Blazor directory
+      reaches dotnet, unknown selections fail, and edits to project references or the audit checker invalidate the local CI cache.
+      Verified 2026-12-27 with Blazor Data Grid, the CLI tests and `bin/ci.test`. The cache reused an unchanged result
+      and reran the scanner after each edit.
+- [x] **P101-T13 (P2) Reconcile catalog and npm counts.** Verify the manifest descriptions, Web Components exception,
+      HTML snippets and benchmark package count against tracked inventories.
+      Verified 2026-12-27 against 202 public npm manifests and size records, 451 core Web Components, 188 identifiers and 488 HTML files.
+      The package descriptions omit counts that previously drifted.
+- [x] **P101-T14 (P1) Keep regression tests with cross-package changes.** Split unrelated feature, benchmark and
+      release changes into independently reviewable commits. Verify the React Field ref case from `35f05b3e78`
+      (fixed in `b906be11e6`) and the site helper upgrade from `af9883062b` (fixed in `1d07ce9574`) remain covered
+      by running a consumer ref test and prerendering with the locked helper versions.
+      Verified 2026-12-27 with the two React consumer-ref cases and a frozen-lockfile site build through static prerendering.
+- [x] **P101-T15 (P1) Verify the expanded coverage inventory.** Follow up on `75e30eafa3`. Confirm the shared
+      summary includes `composite-aria.ts`, `tile-map-keys.ts` and `progress-value.ts` and a never-imported module fails the floor.
+      Verified 2026-12-27 with 100% coverage of all three modules. In a disposable checkout a never-imported function
+      appeared at 0% and the shared coverage floor exited 1.
+- [x] **P101-T16 (P2) Reject an empty coverage selector.** Fixed in `75e30eafa3`. Verified on 27 December that
+      `bin/coverage-report --floor-only --only=` returns usage exit 2.

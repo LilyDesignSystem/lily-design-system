@@ -64,12 +64,15 @@ All 213 lockfiles updated in one batch: every package to its newest minor or pat
 
 ## Vulnerability audit (2026-11-19, tasks.md P38-T10)
 
-Dependabot proposes updates; nothing checked what is already locked. `bin/security-audit` runs `pnpm audit` in every
-directory with a `pnpm-lock.yaml` (207) and `dotnet list package --vulnerable --include-transitive` for every published
-`.csproj` (23). A published npm package's production dependencies (`pnpm audit --prod`) and every published NuGet
-project are what users install, so a high or critical advisory there fails it; development dependencies, apps and
-tooling are reported and never fail. The weekly workflow `.github/workflows/security-audit.yml` runs it
-(`bin/ci --job security-audit`) and writes the findings to the run's summary; nothing is committed.
+The weekly [security audit](../../.github/workflows/security-audit.yml) runs `bin/ci --job security-audit` and writes
+its findings to the job summary. `bin/security-audit` checks pnpm lockfiles with `pnpm audit --json` and published .NET
+projects with `dotnet list package --vulnerable --include-transitive --format json`. Directory arguments select the
+lockfile in each directory and the published projects below it.
+
+A missing tool, failed scan, unusable report or unmatched directory fails the job regardless of severity (P101-T1).
+The summary names incomplete targets separately from advisories. High and critical production npm advisories fail
+by default. The checker reports development, app and tooling advisories separately. Any NuGet vulnerability in a
+published project fails the job. The offline CLI tests run through `bin/test`.
 
 The first run (2026-11-19): nothing that users install is affected. 39 findings, 9 distinct, all in development
 dependencies or apps: `glob` (moderate, through Storybook, 28 packages), `basic-ftp` (one high, two moderate, 2

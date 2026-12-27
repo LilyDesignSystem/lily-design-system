@@ -4,8 +4,12 @@ set -euo pipefail
 cd "$(dirname "$0")"
 node --input-type=module <<'JS'
 import assert from "node:assert/strict";
-import { controlFailure, runSpread } from "./benchmark-controls.mjs";
+import { controlFailure, runSpread, requireCases } from "./benchmark-controls.mjs";
 
+import { latencySummary } from "../lily-design-system-svelte-headless/benchmarks/latency.ts";
+assert.deepEqual(latencySummary([100, ...Array(99).fill(1)]), {p95: 1, max: 100});
+assert.throws(() => requireCases({}, ["mount"]), /empty/);
+assert.throws(() => requireCases({mount: {mean: 1}}, ["mount", "sort"]), /sort/);
 const grid = { grid: true };
 const scroll = { grid: true, scroll: true };
 assert.equal(controlFailure({ given: 0, drawn: 0 }, grid), "no rows were drawn");
@@ -16,9 +20,42 @@ assert.equal(controlFailure({ given: 1000, drawn: 20, virtual: true }, grid), nu
 assert.match(controlFailure({ given: 1000, drawn: 1000, virtual: true }, grid), /all 1000 rows/);
 assert.equal(controlFailure({ given: 9, drawn: 9, moved: 0 }, scroll), "the scroll did not move");
 assert.equal(controlFailure({ given: 9, drawn: 9, moved: 40 }, scroll), null);
+const windowed = { given: 10000, drawn: 20, moved: 6000, virtual: true };
+assert.match(controlFailure({ ...windowed, windowShift: 0 }, scroll), /window/);
+assert.equal(controlFailure({ ...windowed, windowShift: 150 }, scroll), null);
 assert.equal(controlFailure({}), null);
 assert.deepEqual(runSpread([2, 1, 1.5]), { min: 1, max: 2, uneven: false });
 assert.deepEqual(runSpread([1, 2.1]), { min: 1, max: 2.1, uneven: true });
 assert.deepEqual(runSpread(undefined), { uneven: false });
+// A partial runner output must fail before --update-baseline touches the saved cases.
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const root = mkdtempSync(join(tmpdir(), "lily-benchmark-"));
+try {
+    const dir = join(root, "lily-design-system-svelte-data-grid");
+    const bin = join(root, "bin");
+    mkdirSync(bin);
+    for (const file of ["benchmark", "benchmark-controls.mjs"]) copyFileSync(file, join(bin, file));
+    mkdirSync(join(dir, "node_modules/tinybench"), { recursive: true });
+    mkdirSync(join(dir, "reports"));
+    mkdirSync(join(root, "lily-design-system-svelte-headless/dist"), { recursive: true });
+    writeFileSync(join(root, "lily-design-system-svelte-headless/dist/index.js"), "");
+    const saved = JSON.stringify({ cases: { mount: 10, sort: 20 } });
+    const baseline = join(dir, "render-benchmark-baseline.json");
+    writeFileSync(baseline, saved);
+    writeFileSync(join(bin, "npx"), '#!/bin/sh\necho "$RESULTS" > reports/render-benchmark.json\n', { mode: 0o755 });
+    for (const results of [{}, { mount: { mean: 5, given: 1, drawn: 1, runs: [5,5,5] } }]) {
+        const r = spawnSync(process.execPath, ["bin/benchmark", "--suite", "render", "--update-baseline"], {
+            cwd: root, encoding: "utf8", env: { PATH: bin, RESULTS: JSON.stringify(results) },
+        });
+        assert.equal(r.status, 1, r.stderr);
+        assert.match(r.stderr, /empty benchmark report|missing benchmark case: sort/);
+        assert.equal(readFileSync(baseline, "utf8"), saved);
+    }
+} finally {
+    rmSync(root, { recursive: true, force: true });
+}
 console.log("bin/benchmark.test: OK");
 JS

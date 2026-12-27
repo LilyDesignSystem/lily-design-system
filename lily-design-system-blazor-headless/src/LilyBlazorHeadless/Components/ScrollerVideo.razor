@@ -14,8 +14,8 @@
 *@
 
 <div class="@($"scroller-video {CssClass}".Trim())" role="@(string.IsNullOrEmpty(Label) ? null : "group")" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
-    <div class="scroller-video-background" role="img" aria-roledescription="scrollable video" aria-label="@Alt">
-        <video class="scroller-video-element" src="@Src" muted playsinline preload="auto"></video>
+    <div class="scroller-video-background" role="img" aria-roledescription="@RoleDescription" aria-label="@Alt">
+        <video class="scroller-video-element" src="@Src" muted playsinline preload="@Preload"></video>
     </div>
     <ScrollerBase CssClass="scroller-video-foreground" Offset="Offset" OnIndexChange="OnIndexChange" OnProgressChange="OnProgressChange">@ChildContent</ScrollerBase>
 </div>
@@ -24,6 +24,8 @@
     [Parameter, EditorRequired] public string Src { get; set; } = "";
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public string Alt { get; set; } = "";
+    [Parameter] public string Preload { get; set; } = "auto";
+    [Parameter] public string? RoleDescription { get; set; }
     [Parameter] public double Offset { get; set; } = 0.5;
     [Parameter] public EventCallback<int> OnIndexChange { get; set; }
     [Parameter] public EventCallback<double> OnProgressChange { get; set; }

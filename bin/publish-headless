@@ -41,6 +41,7 @@ set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DRY=""
+VALIDATE=""
 NUGET_ONLY=""
 NPM_ONLY=""
 TAG=""
@@ -50,9 +51,10 @@ prev=""
 for arg in "$@"; do
   case "$prev" in
     --tag) TAG="$arg"; prev=""; continue ;;
-    --only) ONLY="$arg"; prev=""; continue ;;
+    --only) [ -n "$arg" ] || exit 2; ONLY="$arg"; prev=""; continue ;;
   esac
   case "$arg" in
+    --validate-only) VALIDATE=1 ;;
     --dry-run) DRY="--dry-run" ;;
     --nuget-only) NUGET_ONLY="1" ;;
     --npm-only) NPM_ONLY="1" ;;
@@ -102,6 +104,11 @@ fi
 if [ -n "$ONLY" ] && [ -z "$ONLY_NPM" ] && [ -n "$NPM_ONLY" ]; then
   echo "--only $ONLY is a NuGet package, and --npm-only skips NuGet" >&2; exit 2
 fi
+
+if [ -n "$NPM_ONLY" ] && [ -n "$NUGET_ONLY" ]; then
+  echo "--npm-only and --nuget-only conflict" >&2; exit 2
+fi
+if [ -n "$VALIDATE" ]; then exit 0; fi
 
 # Real npm and NuGet publishes must run in GitHub Actions (.github/workflows/publish.yml) inside the
 # human-approved `production` environment so every release carries OIDC Trusted Publishing and npm
@@ -285,10 +292,9 @@ for proj in "$ROOT/lily-design-system-maui/src/LilyDesignSystem.Maui.Core/LilyDe
   echo "--> pack $(basename "$proj")"
   dotnet pack "$proj" -c Release -o "$NUPKG_OUT"
 done
-# Not yet on nuget.org: trusted publishing cannot create a new package id, so the first push is the maintainer's, with their
-# own key. While bin/check-package-metadata.changelog-allow.json holds the MAUI directory, a real run packs and skips the push
-# rather than failing the whole release with a 403 (run 49738538689, 2026-12-16).
-if [ -z "$DRY" ] && grep -q '"lily-design-system-maui"' "$ROOT/bin/check-package-metadata.changelog-allow.json"; then
+# A malformed hold file must stop publication. Only an explicit release decision changes the hold.
+held="$(node -p 'Object.hasOwn(require(process.argv[1]), "lily-design-system-maui")' "$ROOT/bin/release-holds.json")"
+if [ -z "$DRY" ] && [ "$held" = true ]; then
   echo "(MAUI is not yet on nuget.org: its first push needs the maintainer's key; packs built, push skipped)"
 elif [ -z "$DRY" ]; then
   : "${NUGET_API_KEY:?set NUGET_API_KEY to push to nuget.org}"

@@ -30,7 +30,7 @@ describe("Field links its words to the control", function () {
                 "\n",
             );
             document.body.innerHTML =
-                '<div class="field"><label for="name">Full name</label><p class="field-description" id="name-desc">As on your passport</p><input id="name" type="text" aria-describedby="name-counter"><p class="field-error" id="name-error" hidden>Enter your full name</p></div><p id="name-counter">0 of 70</p>';
+                '<div class="field"><label for="name">Full name</label><p class="field-description" id="name-desc">As on your passport</p><input id="name" type="text" aria-describedby="name-counter"><div id="messages" hidden><p class="field-error" id="name-error">Enter your full name</p></div></div><p id="name-counter">0 of 70</p>';
             new Function(code)();
         });
     });
@@ -39,7 +39,7 @@ describe("Field links its words to the control", function () {
         const input = await $("#name");
         expect(await input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
         expect(await input.getAttribute("aria-invalid")).toBeNull();
-        await browser.execute(() => (document.getElementById("name-error").hidden = false));
+        await browser.execute(() => (document.getElementById("messages").hidden = false));
         await browser.pause(20);
         expect(await input.getAttribute("aria-describedby")).toBe(
             "name-desc name-error name-counter",

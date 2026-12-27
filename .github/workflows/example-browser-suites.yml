@@ -158,3 +158,28 @@ jobs:
             lilydesignsystem.github.io/test-results/
           if-no-files-found: ignore
           retention-days: 14
+
+  helper-browser-suites:
+    name: Helper browser tests (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [data-grid, markdown-editor, org-editor, record-editor, record-editor-ports]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: bin/test-helper-browsers ${{ matrix.suite }} --all --install
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-helper-browser-suites-${{ matrix.suite }}
+          path: |
+            lily-design-system-*/playwright-report/
+            lily-design-system-*/test-results/

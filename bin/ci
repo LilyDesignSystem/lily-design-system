@@ -1047,7 +1047,7 @@ check_receipt() {
 # the table are the same as a serial run's. A passed unit is cached in .ci/cache/ under a hash of everything it reads (its
 # directories, shared/, the themes, the catalog, this script, the tool versions), and is not run again while that is
 # unchanged; the table and the receipt then say "pass (cached)". `--no-cache` runs everything; `--serial` runs one job at a
-# time, as before. The security audit is cached for 24 hours (it reads the network, not the tree).
+# time, as before. The security audit also expires after 24 hours because registry advisories change.
 
 UNIT_LANES=()
 UNIT_ARGS=()
@@ -1114,7 +1114,7 @@ run_unit() {
     if [ -z "${LILY_CI_NO_CACHE:-}" ]; then
         if [ "$args" = "security-audit" ]; then
             ttl=86400
-            cache_key="$(git ls-files -z -- '*pnpm-lock.yaml' '*packages.lock.json' | xargs -0 shasum -a 1 | shasum -a 1 | cut -d' ' -f1)"
+            cache_key="$(paths_key bin/security-audit '*pnpm-lock.yaml' '*package.json' '*packages.lock.json' '*.csproj' '*.props' '*.targets' '*NuGet.Config')"
         elif [ -n "$inputs" ]; then
             # shellcheck disable=SC2086
             cache_key="$({ paths_key $inputs; echo "$args"; echo "$TOOLS"; } | shasum -a 1 | cut -d' ' -f1)"

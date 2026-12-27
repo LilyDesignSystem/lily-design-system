@@ -23,7 +23,7 @@
 ## ARIA
 
 - `role="group"` with `aria-label` on container, because a plain `<div>` cannot be named
-- `role="img"` with `aria-roledescription="scrollable video"` on video area
+- `role="img"` with an optional localized `aria-roledescription` on the video area
 - `alt` text for non-visual access
 
 ## Keyboard
@@ -39,6 +39,8 @@
 - `progress`: number (bindable, default: 0) -- overall scroll progress (0-1)
 - `label`: string (required) -- accessible label describing the video story
 - `alt`: string (required) -- text alternative describing the video content
+- `preload` accepts `auto` (default), `metadata` or `none` on the video
+- `aria-roledescription` optionally describes the image role in the page language
 - `...restProps`: Any additional HTML attributes
 
 ## Acceptance Criteria

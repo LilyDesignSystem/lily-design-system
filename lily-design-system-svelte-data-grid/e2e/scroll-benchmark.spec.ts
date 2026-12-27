@@ -14,7 +14,7 @@ test.skip(!process.env.LILY_SCROLL_BENCH, "run with bin/benchmark --suite scroll
 test.describe.configure({ mode: "serial" });
 
 // mean: the mean frame interval in ms (16.7 at 60 Hz with nothing dropped), the figure bin/benchmark compares with its
-// baseline; p95: its 95th percentile; dropped: the share of frames longer than DROPPED; runs: the mean of each third of the
+// baseline; p95: its 95th percentile; dropped: the share of frames longer than DROPPED; runs: one mean per fresh page of
 // frames. given, drawn, virtual and moved are the controls: bin/benchmark fails a case that drew no rows, was not windowed
 // when it should be, or did not scroll (tasks.md P100-T7).
 const results: Record<
@@ -28,6 +28,7 @@ const results: Record<
         drawn: number;
         virtual: boolean;
         moved: number;
+        windowShift: number;
     }
 > = {};
 
@@ -42,64 +43,90 @@ for (const { rows, virtual, slow } of cases) {
     test(name, async ({ page, browserName }) => {
         test.skip(browserName !== "chromium", "Chromium only");
         test.setTimeout(240_000);
-        await page.goto(`/?scroll=${rows}${virtual ? "&virtual" : ""}`);
-        await page.locator(".data-grid").waitFor();
-        if (slow > 1) {
-            const cdp = await page.context().newCDPSession(page);
-            await cdp.send("Emulation.setCPUThrottlingRate", { rate: slow });
+        const runs: number[] = [];
+        const gaps: number[] = [];
+        const controls: { drawn: number; moved: number; windowShift: number }[] = [];
+        const meanOf = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+        for (let run = 0; run < 3; run++) {
+            await page.goto(`/?scroll=${rows}${virtual ? "&virtual" : ""}`);
+            await page.locator(".data-grid").waitFor();
+            if (run === 0 && slow > 1) {
+                const cdp = await page.context().newCDPSession(page);
+                await cdp.send("Emulation.setCPUThrottlingRate", { rate: slow });
+            }
+            const { times, moved, drawn, windowShift } = await page.evaluate(
+                ({ virtual, STEP, FRAMES }) =>
+                    new Promise<{
+                        times: number[];
+                        moved: number;
+                        drawn: number;
+                        windowShift: number;
+                    }>((resolve) => {
+                        const el = (
+                            virtual
+                                ? document.querySelector(".data-grid-scroll")
+                                : document.getElementById("scroller")
+                        ) as HTMLElement;
+                        const firstRow = () =>
+                            Number(
+                                el.querySelector(
+                                    ".data-table-body .data-table-row:not(.data-grid-spacer) .data-table-td",
+                                )?.textContent,
+                            );
+                        const start = firstRow();
+                        const stamps: number[] = [];
+                        let down = true;
+                        let moved = 0;
+                        const frame = (t: number) => {
+                            stamps.push(t);
+                            // Back and forth, so a short grid is measured for as many frames as a long one.
+                            if (down && el.scrollTop + el.clientHeight >= el.scrollHeight - 1)
+                                down = false;
+                            else if (!down && el.scrollTop <= 0) down = true;
+                            const from = el.scrollTop;
+                            el.scrollTop += down ? STEP : -STEP;
+                            moved += Math.abs(el.scrollTop - from);
+                            if (stamps.length <= FRAMES) requestAnimationFrame(frame);
+                            else
+                                resolve({
+                                    times: stamps,
+                                    windowShift: firstRow() - start,
+                                    moved,
+                                    drawn: document.querySelectorAll(
+                                        ".data-table-body .data-table-row:not(.data-grid-spacer)",
+                                    ).length,
+                                });
+                        };
+                        // Two frames first, so the mount's own work is not counted.
+                        requestAnimationFrame(() => requestAnimationFrame(frame));
+                    }),
+                { virtual, STEP, FRAMES },
+            );
+            const intervals = times.slice(1).map((t, i) => t - times[i]);
+            if (
+                !(moved > 0) ||
+                !(drawn > 0) ||
+                (virtual ? drawn >= rows || !(windowShift > 0) : drawn !== rows)
+            )
+                throw new Error("Grid did not draw or scroll the expected rows");
+            runs.push(meanOf(intervals));
+            gaps.push(...intervals);
+            controls.push({ drawn, moved, windowShift });
         }
-        const { times, moved, drawn } = await page.evaluate(
-            ({ virtual, STEP, FRAMES }) =>
-                new Promise<{ times: number[]; moved: number; drawn: number }>((resolve) => {
-                    const el = (
-                        virtual
-                            ? document.querySelector(".data-grid-scroll")
-                            : document.getElementById("scroller")
-                    ) as HTMLElement;
-                    const stamps: number[] = [];
-                    let down = true;
-                    let moved = 0;
-                    const frame = (t: number) => {
-                        stamps.push(t);
-                        // Back and forth, so a short grid is measured for as many frames as a long one.
-                        if (down && el.scrollTop + el.clientHeight >= el.scrollHeight - 1)
-                            down = false;
-                        else if (!down && el.scrollTop <= 0) down = true;
-                        const from = el.scrollTop;
-                        el.scrollTop += down ? STEP : -STEP;
-                        moved += Math.abs(el.scrollTop - from);
-                        if (stamps.length <= FRAMES) requestAnimationFrame(frame);
-                        else
-                            resolve({
-                                times: stamps,
-                                moved,
-                                drawn: document.querySelectorAll(
-                                    ".data-table-body .data-table-row:not(.data-grid-spacer)",
-                                ).length,
-                            });
-                    };
-                    // Two frames first, so the mount's own work is not counted.
-                    requestAnimationFrame(() => requestAnimationFrame(frame));
-                }),
-            { virtual, STEP, FRAMES },
-        );
-        const gaps = times.slice(1).map((t, i) => t - times[i]);
         const sorted = [...gaps].sort((a, b) => a - b);
         const p95 = sorted[Math.floor(sorted.length * 0.95)];
         const dropped = gaps.filter((g) => g > DROPPED).length / gaps.length;
-        const meanOf = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
         const mean = meanOf(gaps);
-        const third = Math.ceil(gaps.length / 3);
-        const runs = [0, 1, 2].map((n) => meanOf(gaps.slice(n * third, (n + 1) * third)));
         results[name] = {
             mean: Number(mean.toFixed(2)),
             p95: Number(p95.toFixed(2)),
             dropped: Number(dropped.toFixed(3)),
             runs,
             given: rows,
-            drawn,
+            drawn: Math.min(...controls.map((c) => c.drawn)),
             virtual,
-            moved,
+            moved: Math.min(...controls.map((c) => c.moved)),
+            windowShift: Math.min(...controls.map((c) => c.windowShift)),
         };
     });
 }

@@ -32,7 +32,10 @@
     rowId={(row) => String(row.id)}
     onCellEdit={async (edit) => {
         calls += 1;
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        // Let the browser test finish its focus and duplicate-save checks before releasing the save.
+        await new Promise<void>((resolve) => {
+            window.addEventListener("finish-save", () => resolve(), { once: true });
+        });
         if (fails) throw new Error("Failed to fetch");
         rows = rows.map((row) => ({ ...row, [edit.columnId]: edit.value }));
     }}

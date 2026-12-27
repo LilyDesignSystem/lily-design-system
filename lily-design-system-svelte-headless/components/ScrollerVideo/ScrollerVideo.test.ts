@@ -53,11 +53,16 @@ describe("ScrollerVideo", () => {
             src: "/v.mp4",
             label: "x",
             alt: "A waterfall scene",
+            preload: "none",
+            "aria-roledescription": "vidéo",
             children: snippet("<section>step</section>"),
         });
         const bg = container.querySelector(".scroller-video-background");
         expect(bg?.getAttribute("role")).toBe("img");
-        expect(bg?.getAttribute("aria-roledescription")).toBe("scrollable video");
+        expect(bg?.getAttribute("aria-roledescription")).toBe("vidéo");
+        expect(bg?.querySelector("video")?.getAttribute("preload")).toBe("none");
+        expect(bg?.parentElement?.hasAttribute("preload")).toBe(false);
+        expect(bg?.parentElement?.hasAttribute("aria-roledescription")).toBe(false);
         expect(bg?.getAttribute("aria-label")).toBe("A waterfall scene");
     });
 

@@ -19,7 +19,7 @@ check "each package names the script that publishes it" "publish-headless publis
 held_allow="$(mktemp)"
 printf '{"lily-design-system-alpine-calendar": "held for this test"}\n' > "$held_allow"
 check "a package recorded as not yet published is held, not released" "1" \
-  "$(LILY_CHANGELOG_ALLOW="$held_allow" "$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | grep -c '^  held: @lilydesignsystem/alpine-calendar')"
+  "$(LILY_RELEASE_HOLDS="$held_allow" "$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | grep -c '^  held: @lilydesignsystem/alpine-calendar')"
 rm -f "$held_allow"
 check "an Alpine helper is released by publish-helpers" "publish-helpers" \
   "$("$ROOT/bin/release" --plan --assume-new --only lily-design-system-alpine-calendar 2>&1 | sed -n 's/.*(\(publish-[a-z]*\)).*/\1/p')"

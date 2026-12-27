@@ -71,7 +71,15 @@ describe("ScrollerVideo", () => {
 
         const background = host.querySelector(".scroller-video-background")!;
         expect(background.getAttribute("role")).toBe("img");
-        expect(background.getAttribute("aria-roledescription")).toBe("scrollable video");
+        expect(background.getAttribute("aria-roledescription")).toBeNull();
+        host.setAttribute("role-description", "vidéo");
+        host.setAttribute("preload", "none");
+        expect(background.getAttribute("aria-roledescription")).toBe("vidéo");
+        expect(background.querySelector("video")?.getAttribute("preload")).toBe("none");
+        host.removeAttribute("role-description");
+        host.removeAttribute("preload");
+        expect(background.getAttribute("aria-roledescription")).toBeNull();
+        expect(background.querySelector("video")?.getAttribute("preload")).toBe("auto");
         expect(background.getAttribute("aria-label")).toBe("A time-lapse of the harbour at dawn");
     });
 

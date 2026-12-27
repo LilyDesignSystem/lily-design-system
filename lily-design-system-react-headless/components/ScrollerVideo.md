@@ -19,7 +19,7 @@ The video is muted because scroll-driven scrubbing produces erratic timing that 
 ## Structure
 
 - `.scroller-video` — outer wrapper with `aria-label`
-- `.scroller-video-background` — sticky region with `role="img"` and `aria-roledescription="scrollable video"`; consumer applies `position: sticky` in CSS
+- `.scroller-video-background` — sticky region with `role="img"` and `aria-roledescription`; consumer applies `position: sticky` in CSS
   - `<video class="scroller-video-element">` — the muted video element
 - `.scroller-video-foreground` — the `ScrollerBase` containing scrollable step children
 

@@ -13,6 +13,8 @@ const meta: Meta = {
         label: "Our story in video",
         alt: "A time-lapse of the harbour at dawn",
         offset: "0.5",
+        preload: "none",
+        "role-description": "scrollable video",
     },
 };
 

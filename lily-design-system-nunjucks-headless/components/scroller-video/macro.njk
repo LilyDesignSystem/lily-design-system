@@ -8,6 +8,8 @@
     src        string  REQUIRED. Video source URL.
     label      string  REQUIRED. aria-label for the video story.
     alt        string  REQUIRED. Text alternative describing the video.
+    roleDescription  string  Optional localized description of the image role.
+    preload    string  Defaults to auto.
     offset     number  Default 0.5.
     text       string  Foreground step content.
     html       string  Foreground step content (raw).
@@ -30,10 +32,10 @@
   <div
     class="scroller-video-background"
     role="img"
-    aria-roledescription="scrollable video"
+    {% if params.roleDescription %}aria-roledescription="{{ params.roleDescription }}"{% endif %}
     aria-label="{{ params.alt }}"
   >
-    <video class="scroller-video-element" src="{{ params.src }}" muted playsinline preload="auto"></video>
+    <video class="scroller-video-element" src="{{ params.src }}" muted playsinline preload="{{ params.preload or 'auto' }}"></video>
   </div>
   <div class="scroller-video-foreground scroller-base" data-offset="{{ offset }}">
     {%- if params.html -%}

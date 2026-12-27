@@ -24,8 +24,8 @@ once as equivalent hand-written markup. The ratio between the two is Lily's over
 
 `bin/render-benchmark` measures a button, labelled text input, 100-option listbox
 and 100-row data table. Each Lily component is paired with equivalent hand-written
-Svelte markup. Tinybench records a distribution and the runner reports mean and
-p95 latency, the Lily/native mean ratio and a comparison with
+Svelte markup. Tinybench records a distribution and the runner reports mean,
+nearest-rank p95 and maximum latency, the Lily/native mean ratio and a comparison with
 `lily-design-system-svelte-headless/render-benchmark-baseline.json`.
 
 The 2026-11-19 baseline on an Apple M4 Max with Node 26.13.1 records means of
@@ -39,12 +39,12 @@ data-grid render benchmark. On the 2026-12-26 Apple M4 Max baseline, virtualizin
 drawing 1,000 rows in full took about 1,000 ms. These machine-local comparisons do not run in CI.
 
 Each case runs three times. The slowest and fastest run are shown beside the mean, and a case whose runs differ by more than
-twice is marked `UNEVEN`: do not quote its mean. A data-grid case fails unless the grid drew its rows, a virtualized one drew fewer
-than it was given, and a scrolled one moved, so a grid that draws nothing cannot score well (`bin/benchmark-controls.mjs`).
+twice is marked `UNEVEN`: do not quote its mean. The grid checks row counts, the order after each sort and the values after replacement.
+A virtual scroll must advance the visible rows. A missing case blocks a baseline update (`bin/benchmark-controls.mjs`).
 
 ### Scrolling the data grid
 
-`bin/benchmark --suite scroll` scrolls the Svelte data grid in Chromium, 40 pixels per animation frame for 150 frames,
+`bin/benchmark --suite scroll` scrolls the Svelte data grid in Chromium, 40 pixels per animation frame for 150 frames on each of three fresh page loads,
 and times the frames: drawn in full from 1,000 to 32,000 rows, and virtualized (`virtualize`) at 10,000 and 100,000
 rows, each at full speed and with the CPU slowed four times (Chromium's throttling, nearer a mid-range phone). A frame
 longer than 25 ms counts as dropped. The baseline, `lily-design-system-svelte-data-grid/scroll-benchmark-baseline.json`,
@@ -68,7 +68,7 @@ lose the click that permits it.
 
 ### Package size
 
-For current packed and unpacked byte counts across all 196 npm packages, see the
+For current packed and unpacked byte counts across all published npm packages, see the
 checked-in table in [package-sizes.tsv](https://github.com/LilyDesignSystem/lily-design-system/blob/main/package-sizes.tsv) (enforced by
 `bin/check-package-sizes`). The historical snapshot below was measured from the
 npm registry on 2026-08-26 (`0.3.0`, 571-component catalog, before the

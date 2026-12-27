@@ -122,7 +122,7 @@ export function attachFieldLink(
 
 // A field written as markup (the HTML, Alpine and Nunjucks catalogs, whose Field has no description or error props): the
 // control is the element its `<label for>` names, the description a `.field-description` (or Nunjucks's `.hint`) with an
-// id, and the error a `.field-error` (or `.error-message`) with an id. Those that are not `hidden` are linked, the
+// id, and the error a `.field-error` (or `.error-message`) with an id. Messages outside hidden groups in the field are linked, the
 // description first, and the control is aria-invalid while an error is shown.
 const DESCRIPTION = ".field-description[id], .hint[id]";
 const ERROR = ".field-error[id], .error-message[id]";
@@ -134,7 +134,7 @@ export function readFieldMarkup(root: Element): FieldLink | null {
     if (!id || !control) return null;
     const shown = (selector: string): string[] =>
         Array.from(root.querySelectorAll(selector))
-            .filter((el) => !el.hasAttribute("hidden") && !control.contains(el))
+            .filter((el) => !root.contains(el.closest("[hidden]")) && !control.contains(el))
             .map((el) => el.id);
     const errors = shown(ERROR);
     const ids = [...shown(DESCRIPTION), ...errors];

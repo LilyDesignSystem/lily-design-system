@@ -14,6 +14,13 @@ publish workflow). Both registries now authenticate via OIDC inside the
 human-approved `production` GitHub Environment, and `NPM_TOKEN` is removed from
 `publish.yml`.
 
+## Selecting a package
+
+Both dispatch modes use `bin/publish-options` before registry login. With the default target, a single
+directory selects its owning publisher. A conflicting target or registry filter stops the dispatch.
+The release plan, MAUI publisher and overdue-version report use `bin/release-holds.json` for explicit
+holds. A changelog exception only changes documentation checks.
+
 ## Scope
 
 This topic covers the adoption position, the current credential posture

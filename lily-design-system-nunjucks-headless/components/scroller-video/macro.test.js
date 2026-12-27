@@ -49,12 +49,15 @@ describe("scroller-video", () => {
                 src: "/v.mp4",
                 label: "x",
                 alt: "A waterfall",
+                roleDescription: "vidéo",
+                preload: "none",
             },
             "<section>step</section>",
         );
         const bg = document.querySelector(".scroller-video-background");
         expect(bg.getAttribute("role")).toBe("img");
-        expect(bg.getAttribute("aria-roledescription")).toBe("scrollable video");
+        expect(bg.getAttribute("aria-roledescription")).toBe("vidéo");
+        expect(bg.querySelector("video").getAttribute("preload")).toBe("none");
         expect(bg.getAttribute("aria-label")).toBe("A waterfall");
     });
 

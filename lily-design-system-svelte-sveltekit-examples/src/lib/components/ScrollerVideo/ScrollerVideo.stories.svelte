@@ -21,6 +21,11 @@
         await expect(canvas.getByRole("img")).toHaveAccessibleName(
             "A rabbit wakes up and steps out into a meadow.",
         );
+        await expect(timeline.querySelector("video")).toHaveAttribute("preload", "none");
+        await expect(canvas.getByRole("img")).toHaveAttribute(
+            "aria-roledescription",
+            "scrollable video",
+        );
         await expect(timeline.querySelector("video")).toHaveProperty("muted", true);
         await expect(timeline.querySelector("video")).toHaveProperty("playsInline", true);
         await expect(canvas.getByRole("progressbar")).toHaveAttribute("max", "1");
@@ -28,6 +33,8 @@
 >
     <ScrollerVideo
         label="Animation timeline"
+        preload="none"
+        aria-roledescription="scrollable video"
         src="https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/Big_Buck_Bunny_alt.webm/Big_Buck_Bunny_alt.webm.360p.webm"
         alt="A rabbit wakes up and steps out into a meadow."
         onProgressChange={(value) => (progress = value)}

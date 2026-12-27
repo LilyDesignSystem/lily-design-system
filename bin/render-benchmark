@@ -39,6 +39,7 @@ console.log(
     "case".padEnd(24),
     "mean ms".padStart(10),
     "p95 ms".padStart(10),
+    "max ms".padStart(10),
     "baseline".padStart(10),
     "ratio".padStart(7),
 );
@@ -51,6 +52,7 @@ for (const [name, result] of Object.entries(results)) {
         name.padEnd(24),
         ms(result.mean).padStart(10),
         ms(result.p95).padStart(10),
+        ms(result.max).padStart(10),
         ms(was).padStart(10),
         (ratio === undefined ? "-" : ratio.toFixed(2)).padStart(7),
         slow ? "  SLOWER" : "",

@@ -80,34 +80,16 @@ jobs:
         env:
           ONLY_INPUT: ${{ inputs.only }}
           TAG_INPUT: ${{ inputs.dist_tag }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.nuget_only }}" = "true" ]; then
-            echo "nuget_only=--nuget-only" >> "$GITHUB_OUTPUT"
-          else
-            echo "nuget_only=" >> "$GITHUB_OUTPUT"
-          fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$ONLY_INPUT" ]; then
-            case "$ONLY_INPUT" in lily-design-system-*) ;; *) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
-            case "$ONLY_INPUT" in *[!a-z0-9-]*) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
-            echo "only=--only $ONLY_INPUT" >> "$GITHUB_OUTPUT"
-          else
-            echo "only=" >> "$GITHUB_OUTPUT"
-          fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "$TAG_INPUT" ]; then
-            if [ "$TAG_INPUT" = "latest" ]; then echo "dist_tag cannot be latest (leave blank for default)" >&2; exit 2; fi
-            case "$TAG_INPUT" in [a-z]*) ;; *) echo "dist_tag must be lowercase: $TAG_INPUT" >&2; exit 2 ;; esac
-            case "$TAG_INPUT" in *[!a-z0-9-]*) echo "dist_tag must be lowercase letters/digits/hyphens: $TAG_INPUT" >&2; exit 2 ;; esac
-            echo "tag=--tag $TAG_INPUT" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=" >> "$GITHUB_OUTPUT"
-          fi
+          TARGET_INPUT: ${{ inputs.target }}
+          NUGET_INPUT: ${{ inputs.nuget_only }}
+        run: bin/publish-options >> "$GITHUB_OUTPUT"
 
       - name: Dry-run headless libraries
-        if: github.event_name != 'workflow_dispatch' || inputs.target != 'helpers'
+        if: steps.opts.outputs.target != 'helpers'
         run: bin/publish-headless --dry-run ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
 
       - name: Dry-run helper packages
-        if: github.event_name != 'workflow_dispatch' || inputs.target != 'headless'
+        if: steps.opts.outputs.target != 'headless'
         run: bin/publish-helpers --dry-run ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
 
   publish:
@@ -138,27 +120,9 @@ jobs:
         env:
           ONLY_INPUT: ${{ inputs.only }}
           TAG_INPUT: ${{ inputs.dist_tag }}
-        run: |
-          if [ "${{ inputs.nuget_only }}" = "true" ]; then
-            echo "nuget_only=--nuget-only" >> "$GITHUB_OUTPUT"
-          else
-            echo "nuget_only=" >> "$GITHUB_OUTPUT"
-          fi
-          if [ -n "$ONLY_INPUT" ]; then
-            case "$ONLY_INPUT" in lily-design-system-*) ;; *) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
-            case "$ONLY_INPUT" in *[!a-z0-9-]*) echo "only must be a package directory: $ONLY_INPUT" >&2; exit 2 ;; esac
-            echo "only=--only $ONLY_INPUT" >> "$GITHUB_OUTPUT"
-          else
-            echo "only=" >> "$GITHUB_OUTPUT"
-          fi
-          if [ -n "$TAG_INPUT" ]; then
-            if [ "$TAG_INPUT" = "latest" ]; then echo "dist_tag cannot be latest (leave blank for default)" >&2; exit 2; fi
-            case "$TAG_INPUT" in [a-z]*) ;; *) echo "dist_tag must be lowercase: $TAG_INPUT" >&2; exit 2 ;; esac
-            case "$TAG_INPUT" in *[!a-z0-9-]*) echo "dist_tag must be lowercase letters/digits/hyphens: $TAG_INPUT" >&2; exit 2 ;; esac
-            echo "tag=--tag $TAG_INPUT" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=" >> "$GITHUB_OUTPUT"
-          fi
+          TARGET_INPUT: ${{ inputs.target }}
+          NUGET_INPUT: ${{ inputs.nuget_only }}
+        run: bin/publish-options >> "$GITHUB_OUTPUT"
 
       - name: Full CI passed for this commit (no skipped jobs)
         env:
@@ -172,14 +136,14 @@ jobs:
           user: ${{ secrets.NUGET_USER }}
 
       - name: Publish headless libraries
-        if: inputs.target != 'helpers'
+        if: steps.opts.outputs.target != 'helpers'
         env:
           NPM_CONFIG_PROVENANCE: "true"
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: bin/publish-headless ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
 
       - name: Publish helper packages
-        if: inputs.target != 'headless'
+        if: steps.opts.outputs.target != 'headless'
         env:
           NPM_CONFIG_PROVENANCE: "true"
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}

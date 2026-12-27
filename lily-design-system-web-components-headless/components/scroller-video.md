@@ -27,7 +27,7 @@ From the Storybook story, `components/scroller-video.stories.ts`.
 - `alt` — REQUIRED. Text alternative describing the video content.
 - `offset` — number (default 0.5). Viewport offset (0-1) where a step triggers.
 
-The video is always muted (scroll-driven, not time-driven) and marked playsinline/preload=auto, matching the canonical contract.
+The video is always muted (scroll-driven, not time-driven) and marked playsinline. Use `preload` to change the default of `auto` and `role-description` to describe the image role in your language.
 
 ## References
 

@@ -14,10 +14,11 @@ export function controlFailure(result, { grid = false, scroll = false } = {}) {
     if (!grid) return null;
     const { given, drawn, virtual, moved } = result;
     if (!Number.isFinite(given) || !Number.isFinite(drawn)) return "no row counts were recorded";
-    if (drawn === 0) return "no rows were drawn";
+    if (drawn <= 0) return "no rows were drawn";
     if (virtual && drawn >= given) return `virtualized, but all ${given} rows were drawn`;
     if (!virtual && drawn !== given) return `${drawn} of ${given} rows were drawn`;
     if (scroll && !(moved > 0)) return "the scroll did not move";
+    if (scroll && virtual && !(result.windowShift > 0)) return "the virtual window did not advance";
     return null;
 }
 
@@ -27,4 +28,16 @@ export function runSpread(runs) {
     const min = Math.min(...runs);
     const max = Math.max(...runs);
     return { min, max, uneven: max > min * UNEVEN };
+}
+
+/** Never replace a baseline with a partial run, even in --update-baseline mode. */
+export function requireCases(results, expected) {
+    if (!Object.keys(results).length) throw new Error("empty benchmark report");
+    for (const name of expected) {
+        if (!Object.hasOwn(results, name)) throw new Error(`missing benchmark case: ${name}`);
+    }
+    for (const [name, result] of Object.entries(results)) {
+        if (!Number.isFinite(result?.mean) || result.mean <= 0)
+            throw new Error(`invalid benchmark mean: ${name}`);
+    }
 }

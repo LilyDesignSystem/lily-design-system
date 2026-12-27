@@ -40,7 +40,7 @@ coding agents.
 - [tooling](tooling/index.md): The `bin/` scripts, the rsync sync model, `bin/test` verification.
 - [monorepo-github-pages](monorepo-github-pages/index.md): Publishing the docs site via git subtree to a read-only sibling export repo (the one subtree left).
 - [homepage](homepage/index.md): The docs site's home page: the hero, then exactly six tile cards (1×6, 2×3, 3×2 or 6×1), the column rules, the proposed six, and today's gap.
-- [testing](testing/index.md): Per-framework test suites, Storybook coverage, Playwright e2e, axe, responsive sweep.
+- [testing](testing/index.md): Per-framework test suites, Storybook coverage, Playwright helper and example suites, benchmark controls, axe, responsive sweep.
 - [frameworks](frameworks/index.md): The seven framework pairs (plus the unpaired, Web Components catalog), per-framework file shapes and idioms, the copy-pattern.
 - [headless-improvements](headless-improvements/index.md): Research note: what the helpers gained that the `*-headless` libraries should own — table-part props, a grid keyboard primitive, a shared core, unused headless components.
 - [helpers](helpers/index.md): The helper packages (one top-level subproject each): the 11 pickers and `picker-bar`, the grid-like helpers and editors, their contracts, manifests, tooltips, and publish pipeline.
@@ -60,10 +60,10 @@ coding agents.
 - [national-identifiers](national-identifiers/index.md): The 188 national personal identifier components, normalization, validation algorithms.
 - [national-identifiers-research-2026-12](national-identifiers-research-2026-12/index.md): Research of 2026-12-17 into national identifiers not yet covered, especially in Asia and Africa: coverage by region, candidates with sources, a priority order.
 - [headless-identifiers](headless-identifiers/index.md): The 188 national identifier components in their own `-headless-identifiers` package per catalog (2026-11-17): the decisions, the order of work, acceptance criteria.
-- [trusted-publishing](trusted-publishing/index.md): OIDC publishing to npm/NuGet: the adoption position, readiness table, checklist.
+- [trusted-publishing](trusted-publishing/index.md): OIDC publishing to npm/NuGet, single-package dispatch, release holds and readiness checklist.
 - [free-open-source-funding](free-open-source-funding/index.md): Funding channels (GitHub Sponsors live, Open Collective planned), terms, and the files that must agree.
 - [special-files-for-public-repos](special-files-for-public-repos/index.md): The top-level files every subproject carries, copy-vs-generate, the sync tooling.
-- [dependabot](dependabot/index.md): Repo-level security updates: the grouped-weekly-PR `.github/dependabot.yml`, 44 entries.
+- [dependabot](dependabot/index.md): Repo-level security updates: grouped weekly updates and a dependency audit that fails on incomplete scans.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
 - [post-quantum-cryptography](post-quantum-cryptography/index.md): Guidance on post-quantum cryptography, and [how it applies here](post-quantum-cryptography/project.md): the inventory, `bin/check-crypto-inventory` and the measured connections.
 - [agent-skills](agent-skills/index.md): The 36 Claude Skills: end-user, maintainer, framework, headless and helpers skills, and five task playbooks.

@@ -110,15 +110,9 @@ const onNpm = (p) => {
     const r = spawnSync("npm", ["view", `${p.name}@${p.version}`, "version"], { encoding: "utf8" });
     return r.status === 0 && r.stdout.trim() === p.version;
 };
-// A package bin/check-package-metadata records as not yet published (the six Alpine helpers, MAUI) has never been released
-// and no publish script covers it yet; the record gives no other reason. It is listed with that record and left out, so it
-// does not stop every other release, until its first release removes the record.
+// Release holds are independent of changelog exceptions.
 const notYet = JSON.parse(
-    fs.readFileSync(
-        process.env.LILY_CHANGELOG_ALLOW ??
-            path.join(top, "bin/check-package-metadata.changelog-allow.json"),
-        "utf8",
-    ),
+    fs.readFileSync(process.env.LILY_RELEASE_HOLDS ?? path.join(top, "bin/release-holds.json"), "utf8"),
 );
 const held = chosen.filter((p) => notYet[p.dir]);
 const candidates = chosen.filter((p) => !notYet[p.dir]);

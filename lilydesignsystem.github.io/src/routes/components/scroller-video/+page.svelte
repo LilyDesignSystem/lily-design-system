@@ -84,7 +84,7 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="group"</code> with <code>aria-label</code> on container, because a plain <code>&lt;div&gt;</code> cannot be named</li>
-      <li><code>role="img"</code> with <code>aria-roledescription="scrollable video"</code> on video area</li>
+      <li><code>role="img"</code> with an optional localized <code>aria-roledescription</code> on the video area</li>
       <li><code>alt</code> text for non-visual access</li>
     </ul>
     <h3>Keyboard</h3>
@@ -100,6 +100,8 @@
       <li><code>progress</code>: number (bindable, default: 0) -- overall scroll progress (0-1)</li>
       <li><code>label</code>: string (required) -- accessible label describing the video story</li>
       <li><code>alt</code>: string (required) -- text alternative describing the video content</li>
+      <li><code>preload</code> accepts <code>auto</code> (default), <code>metadata</code> or <code>none</code> on the video</li>
+      <li><code>aria-roledescription</code> optionally describes the image role in the page language</li>
       <li><code>...restProps</code>: Any additional HTML attributes</li>
     </ul>
 </section>

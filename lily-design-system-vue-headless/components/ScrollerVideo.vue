@@ -36,10 +36,13 @@ const props = withDefaults(
         label: string;
         /** Text alternative describing the video content. */
         alt: string;
+        preload?: "none" | "metadata" | "auto";
+        ariaRoledescription?: string;
         /** Step trigger position in the viewport (0..1). */
         offset?: number;
     }>(),
     {
+        preload: "auto",
         offset: 0.5,
     },
 );
@@ -85,7 +88,7 @@ onMounted(() => {
         <div
             class="scroller-video-background"
             role="img"
-            aria-roledescription="scrollable video"
+            :aria-roledescription="ariaRoledescription"
             :aria-label="alt"
         >
             <video
@@ -94,7 +97,7 @@ onMounted(() => {
                 :src="src"
                 muted
                 playsinline
-                preload="auto"
+                :preload="preload"
             />
         </div>
         <ScrollerBase

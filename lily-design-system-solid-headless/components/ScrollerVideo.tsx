@@ -9,7 +9,7 @@
 // Why muted: scroll-driven scrubbing produces erratic timing that conflicts
 // with the user expectation of audio. The <video> is also preload=auto so
 // frames are seekable as soon as the user reaches the scroller; consumers
-// who care about bandwidth can override via restProps.
+// who care about bandwidth can set preload to "metadata" or "none".
 //
 // Props:
 //   class — string, optional. CSS class name.
@@ -25,7 +25,7 @@
 //
 // Accessibility:
 //   - aria-label on the wrapper
-//   - role="img" + aria-roledescription="scrollable video" + alt on the video
+//   - role="img" + an optional localized role description + alt on the video
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling
@@ -45,6 +45,8 @@ export interface ScrollerVideoProps {
     label: string;
     /** Text alternative describing the video content. */
     alt: string;
+    preload?: "none" | "metadata" | "auto";
+    "aria-roledescription"?: string;
     /** Step trigger position in the viewport (0..1). */
     offset?: number;
     /** Fired when the active step index changes. */
@@ -64,6 +66,8 @@ export default function ScrollerVideo(props: ScrollerVideoProps) {
         "src",
         "label",
         "alt",
+        "aria-roledescription",
+        "preload",
         "offset",
         "onIndexChange",
         "onProgressChange",
@@ -100,7 +104,7 @@ export default function ScrollerVideo(props: ScrollerVideoProps) {
             <div
                 class="scroller-video-background"
                 role="img"
-                aria-roledescription="scrollable video"
+                aria-roledescription={p["aria-roledescription"]}
                 aria-label={p.alt}
             >
                 <video
@@ -109,7 +113,7 @@ export default function ScrollerVideo(props: ScrollerVideoProps) {
                     src={p.src}
                     muted
                     playsinline
-                    preload="auto"
+                    preload={p.preload ?? "auto"}
                 />
             </div>
             <ScrollerBase

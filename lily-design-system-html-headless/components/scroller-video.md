@@ -19,7 +19,6 @@ The markup to copy, as the package ships it.
   <div
     class="scroller-video-background"
     role="img"
-    aria-roledescription="scrollable video"
     aria-label=""
   >
     <video

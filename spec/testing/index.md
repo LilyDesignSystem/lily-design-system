@@ -99,6 +99,13 @@ Six of seven full-catalog headless libraries ship Storybook (the Web Components 
 | angular-headless  | yes (webpack) | 674 / 674   |
 | blazor-headless   | no            | not planned |
 
+## Playwright tests for helpers
+
+`bin/test-helper-browsers` runs one of five suites. Choose `data-grid`, `markdown-editor`, `org-editor`,
+`record-editor` or `record-editor-ports`. The last runs the record editor tests against React, Vue, Solid,
+Angular and Web Components. CI runs Chromium on code changes. The weekly example browser workflow adds
+Firefox and WebKit with `--all`. The scroll benchmark remains opt-in.
+
 ## Playwright e2e on example apps
 
 Re-run in full 2026-10-25 for all seven apps. Earlier: 2026-09-02 (plan P1-T6), every app a fresh full-suite run, not a restamp. Grown substantially since the 2026-08-26 snapshot as rtl-demo, theme-switching, site-preferences, and (svelte-sveltekit) a full 491-page axe-catalog sweep landed. Two real defects were found and fixed in the course of this sweep — see §11.4 acceptance criteria and CHANGELOG.md — rather than being restamped over.
@@ -381,6 +388,10 @@ The weakest left: `widget-keys` 53.7, `label-pack-nunjucks` 57.9, `overflow-navi
 Stryker.NET would be the tool.
 
 ## Performance benchmarks
+
+The render benchmark reports nearest-rank p95 and maximum separately. The grid checks the displayed
+Dose order and replacement values outside the timed loop. Each scroll run starts on a fresh page.
+A virtualized case must advance the first drawn row. A missing case prevents a baseline update.
 
 (2026-11-17, tasks.md P35-T4.) `bin/benchmark` times the shared pure modules at the sizes the helpers meet: a 10,000-row data
 grid (eight columns), a 1,000-task Gantt chart, a 5,000-option listbox. `shared/benchmarks.bench.ts` builds deterministic inputs

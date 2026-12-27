@@ -1,7 +1,7 @@
 # Weekly known-vulnerability audit (tasks.md P38-T10). Advisories are published while the code stands still, so this
 # runs on a schedule, not on push: every pnpm lockfile (pnpm audit) and every published .NET project
-# (dotnet list package --vulnerable). It fails only on a high or critical advisory in what users install, and writes
-# every finding to the run's summary. Run it by hand from the Actions tab, or locally with bin/security-audit.
+# (dotnet list package --vulnerable). Incomplete scans, high or critical production npm advisories and any NuGet
+# vulnerability fail the job. The summary lists findings and scan failures. Run it by hand from the Actions tab, or locally with bin/security-audit.
 name: security audit
 
 on:

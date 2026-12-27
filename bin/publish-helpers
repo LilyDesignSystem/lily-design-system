@@ -32,18 +32,22 @@ set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DRY=""
+VALIDATE=""
 NUGET_ONLY=""
+NPM_ONLY=""
 ONLY=""
 TAG=""
 TAG_GIVEN=""
 prev=""
 for arg in "$@"; do
   case "$prev" in
-    --only) ONLY="$arg"; prev=""; continue ;;
+    --only) [ -n "$arg" ] || exit 2; ONLY="$arg"; prev=""; continue ;;
     --tag) TAG="$arg"; prev=""; continue ;;
   esac
   case "$arg" in
+    --validate-only) VALIDATE=1 ;;
     --dry-run) DRY="--dry-run" ;;
+    --npm-only) NPM_ONLY=1 ;;
     --nuget-only) NUGET_ONLY="1" ;;
     --only) prev="--only" ;;
     --tag) prev="--tag"; TAG_GIVEN="1" ;;
@@ -72,14 +76,25 @@ only_matches() { [ -z "$ONLY" ] || [ "$(basename "$1")" = "$ONLY" ]; }
 # (tasks.md P48-T15: `--only lily-design-system-themes` used to do nothing and exit 0). Alpine's helpers are listed by
 # bin/list-helper-packages but are not yet published, so they are refused too.
 if [ "$prev" = "--only" ]; then echo "--only needs a helper package directory" >&2; exit 2; fi
+BLAZOR_PACKAGES="$("$ROOT/bin/list-helper-packages" blazor)"
 if [ -n "$ONLY" ]; then
   known="$("$ROOT/bin/list-helper-packages" svelte react solid vue html web-components nunjucks alpine angular blazor
     printf '%s\n' lily-design-system-pattern-testers lily-design-system-locale-translations)"
-  if ! printf '%s\n' "$known" | grep -qx -- "$ONLY"; then
+  if ! printf '%s\n' "$known" | grep -Fqx -- "$ONLY"; then
     echo "--only $ONLY names no package bin/publish-helpers publishes (bin/list-helper-packages <framework> lists them)" >&2
     exit 2
   fi
+  if printf '%s\n' "$BLAZOR_PACKAGES" | grep -Fqx -- "$ONLY"; then
+    if [ -n "$NPM_ONLY" ]; then echo "$ONLY requires NuGet" >&2; exit 2; fi
+  elif [ -n "$NUGET_ONLY" ]; then
+    echo "$ONLY requires npm" >&2; exit 2
+  fi
 fi
+
+if [ -n "$NPM_ONLY" ] && [ -n "$NUGET_ONLY" ]; then
+  echo "--npm-only and --nuget-only conflict" >&2; exit 2
+fi
+if [ -n "$VALIDATE" ]; then exit 0; fi
 
 # Real npm and NuGet publishes must run in GitHub Actions (.github/workflows/publish.yml) inside the
 # human-approved `production` environment so every release carries OIDC Trusted Publishing and npm
@@ -225,8 +240,8 @@ fi
 
 # The Blazor NuGet section runs when no --only is given, or when --only
 # names one of the Blazor helper packages (one top-level subproject each).
-BLAZOR_PACKAGES="$("$ROOT/bin/list-helper-packages" blazor)"
-if [ -n "$ONLY" ] && ! printf '%s\n' "$BLAZOR_PACKAGES" | grep -qx -- "$ONLY"; then
+if [ -n "$NPM_ONLY" ]; then exit 0; fi
+if [ -n "$ONLY" ] && ! printf '%s\n' "$BLAZOR_PACKAGES" | grep -Fqx -- "$ONLY"; then
   echo "(--only $ONLY: skipping the Blazor NuGet section)"
   exit 0
 fi

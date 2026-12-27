@@ -26,7 +26,7 @@
     //   - None -- not interactive; any interactive children handle their own keys; the page scrolls with the usual keys, which also drive the video
     //
     // Accessibility:
-    //   - The background is role="img" with aria-roledescription="scrollable video" and aria-label from `alt`
+    //   - The background is role="img" with an optional localized role description and aria-label from `alt`
     //   - The video is muted and has no controls; it carries no sound or captions, so any spoken content needs a text alternative in the steps
     //   - Motion follows the user's scrolling, so it stops when they stop; still honour prefers-reduced-motion in the consumer's CSS
     //
@@ -52,6 +52,8 @@
         src,
         label,
         alt,
+        preload = "auto",
+        "aria-roledescription": roleDescription,
         offset = 0.5,
         onIndexChange = undefined,
         onProgressChange = undefined,
@@ -61,6 +63,8 @@
         src: string;
         label: string;
         alt: string;
+        preload?: "none" | "metadata" | "auto";
+        "aria-roledescription"?: string;
         offset?: number;
         onIndexChange?: (index: number) => void;
         onProgressChange?: (progress: number) => void;
@@ -111,7 +115,7 @@
     <div
         class="scroller-video-background"
         role="img"
-        aria-roledescription="scrollable video"
+        aria-roledescription={roleDescription}
         aria-label={alt}
     >
         <video
@@ -120,7 +124,7 @@
             {src}
             muted
             playsinline
-            preload="auto"
+            {preload}
             onloadedmetadata={seek}
             ondurationchange={seek}
         ></video>

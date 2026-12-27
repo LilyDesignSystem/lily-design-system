@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Run one cell of the helper matrix. Chromium on code changes, all engines weekly.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+suite=${1:?choose a grid or editor suite}
+shift
+packages=()
+directory=lily-design-system-svelte-$suite
+options=(--forbid-only)
+project=chromium
+case "$suite" in
+    data-grid)
+        packages+=(svelte-headless)
+        options+=(--grep-invert 'scroll-benchmark\.spec\.ts') ;;
+    record-editor-ports)
+        directory=lily-design-system-svelte-record-editor
+        packages+=({react,vue,solid,angular,web-components}-record-editor)
+        options+=(--config playwright.ports.config.ts)
+        project='* chromium' ;;
+    markdown-editor|org-editor|record-editor) ;;
+    *) echo "Unknown helper suite: $suite" >&2; exit 2 ;;
+esac
+engines=(chromium)
+if [[ ${1:-} == --all ]]; then
+    engines+=(firefox webkit)
+    shift
+else
+    options+=("--project=$project")
+fi
+if [[ ${1:-} == --install ]]; then
+    shift
+    for package in "${packages[@]}" "${directory#lily-design-system-}"; do
+        pnpm -C "lily-design-system-$package" install --frozen-lockfile --prefer-offline
+    done
+    if [[ "$suite" == data-grid ]]; then pnpm -C lily-design-system-svelte-headless build; fi
+    pnpm -C "$directory" exec playwright install --with-deps "${engines[@]}"
+fi
+exec pnpm -C "$directory" exec playwright test "${options[@]}" "$@"

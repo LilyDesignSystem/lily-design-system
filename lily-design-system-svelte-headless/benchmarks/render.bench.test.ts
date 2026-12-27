@@ -3,6 +3,7 @@ import { Bench } from "tinybench";
 import { mount, unmount } from "svelte";
 import { test } from "vitest";
 
+import { latencySummary } from "./latency";
 import RenderFixture from "./RenderFixture.svelte";
 
 const CASES = [
@@ -17,10 +18,15 @@ const CASES = [
 ] as const;
 
 test("render and unmount distributions", { timeout: 120_000 }, async () => {
-    const results: Record<string, { mean: number; p95: number; samples: number }> = {};
+    const results: Record<string, { mean: number; p95: number; max: number; samples: number }> = {};
 
     for (const variant of CASES) {
-        const bench = new Bench({ iterations: 10, time: 400, warmupTime: 100 });
+        const bench = new Bench({
+            retainSamples: true,
+            iterations: 10,
+            time: 400,
+            warmupTime: 100,
+        });
         bench.add(variant, async () => {
             const target = document.createElement("div");
             document.body.append(target);
@@ -29,12 +35,15 @@ test("render and unmount distributions", { timeout: 120_000 }, async () => {
             target.remove();
         });
         await bench.run();
-        const latency = bench.tasks[0].result?.latency;
-        const error = (bench.tasks[0].result as { error?: unknown } | undefined)?.error;
-        if (!latency) throw new Error(`${variant}: no result: ${String(error)}`);
+        const result = bench.tasks[0].result;
+        if (result.state === "errored") throw result.error;
+        if (result.state !== "completed" || !result.latency.samples)
+            throw new Error(`${variant}: missing latency samples`);
+        const { latency } = result;
+        const samples = result.latency.samples;
         results[variant] = {
             mean: latency.mean,
-            p95: latency.p95 ?? latency.max,
+            ...latencySummary(samples),
             samples: latency.samplesCount,
         };
     }

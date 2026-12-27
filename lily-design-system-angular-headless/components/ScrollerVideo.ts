@@ -25,10 +25,10 @@ import { ScrollerBase } from "./ScrollerBase";
         <div
             class="scroller-video-background"
             role="img"
-            aria-roledescription="scrollable video"
+            [attr.aria-roledescription]="roleDescription()"
             [attr.aria-label]="alt()"
         >
-            <video #video class="scroller-video-element" [src]="src()" [muted]="true" playsinline preload="auto"></video>
+            <video #video class="scroller-video-element" [src]="src()" [muted]="true" playsinline [attr.preload]="preload()"></video>
         </div>
         <lily-scroller-base
             className="scroller-video-foreground"
@@ -50,6 +50,8 @@ export class ScrollerVideo implements OnInit {
     /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly alt = input.required<string>();
+    readonly preload = input<"none" | "metadata" | "auto">("auto");
+    readonly roleDescription = input<string>();
     readonly offset = input<number>(0.5);
     readonly className = input<string>("");
     readonly indexChange = output<number>();

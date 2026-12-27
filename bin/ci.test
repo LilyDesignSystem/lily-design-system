@@ -130,7 +130,11 @@ git config user.name test
 git config commit.gpgsign false
 cat > "$scratch/jobs.sh" <<'EOF'
 JOBS=(alpha consumer-smoke)
-build_units() { add_unit nunjucks "alpha"; add_unit consumer "consumer-smoke"; }
+build_units() {
+    add_unit nunjucks "alpha"
+    add_unit consumer "consumer-smoke"
+    if [ "${FAKE_AUDIT:-}" = 1 ]; then add_unit audit "security-audit"; fi
+}
 job_alpha() {
     step "alpha: first" true
     case "${FAKE_ALPHA:-pass}" in
@@ -200,6 +204,22 @@ run_full 0 env FAKE_ALPHA=commit LILY_CI_NO_CACHE=1 bin/ci --full
 sha="$(git rev-parse HEAD)"
 echo "2026-01-01T00:00:00Z" > ".git/lily-ci/consumer-smoke-$sha"
 refused "a run during which HEAD moved" "stayed at one commit"
+
+# The daily audit cache must notice changes to the scanner and .NET dependencies (P101-T12).
+printf '#!/bin/sh\necho scan >> .ci/scans\n' > bin/security-audit
+chmod +x bin/security-audit
+echo '<PackageReference Include="Example" Version="1" />' > example.csproj
+git add bin/security-audit example.csproj
+run_full 0 env FAKE_AUDIT=1 LILY_CI_NO_CACHE= bin/ci --full
+run_full 0 env FAKE_AUDIT=1 LILY_CI_NO_CACHE= bin/ci --full
+[ "$(grep -c scan .ci/scans)" = 1 ] || fail "unchanged scan was not cached"
+echo '<PackageReference Include="Example" Version="2" />' > example.csproj
+run_full 0 env FAKE_AUDIT=1 LILY_CI_NO_CACHE= bin/ci --full
+[ "$(grep -c scan .ci/scans)" = 2 ] || fail "audit ignored a project edit"
+echo '# new scanner' >> bin/security-audit
+run_full 0 env FAKE_AUDIT=1 LILY_CI_NO_CACHE= bin/ci --full
+[ "$(grep -c scan .ci/scans)" = 3 ] || fail "audit ignored a scanner edit"
+
 cd "$repo"
 echo "edit" >> README.md
 

@@ -1,7 +1,7 @@
 import { mount } from "svelte";
 import OrgEditor from "../OrgEditor.svelte";
 
-const labels = {
+const messages = {
     heading: "Heading",
     promote: "Promote",
     demote: "Demote",
@@ -32,7 +32,7 @@ mount(OrgEditor, {
     props: {
         label: "Notes",
         toolbarLabel: "Formatting",
-        labels,
+        messages,
         value: "* Ship the release",
         today: "2026-10-24",
         name: "notes",
