@@ -4812,7 +4812,7 @@ yet. Svelte first, then the other nine data-grid catalogs.
       and Angular, whose events return nothing). HTML, Nunjucks and Web Components too, for the `onCellEdit` property, and Blazor with
       `CellEditHandler` (Alpine's grid does not edit). Both messages are in the 64 label
       packs, 63 of them unreviewed drafts. The kanban board, calendar and Gantt chart are P89-T1b.
-- [ ] **P89-T1b The same for the other boards.** The kanban board (field edits), calendar and Gantt chart also edit in place and
+- [x] **P89-T1b The same for the other boards.** The kanban board (field edits), calendar and Gantt chart also edit in place and
       do not wait for a promise. Give them the grid's behaviour (spec/data-grid §8.170 to §8.173): busy until the save settles, the
       draft or old value kept and the failure said when it does not. Svelte first, then the ports. Verify: the grid's tests, ported.
       Progress (2026-12-26): Svelte done for all three (`slow-save.test.ts` in each), kanban titles too; the logic is
@@ -4829,8 +4829,8 @@ yet. Svelte first, then the other nine data-grid catalogs.
       `FieldEditHandler` and `TitleEditHandler` save, and `OnFieldEdit` and `OnTitleEdit` follow. Checked in a Blazor Server app
       in the same three browsers: a record arriving above the one being edited took the focus, and in Chromium saved the half-typed
       value, fixed. `savingEdit`, `saveFailed`, `savingTitle` and `saveTitleFailed` are in all
-      64 label packs, 63 of them unreviewed drafts. Left: the HTML and Web Components Gantt chart (same fault; the Web Components
-      patch needs refreshing with it, and `KNOWN_GAPS` in `bin/check-label-packs` lists its two labels until then). `onTaskChange` in the Gantt chart does not wait either.
+      64 label packs, 63 of them unreviewed drafts.
+      The HTML and Web Components Gantt charts done 2026-12-27, tests in both. `onTaskChange` is P89-T1j.
 - [x] **P89-T1c A click on the next field is lost.** Clicking another field's button while an editor is open saved and closed the
       first editor but did not open the second, and focus went to the page. The press takes focus from the editor, and closing it
       moves the next field from under the pointer (every catalog) or redraws it (HTML, Web Components, the Nunjucks calendar), so by
@@ -4869,6 +4869,9 @@ yet. Svelte first, then the other nine data-grid catalogs.
       chart from days and fields (a new range or field list). Columns, days, events and fields are now keyed by id, or by start date,
       and read their values where they are drawn. A `keep-focus.test.tsx` in each board focuses every control in turn, and fails
       without the fix; checked too in Chromium, Firefox and WebKit, with new data arriving on a focused button and mid-typing.
+- [ ] **P89-T1j A date or progress change that can fail, in the Gantt charts.** `onTaskChange` (bar drag and resize, the edit row's
+      Save, percent) does not wait for a promise in any catalog. Give it the field edit's behaviour: busy until the save settles,
+      the old dates kept and the failure said when it does not. Svelte first, then the ports. Verify: a test in each Gantt chart.
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

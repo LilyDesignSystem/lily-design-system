@@ -125,7 +125,7 @@ const specBody = specSource.slice(specSource.indexOf("= {", specStart) + 2, spec
 const SPEC = new Function(`return ${specBody}`)();
 // Labels a port has not received yet, as `"<catalog> <helper>": ["key"]`: only while a Svelte feature is being ported. A gap that has
 // closed fails the check, so it comes off the list. These two wait for the Gantt chart's save that can fail (tasks.md P89-T1b).
-const KNOWN_GAPS = { "html gantt-chart": ["savingEdit", "saveFailed"], "web-components gantt-chart": ["savingEdit", "saveFailed"] };
+const KNOWN_GAPS = {};
 // Last arguments a helper always passes and the packs do not say. Making them optional in the type would only weaken it.
 const NOT_SAID = { "data-grid": { selectionAnnouncement: 1 } }; // how many selected rows a filter hides (tasks.md P100-T2)
 const MAIN = {
