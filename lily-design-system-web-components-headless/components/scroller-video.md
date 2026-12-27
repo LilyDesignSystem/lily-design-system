@@ -14,6 +14,8 @@ From the Storybook story, `components/scroller-video.stories.ts`.
   label="Our story in video"
   alt="A time-lapse of the harbour at dawn"
   offset="0.5"
+  preload="none"
+  role-description="scrollable video"
   ><div>Step 1</div>
   <div>Step 2</div>
   <div>Step 3</div></lily-scroller-video
