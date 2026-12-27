@@ -8,9 +8,13 @@
     each, Shift for ten), Home, End, Enter to collapse and restore, and a
     pointer drag across the parent. OnCommit gets the settled value once per
     moving key press and once at the end of a drag (tasks.md P85-T9).
+
+    --splitter-position is rendered here too, so a Value, Min, Max or UnitSize
+    changed from outside moves the divider, and prerendered markup has it. Your
+    own style attribute follows it.
 *@
 
-<div @ref="Root" class="@($"splitter {CssClass}".Trim())" role="separator" aria-label="@Label" aria-orientation="@Orientation" aria-valuenow="@Value" aria-valuemin="@Min" aria-valuemax="@Max" tabindex="0" @attributes="AdditionalAttributes"></div>
+<div @ref="Root" class="@($"splitter {CssClass}".Trim())" role="separator" aria-label="@Label" aria-orientation="@Orientation" aria-valuenow="@Text(Position)" aria-valuemin="@Text(Min)" aria-valuemax="@Text(Max)" tabindex="0" @attributes="AdditionalAttributes" style="@Style"></div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
@@ -29,6 +33,22 @@
     [Parameter] public EventCallback<double> OnCommit { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    // Value kept in the range, as shared/widget-keys.ts splitterValue does.
+    private double Position => Math.Min(Max, Math.Max(Min, double.IsFinite(Value) ? Value : 50));
+
+    private string Style
+    {
+        get
+        {
+            var position = UnitSize is > 0 and var unit && double.IsFinite(unit) ? $"{Text(Position * unit)}px" : $"{Text(Position)}%";
+            var own = AdditionalAttributes?.GetValueOrDefault("style")?.ToString();
+            return $"--splitter-position: {position}; {own}".TrimEnd();
+        }
+    }
+
+    // CSS and ARIA numbers take a point whatever the culture.
+    private static string Text(double value) => value.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
     protected override string Kind => "splitter";
 

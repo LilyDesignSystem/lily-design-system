@@ -73,6 +73,39 @@ test("the splitter's keys reach @bind-Value", async ({ page }) => {
     await expect(page.getByTestId("splitter")).toHaveAttribute("aria-valuenow", "100");
 });
 
+// The divider's place is --splitter-position, which C# renders and the script writes while dragging (tasks.md P85-T9).
+test("the splitter's position follows its value: set from C#, by key and by drag", async ({
+    page,
+}) => {
+    const splitter = page.getByTestId("splitter");
+    const state = page.getByTestId("splitter-state");
+    const position = () =>
+        splitter.evaluate((node: HTMLElement) =>
+            node.style.getPropertyValue("--splitter-position"),
+        );
+    await page.getByTestId("splitter-set").click();
+    await expect(state).toHaveText("Splitter: 30");
+    await expect.poll(position).toBe("30%");
+    await splitter.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(state).toHaveText("Splitter: 31");
+    await expect.poll(position).toBe("31%");
+
+    // The demo page gives the empty separator no height, so there is nothing to press without one.
+    await page.addStyleTag({ content: '[data-testid="splitter"] { block-size: 12px; }' });
+    await splitter.scrollIntoViewIfNeeded();
+    const own = (await splitter.boundingBox())!;
+    const parent = (await splitter.locator("..").boundingBox())!;
+    const y = own.y + own.height / 2;
+    await page.mouse.move(own.x + own.width / 2, y);
+    await page.mouse.down();
+    await page.mouse.move(parent.x + parent.width * 0.6, y, { steps: 8 });
+    await page.mouse.up();
+    await expect(state).toHaveText("Splitter: 60");
+    await expect.poll(position).toBe("60%");
+    await expect(splitter).toHaveAttribute("aria-valuenow", "60");
+});
+
 test("the split view's divider reaches @bind-SplitPercent", async ({ page }) => {
     await page.getByTestId("split-view").getByRole("separator").focus();
     await page.keyboard.press("Home");

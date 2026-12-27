@@ -44,4 +44,54 @@ public class SplitterCommitTests : TestContext
         var options = Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[2]!;
         Assert.Equal(1.0, options.GetType().GetProperty("unitSize")!.GetValue(options));
     }
+
+    // A value changed from outside moves the divider (tasks.md P85-T9): the property is rendered, as in React, Vue and Solid.
+    [Fact]
+    public void A_Value_changed_from_outside_moves_the_position()
+    {
+        var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Resize").Add(x => x.Value, 30));
+        Assert.Equal("--splitter-position: 30%;", cut.Find(".splitter").GetAttribute("style"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 70));
+        Assert.Equal("--splitter-position: 70%;", cut.Find(".splitter").GetAttribute("style"));
+        Assert.Equal("70", cut.Find(".splitter").GetAttribute("aria-valuenow"));
+    }
+
+    [Fact]
+    public void The_position_is_in_pixels_with_UnitSize_and_stays_in_the_range()
+    {
+        var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Width").Add(x => x.Value, 256).Add(x => x.Min, 200)
+            .Add(x => x.Max, 480).Add(x => x.UnitSize, 2));
+        Assert.Equal("--splitter-position: 512px;", cut.Find(".splitter").GetAttribute("style"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Value, 900));
+        Assert.Equal("--splitter-position: 960px;", cut.Find(".splitter").GetAttribute("style"));
+        Assert.Equal("480", cut.Find(".splitter").GetAttribute("aria-valuenow"));
+    }
+
+    [Fact]
+    public void The_consumers_own_style_is_kept()
+    {
+        var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Resize").AddUnmatched("style", "inline-size: 4px")
+            .AddUnmatched("data-test", "d"));
+        var root = cut.Find(".splitter");
+        Assert.Equal("--splitter-position: 50%; inline-size: 4px", root.GetAttribute("style"));
+        Assert.Equal("d", root.GetAttribute("data-test"));
+    }
+
+    [Fact]
+    public void Numbers_are_written_with_a_point_in_every_culture()
+    {
+        var before = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("de-DE");
+        try
+        {
+            var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Breite").Add(x => x.Value, 12.5).Add(x => x.Min, 0.5)
+                .Add(x => x.Max, 99.5));
+            var root = cut.Find(".splitter");
+            Assert.Equal("--splitter-position: 12.5%;", root.GetAttribute("style"));
+            Assert.Equal("12.5", root.GetAttribute("aria-valuenow"));
+            Assert.Equal("0.5", root.GetAttribute("aria-valuemin"));
+            Assert.Equal("99.5", root.GetAttribute("aria-valuemax"));
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = before; }
+    }
 }
