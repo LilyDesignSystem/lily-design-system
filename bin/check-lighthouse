@@ -6,6 +6,8 @@
 // Accessibility, best practices and SEO may not fall at all; performance, which varies from run to run, may fall by up to
 // PERF_SLACK points. --update records the scores measured now (say why in the commit). Lighthouse is the pinned version
 // below, installed into a temporary directory when LIGHTHOUSE is not set; Chrome is CHROME_PATH, or Playwright's Chromium.
+// The server compresses text as GitHub Pages does (tasks.md P99-T7): uncompressed, /components/ scored 68 where the
+// published page scores in the nineties.
 //
 // Usage: bin/check-lighthouse [--update]     (weekly: bin/ci --job lighthouse)
 "use strict";
@@ -14,6 +16,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 const os = require("node:os");
 const path = require("node:path");
+const zlib = require("node:zlib");
 const { execFile, execFileSync } = require("node:child_process");
 const { promisify } = require("node:util");
 const run = promisify(execFile);
@@ -66,7 +69,7 @@ function chromePath() {
     }
 }
 
-// A static server for the build: a directory serves its index.html, as GitHub Pages does.
+// A static server for the build: a directory serves its index.html and text is gzipped, as GitHub Pages does.
 const TYPES = {
     ".html": "text/html; charset=utf-8",
     ".js": "text/javascript",
@@ -87,8 +90,16 @@ const server = http.createServer((req, res) => {
         file = path.join(file, "index.html");
     else if (!fs.existsSync(file) && fs.existsSync(file + ".html")) file += ".html";
     if (!fs.existsSync(file)) return res.writeHead(404).end();
-    res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
-    fs.createReadStream(file).pipe(res);
+    const type = TYPES[path.extname(file)] || "application/octet-stream";
+    const gzip =
+        /^text\/|javascript|json|xml/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"]);
+    res.writeHead(200, {
+        "content-type": type,
+        ...(gzip ? { "content-encoding": "gzip", vary: "accept-encoding" } : {}),
+    });
+    const body = fs.createReadStream(file);
+    if (gzip) body.pipe(zlib.createGzip()).pipe(res);
+    else body.pipe(res);
 });
 
 // The server answers in this process, so Lighthouse must run asynchronously: execFileSync would block the event loop and

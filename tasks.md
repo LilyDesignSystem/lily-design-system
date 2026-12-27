@@ -5718,9 +5718,12 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       `registry-versions.yml` (`bin/check-registry-versions`: a version still missing two days after its commit). A test with a
       stand-in `gh` forces each case; the first real failure on `main` is still to be seen. A new scheduled workflow must be added to
       the list in `scheduled-results.yml`; `bin/report-scheduled-run.test` fails when one is missing.
-- [ ] **P99-T7 (P1) Make `/components/` on the docs site faster.**
+- [x] **P99-T7 (P1) Make `/components/` on the docs site faster.**
       Lighthouse performance is 63 against a floor of 73. Advice: measure first; the page lists all 674 components. Verify:
       `bin/check-lighthouse` passes without lowering the floor.
+      Done 2026-12-27: `b9faacd629` shrank the download, and measuring showed the rest was the check itself: its server
+      sent files uncompressed, where GitHub Pages sends gzip (36 KB for this page's 388 KB of HTML). Served as Pages does,
+      the page scores 96 to 99 (largest contentful paint 1.9 s, not 7.9 s), and all five pages pass. The floors are unchanged.
 - [ ] (needs a clinical safety decision) **P99-T8 (P1) Settle how `ageParts` counts from the end of a month.**
       Born 31 January 2025, on 28 February 2026 the result is 12 months and 28 days, but the function's comment says 13 months.
       Born 29 February 2008, on 28 February 2026 it is 17 years. Advice: choose the rule, write it in
