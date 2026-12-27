@@ -546,6 +546,74 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="card-download-card">
+        <h2 id="card-download-card">Card: a document to download</h2>
+        <p>Uses <a href="/components/card/">card</a>. Tags: card, download, document, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/download-card.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Card: a document to download markup"><code>&lt;!-- A document offered as one card (tasks.md P95-T11). The link&#x27;s text is the document&#x27;s title, and it goes straight to
+     the file. Its type, size, length and language are words the consumer writes, linked to the link with
+     aria-describedby, so a screen reader hears them with the title and nobody opens a large file by surprise. One link
+     carries data-lily-card-link, so the theme stretches it over the card; the Welsh version stays above it and keeps its
+     own target, named in Welsh with lang and hreflang. Add the download attribute only if saving the file, not opening
+     it, is what the person expects. --&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h3&gt;
+    &lt;a
+      href=&quot;/documents/annual-report-2025-26.pdf&quot;
+      type=&quot;application/pdf&quot;
+      aria-describedby=&quot;annual-report-file&quot;
+      data-lily-card-link
+      &gt;Annual report 2025 to 2026&lt;/a
+    &gt;
+  &lt;/h3&gt;
+  &lt;p id=&quot;annual-report-file&quot;&gt;PDF, 2.3 MB, 48 pages, English&lt;/p&gt;
+  &lt;p&gt;What the health board did, what it spent and what it plans next.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a
+      href=&quot;/documents/annual-report-2025-26-cy.pdf&quot;
+      type=&quot;application/pdf&quot;
+      hreflang=&quot;cy&quot;
+      lang=&quot;cy&quot;
+      &gt;Adroddiad blynyddol 2025 i 2026 (PDF, 2.4 MB)&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="card-publication-card">
+        <h2 id="card-publication-card">Card: a publication</h2>
+        <p>Uses <a href="/components/card/">card</a>. Tags: card, publication, document, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/publication-card.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Card: a publication markup"><code>&lt;!-- A publication as one card (tasks.md P95-T11). The link&#x27;s text is the title and leads to the page you can read; what
+     kind of publication it is and its dates are words, each date in a &lt;time&gt;, linked to the link with aria-describedby.
+     The other format is its own link, above the card&#x27;s link, and says which publication it is, its type and its size, so
+     it still makes sense when a screen reader lists the links. Every word, date format and unit is the consumer&#x27;s. --&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;h3&gt;
+    &lt;a
+      href=&quot;/publications/winter-vaccination-guidance&quot;
+      aria-describedby=&quot;winter-guidance-details&quot;
+      data-lily-card-link
+      &gt;Winter vaccination guidance for care homes&lt;/a
+    &gt;
+  &lt;/h3&gt;
+  &lt;p id=&quot;winter-guidance-details&quot;&gt;
+    Guidance, published &lt;time datetime=&quot;2026-11-03&quot;&gt;3 November 2026&lt;/time&gt;, updated
+    &lt;time datetime=&quot;2026-12-01&quot;&gt;1 December 2026&lt;/time&gt;
+  &lt;/p&gt;
+  &lt;p&gt;Who is offered which vaccine, when to book, and how to record consent.&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a
+      href=&quot;/publications/winter-vaccination-guidance.pdf&quot;
+      type=&quot;application/pdf&quot;
+      &gt;Winter vaccination guidance as a PDF, 640 KB&lt;/a
+    &gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="card-whole-card-link">
         <h2 id="card-whole-card-link">Card: the whole card as one link</h2>
         <p>Uses <a href="/components/card/">card</a>, <a href="/components/button/">button</a>. Tags: card, navigation, link. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html">Source</a>.</p>

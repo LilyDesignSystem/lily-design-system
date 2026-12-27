@@ -5078,8 +5078,10 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [x] (checked 2026-12-18: all nine catalogs set `lang` only when the text is the language's own name, never on a consumer's label;
       nothing to fix) P95-T10 Check that `locale-picker` shows each language's endonym with `lang` on its option in all catalogs (WCAG
       3.1.2); fix where it does not.
-- [ ] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
+- [x] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
       link pattern).
+      Done 2026-12-27: `recipes/card/download-card.html` and `recipes/card/publication-card.html`; in Chromium, Firefox and
+      WebKit at 320px the card's text follows its link and the other format keeps its own target. No example page.
 - [x] (done 2026-12-18 as `browser-tests/rtl-mirror-themed.browser.ts`; it found the select arrow, joined fields, care card, timeline,
       slider and NHS Wales details and inset text drawn on fixed sides in the 74 themes, fixed, and kept by `bin/check-theme` rule 34)
       P95-T12 One Arabic `dir="rtl"` page in the responsive sweep, loaded in every theme.

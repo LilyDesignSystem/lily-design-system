@@ -503,6 +503,74 @@ Uses [button-group](https://lilydesignsystem.com/components/button-group/), [but
 </div>
 ```
 
+## Card: a document to download
+
+Uses [card](https://lilydesignsystem.com/components/card/). Tags: card, download, document, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/download-card.html).
+
+```html
+<!-- A document offered as one card (tasks.md P95-T11). The link's text is the document's title, and it goes straight to
+     the file. Its type, size, length and language are words the consumer writes, linked to the link with
+     aria-describedby, so a screen reader hears them with the title and nobody opens a large file by surprise. One link
+     carries data-lily-card-link, so the theme stretches it over the card; the Welsh version stays above it and keeps its
+     own target, named in Welsh with lang and hreflang. Add the download attribute only if saving the file, not opening
+     it, is what the person expects. -->
+<div class="card">
+  <h3>
+    <a
+      href="/documents/annual-report-2025-26.pdf"
+      type="application/pdf"
+      aria-describedby="annual-report-file"
+      data-lily-card-link
+      >Annual report 2025 to 2026</a
+    >
+  </h3>
+  <p id="annual-report-file">PDF, 2.3 MB, 48 pages, English</p>
+  <p>What the health board did, what it spent and what it plans next.</p>
+  <p>
+    <a
+      href="/documents/annual-report-2025-26-cy.pdf"
+      type="application/pdf"
+      hreflang="cy"
+      lang="cy"
+      >Adroddiad blynyddol 2025 i 2026 (PDF, 2.4 MB)</a
+    >
+  </p>
+</div>
+```
+
+## Card: a publication
+
+Uses [card](https://lilydesignsystem.com/components/card/). Tags: card, publication, document, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/publication-card.html).
+
+```html
+<!-- A publication as one card (tasks.md P95-T11). The link's text is the title and leads to the page you can read; what
+     kind of publication it is and its dates are words, each date in a <time>, linked to the link with aria-describedby.
+     The other format is its own link, above the card's link, and says which publication it is, its type and its size, so
+     it still makes sense when a screen reader lists the links. Every word, date format and unit is the consumer's. -->
+<div class="card">
+  <h3>
+    <a
+      href="/publications/winter-vaccination-guidance"
+      aria-describedby="winter-guidance-details"
+      data-lily-card-link
+      >Winter vaccination guidance for care homes</a
+    >
+  </h3>
+  <p id="winter-guidance-details">
+    Guidance, published <time datetime="2026-11-03">3 November 2026</time>, updated
+    <time datetime="2026-12-01">1 December 2026</time>
+  </p>
+  <p>Who is offered which vaccine, when to book, and how to record consent.</p>
+  <p>
+    <a
+      href="/publications/winter-vaccination-guidance.pdf"
+      type="application/pdf"
+      >Winter vaccination guidance as a PDF, 640 KB</a
+    >
+  </p>
+</div>
+```
+
 ## Card: the whole card as one link
 
 Uses [card](https://lilydesignsystem.com/components/card/), [button](https://lilydesignsystem.com/components/button/). Tags: card, navigation, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html).
