@@ -148,6 +148,27 @@ public class FieldTests : TestContext
         Assert.Equal(new object?[] { "dose", "", false }, handle.Sets[0]);
     }
 
+    [Fact]
+    public void A_callers_aria_describedby_on_a_fieldset_is_read_last_not_instead()
+    {
+        var cut = Make(p => p.Add(x => x.InputId, "c").Add(x => x.Description, "Choose one").Add(x => x.Error, "Choose")
+            .Add(x => x.As, "fieldset").AddUnmatched("aria-describedby", "extra"));
+        Assert.Equal("c-desc c-error extra", cut.Find("fieldset").GetAttribute("aria-describedby"));
+    }
+
+    [Fact]
+    public void A_callers_aria_describedby_goes_to_the_control_unless_the_wrapper_has_a_role()
+    {
+        var plain = Make(p => p.Add(x => x.InputId, "n").Add(x => x.Description, "Full name").AddUnmatched("aria-describedby", "extra"));
+        Assert.Equal("n-desc extra", plain.Instance.DescribedByIds);
+        Assert.False(plain.Find("div").HasAttribute("aria-describedby"));
+
+        var grouped = Make(p => p.Add(x => x.InputId, "s").Add(x => x.Description, "In cm")
+            .AddUnmatched("role", "group").AddUnmatched("aria-describedby", "extra"));
+        Assert.Equal("s-desc", grouped.Instance.DescribedByIds);
+        Assert.Equal("extra", grouped.Find("div").GetAttribute("aria-describedby"));
+    }
+
 #pragma warning disable BL0016
     // import resolves at once; the module's attach waits until the test resolves it.
     private sealed class PendingAttachRuntime(Task<IJSObjectReference> attach) : IJSRuntime, IJSObjectReference

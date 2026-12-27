@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** an `aria-describedby` you pass to `Field` replaced the description and error ids on `as="fieldset"`, so
+  neither was read. It is now read after them. On a plain field it goes to the control, as in Svelte, not the wrapper
+  (a wrapper with a `role` keeps it) (tasks.md P96-T46).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
   click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled it
   no longer focuses a disabled one (tasks.md P85-T17).

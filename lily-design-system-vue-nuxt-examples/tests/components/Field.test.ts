@@ -153,4 +153,52 @@ describe("Field follows Svelte's contract (P86-T3, P86-T10)", () => {
             "true",
         ]);
     });
+
+    test("a caller's aria-describedby on a fieldset is read after the description and the error, not instead", () => {
+        const { container } = render(Subject, {
+            props: {
+                label: "Contact",
+                inputId: "c",
+                description: "Choose one",
+                error: "Choose",
+                as: "fieldset",
+            },
+            attrs: { "aria-describedby": "extra" },
+            slots: { default: "x" },
+        });
+        expect(container.firstElementChild!.getAttribute("aria-describedby")).toBe(
+            "c-desc c-error extra",
+        );
+    });
+
+    test("a caller's aria-describedby on a field goes to its control, or stays with a wrapper that has a role", async () => {
+        const { container } = render(Subject, {
+            props: { label: "Name", inputId: "n", description: "Full name" },
+            attrs: { "aria-describedby": "extra" },
+            slots: { default: '<input id="n" />' },
+        });
+        await nextTick();
+        expect(container.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+            "n-desc extra",
+        );
+        expect(container.firstElementChild!.hasAttribute("aria-describedby")).toBe(false);
+
+        // A change made by the caller later reaches the control too.
+        const changing = render(Subject, {
+            props: { label: "Weight", inputId: "w", "aria-describedby": "kg" },
+            slots: { default: '<input id="w" />' },
+        });
+        await changing.rerender({ "aria-describedby": "lb" });
+        await nextTick();
+        expect(changing.container.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+            "lb",
+        );
+
+        const grouped = render(Subject, {
+            props: { label: "Size", description: "In cm" },
+            attrs: { role: "group", "aria-describedby": "extra" },
+            slots: { default: "x" },
+        });
+        expect(grouped.container.firstElementChild!.getAttribute("aria-describedby")).toBe("extra");
+    });
 });
