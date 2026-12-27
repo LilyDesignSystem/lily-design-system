@@ -48,7 +48,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
   </ItemGroup>
 
   <!-- A real dependency on the headless catalog's DataTable family — "depend on, don't vendor". ProjectReference rather than

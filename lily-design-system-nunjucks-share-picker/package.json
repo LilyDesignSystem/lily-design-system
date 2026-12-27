@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "jsdom": "^31.3.0",
-    "nunjucks": "^3.2.4",
+    "nunjucks": "^3.2.5",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

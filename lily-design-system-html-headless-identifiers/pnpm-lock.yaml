@@ -23,19 +23,19 @@ importers:
         version: 26.6.12
       '@wdio/cli':
         specifier: ^10.2.0
-        version: 10.2.0(@types/node@26.6.12)(bare-buffer@3.7.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 10.2.0(@types/node@26.6.12)(bare-buffer@3.7.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/local-runner':
         specifier: ^10.2.0
-        version: 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+        version: 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/mocha-framework':
         specifier: ^10.2.0
-        version: 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/spec-reporter':
         specifier: ^10.2.0
         version: 10.2.0
       chromedriver:
-        specifier: ^159.0.3
-        version: 159.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        specifier: ^159.0.4
+        version: 159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       storybook:
         specifier: ^11.1.0
         version: 11.1.0(react@19.3.1)
@@ -47,7 +47,7 @@ importers:
         version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
       wdio-chromedriver-service:
         specifier: ^8.1.1
-        version: 8.1.1(@wdio/types@10.2.0)(chromedriver@159.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+        version: 8.1.1(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
 
 packages:
 
@@ -1086,6 +1086,10 @@ packages:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
     engines: {node: '>= 20'}
 
+  agent-base@9.0.1:
+    resolution: {integrity: sha512-X+DyIGm74CngI4yfZLr3L5Ck5SoH2ItAXirT5iqP92UckAY4pCeTwRDTX+RclaCtO7WkTMP+OcHIHQ4qcDxPeA==}
+    engines: {node: '>= 20'}
+
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
     engines: {node: '>=8'}
@@ -1235,8 +1239,8 @@ packages:
     resolution: {integrity: sha512-Ec2Z7wpcKBiMpR7DxteoqS/sq5G5d2A4fpxzPv6+fD7xNNdrTghn7L11YwV5EN1B3i72Erc3XVT5FkWIDx90+A==}
     engines: {node: '>= 22.22'}
 
-  chromedriver@159.0.3:
-    resolution: {integrity: sha512-jFqYg3uXZpRMteKcxdcO3f1ZsBHRqegeWhvfRJ5bNabO1fRpj6OnUTxxAfK7LTxYDhr6twqEsqoqHo5mczGlbA==}
+  chromedriver@159.0.4:
+    resolution: {integrity: sha512-ge7dphhP1usciflnlsY4PvUheMBvYJ7vrYHMfK3EFUE1pomdPQoIjYlWP5K26Cg5faPietozAtPCZmgDIJpVMg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1312,8 +1316,8 @@ packages:
   css-value@0.0.1:
     resolution: {integrity: sha512-FUV3xaJ63buRLgHrLQVlVgQnQdR4yqdLGaDu7g8CQcWjInDfM9plBTPI9FRfpahju1UBSaMckeb2/46ApS/V1Q==}
 
-  data-uri-to-buffer@8.0.0:
-    resolution: {integrity: sha512-6UHfyCux51b8PTGDgveqtz1tvphBku5DrMKKJbFAZAJOI2zsjDpDoYE1+QGj7FOMS4BdTFNJsJiR3zEB0xH0yQ==}
+  data-uri-to-buffer@8.0.1:
+    resolution: {integrity: sha512-uQpz2DxniOjAe35bl540vz44jsMwmcVN5Spn3b7/GlvZIo1jZRp6nCmk7cPzn2xDkhEZC5RYb0ffAuwlXRjyuw==}
     engines: {node: '>= 20'}
 
   debug@4.3.1:
@@ -1352,11 +1356,11 @@ packages:
   defaults@1.0.4:
     resolution: {integrity: sha512-eFuaLoy/Rxalv2kr+lqMlUnrDWV+3j4pljOIJgLIhI058IQfWJ7vXhyEIHu+HtC738klGALYxOKDO0bQP3tg8A==}
 
-  degenerator@7.0.2:
-    resolution: {integrity: sha512-j47S7YEAqh4U3UR355ts14Ipq0Zgn+AaMRdJuoyF7Ry2eSazevFvaviLMp0iOXAq7/FiBs3/33UIkE7rWRoLWQ==}
+  degenerator@7.0.3:
+    resolution: {integrity: sha512-S8H4B93G4WUY8TR1P1AlQoie4Ar7CJKCvPjj+c9RXIq3XbIIqstBHNjTz4Go1uyBVXz/hZMhvhpWCFx6cdWiqQ==}
     engines: {node: '>= 20'}
     peerDependencies:
-      quickjs-wasi: ^3.0.0
+      quickjs-wasi: ^3.11.0
 
   delayed-stream@1.0.0:
     resolution: {integrity: sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==}
@@ -1562,8 +1566,8 @@ packages:
     resolution: {integrity: sha512-kVCxPF3vQM/N0B1PmoqVUqgHP+EeVjmZSQn+1oCRPxd2P21P2F19lIgbR3HBosbB1PUhOAoctJnfEn2GbN2eZA==}
     engines: {node: '>=18'}
 
-  get-uri@8.0.2:
-    resolution: {integrity: sha512-H1sU7ppM+Hdb+FJgOTaQ7SHiV7ogUgnb+VgZ55Dz3YzLqZ4bMAClcdveHYt56npM9M7eclEg1j92ZnmSOP9uhA==}
+  get-uri@8.0.3:
+    resolution: {integrity: sha512-23DSFL9GKYZvpXaRCNR2toUKlp3Qc8pUo0qcfC12QwGTOZkA3xlEDgg+9RjCyF9LMK4+GQ0CjRii3PkIFCCByg==}
     engines: {node: '>= 20'}
 
   glob@14.0.6:
@@ -1607,8 +1611,8 @@ packages:
   htmlfy@0.8.1:
     resolution: {integrity: sha512-xWROBw9+MEGwxpotll0h672KCaLrKKiCYzsyN8ZgL9cQbVumFnyvsk2JqiB9ELAV1GLj1GG/jxZUjV9OZZi/yQ==}
 
-  http-proxy-agent@9.1.0:
-    resolution: {integrity: sha512-2NxoveTT58mjYT4n3RPTEfCZGLMbidoO8XEieXfpSYxu+PQJ1qpx4ypwH6N+uF9twBPIvRRgvkvW5HUTYWENig==}
+  http-proxy-agent@9.1.1:
+    resolution: {integrity: sha512-8P1y4FT7Tu4IN+4xFiFS1tHsT5sT+jRL/RxFvNLc/Jj3fhLH195UOav5CwdzC9VGgOvjxa88yPbzrkmE+sQaAQ==}
     engines: {node: '>= 20'}
 
   https-proxy-agent@5.0.1:
@@ -1617,6 +1621,10 @@ packages:
 
   https-proxy-agent@9.1.0:
     resolution: {integrity: sha512-ag87y7cJJ9/3+GxFr8Oy4O5faDsGRGnBGsJj/YjOSsSx/5eadKLYTMPlzuR6obgoCDDm0abAAZitXXQkMOPSpA==}
+    engines: {node: '>= 20'}
+
+  https-proxy-agent@9.1.1:
+    resolution: {integrity: sha512-igOoinoVsf0R90H1SLF8wGERwPU316wY84YtLle2F1qJWt+syUowbhM2mEfuum0mrkKjhmv8Z0Nr9QWtXAyh+Q==}
     engines: {node: '>= 20'}
 
   human-signals@8.0.1:
@@ -1941,15 +1949,15 @@ packages:
   oxc-resolver@11.21.2:
     resolution: {integrity: sha512-w5tLwYN3Zo24w5EeWJjJWZOwhYqTtC8PS2B1tIt7BZUuqTIcU07sQValbDw+rq7+AuAGzOHklgK+ifsy4lpXfw==}
 
-  pac-proxy-agent@9.1.1:
-    resolution: {integrity: sha512-P30j9cFU4vcu9TKjSVAwdzb+tY8ktfAwsVvxFSXmsoe09I4yZV52JAO8Z/Fptpi9VWxFTluDgqzGfgvYJlTzjg==}
+  pac-proxy-agent@9.1.2:
+    resolution: {integrity: sha512-YmyyYjvYAWmnGP9LIVlcxnipL0rh67inxBH+lnN5a8zdC5d7IIRe/gVGK7TA00h6pZAJOCGLvFc7Uwx98GpnOg==}
     engines: {node: '>= 20'}
 
-  pac-resolver@9.0.2:
-    resolution: {integrity: sha512-FyLebKd2X1SzQAc6P+AAgWRGnAgEAYEwn1oJucBIdQivJ50dV3Lndjqso4mebnHiLaYeHtVaDfSL33BJYLi7QA==}
+  pac-resolver@9.0.3:
+    resolution: {integrity: sha512-FNgpdyy3fB4+rZDAXDP9Yoxvh1aIvy0rMswxWeIJVDzR73OT7w917WVykgbTZc+TDJUr1Ow4eK/RPoVXdmrufg==}
     engines: {node: '>= 20'}
     peerDependencies:
-      quickjs-wasi: ^3.0.0
+      quickjs-wasi: ^3.11.0
 
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
@@ -2016,8 +2024,17 @@ packages:
       kerberos:
         optional: true
 
-  proxy-agent@8.0.3:
-    resolution: {integrity: sha512-SYjxPOWaz3CrRZxqgj3A/261L3ZSCcWzM0dFsxNP27m43/KiHWtUmtHZFsHvh7fn11E/SmBfcNsWcWqMhZ6fAw==}
+  proxy-agent-negotiate@1.1.1:
+    resolution: {integrity: sha512-fkaDmvPmDRIOfY4K0yL8fa/o+Cs1OtPN6TL9W/vRB69Ez5X4Mi3oqAMAv0ZgMRx/dEU3Jj2du5B40lodq14IKA==}
+    engines: {node: '>= 20'}
+    peerDependencies:
+      kerberos: ^2.0.0
+    peerDependenciesMeta:
+      kerberos:
+        optional: true
+
+  proxy-agent@8.0.4:
+    resolution: {integrity: sha512-rfBzvg0eJLqV5xHq1km9WlkvybLLko4udR57jvECxNBLRcI97cPr6I5yIb0ZBQfUyfb7sGEiHoFtSt7whskE2A==}
     engines: {node: '>= 20'}
 
   proxy-from-env@2.1.0:
@@ -2027,8 +2044,9 @@ packages:
   query-selector-shadow-dom@1.0.1:
     resolution: {integrity: sha512-lT5yCqEBgfoMYpf3F2xQRK7zEr1rhIIZuceDK6+xRkJQ4NMbHTwXqk4NkwDwQMNqXgG9r9fyHnzwNVs6zV5KRw==}
 
-  quickjs-wasi@3.7.0:
-    resolution: {integrity: sha512-6nOShBtCglrQL6yH+hptIfEdA1WlSmvY/Mm5Ypn9IvtsaDsrYIg8x+xoIXQt02w66a0f1eLTAj1lhfgAbJ4WVw==}
+  quickjs-wasi@3.11.0:
+    resolution: {integrity: sha512-LGEyQtRQvE9d0gJAoQaHnuh3jIPjbosgkexFuJVqN4Yj5yNtRyIHGnTiifnXL0IIGMu9Ejf3dcO9CNPFIs1YlQ==}
+    engines: {node: '>=20'}
 
   react-is@18.3.1:
     resolution: {integrity: sha512-/LLMVyas0ljjAtoYiPqYiL8VWXzUUdThrmU5+n20DZv+a+ClRoevUzw5JxU+Ieh5/c87ytoTBV9G1FiKfNJdmg==}
@@ -2132,8 +2150,8 @@ packages:
     resolution: {integrity: sha512-94hK0Hh8rPqQl2xXc3HsaBoOXKV20MToPkcXvwbISWLEs+64sBq5kFgn2kJDHb1Pry9yrP0dxrCI9RRci7RXKg==}
     engines: {node: '>= 6.0.0', npm: '>= 3.0.0'}
 
-  socks-proxy-agent@10.1.0:
-    resolution: {integrity: sha512-WlMj/67cEJ6MDI1OcsnjuYKDNDoyPCCYZ249kuuXPiMDw9F8PXkVaQ7YWu3siTydfQ/4BEZcvGzu+aYvz7dDCQ==}
+  socks-proxy-agent@10.1.1:
+    resolution: {integrity: sha512-Sbsscs5vHujX9m1nPku9C9sXy6/qgFtBB2EI48Fi5+EAnvFCa643OEWoK9huMNSAG4ZBGkmRdIBUVLWGJY6Lqw==}
     engines: {node: '>= 20'}
 
   socks@2.8.10:
@@ -2825,12 +2843,12 @@ snapshots:
     dependencies:
       spacetrim: 0.11.59
 
-  '@puppeteer/browsers@3.2.7(proxy-agent@8.0.3(supports-color@8.1.1))':
+  '@puppeteer/browsers@3.2.7(proxy-agent@8.0.4(supports-color@8.1.1))':
     dependencies:
       modern-tar: 0.8.6
       yargs: 18.2.0
     optionalDependencies:
-      proxy-agent: 8.0.3(supports-color@8.1.1)
+      proxy-agent: 8.0.4(supports-color@8.1.1)
 
   '@rolldown/binding-android-arm-eabi@1.6.0':
     optional: true
@@ -3040,16 +3058,16 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  '@wdio/cli@10.2.0(@types/node@26.6.12)(bare-buffer@3.7.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@wdio/cli@10.2.0(@types/node@26.6.12)(bare-buffer@3.7.2)(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@vitest/snapshot': 5.1.0
-      '@wdio/config': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/config': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/logger': 10.2.0
       '@wdio/protocols': 10.2.0
-      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       async-exit-hook: 2.0.1
       chalk: 6.0.1
       chokidar: 6.0.0
@@ -3062,7 +3080,7 @@ snapshots:
       minimatch: 11.0.12
       read-package-up: 12.0.0
       tsx: 4.23.15
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       yargs: 18.2.0
     transitivePeerDependencies:
       - '@types/node'
@@ -3081,11 +3099,11 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wdio/config@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@wdio/config@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@wdio/logger': 10.2.0
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       deepmerge-ts: 8.0.2
       glob: 14.0.6
       import-meta-resolve: 4.2.0
@@ -3106,22 +3124,22 @@ snapshots:
       '@wdio/types': 10.2.0
       chalk: 6.0.1
 
-  '@wdio/globals@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@wdio/globals@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
 
-  '@wdio/local-runner@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@wdio/local-runner@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
       '@types/node': 22.20.5
       '@types/split2': 4.2.3
       '@wdio/display-server': 10.2.0
       '@wdio/logger': 10.2.0
       '@wdio/repl': 10.2.0
-      '@wdio/runner': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/runner': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/types': 10.2.0
       exit-hook: 5.1.0
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       split2: 4.2.0
       stream-buffers: 3.0.3
     transitivePeerDependencies:
@@ -3152,13 +3170,13 @@ snapshots:
       loglevel-plugin-prefix: 0.8.4
       strip-ansi: 7.2.0
 
-  '@wdio/mocha-framework@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@wdio/mocha-framework@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@types/mocha': 10.0.10
       '@types/node': 22.20.5
       '@wdio/logger': 10.2.0
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       mocha: 12.0.3
     transitivePeerDependencies:
       - proxy-agent
@@ -3178,20 +3196,20 @@ snapshots:
       diff: 9.0.0
       object-inspect: 1.13.4
 
-  '@wdio/runner@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@wdio/runner@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
       '@types/node': 22.20.5
-      '@wdio/config': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/config': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/dot-reporter': 10.2.0
-      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/globals': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/logger': 10.2.0
-      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/session': 10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       deepmerge-ts: 8.0.2
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
-      webdriver: 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
+      webdriver: 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@wdio/electron-service'
       - '@wdio/visual-service'
@@ -3204,34 +3222,34 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  '@wdio/session@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@wdio/session@10.2.0(expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)))(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(tsx@4.23.15)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
       '@types/node': 22.20.5
-      '@wdio/config': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/config': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/display-server': 10.2.0
       '@wdio/logger': 10.2.0
-      '@wdio/snapshot': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      '@wdio/snapshot': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       acorn: 8.19.0
       get-port: 7.2.0
       image-size: 2.1.0
       picomatch: 4.0.7
       semver: 7.8.6
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       yargs: 18.2.0
     optionalDependencies:
-      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))
+      expect-webdriverio: 8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
       tsx: 4.23.15
     transitivePeerDependencies:
       - proxy-agent
       - supports-color
       - yauzl
 
-  '@wdio/snapshot@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1))':
+  '@wdio/snapshot@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))':
     dependencies:
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - proxy-agent
       - supports-color
@@ -3249,9 +3267,9 @@ snapshots:
     dependencies:
       '@types/node': 22.20.5
 
-  '@wdio/utils@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@wdio/utils@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
-      '@puppeteer/browsers': 3.2.7(proxy-agent@8.0.3(supports-color@8.1.1))
+      '@puppeteer/browsers': 3.2.7(proxy-agent@8.0.4(supports-color@8.1.1))
       '@types/split2': 4.2.3
       '@wdio/logger': 10.2.0
       '@wdio/types': 10.2.0
@@ -3290,6 +3308,8 @@ snapshots:
       - supports-color
 
   agent-base@9.0.0: {}
+
+  agent-base@9.0.1: {}
 
   ansi-regex@5.0.1: {}
 
@@ -3422,13 +3442,13 @@ snapshots:
     dependencies:
       readdirp: 5.1.1
 
-  chromedriver@159.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
+  chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@testim/chrome-version': 1.1.4
       adm-zip: 0.6.1
       axios: 1.23.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       compare-versions: 6.1.1
-      proxy-agent: 8.0.3(supports-color@8.1.1)
+      proxy-agent: 8.0.4(supports-color@8.1.1)
       proxy-from-env: 2.1.0
       tcp-port-used: 1.0.3(supports-color@8.1.1)
     transitivePeerDependencies:
@@ -3511,7 +3531,7 @@ snapshots:
 
   css-value@0.0.1: {}
 
-  data-uri-to-buffer@8.0.0: {}
+  data-uri-to-buffer@8.0.1: {}
 
   debug@4.3.1(supports-color@8.1.1):
     dependencies:
@@ -3538,12 +3558,12 @@ snapshots:
       clone: 1.0.4
     optional: true
 
-  degenerator@7.0.2(quickjs-wasi@3.7.0):
+  degenerator@7.0.3(quickjs-wasi@3.11.0):
     dependencies:
       ast-types: 0.13.4
       escodegen: 2.1.0
       esprima: 4.0.1
-      quickjs-wasi: 3.7.0
+      quickjs-wasi: 3.11.0
 
   delayed-stream@1.0.0: {}
 
@@ -3667,13 +3687,13 @@ snapshots:
 
   exit-hook@5.1.0: {}
 
-  expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)):
+  expect-webdriverio@8.1.0(@wdio/types@10.2.0)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
       '@vitest/snapshot': 5.1.0
       '@wdio/types': 10.2.0
       expect: 30.5.2
       jest-matcher-utils: 30.5.2
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
 
   expect@30.5.2:
     dependencies:
@@ -3766,10 +3786,10 @@ snapshots:
       '@sec-ant/readable-stream': 0.4.1
       is-stream: 4.0.1
 
-  get-uri@8.0.2(supports-color@8.1.1):
+  get-uri@8.0.3(supports-color@8.1.1):
     dependencies:
       basic-ftp: 6.2.6
-      data-uri-to-buffer: 8.0.0
+      data-uri-to-buffer: 8.0.1
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
@@ -3808,11 +3828,11 @@ snapshots:
 
   htmlfy@0.8.1: {}
 
-  http-proxy-agent@9.1.0(supports-color@8.1.1):
+  http-proxy-agent@9.1.1(supports-color@8.1.1):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@8.1.1)
-      proxy-agent-negotiate: 1.1.0
+      proxy-agent-negotiate: 1.1.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -3829,6 +3849,15 @@ snapshots:
       agent-base: 9.0.0
       debug: 4.4.3(supports-color@8.1.1)
       proxy-agent-negotiate: 1.1.0
+    transitivePeerDependencies:
+      - kerberos
+      - supports-color
+
+  https-proxy-agent@9.1.1(supports-color@8.1.1):
+    dependencies:
+      agent-base: 9.0.1
+      debug: 4.4.3(supports-color@8.1.1)
+      proxy-agent-negotiate: 1.1.1
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -4157,25 +4186,25 @@ snapshots:
       '@oxc-resolver/binding-win32-arm64-msvc': 11.21.2
       '@oxc-resolver/binding-win32-x64-msvc': 11.21.2
 
-  pac-proxy-agent@9.1.1(supports-color@8.1.1):
+  pac-proxy-agent@9.1.2(supports-color@8.1.1):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@8.1.1)
-      get-uri: 8.0.2(supports-color@8.1.1)
-      http-proxy-agent: 9.1.0(supports-color@8.1.1)
-      https-proxy-agent: 9.1.0(supports-color@8.1.1)
-      pac-resolver: 9.0.2(quickjs-wasi@3.7.0)
-      quickjs-wasi: 3.7.0
-      socks-proxy-agent: 10.1.0(supports-color@8.1.1)
+      get-uri: 8.0.3(supports-color@8.1.1)
+      http-proxy-agent: 9.1.1(supports-color@8.1.1)
+      https-proxy-agent: 9.1.1(supports-color@8.1.1)
+      pac-resolver: 9.0.3(quickjs-wasi@3.11.0)
+      quickjs-wasi: 3.11.0
+      socks-proxy-agent: 10.1.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  pac-resolver@9.0.2(quickjs-wasi@3.7.0):
+  pac-resolver@9.0.3(quickjs-wasi@3.11.0):
     dependencies:
-      degenerator: 7.0.2(quickjs-wasi@3.7.0)
+      degenerator: 7.0.3(quickjs-wasi@3.11.0)
       netmask: 2.1.1
-      quickjs-wasi: 3.7.0
+      quickjs-wasi: 3.11.0
 
   pako@1.0.11: {}
 
@@ -4227,16 +4256,18 @@ snapshots:
 
   proxy-agent-negotiate@1.1.0: {}
 
-  proxy-agent@8.0.3(supports-color@8.1.1):
+  proxy-agent-negotiate@1.1.1: {}
+
+  proxy-agent@8.0.4(supports-color@8.1.1):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@8.1.1)
-      http-proxy-agent: 9.1.0(supports-color@8.1.1)
-      https-proxy-agent: 9.1.0(supports-color@8.1.1)
+      http-proxy-agent: 9.1.1(supports-color@8.1.1)
+      https-proxy-agent: 9.1.1(supports-color@8.1.1)
       lru-cache: 7.18.3
-      pac-proxy-agent: 9.1.1(supports-color@8.1.1)
+      pac-proxy-agent: 9.1.2(supports-color@8.1.1)
       proxy-from-env: 2.1.0
-      socks-proxy-agent: 10.1.0(supports-color@8.1.1)
+      socks-proxy-agent: 10.1.1(supports-color@8.1.1)
     transitivePeerDependencies:
       - kerberos
       - supports-color
@@ -4245,7 +4276,7 @@ snapshots:
 
   query-selector-shadow-dom@1.0.1: {}
 
-  quickjs-wasi@3.7.0: {}
+  quickjs-wasi@3.11.0: {}
 
   react-is@18.3.1: {}
 
@@ -4354,9 +4385,9 @@ snapshots:
 
   smart-buffer@4.2.0: {}
 
-  socks-proxy-agent@10.1.0(supports-color@8.1.1):
+  socks-proxy-agent@10.1.1(supports-color@8.1.1):
     dependencies:
-      agent-base: 9.0.0
+      agent-base: 9.0.1
       debug: 4.4.3(supports-color@8.1.1)
       socks: 2.8.10
     transitivePeerDependencies:
@@ -4583,28 +4614,27 @@ snapshots:
       defaults: 1.0.4
     optional: true
 
-  wdio-chromedriver-service@8.1.1(@wdio/types@10.2.0)(chromedriver@159.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)):
+  wdio-chromedriver-service@8.1.1(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
       '@wdio/logger': 8.38.0
       fs-extra: 11.4.1
       split2: 4.2.0
       tcp-port-used: 1.0.3(supports-color@8.1.1)
-      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
     optionalDependencies:
-      '@wdio/types': 10.2.0
-      chromedriver: 159.0.3(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      chromedriver: 159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
 
-  webdriver@10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1):
+  webdriver@10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@types/node': 22.20.5
       '@types/ws': 8.18.2
-      '@wdio/config': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/config': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/logger': 10.2.0
       '@wdio/protocols': 10.2.0
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       deepmerge-ts: 8.0.2
       https-proxy-agent: 9.1.0(supports-color@8.1.1)
       undici: 8.12.4
@@ -4617,16 +4647,16 @@ snapshots:
       - utf-8-validate
       - yauzl
 
-  webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1):
+  webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1):
     dependencies:
       '@types/node': 22.20.5
       '@types/sinonjs__fake-timers': 15.0.1
-      '@wdio/config': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/config': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       '@wdio/logger': 10.2.0
       '@wdio/protocols': 10.2.0
       '@wdio/repl': 10.2.0
       '@wdio/types': 10.2.0
-      '@wdio/utils': 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@wdio/utils': 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
       archiver: 8.0.0(bare-buffer@3.7.2)
       aria-query: 5.3.2
       css-shorthand-properties: 1.1.2
@@ -4640,7 +4670,7 @@ snapshots:
       rgb2hex: 0.2.5
       serialize-error: 13.1.0
       urlpattern-polyfill: 10.1.0
-      webdriver: 10.2.0(proxy-agent@8.0.3(supports-color@8.1.1))(supports-color@8.1.1)
+      webdriver: 10.2.0(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
