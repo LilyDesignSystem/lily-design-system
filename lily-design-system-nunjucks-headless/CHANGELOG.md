@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Changed:** `alertDialog` puts its content in `.alert-dialog-content`, as the framework catalogs do; a selector that expects a direct child of `.alert-dialog` needs that class too (tasks.md P96-T76).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
   click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. The macro now writes
   `tabindex="-1"`, so the menu can take focus when every item is disabled (tasks.md P85-T17).

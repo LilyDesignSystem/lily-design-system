@@ -51,4 +51,31 @@ describe("Byline", () => {
 
         expect(host.className).toBe("byline");
     });
+
+    test("sorts the authors and the two dates into their parts (tasks.md P96-T76)", () => {
+        const host = render(
+            '<lily-byline>By <a rel="author" href="/a">Jane Doe</a> ' +
+                '<time slot="published" datetime="2026-04-15">15 April</time>' +
+                '<time slot="updated" datetime="2026-04-16">16 April</time></lily-byline>',
+        );
+
+        expect(Array.from(host.children, (el) => el.className)).toEqual([
+            "byline-authors",
+            "byline-published",
+            "byline-updated",
+        ]);
+        expect(host.querySelector(".byline-authors")!.textContent!.trim()).toBe("By Jane Doe");
+        expect(host.querySelector(".byline-published time")!.textContent).toBe("15 April");
+        expect(host.querySelector(".byline-updated time")!.textContent).toBe("16 April");
+    });
+
+    test("leaves out a date part it was not given, and never wraps twice", () => {
+        const host = render("<lily-byline>By Jane Doe</lily-byline>");
+        expect(Array.from(host.children, (el) => el.className)).toEqual(["byline-authors"]);
+
+        const copy = host.cloneNode(true) as HTMLElement;
+        document.body.appendChild(copy);
+        expect(copy.querySelectorAll(".byline-authors")).toHaveLength(1);
+        expect(copy.textContent).toBe("By Jane Doe");
+    });
 });

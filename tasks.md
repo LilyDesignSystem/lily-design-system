@@ -5411,6 +5411,8 @@ only when two applications write the same code.
       `feature-photo` and Web Components `info-state` parts; Angular's patient summary `meta` and `warning`. Left:
       Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
       `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
+      Done since: `lily-byline`'s three parts, Angular `VideoPlayer` controls and caption classes, and `.alert-dialog-content`
+      in Nunjucks and HTML. Nunjucks `dropdown-menu` is the popup alone, so it keeps the root class only (the headless rule).
       Form names compared too (2026-12-27): `SelectWithExtras` and `MultiSelectWithExtras` in Vue, Solid and Web
       Components put `name` and `form` on the wrapper, not the `<select>`; fixed. The Nunjucks `selectWithExtras`,
       `multiSelectWithExtras` and `dateField` had no `form`; added.

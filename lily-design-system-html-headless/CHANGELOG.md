@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Changed:** the `alert-dialog` snippet has the `.alert-dialog-content` wrapper of the other catalogs (tasks.md P96-T76).
 - **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
   A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that

@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `lily-video-player` gives projected `[controls]` and `[caption]` content the classes `video-player-controls` and `video-player-caption` (tasks.md P96-T76).
 - **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
   `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
   `TreeSelect`, an `aria-describedby`, `aria-invalid` or `aria-errormessage` you set stayed on the host element, where a

@@ -5,7 +5,9 @@
   "htmlTag": "dialog",
   "category": "overlays",
   "baseClass": ".alert-dialog",
-  "subClasses": [],
+  "subClasses": [
+    "alert-dialog-content"
+  ],
   "interactive": true,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [

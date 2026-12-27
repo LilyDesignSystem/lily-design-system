@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 
 import { VideoPlayer } from "./VideoPlayer";
@@ -90,5 +91,35 @@ describe("VideoPlayer", () => {
         await fixture.whenStable();
         fixture.destroy();
         expect(observers[0].disconnected).toBe(true);
+    });
+});
+
+@Component({
+    standalone: true,
+    imports: [VideoPlayer],
+    template: `<lily-video-player src="/a.webm" label="Tour">
+        <div controls><button type="button">Slower</button></div>
+        @if (captioned()) {
+            <figcaption caption>Opening talk</figcaption>
+        }
+    </lily-video-player>`,
+})
+class Projected {
+    readonly captioned = signal(false);
+}
+
+describe("VideoPlayer's parts (tasks.md P96-T76)", () => {
+    test("projected controls and a later caption take the stable classes", async () => {
+        const fixture = TestBed.createComponent(Projected);
+        await fixture.whenStable();
+        const figure = fixture.nativeElement.querySelector("figure.video-player");
+        expect(figure.querySelector(":scope > .video-player-controls button")).toBeTruthy();
+        expect(figure.querySelector(".video-player-caption")).toBeNull();
+
+        fixture.componentInstance.captioned.set(true);
+        await fixture.whenStable();
+        expect(figure.querySelector(":scope > figcaption.video-player-caption")!.textContent).toBe(
+            "Opening talk",
+        );
     });
 });
