@@ -53,6 +53,9 @@ class VectorTest {
     private fun json(vararg pairs: Pair<String, Any?>): Map<String, Any?> = mapOf(*pairs)
 
     /** Calls the named function and returns a JSON-shaped Kotlin value (null, Boolean, Number, String, List, Map). */
+    private fun textUnit(options: JsonObject?): TextLengthUnit =
+        TextLengthUnit.valueOf((options?.get("unit")?.jsonPrimitive?.content ?: "grapheme").uppercase())
+
     private fun call(fn: String, args: JsonArray): Any? = when (fn) {
         "datePartsShown" -> datePartsShown(DateFieldPrecision.fromKey(str(args[0]))).map { it.key }
         "dateSequence" -> dateSequence(DateFieldOrder.fromKey(str(args[0])), DateFieldPrecision.fromKey(str(args[1]))).map { it.key }
@@ -80,6 +83,21 @@ class VectorTest {
         "searchTerms" -> searchTerms(str(args[0]))
         "matchesSearch" -> matchesSearch(str(args[0]), str(args[1]))
         "highlightSegments" -> highlightSegments(str(args[0]), str(args[1])).map { json("text" to it.text, "match" to it.match) }
+        "textLength" -> {
+            val o = args.getOrNull(1)?.jsonObject
+            textLength(str(args[0]), textUnit(o), o?.get("trim")?.jsonPrimitive?.boolean ?: false)
+        }
+        "measureText" -> {
+            val max = args.getOrNull(1)?.let { whole(it) { TextLengthException("max", "max must be a whole number") } }
+            val o = args.getOrNull(2)?.jsonObject
+            val m = measureText(str(args[0]), max, textUnit(o), o?.get("trim")?.jsonPrimitive?.boolean ?: false)
+            buildMap<String, Any?> {
+                put("count", m.count)
+                put("over", m.over)
+                m.max?.let { put("max", it) }
+                m.remaining?.let { put("remaining", it) }
+            }
+        }
         "splitGraphemes" -> splitGraphemes(str(args[0]))
         "truncateMiddleByClusters" -> {
             val o = args[1].jsonObject
@@ -255,7 +273,7 @@ class VectorTest {
     fun everyVectorFileIsReadAndPasses() {
         val files = files()
         assertEquals(
-            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json", "wheel-picker.json", "zones.json"),
+            listOf("clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "text-length.json", "typeahead.json", "wheel-picker.json", "zones.json"),
             files.map { it.first },
         )
         val failures = mutableListOf<String>()

@@ -23,3 +23,6 @@ public class FormPartsException(reason: String, message: String) : LilyRangeExce
 
 /** Thrown by [ipsSectionId] and [ipsContents]: reason key, id, idPrefix or heading. */
 public class IpsSectionsException(reason: String, message: String) : LilyRangeException(reason, "ips-sections: $message")
+
+/** Thrown by [measureText]: reason max. */
+public class TextLengthException(reason: String, message: String) : LilyRangeException(reason, "measureText: $message")

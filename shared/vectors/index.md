@@ -8,6 +8,8 @@ behave as the TypeScript does (tasks.md P43-T3).
 - `expected` is `null` where the TypeScript returns `undefined` or `null`.
 - `throws: true` means the call must fail (a `RangeError` in TypeScript; an error or `nil`-returning throw in the ports).
 - `truncateMiddleByClusters` is `truncateMiddle` with `measure` counting grapheme clusters, so every platform measures alike.
+- `textLength` counts grapheme clusters by default, and trims what JavaScript's `trim()` removes, not the platform's own
+  white space.
 - `highlightSegments` works on code points (TypeScript `Array.from`): use Unicode scalars in Swift and code points in Kotlin.
 - Only locale-independent functions are here. Locale-formatted output (`formatQuantity`, `formatRange`, …) depends on each
   platform's ICU data and is tested in each port against its own platform.

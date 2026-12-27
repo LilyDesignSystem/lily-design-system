@@ -4383,7 +4383,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Done 2026-12-27: InsetText's role can be replaced or removed in every catalog (Angular had it fixed, Web Components
       overwrote yours, Nunjucks wrote it twice). Vue, Solid, Angular, Web Components and Blazor render the AlertDialog
       classes; in HTML, Nunjucks and Alpine.js the dialog's contents are the consumer's markup.
-- [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
+- [x] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
       `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with
       emoji, a flag, a combining mark and trailing spaces), exported from the barrel and
@@ -4392,7 +4392,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Done 2026-12-19 in HTML, Nunjucks, Alpine.js (a `text-length` copy in each, `threshold`, `unit` and words from the app;
       their default stays `utf16`, as they follow a field with a native maxlength) and Blazor (`TextLength.cs`). Found on the
       way: the Nunjucks packages' `exports` used `"./components/"`, which Node dropped in 17, so no documented script import
-      worked; fixed, with `test/package-exports.test.js`. Still to do: Swift and Kotlin.
+      worked; fixed, with `test/package-exports.test.js`. Swift and Kotlin done 2026-12-27
+      (`LilyCore`, `lily-core`; `shared/vectors/text-length.json`, each port bite-checked). Neither has a CharacterCounter.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
