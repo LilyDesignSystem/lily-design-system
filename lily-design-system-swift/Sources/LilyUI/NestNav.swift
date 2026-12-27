@@ -48,21 +48,39 @@ extension LilySemantics {
         path.starts(with: level)
     }
 
+    // Keep ordinary keys stable. Escape both control characters and distinguish an empty row from the root.
+    private static func nestKey(_ level: [String]) -> String {
+        level.map { value in
+            value.isEmpty ? "\u{1E}0" : value
+                .replacingOccurrences(of: "\u{1E}", with: "\u{1E}e")
+                .replacingOccurrences(of: "\u{1F}", with: "\u{1E}s")
+        }.joined(separator: "\u{1F}")
+    }
+
     /// The focus key of a level's back button, which takes focus when the level opens.
     public static func nestBackFocus(level: [String]) -> String {
-        "back\u{1F}" + level.joined(separator: "\u{1F}")
+        "back\u{1F}" + nestKey(level)
     }
 
     /// The focus key of the button that opens a level, which takes focus when the person goes back from it.
     public static func nestOpenFocus(level: [String]) -> String {
-        "open\u{1F}" + level.joined(separator: "\u{1F}")
+        "open\u{1F}" + nestKey(level)
     }
 }
 
-/// A press asked for focus here; `press` makes a second press on the same target a change.
-struct NestFocus: Equatable, Sendable {
-    let key: String
-    let press: Int
+/// Each press creates a new request. Re-entering a level from the app must not replay it.
+@MainActor final class NestFocus: Equatable {
+    private var key: String?
+
+    init(key: String) { self.key = key }
+
+    nonisolated static func == (lhs: NestFocus, rhs: NestFocus) -> Bool { lhs === rhs }
+
+    func take(_ target: String) -> Bool {
+        guard key == target else { return false }
+        key = nil
+        return true
+    }
 }
 
 /// What a nest part needs from its NestNav: the shown path, its level, its row, and a way to change the path.
@@ -111,7 +129,6 @@ public struct NestNav<Content: View>: View {
     }
 
     public var body: some View {
-        let presses = focus?.press ?? 0
         VStack(alignment: .leading, spacing: 0) { content }
             .environment(
                 \.nest,
@@ -119,7 +136,7 @@ public struct NestNav<Content: View>: View {
                     path: LilySemantics.nestShownPath(path, known: known), level: [], row: nil, focus: focus,
                     go: { next, key in
                         path = next
-                        focus = NestFocus(key: key, press: presses + 1)
+                        focus = NestFocus(key: key)
                     })
             )
             .onPreferenceChange(NestRowsKey.self) { rows in known = rows }
@@ -196,7 +213,7 @@ private struct NestFocusable: ViewModifier {
             .accessibilityFocused($spoken)
             .focused($typed)
             .onChange(of: focus, initial: true) { _, focus in
-                guard focus?.key == key else { return }
+                guard focus?.take(key) == true else { return }
                 spoken = true
                 typed = true
             }

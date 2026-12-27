@@ -45,10 +45,9 @@ public static class LilySemantics
     public static string RailLinkDescription(string label, bool current, string? currentLabel) =>
         Spoken(label, current ? currentLabel : null) ?? label;
 
-    /// <summary>A nest row's key: the values from the top level down to it, joined by a control character no value has.</summary>
-    public static string NestKey(IEnumerable<string> values) => string.Join(NestSeparator, values);
-
-    private const char NestSeparator = (char)31;
+    /// <summary>A nest row's key. Escape the separator and distinguish an empty row from the root.</summary>
+    public static string NestKey(IEnumerable<string> values) => string.Join('\u001f', values.Select(value =>
+        value.Length == 0 ? "\u001e0" : value.Replace("\u001e", "\u001ee").Replace("\u001f", "\u001es")));
 
     /// <summary>
     /// The nest path to show: the longest start of <paramref name="path"/> whose rows exist (<paramref name="known"/> holds

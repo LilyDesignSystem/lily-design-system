@@ -307,6 +307,26 @@ class ComponentSemanticsTest {
         assertEquals(listOf("services", "missing"), path)
     }
 
+    @Test fun nestFocusKeysPreserveRowBoundaries() {
+        val paths = listOf(
+            emptyList(), listOf(""), listOf("", ""), listOf("a", "b"), listOf("a\u001fb"),
+            listOf("a\u001esb"), listOf("a\u001f", "b"), listOf("a", "\u001fb"), listOf("日本語", "🪷"),
+        )
+        val keys = paths.flatMap { listOf(LilySemantics.nestOpenFocus(it), LilySemantics.nestBackFocus(it)) }
+        assertEquals(2 * paths.size, keys.toSet().size)
+    }
+
+    @Test fun nestExternalReentryDoesNotReplayAPreviousPress() {
+        var path by androidx.compose.runtime.mutableStateOf(listOf<String>())
+        rule.setContent { Services(path) { path = it } }
+        rule.onNodeWithText("All services").performClick()
+        rule.onNodeWithContentDescription("Back to the top").assertIsFocused()
+        path = emptyList()
+        rule.onNodeWithText("All services").assertIsNotFocused()
+        path = listOf("services")
+        rule.onNodeWithContentDescription("Back to the top").assertIsNotFocused()
+    }
+
     @Test fun nestSemanticsRules() {
         val known = setOf(listOf("a"), listOf("a", "b"), listOf("c"))
         assertEquals(listOf("a", "b"), LilySemantics.nestShownPath(listOf("a", "b"), known))

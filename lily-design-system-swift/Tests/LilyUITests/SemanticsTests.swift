@@ -12,6 +12,25 @@ import Testing
     #expect(LilySemantics.spoken(nil, "") == nil)
 }
 
+@Test func nestFocusKeysPreserveRowBoundaries() {
+    let paths = [[], [""], ["", ""], ["a", "b"], ["a\u{1F}b"], ["a\u{1E}sb"], ["a\u{1F}", "b"], ["a", "\u{1F}b"], ["日本語", "🪷"]]
+    let keys = paths.flatMap { level in
+        [LilySemantics.nestOpenFocus(level: level), LilySemantics.nestBackFocus(level: level)]
+    }
+    #expect(Set(keys).count == 2 * paths.count)
+}
+
+@MainActor @Test func nestFocusGoesOnlyToTheRequestedButtonOncePerPress() {
+    let back = LilySemantics.nestBackFocus(level: ["services"])
+    let focus = NestFocus(key: back)
+    #expect(!focus.take(LilySemantics.nestOpenFocus(level: ["services"])))
+    #expect(focus.take(back))
+    #expect(!focus.take(back))
+    let nextPress = NestFocus(key: back)
+    #expect(focus != nextPress)
+    #expect(nextPress.take(back))
+}
+
 @Test func nestShowsOnlyTheDeepestOpenLevelAndRowsThatExist() {
     let known: Set<[String]> = [["appointments"], ["appointments", "clinics"], ["records"]]
     #expect(LilySemantics.nestShownPath(["appointments", "clinics"], known: known) == ["appointments", "clinics"])
