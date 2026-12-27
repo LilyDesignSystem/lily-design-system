@@ -19,6 +19,20 @@ export default {
   </ol>
 </nav>`,
         test: `
+  it("ignores synthetic presses in collapsed lists and skips an inert back row", async () => {
+      await mount("nest-nav");
+      const back = el().querySelector(".nest-back-button");
+      const open = el().querySelector(".nest-button");
+      back.click();
+      await tick();
+      expect(el().hasAttribute("data-direction")).toBe(false);
+      back.closest("li").setAttribute("inert", "");
+      open.click();
+      await tick();
+      expect(document.activeElement).toBe(el().querySelector('a[href="#two-a"]'));
+      expect(window.Alpine.$data(el()).path).toEqual(["two"]);
+  });
+
   it("shows one level at a time, keeps path, and moves focus with the level", async () => {
     await mount("nest-nav");
     const deeper = el().querySelector(".nest-list .nest-list");

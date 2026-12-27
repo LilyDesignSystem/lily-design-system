@@ -76,7 +76,8 @@ describe("NestNav", () => {
         back.click();
         await tick();
         expect(link("All electronics")).toBeTruthy();
-        await rerender({ preventBack: false });
+        await rerender({ preventBack: false, path: ["electronics"] });
+        expect(back.closest("[hidden]")).toBeNull();
         back.click();
         await tick();
         expect(link("All electronics")).toBeNull();
