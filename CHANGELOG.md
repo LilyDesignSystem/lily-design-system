@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Added:** an "about the data" recipe for under a chart, `recipes/bar-chart/about-the-data.html`: source, period, last updated, methods link and a note on suppressed values (tasks.md P95-T6).
 - **Added (HTML, Nunjucks, Alpine.js):** `data-clipboard-fallback` on the copy button (`fallback` in the Nunjucks macro) names the element whose text is selected, a field also focused, when the copy fails, as on a plain-HTTP page. The other catalogs already had it (tasks.md P85-T9).
 - **Added:** two card recipes, a document to download (`recipes/card/download-card.html`) and a publication (`recipes/card/publication-card.html`): the title is the one link the card follows, and the type, size, language and dates are words said with it (tasks.md P95-T11).
 - **Fixed (tests):** the Swift package's coverage gate failed: five `LilyCore` files were below 100%. Their branches are tested now, two of them by new shared cases (a timestamp with a negative offset, and an age asked before birth) that TypeScript and Kotlin replay too.

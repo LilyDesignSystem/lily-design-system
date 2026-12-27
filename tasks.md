@@ -5069,8 +5069,10 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       Accessibility Directive, Section 508, the Accessible Canada Act, Australia's DDA, Legge Stanca, Ley 26.653) to WCAG 2.2,
       with what stays the adopter's (a statement, a feedback route).
 - [ ] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
-- [ ] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
+- [x] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
       suppression notes, after Canada's Guidelines for health data and dashboards.
+      Done: `recipes/bar-chart/about-the-data.html` (source, period, last updated, methods link and a suppression note; a
+      suppressed value is a word in the table, with no bar).
 - [ ] P95-T7 Record each theme's transferred size with a budget, in the style of `bin/check-package-sizes`.
 - [ ] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
       needs for 4.5:1, never colour-only meaning.

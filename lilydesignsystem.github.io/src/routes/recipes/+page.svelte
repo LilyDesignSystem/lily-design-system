@@ -179,6 +179,90 @@
 &lt;h1&gt;Check your answers&lt;/h1&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="bar-chart-about-the-data">
+        <h2 id="bar-chart-about-the-data">Bar chart: about the data</h2>
+        <p>Uses <a href="/components/bar-chart/">bar-chart</a>, <a href="/components/table/">table</a>, <a href="/components/summary-list/">summary-list</a>, <a href="/components/summary-list-item/">summary-list-item</a>. Tags: chart, data, source, dashboard, health. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Bar chart: about the data markup"><code>&lt;!-- Under every chart, say where the numbers came from (tasks.md P95-T6, after Canada&#x27;s Guidelines for health data and
+     dashboards): a plain-language summary above it, the data table beside the graphic, then the source, the period, the
+     date it was last updated, a link to the methods and a note on suppression. A suppressed value is words in the table,
+     never a blank, a dash or a zero, and the graphic draws no bar for it. Dates are &lt;time&gt; with the machine value. Host
+     provides: every word and number. Emits: nothing. --&gt;
+&lt;h2&gt;Clinic visits by age group&lt;/h2&gt;
+&lt;p&gt;Adults aged 65 and over made the most visits from April to June 2026.&lt;/p&gt;
+&lt;figure class=&quot;bar-chart&quot;&gt;
+  &lt;div
+    class=&quot;bar-chart-graphic&quot;
+    role=&quot;img&quot;
+    aria-label=&quot;Visits by age group: 240 for 18 to 64 and 310 for 65 and over; under 18 is suppressed. The table below has each group&quot;
+  &gt;
+    &lt;svg
+      viewBox=&quot;0 0 120 60&quot;
+      aria-hidden=&quot;true&quot;
+    &gt;
+      &lt;rect x=&quot;50&quot; y=&quot;23&quot; width=&quot;20&quot; height=&quot;37&quot; fill=&quot;currentColor&quot; /&gt;
+      &lt;rect x=&quot;90&quot; y=&quot;12&quot; width=&quot;20&quot; height=&quot;48&quot; fill=&quot;currentColor&quot; /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;bar-chart-data-table&quot;&gt;
+    &lt;table class=&quot;table&quot;&gt;
+      &lt;caption&gt;
+        Clinic visits by age group, April to June 2026
+      &lt;/caption&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Age group&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Visits&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;Under 18&lt;/th&gt;
+          &lt;td&gt;Suppressed&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;18 to 64&lt;/th&gt;
+          &lt;td&gt;240&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;row&quot;&gt;65 and over&lt;/th&gt;
+          &lt;td&gt;310&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+&lt;h3 id=&quot;about-the-data-heading&quot;&gt;About the data&lt;/h3&gt;
+&lt;dl
+  class=&quot;summary-list&quot;
+  aria-labelledby=&quot;about-the-data-heading&quot;
+&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Source&lt;/dt&gt;
+    &lt;dd&gt;Example Health Board, appointment records&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Period&lt;/dt&gt;
+    &lt;dd&gt;
+      &lt;time datetime=&quot;2026-04-01&quot;&gt;1 April&lt;/time&gt; to &lt;time datetime=&quot;2026-06-30&quot;&gt;30 June 2026&lt;/time&gt;
+    &lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Last updated&lt;/dt&gt;
+    &lt;dd&gt;&lt;time datetime=&quot;2026-07-14&quot;&gt;14 July 2026&lt;/time&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Methods&lt;/dt&gt;
+    &lt;dd&gt;&lt;a href=&quot;/methods/clinic-visits&quot;&gt;How clinic visits are counted&lt;/a&gt;&lt;/dd&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;summary-list-item&quot;&gt;
+    &lt;dt&gt;Suppressed values&lt;/dt&gt;
+    &lt;dd&gt;Counts under 5 are not shown, to protect privacy. A suppressed count is not zero.&lt;/dd&gt;
+  &lt;/div&gt;
+&lt;/dl&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="breadcrumb-nav-flush-above-the-heading">
         <h2 id="breadcrumb-nav-flush-above-the-heading">Breadcrumb: flush above the page heading</h2>
         <p>Uses <a href="/components/breadcrumb-nav/">breadcrumb-nav</a>, <a href="/components/breadcrumb-list/">breadcrumb-list</a>, <a href="/components/breadcrumb-list-item/">breadcrumb-list-item</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html">Source</a>.</p>

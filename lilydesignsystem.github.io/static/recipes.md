@@ -148,6 +148,90 @@ Uses [back-link](https://lilydesignsystem.com/components/back-link/). Tags: navi
 <h1>Check your answers</h1>
 ```
 
+## Bar chart: about the data
+
+Uses [bar-chart](https://lilydesignsystem.com/components/bar-chart/), [table](https://lilydesignsystem.com/components/table/), [summary-list](https://lilydesignsystem.com/components/summary-list/), [summary-list-item](https://lilydesignsystem.com/components/summary-list-item/). Tags: chart, data, source, dashboard, health. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html).
+
+```html
+<!-- Under every chart, say where the numbers came from (tasks.md P95-T6, after Canada's Guidelines for health data and
+     dashboards): a plain-language summary above it, the data table beside the graphic, then the source, the period, the
+     date it was last updated, a link to the methods and a note on suppression. A suppressed value is words in the table,
+     never a blank, a dash or a zero, and the graphic draws no bar for it. Dates are <time> with the machine value. Host
+     provides: every word and number. Emits: nothing. -->
+<h2>Clinic visits by age group</h2>
+<p>Adults aged 65 and over made the most visits from April to June 2026.</p>
+<figure class="bar-chart">
+  <div
+    class="bar-chart-graphic"
+    role="img"
+    aria-label="Visits by age group: 240 for 18 to 64 and 310 for 65 and over; under 18 is suppressed. The table below has each group"
+  >
+    <svg
+      viewBox="0 0 120 60"
+      aria-hidden="true"
+    >
+      <rect x="50" y="23" width="20" height="37" fill="currentColor" />
+      <rect x="90" y="12" width="20" height="48" fill="currentColor" />
+    </svg>
+  </div>
+  <div class="bar-chart-data-table">
+    <table class="table">
+      <caption>
+        Clinic visits by age group, April to June 2026
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Age group</th>
+          <th scope="col">Visits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Under 18</th>
+          <td>Suppressed</td>
+        </tr>
+        <tr>
+          <th scope="row">18 to 64</th>
+          <td>240</td>
+        </tr>
+        <tr>
+          <th scope="row">65 and over</th>
+          <td>310</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h3 id="about-the-data-heading">About the data</h3>
+<dl
+  class="summary-list"
+  aria-labelledby="about-the-data-heading"
+>
+  <div class="summary-list-item">
+    <dt>Source</dt>
+    <dd>Example Health Board, appointment records</dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Period</dt>
+    <dd>
+      <time datetime="2026-04-01">1 April</time> to <time datetime="2026-06-30">30 June 2026</time>
+    </dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Last updated</dt>
+    <dd><time datetime="2026-07-14">14 July 2026</time></dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Methods</dt>
+    <dd><a href="/methods/clinic-visits">How clinic visits are counted</a></dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Suppressed values</dt>
+    <dd>Counts under 5 are not shown, to protect privacy. A suppressed count is not zero.</dd>
+  </div>
+</dl>
+```
+
 ## Breadcrumb: flush above the page heading
 
 Uses [breadcrumb-nav](https://lilydesignsystem.com/components/breadcrumb-nav/), [breadcrumb-list](https://lilydesignsystem.com/components/breadcrumb-list/), [breadcrumb-list-item](https://lilydesignsystem.com/components/breadcrumb-list-item/). Tags: navigation, spacing, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/breadcrumb-nav/flush-above-the-heading.html).

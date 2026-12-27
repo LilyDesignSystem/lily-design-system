@@ -43,5 +43,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/bar-chart/",
   "markdown": "https://lilydesignsystem.com/components/bar-chart.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/bar-chart/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/bar-chart/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Bar chart: about the data",
+      "path": "recipes/bar-chart/about-the-data.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html"
+    }
+  ]
 }
