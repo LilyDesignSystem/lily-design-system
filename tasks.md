@@ -5925,3 +5925,22 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [ ] **P102-T8 Check the generated site format.** A broader Prettier check flags the generated ScrollerVideo Svelte page
       outside the normal format scope. Reconcile the generator and formatter before extending the check. Verify with
       `bin/generate-site-pages --check` and the site build.
+
+## Phase 103 — Handoff on 27 December 2026
+
+- [ ] **P103-T1 Finish the 0.11.0 release.** The ten web catalog versions and changelogs are prepared in
+      `35c28474ee`. Review the subsequent Gantt merge `951dd483db` for HTML and Web Components helper bumps.
+      Verify full CI and the coverage floors on the integrated revision before tagging and publishing the GitHub
+      release. Verify the tag dry run. The latest published GitHub release at handoff was v0.10.0.
+- [ ] **P103-T2 Verify registry rollout and production approval.** Check the existing
+      [production request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105928645)
+      for `aa31c5708e` before dispatching a newer revision. Human approval and green CI are required. The last
+      `bin/check-registry-versions --days 0` reported 99 missing versions out of 227 and two MAUI holds.
+      Recheck after publishing, including npm distribution tags. See P102-T4 and P102-T5 for native releases.
+- [ ] **P103-T3 Deploy and verify the updated docs.** Publish the site from the integrated release with
+      `make publish-github-pages`. Verify the deployment and the live framework pages and React NestNav registry.
+      The last verified site deployment was `fddc6f0b14`, from monorepo `6404a42caa`.
+- [ ] **P103-T4 Finish verification and cleanup.** Check NestNav focus with assistive technology. Continue the
+      coverage work in P99-T9 and the dependency migrations in P74-T1 and P102. GitHub reported no open Dependabot
+      alerts or pull requests on 27 December. Recheck the temporary 0.10.0 release checkout and the concurrent
+      `p92-t5b` worktree after their sessions finish. Remove only unused worktrees and merged branches.
