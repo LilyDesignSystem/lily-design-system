@@ -17,7 +17,7 @@
 
 @if (Open)
 {
-    <dialog class="@($"alert-dialog {CssClass}".Trim())" role="alertdialog" aria-labelledby="@_titleId" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)" aria-modal="true" @ref="DialogElement" @onkeydown="OnKeyDown" @oncancel="OnCancel" @oncancel:preventDefault @onclose="CloseAsync" @attributes="AdditionalAttributes">
+    <dialog class="@($"alert-dialog {CssClass}".Trim())" role="alertdialog" aria-labelledby="@_titleId" aria-modal="true" @ref="DialogElement" @onkeydown="OnKeyDown" @oncancel="OnCancel" @oncancel:preventDefault @onclose="CloseAsync" @attributes="AdditionalAttributes" aria-describedby="@AriaIds.Join(string.IsNullOrEmpty(Description) ? null : _descriptionId, AdditionalAttributes?.GetValueOrDefault("aria-describedby"))">
         <div class="alert-dialog-content">
             @switch (HeadingLevel)
             {

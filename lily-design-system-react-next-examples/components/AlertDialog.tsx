@@ -63,6 +63,7 @@
 //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
 import React, { useId, useRef } from "react";
+import { descriptionIds } from "./composite-aria";
 
 import {
     type DialogEvents,
@@ -130,9 +131,12 @@ export default function AlertDialog({
                         role="alertdialog"
                         tabIndex={-1}
                         aria-labelledby={titleId}
-                        aria-describedby={description ? descriptionId : undefined}
                         aria-modal="true"
                         {...restProps}
+                        aria-describedby={descriptionIds(
+                            description ? descriptionId : undefined,
+                            restProps["aria-describedby"] as string | undefined,
+                        )}
                         {...dialogDismissHandlers(restProps, () => onChange?.(false), dismissible)}
                     >
                         <div className="alert-dialog-content">

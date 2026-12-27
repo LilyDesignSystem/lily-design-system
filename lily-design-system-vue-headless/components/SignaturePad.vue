@@ -50,6 +50,9 @@
 import { useAttrs, useId } from "vue";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
+// The caller's attributes are placed by hand, so their aria-describedby is added to the component's, not put in its place.
+defineOptions({ inheritAttrs: false });
+
 const props = defineProps<{
     /** The group's accessible name. */
     label: string;
@@ -91,8 +94,16 @@ if (props.outcome)
         class="signature-pad"
         role="group"
         :aria-label="label"
-        :aria-describedby="attestation ? `signature-pad-attestation-${uid}` : undefined"
         :data-outcome="outcome"
+        v-bind="$attrs"
+        :aria-describedby="
+            [
+                attestation ? `signature-pad-attestation-${uid}` : undefined,
+                $attrs['aria-describedby'],
+            ]
+                .filter(Boolean)
+                .join(' ') || undefined
+        "
     >
         <p
             v-if="attestation"

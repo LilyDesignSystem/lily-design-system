@@ -20,7 +20,7 @@
         CssClass, AdditionalAttributes (spread onto the fieldset).
 *@
 
-<fieldset form="@Form" class="@($"date-field {CssClass}".Trim())" data-precision="@(Precision is "month" or "year" ? Precision : null)" aria-describedby="@DescribedBy" disabled="@Disabled" @attributes="AdditionalAttributes">
+<fieldset form="@Form" class="@($"date-field {CssClass}".Trim())" data-precision="@(Precision is "month" or "year" ? Precision : null)" disabled="@Disabled" @attributes="AdditionalAttributes" aria-describedby="@DescribedBy">
     <legend>@Label</legend>
     @foreach (var part in Sequence)
     {
@@ -71,10 +71,10 @@
     {
         get
         {
-            var ids = new List<string>();
-            if (!string.IsNullOrEmpty(Description)) ids.Add($"{BaseId}-desc");
-            if (!string.IsNullOrEmpty(Error)) ids.Add($"{BaseId}-error");
-            return ids.Count == 0 ? null : string.Join(" ", ids);
+            return AriaIds.Join(
+                string.IsNullOrEmpty(Description) ? null : $"{BaseId}-desc",
+                string.IsNullOrEmpty(Error) ? null : $"{BaseId}-error",
+                AdditionalAttributes?.GetValueOrDefault("aria-describedby"));
         }
     }
 

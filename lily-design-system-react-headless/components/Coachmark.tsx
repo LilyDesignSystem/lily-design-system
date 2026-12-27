@@ -26,6 +26,7 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import React, { useId } from "react";
+import { descriptionIds } from "./composite-aria";
 import { usePopoverState } from "./Popover";
 
 export interface CoachmarkProps {
@@ -63,10 +64,13 @@ export default function Coachmark({
             role="dialog"
             aria-modal="false"
             aria-labelledby={titleId}
-            aria-describedby={description !== undefined ? descId : undefined}
             ref={panelRef}
             popover="manual"
             {...restProps}
+            aria-describedby={descriptionIds(
+                description !== undefined ? descId : undefined,
+                restProps["aria-describedby"] as string | undefined,
+            )}
         >
             <h2
                 className="coachmark-title"

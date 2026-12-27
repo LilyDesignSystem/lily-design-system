@@ -373,6 +373,7 @@
       "description": "A modal dialog for urgent messages requiring user acknowledgment.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/dialog"
       ],
       "categories": [
@@ -2244,6 +2245,7 @@
       "description": "An anchored popover that spotlights and explains a single feature.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -3252,6 +3254,7 @@
       "description": "A structured field for entering date components.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/date-parts-utils",
         "@lily/dev-warning-utils",
         "@lily/form-reset-utils"
@@ -9047,6 +9050,7 @@
       "description": "A popover dialog with confirm and cancel buttons.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/popover"
       ],
       "categories": [
@@ -10775,6 +10779,7 @@
       "description": "A drawing area for capturing a handwritten signature.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/dev-warning-utils"
       ],
       "categories": [

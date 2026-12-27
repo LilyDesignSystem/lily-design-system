@@ -55,6 +55,9 @@ import {
 } from "./date-parts";
 import { useFormResetOf } from "./form-reset";
 
+// The caller's attributes are placed by hand, so their aria-describedby is added to the component's, not put in its place.
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(
     defineProps<{
         /** The legend, naming the whole date. */
@@ -160,8 +163,11 @@ const takeReset = useFormResetOf(root, () => {
         ref="root"
         class="date-field"
         :data-precision="precision === 'day' ? undefined : precision"
-        :aria-describedby="describedBy"
         :disabled="disabled"
+        v-bind="$attrs"
+        :aria-describedby="
+            [describedBy, $attrs['aria-describedby']].filter(Boolean).join(' ') || undefined
+        "
     >
         <legend>{{ label }}</legend>
         <template

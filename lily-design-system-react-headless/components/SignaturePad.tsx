@@ -48,6 +48,7 @@
 //   - WAI-ARIA application role: https://www.w3.org/TR/wai-aria-1.2/#application
 
 import React from "react";
+import { descriptionIds } from "./composite-aria";
 
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -102,9 +103,12 @@ export default function SignaturePad({
             className={`signature-pad ${className}`}
             role="group"
             aria-label={label}
-            aria-describedby={attestation ? `signature-pad-attestation-${uid}` : undefined}
             data-outcome={outcome}
             {...restProps}
+            aria-describedby={descriptionIds(
+                attestation ? `signature-pad-attestation-${uid}` : undefined,
+                restProps["aria-describedby"] as string | undefined,
+            )}
         >
             {attestation ? (
                 <p
