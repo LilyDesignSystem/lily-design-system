@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `selectWithExtras`, `multiSelectWithExtras` and `dateField` take `form`, the id of a form elsewhere on the page, as the Svelte catalog does. A `form` passed in `attributes` landed on the wrapper, where it did nothing (tasks.md P96-T76).
 - **Fixed:** `governmentBanner`'s header text also has `government-banner-headline`, the sub-class the Svelte catalog renders (tasks.md P96-T76).
 - **Fixed:** `searchInput`: with `widget-init.js`, Escape clears the text and stops there, so a dialog or popup around the field stays open. WebKit did neither by itself (tasks.md P96-T60).
 - **Fixed:** `expander`: the button also has `expander-trigger`, the sub-class themes style; `expander-button` stays (tasks.md P96-T75).

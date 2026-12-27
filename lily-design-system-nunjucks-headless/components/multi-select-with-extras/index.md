@@ -12,6 +12,7 @@ A native multiple-choice select wrapped in a div with optional content before an
 
 - `label` (required): aria-label on the inner select, not the wrapper
 - `value`, `options`, `size`, `name`, `id`, `required`, `disabled`: as MultiSelect
+- `form`: id of a `<form>` elsewhere that owns the select
 - `before`, `after`: raw HTML around the select
 - `classes`, `attributes`: applied to the wrapper
 

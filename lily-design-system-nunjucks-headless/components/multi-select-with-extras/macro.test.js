@@ -72,3 +72,14 @@ describe("multi-select-with-extras", () => {
         expect(root.children[2].textContent).toBe("AFTER");
     });
 });
+
+// `form` associates the field with a <form> elsewhere on the page; on the wrapper it did nothing (tasks.md P96-T76).
+it("puts form on the <select>", () => {
+    const { document } = render("multi-select-with-extras", {
+        name: "tags",
+        label: "Tags",
+        form: "outer",
+    });
+    expect(document.querySelector("select").getAttribute("form")).toBe("outer");
+    expect(document.querySelector(".multi-select-with-extras").hasAttribute("form")).toBe(false);
+});

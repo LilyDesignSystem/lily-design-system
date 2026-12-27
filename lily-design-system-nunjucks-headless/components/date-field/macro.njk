@@ -21,6 +21,7 @@
                           parts. Or give day, month, year.
     name         string   Base name: the parts are {name}-day, -month, -year,
                           so the form submits without script.
+    form         string   id of a <form> elsewhere that owns the parts.
     autocomplete string   "bday" for a date of birth (bday-day, -month, -year).
     description  string   Helper text, linked from the fieldset.
     error        string   Error message, linked from the fieldset and announced.
@@ -57,12 +58,13 @@
   {%- if precision != 'day' %} data-precision="{{ precision }}"{% endif %}
   {%- if describedBy | length %} aria-describedby="{{ describedBy | join(' ') }}"{% endif %}
   {%- if p.disabled %} disabled{% endif %}
+  {%- if p.form %} form="{{ p.form }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
   <legend>{{ legend }}</legend>
   {%- for part in sequence %}
   <label for="{{ baseId }}-{{ part }}">{{ labels[part] }}</label>
-  <input class="date-field-{{ part }}" id="{{ baseId }}-{{ part }}"{% if p.name %} name="{{ p.name }}-{{ part }}"{% endif %} type="text" inputmode="numeric"{% if p.autocomplete == 'bday' %} autocomplete="bday-{{ part }}"{% endif %} maxlength="{{ 4 if part == 'year' else 2 }}" value="{{ values[part] | default('') }}"{% if p.required %} required{% endif %}{% if p.error or p.invalid %} aria-invalid="true"{% endif %}>
+  <input class="date-field-{{ part }}" id="{{ baseId }}-{{ part }}"{% if p.name %} name="{{ p.name }}-{{ part }}"{% endif %}{% if p.form %} form="{{ p.form }}"{% endif %} type="text" inputmode="numeric"{% if p.autocomplete == 'bday' %} autocomplete="bday-{{ part }}"{% endif %} maxlength="{{ 4 if part == 'year' else 2 }}" value="{{ values[part] | default('') }}"{% if p.required %} required{% endif %}{% if p.error or p.invalid %} aria-invalid="true"{% endif %}>
   {%- endfor %}
   {%- if p.description %}
   <p id="{{ baseId }}-desc">{{ p.description }}</p>

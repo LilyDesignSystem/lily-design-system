@@ -5382,7 +5382,8 @@ only when two applications write the same code.
       Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
       `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
       Form names compared too (2026-12-27): `SelectWithExtras` and `MultiSelectWithExtras` in Vue, Solid and Web
-      Components put `name` and `form` on the wrapper, not the `<select>`; fixed.
+      Components put `name` and `form` on the wrapper, not the `<select>`; fixed. The Nunjucks `selectWithExtras`,
+      `multiSelectWithExtras` and `dateField` had no `form`; added.
 - [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
       handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
       WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom

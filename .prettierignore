@@ -217,7 +217,6 @@ lily-design-system-html-headless/components/rail-nav.html
 lily-design-system-alpine-headless/page-check.js
 lily-design-system-alpine-headless/search-escape.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.razor.js
-lily-design-system-html-css-js-examples/assets/js/listbox-controller.js
 lily-design-system-html-headless/components/page-check.js
 lily-design-system-nunjucks-headless/components/page-check.js
 lily-design-system-nunjucks-headless/components/search-escape.js
