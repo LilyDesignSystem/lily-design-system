@@ -11,7 +11,11 @@
 // setting; tasks.md P50-T32). A package published from dist/ (Angular: ng-packagr writes the published package.json into
 // dist/) is packed from dist/, the tarball that is published, and skipped until dist/ is built (tasks.md P50-T35).
 //
-// Usage: bin/check-package-sizes [--update]
+// --update records only builds it can trust (tasks.md P103-T7): it refuses a dist/ that is a symbolic link (another
+// checkout's build) or older than the package's sources, and leaves the table untouched. --only limits the run to the
+// packages named (directory or package name), so one rebuilt package can be recorded without rebuilding the rest.
+//
+// Usage: bin/check-package-sizes [--update] [--only NAME[,NAME]]
 "use strict";
 
 const fs = require("node:fs");
@@ -25,7 +29,13 @@ const GROWTH = 0.1;
 const SLACK = 2048;
 const DEV_FILE =
     /(\.(test|spec|bench|stories)\.|(^|\/)(e2e-port|test-act|test-utils|vitest[.-]|playwright\.)|TestHost\.)[^/]*$/;
+// Not what a build is made from: its output, its dependencies, its tests and its documents.
+const NOT_INPUT_DIR =
+    /^(\..*|node_modules|dist|build|reports|coverage|test-results|playwright-report|storybook-static|e2e)$/;
+const NOT_INPUT_FILE = /^\.|\.(md|tsv|log|tsbuildinfo|tgz)$|\.(test|spec|bench|stories)\.[^.]+$/;
 const update = process.argv.includes("--update");
+const at = process.argv.indexOf("--only");
+const only = at < 0 ? null : String(process.argv[at + 1] || "").split(",");
 
 const packages = [];
 for (const dir of fs
@@ -42,10 +52,43 @@ for (const dir of fs
         dir,
         name: p.name,
         packDir: fromDist ? path.join(dir, "dist") : dir,
+        usesBuild: needsDist || fromDist,
         built: fromDist
             ? fs.existsSync(path.join(top, dir, "dist", "package.json"))
             : !needsDist || fs.existsSync(path.join(top, dir, "dist")),
     });
+}
+
+const selected = only
+    ? packages.filter((p) => only.some((n) => n === p.dir || n === p.name))
+    : packages;
+const unknown = (only || []).filter((n) => !packages.some((p) => n === p.dir || n === p.name));
+if (unknown.length) {
+    console.error("check-package-sizes: --only names no published package: " + unknown.join(", "));
+    process.exit(2);
+}
+
+// The newest file under `dir`, leaving out what `skip` names.
+function newest(dir, skip = () => false, best = { time: 0, file: "" }) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const file = path.join(dir, entry.name);
+        if (skip(entry)) continue;
+        if (entry.isDirectory()) newest(file, skip, best);
+        else if (entry.isFile() && fs.statSync(file).mtimeMs > best.time)
+            Object.assign(best, { time: fs.statSync(file).mtimeMs, file });
+    }
+    return best;
+}
+
+// Why a build's size must not be recorded, or nothing.
+function distrust(p) {
+    const dist = path.join(top, p.dir, "dist");
+    if (fs.lstatSync(dist).isSymbolicLink()) return "its dist/ is a symbolic link";
+    const source = newest(path.join(top, p.dir), (entry) =>
+        (entry.isDirectory() ? NOT_INPUT_DIR : NOT_INPUT_FILE).test(entry.name),
+    );
+    if (source.time > newest(dist).time)
+        return "its build is older than " + path.relative(path.join(top, p.dir), source.file);
 }
 
 async function pack({ name, packDir }) {
@@ -88,8 +131,16 @@ async function pack({ name, packDir }) {
         }
     const measured = new Map();
     const failures = [];
-    const queue = packages.filter((p) => p.built);
-    const skipped = packages.filter((p) => !p.built).map((p) => p.name);
+    const queue = selected.filter((p) => p.built);
+    const skipped = selected.filter((p) => !p.built).map((p) => p.name);
+    if (update)
+        for (const p of queue.filter((p) => p.usesBuild)) {
+            const why = distrust(p);
+            if (why)
+                failures.push(
+                    `${p.name}: not recorded, ${why}; rebuild it, or leave it out with --only`,
+                );
+        }
     await Promise.all(
         Array.from({ length: 8 }, async () => {
             while (queue.length) {

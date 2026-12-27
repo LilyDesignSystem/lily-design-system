@@ -5913,9 +5913,9 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [ ] **P102-T3 Adapt Svelte packaging to version 4.** The 4.0.1 trial emitted `dist/src` and `dist/types` and failed the
       `dist/index.js` check. Preserve public imports in all 23 builds and verify packed consumers before upgrading.
       Keep the TypeScript constraints until Angular and Vue toolchains support the upgrade. See P74-T1 for formatting.
-- [ ] **P102-T4 Confirm the 0.10.0 package rollout.** Verify full CI and the tag dry run, obtain production approval for
+- [x] **P102-T4 Confirm the 0.10.0 package rollout.** Verify full CI and the tag dry run, obtain production approval for
       the headless and helper packages, and check all 89 npm and 10 NuGet versions with `bin/check-registry-versions --days 0`.
-      Verify npm's `next` tag before promotion. The two MAUI IDs still require their first manual publication.
+      Verify npm's `next` tag before promotion. The two MAUI IDs still require their first manual publication. Superseded by 0.11.0, which is published (P103-T1, P103-T2).
 - [ ] **P102-T5 Finish native releases.** Verify Swift package tests and export the next SwiftPM tag from a green checkout.
       Verify the Kotlin build and publish through Maven Central with the maintainer's signing credentials.
 - [ ] **P102-T6 Repeat the full grid timing suite on an idle machine.** All four cases produced three samples and passed
@@ -5946,14 +5946,12 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       kanban board 0.9.1 helper bumps. Tagged `v0.11.0` on all three mirrors, published the
       [GitHub release](https://github.com/LilyDesignSystem/lily-design-system/releases/tag/v0.11.0), and the
       [tag dry run](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52118784872) passed.
-- [ ] **P103-T2 Approve and verify the registry rollout.** A person must approve the
-      [production request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52121001450) for
-      `cca73a2a1f` (headless and helpers, npm tag `next`), and should reject the older
-      [0.10.0 request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105928645), which could
-      move npm tags backwards if approved later. Then run `bin/check-registry-versions --days 0` (99 of 227 versions
-      were missing before approval, plus the two MAUI IDs that need a first manual publication), check the npm tags
-      and promote settled releases to `latest` with `npm dist-tag add`. The `production` environment deploys only
-      from `main`: a run dispatched from a tag fails without publishing.
+- [ ] **P103-T2 Promote the 0.11.0 packages to `latest`.** All 227 are published to the npm tag `next` (run
+      52121001450, then 52142613405 and 52142628528 for the two Alpine editors whose trusted publishers were missing);
+      `bin/check-registry-versions --days 0` passed on 2026-12-27, holding only the two MAUI IDs that need a first
+      manual publication. The superseded 0.10.0 request is cancelled. Left: the maintainer says when to promote settled
+      releases with `npm dist-tag add`. The `production` environment deploys only from `main`: a run dispatched from a
+      tag fails without publishing.
 - [x] **P103-T3 Deploy and verify the updated docs.** Deployed `cca73a2a1f` as `4497bfdcf1` on the site
       repository, with a `deploy:` commit because a subtree push is rejected. The live React and HTML NestNav
       registry files matched the commit, and the framework component pages answered.
@@ -5966,11 +5964,9 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       `@testing-library/jest-dom` stays on 7 until `vite-plugin-solid` accepts 8. `npm audit` there reports high
       severity findings in the `parse5` under `babel-plugin-jsx-dom-expressions` (a test-time dependency); the
       non-forced fix did not clear them. `solid-js` 2 is a new major of a peer dependency and needs its own task.
-- [ ] **P103-T7 Harden two release tools.** `bin/check-package-sizes --update` rewrites every row from whatever
-      `dist` folders exist, so stale builds put wrong sizes in the file: make it refuse stale or linked builds. The
-      pre-push hook also runs for pushes to export repositories, so `bin/publish-swift` from a worktree without
-      `node_modules` stops after its own CI check has passed: skip the hook's checks for remotes other than the
-      monorepo's.
+- [x] **P103-T7 Harden two release tools.** Done 2026-12-27: `bin/check-package-sizes --update` refuses a `dist/` that
+      is linked or older than its sources (181 of 202 local builds were), and `--only` records named packages; the
+      pre-push hook checks only a push that carries `bin/ci`, so subtree exports and site deploys skip it.
 - [x] **P103-T8 Name the two composite inputs still without `name`.** Done 2026-12-27: `PinInputDiv` and `Editable`
       submit their value in every web catalog and follow a form reset (Blazor follows no reset; Nunjucks
       `PinInputDiv` already named each box).

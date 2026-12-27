@@ -1,7 +1,16 @@
 // Exercise the actual CLI with a private registry-free checkout and npm stand-in.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    copyFileSync,
+    mkdirSync,
+    mkdtempSync,
+    readFileSync,
+    rmSync,
+    symlinkSync,
+    utimesSync,
+    writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -48,10 +57,15 @@ if (pkg.name !== "${name}") {
         update = false,
         ci = false,
         missing = false,
+        only,
     } = {}) {
         const result = spawnSync(
             process.execPath,
-            ["bin/check-package-sizes", ...(update ? ["--update"] : [])],
+            [
+                "bin/check-package-sizes",
+                ...(update ? ["--update"] : []),
+                ...(only ? ["--only", only] : []),
+            ],
             {
                 cwd: root,
                 encoding: "utf8",
@@ -68,7 +82,7 @@ if (pkg.name !== "${name}") {
         );
         return { status: result.status, log: result.stdout + result.stderr };
     }
-    return { write, run, table };
+    return { root, write, run, table };
 }
 
 test("failed npm commands cannot supply sizes, even with valid JSON on stdout", (t) => {
@@ -157,4 +171,62 @@ test("a dist prefix in a filename does not make it an unbuilt package", (t) => {
     const result = run({ ci: true });
     assert.equal(result.status, 0, result.log);
     assert.match(result.log, /1 packages measured, 0 without a build skipped/);
+});
+
+const built = JSON.stringify({ name, files: ["dist"] });
+const age = (path, seconds) => utimesSync(path, seconds, seconds);
+
+test("--update records no build older than its sources; documents and tests do not age one", (t) => {
+    const { root, write, run, table } = fixture(t);
+    write(dir + "/package.json", built);
+    write(dir + "/src/widget.ts", "export {}");
+    write(dir + "/dist/widget.js", "export {}");
+    for (const file of ["package.json", "src/widget.ts"]) age(join(root, dir, file), 1000);
+    age(join(root, dir, "dist/widget.js"), 2000);
+    write(dir + "/CHANGELOG.md", "newer");
+    write(dir + "/src/widget.test.ts", "newer");
+    assert.equal(run({ update: true }).status, 0);
+    age(join(root, dir, "src/widget.ts"), 3000);
+    write("package-sizes.tsv", initial);
+    const stale = run({ update: true });
+    assert.equal(stale.status, 1, stale.log);
+    assert.match(stale.log, /older than src\/widget\.ts/);
+    assert.equal(table(), initial);
+    // Checking still works, and only --update refuses.
+    assert.equal(run().status, 0);
+});
+
+test("--update records no linked build", (t) => {
+    const { root, write, run, table } = fixture(t);
+    write(dir + "/package.json", built);
+    write("elsewhere/widget.js", "export {}");
+    symlinkSync(join(root, "elsewhere"), join(root, dir, "dist"));
+    const result = run({ update: true });
+    assert.equal(result.status, 1, result.log);
+    assert.match(result.log, /symbolic link/);
+    assert.equal(table(), initial);
+});
+
+test("--only records the packages named and leaves a stale sibling's row alone", (t) => {
+    const { root, write, run, table } = fixture(t);
+    write(dir + "/package.json", built);
+    write(dir + "/src/widget.ts", "export {}");
+    write(dir + "/dist/widget.js", "export {}");
+    age(join(root, dir, "dist/widget.js"), 1000);
+    write(
+        "lily-design-system-other/package.json",
+        JSON.stringify({ name: "@lilydesignsystem/other" }),
+    );
+    assert.equal(run({ update: true }).status, 1);
+    for (const only of ["@lilydesignsystem/other", "lily-design-system-other"]) {
+        const result = run({ update: true, only });
+        assert.equal(result.status, 0, result.log);
+        assert.equal(
+            table(),
+            header + "@lilydesignsystem/other\t400\t600\n" + name + "\t300\t500\n",
+        );
+    }
+    const unknown = run({ update: true, only: "nothing" });
+    assert.equal(unknown.status, 2, unknown.log);
+    assert.match(unknown.log, /names no published package: nothing/);
 });

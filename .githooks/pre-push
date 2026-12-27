@@ -12,14 +12,15 @@ cd "$top" || exit 1
 # the real one (tasks.md P66-T8). Every check finds the repository from its directory instead.
 unset $(git rev-parse --local-env-vars)
 
-# Pushing nothing but a branch deletion needs no checks.
-deleting_only=1
+# Only a push of the monorepo itself is checked (tasks.md P103-T7). A deletion pushes nothing, and an export (a subtree
+# split for a mirror repository, a deploy commit for the docs site) carries no bin/ci: the checks say nothing about it.
+monorepo=0
 while read -r _local_ref local_sha _remote_ref _remote_sha; do
     case "$local_sha" in
-        *[!0]*) deleting_only=0 ;;
+        *[!0]*) if git cat-file -e "$local_sha:bin/ci" 2>/dev/null; then monorepo=1; fi ;;
     esac
 done
-if [ "$deleting_only" -eq 1 ]; then exit 0; fi
+if [ "$monorepo" -eq 0 ]; then exit 0; fi
 
 if ! bin/ci --fast; then
     echo >&2
