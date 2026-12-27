@@ -4270,7 +4270,17 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (`tests/js/drawer-options.test.mjs` and bUnit; not yet run in a real browser).
       HTML, Nunjucks and Alpine.js done 2026-12-19 with attributes (`shared/dialog-attributes.ts`): `data-close-on-backdrop`,
       `data-return-focus`, `data-dismissible`, and the native `autofocus`; a title is the page's own heading. Checked with real
-      presses in Chrome (`dialog-options.test.js` in HTML). Left: Swift and Kotlin.
+      presses in Chrome (`dialog-options.test.js` in HTML).
+      Swift and Kotlin, checked 2026-12-27: nothing to add, `dialog`, `alert-dialog` and `drawer` are `native` there
+      (`mobile/components-mobile.tsv`). Blazor run in a real browser the same day (`e2e/dialog-options.spec.ts`, three
+      engines, five breaks of `Drawer.razor.js` each caught), which found P85-T38. Left: a real-browser run for Vue,
+      Solid, Angular and Web Components.
+- [ ] P85-T38 Focus after a Safari click (found 2026-12-27 by P85-T16's Blazor browser test). Safari does not focus a button
+      it is clicked on, so a dialog opened that way notes `<body>` as its opener and focus is lost on closing. Svelte and
+      React recover the opener from the click still being dispatched (`openerOf`, no listener). Vue, Solid, Angular and Web
+      Components: the same, with a WebKit test each. Blazor cannot: its script runs after the click is over, so it needs
+      either a document listener while dialogs are closed, which [spec/headless](spec/headless/index.md) forbids (maintainer
+      decision), or `ReturnFocus` from the consumer, which works today. Blazor's click test is skipped in WebKit.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole
