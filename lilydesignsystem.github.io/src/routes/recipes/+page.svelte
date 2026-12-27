@@ -161,6 +161,67 @@
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="article-layout-accessibility-statement">
+        <h2 id="article-layout-accessibility-statement">Accessibility statement page</h2>
+        <p>Uses <a href="/components/article-layout/">article-layout</a>. Tags: page, accessibility, statement, public-sector, legal. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/article-layout/accessibility-statement.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Accessibility statement page markup"><code>&lt;!-- An accessibility statement (tasks.md P95-T5) with the headings of the European Union&#x27;s model statement, the annex to
+     Commission Implementing Decision (EU) 2018/1523, for the Web Accessibility Directive. The model is the EU&#x27;s own: check
+     the current text on EUR-Lex and your country&#x27;s rules. Elsewhere, keep what your law asks for; the W3C&#x27;s &quot;Developing
+     an Accessibility Statement&quot; is not tied to a region. Every sentence here is a placeholder: the adopter states what is
+     true of their own service, after testing it. Using Lily does not make a site compliant.
+     Keep one compliance sentence (fully, partially or not compliant) and delete empty lists. Link to this page from every
+     page, for example in the footer. --&gt;
+&lt;article
+  class=&quot;article-layout&quot;
+  aria-labelledby=&quot;statement-title&quot;
+&gt;
+  &lt;h1 id=&quot;statement-title&quot;&gt;Accessibility statement&lt;/h1&gt;
+  &lt;p&gt;Example Health Board wants as many people as possible to be able to use this website.&lt;/p&gt;
+  &lt;p&gt;This statement applies to the website at example.org.&lt;/p&gt;
+
+  &lt;h2&gt;Compliance status&lt;/h2&gt;
+  &lt;p&gt;This website is partially compliant with EN 301 549, because of the content listed below.&lt;/p&gt;
+
+  &lt;h2&gt;Content that is not accessible&lt;/h2&gt;
+  &lt;h3&gt;Non-compliance with the accessibility requirements&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Some appointment letters are PDF files that a screen reader cannot read in order.&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3&gt;Disproportionate burden&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Scanned minutes older than five years have no text version. We send one on request.&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;h3&gt;Content outside the scope of the law&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Maps from another provider. Each place on a map is also listed as text.&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Preparation of this accessibility statement&lt;/h2&gt;
+  &lt;p&gt;This statement was prepared on &lt;time datetime=&quot;2026-03-02&quot;&gt;2 March 2026&lt;/time&gt;.&lt;/p&gt;
+  &lt;p&gt;Our own staff tested a sample of pages by hand and with automated tools.&lt;/p&gt;
+  &lt;p&gt;It was last reviewed on &lt;time datetime=&quot;2026-11-16&quot;&gt;16 November 2026&lt;/time&gt;.&lt;/p&gt;
+
+  &lt;h2&gt;Feedback and contact information&lt;/h2&gt;
+  &lt;p&gt;
+    Tell us about a problem, or ask for content in another form, with our
+    &lt;a href=&quot;/accessibility/feedback&quot;&gt;accessibility feedback form&lt;/a&gt;.
+  &lt;/p&gt;
+  &lt;address&gt;
+    Accessibility team, Example Health Board&lt;br /&gt;
+    &lt;a href=&quot;mailto:accessibility@example.org&quot;&gt;accessibility@example.org&lt;/a&gt;
+  &lt;/address&gt;
+
+  &lt;h2&gt;Enforcement procedure&lt;/h2&gt;
+  &lt;p&gt;
+    If you are not satisfied with our answer, you can use the
+    &lt;a href=&quot;https://example.org/enforcement&quot;&gt;enforcement procedure&lt;/a&gt;.
+  &lt;/p&gt;
+  &lt;address&gt;Example Enforcement Body, 1 Example Street, Example City&lt;/address&gt;
+&lt;/article&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="back-link-flush-above-the-heading">
         <h2 id="back-link-flush-above-the-heading">Back link: flush above the page heading</h2>
         <p>Uses <a href="/components/back-link/">back-link</a>. Tags: navigation, spacing, layout. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html">Source</a>.</p>

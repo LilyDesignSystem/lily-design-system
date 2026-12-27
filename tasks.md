@@ -5068,7 +5068,9 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [ ] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
       Accessibility Directive, Section 508, the Accessible Canada Act, Australia's DDA, Legge Stanca, Ley 26.653) to WCAG 2.2,
       with what stays the adopter's (a statement, a feedback route).
-- [ ] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
+- [x] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
+      Done: `recipes/article-layout/accessibility-statement.html`, the headings of the annex to Commission Implementing
+      Decision (EU) 2018/1523, with a note on where else to look.
 - [x] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
       suppression notes, after Canada's Guidelines for health data and dashboards.
       Done: `recipes/bar-chart/about-the-data.html` (source, period, last updated, methods link and a suppression note; a

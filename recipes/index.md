@@ -67,6 +67,7 @@ tags: [form, required]
 | [command/scoped-search](command/scoped-search.html)                                   | A prefix chooses what is searched: the listbox relabelled, the scope said once                         |
 | [document-list/changed-files](document-list/changed-files.html)                       | The files an agent reply changed: counts as text, colour as decoration, one undo                       |
 | [form/complete-form](form/complete-form.html)                                         | An error summary linking to the field in error, and a submit button                                    |
+| [article-layout/accessibility-statement](article-layout/accessibility-statement.html) | An accessibility statement page with the headings of the EU model                                      |
 | [bar-chart/about-the-data](bar-chart/about-the-data.html)                             | A chart with its source, last-updated date, methods link and suppression note                          |
 | [line-chart/points-on-the-table](line-chart/points-on-the-table.html)                 | A chart stepped through on its data table, the point ringed                                            |
 | [sortable-list/drag](sortable-list/drag.html)                                         | Dragging by a handle on top of the move buttons, with its limits                                       |
