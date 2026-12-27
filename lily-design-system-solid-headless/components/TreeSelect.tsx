@@ -41,6 +41,7 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { attachTreePopup, type TreeSelection } from "./widget-keys";
 import { usePopoverState } from "./Popover";
+import { compositeAria } from "./composite-aria";
 
 export interface TreeSelectProps {
     class?: string;
@@ -110,12 +111,20 @@ export default function TreeSelect(props: TreeSelectProps) {
         ),
     );
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             ref={(el) => (rootRef.current = el)}
             class={`tree-select ${p.class}`}
             data-multiple={attr(p.multiple ? true : undefined)}
             {...restProps}
+            {...aria().wrapper}
         >
             <button
                 class="tree-select-trigger"
@@ -124,8 +133,9 @@ export default function TreeSelect(props: TreeSelectProps) {
                 aria-haspopup="tree"
                 aria-expanded={attr(p.expanded)}
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 disabled={p.disabled}
                 onClick={p.onClick}
             >

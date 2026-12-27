@@ -95,6 +95,7 @@ EXTRA_TARGETS = {
         "lily-design-system-react-next-examples/components/composite-aria.ts",
         "lily-design-system-vue-headless/components/composite-aria.ts",
         "lily-design-system-vue-nuxt-examples/components/composite-aria.ts",
+        "lily-design-system-solid-headless/components/composite-aria.ts",
     ],
     "slide-keys.ts": [
         "lily-design-system-svelte-headless/components/SliderButton/slide-keys.ts",
