@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** the `button` snippet has a focusable disabled state: with `data-disabled-focusable` and `aria-disabled="true"`, not the native `disabled`, the button stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing, through the snippet's script (tasks.md P85-T15).
+
 ## 0.19.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).

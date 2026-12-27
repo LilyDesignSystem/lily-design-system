@@ -166,6 +166,21 @@ describe("button disabledFocusable (tasks.md P85-T15, P96-T35)", () => {
         expect(native.hasAttribute("aria-disabled")).toBe(false);
     });
 
+    it("autoInit refuses the click before a handler the page attached first, as an onclick attribute is", () => {
+        const { document } = render("button", {
+            text: "Send",
+            disabled: true,
+            disabledFocusable: true,
+        });
+        const b = document.querySelector("button");
+        let clicks = 0;
+        b.addEventListener("click", () => (clicks += 1));
+        const cleanups = autoInit(document);
+        b.click();
+        expect(clicks).toBe(0);
+        cleanups.forEach((cleanup) => cleanup?.());
+    });
+
     it("autoInit refuses its clicks: no form submission, no later listener; an ordinary button again once enabled", () => {
         const { document } = render("button", {
             text: "Send",

@@ -18,7 +18,7 @@
 - `aria-pressed` only rendered when `pressed` prop is provided (toggle button pattern)
 - `aria-label` provides screen reader override when button text alone is insufficient
 - Native disabled attribute prevents click events automatically
-- Do not use the native `disabled` for a pending (async) action: it drops focus. Keep the button focusable with `aria-busy="true"` and `aria-disabled="true"`, and refuse repeat activation: `disabled={busy}` with `disabledFocusable` (Web Components `disabled-focusable`, Blazor `DisabledFocusable`, the Nunjucks macro's `disabledFocusable` with `widget-init.js`) and `aria-busy={busy}` does both, so the handler needs no guard of its own; in HTML and Alpine, whose button is markup only, pass `aria-disabled` and `aria-busy` and guard the handler. Announce the outcome in a separate live region (index.md, "Pending (async) actions"; the "Actions and focus" example below)
+- Do not use the native `disabled` for a pending (async) action: it drops focus. Keep the button focusable with `aria-busy="true"` and `aria-disabled="true"`, and refuse repeat activation: `disabled={busy}` with `disabledFocusable` (Web Components `disabled-focusable`, Blazor `DisabledFocusable`, the Nunjucks macro's `disabledFocusable` with `widget-init.js`) and `aria-busy={busy}` does both, so the handler needs no guard of its own; in HTML add `data-disabled-focusable` (the snippet's script) and in Alpine `x-lily-disabled-focusable`, with `aria-disabled="true"` and `aria-busy` while pending. Announce the outcome in a separate live region (index.md, "Pending (async) actions"; the "Actions and focus" example below)
 
 ## ARIA
 
@@ -38,7 +38,7 @@
 
 - `type`: "button" | "submit" | "reset" (default: "button")
 - `disabled`: boolean (default: false)
-- `disabledFocusable`: boolean (default: false) -- how `disabled` disables (tasks.md P85-T15): with it, a disabled button stays focusable, rendering `aria-disabled="true"` instead of the native `disabled`, so a keyboard user reaches it and hears its name and description (a busy action, say); a click, Enter, Space or a form's implicit submission does nothing. Without `disabled` it changes nothing, so `disabled={busy} disabledFocusable` is an ordinary button again when `busy` ends. Svelte (P85-T15); React, Vue, Solid, Angular, Web Components (`disabled-focusable`), Blazor (`DisabledFocusable`) and Nunjucks (P96-T35); not HTML or Alpine, whose button is markup only.
+- `disabledFocusable`: boolean (default: false) -- how `disabled` disables (tasks.md P85-T15): with it, a disabled button stays focusable, rendering `aria-disabled="true"` instead of the native `disabled`, so a keyboard user reaches it and hears its name and description (a busy action, say); a click, Enter, Space or a form's implicit submission does nothing. Without `disabled` it changes nothing, so `disabled={busy} disabledFocusable` is an ordinary button again when `busy` ends. Svelte (P85-T15); React, Vue, Solid, Angular, Web Components (`disabled-focusable`), Blazor (`DisabledFocusable`) and Nunjucks (P96-T35); HTML (`data-disabled-focusable` and the snippet's script) and Alpine.js (`x-lily-disabled-focusable`), where the page sets `aria-disabled="true"` itself (P85-T15).
 - `pressed`: boolean | undefined (default: undefined) -- toggle button state
 - `label`: string (optional) -- accessible label override
 - `onclick`: callback (optional) -- click handler

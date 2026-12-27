@@ -6,6 +6,9 @@
   CSS class: button
   Keyboard: Tab to focus, Enter or Space to activate
   Accessibility: Implicit button role, aria-label for accessible name
+  Focusable while disabled (tasks.md P85-T15): write data-disabled-focusable and set aria-disabled="true", not the
+    native disabled. The button stays in the tab order, so its aria-describedby can say why, and a click, Enter, Space or
+    a form's implicit submission does nothing until aria-disabled is removed
   Usage:
     <button class="button" aria-label="Example">
       ...
@@ -18,3 +21,18 @@
 >
   <!-- Consumer provides button content -->
 </button>
+
+<script>
+  // Button behavior
+  (function () {
+    'use strict';
+    document.querySelectorAll('button[data-disabled-focusable]').forEach(function (button) {
+      // Capture: before the page's own handlers on the button, an onclick attribute included.
+      button.addEventListener('click', function (event) {
+        if (button.getAttribute('aria-disabled') !== 'true') return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+    });
+  })();
+</script>

@@ -370,6 +370,19 @@ export default function lily(Alpine) {
         cleanup(attachCropper(el));
     });
 
+    // A button that stays focusable while it cannot be used (tasks.md P85-T15): x-lily-disabled-focusable, with the page
+    // setting aria-disabled="true", not the native disabled, while it cannot. A click, Enter, Space or a form's implicit
+    // submission then does nothing. Capture, so it runs before the page's own handlers.
+    Alpine.directive("lily-disabled-focusable", (el, _, { cleanup }) => {
+        const refuse = (event) => {
+            if (el.getAttribute("aria-disabled") !== "true") return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        };
+        el.addEventListener("click", refuse, true);
+        cleanup(() => el.removeEventListener("click", refuse, true));
+    });
+
     // A split view, on its root: the divider's keys, and data-split-percent kept in step.
     Alpine.directive("lily-split-view", (el, _, { cleanup }) => {
         cleanup(attachSplitView(el));

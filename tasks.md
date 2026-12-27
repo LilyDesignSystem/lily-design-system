@@ -4243,12 +4243,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [x] P85-T14 Accept part of a saved draft [39] (2026-12-15): `draft.accept(values)` moves the baseline and opening value
       of the given fields and clears their errors; a retry after one addition saved and one removal failed sends only
       the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.
-- [ ] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
+- [x] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
       description; click, Enter, Space and implicit form submission do nothing.
       Svelte done 2026-12-16: `aria-disabled="true"`, no native `disabled`, the click cancelled (so a submit or reset
       never runs); Button.test.ts and browser-tests/button-disabled-focusable.browser.ts (implicit submission in four
       browser projects), both bite-checked. The other catalogs follow.
       Checked 2026-12-19: React, Vue, Solid, Angular, Web Components, Blazor and Nunjucks have it. Left: HTML and Alpine.js.
+      Done 2026-12-27: HTML (`data-disabled-focusable` and the snippet's script) and Alpine.js (`x-lily-disabled-focusable`).
+      Nunjucks refused the click with a bubbling listener, so an `onclick` attribute still ran; it refuses in capture now.
 - [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
       Svelte done 2026-12-17: `initialFocus`, `returnFocus` and `headingLevel` (2026-12-16), and `closeOnBackdrop` on Dialog
@@ -5157,7 +5159,7 @@ only when two applications write the same code.
       `#f5bb6b`), and many DHCW token descriptions cite old Sass key names; rewrite them from `themes/dhcw-role-mapping.tsv`.
       Progress 2026-12-18: the colour, and the five descriptions whose value is one the mapping names. Left: the longer ones, and
       three values DHCW has since changed (focus text, warning heading and warning background), which are a decision on looks.
-- [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
+- [x] P96-T30 (done under P96-T39; checked 2026-12-27) Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
       `CheckListItem`'s checkbox bindable so the searchable checklist can use it (done in Svelte and React); an HTML recipe for the
       people picker.
@@ -5206,7 +5208,7 @@ only when two applications write the same code.
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
-- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: Web Components CheckListItem, the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
+- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm; no Web Components CheckListItem, which its spec §2 permanently excludes with the other interactive list items) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
       React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
       Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
       `slide-out-drawer` fallbacks.

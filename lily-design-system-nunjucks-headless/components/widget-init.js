@@ -82,8 +82,9 @@ function refuseWhileDisabled(button) {
         event.preventDefault();
         event.stopImmediatePropagation();
     };
-    button.addEventListener("click", click);
-    return () => button.removeEventListener("click", click);
+    // Capture: before the page's own handlers on the button, an onclick attribute included.
+    button.addEventListener("click", click, true);
+    return () => button.removeEventListener("click", click, true);
 }
 
 /** Wire every widget on the page, once. Returns the cleanups. */
