@@ -2,7 +2,7 @@
   import { page } from '$app/state';
   import SitePreferences from '#lib/components/SitePreferences.svelte';
   import { ui } from '#lib/i18n.js';
-  import { DEFAULT_LOCALE, LOCALE_LABELS, bcp47Tag, isRtl } from '#lib/locales.js';
+  import { DEFAULT_LOCALE, bcp47Tag, isRtl, localeOfPath } from '#lib/locales.js';
   import { pageHref } from '#lib/pages.js';
 
   let { children } = $props();
@@ -12,12 +12,7 @@
   // strings match that hardcoded English verbatim — see src/lib/i18n.ts).
   // See spec/locales-for-global-sharing-with-svelte for the rollout this
   // is part of.
-  const LOCALE_PATH = /^\/([a-z0-9-]+)\//;
-
-  const currentLocale = $derived.by(() => {
-    const match = LOCALE_PATH.exec(page.url.pathname);
-    return match && match[1] in LOCALE_LABELS ? match[1] : DEFAULT_LOCALE;
-  });
+  const currentLocale = $derived(localeOfPath(page.url.pathname));
 
   // The /demo/ pages and the Welsh clinical portal example are self-contained apps with their own shell, so they skip the site's header and footer.
   const bare = $derived(

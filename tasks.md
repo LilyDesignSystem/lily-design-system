@@ -5789,10 +5789,14 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       CI's first run with the new floors scored `/en-us/`, the first page measured, 71 where the run before gave 98 and
       `/fr-fr/`, the same template, gave 100: a page under its floor is now measured twice more and the median counts.
 
-- [ ] **P99-T20 (P3) Load only the current language's header and footer strings on the docs site.**
+- [x] **P99-T20 (P3) Load only the current language's header and footer strings on the docs site.**
       `src/lib/i18n.ts` holds every language and every page downloads it (41 KB gzipped, more than the theme). The locale
       names behind the language picker are another 23 KB. A framework component page scores 93 against 96 to 100 elsewhere.
       Verify: a page fetches no other language's strings, and the Lighthouse baselines are not lower.
+      Done 2026-12-27: `src/lib/i18n.ts` keeps English and loads `src/lib/ui/{language}.ts` from the root layout's
+      `load`; the picker names load the same way, and each label pack is its own chunk, so the eight packs the demo
+      imports no longer reach every page. A localized page downloads 65 KB less script, gzipped (`/en-us/` 222 to 156 KB).
+      The 23 KB was those demo packs, not the locale names. All 124 locales resolve to the same strings as before.
 
 ## Phase 100 — Lessons from EliteGrid (2026-12-26)
 

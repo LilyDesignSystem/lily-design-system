@@ -181,7 +181,7 @@ the binding rules are:
 ## Sources
 
 - [lilydesignsystem.github.io/spec/locales-for-global-sharing-with-svelte](../../lilydesignsystem.github.io/spec/locales-for-global-sharing-with-svelte/index.md)
-- `lilydesignsystem.github.io/src/lib/locales.ts` (the registry), `src/lib/i18n.ts` (the UI strings), `src/lib/locale-redirect.ts` (the matcher)
+- `lilydesignsystem.github.io/src/lib/locales.ts` (the registry), `src/lib/i18n.ts` with `src/lib/ui/{language}.ts` (the UI strings, English built in, one file per other language, loaded for the page that shows it), `src/lib/locale-redirect.ts` (the matcher)
 - [AGENTS/internationalization.md](../../AGENTS/internationalization.md)
 - [spec/index.md](../index.md) §4.3 Internationalisation
 - [AGENTS/accessibility.md](../../AGENTS/accessibility.md)

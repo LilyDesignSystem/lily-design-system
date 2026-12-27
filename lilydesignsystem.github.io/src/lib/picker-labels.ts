@@ -1,5 +1,5 @@
 // The page-header picker names, from the label packs (spec/label-packs, "Picker names"): one `pickers` section per language,
-// loaded through Vite's glob so only that section of each pack reaches the bundle. A language's names are its own pack's;
+// English built in and every other fetched for the page that needs it (tasks.md P99-T20). A language's names are its own pack's;
 // where the pack lacks a key the site's own hand-written name for that language fills it, never another language's.
 import {
     pickerBarLabels,
@@ -8,17 +8,29 @@ import {
     type PickerLabels,
     type ShareLabels,
 } from "@lilydesignsystem/svelte-locale-translations";
+import { pickers as englishPickers } from "../../node_modules/@lilydesignsystem/svelte-locale-translations/label-packs/en-001.json";
 
-const SECTIONS = import.meta.glob<Record<string, string>>(
-    "../../node_modules/@lilydesignsystem/svelte-locale-translations/label-packs/*.json",
-    { eager: true, import: "pickers" },
+const LOADERS = import.meta.glob<Record<string, string>>(
+    [
+        "../../node_modules/@lilydesignsystem/svelte-locale-translations/label-packs/*-001.json",
+        "!../../node_modules/@lilydesignsystem/svelte-locale-translations/label-packs/en-001.json",
+    ],
+    { import: "pickers" },
 );
+const SECTIONS: Record<string, Record<string, string>> = { en: englishPickers };
 
-/** The pack's `pickers` section for a site locale such as `cy-gb`: its language's pack, `cy-001`. */
-function section(locale: string): Record<string, string> | undefined {
+/** Fetch a locale's `pickers` section: its language's pack, `cy-001` for `cy-gb`. The root layout does, before rendering. */
+export async function loadPickers(locale: string): Promise<void> {
     const language = locale.split("-")[0];
-    const key = Object.keys(SECTIONS).find((path) => path.endsWith(`/${language}-001.json`));
-    return key ? SECTIONS[key] : undefined;
+    const load = Object.entries(LOADERS).find(([path]) =>
+        path.endsWith(`/${language}-001.json`),
+    )?.[1];
+    if (!SECTIONS[language] && load) SECTIONS[language] = await load();
+}
+
+/** A loaded locale's `pickers` section, or none. */
+function section(locale: string): Record<string, string> | undefined {
+    return SECTIONS[locale.split("-")[0]];
 }
 
 /** The picker bar's names for a locale; `fallback` (the site's own) fills any key the pack leaves out. */
