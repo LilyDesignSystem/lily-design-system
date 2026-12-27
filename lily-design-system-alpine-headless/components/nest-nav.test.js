@@ -6,6 +6,20 @@ import { mount, tick } from "../test/mount.js";
 const el = () => document.querySelector("nav.nest-nav");
 
 describe("NestNav", () => {
+    it("ignores synthetic presses in collapsed lists and skips an inert back row", async () => {
+        await mount("nest-nav");
+        const back = el().querySelector(".nest-back-button");
+        const open = el().querySelector(".nest-button");
+        back.click();
+        await tick();
+        expect(el().hasAttribute("data-direction")).toBe(false);
+        back.closest("li").setAttribute("inert", "");
+        open.click();
+        await tick();
+        expect(document.activeElement).toBe(el().querySelector('a[href="#two-a"]'));
+        expect(window.Alpine.$data(el()).path).toEqual(["two"]);
+    });
+
     it("renders the element with its base class", async () => {
         await mount("nest-nav");
         expect(el()).not.toBeNull();

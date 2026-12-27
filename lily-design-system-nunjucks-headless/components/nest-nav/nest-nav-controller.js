@@ -17,8 +17,10 @@ const LIST = ".nest-list";
 const ITEM = ".nest-list-item";
 const BUTTON = ".nest-button";
 const BACK = ".nest-back-button";
-const FOCUSABLE =
-    "a[href],button:not([disabled]),input:not([disabled]),select,textarea,summary,[tabindex]";
+const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
+const unavailable = (el             ) =>
+    el.matches(':disabled,input[type="hidden"]') ||
+    el.closest('[hidden],[inert],[aria-hidden="true"],[aria-disabled="true"]');
 const HIDDEN_BY_US = "data-nest-hidden";
 
 let names = 0;
@@ -85,13 +87,15 @@ export function attach(
 export function nestController(root             , options              = {})                 {
     let path           = [];
     const linked = new WeakMap                     ();
-    let asked                                                                                  =
-        null;
+    let asked                                                                             = null;
 
-    /** Applies the path to the DOM and returns the list shown. */
+    /** Show the longest available path. Only a complete match can receive requested focus. */
     function apply()                          {
         const top = root.querySelector             (LIST);
-        if (!top) return undefined;
+        if (!top) {
+            root.removeAttribute("data-depth");
+            return undefined;
+        }
         const open                = [];
         let current = top;
         for (const name of path) {
@@ -107,8 +111,9 @@ export function nestController(root             , options              = {})    
             const item = list.parentElement .closest             (ITEM);
             hide(list, item !== null && root.contains(item) && !open.includes(item));
             list.toggleAttribute("data-current", list === current);
-            const onTheWay = open.find((el) => itemsOf(list).includes(el));
-            for (const row of itemsOf(list)) {
+            const rows = itemsOf(list);
+            const onTheWay = open.find((el) => rows.includes(el));
+            for (const row of rows) {
                 hide(row, onTheWay !== undefined && row !== onTheWay);
                 row.toggleAttribute("data-open", row === onTheWay);
                 const sub = listOf(row);
@@ -131,29 +136,35 @@ export function nestController(root             , options              = {})    
                 for (const back of owned(row, BACK, ITEM)) hide(back, list === top);
             }
         }
-        return current;
+        return open.length === path.length ? current : undefined;
     }
 
     /** Shows a path that a press asked for, and moves focus with it. */
-    function go(next          , direction               , opener                    )       {
+    function go(next          , direction               , opener               )       {
         path = next;
         root.setAttribute("data-direction", direction);
         const current = apply();
-        if (direction === "back" && opener) {
-            opener.focus();
-            return;
-        }
         if (!current) return;
+        // A controlled render can replace the opener before it acknowledges Back.
+        // Look up the row again, then fall back to another usable control in this level.
+        if (opener !== null) {
+            const row = itemsOf(current).find((item) => nameOf(item) === opener);
+            const button = row && buttonOf(row);
+            if (button && !unavailable(button)) {
+                button.focus();
+                return;
+            }
+        }
         const usable = Array.from(current.querySelectorAll             (FOCUSABLE)).filter(
-            (el) => !el.closest("[hidden]"),
+            (el) => !unavailable(el),
         );
         (usable.find((el) => el.matches(BACK)) ?? usable[0])?.focus();
     }
 
-    function press(next          , direction               , opener                    )       {
+    function press(next          , direction               , opener               )       {
         if (options.controlled) asked = { path: next, direction, opener };
         else go(next, direction, opener);
-        options.onChange?.(next);
+        options.onChange?.([...next]);
     }
 
     function click(event       )       {
@@ -161,7 +172,7 @@ export function nestController(root             , options              = {})    
         const button = (event.target           ).closest             (`${BUTTON},${BACK}`);
         const item = button?.closest             (ITEM);
         if (!button || !item || !root.contains(item)) return;
-        if (button.matches(':disabled,[aria-disabled="true"]')) return;
+        if (unavailable(button)) return;
         if (button.matches(BUTTON)) {
             if (listOf(item)) press(pathTo(root, item), "forward", null);
             return;
@@ -169,7 +180,7 @@ export function nestController(root             , options              = {})    
         // The back button sits in a row of the level it leaves; the level's owner is the item around that list.
         const owner = item.closest(LIST)?.parentElement?.closest             (ITEM);
         if (owner && root.contains(owner)) {
-            press(pathTo(root, owner).slice(0, -1), "back", buttonOf(owner) ?? null);
+            press(pathTo(root, owner).slice(0, -1), "back", nameOf(owner));
         }
     }
 

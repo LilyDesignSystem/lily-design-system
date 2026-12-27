@@ -46,6 +46,28 @@ async function setup() {
 }
 
 describe("NestNav", () => {
+    test("focus skips an unavailable Back and returns to a usable parent link", async () => {
+        await setup();
+        try {
+            const open = find<HTMLButtonElement>("button.nest-button");
+            const back = find<HTMLButtonElement>("button.nest-back-button");
+            back.setAttribute("aria-disabled", "true");
+            open.click();
+            await settle();
+            expect(document.activeElement).toBe(find('a[href="#all"]'));
+            expect(fixture.componentInstance.path()).toEqual(["appointments"]);
+            back.removeAttribute("aria-disabled");
+            open.disabled = true;
+            back.click();
+            await settle();
+            expect(document.activeElement).toBe(find('a[href="#urgent"]'));
+            expect(fixture.componentInstance.path()).toEqual([]);
+        } finally {
+            fixture.destroy();
+            fixture.nativeElement.remove();
+        }
+    });
+
     test("shows one level at a time, with focus following", async () => {
         await setup();
         expect(find("nav.nest-nav").getAttribute("aria-label")).toBe("Services");

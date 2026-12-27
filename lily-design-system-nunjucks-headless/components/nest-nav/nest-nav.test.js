@@ -8,6 +8,25 @@ const inner =
     '<ol class="nest-list"><li class="nest-list-item"><button class="nest-back-button" type="button">Back</button></li></ol></li></ol>';
 
 describe("nest-nav behaviour", () => {
+    it("keeps the open level when a listener edits its copy of the event path", async () => {
+        document.body.innerHTML = render("nest-nav", { label: "Menu", html: inner }).html;
+        const root = document.querySelector(".nest-nav");
+        root.addEventListener("lily-change", (event) => event.detail.path.pop());
+        const [controller] = autoInit();
+        try {
+            root.querySelector(".nest-button").click();
+            root.querySelector(".nest-list .nest-list").id = "updated";
+            await Promise.resolve();
+            expect(root.dataset.depth).toBe("1");
+            expect(root.querySelector(".nest-button").getAttribute("aria-controls")).toBe(
+                "updated",
+            );
+            expect(document.activeElement).toBe(root.querySelector(".nest-back-button"));
+        } finally {
+            controller.destroy();
+        }
+    });
+
     it("shows one level and fires lily-change with the path", () => {
         document.body.innerHTML = render("nest-nav", { label: "Menu", html: inner }).html;
         const paths = [];

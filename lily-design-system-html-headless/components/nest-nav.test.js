@@ -13,6 +13,20 @@ describe("NestNav", function () {
         await expect(await $('a[href="#two-a"]')).not.toBeDisplayed();
     });
 
+    it("should focus links when the usual focus targets are unavailable", async function () {
+        const open = await $("button.nest-button");
+        const back = await $("button.nest-back-button");
+        await browser.execute((button) => button.setAttribute("aria-disabled", "true"), back);
+        await open.click();
+        await expect(await $('a[href="#two-a"]')).toBeFocused();
+        await browser.execute((button) => button.removeAttribute("aria-disabled"), back);
+        await browser.execute((button) => {
+            button.disabled = true;
+        }, open);
+        await back.click();
+        await expect(await $('a[href="#one"]')).toBeFocused();
+    });
+
     it("should open a level and come back", async function () {
         const open = await $("button.nest-button");
         await open.click();

@@ -276,3 +276,88 @@ test("a disabled opener never hides its neighbours or requests a path change", (
     expect(onChange).not.toHaveBeenCalled();
     expect(root.dataset["depth"]).toBe("0");
 });
+
+test("a press only focuses an available control in the shown level", () => {
+    const root = setup();
+    const backButton = button("All");
+    backButton.setAttribute("aria-disabled", "true");
+    backButton.insertAdjacentHTML(
+        "afterend",
+        '<input type="hidden"><select disabled></select><div inert><button>Inert</button></div>' +
+            '<div aria-hidden="true"><button>Unspoken</button></div>',
+    );
+    button("Electronics").click();
+    expect(document.activeElement).toBe(root.querySelector('a[href="/electronics"]'));
+    backButton.click();
+    expect(root.dataset["depth"]).toBe("1");
+});
+
+test("an unavailable opener falls back to an available parent control", () => {
+    const root = setup();
+    const opener = button("Electronics");
+    opener.click();
+    opener.disabled = true;
+    button("All").click();
+    expect(document.activeElement).toBe(root.querySelector('a[href="/gifts"]'));
+});
+
+test("controlled Back finds the replacement opener by row value and consumes the request once", () => {
+    const root = setup(MENU, { controlled: true });
+    controller!.update(["electronics", "cameras"]);
+    root.querySelector<HTMLButtonElement>("[data-current] .nest-back-button")!.click();
+    const old = button("Cameras");
+    const replacement = old.cloneNode(true) as HTMLButtonElement;
+    old.replaceWith(replacement);
+    controller!.update(["electronics"]);
+    expect(document.activeElement).toBe(replacement);
+    button("All").focus();
+    controller!.update(["electronics"]);
+    expect(document.activeElement).toBe(button("All"));
+});
+
+test("changing a reported path cannot redirect a pending focus request", () => {
+    setup(MENU, { controlled: true, onChange: (reported) => reported.pop() });
+    button("Electronics").click();
+    controller!.update(["electronics"]);
+    expect(document.activeElement).toBe(button("All"));
+});
+
+test("a callback cannot change the open path on a later DOM refresh", async () => {
+    const root = setup(MENU, { onChange: (reported) => reported.pop() });
+    button("Electronics").click();
+    root.append(" ");
+    await Promise.resolve();
+    expect(root.dataset["depth"]).toBe("1");
+    expect(button("All").closest("[hidden]")).toBeNull();
+});
+
+test("temporarily removing every list clears the depth and preserves the requested path", async () => {
+    const root = setup();
+    const top = root.querySelector("ol")!;
+    controller!.update(["electronics"]);
+    top.remove();
+    await Promise.resolve();
+    expect(root.hasAttribute("data-depth")).toBe(false);
+    root.append(top);
+    await Promise.resolve();
+    expect(root.dataset["depth"]).toBe("1");
+    expect(document.activeElement).toBe(document.body);
+});
+
+test("a missing target cannot redirect pending focus to an unrelated list", () => {
+    const root = setup(MENU, { controlled: true });
+    button("Electronics").click();
+    root.querySelector('[data-value="electronics"]')!.remove();
+    controller!.update(["electronics"]);
+    expect(root.dataset["depth"]).toBe("0");
+    expect(document.activeElement).toBe(document.body);
+});
+
+test("a removed opener hands focus to the first usable control on return", () => {
+    const root = setup(MENU, { controlled: true });
+    controller!.update(["electronics"]);
+    button("All").click();
+    root.querySelector('[data-value="electronics"]')!.remove();
+    controller!.update([]);
+    expect(document.activeElement).toBe(root.querySelector('a[href="/gifts"]'));
+});
