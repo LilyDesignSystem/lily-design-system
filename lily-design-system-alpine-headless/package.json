@@ -61,6 +61,7 @@
     "sortable-list.js",
     "page-feedback.js",
     "context-menu-release.js",
+    "modal-stack.js",
     "transfer-focus.js",
     "menu-keys.js",
     "tree-list-keys.js",

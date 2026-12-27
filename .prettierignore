@@ -104,9 +104,11 @@ shared/combobox-client.js
 shared/switch-button-client.js
 lily-design-system-alpine-headless/menu-keys.js
 lily-design-system-alpine-headless/context-menu-release.js
+lily-design-system-alpine-headless/modal-stack.js
 lily-design-system-alpine-headless/transfer-focus.js
 lily-design-system-nunjucks-headless/components/transfer-list/transfer-focus.js
 lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js
 lily-design-system-alpine-headless/nest-nav.js
 lily-design-system-alpine-headless/amount-text.js

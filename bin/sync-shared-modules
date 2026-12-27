@@ -1050,7 +1050,42 @@ EXTRA_TARGETS["accordion-reset.ts"] = [
     "lily-design-system-html-headless/components/accordion-checkbox.html",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",
 ]
+# One modal stack and its fallback, and where a closing dialog sends focus (tasks.md P96-T54). Svelte has its own
+# (Dialog/modal.ts); Alpine takes modal-stack.js as a module, and HTML and Blazor inline both as regions.
+_components = [
+    "lily-design-system-vue-headless/components",
+    "lily-design-system-angular-headless/components",
+    "lily-design-system-web-components-headless/lib",
+]
+_stack_only = [
+    "lily-design-system-react-headless/components",
+    "lily-design-system-solid-headless/components",
+]
+EXTRA_TARGETS["modal-stack.ts"] = [
+    *(f"{directory}/modal-stack.ts" for directory in _components + _stack_only),
+    "lily-design-system-react-next-examples/components/modal-stack.ts",
+    "lily-design-system-vue-nuxt-examples/components/modal-stack.ts",
+    "lily-design-system-angular-examples/src/app/components/modal-stack.ts",
+    "lily-design-system-alpine-headless/modal-stack.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
+    "lily-design-system-html-headless/components/drawer.html",
+    "lily-design-system-html-headless/components/sheet.html",
+    "lily-design-system-html-headless/components/slide-out-drawer.html",
+]
+EXTRA_TARGETS["modal-return.ts"] = [
+    *(f"{directory}/modal-return.ts" for directory in _components),
+    "lily-design-system-vue-nuxt-examples/components/modal-return.ts",
+    "lily-design-system-angular-examples/src/app/components/modal-return.ts",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
+]
+for _module, _directories in (("modal-stack", _components + _stack_only), ("modal-return", _components)):
+    EXTRA_TARGETS[f"{_module}.test.ts"] = [
+        # Angular runs *.spec.ts
+        f"{directory}/{_module}.{'spec' if 'angular' in directory else 'test'}.ts" for directory in _directories
+    ]
+
 REGION_TARGETS = {
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ChatComposer.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",

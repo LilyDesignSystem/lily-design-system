@@ -59,6 +59,7 @@ function isComponentSource(name) {
             "dialog-opener.ts",
             "field-control.ts",
             "menu-keys.ts",
+            "modal-return.ts",
             "modal-stack.ts",
             "pin-keys.ts",
             "range-value.ts",
