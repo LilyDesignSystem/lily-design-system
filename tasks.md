@@ -5925,3 +5925,16 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [ ] **P102-T8 Check the generated site format.** A broader Prettier check flags the generated ScrollerVideo Svelte page
       outside the normal format scope. Reconcile the generator and formatter before extending the check. Verify with
       `bin/generate-site-pages --check` and the site build.
+
+### 0.10.0 release handoff — 27 December 2026
+
+- **P102-T4** — [Release and tag](https://github.com/LilyDesignSystem/lily-design-system/releases/tag/v0.10.0)
+  verified on GitHub, tag verified on all three mirrors. [Pages](https://github.com/LilyDesignSystem/lilydesignsystem.github.io/actions/runs/52105307748)
+  deployed and the live example matched. The [package dry run](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105539220) passed.
+  The only change from the tag to `aa31c5708e` is a ScrollerVideo regression test. The local gate and coverage floor passed.
+  Confirm [full CI](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105789517) before human review of
+  [production](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105928645). Coordinate with the 0.11.0
+  rollout to avoid moving npm tags backwards. Verify the 89 npm and 10 NuGet versions against this checkout after approval.
+- **P102-T5** — Swift tests passed and the 0.3.0 export dry run produced `97a0cff21f`. Publish and verify SwiftPM from a
+  green checkout. The Android build and local Kotlin publication of four modules passed. Maven Central still needs signing
+  credentials and release confirmation. MAUI remains on its separate first-publication hold.
