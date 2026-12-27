@@ -2658,7 +2658,7 @@
    "story": "lily-design-system-angular-headless/components/InsetText.stories.ts",
    "use": "import { InsetText } from \"@lilydesignsystem/angular-headless\";",
    "docPath": "lily-design-system-angular-headless/components/InsetText.md",
-   "doc": "# InsetText\n\nindented text to distinguish it from surrounding content\n\nThis is the Angular headless implementation. See `components/inset-text/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-inset-text></lily-inset-text>\n```\n\n## Files\n\n- `InsetText.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `InsetText.spec.ts` — vitest + TestBed render test\n"
+   "doc": "# InsetText\n\nindented text to distinguish it from surrounding content\n\nThis is the Angular headless implementation. See `components/inset-text/index.md`\nin the canonical repo root for the cross-framework documentation.\n\n## Selector\n\n```html\n<lily-inset-text></lily-inset-text>\n```\n\n## Inputs\n\n- `role`: `\"note\"` by default. Another role replaces it, and `[role]=\"null\"` removes it where the text is not a note.\n- `label`: the `aria-label`; leave it out without a role, as a plain `<div>` cannot be named.\n- `className`: extra classes.\n\n## Files\n\n- `InsetText.ts` — standalone Angular 20 component (signal inputs, OnPush)\n- `InsetText.spec.ts` — vitest + TestBed render test\n"
   },
   "international-patient-summary": {
    "name": "InternationalPatientSummary",

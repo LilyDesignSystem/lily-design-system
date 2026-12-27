@@ -63,4 +63,23 @@ describe("inset-text", () => {
         const { document } = render("inset-text", { label: "Story" }, "x");
         expect(document.querySelector(".inset-text").getAttribute("role")).toBe("note");
     });
+
+    // The note role can be replaced or left out, and is never written twice (tasks.md P85-T26).
+    it("takes another role, from params.role or params.attributes, once", () => {
+        for (const params of [
+            { text: "x", role: "region" },
+            { text: "x", attributes: { role: "region" } },
+        ]) {
+            const { document, html } = render("inset-text", params);
+            expect(document.querySelector("div").getAttribute("role")).toBe("region");
+            expect(html.match(/ role=/g)).toHaveLength(1);
+        }
+    });
+
+    it("leaves the role out with role false or an empty string", () => {
+        for (const role of [false, ""]) {
+            const { document } = render("inset-text", { text: "x", role });
+            expect(document.querySelector("div").hasAttribute("role")).toBe(false);
+        }
+    });
 });

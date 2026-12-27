@@ -16,8 +16,8 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | --------------------------------- | ---------- | ---------------------------------------------------------------------------------- |
 | 1. axe failure                    | 0          | Listed in `e2e/axe-sweep.allow.json`: a WCAG A or AA rule fails on its Nunjucks page |
 | 2. Key evidence incomplete        | 96         | Its contract names keys, and fewer than eight libraries have a test that sends one |
-| 3. ARIA evidence incomplete       | 331        | Its contract names ARIA, and fewer than eight libraries assert it                  |
-| 4. Automated evidence complete    | 247        | Nothing above. This is a floor, not a pass                                         |
+| 3. ARIA evidence incomplete       | 330        | Its contract names ARIA, and fewer than eight libraries assert it                  |
+| 4. Automated evidence complete    | 248        | Nothing above. This is a floor, not a pass                                         |
 
 | Measure                                                   | Result     |
 | --------------------------------------------------------- | ---------- |
@@ -27,7 +27,7 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Custom-key cells: the browser's, or another part's        | 396        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 2          |
-| ARIA contracts asserted in all eight libraries            | 190 of 577 |
+| ARIA contracts asserted in all eight libraries            | 191 of 577 |
 | End-to-end evidence in Chromium, Firefox and WebKit       | 72 of 674  |
 | No keyboard or ARIA contract at all                       | 82 of 674  |
 <!-- END generated: bin/generate-core -->

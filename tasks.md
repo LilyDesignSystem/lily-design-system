@@ -4371,13 +4371,16 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       tolerance, bite-checked); the migration guide says so. Done 2026-12-16: button density variables (942e3f4fe2,
       `bin/check-theme` rule 27); an inverse header through three `--lily-header-*` variables and a neutral phase banner
       (72f847aaf1), with every link state in the header (f003117565); browser tests for each. Published in themes 0.13.0.
-- [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
+- [x] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
       Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts). Tailwind recipe done 2026-12-16:
       docs/patterns/tailwind, checked with Tailwind v4.3.5 in three browsers (without `layer(lily)` the theme beat
       `rounded-none`). InsetText done in Svelte 2026-12-16: `role={undefined}` removes the note role, tested. The other
       catalogs remain.
       React AlertDialog classes done 2026-12-18.
+      Done 2026-12-27: InsetText's role can be replaced or removed in every catalog (Angular had it fixed, Web Components
+      overwrote yours, Nunjucks wrote it twice). Vue, Solid, Angular, Web Components and Blazor render the AlertDialog
+      classes; in HTML, Nunjucks and Alpine.js the dialog's contents are the consumer's markup.
 - [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
       `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with

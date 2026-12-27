@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `insetText` with a `role` in `attributes` wrote the attribute twice, and `note` won. It takes `role` now, from either, once; `false` leaves it out (tasks.md P85-T26).
 - **Fixed:** a `disabledFocusable` button ran a handler the page had attached before `widget-init.js`, such as an `onclick` attribute, while disabled. The refusal now runs first (tasks.md P85-T15).
 - **Added:** `progressSpinner` takes `text`, `html` or a call block, the words saying what is loading; before, it could only render an empty region with an `aria-label`, which a screen reader may never read (tasks.md P92-T3b).
 

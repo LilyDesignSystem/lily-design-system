@@ -12,6 +12,8 @@
     text                  string   Plain text content (escaped).
     html                  string   Raw HTML content (rendered via `| safe`).
     label                 string   Accessible name (aria-label).
+    role                  string   Replaces role="note"; false or "" leaves the role out, where
+                                   the text is not a note. attributes.role does the same.
     screenReaderPrefix    string   Visually-hidden prefix announced
                                    before the inset content.
     id                    string   Element id.
@@ -26,12 +28,15 @@
     }) }}
 #}
 {%- macro insetText(params) -%}
+{%- set role = "note" -%}
+{%- if params.role is defined %}{% set role = params.role %}{% endif -%}
+{%- if params.attributes and params.attributes.role is defined %}{% set role = params.attributes.role %}{% endif -%}
 <div
   class="inset-text{% if params.classes %} {{ params.classes }}{% endif %}"
   {%- if params.id %} id="{{ params.id }}"{% endif %}
-  role="note"
+  {%- if role %} role="{{ role }}"{% endif %}
   {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
-  {%- if params.attributes %}{% for k, v in params.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
+  {%- if params.attributes %}{% for k, v in params.attributes %}{% if k != "role" %} {{ k }}="{{ v }}"{% endif %}{% endfor %}{% endif %}
 >
   {%- if params.screenReaderPrefix %}<span class="screen-reader-span">{{ params.screenReaderPrefix }}&nbsp;</span>{% endif -%}
   {%- if params.html -%}{{ params.html | safe }}

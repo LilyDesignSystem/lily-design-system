@@ -14,7 +14,7 @@ From the Storybook story, `components/inset-text.stories.ts`.
 
 ## Attributes
 
-none beyond the base class + rest-props (already present on the host).
+none beyond the base class + rest-props (already present on the host). A role you write is kept: `role="region"` with a name, or `role="none"` where the text is not a note.
 
 ## References
 

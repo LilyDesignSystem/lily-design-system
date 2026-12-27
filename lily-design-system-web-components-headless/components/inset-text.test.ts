@@ -46,4 +46,14 @@ describe("InsetText", () => {
 
         expect(host.getAttribute("data-testid")).toBe("inset");
     });
+
+    // The consumer's own role wins (tasks.md P85-T26): another role, or "none" where the text is not a note.
+    test("keeps a role the consumer wrote", () => {
+        const region = render(
+            '<lily-inset-text role="region" aria-label="Aside"></lily-inset-text>',
+        );
+        expect(region.getAttribute("role")).toBe("region");
+        const none = render('<lily-inset-text role="none">Static aside</lily-inset-text>');
+        expect(none.getAttribute("role")).toBe("none");
+    });
 });
