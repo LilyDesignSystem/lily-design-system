@@ -53,8 +53,12 @@
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
 import { ref, useAttrs, watch } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -96,16 +100,26 @@ watch(
         if (!canReveal) visible.value = false;
     },
 );
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
     <!-- PasswordInputOrTextInputDiv.vue -->
-    <div class="password-input-or-text-input-div">
+    <div
+        class="password-input-or-text-input-div"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <input
             :type="visible ? 'text' : 'password'"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             ref="field"
             v-model="modelValue"
             :required="required"

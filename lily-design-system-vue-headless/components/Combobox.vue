@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, shallowRef, useAttrs, watch } from "vue";
+import { compositeAria } from "./composite-aria";
 import { attachCombobox, setActiveOption } from "./combobox-keys";
 import { usePopoverState } from "./popover";
 // Combobox component
@@ -74,6 +75,9 @@ import { usePopoverState } from "./popover";
 import { useId, ref } from "vue";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -184,20 +188,30 @@ watch(
 watch(open, (isOpen) => {
     if (!isOpen && field.value && panelEl.value) setActiveOption(field.value, panelEl.value, null);
 });
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+        describedBy: props.describedBy,
+        invalid: props.invalid,
+    });
 </script>
 
 <template>
     <!-- Combobox.vue -->
-    <div class="combobox">
+    <div
+        class="combobox"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <input
             type="text"
             role="combobox"
             :form="form"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
-            :aria-describedby="describedBy || undefined"
-            :aria-invalid="invalid || undefined"
+            v-bind="aria().control"
             :aria-expanded="open"
             :aria-controls="listboxId"
             aria-autocomplete="list"
@@ -217,8 +231,7 @@ watch(open, (isOpen) => {
             popover="manual"
             role="listbox"
             :id="listboxId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().name"
         >
             <slot />
         </div>

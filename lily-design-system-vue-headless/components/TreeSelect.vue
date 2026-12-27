@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, toRef } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, toRef, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { attachTreePopup, type TreeSelection } from "./widget-keys";
 import { usePopoverState } from "./popover";
 // TreeSelect component
@@ -40,6 +41,9 @@ import { usePopoverState } from "./popover";
 //   - Ant Design TreeSelect: https://ant.design/components/tree-select
 
 import { computed } from "vue";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -87,6 +91,14 @@ onMounted(() => {
     });
 });
 onBeforeUnmount(() => detach?.());
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -95,6 +107,7 @@ onBeforeUnmount(() => detach?.());
         ref="rootEl"
         class="tree-select"
         :data-multiple="dataMultiple"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <button
             class="tree-select-trigger"
@@ -103,8 +116,7 @@ onBeforeUnmount(() => detach?.());
             aria-haspopup="tree"
             :aria-expanded="expanded"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             :disabled="disabled"
             @click="$emit('click', $event)"
         >

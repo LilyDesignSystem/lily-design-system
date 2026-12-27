@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, toRef, watch } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, toRef, watch, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { attachMentions } from "./widget-keys";
 import { usePopoverState } from "./popover";
 // MentionsInput component
@@ -43,6 +44,9 @@ import { useId, ref } from "vue";
 import { useFormResetOf } from "./form-reset";
 
 const suggestionsId = `${useId()}-suggestions`;
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -117,6 +121,14 @@ onMounted(() => {
     });
 });
 onBeforeUnmount(() => detach?.());
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -125,14 +137,14 @@ onBeforeUnmount(() => detach?.());
         ref="rootEl"
         class="mentions-input"
         :data-trigger-char="triggerChar"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <input
             class="mentions-input-control"
             type="text"
             role="combobox"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             aria-haspopup="listbox"
             :aria-controls="suggestionsId"
             :aria-expanded="expanded"

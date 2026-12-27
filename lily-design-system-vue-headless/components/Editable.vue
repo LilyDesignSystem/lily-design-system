@@ -48,7 +48,11 @@
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
 import { nextTick, ref, useAttrs, useId, watch } from "vue";
+import { compositeAria } from "./composite-aria";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -123,19 +127,35 @@ function onkeydown(event: KeyboardEvent) {
         cancel();
     }
 }
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
+// The button's name starts with its own value.
+const buttonLabel = () => {
+    const field = aria().name["aria-label"];
+    if (!field) return undefined;
+    return modelValue.value ? `${modelValue.value}, ${field}` : field;
+};
 </script>
 
 <template>
     <!-- Editable.vue -->
-    <div class="editable">
+    <div
+        class="editable"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <input
             v-if="editing"
             ref="input"
             class="editable-input"
             type="text"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             v-model="draft"
             :disabled="disabled"
             @keydown="onkeydown"
@@ -145,9 +165,14 @@ function onkeydown(event: KeyboardEvent) {
             ref="button"
             class="editable-button"
             type="button"
-            :id="modelValue || labelledBy ? buttonId : (inputId ?? buttonId)"
-            :aria-labelledby="labelledBy ? `${buttonId} ${labelledBy}` : undefined"
-            :aria-label="label ? (modelValue ? `${modelValue}, ${label}` : label) : undefined"
+            :id="modelValue || aria().name['aria-labelledby'] ? buttonId : (inputId ?? buttonId)"
+            :aria-labelledby="
+                aria().name['aria-labelledby']
+                    ? `${buttonId} ${aria().name['aria-labelledby']}`
+                    : undefined
+            "
+            :aria-describedby="aria().control['aria-describedby']"
+            :aria-label="buttonLabel()"
             :disabled="disabled"
             @click="startEditing"
         >

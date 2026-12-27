@@ -3963,6 +3963,7 @@
       "description": "An inline-editable text element that toggles between view and edit modes.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/composite-aria-utils",
         "@lily/dev-warning-utils",
         "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
