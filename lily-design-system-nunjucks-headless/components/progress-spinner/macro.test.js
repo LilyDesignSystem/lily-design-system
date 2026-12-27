@@ -29,6 +29,20 @@ describe("progress-spinner", () => {
         );
     });
 
+    it("puts the words inside, escaped", () => {
+        const { document } = render("progress-spinner", { text: "Loading <b>" });
+        expect(document.querySelector("div.progress-spinner").textContent).toBe("Loading <b>");
+        expect(document.querySelector("div.progress-spinner b")).toBeNull();
+    });
+
+    it("takes html in place of text", () => {
+        const { document } = render("progress-spinner", {
+            html: "<span>Saving</span>",
+            text: "no",
+        });
+        expect(document.querySelector("div.progress-spinner > span").textContent).toBe("Saving");
+    });
+
     it("appends params.classes", () => {
         const { document } = render("progress-spinner", { classes: "large" });
         expect(document.querySelector("div.progress-spinner.large")).toBeTruthy();

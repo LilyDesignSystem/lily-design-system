@@ -4916,8 +4916,13 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       put a `ProgressSpinner`, a status region, inside a status region; the `progress` docs named a role `Progress` that does not
       exist (the code is right); and three Svelte and Angular comments said the role is not rendered when it is.
       `bin/check-documented-roles` (in `bin/test`) fails on the first two. Tests: `Loading.test.ts`, Svelte only.
-- [ ] **P92-T3b The `progress-spinner` demo breaks the rule.** `component-demos.ts` shows a bare `⟳` with an `aria-label` and no words.
-      Hide the glyph (`aria-hidden`) and add the words as text, in every example app, with their ARIA baselines.
+- [x] **P92-T3b The `progress-spinner` demo breaks the rule.** Done 2026-12-27: every example app's demo says "Loading your
+      appointments" in text, without the `⟳`, and the Nunjucks macro can take words (it could only render an empty region). The
+      ARIA baseline records attribute names only, so it is unchanged.
+- [x] **P92-T3c The themes turned the words.** Done 2026-12-27, found by P92-T3b: all 74 themes drew the ring on the
+      `loading` and `progress-spinner` box, so words inside were squeezed into 1.5rem and rotated. The ring is now `::before`
+      beside them, replaced by an adopter's `aria-hidden` shape. `browser-tests/loading-words-themed.browser.ts` checks every
+      theme (592 of its 1,184 cases failed before).
 - [x] **P92-T4 A toolbar that hides never hides from the keyboard.** Done 2026-12-26: the rule in `tool-bar`'s docs and
       docs/accessibility-recipes, the recipe `recipes/tool-bar/hides-on-scroll.html`, and `/hiding-tool-bar.html` in the HTML examples
       app with `e2e/hiding-tool-bar.spec.ts` (three browsers). From Compose's floating toolbar, which stays expanded under TalkBack's

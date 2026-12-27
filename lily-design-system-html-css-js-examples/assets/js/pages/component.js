@@ -5761,7 +5761,7 @@
                 'progress': '<progress class="progress" value="60" max="100" aria-label="Progress">60%</progress>',
                 'progress-bar': '<div class="progress-bar" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" style="background:#e5e7eb;height:1rem;border-radius:0.25rem;"><div style="width:42%;background:#2563eb;height:100%;border-radius:0.25rem;"></div></div>',
                 'progress-circle': '<div class="progress-circle" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="75%">75%</div>',
-                'progress-spinner': '<div class="progress-spinner" role="status" aria-label="Loading">⟳</div>',
+                'progress-spinner': '<div class="progress-spinner" role="status" aria-label="Loading your appointments">Loading your appointments</div>',
                 'qr-code-image': '<div class="qr-code-image" role="img" aria-label="QR Code">▣ QR Code ▣</div>',
                 'question': '<div class="question" role="group" aria-label="Question"><h3>What time does the clinic open?</h3></div>',
                 'radio-group': '<div class="radio-group" role="radiogroup" aria-label="Choice"><label><input type="radio" name="demo" checked /> Yes</label><label><input type="radio" name="demo" /> No</label></div>',

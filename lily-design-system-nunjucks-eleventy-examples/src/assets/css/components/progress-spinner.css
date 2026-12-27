@@ -1,5 +1,12 @@
 .progress-spinner {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nhsuk-spacing-2);
+}
+
+.progress-spinner::before {
+  content: "";
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
   border: 3px solid var(--nhsuk-pale-grey);
@@ -15,7 +22,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-spinner {
+  .progress-spinner::before {
     animation-duration: 3s;
   }
 }

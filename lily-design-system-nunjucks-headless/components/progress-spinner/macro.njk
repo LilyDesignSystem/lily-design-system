@@ -4,21 +4,23 @@
   HTML tag: <div>
   CSS class: progress-spinner
   Accessibility:
-    - role="status" + aria-live="polite" announces the visible
-      label when the spinner appears.
+    - role="status" + aria-live="polite" announces the words inside
+      (text, html or caller); an aria-label alone may never be read.
     - aria-busy="true" signals work in progress.
     - For indeterminate progress only; use Progress or
       ProgressCircle when a percentage is known.
 
   Params:
-    label       string   Visible label and aria-label text
+    label       string   aria-label text
+    text        string   Words shown inside, saying what is loading
+    html        string   HTML inside, in place of text (or use a caller block)
     id          string
     classes     string
     attributes  object
 
   Usage:
     {% from "components/progress-spinner/macro.njk" import progressSpinner %}
-    {{ progressSpinner({ label: "Saving…" }) }}
+    {{ progressSpinner({ label: "Saving changes", text: "Saving changes" }) }}
 #}
 {%- macro progressSpinner(params) -%}
 {%- set p = params | default({}) -%}
@@ -32,5 +34,10 @@
   {%- if label %} aria-label="{{ label }}"{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
-></div>
+>
+  {%- if p.html -%}{{ p.html | safe }}
+  {%- elif p.text -%}{{ p.text }}
+  {%- elif caller -%}{{ caller() }}
+  {%- endif -%}
+</div>
 {%- endmacro -%}

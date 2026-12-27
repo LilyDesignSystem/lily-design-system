@@ -3912,7 +3912,7 @@
    "story": "lily-design-system-nunjucks-headless/components/progress-spinner/macro.stories.ts",
    "use": "{% from \"components/progress-spinner/macro.njk\" import progressSpinner %}",
    "docPath": "lily-design-system-nunjucks-headless/components/progress-spinner/index.md",
-   "doc": "# ProgressSpinner\n\nAn indeterminate spinning progress indicator.\n\n## Canonical documentation\n\nSee [components/progress-spinner/index.md](../../../components/progress-spinner/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/progress-spinner/macro.njk\" import progressSpinner %}\n\n{{ progressSpinner({ }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
+   "doc": "# ProgressSpinner\n\nAn indeterminate spinning progress indicator.\n\n## Canonical documentation\n\nSee [components/progress-spinner/index.md](../../../components/progress-spinner/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/progress-spinner/macro.njk\" import progressSpinner %}\n\n{{ progressSpinner({ label: \"Loading your appointments\", text: \"Loading your appointments\" }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
   "qr-code-image": {
    "name": "QrCodeImage",

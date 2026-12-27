@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `progressSpinner` takes `text`, `html` or a call block, the words saying what is loading; before, it could only render an empty region with an `aria-label`, which a screen reader may never read (tasks.md P92-T3b).
+
 ## 0.16.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).
