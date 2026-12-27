@@ -67,6 +67,29 @@ public class SplitterCommitTests : TestContext
         Assert.Equal("480", cut.Find(".splitter").GetAttribute("aria-valuenow"));
     }
 
+    // As shared/widget-keys.ts splitterPosition and splitterValue: a unit that is not a positive number gives a
+    // percentage, and a value that is not a number is shown at 50.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-2)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void A_UnitSize_that_is_not_a_positive_number_gives_a_percentage(double unit)
+    {
+        var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Width").Add(x => x.Value, 30).Add(x => x.UnitSize, unit));
+        Assert.Equal("--splitter-position: 30%;", cut.Find(".splitter").GetAttribute("style"));
+    }
+
+    [Theory]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void A_Value_that_is_not_a_number_is_shown_at_50(double value)
+    {
+        var cut = RenderComponent<Splitter>(p => p.Add(x => x.Label, "Resize").Add(x => x.Value, value));
+        Assert.Equal("--splitter-position: 50%;", cut.Find(".splitter").GetAttribute("style"));
+        Assert.Equal("50", cut.Find(".splitter").GetAttribute("aria-valuenow"));
+    }
+
     [Fact]
     public void The_consumers_own_style_is_kept()
     {
