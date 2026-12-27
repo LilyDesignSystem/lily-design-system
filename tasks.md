@@ -5942,19 +5942,34 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 
 ## Phase 103 — Handoff on 27 December 2026
 
-- [ ] **P103-T1 Finish the 0.11.0 release.** The ten web catalog versions and changelogs are prepared in
-      `35c28474ee`. Review the subsequent Gantt merge `951dd483db` for HTML and Web Components helper bumps.
-      Verify full CI and the coverage floors on the integrated revision before tagging and publishing the GitHub
-      release. Verify the tag dry run. The latest published GitHub release at handoff was v0.10.0.
-- [ ] **P103-T2 Verify registry rollout and production approval.** Check the existing
-      [production request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105928645)
-      for `aa31c5708e` before dispatching a newer revision. Human approval and green CI are required. The last
-      `bin/check-registry-versions --days 0` reported 99 missing versions out of 227 and two MAUI holds.
-      Recheck after publishing, including npm distribution tags. See P102-T4 and P102-T5 for native releases.
-- [ ] **P103-T3 Deploy and verify the updated docs.** Publish the site from the integrated release with
-      `make publish-github-pages`. Verify the deployment and the live framework pages and React NestNav registry.
-      The last verified site deployment was `fddc6f0b14`, from monorepo `6404a42caa`.
-- [ ] **P103-T4 Finish verification and cleanup.** Check NestNav focus with assistive technology. Continue the
-      coverage work in P99-T9 and the dependency migrations in P74-T1 and P102. GitHub reported no open Dependabot
-      alerts or pull requests on 27 December. Recheck the temporary 0.10.0 release checkout and the concurrent
-      `p92-t5b` worktree after their sessions finish. Remove only unused worktrees and merged branches.
+- [x] **P103-T1 Finish the 0.11.0 release.** Full CI passed on `cca73a2a1f` (60 jobs), with the Gantt chart 0.10.0 and
+      kanban board 0.9.1 helper bumps. Tagged `v0.11.0` on all three mirrors, published the
+      [GitHub release](https://github.com/LilyDesignSystem/lily-design-system/releases/tag/v0.11.0), and the
+      [tag dry run](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52118784872) passed.
+- [ ] **P103-T2 Approve and verify the registry rollout.** A person must approve the
+      [production request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52121001450) for
+      `cca73a2a1f` (headless and helpers, npm tag `next`), and should reject the older
+      [0.10.0 request](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52105928645), which could
+      move npm tags backwards if approved later. Then run `bin/check-registry-versions --days 0` (99 of 227 versions
+      were missing before approval, plus the two MAUI IDs that need a first manual publication), check the npm tags
+      and promote settled releases to `latest` with `npm dist-tag add`. The `production` environment deploys only
+      from `main`: a run dispatched from a tag fails without publishing.
+- [x] **P103-T3 Deploy and verify the updated docs.** Deployed `cca73a2a1f` as `4497bfdcf1` on the site
+      repository, with a `deploy:` commit because a subtree push is rejected. The live React and HTML NestNav
+      registry files matched the commit, and the framework component pages answered.
+- [ ] **P103-T4 Finish verification.** Check NestNav focus with assistive technology. Continue the coverage work in
+      P99-T9 and the dependency migrations in P74-T1 and P102. No Dependabot alerts or pull requests were open.
+- [ ] **P103-T5 Finish the native releases.** SwiftPM 0.3.0 is published (`97a0cff21f`, with 166 Swift tests passed
+      locally; CI has no Swift job, so consider one). Kotlin still needs Maven Central signing credentials, and MAUI
+      its first manual publication (see P102-T5).
+- [ ] **P103-T6 Dependencies held back.** The Web Components Solid recipe is on `jsdom` 31 and `vitest` 5.
+      `@testing-library/jest-dom` stays on 7 until `vite-plugin-solid` accepts 8. `npm audit` there reports high
+      severity findings in the `parse5` under `babel-plugin-jsx-dom-expressions` (a test-time dependency); the
+      non-forced fix did not clear them. `solid-js` 2 is a new major of a peer dependency and needs its own task.
+- [ ] **P103-T7 Harden two release tools.** `bin/check-package-sizes --update` rewrites every row from whatever
+      `dist` folders exist, so stale builds put wrong sizes in the file: make it refuse stale or linked builds. The
+      pre-push hook also runs for pushes to export repositories, so `bin/publish-swift` from a worktree without
+      `node_modules` stops after its own CI check has passed: skip the hook's checks for remotes other than the
+      monorepo's.
+- [ ] **P103-T8 Name the two composite inputs still without `name`.** `PinInputDiv` and `Editable` take no
+      `name` for their inner fields, so their text is not submitted with a form (left from P96-T58).
