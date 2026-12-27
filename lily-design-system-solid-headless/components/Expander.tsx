@@ -50,7 +50,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createEffect, createRenderEffect, createSignal, createUniqueId } from "solid-js";
 
 // The controls focusOnOpen looks for, in order (tasks.md P85-T7).
 const FOCUSABLE =
@@ -78,8 +78,30 @@ export default function Expander(props: ExpanderProps) {
     const p = withDefaults({ class: "" as const, expanded: false }, props);
     const restProps = omit(p, "class", "label", "expanded", "focusOnOpen", "onChange", "children");
     warnMissingName("Expander", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [expanded, setExpanded] = createSignal(untrack(() => p.expanded));
+    const [expanded, setExpanded] = createSignal(() => p.expanded);
     const contentId = createUniqueId();
+
+    // Closing removes the region, so focus inside it would fall to the body: it returns to the button instead
+    // (tasks.md P85-T7). Read before the render, while the region is still there.
+    let trigger: HTMLButtonElement | undefined;
+    let region: HTMLDivElement | undefined;
+    let returnFocus = false;
+    createRenderEffect(
+        () => {
+            const now = expanded();
+            if (
+                !now &&
+                region?.contains((region.getRootNode() as Document | ShadowRoot).activeElement)
+            )
+                returnFocus = true;
+            return now;
+        },
+        () => {},
+    );
+    createEffect(expanded, (now) => {
+        if (!now && returnFocus) trigger?.focus();
+        returnFocus = false;
+    });
 
     let opening = false;
     const handleClick = () => {
@@ -95,6 +117,7 @@ export default function Expander(props: ExpanderProps) {
             {...restProps}
         >
             <button
+                ref={(el: HTMLButtonElement) => (trigger = el)}
                 type="button"
                 aria-expanded={attr(expanded())}
                 aria-controls={expanded() ? contentId : undefined}
@@ -106,6 +129,7 @@ export default function Expander(props: ExpanderProps) {
                 <div
                     id={contentId}
                     ref={(el: HTMLDivElement) => {
+                        region = el;
                         // Mounted by a click on the trigger, never by the first render (tasks.md P85-T7).
                         if (opening && p.focusOnOpen)
                             queueMicrotask(() => el.querySelector<HTMLElement>(FOCUSABLE)?.focus());

@@ -5326,6 +5326,8 @@ only when two applications write the same code.
       SearchInput Escape in Vue, Solid, Angular and Web Components: done 2026-12-27 (`shared/search-escape.ts`; checked in
       a modal dialog in Playwright's three engines with the Web Components element). Still open there: HTML, Nunjucks,
       Alpine and Blazor, whose search input is bare markup with no script.
+      Solid done 2026-12-27: seven components took a changed `open`, `expanded`, `checked` or `pressed` prop never, not
+      late (`components/followed-prop.test.tsx`), and `Expander` closed from outside now returns focus.
       Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
       MultiSelect, MultiSelectWithExtras, QuantityInputDiv, DateField, ShowMore, Thinking, ToolCall, ContextualHelp, DropdownMenu,
       SplitButton, ActionGroup); one hook now does it, `followed-prop.ts`, with `components/followed-prop-timing.test.tsx`.
@@ -5362,6 +5364,10 @@ only when two applications write the same code.
       dense staff tools, while AGENTS/responsive.md says no author rule puts text under 1rem (P96-T40, decided later). Either
       record them as the exception, or set them at 1rem and let staff choose `data-density="high"`.
 - [x] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). The other booking pages, 2026-12-18: React, Vue, HTML, Alpine and Nunjucks now mark the current step and say "(completed)", each with the same test; Angular and Blazor already said each step's state; Solid has no booking page.
+- [ ] P96-T75 `Expander` parity (found 2026-12-27 in P96-T60). The contract's stable sub-classes are missing, so a theme's
+      `.expander-trigger` rules do nothing there: neither class in Vue, Solid, Angular, Web Components, HTML or Blazor;
+      Nunjucks renders `expander-button`, not `expander-trigger`; Alpine has no trigger class. Add them, then port
+      `trigger`, `actions` and `region` to the catalogs with slots.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

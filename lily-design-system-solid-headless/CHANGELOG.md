@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `AccordionListItem`, `Collapsible`, `Details`, `HamburgerMenu` (`open`), `Expander` (`expanded`), `TaskListItem` (`checked`) and `ToggleButton` (`pressed`) took the prop once and ignored later changes, so a parent could not open, close, check or press them (tasks.md P96-T60).
+- **Fixed (accessibility):** `Expander` closed by its parent while focus was inside gives focus back to its button; it fell to the page (WCAG 2.4.3).
 - **Fixed:** `SearchInput`: Escape now clears text that is there in every browser, and stops there so a dialog or popup around the field stays open; on an empty field it passes through. In WebKit the first Escape closed a modal dialog and kept the text (tasks.md P96-T60).
 - **Fixed (accessibility):** in Safari, which does not focus a button it is clicked on, closing a dialog or drawer opened by a click gave focus to nothing; it now goes back to the button (WCAG 2.4.3; tasks.md P85-T38).
 - **Fixed:** `CurrencyInput`: a new `locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).

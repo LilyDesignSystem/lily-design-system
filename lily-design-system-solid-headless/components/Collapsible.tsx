@@ -43,7 +43,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, untrack } from "solid-js";
+import { omit, createSignal } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface CollapsibleProps {
     class?: string;
@@ -62,7 +62,7 @@ export interface CollapsibleProps {
 export default function Collapsible(props: CollapsibleProps) {
     const p = withDefaults({ class: "" as const, open: false }, props);
     const restProps = omit(p, "class", "summary", "open", "onChange", "children");
-    const [open, setOpen] = createSignal(untrack(() => p.open));
+    const [open, setOpen] = createSignal(() => p.open);
 
     const handleToggle = (e: Event & { currentTarget: HTMLDetailsElement }) => {
         const newOpen = (e.currentTarget as HTMLDetailsElement).open;
