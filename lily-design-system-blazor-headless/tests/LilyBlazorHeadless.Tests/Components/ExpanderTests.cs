@@ -52,6 +52,37 @@ public class ExpanderTests : TestContext
         Assert.Equal("expander-content", cut.Find("[role=region]").GetAttribute("class"));
     }
 
+    // trigger, actions and region, as in the Svelte and React catalogs (tasks.md P96-T75).
+    [Fact]
+    public void Trigger_is_the_buttons_content_and_actions_sit_beside_it()
+    {
+        var cut = Make(p => p.Add(x => x.Expanded, true)
+            .Add(x => x.Trigger, "Summary")
+            .Add(x => x.Actions, "<button type=\"button\" data-clear>Clear</button>"));
+        var button = cut.Find("button.expander-trigger");
+        Assert.Equal("Summary", button.TextContent.Trim());
+        Assert.Equal("expander-actions", cut.Find("[data-clear]").ParentElement!.ClassName);
+        Assert.Equal("expander-content", cut.Find(".expander-actions").NextElementSibling!.ClassName);
+    }
+
+    [Fact]
+    public void Without_them_the_button_shows_the_label_and_there_is_no_actions_wrapper()
+    {
+        var cut = Make();
+        Assert.Equal("More", cut.Find("button").TextContent.Trim());
+        Assert.Empty(cut.FindAll(".expander-actions"));
+    }
+
+    [Fact]
+    public void Region_false_leaves_the_content_unnamed()
+    {
+        var cut = Make(p => p.Add(x => x.Expanded, true).Add(x => x.Region, false));
+        var content = cut.Find(".expander-content");
+        Assert.False(content.HasAttribute("role"));
+        Assert.False(content.HasAttribute("aria-label"));
+        Assert.Equal(content.Id, cut.Find("button").GetAttribute("aria-controls"));
+    }
+
     [Fact]
     public void Toggling_reports()
     {

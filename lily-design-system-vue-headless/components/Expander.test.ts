@@ -58,4 +58,44 @@ describe("Expander", () => {
         expect(container.querySelector("button")!.className).toBe("expander-trigger");
         expect(container.querySelector("[role=region]")!.className).toBe("expander-content");
     });
+
+    // trigger, actions and region, as in the Svelte and React catalogs (tasks.md P96-T75).
+    test("the trigger slot is the button's content; actions sit beside it, not inside", () => {
+        const { container } = render(Subject, {
+            props: { label: "More", expanded: true },
+            slots: {
+                default: "C",
+                trigger: "Summary",
+                actions: '<button type="button" data-clear>Clear</button>',
+            },
+        });
+        const button = container.querySelector<HTMLButtonElement>("button.expander-trigger")!;
+        expect(button.textContent!.trim()).toBe("Summary");
+        const clear = container.querySelector("[data-clear]")!;
+        expect(button.contains(clear)).toBe(false);
+        expect(clear.closest(".expander-actions")!.previousElementSibling).toBe(button);
+        expect(container.querySelector(".expander-actions")!.nextElementSibling!.className).toBe(
+            "expander-content",
+        );
+    });
+
+    test("without those slots the button shows the label and there is no actions wrapper", () => {
+        const { container } = render(Subject, {
+            props: { label: "More" },
+            slots: { default: "C" },
+        });
+        expect(container.querySelector("button")!.textContent!.trim()).toBe("More");
+        expect(container.querySelector(".expander-actions")).toBeNull();
+    });
+
+    test("region false: the content is not a second labelled region", () => {
+        const { container } = render(Subject, {
+            props: { label: "More", expanded: true, region: false },
+            slots: { default: "C" },
+        });
+        const content = container.querySelector(".expander-content")!;
+        expect(content.hasAttribute("role")).toBe(false);
+        expect(content.hasAttribute("aria-label")).toBe(false);
+        expect(container.querySelector("button")!.getAttribute("aria-controls")).toBe(content.id);
+    });
 });

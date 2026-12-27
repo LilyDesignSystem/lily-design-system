@@ -11,6 +11,11 @@
 //   label — string, required. Button text and accessible name for both the button and content region.
 //   expanded — boolean, default false. Whether the content is visible; bindable.
 //   default slot. Expandable content rendered when expanded is true.
+//   trigger slot, optional. The button's content in place of label (a summary, a count, a decorative chevron):
+//     phrasing content only, no controls; its text is the button's name.
+//   actions slot, optional. Controls beside the button, never inside it, in .expander-actions.
+//   region — boolean, default true. Whether the content is a labelled role="region"; false when it names itself, such as
+//     a fieldset with a legend.
 //   ...restProps — additional HTML attributes spread onto the outer <div> wrapper.
 //
 // Syntax:
@@ -53,12 +58,17 @@
 import { nextTick, ref, useId, useAttrs, watch } from "vue";
 import { warnMissingName } from "./dev-warning";
 
-const props = defineProps<{
-    /** Button label / accessible name. */
-    label: string;
-    /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
-    focusOnOpen?: boolean;
-}>();
+const props = withDefaults(
+    defineProps<{
+        /** Button label / accessible name. */
+        label: string;
+        /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
+        focusOnOpen?: boolean;
+        /** Whether the content is a labelled role="region" (default); false when the content names itself. */
+        region?: boolean;
+    }>(),
+    { region: true },
+);
 
 warnMissingName("Expander", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
 
@@ -71,15 +81,15 @@ const contentId = `expander-${useId()}`;
 const FOCUSABLE =
     'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const trigger = ref<HTMLButtonElement>();
-const region = ref<HTMLDivElement>();
+const content = ref<HTMLDivElement>();
 watch(
     expanded,
     (now) => {
-        const returnFocus = !now && region.value?.contains(document.activeElement);
+        const returnFocus = !now && content.value?.contains(document.activeElement);
         void nextTick(() => {
             if (returnFocus) trigger.value?.focus();
             else if (now && props.focusOnOpen)
-                region.value?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
+                content.value?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
         });
     },
     { flush: "pre" },
@@ -96,15 +106,21 @@ watch(
             :aria-controls="expanded ? contentId : undefined"
             @click="expanded = !expanded"
         >
-            {{ label }}
+            <slot name="trigger">{{ label }}</slot>
         </button>
+        <div
+            v-if="$slots.actions"
+            class="expander-actions"
+        >
+            <slot name="actions" />
+        </div>
         <div
             v-if="expanded"
             :id="contentId"
-            ref="region"
+            ref="content"
             class="expander-content"
-            role="region"
-            :aria-label="label"
+            :role="props.region ? 'region' : undefined"
+            :aria-label="props.region ? label : undefined"
         >
             <slot />
         </div>

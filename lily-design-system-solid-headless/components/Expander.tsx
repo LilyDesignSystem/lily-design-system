@@ -10,6 +10,11 @@
 //   label — string, required. Button text and accessible name for both the button and content region.
 //   expanded — boolean, default false. Whether the content is visible; bindable.
 //   children — JSX.Element, required. Expandable content rendered when expanded is true.
+//   trigger — JSX.Element, optional. The button's content in place of label (a summary, a count, a decorative chevron):
+//     phrasing content only, no controls; its text is the button's name.
+//   actions — JSX.Element, optional. Controls beside the button, never inside it, in .expander-actions.
+//   region — boolean, default true. Whether the content is a labelled role="region"; false when it names itself, such as
+//     a fieldset with a legend.
 //   ...restProps — additional HTML attributes spread onto the outer <div> wrapper.
 //
 // Syntax:
@@ -50,7 +55,14 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createRenderEffect, createSignal, createUniqueId } from "solid-js";
+import {
+    children,
+    omit,
+    createEffect,
+    createRenderEffect,
+    createSignal,
+    createUniqueId,
+} from "solid-js";
 
 // The controls focusOnOpen looks for, in order (tasks.md P85-T7).
 const FOCUSABLE =
@@ -67,6 +79,12 @@ export interface ExpanderProps {
     expanded?: boolean;
     /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
     focusOnOpen?: boolean;
+    /** The button's content in place of label: phrasing content only, no controls; its text is the button's name. */
+    trigger?: JSX.Element;
+    /** Controls beside the button, never inside it: `.expander-actions`, after the button and before the region. */
+    actions?: JSX.Element;
+    /** Whether the content is a labelled role="region" (default); false when the content names itself. */
+    region?: boolean;
     /** Expandable content. */
     children: JSX.Element;
     /** Callback when expanded changes. */
@@ -75,23 +93,37 @@ export interface ExpanderProps {
 }
 
 export default function Expander(props: ExpanderProps) {
-    const p = withDefaults({ class: "" as const, expanded: false }, props);
-    const restProps = omit(p, "class", "label", "expanded", "focusOnOpen", "onChange", "children");
+    const p = withDefaults({ class: "" as const, expanded: false, region: true }, props);
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "expanded",
+        "focusOnOpen",
+        "onChange",
+        "trigger",
+        "actions",
+        "region",
+        "children",
+    );
+    // Resolved once: reading a JSX prop twice would build it twice.
+    const summary = children(() => p.trigger);
+    const actions = children(() => p.actions);
     warnMissingName("Expander", p.label, p["aria-label"], p["aria-labelledby"]);
     const [expanded, setExpanded] = createSignal(() => p.expanded);
     const contentId = createUniqueId();
 
     // Closing removes the region, so focus inside it would fall to the body: it returns to the button instead
     // (tasks.md P85-T7). Read before the render, while the region is still there.
-    let trigger: HTMLButtonElement | undefined;
-    let region: HTMLDivElement | undefined;
+    let button: HTMLButtonElement | undefined;
+    let content: HTMLDivElement | undefined;
     let returnFocus = false;
     createRenderEffect(
         () => {
             const now = expanded();
             if (
                 !now &&
-                region?.contains((region.getRootNode() as Document | ShadowRoot).activeElement)
+                content?.contains((content.getRootNode() as Document | ShadowRoot).activeElement)
             )
                 returnFocus = true;
             return now;
@@ -99,7 +131,7 @@ export default function Expander(props: ExpanderProps) {
         () => {},
     );
     createEffect(expanded, (now) => {
-        if (!now && returnFocus) trigger?.focus();
+        if (!now && returnFocus) button?.focus();
         returnFocus = false;
     });
 
@@ -117,28 +149,29 @@ export default function Expander(props: ExpanderProps) {
             {...restProps}
         >
             <button
-                ref={(el: HTMLButtonElement) => (trigger = el)}
+                ref={(el: HTMLButtonElement) => (button = el)}
                 type="button"
                 class="expander-trigger"
                 aria-expanded={attr(expanded())}
                 aria-controls={expanded() ? contentId : undefined}
                 onClick={handleClick}
             >
-                {p.label}
+                {summary() ?? p.label}
             </button>
+            {actions() ? <div class="expander-actions">{actions()}</div> : null}
             {expanded() && (
                 <div
                     id={contentId}
                     class="expander-content"
                     ref={(el: HTMLDivElement) => {
-                        region = el;
+                        content = el;
                         // Mounted by a click on the trigger, never by the first render (tasks.md P85-T7).
                         if (opening && p.focusOnOpen)
                             queueMicrotask(() => el.querySelector<HTMLElement>(FOCUSABLE)?.focus());
                         opening = false;
                     }}
-                    role="region"
-                    aria-label={p.label}
+                    role={p.region ? "region" : undefined}
+                    aria-label={p.region ? p.label : undefined}
                 >
                     {p.children}
                 </div>

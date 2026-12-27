@@ -18,10 +18,23 @@
 *@
 
 <div class="@($"expander {CssClass}".Trim())" @ref="_root" @attributes="AdditionalAttributes">
-    <button type="button" class="expander-trigger" aria-expanded="@(Expanded ? "true" : "false")" aria-controls="@(Expanded ? _contentId : null)" @onclick="ToggleAsync">@Label</button>
+    <button type="button" class="expander-trigger" aria-expanded="@(Expanded ? "true" : "false")" aria-controls="@(Expanded ? _contentId : null)" @onclick="ToggleAsync">
+        @if (Trigger is not null)
+        {
+            @Trigger
+        }
+        else
+        {
+            @Label
+        }
+    </button>
+    @if (Actions is not null)
+    {
+        <div class="expander-actions">@Actions</div>
+    }
     @if (Expanded)
     {
-        <div id="@_contentId" class="expander-content" role="region" aria-label="@Label">@ChildContent</div>
+        <div id="@_contentId" class="expander-content" role="@(Region ? "region" : null)" aria-label="@(Region ? Label : null)">@ChildContent</div>
     }
 </div>
 
@@ -32,6 +45,15 @@
     /// <summary>On opening, move focus to the first control in the region (tasks.md P85-T7).</summary>
     [Parameter] public bool FocusOnOpen { get; set; }
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The button's content in place of Label: phrasing content only, no controls; its text is the button's name.</summary>
+    [Parameter] public RenderFragment? Trigger { get; set; }
+
+    /// <summary>Controls beside the button, never inside it, in .expander-actions.</summary>
+    [Parameter] public RenderFragment? Actions { get; set; }
+
+    /// <summary>Whether the content is a labelled role="region" (default); false when the content names itself.</summary>
+    [Parameter] public bool Region { get; set; } = true;
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 

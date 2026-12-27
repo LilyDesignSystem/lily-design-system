@@ -2,6 +2,7 @@ import {
     afterNextRender,
     ChangeDetectionStrategy,
     Component,
+    contentChild,
     effect,
     ElementRef,
     inject,
@@ -9,9 +10,11 @@ import {
     input,
     model,
     OnInit,
+    TemplateRef,
     untracked,
     viewChild,
 } from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
 import { warnMissingName } from "./dev-warning";
 
 let nextId = 0;
@@ -25,24 +28,36 @@ const FOCUSABLE =
  *
  * Headless Angular component: a button with aria-expanded and aria-controls, and a labelled region that exists only
  * while expanded. `[(expanded)]` is two-way. Use `lily-details` for the native version. Ships zero CSS.
+ *
+ * `<ng-template #trigger>` is the button's content in place of `label` (phrasing content only, no controls; its text is
+ * the button's name), and `<ng-template #actions>` holds controls beside the button, never inside it, in
+ * `.expander-actions`. `[region]="false"` leaves the content unnamed when it names itself, such as a fieldset.
  */
 @Component({
     selector: "lily-expander",
     standalone: true,
+    imports: [NgTemplateOutlet],
     template: `<div class="expander {{ className() }}">
         <button
             type="button"
             class="expander-trigger"
             [attr.aria-expanded]="expanded()"
             [attr.aria-labelledby]="label() ? null : ariaLabelledby() || null"
-            #trigger
+            #button
             [attr.aria-controls]="expanded() ? contentId : null"
             (click)="expanded.set(!expanded())"
         >
-            {{ label() }}
+            @if (triggerTemplate(); as summary) {
+                <ng-container [ngTemplateOutlet]="summary" />
+            } @else {
+                {{ label() }}
+            }
         </button>
+        @if (actionsTemplate(); as actions) {
+            <div class="expander-actions"><ng-container [ngTemplateOutlet]="actions" /></div>
+        }
         @if (expanded()) {
-            <div #region class="expander-content" [attr.id]="contentId" role="region" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+            <div #content class="expander-content" [attr.id]="contentId" [attr.role]="region() ? 'region' : null" [attr.aria-label]="(region() && (label() || ariaLabel())) || null" [attr.aria-labelledby]="(region() && ariaLabelledby()) || null">
                 <ng-content />
             </div>
         }
@@ -60,12 +75,17 @@ export class Expander implements OnInit {
     /** On opening, move focus to the first control in the region (tasks.md P85-T7). */
     readonly focusOnOpen = input<boolean>(false);
     readonly className = input<string>("");
+    /** Whether the content is a labelled role="region" (default); false when the content names itself. */
+    readonly region = input<boolean>(true);
+
+    protected readonly triggerTemplate = contentChild<TemplateRef<unknown>>("trigger");
+    protected readonly actionsTemplate = contentChild<TemplateRef<unknown>>("actions");
 
     protected readonly contentId = `expander-${++nextId}`;
 
     private readonly injector = inject(Injector);
-    private readonly trigger = viewChild<ElementRef<HTMLButtonElement>>("trigger");
-    private readonly region = viewChild<ElementRef<HTMLDivElement>>("region");
+    private readonly button = viewChild<ElementRef<HTMLButtonElement>>("button");
+    private readonly content = viewChild<ElementRef<HTMLDivElement>>("content");
     private wasExpanded: boolean | undefined;
 
     // Focus (tasks.md P85-T7). This effect runs before the view drops the region, so it can see focus inside it, which
@@ -78,15 +98,15 @@ export class Expander implements OnInit {
             this.wasExpanded = now;
             if (was === undefined || was === now) return;
             untracked(() => {
-                const region = this.region()?.nativeElement;
-                const returnFocus = !now && !!region?.contains(document.activeElement);
+                const content = this.content()?.nativeElement;
+                const returnFocus = !now && !!content?.contains(document.activeElement);
                 const focusFirst = now && this.focusOnOpen();
                 if (!returnFocus && !focusFirst) return;
                 afterNextRender(
                     () => {
-                        if (returnFocus) this.trigger()?.nativeElement.focus();
+                        if (returnFocus) this.button()?.nativeElement.focus();
                         else
-                            this.region()
+                            this.content()
                                 ?.nativeElement.querySelector<HTMLElement>(FOCUSABLE)
                                 ?.focus();
                     },

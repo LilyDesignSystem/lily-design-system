@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `Expander` takes `trigger` (the button's content in place of the label), `actions` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).
 - **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Fixed:** `AccordionListItem`, `Collapsible`, `Details`, `HamburgerMenu` (`open`), `Expander` (`expanded`), `TaskListItem` (`checked`) and `ToggleButton` (`pressed`) took the prop once and ignored later changes, so a parent could not open, close, check or press them (tasks.md P96-T60).
 - **Fixed (accessibility):** `Expander` closed by its parent while focus was inside gives focus back to its button; it fell to the page (WCAG 2.4.3).

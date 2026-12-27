@@ -4191,7 +4191,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       the five typed catalogs and Blazor; Expander's `aria-controls` only while the region is mounted, focus back to the
       button when the region closes around it, and `focusOnOpen` (Blazor through `Expander.razor.js`).
       Roadmaps follow-up 2026-12-16 (Svelte): Expander `trigger` (the button's content) and `actions` (controls beside
-      the button, `.expander-actions`); a labelled fieldset in the region is tested.
+      the button, `.expander-actions`); a labelled fieldset in the region is tested. The other catalogs: P96-T75, done.
 - [x] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
       Done 2026-12-15 in all ten: Enter, Space and ArrowDown open on the checked item or the first, ArrowUp on the last,
       a pointer opening focuses the menu (`tabindex="-1"`); a `trigger` snippet, slot or fragment; the
@@ -5364,13 +5364,13 @@ only when two applications write the same code.
       dense staff tools, while AGENTS/responsive.md says no author rule puts text under 1rem (P96-T40, decided later). Either
       record them as the exception, or set them at 1rem and let staff choose `data-density="high"`.
 - [x] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). The other booking pages, 2026-12-18: React, Vue, HTML, Alpine and Nunjucks now mark the current step and say "(completed)", each with the same test; Angular and Blazor already said each step's state; Solid has no booking page.
-- [ ] P96-T75 `Expander` parity (found 2026-12-27 in P96-T60). The contract's stable sub-classes are missing, so a theme's
-      `.expander-trigger` rules do nothing there: neither class in Vue, Solid, Angular, Web Components, HTML or Blazor;
-      Nunjucks renders `expander-button`, not `expander-trigger`; Alpine has no trigger class. Add them, then port
-      `trigger`, `actions` and `region` to the catalogs with slots. Classes done 2026-12-27 in all eight (the HTML
-      template also gained its button and content, which it never had; Nunjucks keeps `expander-button` too). Left: the
-      three ports. Other components may have the same gap: audit rendered output, since a source scan over-reports names
-      built at run time.
+- [x] P96-T75 (done 2026-12-27) `Expander` parity (found in P96-T60): `expander-trigger` and `expander-content` in all eight
+      catalogs that missed them (the HTML template also gained its button and content, which it never had; Nunjucks keeps
+      `expander-button` too), and `trigger`, `actions` and `region` in Vue, Solid, Angular, Web Components and Blazor.
+      HTML, Nunjucks and Alpine are markup the adopter writes.
+- [ ] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
+      `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
+      render each component and compare with the Svelte catalog's classes.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
