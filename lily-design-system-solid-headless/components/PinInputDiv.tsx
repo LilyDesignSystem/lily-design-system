@@ -190,7 +190,8 @@ export default function PinInputDiv(props: PinInputDivProps) {
                     type="hidden"
                     name={p.name}
                     form={p.form}
-                    value={digits().join("")}
+                    // spread: a plain `value={…}` compiles to an undefined branch that no string can take
+                    {...{ value: digits().join("") }}
                     disabled={p.disabled}
                 />
             ) : null}

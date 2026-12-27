@@ -79,3 +79,10 @@ test.each(["shown", "edited"])("a form reset restores a named Editable while %s"
     expect(sent(form)).toEqual([["title", "Old"]]);
     expect(field() ? field()!.value : button().textContent!.trim()).toBe("Old");
 });
+
+test("a form reset leaves an untouched named Editable as it was", async () => {
+    const form = owner();
+    await mountEditable({ label: "Title", value: "Old", name: "title" }, form);
+    await reset(form);
+    expect(sent(form)).toEqual([["title", "Old"]]);
+});

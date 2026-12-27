@@ -151,7 +151,7 @@ Drawer	8731	3148
 DropdownMenu	7723	2823
 DurationView	2786	1341
 EarlyWarningScoreView	2838	1087
-Editable	5551	2180
+Editable	6668	2526
 EmailInput	2449	1084
 EmailLink	722	451
 Emoji	868	504
@@ -237,7 +237,7 @@ InformationCallout	708	434
 InlineEditForm	1974	986
 Input	2570	1125
 InputGroup	1487	695
-InputWithMask	4313	1795
+InputWithMask	4425	1828
 InsetText	642	411
 InternationalPatientSummary	10922	3334
 InternationalPatientSummarySection	6958	2410
@@ -270,7 +270,7 @@ MedicalBannerBoxForDanger	755	463
 MedicationRecordList	3940	1694
 MedicationRecordListItem	2645	1073
 MedicationView	3536	1033
-MentionsInput	10015	3821
+MentionsInput	10127	3857
 Menu	7370	2717
 MenuBar	7382	2717
 MenuBarButton	1357	703
@@ -295,7 +295,7 @@ NestBackButton	1514	750
 NestButton	1435	713
 NestList	687	429
 NestListItem	700	435
-NestNav	5074	2144
+NestNav	5074	2148
 NetPromoterScoreRadioGroup	1751	900
 NetPromoterScoreRadioInput	1199	622
 NetPromoterScoreView	1038	574
@@ -316,14 +316,14 @@ PaginationListItem	652	410
 PaginationNav	1336	735
 Panel	665	421
 PasswordInput	2513	1092
-PasswordInputOrTextInputDiv	4407	1831
+PasswordInputOrTextInputDiv	4519	1864
 Person	690	425
 PhaseBanner	730	446
 PhotoPack	678	428
 Pictogram	1684	753
 Picture	627	395
 PieChart	1085	577
-PinInputDiv	5998	2422
+PinInputDiv	6571	2588
 Place	687	425
 PopconfirmDialog	2591	1112
 Popover	2057	1020
@@ -372,7 +372,7 @@ ScrollArea	1359	753
 ScrollBar	2882	1297
 Scroller	4027	1527
 ScrollerBase	2563	1154
-ScrollerVideo	5046	1978
+ScrollerVideo	5168	1995
 SearchInput	3500	1559
 SectionHeading	2321	753
 SectionLink	954	534
@@ -436,9 +436,9 @@ TaskListItem	2313	1091
 TelInput	2464	1092
 TelLink	713	450
 TextAreaInput	4375	1846
-TextAreaInputWithCharacterCounter	5123	2095
+TextAreaInputWithCharacterCounter	5235	2125
 TextInput	2445	1085
-TextInputWithSearch	3905	1686
+TextInputWithSearch	4057	1718
 ThemeProvider	1119	658
 ThemeSelect	2553	1149
 ThemeSelectOption	896	502

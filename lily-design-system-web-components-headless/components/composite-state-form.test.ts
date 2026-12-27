@@ -63,6 +63,31 @@ describe("composite inputs in a form", () => {
         expect(sent(form)).toEqual([]);
     });
 
+    test("PinInputDiv drops a cleared digit from the code", () => {
+        const form = owner(
+            '<lily-pin-input-div label="PIN" value="12" name="pin"></lily-pin-input-div>',
+        );
+        type(boxes()[1], "");
+        expect(sent(form)).toEqual([["pin", "1"]]);
+    });
+
+    test.each([
+        ["lily-pin-input-div", "pin", '<lily-pin-input-div label="PIN" value="12" name="pin">'],
+        ["lily-editable", "title", '<lily-editable label="Title" value="12" name="title">'],
+    ])("%s moved into another form follows that form", async (tag, name, open) => {
+        owner(`${open}</${tag}>`);
+        const other = document.body.appendChild(document.createElement("form"));
+        other.append(document.querySelector(tag)!);
+        expect(sent(other)).toEqual([[name, "12"]]);
+        if (tag === "lily-editable") {
+            button().click();
+            type(field(), "34");
+            press("Enter");
+        } else type(boxes()[2], "3");
+        await reset(other);
+        expect(sent(other)).toEqual([[name, "12"]]);
+    });
+
     test("Editable submits the value it shows, and the draft while editing", () => {
         const form = outside(
             '<lily-editable label="Title" value="Old" name="title" form="owner"></lily-editable>',

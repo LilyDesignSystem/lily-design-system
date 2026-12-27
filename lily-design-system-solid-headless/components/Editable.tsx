@@ -253,7 +253,8 @@ export default function Editable(props: EditableProps) {
                             type="hidden"
                             name={p.name}
                             form={p.form}
-                            value={currentValue()}
+                            // spread: a plain `value={…}` compiles to an undefined branch that no string can take
+                            {...{ value: currentValue() }}
                             disabled={p.disabled}
                         />
                     ) : null}

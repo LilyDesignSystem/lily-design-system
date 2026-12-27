@@ -5,7 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
-- **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown, and a reset restores it; before, what was typed was left out (tasks.md P103-T8).
+- **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown, and a reset restores it; before, what was typed was left out (tasks.md P103-T8). Importing `Editable` now costs 2.5 kB gzip (was 2.2), mostly the reset following; `PinInputDiv` 2.6 kB (was 2.4).
 
 ## 0.26.0 — 2026-12-27
 
