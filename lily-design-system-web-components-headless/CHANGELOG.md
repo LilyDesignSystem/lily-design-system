@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` set on an element after it was shown, as validation does, never reached the input, select, textarea, button or fieldset inside; only the values present at first were copied. They are followed now, beside any words a `lily-field` adds. `lily-date-field`, `lily-signature-pad` and `lily-alert-dialog` read your `aria-describedby` after their own description instead of replacing it (tasks.md P96-T30).
 - **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` written on a composite (`lily-autosuggest`, `lily-editable`, `lily-tree-select` and nine more) stayed on the wrapper, where nothing reads them. They now go on the control inside, after any id the control already has, and follow a change (tasks.md P96-T30).
 - **Fixed:** `lily-field` around a composite (`lily-combobox`, `lily-select-with-extras`, `lily-tree-select` and eight more)
   gave its id to the composite's host, so the inner control had no label, description or error state unless both elements

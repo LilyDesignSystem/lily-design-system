@@ -16,7 +16,7 @@
 // References:
 //   - components/signature-pad/index.md (canonical contract)
 
-import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { nextId, passThroughAttributes, rootClassName, idTokens } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set([
@@ -26,6 +26,7 @@ const HANDLED = new Set([
     "name",
     "outcome",
     "outcome-label",
+    "aria-describedby",
 ]);
 
 export class SignaturePad extends HTMLElement {
@@ -72,12 +73,16 @@ export class SignaturePad extends HTMLElement {
                 root.prepend(this.#attestation);
             }
             this.#attestation.textContent = attr("attestation");
-            root.setAttribute("aria-describedby", this.#attestation.id);
         } else {
             this.#attestation?.remove();
             this.#attestation = null;
-            root.removeAttribute("aria-describedby");
         }
+        // The attestation, then whatever the host adds.
+        const described = [
+            this.#attestation?.id,
+            ...idTokens(this.getAttribute("aria-describedby")),
+        ];
+        setOrRemove(root, "aria-describedby", described.filter(Boolean).join(" "));
 
         if (attr("typed-name-label")) {
             if (!this.#typed) {
