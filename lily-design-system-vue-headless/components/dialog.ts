@@ -14,6 +14,7 @@ import {
     type DialogFocus,
     type FocusTarget,
 } from "./dialog-options";
+import { openerOf } from "./dialog-opener";
 import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -74,7 +75,7 @@ export function modalDialogRef(
         }
         current = node;
         if (!node) return;
-        const from = document.activeElement as HTMLElement | null;
+        const from = openerOf(node.ownerDocument);
         opener = from;
         noteReturn(node, () => returnTarget(focus().returnFocus, from));
         if (backdrop) stop = attachBackdropDismiss(node, backdrop);

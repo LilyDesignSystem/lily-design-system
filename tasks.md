@@ -4277,10 +4277,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Solid, Angular and Web Components.
 - [ ] P85-T38 Focus after a Safari click (found 2026-12-27 by P85-T16's Blazor browser test). Safari does not focus a button
       it is clicked on, so a dialog opened that way notes `<body>` as its opener and focus is lost on closing. Svelte and
-      React recover the opener from the click still being dispatched (`openerOf`, no listener). Vue, Solid, Angular and Web
-      Components: the same, with a WebKit test each. Blazor cannot: its script runs after the click is over, so it needs
-      either a document listener while dialogs are closed, which [spec/headless](spec/headless/index.md) forbids (maintainer
-      decision), or `ReturnFocus` from the consumer, which works today. Blazor's click test is skipped in WebKit.
+      React recover the opener from the click still being dispatched (no listener).
+      Vue, Solid, Angular and Web Components done 2026-12-27 (`shared/dialog-opener.ts`). WebKit runs, with and without
+      the change: Vue in `e2e/dialog-opener.spec.ts` (Nuxt examples), Solid and Web Components in a one-off harness
+      (their examples apps build from the published packages or do not exist), Angular with its examples app switched to
+      zone.js for the run. **A zoneless Angular app is not fixed**: it renders after the click is over, so it must pass
+      `returnFocus`. Left, for a maintainer decision: zoneless Angular and Blazor, which would each need a document
+      listener while dialogs are closed, which [spec/headless](spec/headless/index.md) forbids. Blazor's click test is
+      skipped in WebKit.
 - [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole

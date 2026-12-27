@@ -432,6 +432,14 @@ EXTRA_TARGETS = {
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextAreaInput.razor.js",
     ],
     # Where a dialog's focus goes, and closing by the backdrop (tasks.md P85-T16).
+    "dialog-opener.ts": [
+        "lily-design-system-vue-headless/components/dialog-opener.ts",
+        "lily-design-system-vue-nuxt-examples/components/dialog-opener.ts",
+        "lily-design-system-solid-headless/components/dialog-opener.ts",
+        "lily-design-system-angular-headless/components/dialog-opener.ts",
+        "lily-design-system-angular-examples/src/app/components/dialog-opener.ts",
+        "lily-design-system-web-components-headless/lib/dialog-opener.ts",
+    ],
     "dialog-options.ts": [
         "lily-design-system-vue-headless/components/dialog-options.ts",
         "lily-design-system-vue-nuxt-examples/components/dialog-options.ts",

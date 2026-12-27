@@ -69,6 +69,7 @@ import {
     type DialogFocus,
     type FocusTarget,
 } from "./dialog-options";
+import { openerOf } from "./dialog-opener";
 import { popModal, pushModal } from "./modal-stack";
 
 /**
@@ -91,7 +92,7 @@ export function useModalDialog(
         ([isActive, isModal]) => {
             const node = ref.current;
             if (!isActive || !node) return;
-            const opener = document.activeElement as HTMLElement | null;
+            const opener = openerOf(node.ownerDocument);
             const native = isModal && typeof node.showModal === "function";
             if (!node.open) {
                 if (native) node.showModal();
