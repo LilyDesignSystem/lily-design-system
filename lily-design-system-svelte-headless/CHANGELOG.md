@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled it
+  no longer focuses a disabled one (tasks.md P85-T17). Importing `ContextMenu` alone costs 108 more bytes gzipped
+  (2,444 to 2,552).
 - **Fixed:** `QuantityInputDiv` ignores queued changes after its fieldset is disabled or the selected option disappears. Restoring the previous amount and unit adds 83 bytes to its gzipped import (2,592 to 2,675).
 
 - **Changed:** Importing `CurrencyInput` alone costs 122 more bytes gzipped (2,666 to 2,788). It remembers the locale of a pending edit to recheck the amount when the currency or locale changes.

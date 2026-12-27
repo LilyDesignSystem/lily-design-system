@@ -129,4 +129,16 @@ describe("ContextMenu", () => {
         expect(menu.getAttribute("aria-labelledby")).toBe(subject.id);
         expect(subject.textContent?.trim()).toBe("Ada Lovelace, blood pressure 3 Nov");
     });
+
+    // With every item disabled the menu takes focus, so it is heard and Escape reaches it (tasks.md P85-T17).
+    test("focuses the menu itself when no item can be used", async () => {
+        const { rerender } = render(Subject, {
+            props: { label: "Actions", open: false },
+            slots: {
+                default: '<button role="menuitem" tabindex="-1" aria-disabled="true">No</button>',
+            },
+        });
+        await rerender({ open: true });
+        expect(document.activeElement?.getAttribute("role")).toBe("menu");
+    });
 });

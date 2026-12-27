@@ -56,6 +56,7 @@ import { omit, createEffect, createSignal } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
 
 export interface PasswordInputOrTextInputDivProps {
     class?: string;
@@ -118,10 +119,18 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         () => setVisible(false),
     );
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`password-input-or-text-input-div ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             <input
                 ref={(el) => {
@@ -129,8 +138,9 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
                 }}
                 type={visible() ? "text" : "password"}
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 value={p.value}
                 defaultValue={p.value}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}

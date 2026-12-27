@@ -8,8 +8,9 @@
     shared/widget-keys.ts. Filtering is the consumer's, from OnQuery.
 *@
 
-<div @ref="Root" class="@($"mentions-input {CssClass}".Trim())" data-trigger-char="@TriggerChar" @attributes="AdditionalAttributes">
-    <input class="mentions-input-control" type="text" role="combobox" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" aria-haspopup="listbox" aria-controls="@_listId" aria-expanded="@(Expanded ? "true" : "false")" aria-autocomplete="list" @bind:get="Value" placeholder="@Placeholder" disabled="@Disabled" @bind:set="@(v => HandleInput(new ChangeEventArgs { Value = v }))" @bind:event="oninput" />
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div @ref="Root" class="@($"mentions-input {CssClass}".Trim())" data-trigger-char="@TriggerChar" @attributes="aria.Wrapper">
+    <input class="mentions-input-control" type="text" role="combobox" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" aria-haspopup="listbox" aria-controls="@_listId" aria-expanded="@(Expanded ? "true" : "false")" aria-autocomplete="list" @bind:get="Value" placeholder="@Placeholder" disabled="@Disabled" @bind:set="@(v => HandleInput(new ChangeEventArgs { Value = v }))" @bind:event="oninput" />
     <div class="mentions-input-suggestions" id="@_listId" popover="manual" @ref="Panel">@ChildContent</div>
 </div>
 

@@ -27,7 +27,7 @@ describe("keepOpenThroughOpeningRelease", () => {
         menu.dispatchEvent(closed());
         expect(showPopover).toHaveBeenCalledOnce();
         expect(heard).not.toHaveBeenCalled();
-        expect(document.activeElement?.textContent).toBe("Open");
+        expect(document.activeElement).toBe(menu.firstElementChild);
     });
 
     test("only once: a second close stands", () => {
@@ -76,5 +76,66 @@ describe("keepOpenThroughOpeningRelease", () => {
         menu.dispatchEvent(closed());
         expect(showPopover).not.toHaveBeenCalled();
         expect(heard).toHaveBeenCalledOnce();
+    });
+
+    // A light dismiss gives focus back to nothing, and a popover shown again gives it back to whatever has focus then.
+    test("the opener has focus while the menu is shown again, then what had it in the menu", () => {
+        const opener = document.body.appendChild(document.createElement("button"));
+        const menu = document.createElement("div");
+        menu.tabIndex = -1;
+        menu.innerHTML =
+            '<div role="menuitem" tabindex="-1">One</div><div role="menuitem" tabindex="-1">Two</div>';
+        document.body.append(menu);
+        let during: Element | null = null;
+        Object.assign(menu, { showPopover: () => (during = document.activeElement) });
+        opener.focus();
+        const stop = keepOpenThroughOpeningRelease(menu);
+        const two = menu.children[1] as HTMLElement;
+        two.focus();
+        document.dispatchEvent(new Event("pointerup"));
+        menu.dispatchEvent(closed());
+        expect(during).toBe(opener);
+        expect(document.activeElement).toBe(two);
+        stop();
+    });
+
+    test("a menu with no usable item takes focus itself, not the disabled item", () => {
+        const menu = document.createElement("div");
+        menu.tabIndex = -1;
+        menu.innerHTML = '<div role="menuitem" tabindex="-1" aria-disabled="true">No</div>';
+        document.body.append(menu);
+        Object.assign(menu, { showPopover: vi.fn() });
+        const stop = keepOpenThroughOpeningRelease(menu);
+        document.dispatchEvent(new Event("pointerup"));
+        menu.dispatchEvent(closed());
+        expect(document.activeElement).toBe(menu);
+        stop();
+    });
+
+    // A framework can run its effect again while the menu is open, with focus already inside: the opener noted the first
+    // time still stands. Opened again with focus on nothing, an earlier opener is forgotten.
+    test("watching again while focus is inside keeps the opener", () => {
+        const opener = document.body.appendChild(document.createElement("button"));
+        const menu = document.createElement("div");
+        menu.tabIndex = -1;
+        document.body.append(menu);
+        const during: (Element | null)[] = [];
+        Object.assign(menu, { showPopover: () => during.push(document.activeElement) });
+        const release = () => {
+            document.dispatchEvent(new Event("pointerup"));
+            menu.dispatchEvent(closed());
+        };
+        opener.focus();
+        keepOpenThroughOpeningRelease(menu)();
+        menu.focus();
+        const stop = keepOpenThroughOpeningRelease(menu);
+        release();
+        stop();
+        menu.blur();
+        const again = keepOpenThroughOpeningRelease(menu);
+        menu.focus();
+        release();
+        again();
+        expect(during).toEqual([opener, menu]);
     });
 });

@@ -63,8 +63,12 @@
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
 import { ref, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -103,18 +107,28 @@ warnMissingName(
 const modelValue = defineModel<string>({ default: "" });
 const field = ref<HTMLSelectElement | null>(null);
 useFormReset(modelValue, field);
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
     <!-- SelectWithExtras.vue -->
-    <div class="select-with-extras">
+    <div
+        class="select-with-extras"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <slot name="before" />
         <select
             :id="inputId"
             :name="name"
             :form="form"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             ref="field"
             v-model="modelValue"
             :required="required"

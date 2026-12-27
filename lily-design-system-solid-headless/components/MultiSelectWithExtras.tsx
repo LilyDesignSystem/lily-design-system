@@ -20,6 +20,8 @@ import { omit, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
+import { attr } from "./attr";
 
 export interface MultiSelectWithExtrasProps {
     class?: string;
@@ -116,10 +118,18 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
             option.selected = selected.includes(option.value);
     });
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`multi-select-with-extras ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             {p.before && p.before}
             <select
@@ -128,8 +138,9 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
                 id={p.inputId}
                 name={p.name}
                 form={p.form}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 size={p.size}
                 onChange={(e) => {
                     const next = Array.from(e.target.selectedOptions).map((o) => o.value);

@@ -16,7 +16,7 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"coachmark {CssClass}".Trim())" role="dialog" aria-modal="false" aria-labelledby="@_titleId" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)" popover="manual" @ref="Root" @attributes="AdditionalAttributes">
+<div class="@($"coachmark {CssClass}".Trim())" role="dialog" aria-modal="false" aria-labelledby="@_titleId" popover="manual" @ref="Root" @attributes="AdditionalAttributes" aria-describedby="@AriaIds.Join(string.IsNullOrEmpty(Description) ? null : _descriptionId, AdditionalAttributes?.GetValueOrDefault("aria-describedby"))">
     <h2 class="coachmark-title" id="@_titleId">@Title</h2>
     @if (!string.IsNullOrEmpty(Description))
     {

@@ -18,13 +18,14 @@
     Unmatched attributes spread onto the root <div>.
 *@
 
-<div class="@($"autosuggest {CssClass}".Trim())" @attributes="AdditionalAttributes">
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div class="@($"autosuggest {CssClass}".Trim())" @attributes="aria.Wrapper">
     <input @ref="_input"
            class="autosuggest-input"
            type="text"
            role="combobox"
            autocomplete="off"
-           id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
+           id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage"
            aria-autocomplete="list"
            aria-expanded="@(Open ? "true" : "false")"
            aria-controls="@_listId"
@@ -38,7 +39,7 @@
     <ul @ref="_list" class="autosuggest-list"
         role="listbox"
         id="@_listId"
-        aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)"
+        aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label"
         hidden="@(!Open)"
         @onmousedown:preventDefault>
         @for (var i = 0; i < Suggestions.Count; i++)

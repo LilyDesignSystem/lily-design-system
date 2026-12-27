@@ -33,7 +33,13 @@
 //   - WAI-ARIA Tree Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 
 import { attachTreePopup } from "../lib/widget-keys.js";
-import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    moveChildrenInto,
+    DESCRIBED,
+    describeControl,
+} from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class TreeSelect extends HTMLElement {
@@ -53,12 +59,15 @@ export class TreeSelect extends HTMLElement {
             "multiple",
             "expanded",
             "class",
+            ...DESCRIBED,
         ];
     }
 
     attributeChangedCallback(name: string): void {
         const trigger = this.#trigger;
         if (!this.#built || !trigger) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, trigger);
         if (name === "expanded") {
             this.expanded = this.hasAttribute("expanded");
             return;

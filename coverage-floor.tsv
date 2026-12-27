@@ -3,8 +3,8 @@
 # (--update-floor) when it goes below, so a gain is kept. 100% coverage is a floor of 0.
 shared	0	0
 svelte-headless	0	0
-react-headless	35	187
-vue-headless	79	187
-solid-headless	128	269
-web-components-headless	184	933
+react-headless	34	176
+vue-headless	78	183
+solid-headless	128	246
+web-components-headless	184	929
 blazor-headless	0	0

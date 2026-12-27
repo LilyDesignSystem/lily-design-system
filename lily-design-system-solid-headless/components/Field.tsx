@@ -136,12 +136,19 @@ export default function Field(props: FieldProps) {
     const fieldId = () => p.inputId ?? generatedId;
     const descId = () => `${fieldId()}-desc`;
     const errorId = () => `${fieldId()}-error`;
+    const grouped = () => p.as === "fieldset";
+    // A caller's own aria-describedby is read last, on the fieldset or the control; a wrapper with a role keeps it.
+    const own = () => p["aria-describedby"] as string | undefined;
+    const keepsOwn = () => !grouped() && Boolean(p.role);
     const describedBy = () =>
-        [p.description ? descId() : undefined, p.error ? errorId() : undefined, p.describedBy]
+        [
+            p.description ? descId() : undefined,
+            p.error ? errorId() : undefined,
+            p.describedBy,
+            keepsOwn() ? undefined : own(),
+        ]
             .filter(Boolean)
             .join(" ") || undefined;
-
-    const grouped = () => p.as === "fieldset";
 
     // Link the description and the error to the control the label points at (tasks.md P96-T46). A fieldset is described
     // itself, below.
@@ -208,8 +215,8 @@ export default function Field(props: FieldProps) {
             class={`field ${p.class}`}
             data-required={attr(p.required || undefined)}
             data-invalid={p.error ? "" : undefined}
-            aria-describedby={grouped() ? describedBy() : undefined}
             {...restProps}
+            aria-describedby={grouped() ? describedBy() : keepsOwn() ? own() : undefined}
         >
             {grouped() ? (
                 <legend class="field-label">{labelText()}</legend>

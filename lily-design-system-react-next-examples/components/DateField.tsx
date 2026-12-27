@@ -44,6 +44,7 @@
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
 import React, { useId, useRef, useState } from "react";
+import { descriptionIds } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 
@@ -142,9 +143,12 @@ export default function DateField({
             form={form}
             className={`date-field ${className}`}
             data-precision={precision === "day" ? undefined : precision}
-            aria-describedby={describedBy}
             disabled={disabled}
             {...restProps}
+            aria-describedby={descriptionIds(
+                describedBy,
+                restProps["aria-describedby"] as string | undefined,
+            )}
         >
             <legend>{label}</legend>
             {dateSequence(order, shown).map((part) => (

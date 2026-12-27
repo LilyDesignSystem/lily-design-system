@@ -64,6 +64,22 @@ describe("clipboard-copy-button", () => {
         expect(success).not.toHaveBeenCalled();
     });
 
+    it("selects the fallback element's text when the copy fails", async () => {
+        const { document, button, writeText, failure, dispose } = setup({
+            clipboardText: "sample",
+            fallback: "#shown",
+        });
+        const shown = document.createElement("code");
+        shown.id = "shown";
+        shown.textContent = "sample";
+        document.body.append(shown);
+        writeText.mockRejectedValue(new Error("refused"));
+        button.click();
+        await vi.waitFor(() => expect(failure).toHaveBeenCalledOnce());
+        expect(document.getSelection().toString()).toBe("sample");
+        dispose();
+    });
+
     it("renders a <button> with the base class and data-module", () => {
         const { document } = render("clipboard-copy-button", {
             clipboardText: "hello",

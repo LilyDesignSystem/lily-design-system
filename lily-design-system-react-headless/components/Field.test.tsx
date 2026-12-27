@@ -311,4 +311,51 @@ describe("Field follows Svelte's contract (P86-T3, P86-T10)", () => {
         expect(given).toBeUndefined();
         expect(ref.current!.localName).toBe("fieldset");
     });
+
+    test("a caller's aria-describedby on a fieldset is read after the description and the error, not instead", () => {
+        const { container } = render(
+            <Subject
+                label="Contact"
+                inputId="c"
+                description="Choose one"
+                error="Choose"
+                as="fieldset"
+                aria-describedby="extra"
+            >
+                x
+            </Subject>,
+        );
+        expect(container.firstElementChild!.getAttribute("aria-describedby")).toBe(
+            "c-desc c-error extra",
+        );
+    });
+
+    test("a caller's aria-describedby on a field goes to its control, or stays with a wrapper that has a role", () => {
+        const { container } = render(
+            <Subject
+                label="Name"
+                inputId="n"
+                description="Full name"
+                aria-describedby="extra"
+            >
+                <input id="n" />
+            </Subject>,
+        );
+        expect(container.querySelector("input")!.getAttribute("aria-describedby")).toBe(
+            "n-desc extra",
+        );
+        expect(container.firstElementChild!.hasAttribute("aria-describedby")).toBe(false);
+
+        const grouped = render(
+            <Subject
+                label="Size"
+                description="In cm"
+                role="group"
+                aria-describedby="extra"
+            >
+                x
+            </Subject>,
+        );
+        expect(grouped.container.firstElementChild!.getAttribute("aria-describedby")).toBe("extra");
+    });
 });

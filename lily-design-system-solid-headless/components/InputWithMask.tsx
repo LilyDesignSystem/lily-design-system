@@ -44,6 +44,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+import { compositeAria } from "./composite-aria";
 export interface InputWithMaskProps {
     class?: string;
     /** aria-label for the input (required for accessibility) */
@@ -79,11 +80,19 @@ export default function InputWithMask(props: InputWithMaskProps) {
         "disabled",
         "onInput",
     );
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`input-with-mask ${p.class}`}
             data-mask={attr(p.mask)}
             {...restProps}
+            {...aria().wrapper}
         >
             <span
                 class="input-with-mask-display"
@@ -95,8 +104,9 @@ export default function InputWithMask(props: InputWithMaskProps) {
                 class="input-with-mask-control"
                 type="text"
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 value={p.value}
                 defaultValue={p.value}
                 placeholder={p.placeholder}

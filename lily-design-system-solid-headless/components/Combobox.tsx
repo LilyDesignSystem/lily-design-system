@@ -72,6 +72,7 @@ import { attr } from "./attr";
 import { usePopoverState } from "./Popover";
 import { warnMissingName } from "./dev-warning";
 import { attachCombobox, setActiveOption } from "./combobox-keys";
+import { compositeAria } from "./composite-aria";
 
 export interface ComboboxProps {
     class?: string;
@@ -240,10 +241,20 @@ export default function Combobox(props: ComboboxProps) {
         }),
     );
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+            describedBy: p.describedBy,
+            invalid: p.invalid,
+        });
+
     return (
         <div
             class={`combobox ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             <input
                 // Listening on the field itself, before the keys module does: that one opens the list, and a delegated onInput
@@ -260,10 +271,9 @@ export default function Combobox(props: ComboboxProps) {
                 role="combobox"
                 form={p.form}
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
-                aria-describedby={p.describedBy || undefined}
-                aria-invalid={attr(p.invalid || undefined)}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 aria-expanded={attr(open())}
                 aria-controls={listboxId}
                 aria-autocomplete="list"
@@ -283,8 +293,7 @@ export default function Combobox(props: ComboboxProps) {
                 role="listbox"
                 popover="manual"
                 id={listboxId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().name}
             >
                 {p.children}
             </div>

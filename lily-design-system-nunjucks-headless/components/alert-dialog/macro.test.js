@@ -33,6 +33,10 @@ describe("alert-dialog", () => {
         );
         expect(document.querySelector("dialog.alert-dialog h2").textContent).toBe("Delete?");
         expect(document.querySelector("dialog.alert-dialog button")).toBeTruthy();
+        // The stable sub-class of every other catalog (tasks.md P96-T76).
+        expect(
+            document.querySelector("dialog.alert-dialog > .alert-dialog-content > h2"),
+        ).toBeTruthy();
     });
 
     it("appends params.classes", () => {

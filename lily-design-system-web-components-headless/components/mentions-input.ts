@@ -26,7 +26,14 @@
 //   - Ant Design Mentions: https://ant.design/components/mentions
 
 import { attachMentions } from "../lib/widget-keys.js";
-import { nameControl, applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    moveChildrenInto,
+    nextId,
+    describeControl,
+    DESCRIBED,
+} from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class MentionsInput extends HTMLElement {
@@ -40,6 +47,7 @@ export class MentionsInput extends HTMLElement {
             "expanded",
             "placeholder",
             "disabled",
+            ...DESCRIBED,
         ];
     }
 
@@ -72,8 +80,10 @@ export class MentionsInput extends HTMLElement {
         this.#sync();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    attributeChangedCallback(name: string): void {
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (!DESCRIBED.includes(name)) this.#sync();
+        else if (this.#input) describeControl(this, this.#input);
     }
 
     get value(): string {

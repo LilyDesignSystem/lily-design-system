@@ -15,6 +15,18 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `lily-byline` had no sub-classes. The authors are now in `.byline-authors`, and children marked `slot="published"` or `slot="updated"` in `.byline-published` and `.byline-updated`, as in the other catalogs (tasks.md P96-T76).
+- **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` set on an element after it was shown, as validation does, never reached the input, select, textarea, button or fieldset inside; only the values present at first were copied. They are followed now, beside any words a `lily-field` adds. `lily-date-field`, `lily-signature-pad` and `lily-alert-dialog` read your `aria-describedby` after their own description instead of replacing it (tasks.md P96-T30).
+- **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` written on a composite (`lily-autosuggest`, `lily-editable`, `lily-tree-select` and nine more) stayed on the wrapper, where nothing reads them. They now go on the control inside, after any id the control already has, and follow a change (tasks.md P96-T30).
+- **Fixed:** `lily-field` around a composite (`lily-combobox`, `lily-select-with-extras`, `lily-tree-select` and eight more)
+  gave its id to the composite's host, so the inner control had no label, description or error state unless both elements
+  had the same `input-id`. Field now passes its id to the composite's `input-id`, and uses the composite's own when it
+  has one.
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** `lily-select-with-extras` and `lily-multi-select-with-extras` give their `<select>` the host's `name` and `form`; a posted form left the choice out. A `name` you set on the `<select>` yourself stays (tasks.md P96-T76).
 - **Fixed:** `lily-newsletter-signup` with `method="post"` names its email field `email`; before, the address was left out of the form. The field also has `newsletter-signup-input`. `lily-feature-photo` classes its image, caption and credit; `lily-info-state` wraps its illustration (and children marked `data-slot="action"`) in the wrappers themes style; `government-banner-headline` is on the header text (tasks.md P96-T76).
 - **Added:** `Expander` takes `slot="trigger"` (the button's content in place of the label), `slot="actions"` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).

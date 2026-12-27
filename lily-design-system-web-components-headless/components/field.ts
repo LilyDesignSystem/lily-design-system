@@ -90,7 +90,14 @@ export class Field extends HTMLElement {
         this.#descriptionId = `${this.#fieldId}-description`;
         this.#errorId = `${this.#fieldId}-error`;
 
-        if (!explicitId) {
+        const first = this.firstElementChild;
+        // A composite (Combobox and the rest) names its inner control from its own `input-id` (P85-T24), not from its
+        // host's id. One it already has is the id the label points at.
+        const composite = first?.localName.includes("-") ? first : null;
+        const given = composite?.getAttribute("input-id");
+        if (!explicitId && given) this.#fieldId = given;
+
+        if (!explicitId && !given) {
             const firstElement = this.firstElementChild;
             // A Lily input component that has already rendered holds its <input> inside: the id goes on that control,
             // which is the one a <label for> can label. One that has not rendered yet moves the host's id onto its
@@ -109,6 +116,28 @@ export class Field extends HTMLElement {
         this.insertBefore(label, this.#anchor);
 
         this.#sync();
+
+        // It may not be defined yet: then it is asked once it is.
+        if (composite && !given) {
+            const name = composite.localName;
+            if (customElements.get(name)) this.#passId(composite);
+            else void customElements.whenDefined(name).then(() => this.#passId(composite));
+        }
+    }
+
+    /** Hand the field's id to a composite that takes `input-id`, so its inner control gets it and keeps it. */
+    #passId(composite: Element): void {
+        const type = customElements.get(composite.localName) as
+            (CustomElementConstructor & { observedAttributes?: string[] }) | undefined;
+        if (!type?.observedAttributes?.includes("input-id")) return;
+        // Another element the consumer gave this id is the control, not the composite.
+        const elsewhere = Array.from(this.querySelectorAll("[id]")).some(
+            (el) => el.id === this.#fieldId && !composite.contains(el),
+        );
+        if (elsewhere) return;
+        // The id names one element, and it is the control's, not the host's.
+        if (composite.id === this.#fieldId) composite.removeAttribute("id");
+        composite.setAttribute("input-id", this.#fieldId);
     }
 
     attributeChangedCallback(): void {

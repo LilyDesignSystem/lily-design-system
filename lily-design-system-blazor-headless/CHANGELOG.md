@@ -15,6 +15,21 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
+  `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
+  `TreeSelect`, your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` stayed on
+  the wrapper, where a screen reader does not read them. They now go to the control that takes focus, as in Svelte,
+  React, Vue and Solid; a wrapper with a `role` keeps them.
+- **Fixed:** an `aria-describedby` you pass to `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` or
+  `SignaturePad` replaced its description, error or attestation. It is now read after it, as in Svelte (tasks.md P96-T46).
+- **Fixed:** an `aria-describedby` you pass to `Field` replaced the description and error ids on `as="fieldset"`, so
+  neither was read. It is now read after them. On a plain field it goes to the control, as in Svelte, not the wrapper
+  (a wrapper with a `role` keeps it) (tasks.md P96-T46).
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** `MenuGroup` shows its label as `menu-group-heading`, hidden from assistive technology, as in Svelte; the group had a name nobody could see.
 - **Fixed (accessibility):** `StatusLight` with no content rendered an empty span: nothing to see or announce. It now renders the dot and the visible label, as in Svelte; content still replaces them (tasks.md P96-T76).
 - **Fixed:** `SearchInput`: Escape clears the text and stops there, so a dialog or popup around the field stays open; WebKit did neither by itself. The component now loads `SearchInput.razor.js`, so a bUnit test that renders it needs `JSInterop.Mode = JSRuntimeMode.Loose` or a set up for `SearchInput.ModulePath` (tasks.md P96-T60).

@@ -49,6 +49,8 @@
 import { omit, createEffect, createSignal, untrack, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
+import { attr } from "./attr";
 
 export interface EditableProps {
     class?: string;
@@ -162,10 +164,21 @@ export default function Editable(props: EditableProps) {
         }
     }
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+    // The button's name starts with its own value, so a label is added to it, not put in its place.
+    const fieldLabel = () => aria().name["aria-label"];
+    const fieldLabelledBy = () => aria().name["aria-labelledby"];
+
     return (
         <div
             class={`editable ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             {editing() ? (
                 <input
@@ -173,8 +186,9 @@ export default function Editable(props: EditableProps) {
                     class="editable-input"
                     type="text"
                     id={p.inputId}
-                    aria-labelledby={p.labelledBy}
-                    aria-label={p.label || undefined}
+                    {...aria().control}
+                    // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                    aria-invalid={attr(aria().control["aria-invalid"])}
                     value={draft()}
                     disabled={p.disabled}
                     defaultValue={draft()}
@@ -186,13 +200,16 @@ export default function Editable(props: EditableProps) {
                     ref={(el) => (buttonRef.current = el)}
                     class="editable-button"
                     type="button"
-                    id={currentValue() || p.labelledBy ? buttonId : (p.inputId ?? buttonId)}
-                    aria-labelledby={p.labelledBy ? `${buttonId} ${p.labelledBy}` : undefined}
+                    id={currentValue() || fieldLabelledBy() ? buttonId : (p.inputId ?? buttonId)}
+                    aria-labelledby={
+                        fieldLabelledBy() ? `${buttonId} ${fieldLabelledBy()}` : undefined
+                    }
+                    aria-describedby={aria().control["aria-describedby"]}
                     aria-label={
-                        p.label
+                        fieldLabel()
                             ? currentValue()
-                                ? `${currentValue()}, ${p.label}`
-                                : p.label
+                                ? `${currentValue()}, ${fieldLabel()}`
+                                : fieldLabel()
                             : undefined
                     }
                     disabled={p.disabled}

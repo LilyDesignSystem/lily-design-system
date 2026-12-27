@@ -106,9 +106,16 @@ export default function SignaturePad(props: SignaturePadProps) {
             class={`signature-pad ${p.class}`}
             role="group"
             aria-label={p.label}
-            aria-describedby={p.attestation ? `signature-pad-attestation-${uid}` : undefined}
             data-outcome={attr(p.outcome)}
             {...restProps}
+            aria-describedby={
+                [
+                    p.attestation ? `signature-pad-attestation-${uid}` : undefined,
+                    p["aria-describedby"] as string | undefined,
+                ]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+            }
         >
             {p.attestation ? (
                 <p

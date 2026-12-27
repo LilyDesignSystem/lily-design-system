@@ -20,7 +20,13 @@
 // References:
 //   - components/multi-select-with-extras/index.md (canonical contract)
 
-import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    moveChildrenInto,
+    DESCRIBED,
+    describeControl,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { defaultValues, followSelect, parseValues, selectValues } from "../lib/list-values.js";
 
@@ -40,12 +46,15 @@ export class MultiSelectWithExtras extends HTMLElement {
             "required",
             "disabled",
             "class",
+            ...DESCRIBED,
         ];
     }
 
     attributeChangedCallback(name: string): void {
         const select = this.#select;
         if (!select) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, select);
         if (!this.classList.contains("multi-select-with-extras"))
             applySelfClassName(this, "multi-select-with-extras");
         followSelect(this, select);

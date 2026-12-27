@@ -58,10 +58,17 @@ export default function Coachmark(props: CoachmarkProps) {
             role="dialog"
             aria-modal="false"
             aria-labelledby={titleId()}
-            aria-describedby={p.description !== undefined ? descId() : undefined}
             ref={(el) => (panelRef.current = el)}
             popover="manual"
             {...restProps}
+            aria-describedby={
+                [
+                    p.description !== undefined ? descId() : undefined,
+                    p["aria-describedby"] as string | undefined,
+                ]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+            }
         >
             <h2
                 class="coachmark-title"

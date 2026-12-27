@@ -22,7 +22,7 @@
 //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nameControl, applySelfClassName } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, DESCRIBED, describeControl } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class PasswordInputOrTextInputDiv extends HTMLElement {
@@ -43,12 +43,15 @@ export class PasswordInputOrTextInputDiv extends HTMLElement {
             "show-toggle",
             "toggle-label",
             "class",
+            ...DESCRIBED,
         ];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string): void {
         const input = this.#input;
         if (!input) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, input);
         if (!this.classList.contains("password-input-or-text-input-div"))
             applySelfClassName(this, "password-input-or-text-input-div");
         nameControl(this, input);

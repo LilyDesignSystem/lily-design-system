@@ -109,4 +109,18 @@ describe("ContextMenu", () => {
         expect(menu.hasAttribute("aria-label")).toBe(false);
         expect(menu.getAttribute("aria-labelledby")).toBe(subject.id);
     });
+
+    // With every item disabled the menu takes focus, so it is heard and Escape reaches it (tasks.md P85-T17).
+    test("focuses the menu itself when no item can be used", () => {
+        const host = render(
+            '<lily-context-menu label="Actions"><button role="menuitem" tabindex="-1" aria-disabled="true">No</button></lily-context-menu>',
+        );
+        host.setAttribute("open", "");
+        expect(document.activeElement).toBe(host);
+    });
+
+    test("keeps a tabindex the page already gave it", () => {
+        const host = render('<lily-context-menu label="Actions" tabindex="0"></lily-context-menu>');
+        expect(host.tabIndex).toBe(0);
+    });
 });

@@ -47,6 +47,16 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/card/AGENTS.md",
   "recipes": [
     {
+      "title": "Card: a document to download",
+      "path": "recipes/card/download-card.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/download-card.html"
+    },
+    {
+      "title": "Card: a publication",
+      "path": "recipes/card/publication-card.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/publication-card.html"
+    },
+    {
       "title": "Card: the whole card as one link",
       "path": "recipes/card/whole-card-link.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/whole-card-link.html"

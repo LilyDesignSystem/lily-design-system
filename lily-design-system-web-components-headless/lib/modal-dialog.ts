@@ -9,7 +9,8 @@
 
 import { openerOf } from "./dialog-opener.js";
 import { focusChosen, returnTarget, type DialogFocus } from "./dialog-options.js";
-import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack.js";
+import { noteReturn, returnPoint } from "./modal-return.js";
+import { popModal, pushModal } from "./modal-stack.js";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 

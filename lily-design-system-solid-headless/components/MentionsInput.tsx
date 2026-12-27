@@ -41,6 +41,7 @@ import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { attachMentions } from "./widget-keys";
 import { usePopoverState } from "./Popover";
+import { compositeAria } from "./composite-aria";
 
 export interface MentionsInputProps {
     class?: string;
@@ -125,12 +126,20 @@ export default function MentionsInput(props: MentionsInputProps) {
         ),
     );
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             ref={(el) => (rootRef.current = el)}
             class={`mentions-input ${p.class}`}
             data-trigger-char={attr(p.triggerChar)}
             {...restProps}
+            {...aria().wrapper}
         >
             <input
                 // On the field itself, and before the keys module's listener: that one asks the consumer to open the list, and
@@ -144,8 +153,9 @@ export default function MentionsInput(props: MentionsInputProps) {
                 type="text"
                 role="combobox"
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 aria-haspopup="listbox"
                 aria-controls={suggestionsId}
                 aria-expanded={attr(p.expanded)}

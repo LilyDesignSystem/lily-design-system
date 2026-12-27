@@ -22,7 +22,13 @@
 //   - components/text-area-input-with-character-counter/index.md (canonical contract)
 //   - MDN textarea: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea
 
-import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    nextId,
+    DESCRIBED,
+    describeControl,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class TextAreaInputWithCharacterCounter extends HTMLElement {
@@ -50,12 +56,15 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
             "disabled",
             "counter-template",
             "class",
+            ...DESCRIBED,
         ];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string): void {
         const textarea = this.#textarea;
         if (!textarea) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, textarea);
         if (!this.classList.contains("text-area-input-with-character-counter"))
             applySelfClassName(this, "text-area-input-with-character-counter");
         nameControl(this, textarea);
@@ -77,7 +86,6 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
         applySelfClassName(this, "text-area-input-with-character-counter");
 
         const textarea = document.createElement("textarea");
-        nameControl(this, textarea);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         this.#maxLength = Number(this.getAttribute("max-length") ?? "0") || 0;
         textarea.maxLength = this.#maxLength;
@@ -90,6 +98,7 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
 
         const counterId = nextId("text-area-input-with-character-counter-counter");
         textarea.setAttribute("aria-describedby", counterId);
+        nameControl(this, textarea);
 
         const counter = document.createElement("span");
         counter.id = counterId;

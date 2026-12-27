@@ -18,7 +18,7 @@
 //   label — optional when visible text names it (input-id, labelled-by). Accessible name, via aria-label on both the input
 //     and the listbox.
 //   described-by — optional. Ids put in aria-describedby on the inner input, such as Field's description and
-//     error (its describedBy); an aria-describedby on the host would describe the wrapper, not the input
+//     error (its describedBy); the host's aria-describedby is added after them
 //     (tasks.md P96-T17).
 //   invalid — presence-based boolean (invalid="false" counts as absent). Sets aria-invalid="true" on the inner
 //     input while an error is shown.
@@ -50,7 +50,15 @@
 //   - components/combobox/index.md (canonical contract)
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
-import { nameControl, applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    moveChildrenInto,
+    nextId,
+    describeControl,
+    DESCRIBED,
+    type OwnDescription,
+} from "../lib/dom-utils.js";
 import { attachCombobox, setActiveOption } from "../lib/combobox-keys.js";
 import { syncManualPopover } from "./popover.js";
 
@@ -72,6 +80,7 @@ export class Combobox extends HTMLElement {
             "status-delay",
             "results-label",
             "no-results-label",
+            ...DESCRIBED,
         ];
     }
 
@@ -142,8 +151,18 @@ export class Combobox extends HTMLElement {
         this.#sync();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    attributeChangedCallback(name: string): void {
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (!DESCRIBED.includes(name)) this.#sync();
+        else if (this.#input) describeControl(this, this.#input, this.#description());
+    }
+
+    // described-by and invalid are this element's own names for a description and an error state.
+    #description(): OwnDescription {
+        return {
+            ids: this.getAttribute("described-by"),
+            invalid: this.hasAttribute("invalid") && this.getAttribute("invalid") !== "false",
+        };
     }
 
     get value(): string {
@@ -185,16 +204,9 @@ export class Combobox extends HTMLElement {
 
         this.#syncStatus();
 
-        nameControl(this, input, listbox);
+        nameControl(this, input, listbox, this.#description());
         // A combobox with no name is no form field.
         this.#internals?.setFormValue?.(this.hasAttribute("name") ? this.selected : null);
-
-        const describedBy = this.getAttribute("described-by");
-        if (describedBy) input.setAttribute("aria-describedby", describedBy);
-        else input.removeAttribute("aria-describedby");
-        const invalid = this.hasAttribute("invalid") && this.getAttribute("invalid") !== "false";
-        if (invalid) input.setAttribute("aria-invalid", "true");
-        else input.removeAttribute("aria-invalid");
 
         const value = this.getAttribute("value");
         // defaultValue too: a form reset restores an input to its default, so the initial value must be it.

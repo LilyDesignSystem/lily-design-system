@@ -45,6 +45,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/table/AGENTS.md",
   "recipes": [
     {
+      "title": "Bar chart: about the data",
+      "path": "recipes/bar-chart/about-the-data.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html"
+    },
+    {
       "title": "Checkbox input: standard, dense and roomy sizes",
       "path": "recipes/checkbox-input/sizes.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/checkbox-input/sizes.html"

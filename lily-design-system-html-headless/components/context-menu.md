@@ -11,6 +11,7 @@ A menu that appears on right-click or long-press.
 <div
   class="context-menu"
   role="menu"
+  tabindex="-1"
   aria-label=""
   data-open="false"
   popover="auto"
@@ -25,6 +26,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
 <div
   class="context-menu"
   role="menu"
+  tabindex="-1"
   aria-label=""
   data-open="false"
   popover="auto"

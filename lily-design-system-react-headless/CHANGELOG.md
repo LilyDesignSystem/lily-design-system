@@ -5,6 +5,16 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` on `Editable`
+  stayed on its wrapper, where a screen reader does not read them. They now go to its button and input, as in Svelte.
+- **Fixed:** an `aria-describedby` you pass to `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` or
+  `SignaturePad` replaced its description, error or attestation. It is now read after it, as in Svelte (tasks.md P96-T46).
+- **Fixed:** an `aria-describedby` you pass to `Field` replaced the description and error ids on `as="fieldset"`, so
+  neither was read. It is now read after them. On a plain field it goes to the control, as in Svelte, not the wrapper
+  (a wrapper with a `role` keeps it) (tasks.md P96-T46).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled it
+  no longer focuses a disabled one (tasks.md P85-T17).
 - **Fixed:** `InfoState` renders the sub-classes themes style (`info-state-illustration`, `-title`, `-description`, `-action`); it had none. `GovernmentBanner`'s header text also has `government-banner-headline`, as in Svelte (tasks.md P96-T76).
 - **Fixed:** `MentionsInput` with a controlled `expanded` lost keystrokes in Chromium and WebKit: typing `@ad` left `d` and the list never opened. Its `onExpandedChange` and `onQuery` calls during typing now come with `onInput` (tasks.md P96-T77).
 

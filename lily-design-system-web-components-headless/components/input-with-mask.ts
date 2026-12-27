@@ -23,7 +23,7 @@
 //   - US Web Design System Input Mask: https://designsystem.digital.gov/components/input-mask/
 //   - WAI-ARIA aria-hidden: https://www.w3.org/TR/wai-aria-1.2/#aria-hidden
 
-import { nameControl, applySelfClassName } from "../lib/dom-utils.js";
+import { nameControl, applySelfClassName, DESCRIBED, describeControl } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class InputWithMask extends HTMLElement {
@@ -40,13 +40,16 @@ export class InputWithMask extends HTMLElement {
             "placeholder",
             "disabled",
             "class",
+            ...DESCRIBED,
         ];
     }
 
-    attributeChangedCallback(): void {
+    attributeChangedCallback(name: string): void {
         const input = this.#input;
         const display = this.querySelector(":scope > .input-with-mask-display");
         if (!input || !display) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, input);
         if (!this.classList.contains("input-with-mask"))
             applySelfClassName(this, "input-with-mask");
         const mask = this.getAttribute("mask") ?? "";

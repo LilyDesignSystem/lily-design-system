@@ -35,7 +35,9 @@ The markup to copy, as the package ships it, with the script that adds its behav
   aria-label=""
   aria-modal="true"
 >
-  <!-- Consumer provides dialog content -->
+  <div class="alert-dialog-content">
+    <!-- Consumer provides dialog content -->
+  </div>
 </dialog>
 
 <script>

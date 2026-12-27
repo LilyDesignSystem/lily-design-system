@@ -130,6 +130,67 @@ Uses [alert](https://lilydesignsystem.com/components/alert/), [button](https://l
 </div>
 ```
 
+## Accessibility statement page
+
+Uses [article-layout](https://lilydesignsystem.com/components/article-layout/). Tags: page, accessibility, statement, public-sector, legal. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/article-layout/accessibility-statement.html).
+
+```html
+<!-- An accessibility statement (tasks.md P95-T5) with the headings of the European Union's model statement, the annex to
+     Commission Implementing Decision (EU) 2018/1523, for the Web Accessibility Directive. The model is the EU's own: check
+     the current text on EUR-Lex and your country's rules. Elsewhere, keep what your law asks for; the W3C's "Developing
+     an Accessibility Statement" is not tied to a region. Every sentence here is a placeholder: the adopter states what is
+     true of their own service, after testing it. Using Lily does not make a site compliant.
+     Keep one compliance sentence (fully, partially or not compliant) and delete empty lists. Link to this page from every
+     page, for example in the footer. -->
+<article
+  class="article-layout"
+  aria-labelledby="statement-title"
+>
+  <h1 id="statement-title">Accessibility statement</h1>
+  <p>Example Health Board wants as many people as possible to be able to use this website.</p>
+  <p>This statement applies to the website at example.org.</p>
+
+  <h2>Compliance status</h2>
+  <p>This website is partially compliant with EN 301 549, because of the content listed below.</p>
+
+  <h2>Content that is not accessible</h2>
+  <h3>Non-compliance with the accessibility requirements</h3>
+  <ul>
+    <li>Some appointment letters are PDF files that a screen reader cannot read in order.</li>
+  </ul>
+  <h3>Disproportionate burden</h3>
+  <ul>
+    <li>Scanned minutes older than five years have no text version. We send one on request.</li>
+  </ul>
+  <h3>Content outside the scope of the law</h3>
+  <ul>
+    <li>Maps from another provider. Each place on a map is also listed as text.</li>
+  </ul>
+
+  <h2>Preparation of this accessibility statement</h2>
+  <p>This statement was prepared on <time datetime="2026-03-02">2 March 2026</time>.</p>
+  <p>Our own staff tested a sample of pages by hand and with automated tools.</p>
+  <p>It was last reviewed on <time datetime="2026-11-16">16 November 2026</time>.</p>
+
+  <h2>Feedback and contact information</h2>
+  <p>
+    Tell us about a problem, or ask for content in another form, with our
+    <a href="/accessibility/feedback">accessibility feedback form</a>.
+  </p>
+  <address>
+    Accessibility team, Example Health Board<br />
+    <a href="mailto:accessibility@example.org">accessibility@example.org</a>
+  </address>
+
+  <h2>Enforcement procedure</h2>
+  <p>
+    If you are not satisfied with our answer, you can use the
+    <a href="https://example.org/enforcement">enforcement procedure</a>.
+  </p>
+  <address>Example Enforcement Body, 1 Example Street, Example City</address>
+</article>
+```
+
 ## Back link: flush above the page heading
 
 Uses [back-link](https://lilydesignsystem.com/components/back-link/). Tags: navigation, spacing, layout. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/back-link/flush-above-the-heading.html).
@@ -146,6 +207,90 @@ Uses [back-link](https://lilydesignsystem.com/components/back-link/). Tags: navi
   >Back</a
 >
 <h1>Check your answers</h1>
+```
+
+## Bar chart: about the data
+
+Uses [bar-chart](https://lilydesignsystem.com/components/bar-chart/), [table](https://lilydesignsystem.com/components/table/), [summary-list](https://lilydesignsystem.com/components/summary-list/), [summary-list-item](https://lilydesignsystem.com/components/summary-list-item/). Tags: chart, data, source, dashboard, health. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html).
+
+```html
+<!-- Under every chart, say where the numbers came from (tasks.md P95-T6, after Canada's Guidelines for health data and
+     dashboards): a plain-language summary above it, the data table beside the graphic, then the source, the period, the
+     date it was last updated, a link to the methods and a note on suppression. A suppressed value is words in the table,
+     never a blank, a dash or a zero, and the graphic draws no bar for it. Dates are <time> with the machine value. Host
+     provides: every word and number. Emits: nothing. -->
+<h2>Clinic visits by age group</h2>
+<p>Adults aged 65 and over made the most visits from April to June 2026.</p>
+<figure class="bar-chart">
+  <div
+    class="bar-chart-graphic"
+    role="img"
+    aria-label="Visits by age group: 240 for 18 to 64 and 310 for 65 and over; under 18 is suppressed. The table below has each group"
+  >
+    <svg
+      viewBox="0 0 120 60"
+      aria-hidden="true"
+    >
+      <rect x="50" y="23" width="20" height="37" fill="currentColor" />
+      <rect x="90" y="12" width="20" height="48" fill="currentColor" />
+    </svg>
+  </div>
+  <div class="bar-chart-data-table">
+    <table class="table">
+      <caption>
+        Clinic visits by age group, April to June 2026
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Age group</th>
+          <th scope="col">Visits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Under 18</th>
+          <td>Suppressed</td>
+        </tr>
+        <tr>
+          <th scope="row">18 to 64</th>
+          <td>240</td>
+        </tr>
+        <tr>
+          <th scope="row">65 and over</th>
+          <td>310</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h3 id="about-the-data-heading">About the data</h3>
+<dl
+  class="summary-list"
+  aria-labelledby="about-the-data-heading"
+>
+  <div class="summary-list-item">
+    <dt>Source</dt>
+    <dd>Example Health Board, appointment records</dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Period</dt>
+    <dd>
+      <time datetime="2026-04-01">1 April</time> to <time datetime="2026-06-30">30 June 2026</time>
+    </dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Last updated</dt>
+    <dd><time datetime="2026-07-14">14 July 2026</time></dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Methods</dt>
+    <dd><a href="/methods/clinic-visits">How clinic visits are counted</a></dd>
+  </div>
+  <div class="summary-list-item">
+    <dt>Suppressed values</dt>
+    <dd>Counts under 5 are not shown, to protect privacy. A suppressed count is not zero.</dd>
+  </div>
+</dl>
 ```
 
 ## Breadcrumb: flush above the page heading
@@ -500,6 +645,74 @@ Uses [button-group](https://lilydesignsystem.com/components/button-group/), [but
   >
     Table
   </button>
+</div>
+```
+
+## Card: a document to download
+
+Uses [card](https://lilydesignsystem.com/components/card/). Tags: card, download, document, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/download-card.html).
+
+```html
+<!-- A document offered as one card (tasks.md P95-T11). The link's text is the document's title, and it goes straight to
+     the file. Its type, size, length and language are words the consumer writes, linked to the link with
+     aria-describedby, so a screen reader hears them with the title and nobody opens a large file by surprise. One link
+     carries data-lily-card-link, so the theme stretches it over the card; the Welsh version stays above it and keeps its
+     own target, named in Welsh with lang and hreflang. Add the download attribute only if saving the file, not opening
+     it, is what the person expects. -->
+<div class="card">
+  <h3>
+    <a
+      href="/documents/annual-report-2025-26.pdf"
+      type="application/pdf"
+      aria-describedby="annual-report-file"
+      data-lily-card-link
+      >Annual report 2025 to 2026</a
+    >
+  </h3>
+  <p id="annual-report-file">PDF, 2.3 MB, 48 pages, English</p>
+  <p>What the health board did, what it spent and what it plans next.</p>
+  <p>
+    <a
+      href="/documents/annual-report-2025-26-cy.pdf"
+      type="application/pdf"
+      hreflang="cy"
+      lang="cy"
+      >Adroddiad blynyddol 2025 i 2026 (PDF, 2.4 MB)</a
+    >
+  </p>
+</div>
+```
+
+## Card: a publication
+
+Uses [card](https://lilydesignsystem.com/components/card/). Tags: card, publication, document, link. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/card/publication-card.html).
+
+```html
+<!-- A publication as one card (tasks.md P95-T11). The link's text is the title and leads to the page you can read; what
+     kind of publication it is and its dates are words, each date in a <time>, linked to the link with aria-describedby.
+     The other format is its own link, above the card's link, and says which publication it is, its type and its size, so
+     it still makes sense when a screen reader lists the links. Every word, date format and unit is the consumer's. -->
+<div class="card">
+  <h3>
+    <a
+      href="/publications/winter-vaccination-guidance"
+      aria-describedby="winter-guidance-details"
+      data-lily-card-link
+      >Winter vaccination guidance for care homes</a
+    >
+  </h3>
+  <p id="winter-guidance-details">
+    Guidance, published <time datetime="2026-11-03">3 November 2026</time>, updated
+    <time datetime="2026-12-01">1 December 2026</time>
+  </p>
+  <p>Who is offered which vaccine, when to book, and how to record consent.</p>
+  <p>
+    <a
+      href="/publications/winter-vaccination-guidance.pdf"
+      type="application/pdf"
+      >Winter vaccination guidance as a PDF, 640 KB</a
+    >
+  </p>
 </div>
 ```
 

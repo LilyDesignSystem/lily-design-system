@@ -32,14 +32,14 @@
 
 @if (!Grouped)
 {
-    <div @ref="_root" class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" @attributes="AdditionalAttributes">
+    <div @ref="_root" class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" @attributes="AdditionalAttributes" aria-describedby="@(KeepsOwn ? Own : null)">
         <label class="field-label" for="@FieldId">@LabelText</label>
         @Body
     </div>
 }
 else
 {
-    <fieldset class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" aria-describedby="@DescribedByIds" @attributes="AdditionalAttributes">
+    <fieldset class="@($"field {CssClass}".Trim())" data-required="@(Required ? "true" : null)" data-invalid="@(Invalid ? "" : null)" @attributes="AdditionalAttributes" aria-describedby="@DescribedByIds">
         <legend class="field-label">@LabelText</legend>
         @Body
     </fieldset>
@@ -92,7 +92,12 @@ else
 
     private string FieldId => InputId ?? _generatedId;
 
-    /// <summary>The ids Field puts first in the control's aria-describedby: the description's, the error's, then DescribedBy.</summary>
+    // A caller's own aria-describedby is read last, on the fieldset or the control; a wrapper with a role keeps it.
+    private string? Own => AdditionalAttributes?.GetValueOrDefault("aria-describedby")?.ToString();
+
+    private bool KeepsOwn => !Grouped && AdditionalAttributes?.ContainsKey("role") == true;
+
+    /// <summary>The ids Field puts first in the control's aria-describedby: the description's, the error's, DescribedBy, then the caller's aria-describedby.</summary>
     public string? DescribedByIds
     {
         get
@@ -101,6 +106,7 @@ else
             if (!string.IsNullOrEmpty(Description)) ids.Add($"{FieldId}-desc");
             if (!string.IsNullOrEmpty(Error)) ids.Add($"{FieldId}-error");
             if (!string.IsNullOrEmpty(DescribedBy)) ids.Add(DescribedBy);
+            if (!KeepsOwn && !string.IsNullOrEmpty(Own)) ids.Add(Own);
             return ids.Count == 0 ? null : string.Join(" ", ids);
         }
     }

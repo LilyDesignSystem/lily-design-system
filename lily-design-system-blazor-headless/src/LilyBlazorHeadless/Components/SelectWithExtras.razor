@@ -13,9 +13,10 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"select-with-extras {CssClass}".Trim())" @attributes="AdditionalAttributes">
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div class="@($"select-with-extras {CssClass}".Trim())" @attributes="aria.Wrapper">
     @Before
-    <select id="@InputId" name="@Name" form="@Form" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
+    <select id="@InputId" name="@Name" form="@Form" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" required="@Required" disabled="@Disabled" value="@(Value == "" ? null : Value)" @onchange="@(e => SetValueAsync(e.Value as string))">@ChildContent</select>
     @After
 </div>
 

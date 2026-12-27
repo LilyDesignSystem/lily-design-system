@@ -51,6 +51,7 @@ import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
 import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
 
 export interface AutosuggestSuggestion {
     value: string;
@@ -181,10 +182,18 @@ export default function Autosuggest(props: AutosuggestProps) {
         setActiveValue(undefined);
     }
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`autosuggest ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             <input
                 ref={(el) => (inputRef.current = el)}
@@ -193,8 +202,9 @@ export default function Autosuggest(props: AutosuggestProps) {
                 role="combobox"
                 autocomplete="off"
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 aria-autocomplete="list"
                 aria-expanded={attr(open())}
                 aria-controls={listId()}
@@ -214,8 +224,7 @@ export default function Autosuggest(props: AutosuggestProps) {
                 class="autosuggest-list"
                 role="listbox"
                 id={listId()}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                {...aria().name}
                 hidden={!open()}
                 onMouseDown={(event) => event.preventDefault()}
             >

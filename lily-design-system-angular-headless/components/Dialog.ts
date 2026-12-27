@@ -22,7 +22,8 @@ import {
     type FocusTarget,
 } from "./dialog-options";
 import { openerOf } from "./dialog-opener";
-import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
+import { noteReturn, returnPoint } from "./modal-return";
+import { popModal, pushModal } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 

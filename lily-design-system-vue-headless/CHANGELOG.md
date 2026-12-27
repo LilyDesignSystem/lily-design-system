@@ -5,6 +5,24 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
+  `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
+  `TreeSelect`, your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` stayed on
+  the wrapper, where a screen reader does not read them. They now go to the control that takes focus, as in Svelte and
+  React; a wrapper with a `role` keeps them.
+- **Fixed:** an `aria-describedby` you pass to `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` or
+  `SignaturePad` replaced its description, error or attestation. It is now read after it, as in Svelte (tasks.md P96-T46).
+- **Fixed:** an `aria-describedby` you pass to `Field` replaced the description and error ids on `as="fieldset"`, so
+  neither was read. It is now read after them. On a plain field it goes to the control, as in Svelte, not the wrapper
+  (a wrapper with a `role` keeps it) (tasks.md P96-T46).
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
+- **Fixed:** the dialogs ignored `returnFocus` in real browsers: closing gives focus back to the opener by itself, which the
+  component then took for focus having moved elsewhere. So a dialog that deleted its own opener left focus on the page.
+  `Dialog` and `AlertDialog`, the two that take it (tasks.md P85-T16).
 - **Fixed:** `InputWithMask` and `MentionsInput` erased what was typed at the next re-render, such as when the suggestions opened, unless `value` was kept up to date by hand. Both now take `v-model` (`value` still works), and `FloatingPanel` takes `v-model:open`, so a parent hears a `popovertarget` button open or close it (tasks.md P96-T58).
 - **Fixed:** `SelectWithExtras` and `MultiSelectWithExtras` take `name` and `form` to their `<select>`. They landed on the wrapper `<div>`, so a posted form left the choice out (tasks.md P96-T76).
 - **Fixed:** `NewsletterSignup`'s email field is named `email` with `method="post"`, as in Svelte; before, a posted form left the address out. `GovernmentBanner`'s header text also has `government-banner-headline` (tasks.md P96-T76).

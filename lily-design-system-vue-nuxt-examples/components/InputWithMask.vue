@@ -34,8 +34,12 @@
 // References:
 //   - USWDS Input mask: https://designsystem.digital.gov/components/input-mask/
 
-import { ref, watch } from "vue";
+import { ref, watch, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormResetOf } from "./form-reset";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -91,6 +95,14 @@ function onInput(event: Event) {
     emit("update:modelValue", typed.value);
     emit("input", event);
 }
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -98,6 +110,7 @@ function onInput(event: Event) {
     <div
         class="input-with-mask"
         :data-mask="mask"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <span
             class="input-with-mask-display"
@@ -108,8 +121,7 @@ function onInput(event: Event) {
             class="input-with-mask-control"
             type="text"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             ref="field"
             :value="typed"
             :placeholder="placeholder"
