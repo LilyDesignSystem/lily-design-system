@@ -9,7 +9,7 @@ The canonical monorepo history is in the root
 
 ## 0.20.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Changed:** the `alert-dialog` snippet has the `.alert-dialog-content` wrapper of the other catalogs (tasks.md P96-T76).
 - **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.

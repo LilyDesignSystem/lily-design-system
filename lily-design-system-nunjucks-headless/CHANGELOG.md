@@ -9,7 +9,7 @@ The canonical monorepo history is in the root
 
 ## 0.17.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Changed:** `alertDialog` puts its content in `.alert-dialog-content`, as the framework catalogs do; a selector that expects a direct child of `.alert-dialog` needs that class too (tasks.md P96-T76).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that

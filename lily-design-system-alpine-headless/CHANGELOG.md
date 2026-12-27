@@ -17,7 +17,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## 0.10.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
   A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).

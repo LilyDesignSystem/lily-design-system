@@ -7,7 +7,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## 0.19.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Fixed:** your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` on `Editable`
   stayed on its wrapper, where a screen reader does not read them. They now go to its button and input, as in Svelte.

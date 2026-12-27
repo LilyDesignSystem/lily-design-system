@@ -17,7 +17,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## 0.21.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Fixed:** `lily-byline` had no sub-classes. The authors are now in `.byline-authors`, and children marked `slot="published"` or `slot="updated"` in `.byline-published` and `.byline-updated`, as in the other catalogs (tasks.md P96-T76).
 - **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` set on an element after it was shown, as validation does, never reached the input, select, textarea, button or fieldset inside; only the values present at first were copied. They are followed now, beside any words a `lily-field` adds. `lily-date-field`, `lily-signature-pad` and `lily-alert-dialog` read your `aria-describedby` after their own description instead of replacing it (tasks.md P96-T30).

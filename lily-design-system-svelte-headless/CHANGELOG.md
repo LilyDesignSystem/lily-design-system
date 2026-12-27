@@ -7,7 +7,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## 0.25.0 — 2026-12-27
 
-- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
 
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
   click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled it
