@@ -22,14 +22,14 @@ MagyarorszagTajSzamInput is a headless input for entering Hungary's Társadalomb
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Társadalombiztosítási Azonosító Jel (TAJ)"
   required
 >
   <MagyarorszagTajSzamInput
     label="Társadalombiztosítási Azonosító Jel (TAJ)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

@@ -22,14 +22,14 @@ KyprosNationalPassportNumberInput is a headless input for entering Kypros's Nati
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Passport Number"
   required
 >
   <KyprosNationalPassportNumberInput
     label="National Passport Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>passports before 13/12/2010 begin with 'E' followed by 6 digits (e.g. E123456)</Hint>

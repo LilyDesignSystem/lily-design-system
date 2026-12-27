@@ -22,18 +22,6 @@ description: a clinical decision support card with a summary, urgency indicator,
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;DecisionSupportCard
-  summary="Penicillin allergy recorded"
-  indicator="critical"
-  indicatorLabel="Critical"
-  sourceLabel="Local formulary"
-  suggestions={[{ id: "cancel", label: "Cancel amoxicillin", isRecommended: true }]}
-  dismissLabel="Dismiss"
-  overrideReasons={[{ code: "aware", display: "Patient tolerated before" }]}
-  overrideReasonLabel="Reason for dismissing"
-  overrideReasonPlaceholder="Choose a reason"
-&gt;
-  &lt;p&gt;Amoxicillin is a penicillin.&lt;/p&gt;
-&lt;/DecisionSupportCard&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="decision-support-card" role="group" aria-label="Penicillin allergy recorded" data-indicator="critical"&gt;&lt;p class="decision-support-card-header"&gt;&lt;span class="decision-support-card-indicator"&gt;Critical&lt;/span&gt; &lt;span class="decision-support-card-summary"&gt;Penicillin allergy recorded&lt;/span&gt;&lt;/p&gt;&lt;div class="decision-support-card-detail"&gt;&lt;p&gt;Amoxicillin is a penicillin.&lt;/p&gt;&lt;/div&gt;&lt;p class="decision-support-card-source"&gt;&lt;a href="#"&gt;Local formulary&lt;/a&gt;&lt;/p&gt;&lt;div class="decision-support-card-suggestions"&gt;&lt;button type="button" class="decision-support-card-suggestion" data-recommended="true"&gt;Cancel amoxicillin&lt;/button&gt;&lt;/div&gt;&lt;form class="decision-support-card-override"&gt;&lt;label class="decision-support-card-override-label"&gt;Reason for dismissing &lt;select class="decision-support-card-override-reason" name="overrideReason" required&gt;&lt;option value=""&gt;Choose a reason&lt;/option&gt;&lt;option value="error"&gt;Allergy recorded in error&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button type="submit" class="decision-support-card-dismiss"&gt;Dismiss&lt;/button&gt;&lt;/form&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

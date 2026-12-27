@@ -31,29 +31,29 @@ This component is useful for quantity selectors, age inputs, price fields, confi
 
 Basic quantity input with range constraints:
 
-```html
+```svelte
 <NumberInput
   label="Quantity"
-  value="{quantity}"
-  min="{0}"
-  max="{100}"
-  step="{1}"
+  value={quantity}
+  min={0}
+  max={100}
+  step={1}
 />
 ```
 
 Age input in a registration form:
 
-```html
+```svelte
 <Field
   label="Age"
   required
 >
   <NumberInput
     label="Age"
-    value="{age}"
-    min="{0}"
-    max="{150}"
-    step="{1}"
+    value={age}
+    min={0}
+    max={150}
+    step={1}
     required
   />
 </Field>
@@ -61,36 +61,36 @@ Age input in a registration form:
 
 Number input for a configuration setting:
 
-```html
+```svelte
 <Field label="Session timeout (minutes)">
   <NumberInput
     label="Session timeout in minutes"
-    value="{timeout}"
-    min="{1}"
-    max="{120}"
-    step="{5}"
+    value={timeout}
+    min={1}
+    max={120}
+    step={5}
   />
 </Field>
 ```
 
 Number input in a product order form:
 
-```html
-<form
+```svelte
+<Form
   label="Add to basket"
-  onsubmit="{addToBasket}"
+  onsubmit={addToBasket}
 >
   <Field label="Quantity">
     <NumberInput
       label="Quantity"
-      value="{qty}"
-      min="{1}"
-      max="{10}"
-      step="{1}"
+      value={qty}
+      min={1}
+      max={10}
+      step={1}
     />
   </Field>
-  <button type="submit">Add to basket</button>
-</form>
+  <Button type="submit">Add to basket</Button>
+</Form>
 ```
 
 ## Keyboard Interactions

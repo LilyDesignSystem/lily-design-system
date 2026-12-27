@@ -22,14 +22,14 @@ CostaRicaCedulaDeIdentidadInput is a headless input for entering Costa Rica's C�
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cédula de Identidad"
   required
 >
   <CostaRicaCedulaDeIdentidadInput
     label="Cédula de Identidad"
-    value="{value}"
+    {value}
     required
   />
   <Hint

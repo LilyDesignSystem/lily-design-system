@@ -24,34 +24,34 @@ This component is useful for text formatting toolbars (bold, italic, underline),
 
 Text formatting toolbar with independent toggles:
 
-```html
+```svelte
 <ToggleGroup label="Text formatting">
   <ToggleButton
     label="Bold"
-    pressed="{isBold}"
+    pressed={isBold}
   />
   <ToggleButton
     label="Italic"
-    pressed="{isItalic}"
+    pressed={isItalic}
   />
   <ToggleButton
     label="Underline"
-    pressed="{isUnderline}"
+    pressed={isUnderline}
   />
 </ToggleGroup>
 ```
 
 View mode selector:
 
-```html
+```svelte
 <ToggleGroup label="View mode">
   <ToggleButton
     label="Grid view"
-    pressed="{isGrid}"
+    pressed={isGrid}
   />
   <ToggleButton
     label="List view"
-    pressed="{isList}"
+    pressed={isList}
   />
 </ToggleGroup>
 ```

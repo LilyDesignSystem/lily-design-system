@@ -19,12 +19,12 @@ TurkiyeTcKimlikNumarasiView is a headless read-only display of Turkey's T.C. Kim
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="T.C. Kimlik Numarası">
     <TurkiyeTcKimlikNumarasiView
       label="T.C. Kimlik Numarası"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

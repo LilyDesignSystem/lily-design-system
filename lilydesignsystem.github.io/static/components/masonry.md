@@ -39,9 +39,9 @@ Default three-column masonry:
 
 Two columns with larger gap:
 
-```html
+```svelte
 <Masonry
-  columns="{2}"
+  columns={2}
   gap="2rem"
 >
   <PhotoPack>...</PhotoPack>

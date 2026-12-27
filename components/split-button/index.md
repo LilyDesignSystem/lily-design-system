@@ -37,36 +37,34 @@ discoverable — for example "Save / Save as…", "Send / Schedule send", or
 
 Save with related actions:
 
-```html
+```svelte
 <SplitButton
   label="Save options"
   primaryLabel="Save"
   menuLabel="More save options"
-  menuOpen="{isMenuOpen}"
-  onPrimaryClick="{handleSave}"
-  onMenuToggle="{()"
-  =""
+  menuOpen={isMenuOpen}
+  onPrimaryClick={handleSave}
+  onMenuToggle={() => setIsMenuOpen(!isMenuOpen)}
 >
-  setIsMenuOpen(!isMenuOpen)} >
-  <menu label="More save options">
-    <menuitem onclick="{handleSaveAs}">Save as…</menuitem>
-    <menuitem onclick="{handleSaveAndClose}">Save and close</menuitem>
-  </menu>
+  <Menu label="More save options">
+    <MenuItem onclick={handleSaveAs}>Save as…</MenuItem>
+    <MenuItem onclick={handleSaveAndClose}>Save and close</MenuItem>
+  </Menu>
 </SplitButton>
 ```
 
 Disabled split button:
 
-```html
+```svelte
 <SplitButton
   label="Send options"
   primaryLabel="Send"
   menuLabel="More send options"
   disabled
 >
-  <menu label="More send options">
-    <menuitem>Schedule send</menuitem>
-  </menu>
+  <Menu label="More send options">
+    <MenuItem>Schedule send</MenuItem>
+  </Menu>
 </SplitButton>
 ```
 

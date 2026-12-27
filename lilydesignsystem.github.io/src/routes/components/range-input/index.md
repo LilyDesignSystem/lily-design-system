@@ -28,36 +28,36 @@ Range inputs are commonly used for volume controls, brightness settings, price f
 
 Volume control:
 
-```html
+```svelte
 <RangeInput
   label="Volume"
-  value="{volume}"
-  min="{0}"
-  max="{100}"
+  value={volume}
+  min={0}
+  max={100}
 />
 ```
 
 Price filter with step increments:
 
-```html
+```svelte
 <RangeInput
   label="Maximum price"
-  value="{maxPrice}"
-  min="{10}"
-  max="{500}"
-  step="{10}"
+  value={maxPrice}
+  min={10}
+  max={500}
+  step={10}
 />
 ```
 
 Satisfaction rating from 1 to 10:
 
-```html
+```svelte
 <RangeInput
   label="Satisfaction"
-  value="{satisfaction}"
-  min="{1}"
-  max="{10}"
-  step="{1}"
+  value={satisfaction}
+  min={1}
+  max={10}
+  step={1}
 />
 ```
 

@@ -40,51 +40,51 @@ position (e.g., "Digit 1 of 4", supplied through `digitLabel` in the page's lang
 
 Basic 4-digit PIN input:
 
-```html
+```svelte
 <PinInputDiv
   label="Enter PIN"
-  value="{pin}"
+  value={pin}
 />
 <p>Entered PIN: {pin}</p>
 ```
 
 6-digit verification code for two-factor authentication:
 
-```html
+```svelte
 <PinInputDiv
   label="Verification Code"
-  length="{6}"
-  value="{code}"
+  length={6}
+  value={code}
 />
 ```
 
 PIN input in a login verification form:
 
-```html
-<form
+```svelte
+<Form
   label="Verify your identity"
-  onsubmit="{handleVerify}"
+  onsubmit={handleVerify}
 >
   <p>Enter the 6-digit code sent to your phone.</p>
   <Field label="Verification code">
     <PinInputDiv
       label="Verification code"
-      length="{6}"
-      value="{verificationCode}"
+      length={6}
+      value={verificationCode}
     />
   </Field>
-  <button type="submit">Verify</button>
+  <Button type="submit">Verify</Button>
   <ActionLink href="/resend">Resend code</ActionLink>
-</form>
+</Form>
 ```
 
 Disabled state while verifying:
 
-```html
+```svelte
 <PinInputDiv
   label="Verifying code"
-  length="{6}"
-  value="{code}"
+  length={6}
+  value={code}
   disabled
 />
 <Loading>Verifying...</Loading>

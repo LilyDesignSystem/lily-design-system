@@ -25,30 +25,28 @@ The consumer provides `<option>` elements as children, giving full control over 
 
 ## Usage
 
-```html
+```svelte
 <Field label="Sort by">
-  <select label="Sort by">
-    <option
+  <Select label="Sort by">
+    <Option
       value="recently-published"
-      selected
+      selected>Recently published</Option
     >
-      Recently published
-    </option>
-    <option value="recently-updated">Recently updated</option>
-    <option value="most-views">Most views</option>
-  </select>
+    <Option value="recently-updated">Recently updated</Option>
+    <Option value="most-views">Most views</Option>
+  </Select>
 </Field>
 
 <Field label="Choose your region">
   <Hint>This can be different to what you selected before</Hint>
-  <select label="Choose your region">
-    <option value="">Choose region</option>
-    <option value="east">East of England</option>
-    <option value="london">London</option>
-    <option value="midlands">Midlands</option>
-    <option value="northwest">North West</option>
-    <option value="southeast">South East</option>
-  </select>
+  <Select label="Choose your region">
+    <Option value="">Choose region</Option>
+    <Option value="east">East of England</Option>
+    <Option value="london">London</Option>
+    <Option value="midlands">Midlands</Option>
+    <Option value="northwest">North West</Option>
+    <Option value="southeast">South East</Option>
+  </Select>
 </Field>
 ```
 

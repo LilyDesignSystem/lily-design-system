@@ -22,14 +22,14 @@ LatvijaPersonasKodsInput is a headless input for entering Latvia's Personas kods
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Code"
   required
 >
   <LatvijaPersonasKodsInput
     label="Personal Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint

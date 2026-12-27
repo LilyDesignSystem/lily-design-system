@@ -22,14 +22,14 @@ IranKodEMelliInput is a headless input for entering Iran's National Code (Kod-e 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Code (Kod-e Melli)"
   required
 >
   <IranKodEMelliInput
     label="National Code (Kod-e Melli)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

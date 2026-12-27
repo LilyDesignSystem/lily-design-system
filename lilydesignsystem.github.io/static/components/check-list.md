@@ -22,20 +22,20 @@ The component renders a `<ul>` with `role="list"` and delegates item rendering t
 
 Onboarding checklist with CheckListItem children:
 
-```html
+```svelte
 <CheckList label="Onboarding tasks">
-  <CheckListItem checked="{accountCreated}">Create account</CheckListItem>
-  <CheckListItem checked="{profileSetUp}">Set up profile</CheckListItem>
+  <CheckListItem checked={accountCreated}>Create account</CheckListItem>
+  <CheckListItem checked={profileSetUp}>Set up profile</CheckListItem>
   <CheckListItem>Invite team members</CheckListItem>
 </CheckList>
 ```
 
 Packing list with completed and pending items:
 
-```html
+```svelte
 <CheckList label="Packing list">
-  <CheckListItem checked="{true}">Passport</CheckListItem>
-  <CheckListItem checked="{true}">Boarding pass</CheckListItem>
+  <CheckListItem checked={true}>Passport</CheckListItem>
+  <CheckListItem checked={true}>Boarding pass</CheckListItem>
   <CheckListItem>Charger</CheckListItem>
   <CheckListItem>Headphones</CheckListItem>
 </CheckList>

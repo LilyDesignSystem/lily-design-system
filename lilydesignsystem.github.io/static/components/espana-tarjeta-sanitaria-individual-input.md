@@ -20,14 +20,14 @@ EspanaTarjetaSanitariaIndividualInput is a headless input for entering a España
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Tarjeta Sanitaria Individual"
   required
 >
   <EspanaTarjetaSanitariaIndividualInput
     label="TSI"
-    value="{tsi}"
+    value={tsi}
     required
   />
   <Hint>Enter your CIP-SNS code from your health card</Hint>

@@ -22,14 +22,14 @@ CanadaSocialInsuranceNumberInput is a headless input for entering Canada's Socia
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Social Insurance Number (SIN)"
   required
 >
   <CanadaSocialInsuranceNumberInput
     label="Social Insurance Number (SIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

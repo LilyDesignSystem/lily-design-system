@@ -27,10 +27,10 @@ This headless component uses a `<button>` element with an internal slider track,
 
 Slide to confirm account deletion:
 
-```html
+```svelte
 <SliderButton
   label="Slide to delete account"
-  onconfirm="{handleDeleteAccount}"
+  onconfirm={handleDeleteAccount}
 >
   Slide to delete account
 </SliderButton>
@@ -38,10 +38,10 @@ Slide to confirm account deletion:
 
 Slide to confirm payment:
 
-```html
+```svelte
 <SliderButton
   label="Slide to send payment"
-  onconfirm="{handleSendPayment}"
+  onconfirm={handleSendPayment}
 >
   Slide to send $500.00
 </SliderButton>
@@ -49,11 +49,11 @@ Slide to confirm payment:
 
 Disabled slider button while processing:
 
-```html
+```svelte
 <SliderButton
   label="Slide to confirm"
-  onconfirm="{handleConfirm}"
-  disabled="{isProcessing}"
+  onconfirm={handleConfirm}
+  disabled={isProcessing}
 >
   Slide to confirm
 </SliderButton>

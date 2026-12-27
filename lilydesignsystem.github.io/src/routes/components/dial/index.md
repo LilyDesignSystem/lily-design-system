@@ -27,30 +27,30 @@ The component renders as a `div` with `role="slider"` and full keyboard navigati
 
 ## Usage
 
-```html
+```svelte
 <Dial
   label="Volume"
-  value="{value}"
-  min="{0}"
-  max="{100}"
+  {value}
+  min={0}
+  max={100}
 />
 ```
 
-```html
+```svelte
 <Dial
   label="Brightness"
-  value="{brightness}"
-  min="{0}"
-  max="{100}"
-  step="{5}"
+  value={brightness}
+  min={0}
+  max={100}
+  step={5}
 />
 <p>Brightness: {brightness}%</p>
 ```
 
-```html
+```svelte
 <Dial
   label="Disabled control"
-  value="{30}"
+  value={30}
   disabled
 />
 ```

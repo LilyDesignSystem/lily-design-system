@@ -22,14 +22,14 @@ MaltaNationalIdentificationNumberInput is a headless input for entering Malta's 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Malta National Identification Number"
   required
 >
   <MaltaNationalIdentificationNumberInput
     label="Malta National Identification Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

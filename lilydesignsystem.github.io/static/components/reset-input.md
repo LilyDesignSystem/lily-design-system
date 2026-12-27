@@ -24,10 +24,10 @@ Reset inputs are useful in forms where users may want to clear all entered data 
 
 Form with submit and reset actions:
 
-```html
-<form
+```svelte
+<Form
   label="Registration"
-  onsubmit="{handleSubmit}"
+  onsubmit={handleSubmit}
 >
   <Field
     label="Name"
@@ -35,7 +35,7 @@ Form with submit and reset actions:
   >
     <TextInput
       label="Name"
-      value="{name}"
+      value={name}
       required
     />
   </Field>
@@ -45,16 +45,16 @@ Form with submit and reset actions:
   >
     <EmailInput
       label="Email"
-      value="{email}"
+      value={email}
       required
     />
   </Field>
   <SubmitInput value="Register" />
   <ResetInput
     value="Clear form"
-    disabled="{!formDirty}"
+    disabled={!formDirty}
   />
-</form>
+</Form>
 ```
 
 Simple reset with default label:

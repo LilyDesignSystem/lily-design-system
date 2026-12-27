@@ -19,12 +19,12 @@ ItyopyaFaydaIdentificationNumberView is a headless read-only display of Ethiopia
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Fayda Identification Number (FIN)">
     <ItyopyaFaydaIdentificationNumberView
       label="Fayda Identification Number (FIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

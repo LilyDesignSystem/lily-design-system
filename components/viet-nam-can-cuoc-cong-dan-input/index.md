@@ -22,14 +22,14 @@ VietNamCanCuocCongDanInput is a headless input for entering Viet Nam's Citizen I
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Citizen Identification Number (CCCD)"
   required
 >
   <VietNamCanCuocCongDanInput
     label="Citizen Identification Number (CCCD)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

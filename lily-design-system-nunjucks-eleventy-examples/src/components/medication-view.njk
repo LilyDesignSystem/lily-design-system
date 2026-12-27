@@ -11,12 +11,6 @@ description: a read-only display of a medicine, with its name, strength, form, r
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;MedicationView
-  nameSegments={[{ text: "hydr" }, { text: "ALAZINE", tallMan: true }]}
-  strength="25 mg"
-  form="tablet"
-  route="oral"
-  frequency="twice daily"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;span class="medication-view"&gt;&lt;span class="medication-view-name"&gt;hydr&lt;span class="medication-view-tall-man"&gt;ALAZINE&lt;/span&gt;&lt;/span&gt; &lt;span class="medication-view-strength"&gt;25&amp;#160;mg&lt;/span&gt; &lt;span class="medication-view-form"&gt;tablet&lt;/span&gt; &lt;span class="medication-view-route"&gt;oral&lt;/span&gt; &lt;span class="medication-view-frequency"&gt;twice daily&lt;/span&gt;&lt;/span&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

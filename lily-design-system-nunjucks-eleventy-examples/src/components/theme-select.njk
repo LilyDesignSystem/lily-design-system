@@ -16,12 +16,6 @@ description: a select dropdown for choosing a theme
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;ThemeSelect
-  label="Theme"
-  value="{theme}"
-&gt;
-  &lt;ThemeSelectOption value="light"&gt;Light&lt;/ThemeSelectOption&gt;
-  &lt;ThemeSelectOption value="dark"&gt;Dark&lt;/ThemeSelectOption&gt;
-&lt;/ThemeSelect&gt;
+<pre tabindex="0"><code>{% raw %}&lt;select class="theme-select" aria-label="Choose theme"&gt;&lt;option class="theme-select-option" value="light"&gt;Light&lt;/option&gt;&lt;option class="theme-select-option" value="dark"&gt;Dark&lt;/option&gt;&lt;/select&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

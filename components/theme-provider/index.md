@@ -23,23 +23,29 @@ This headless component uses a `<div>` element with `display: contents` that fla
 
 ## Usage
 
-```html
-<ThemeProvider theme={{ color: { text: "#1a1a1a", background: "#ffffff", accent: "#2563eb" } }} base="light">
+```svelte
+<ThemeProvider
+  theme={{ color: { text: "#1a1a1a", background: "#ffffff", accent: "#2563eb" } }}
+  base="light"
+>
   <Card>
     <p>This content uses the custom theme colors.</p>
   </Card>
 </ThemeProvider>
 ```
 
-```html
-<ThemeProvider theme={{ color: { text: "#f0f0f0", background: "#1a1a1a" } }} base="dark">
+```svelte
+<ThemeProvider
+  theme={{ color: { text: "#f0f0f0", background: "#1a1a1a" } }}
+  base="dark"
+>
   <Panel>
     <p>Dark-themed content area.</p>
   </Panel>
 </ThemeProvider>
 ```
 
-```html
+```svelte
 <ThemeProvider theme={{ spacing: { sm: "0.5rem", md: "1rem", lg: "2rem" } }}>
   <ThemeProvider theme={{ color: { accent: "#dc2626" } }}>
     <p>Nested theme overrides the accent color while inheriting spacing.</p>

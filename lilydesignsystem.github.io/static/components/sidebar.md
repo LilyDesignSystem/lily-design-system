@@ -36,7 +36,7 @@ Sidebar with navigation links:
 
 Sidebar with filters for a search results page:
 
-```html
+```svelte
 <Sidebar label="Search filters">
   <form>
     <fieldset>
@@ -45,22 +45,19 @@ Sidebar with filters for a search results page:
         ><input
           type="checkbox"
           value="docs"
-        />
-        Documentation</label
+        /> Documentation</label
       >
       <label
         ><input
           type="checkbox"
           value="api"
-        />
-        API Reference</label
+        /> API Reference</label
       >
       <label
         ><input
           type="checkbox"
           value="guides"
-        />
-        Guides</label
+        /> Guides</label
       >
     </fieldset>
     <Separator />
@@ -70,13 +67,13 @@ Sidebar with filters for a search results page:
       <DateInput
         label="From date"
         id="from"
-        value="{fromDate}"
+        value={fromDate}
       />
       <label for="to">To</label>
       <DateInput
         label="To date"
         id="to"
-        value="{toDate}"
+        value={toDate}
       />
     </fieldset>
   </form>

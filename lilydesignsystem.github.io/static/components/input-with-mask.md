@@ -35,25 +35,22 @@ identifiers that have a predictable character pattern.
 
 US phone number mask:
 
-```html
+```svelte
 <InputWithMask
   label="Phone number"
   mask="(___) ___-____"
-  value="{phone}"
-  oninput="{(e)"
-  =""
->
-  phone = e.target.value} /></InputWithMask
->
+  value={phone}
+  oninput={(e) => (phone = e.target.value)}
+/>
 ```
 
 Date mask:
 
-```html
+```svelte
 <InputWithMask
   label="Date of birth"
   mask="MM/DD/YYYY"
-  value="{dob}"
+  value={dob}
 />
 ```
 

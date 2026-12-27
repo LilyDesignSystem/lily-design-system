@@ -135,7 +135,7 @@ A documented composition, not a component. A labelled section holding a `dl` of 
 
 ```html
 <section
-  aria-label="{consumer string}"
+  aria-label="Patient details"
   class="patient-banner"
 >
   <dl>

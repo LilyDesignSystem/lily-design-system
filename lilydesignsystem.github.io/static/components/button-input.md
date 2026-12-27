@@ -29,20 +29,20 @@ This component is useful in form contexts where the native input semantics are p
 
 Action button with a descriptive label:
 
-```html
+```svelte
 <ButtonInput
   value="Calculate total"
-  onclick="{handleCalculate}"
+  onclick={handleCalculate}
 />
 ```
 
 Disabled button with conditional state:
 
-```html
+```svelte
 <ButtonInput
   value="Reset filters"
-  onclick="{handleReset}"
-  disabled="{!hasFilters}"
+  onclick={handleReset}
+  disabled={!hasFilters}
 />
 ```
 

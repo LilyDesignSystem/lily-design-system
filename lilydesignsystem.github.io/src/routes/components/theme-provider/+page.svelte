@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"theme-provider\" aria-label=\"a container that applies CSS custom properties from a theme object to its children\">ThemeProvider</div>";
   const svelteSource: string = "// In your Svelte component:\nimport ThemeProvider from \"lily-design-system-svelte-headless/components/ThemeProvider/ThemeProvider.svelte\";\n\n<ThemeProvider>\n  <!-- content -->\n</ThemeProvider>\n";
-  const usageCode: string = "<ThemeProvider theme={{ color: { text: \"#1a1a1a\", background: \"#ffffff\", accent: \"#2563eb\" } }} base=\"light\">\n  <Card>\n    <p>This content uses the custom theme colors.</p>\n  </Card>\n</ThemeProvider>\n";
+  const usageCode: string = "<ThemeProvider\n  theme={{ color: { text: \"#1a1a1a\", background: \"#ffffff\", accent: \"#2563eb\" } }}\n  base=\"light\"\n>\n  <Card>\n    <p>This content uses the custom theme colors.</p>\n  </Card>\n</ThemeProvider>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

@@ -22,8 +22,8 @@ Use RadioGroup when you need a set of mutually exclusive options, such as select
 
 ## Usage
 
-```html
-<fieldset legend="Do you know your NHS number?">
+```svelte
+<Fieldset legend="Do you know your NHS number?">
   <RadioGroup name="nhs-number-known">
     <RadioInput
       label="Yes, I know my NHS number"
@@ -38,7 +38,7 @@ Use RadioGroup when you need a set of mutually exclusive options, such as select
       value="unsure"
     />
   </RadioGroup>
-</fieldset>
+</Fieldset>
 ```
 
 ## Keyboard Interactions

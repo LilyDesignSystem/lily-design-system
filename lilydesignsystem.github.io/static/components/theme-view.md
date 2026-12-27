@@ -33,14 +33,14 @@ Display the current theme in a settings summary:
 
 In a summary list alongside other preferences:
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem>
     <dt>Theme</dt>
     <dd>
       <ThemeView
         label="Current theme"
-        value="{currentTheme}"
+        value={currentTheme}
       />
     </dd>
   </SummaryListItem>
@@ -53,12 +53,12 @@ In a summary list alongside other preferences:
 
 In a status bar showing the active theme:
 
-```html
+```svelte
 <footer>
   <ThemeView
     label="Active theme"
-    value="{theme}"
-    data-theme="{theme}"
+    value={theme}
+    data-theme={theme}
   />
 </footer>
 ```

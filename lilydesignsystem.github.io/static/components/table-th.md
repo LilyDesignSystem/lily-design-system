@@ -26,8 +26,8 @@ Use this component to label the columns of a table.
 
 ## Usage
 
-```html
-<table label="Users">
+```svelte
+<Table label="Users">
   <TableHead>
     <TableRow>
       <TableTH>Name</TableTH>
@@ -40,7 +40,7 @@ Use this component to label the columns of a table.
       <TableTD>alice@example.com</TableTD>
     </TableRow>
   </TableBody>
-</table>
+</Table>
 ```
 
 ## Keyboard Interactions

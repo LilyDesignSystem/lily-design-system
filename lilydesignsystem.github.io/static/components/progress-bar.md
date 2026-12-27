@@ -21,11 +21,11 @@ A horizontal progress indicator.
 
 ## Usage
 
-```html
+```svelte
 <ProgressBar
   label="Upload progress"
-  value="{42}"
-  max="{100}"
+  value={42}
+  max={100}
 />
 ```
 

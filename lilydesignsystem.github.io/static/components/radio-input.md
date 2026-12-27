@@ -27,8 +27,8 @@ This component is useful in custom-designed radio groups, card selection interfa
 
 ## Usage
 
-```html
-<fieldset legend="Are you 18 or over?">
+```svelte
+<Fieldset legend="Are you 18 or over?">
   <RadioGroup name="age-check">
     <RadioInput
       label="Yes"
@@ -39,9 +39,9 @@ This component is useful in custom-designed radio groups, card selection interfa
       value="no"
     />
   </RadioGroup>
-</fieldset>
+</Fieldset>
 
-<fieldset legend="How would you like to receive your results?">
+<Fieldset legend="How would you like to receive your results?">
   <RadioGroup name="results-preference">
     <RadioInput
       label="Email"
@@ -58,7 +58,7 @@ This component is useful in custom-designed radio groups, card selection interfa
       value="none"
     />
   </RadioGroup>
-</fieldset>
+</Fieldset>
 ```
 
 ## Keyboard Interactions

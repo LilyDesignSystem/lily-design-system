@@ -33,14 +33,14 @@ accessible labeling for screen readers.
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="NHS Number"
   required
 >
   <UnitedKingdomNationalHealthServiceNumberInput
     label="NHS Number"
-    value="{nhsNumber}"
+    value={nhsNumber}
     required
   />
   <Hint>Format: XXX XXX XXXX (10 digits from your NHS records)</Hint>

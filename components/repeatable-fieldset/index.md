@@ -29,20 +29,22 @@ RepeatableFieldset is the "add another" pattern: a question answered with a list
 
 ## Usage
 
-```html
+```svelte
 <RepeatableFieldset
   legend="Medicines"
-  bind:items="{medicines}"
-  newItem="{()"
-  =""
+  bind:items={medicines}
+  newItem={() => ({ name: "" })}
+  itemLegend={(n) => `Medicine ${n}`}
+  addLabel="Add another medicine"
+  removeLabel={(n) => `Remove medicine ${n}`}
+  min={1}
 >
-  ({ name: "" })} itemLegend={(n) => `Medicine ${n}`} addLabel="Add another medicine"
-  removeLabel={(n) => `Remove medicine ${n}`} min={1} > {#snippet item(medicine, index)}
-  <label for="{`medicine-${index}`}">Name</label>
-  <input
-    id="{`medicine-${index}`}"
-    bind:value="{medicine.name}"
-  />
+  {#snippet item(medicine, index)}
+    <label for={`medicine-${index}`}>Name</label>
+    <input
+      id={`medicine-${index}`}
+      bind:value={medicine.name}
+    />
   {/snippet}
 </RepeatableFieldset>
 ```

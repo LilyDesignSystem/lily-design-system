@@ -19,12 +19,12 @@ HangukJuminDeungnokBeonhoView is a headless read-only display of South Korea's R
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Resident Registration Number (주민등록번호)">
     <HangukJuminDeungnokBeonhoView
       label="Resident Registration Number (주민등록번호)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

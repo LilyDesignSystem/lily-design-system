@@ -26,67 +26,36 @@ This component is useful in applications that need custom file operation interfa
 
 File open dialog with a file list and actions:
 
-```html
+```svelte
 <FileDialog
   label="Open file"
-  open="{fileDialogOpen}"
+  open={fileDialogOpen}
 >
   <h2>Select a file</h2>
   <ul>
-    <li>
-      <button
-        onclick="{()"
-        =""
-      >
-        selectFile('report.pdf')}>report.pdf
-      </button>
-    </li>
-    <li>
-      <button
-        onclick="{()"
-        =""
-      >
-        selectFile('data.csv')}>data.csv
-      </button>
-    </li>
-    <li>
-      <button
-        onclick="{()"
-        =""
-      >
-        selectFile('photo.jpg')}>photo.jpg
-      </button>
-    </li>
+    <li><button onclick={() => selectFile("report.pdf")}>report.pdf</button></li>
+    <li><button onclick={() => selectFile("data.csv")}>data.csv</button></li>
+    <li><button onclick={() => selectFile("photo.jpg")}>photo.jpg</button></li>
   </ul>
-  <button
-    onclick="{()"
-    =""
-  >
-    (fileDialogOpen = false)}>Cancel
-  </button>
+  <button onclick={() => (fileDialogOpen = false)}>Cancel</button>
 </FileDialog>
 ```
 
 Save-as dialog:
 
-```html
+```svelte
 <FileDialog
   label="Save as"
-  open="{saveDialogOpen}"
+  open={saveDialogOpen}
 >
   <label for="filename">File name</label>
   <input
     id="filename"
     type="text"
-    value="{fileName}"
+    value={fileName}
   />
-  <button onclick="{saveFile}">Save</button>
-  <button
-    onclick="{()"
-    =""
-  >
-    (saveDialogOpen = false)}>Cancel
-  </button>
+  <button onclick={saveFile}>Save</button>
+  <button onclick={() => (saveDialogOpen = false)}>Cancel</button>
 </FileDialog>
 ```
 

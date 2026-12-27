@@ -22,17 +22,12 @@ The component prevents default form submission behavior, allowing the consumer's
 
 ## Usage
 
-```html
+```svelte
 <DataFilterForm
   label="Filter results"
-  onsubmit="{applyFilters}"
+  onsubmit={applyFilters}
 >
-  <label
-    >Category
-    <select>
-      ...
-    </select></label
-  >
+  <label>Category <select>...</select></label>
   <button type="submit">Apply</button>
 </DataFilterForm>
 ```

@@ -27,7 +27,7 @@ QuantityInputDiv is a headless input for a quantity: a number and its unit, such
 
 ## Usage
 
-```html
+```svelte
 <QuantityInputDiv
   label="Weight"
   magnitudeLabel="Amount"

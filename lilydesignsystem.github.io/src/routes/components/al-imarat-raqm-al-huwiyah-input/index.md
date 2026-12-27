@@ -22,14 +22,14 @@ AlImaratRaqmAlHuwiyahInput is a headless input for entering the United Arab Emir
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Emirates ID number"
   required
 >
   <AlImaratRaqmAlHuwiyahInput
     label="Emirates ID number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

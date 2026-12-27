@@ -19,12 +19,12 @@ ColombiaCedulaDeCiudadaniaView is a headless read-only display of Colombia's Ced
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cedula de Ciudadania Number">
     <ColombiaCedulaDeCiudadaniaView
       label="Cedula de Ciudadania Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

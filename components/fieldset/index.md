@@ -21,8 +21,8 @@ The component supports a `disabled` prop that disables all child form controls a
 
 ## Usage
 
-```html
-<fieldset legend="What is your address?">
+```svelte
+<Fieldset legend="What is your address?">
   <Field label="Address line 1">
     <TextInput
       label="Address line 1"
@@ -47,14 +47,14 @@ The component supports a `disabled` prop that disables all child form controls a
       autocomplete="postal-code"
     />
   </Field>
-</fieldset>
+</Fieldset>
 ```
 
-```html
-<fieldset legend="What is your date of birth?">
+```svelte
+<Fieldset legend="What is your date of birth?">
   <Hint>For example, 15 3 1984</Hint>
   <DateInput label="Date of birth" />
-</fieldset>
+</Fieldset>
 ```
 
 ## Keyboard Interactions

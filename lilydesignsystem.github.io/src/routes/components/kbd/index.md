@@ -24,36 +24,36 @@ Use this component to display keyboard shortcuts, key combinations, or individua
 
 Key combination for copy:
 
-```html
-<kbd>Ctrl</kbd> + <kbd>C</kbd>
+```svelte
+<Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>
 ```
 
 Inline shortcut reference in help text:
 
-```html
-Press <kbd>Enter</kbd> to submit the form.
+```svelte
+Press <Kbd>Enter</Kbd> to submit the form.
 ```
 
 Menu item with keyboard shortcut:
 
-```html
-<menuitem>
+```svelte
+<MenuItem>
   Save
-  <span class="shortcut"><kbd>Ctrl</kbd> + <kbd>S</kbd></span>
-</menuitem>
+  <span class="shortcut"><Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></span>
+</MenuItem>
 ```
 
 Multi-key shortcut in a keyboard shortcuts panel:
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem>
     <dt>Open command palette</dt>
-    <dd><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></dd>
+    <dd><Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>P</Kbd></dd>
   </SummaryListItem>
   <SummaryListItem>
     <dt>Toggle sidebar</dt>
-    <dd><kbd>Ctrl</kbd> + <kbd>B</kbd></dd>
+    <dd><Kbd>Ctrl</Kbd> + <Kbd>B</Kbd></dd>
   </SummaryListItem>
 </SummaryList>
 ```

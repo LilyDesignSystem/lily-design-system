@@ -42,10 +42,10 @@ This component is useful for progressive disclosure patterns such as FAQ section
 </Expander>
 ```
 
-```html
+```svelte
 <Expander
   label="Advanced settings"
-  expanded="{showAdvanced}"
+  expanded={showAdvanced}
 >
   <form>...</form>
 </Expander>

@@ -19,10 +19,10 @@ ElladaDematerialisedSecuritiesSystemView is a headless read-only display of Gree
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Dematerialised Securities System">
-    <ElladaDematerialisedSecuritiesSystemView value="{value}" />
+    <ElladaDematerialisedSecuritiesSystemView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

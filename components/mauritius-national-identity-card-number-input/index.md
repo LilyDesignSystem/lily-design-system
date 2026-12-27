@@ -22,14 +22,14 @@ MauritiusNationalIdentityCardNumberInput is a headless input for entering Maurit
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Identity Card number"
   required
 >
   <MauritiusNationalIdentityCardNumberInput
     label="National Identity Card number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

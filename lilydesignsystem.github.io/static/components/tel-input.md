@@ -27,10 +27,10 @@ The component supports two-way data binding through a bindable `value` prop, all
 
 Contact form phone number:
 
-```html
+```svelte
 <TelInput
   label="Phone number"
-  value="{phone}"
+  value={phone}
   required
   placeholder="+1-555-0100"
 />
@@ -38,10 +38,10 @@ Contact form phone number:
 
 Emergency contact with pattern validation:
 
-```html
+```svelte
 <TelInput
   label="Emergency contact number"
-  value="{emergencyPhone}"
+  value={emergencyPhone}
   required
   pattern="[+][0-9\-]+"
 />
@@ -49,10 +49,10 @@ Emergency contact with pattern validation:
 
 Optional mobile number:
 
-```html
+```svelte
 <TelInput
   label="Mobile number"
-  value="{mobile}"
+  value={mobile}
 />
 ```
 

@@ -22,14 +22,14 @@ GuatemalaCodigoUnicoDeIdentificacionInput is a headless input for entering Guate
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Código Único de Identificación (CUI)"
   required
 >
   <GuatemalaCodigoUnicoDeIdentificacionInput
     label="Código Único de Identificación (CUI)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

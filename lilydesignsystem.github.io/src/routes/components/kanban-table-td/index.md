@@ -35,8 +35,8 @@ Task card with title and assignee:
 
 Dynamic task card with data binding:
 
-```html
-<KanbanTableTD label="{task.title}">
+```svelte
+<KanbanTableTD label={task.title}>
   <span>{task.title}</span>
   <span>{task.priority}</span>
   <span>{task.assignee}</span>

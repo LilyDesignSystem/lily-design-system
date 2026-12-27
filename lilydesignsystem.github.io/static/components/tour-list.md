@@ -17,10 +17,10 @@ Use TourList when you need to walk users through a sequence of steps; put it ins
 
 ## Syntax
 
-```html
+```svelte
 <TourList
   label="..."
-  active="{active}"
+  {active}
 >
   <!-- TourListItem children -->
 </TourList>
@@ -28,80 +28,41 @@ Use TourList when you need to walk users through a sequence of steps; put it ins
 
 ## Usage
 
-```html
+```svelte
 <Tour label="Onboarding">
   <TourList
     label="Getting started guide"
-    active="{showTour}"
+    active={showTour}
   >
     <TourListItem
       label="Dashboard overview"
-      current="{step"
-      =""
-      =""
-      ="0}"
-      stepNumber="{1}"
-      totalSteps="{3}"
+      current={step === 0}
+      stepNumber={1}
+      totalSteps={3}
     >
       <p>This is your dashboard. It shows recent activity and key metrics.</p>
-      <button
-        onclick="{()"
-        =""
-      >
-        step++}>Next
-      </button>
-      <button
-        onclick="{()"
-        =""
-      >
-        showTour = false}>Skip
-      </button>
+      <button onclick={() => step++}>Next</button>
+      <button onclick={() => (showTour = false)}>Skip</button>
     </TourListItem>
     <TourListItem
       label="Navigation"
-      current="{step"
-      =""
-      =""
-      ="1}"
-      stepNumber="{2}"
-      totalSteps="{3}"
+      current={step === 1}
+      stepNumber={2}
+      totalSteps={3}
     >
       <p>Use the sidebar to navigate between patients, appointments, and reports.</p>
-      <button
-        onclick="{()"
-        =""
-      >
-        step--}>Back
-      </button>
-      <button
-        onclick="{()"
-        =""
-      >
-        step++}>Next
-      </button>
+      <button onclick={() => step--}>Back</button>
+      <button onclick={() => step++}>Next</button>
     </TourListItem>
     <TourListItem
       label="Quick actions"
-      current="{step"
-      =""
-      =""
-      ="2}"
-      stepNumber="{3}"
-      totalSteps="{3}"
+      current={step === 2}
+      stepNumber={3}
+      totalSteps={3}
     >
       <p>Use the task bar at the top for common actions like booking appointments.</p>
-      <button
-        onclick="{()"
-        =""
-      >
-        step--}>Back
-      </button>
-      <button
-        onclick="{()"
-        =""
-      >
-        showTour = false}>Finish
-      </button>
+      <button onclick={() => step--}>Back</button>
+      <button onclick={() => (showTour = false)}>Finish</button>
     </TourListItem>
   </TourList>
 </Tour>
@@ -120,51 +81,35 @@ Use TourList when you need to walk users through a sequence of steps; put it ins
 
 With step management:
 
-```html
+```svelte
 <button
-  onclick="{()"
-  =""
+  onclick={() => {
+    active = true;
+    step = 0;
+  }}>Start tour</button
 >
-  { active = true; step = 0; }}>Start tour
-</button>
 
 <TourList
   label="App walkthrough"
-  active="{active}"
+  {active}
 >
   <TourListItem
     label="Step one"
-    current="{step"
-    =""
-    =""
-    ="0}"
-    stepNumber="{1}"
-    totalSteps="{2}"
+    current={step === 0}
+    stepNumber={1}
+    totalSteps={2}
   >
     <p>First step content</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      step++}>Next
-    </button>
+    <button onclick={() => step++}>Next</button>
   </TourListItem>
   <TourListItem
     label="Step two"
-    current="{step"
-    =""
-    =""
-    ="1}"
-    stepNumber="{2}"
-    totalSteps="{2}"
+    current={step === 1}
+    stepNumber={2}
+    totalSteps={2}
   >
     <p>Second step content</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      active = false}>Finish
-    </button>
+    <button onclick={() => (active = false)}>Finish</button>
   </TourListItem>
 </TourList>
 ```

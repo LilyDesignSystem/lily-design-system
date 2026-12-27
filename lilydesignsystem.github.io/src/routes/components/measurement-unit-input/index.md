@@ -27,23 +27,23 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 Unit selection alongside a numeric value input:
 
-```html
+```svelte
 <NumberInput
   label="Weight"
-  value="{weightValue}"
+  value={weightValue}
 />
 <MeasurementUnitInput
   label="Weight unit"
-  value="{weightUnit}"
+  value={weightUnit}
 />
 ```
 
 Required unit input in a laboratory form:
 
-```html
+```svelte
 <MeasurementUnitInput
   label="Unit of measure"
-  value="{unit}"
+  value={unit}
   required
 />
 ```

@@ -22,14 +22,14 @@ EireIndividualHealthIdentifierInput is a headless input for entering an Eire Ind
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Individual Health Identifier"
   required
 >
   <EireIndividualHealthIdentifierInput
     label="IHI"
-    value="{ihi}"
+    value={ihi}
     required
   />
   <Hint>Enter the 10-digit IHI from your HSE records</Hint>

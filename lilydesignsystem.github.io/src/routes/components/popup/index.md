@@ -29,7 +29,7 @@ The component is similar to Popover but is designed as a general-purpose overlay
 
 Quick action overlay:
 
-```html
+```svelte
 <button
   type="button"
   aria-haspopup="dialog"
@@ -43,44 +43,29 @@ Quick action overlay:
 <Popup
   id="sort-options"
   label="Sort options"
-  bind:open="{showSort}"
+  bind:open={showSort}
 >
-  <button
-    onclick="{()"
-    =""
-  >
-    sortBy("date")}>Date
-  </button>
-  <button
-    onclick="{()"
-    =""
-  >
-    sortBy("name")}>Name
-  </button>
-  <button
-    onclick="{()"
-    =""
-  >
-    sortBy("relevance")}>Relevance
-  </button>
+  <button onclick={() => sortBy("date")}>Date</button>
+  <button onclick={() => sortBy("name")}>Name</button>
+  <button onclick={() => sortBy("relevance")}>Relevance</button>
 </Popup>
 ```
 
 Opened from script instead of a trigger:
 
-```html
+```svelte
 <Popup
   id="edit-note"
   label="Edit note"
-  bind:open="{showEdit}"
+  bind:open={showEdit}
 >
-  <textarea>{noteText}</textarea>
+  <textarea bind:value={noteText}></textarea>
   <button
-    onclick="{()"
-    =""
+    onclick={() => {
+      saveNote();
+      showEdit = false;
+    }}>Save</button
   >
-    { saveNote(); showEdit = false; }}>Save
-  </button>
 </Popup>
 ```
 

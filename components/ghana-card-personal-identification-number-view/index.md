@@ -19,12 +19,12 @@ GhanaCardPersonalIdentificationNumberView is a headless read-only display of Gha
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Ghana Card PIN">
     <GhanaCardPersonalIdentificationNumberView
       label="Ghana Card PIN"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

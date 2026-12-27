@@ -22,14 +22,14 @@ PortugalPassaporteInput is a headless input for entering Portugal's Passaporte, 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Portuguese Passport"
   required
 >
   <PortugalPassaporteInput
     label="Portuguese Passport"
-    value="{value}"
+    {value}
     required
   />
   <Hint>1 letter [A-Z] and 6 digits [0-9]</Hint>

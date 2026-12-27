@@ -41,11 +41,11 @@ Copy a URL to the clipboard:
 
 Copy button with custom content and success callback:
 
-```html
+```svelte
 <ClipboardCopyButton
-  text="{code}"
+  text={code}
   label="Copy code"
-  onsuccess="{handleCopied}"
+  onsuccess={handleCopied}
 >
   Copy to clipboard
 </ClipboardCopyButton>
@@ -65,15 +65,19 @@ Copy button next to a reference number:
 
 Copy button alongside an API key:
 
-```html
+```svelte
 <Field label="API Key">
   <div class="input-with-copy">
-    <TextInput label="API Key" value={apiKey} disabled />
+    <TextInput
+      label="API Key"
+      value={apiKey}
+      disabled
+    />
     <ClipboardCopyButton
       text={apiKey}
       label="Copy API key"
-      onsuccess={() => toast('API key copied')}
-      onerror={(err) => toast('Copy failed: ' + err)}
+      onsuccess={() => toast("API key copied")}
+      onerror={(err) => toast("Copy failed: " + err)}
     />
   </div>
 </Field>
@@ -84,28 +88,24 @@ own copy button. The command strings are content, so the page supplies them; not
 `TabBar` marks the tabs, `TabPanel` shows one command at a time, `Code` holds the text, and the copy button copies exactly
 the visible command. Each panel has its own button so the accessible name can say which command it copies.
 
-```html
+```svelte
 <TabBar label="Install with">
   <TabBarButton
     id="pm-pnpm"
     selected
-    controls="pm-pnpm-panel"
-    >pnpm</TabBarButton
+    controls="pm-pnpm-panel">pnpm</TabBarButton
   >
   <TabBarButton
     id="pm-npm"
-    controls="pm-npm-panel"
-    >npm</TabBarButton
+    controls="pm-npm-panel">npm</TabBarButton
   >
   <TabBarButton
     id="pm-yarn"
-    controls="pm-yarn-panel"
-    >yarn</TabBarButton
+    controls="pm-yarn-panel">yarn</TabBarButton
   >
   <TabBarButton
     id="pm-bun"
-    controls="pm-bun-panel"
-    >bun</TabBarButton
+    controls="pm-bun-panel">bun</TabBarButton
   >
 </TabBar>
 <TabPanel
@@ -113,7 +113,7 @@ the visible command. Each panel has its own button so the accessible name can sa
   labelledBy="pm-pnpm"
   selected
 >
-  <code>pnpm add @lilydesignsystem/svelte-headless</code>
+  <Code>pnpm add @lilydesignsystem/svelte-headless</Code>
   <ClipboardCopyButton
     text="pnpm add @lilydesignsystem/svelte-headless"
     label="Copy the pnpm command"
@@ -122,9 +122,9 @@ the visible command. Each panel has its own button so the accessible name can sa
 <TabPanel
   id="pm-npm-panel"
   labelledBy="pm-npm"
-  selected="{false}"
+  selected={false}
 >
-  <code>npm install @lilydesignsystem/svelte-headless</code>
+  <Code>npm install @lilydesignsystem/svelte-headless</Code>
   <ClipboardCopyButton
     text="npm install @lilydesignsystem/svelte-headless"
     label="Copy the npm command"

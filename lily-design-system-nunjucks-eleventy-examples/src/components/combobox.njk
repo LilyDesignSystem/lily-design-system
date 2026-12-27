@@ -15,14 +15,6 @@ description: a text input combined with a dropdown list
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;Combobox
-  label="Select country"
-  value="{country}"
-  open="{countryOpen}"
-&gt;
-  &lt;div role="option"&gt;United Kingdom&lt;/div&gt;
-  &lt;div role="option"&gt;United States&lt;/div&gt;
-  &lt;div role="option"&gt;France&lt;/div&gt;
-&lt;/Combobox&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="combobox"&gt;&lt;input type="text" role="combobox" aria-expanded="false" aria-label="Search" /&gt;&lt;ul role="listbox" aria-label="Fruit" hidden&gt;&lt;li role="option"&gt;Apple&lt;/li&gt;&lt;li role="option"&gt;Banana&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

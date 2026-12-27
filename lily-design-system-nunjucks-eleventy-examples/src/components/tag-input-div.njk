@@ -19,15 +19,6 @@ description: an input for adding and removing tags
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;TagInputDiv
-  label="Add tag"
-  bind:value="{tagText}"
-  onadd="{(tag)"
-  =""
-&gt;
-  { tags = [...tags, tag]; }} &gt; {#each tags as tag}
-  &lt;Tag&gt;{tag}&lt;/Tag&gt;
-  {/each}
-&lt;/TagInputDiv&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="tag-input-div" role="group" aria-label="Add a tag"&gt;&lt;span class="tag"&gt;React &lt;button aria-label="Remove React"&gt;×&lt;/button&gt;&lt;/span&gt;&lt;input class="tag-input-div-field" type="text" aria-label="Add a tag" placeholder="Add tag..." /&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

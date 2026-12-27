@@ -19,10 +19,10 @@ LiechtensteinNationalIdentityCardNumberView is a headless read-only display of L
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Liechtenstein National Identity Card Number">
-    <LiechtensteinNationalIdentityCardNumberView value="{value}" />
+    <LiechtensteinNationalIdentityCardNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

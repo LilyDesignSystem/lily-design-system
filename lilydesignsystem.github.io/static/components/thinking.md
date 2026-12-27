@@ -22,10 +22,10 @@ Thinking is a headless disclosure for showing an AI assistant's reasoning or pro
 
 ## Usage
 
-```html
+```svelte
 <Thinking
   label="Thinking"
-  streaming="{isStreaming}"
+  streaming={isStreaming}
   bind:open
 >
   <p>Considering the options...</p>

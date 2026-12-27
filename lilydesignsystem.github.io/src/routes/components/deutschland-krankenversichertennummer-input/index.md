@@ -22,14 +22,14 @@ DeutschlandKrankenversichertennummerInput is a headless input for entering Germa
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Health Insurance Number"
   required
 >
   <DeutschlandKrankenversichertennummerInput
     label="Health Insurance Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>a random capital letter followed by eight random digits and a Luhn check digit</Hint>

@@ -64,21 +64,17 @@ Priority level selector:
 
 Department filter in a settings panel:
 
-```html
+```svelte
 <Listbox label="Filter by department">
   {#each departments as dept}
-  <div
-    role="option"
-    tabindex="-1"
-    aria-selected="{selectedDept"
-    =""
-    =""
-    ="dept}"
-    onclick="{()"
-    =""
-  >
-    selectedDept = dept} > {dept}
-  </div>
+    <div
+      role="option"
+      tabindex="-1"
+      aria-selected={selectedDept === dept}
+      onclick={() => (selectedDept = dept)}
+    >
+      {dept}
+    </div>
   {/each}
 </Listbox>
 ```

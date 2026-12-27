@@ -22,14 +22,14 @@ HangukJuminDeungnokBeonhoInput is a headless input for entering South Korea's Re
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Resident Registration Number (주민등록번호)"
   required
 >
   <HangukJuminDeungnokBeonhoInput
     label="Resident Registration Number (주민등록번호)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

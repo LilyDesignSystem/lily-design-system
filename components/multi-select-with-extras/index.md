@@ -30,15 +30,15 @@ MultiSelectWithExtras wraps a native `<select multiple>` in a `<div>` with optio
 
 ## Usage
 
-```html
+```svelte
 <MultiSelectWithExtras
   label="Departments"
-  bind:value="{departments}"
-  size="{5}"
+  bind:value={departments}
+  size={5}
 >
   {#snippet before()}<span>Filter by</span>{/snippet}
-  <option value="a">Cardiology</option>
-  <option value="b">Neurology</option>
+  <Option value="a">Cardiology</Option>
+  <Option value="b">Neurology</Option>
   {#snippet after()}<button type="button">Clear</button>{/snippet}
 </MultiSelectWithExtras>
 ```

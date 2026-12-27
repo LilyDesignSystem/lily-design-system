@@ -22,14 +22,14 @@ RomaniaPasaportInput is a headless input for entering Romania's Paşaport, Roman
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Romanian Passport"
   required
 >
   <RomaniaPasaportInput
     label="Romanian Passport"
-    value="{value}"
+    {value}
     required
   />
   <Hint>8 characters: positions 1-2 [A-Z] and positions 3-8 [0-9]</Hint>

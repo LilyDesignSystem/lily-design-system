@@ -22,33 +22,29 @@ This headless component lets consumers control all visual presentation while ens
 
 Caption inside a figure with an image:
 
-```html
-<figure label="Sunset photograph">
-  <image
+```svelte
+<Figure label="Sunset photograph">
+  <Image
     src="sunset.jpg"
     alt="Sunset over the ocean with orange and purple sky"
   />
-  <caption>
-    Photo of a sunset over the ocean.
-  </caption>
-</figure>
+  <Caption>Photo of a sunset over the ocean.</Caption>
+</Figure>
 ```
 
 Caption with a numbered figure reference:
 
-```html
-<figure label="Revenue growth chart">
+```svelte
+<Figure label="Revenue growth chart">
   <svg><!-- chart SVG --></svg>
-  <caption id="chart-caption">
-    Figure 1: Revenue growth over time, 2023-2025.
-  </caption>
-</figure>
+  <Caption id="chart-caption">Figure 1: Revenue growth over time, 2023-2025.</Caption>
+</Figure>
 ```
 
 Caption inside a figure with a data table:
 
-```html
-<figure label="Patient demographics summary">
+```svelte
+<Figure label="Patient demographics summary">
   <DataTable label="Patient demographics">
     <DataTableHead>
       <DataTableRow
@@ -60,10 +56,8 @@ Caption inside a figure with a data table:
       <DataTableRow><DataTableTD>31-50</DataTableTD><DataTableTD>287</DataTableTD></DataTableRow>
     </DataTableBody>
   </DataTable>
-  <caption>
-    Table 1: Patient demographics by age group.
-  </caption>
-</figure>
+  <Caption>Table 1: Patient demographics by age group.</Caption>
+</Figure>
 ```
 
 ## Keyboard Interactions

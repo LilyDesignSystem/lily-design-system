@@ -26,17 +26,18 @@ This component is useful for user profile previews, link previews, contextual he
 
 Basic hover card with a trigger button:
 
-```html
+```svelte
 <button
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (open = true)}
+  onmouseleave={() => (open = false)}
+  onfocus={() => (open = true)}
+  onblur={() => (open = false)}
 >
-  open = true} onmouseleave={() => open = false} onfocus={() => open = true} onblur={() => open =
-  false} > Hover me
+  Hover me
 </button>
 <HoverCard
   label="User info"
-  open="{open}"
+  {open}
 >
   <p>Profile details here</p>
 </HoverCard>
@@ -44,18 +45,19 @@ Basic hover card with a trigger button:
 
 User profile preview on a username link:
 
-```html
+```svelte
 <a
   href="/users/jdoe"
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (profileOpen = true)}
+  onmouseleave={() => (profileOpen = false)}
+  onfocus={() => (profileOpen = true)}
+  onblur={() => (profileOpen = false)}
 >
-  profileOpen = true} onmouseleave={() => profileOpen = false} onfocus={() => profileOpen = true}
-  onblur={() => profileOpen = false} > @jdoe
+  @jdoe
 </a>
 <HoverCard
   label="Profile preview for jdoe"
-  open="{profileOpen}"
+  open={profileOpen}
 >
   <Avatar label="Jane Doe">
     <AvatarImage
@@ -71,20 +73,21 @@ User profile preview on a username link:
 
 Link preview hover card:
 
-```html
+```svelte
 <a
   href="https://example.com/article"
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (linkPreviewOpen = true)}
+  onmouseleave={() => (linkPreviewOpen = false)}
+  onfocus={() => (linkPreviewOpen = true)}
+  onblur={() => (linkPreviewOpen = false)}
 >
-  linkPreviewOpen = true} onmouseleave={() => linkPreviewOpen = false} onfocus={() =>
-  linkPreviewOpen = true} onblur={() => linkPreviewOpen = false} > Understanding Accessibility
+  Understanding Accessibility
 </a>
 <HoverCard
   label="Article preview"
-  open="{linkPreviewOpen}"
+  open={linkPreviewOpen}
 >
-  <image
+  <Image
     src="/thumbnails/a11y.jpg"
     alt="Accessibility article thumbnail"
   />

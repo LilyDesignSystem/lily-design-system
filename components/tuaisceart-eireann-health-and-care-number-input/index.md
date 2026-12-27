@@ -22,14 +22,14 @@ TuaisceartEireannHealthAndCareNumberInput is a headless input for entering a Tua
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Health and Care Number"
   required
 >
   <TuaisceartEireannHealthAndCareNumberInput
     label="H&C Number"
-    value="{hcNumber}"
+    value={hcNumber}
     required
   />
   <Hint>Format: XXX XXX XXXX (10 digits from your H&C card)</Hint>

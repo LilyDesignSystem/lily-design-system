@@ -22,14 +22,14 @@ NederlandPaspoortNummerInput is a headless input for entering Netherlands's Pasp
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Dutch Passport Number"
   required
 >
   <NederlandPaspoortNummerInput
     label="Dutch Passport Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

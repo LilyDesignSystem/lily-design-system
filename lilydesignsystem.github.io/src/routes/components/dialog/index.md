@@ -33,24 +33,19 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 
 Modal dialog with a form:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  showDialog = true}>Edit profile
-</button>
+```svelte
+<button onclick={() => (showDialog = true)}>Edit profile</button>
 
-<dialog
+<Dialog
   label="Edit profile"
-  open="{showDialog}"
+  open={showDialog}
 >
   <form>
     <label for="display-name">Display name</label>
     <input
       id="display-name"
       type="text"
-      value="{displayName}"
+      value={displayName}
     />
 
     <label for="bio">Bio</label>
@@ -58,32 +53,24 @@ Modal dialog with a form:
 
     <button
       type="button"
-      onclick="{()"
-      =""
+      onclick={() => (showDialog = false)}>Cancel</button
     >
-      showDialog = false}>Cancel
-    </button>
     <button type="submit">Save</button>
   </form>
-</dialog>
+</Dialog>
 ```
 
 Non-modal dialog for supplementary information:
 
-```html
-<dialog
+```svelte
+<Dialog
   label="Release notes"
-  open="{showNotes}"
-  modal="{false}"
+  open={showNotes}
+  modal={false}
 >
   <p>Version 2.4 includes performance improvements and accessibility fixes.</p>
-  <button
-    onclick="{()"
-    =""
-  >
-    showNotes = false}>Close
-  </button>
-</dialog>
+  <button onclick={() => (showNotes = false)}>Close</button>
+</Dialog>
 ```
 
 ## Keyboard Interactions

@@ -39,15 +39,15 @@ Labelled separator for screen reader context:
 
 Separator between menu item groups:
 
-```html
-<menu label="File actions">
-  <menuitem>New</menuitem>
-  <menuitem>Open</menuitem>
-  <menuitem>Save</menuitem>
+```svelte
+<Menu label="File actions">
+  <MenuItem>New</MenuItem>
+  <MenuItem>Open</MenuItem>
+  <MenuItem>Save</MenuItem>
   <Separator label="Destructive actions" />
-  <menuitem>Delete</menuitem>
-  <menuitem>Archive</menuitem>
-</menu>
+  <MenuItem>Delete</MenuItem>
+  <MenuItem>Archive</MenuItem>
+</Menu>
 ```
 
 Separator dividing sidebar sections:

@@ -22,14 +22,14 @@ ChileRolUnicoNacionalInput is a headless input for entering Chile's Rol Único N
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Rol Único Nacional (RUN)"
   required
 >
   <ChileRolUnicoNacionalInput
     label="Rol Único Nacional (RUN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

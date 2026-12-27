@@ -41,8 +41,8 @@ Brazilian CEP and Indian PIN code display:
 
 Postal code inline in an address summary:
 
-```html
-<p>Your postal code: <PostalCodeView text="{postalCode}" /></p>
+```svelte
+<p>Your postal code: <PostalCodeView text={postalCode} /></p>
 ```
 
 Address confirmation with postal code view:

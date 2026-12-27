@@ -24,8 +24,8 @@ Use CheckboxGroup when you need multiple checkboxes that share a logical relatio
 
 ## Usage
 
-```html
-<fieldset legend="How would you like to be contacted?">
+```svelte
+<Fieldset legend="How would you like to be contacted?">
   <Hint>Select all that apply</Hint>
   <CheckboxGroup name="contact-methods">
     <CheckboxInput
@@ -41,7 +41,7 @@ Use CheckboxGroup when you need multiple checkboxes that share a logical relatio
       value="sms"
     />
   </CheckboxGroup>
-</fieldset>
+</Fieldset>
 ```
 
 ```html

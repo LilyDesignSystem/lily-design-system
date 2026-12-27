@@ -22,14 +22,14 @@ IndonesiaNomorIndukKependudukanInput is a headless input for entering Indonesia'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Nomor Induk Kependudukan (NIK)"
   required
 >
   <IndonesiaNomorIndukKependudukanInput
     label="Nomor Induk Kependudukan (NIK)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

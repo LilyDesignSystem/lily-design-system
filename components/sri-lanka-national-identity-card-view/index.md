@@ -19,12 +19,12 @@ SriLankaNationalIdentityCardView is a headless read-only display of Sri Lanka's 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Identity Card (NIC) number">
     <SriLankaNationalIdentityCardView
       label="National Identity Card (NIC) number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -23,10 +23,10 @@ A color input wraps the native HTML `<input type="color">` element, providing a 
 
 ## Usage
 
-```html
+```svelte
 <ColorInput
   label="Background color"
-  value="{color}"
+  value={color}
 />
 ```
 

@@ -22,14 +22,14 @@ AsSaudiyahRaqmAlHuwiyahAlWataniyahInput is a headless input for entering Saudi A
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Identification Number"
   required
 >
   <AsSaudiyahRaqmAlHuwiyahAlWataniyahInput
     label="National Identification Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

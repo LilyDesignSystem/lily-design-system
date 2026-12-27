@@ -19,12 +19,12 @@ BharatAadhaarView is a headless read-only display of India's Aadhaar (आधा�
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Aadhaar (आधार)">
     <BharatAadhaarView
       label="Aadhaar (आधार)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

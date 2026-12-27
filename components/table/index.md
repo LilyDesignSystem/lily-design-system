@@ -23,8 +23,8 @@ This headless table component renders a semantic `<table>` element with an acces
 
 ## Usage
 
-```html
-<table label="Prescription charges">
+```svelte
+<Table label="Prescription charges">
   <TableHead>
     <TableRow>
       <TableTD scope="col">Item</TableTD>
@@ -44,7 +44,7 @@ This headless table component renders a semantic `<table>` element with an acces
       <TableTD>£114.50</TableTD>
     </TableRow>
   </TableBody>
-</table>
+</Table>
 ```
 
 ## Keyboard Interactions

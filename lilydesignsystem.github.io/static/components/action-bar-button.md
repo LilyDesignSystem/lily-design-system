@@ -29,10 +29,10 @@ buttons.
 
 ## Usage
 
-```html
+```svelte
 <ActionBarButton
   label="Delete"
-  onClick="{handleDelete}"
+  onClick={handleDelete}
 >
   Delete
 </ActionBarButton>
@@ -77,10 +77,10 @@ Disabled action:
 
 The action bar button is a child of `action-bar`:
 
-```html
+```svelte
 <ActionBar
   label="Bulk actions"
-  selectedCount="{2}"
+  selectedCount={2}
   selectedCountLabel="2 selected"
 >
   <ActionBarButton label="Delete">Delete</ActionBarButton>

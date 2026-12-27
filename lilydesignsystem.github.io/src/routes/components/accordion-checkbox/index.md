@@ -32,7 +32,7 @@ Unlike `Details`, which uses a `<summary>` toggle, this component uses a real fo
 </AccordionCheckbox>
 ```
 
-```html
+```svelte
 <AccordionCheckbox
   label="Subscribe to optional updates"
   checked
@@ -44,16 +44,14 @@ Unlike `Details`, which uses a `<summary>` toggle, this component uses a real fo
         type="checkbox"
         name="topic"
         value="news"
-      />
-      News</label
+      /> News</label
     >
     <label
       ><input
         type="checkbox"
         name="topic"
         value="events"
-      />
-      Events</label
+      /> Events</label
     >
   </fieldset>
 </AccordionCheckbox>

@@ -28,10 +28,10 @@ The component supports bindable value state, required and disabled attributes, a
 
 Generic text input for a custom field type:
 
-```html
-<input
+```svelte
+<Input
   label="Reference code"
-  value="{refCode}"
+  value={refCode}
   type="text"
   required
   placeholder="e.g. ABC-1234"
@@ -40,10 +40,10 @@ Generic text input for a custom field type:
 
 Numeric input for a quantity field:
 
-```html
-<input
+```svelte
+<Input
   label="Quantity"
-  value="{qty}"
+  value={qty}
   type="number"
   min="1"
   max="100"
@@ -53,12 +53,12 @@ Numeric input for a quantity field:
 
 Disabled input during form submission:
 
-```html
-<input
+```svelte
+<Input
   label="Account ID"
-  value="{accountId}"
+  value={accountId}
   type="text"
-  disabled="{isSubmitting}"
+  disabled={isSubmitting}
 />
 ```
 

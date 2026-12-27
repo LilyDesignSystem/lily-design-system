@@ -33,14 +33,14 @@ states, and provides accessible labeling for screen readers.
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Social Security Number"
   required
 >
   <UnitedStatesSocialSecurityNumberInput
     label="SSN"
-    value="{ssn}"
+    value={ssn}
     required
   />
   <Hint>Format: XXX-XX-XXXX</Hint>

@@ -19,12 +19,12 @@ AustraliaTaxFileNumberView is a headless read-only display of Australia's Tax Fi
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Tax File Number (TFN)">
     <AustraliaTaxFileNumberView
       label="Tax File Number (TFN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -22,14 +22,14 @@ NihonKojinBangoInput is a headless input for entering Japan's Individual Number 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Individual Number / My Number (マイナンバー)"
   required
 >
   <NihonKojinBangoInput
     label="Individual Number / My Number (マイナンバー)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

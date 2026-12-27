@@ -35,13 +35,13 @@ Pass `form` to associate both slider inputs with an external form. Reset restore
 
 Price filter:
 
-```html
+```tsx
 <RangeFieldset
   legend="Price"
   minimumLabel="Lowest price"
   maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
+  minimum={20}
+  maximum={80}
   minimumName="price-min"
   maximumName="price-max"
 />
@@ -49,15 +49,15 @@ Price filter:
 
 Age range in a search form:
 
-```html
+```tsx
 <RangeFieldset
   legend="Age"
   minimumLabel="Youngest age"
   maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
+  min={0}
+  max={120}
+  minimum={18}
+  maximum={65}
 />
 ```
 

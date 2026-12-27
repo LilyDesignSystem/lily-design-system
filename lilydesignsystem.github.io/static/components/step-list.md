@@ -14,16 +14,15 @@ of stages where the user can see their position relative to the whole.
 Step List is the parent of Step List Items in the `*List`/`*ListItem`
 pattern.
 
-```html
+```svelte
 <StepList
   label="Checkout"
-  current="{1}"
+  current={1}
 >
   <StepListItem status="finished">Cart</StepListItem>
   <StepListItem
     status="in-progress"
-    current
-    ><span aria-current="step">Address</span></StepListItem
+    current><span aria-current="step">Address</span></StepListItem
   >
   <StepListItem status="waiting">Payment</StepListItem>
 </StepList>
@@ -46,17 +45,16 @@ pattern.
 
 ## Usage
 
-```html
+```svelte
 <StepList
   label="Onboarding"
-  current="{2}"
+  current={2}
 >
   <StepListItem status="finished">Sign up</StepListItem>
   <StepListItem status="finished">Verify email</StepListItem>
   <StepListItem
     status="in-progress"
-    current
-    ><span aria-current="step">Set preferences</span></StepListItem
+    current><span aria-current="step">Set preferences</span></StepListItem
   >
   <StepListItem status="waiting">Done</StepListItem>
 </StepList>

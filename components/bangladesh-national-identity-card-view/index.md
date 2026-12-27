@@ -19,12 +19,12 @@ BangladeshNationalIdentityCardView is a headless read-only display of Bangladesh
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National ID (NID) number">
     <BangladeshNationalIdentityCardView
       label="National ID (NID) number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

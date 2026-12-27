@@ -22,14 +22,14 @@ SchweizAhvNummerInput is a headless input for entering Switzerland's AHV-Nummer 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="AHV-Nummer / Numéro AVS"
   required
 >
   <SchweizAhvNummerInput
     label="AHV-Nummer / Numéro AVS"
-    value="{value}"
+    {value}
     required
   />
   <Hint

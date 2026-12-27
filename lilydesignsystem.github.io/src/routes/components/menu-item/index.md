@@ -33,42 +33,26 @@ Menu items should be placed within a container with `role="menu"` or
 
 Menu items inside a Menu component with click handlers:
 
-```html
-<menu label="File">
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleNew()}>New File</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleOpen()}>Open File</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleSave()}>Save</menuitem
-  >
-</menu>
+```svelte
+<Menu label="File">
+  <MenuItem onclick={() => handleNew()}>New File</MenuItem>
+  <MenuItem onclick={() => handleOpen()}>Open File</MenuItem>
+  <MenuItem onclick={() => handleSave()}>Save</MenuItem>
+</Menu>
 ```
 
 Disabled menu item for an unavailable action:
 
-```html
-<menuitem aria-disabled="true">Paste</menuitem>
+```svelte
+<MenuItem aria-disabled="true">Paste</MenuItem>
 ```
 
 Submenu trigger with expansion state:
 
-```html
-<menuitem
+```svelte
+<MenuItem
   aria-haspopup="true"
-  aria-expanded="{submenuOpen}"
-  >Recent Files</menuitem
+  aria-expanded={submenuOpen}>Recent Files</MenuItem
 >
 ```
 

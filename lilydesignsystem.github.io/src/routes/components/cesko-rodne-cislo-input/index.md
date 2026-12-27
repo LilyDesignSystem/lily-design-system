@@ -22,14 +22,14 @@ CeskoRodneCisloInput is a headless input for entering Czech Republic's Rodné č
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Czech Personal Number"
   required
 >
   <CeskoRodneCisloInput
     label="Czech Personal Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

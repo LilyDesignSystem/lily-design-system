@@ -38,53 +38,53 @@ like 15 or 45 degrees.
 
 Basic angle slider range input:
 
-```html
+```svelte
 <AngleSliderRangeInput
   label="Rotation"
-  value="{angle}"
+  value={angle}
 />
 <p>Angle: {angle} degrees</p>
 ```
 
 With step snapping (every 15 degrees):
 
-```html
+```svelte
 <AngleSliderRangeInput
   label="Direction"
-  value="{direction}"
-  step="{15}"
+  value={direction}
+  step={15}
 />
 ```
 
 Custom range and suffix:
 
-```html
+```svelte
 <AngleSliderRangeInput
   label="Tilt"
-  value="{tilt}"
-  min="{-90}"
-  max="{90}"
+  value={tilt}
+  min={-90}
+  max={90}
   valueTextSuffix=" degrees"
 />
 ```
 
 Disabled slider:
 
-```html
+```svelte
 <AngleSliderRangeInput
   label="Locked rotation"
-  value="{45}"
+  value={45}
   disabled
 />
 ```
 
 Within a form:
 
-```html
+```svelte
 <form>
   <AngleSliderRangeInput
     label="Gradient angle"
-    value="{angle}"
+    value={angle}
     name="gradient-angle"
     id="gradient"
   />

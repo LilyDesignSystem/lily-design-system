@@ -49,29 +49,6 @@ description: a floating content box anchored to a trigger element
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;button
-  type="button"
-  aria-haspopup="dialog"
-  aria-controls="info"
-  command="toggle-popover"
-  commandfor="info"
-  popovertarget="info"
-&gt;
-  Toggle info
-&lt;/button&gt;
-&lt;Popover
-  id="info"
-  label="Additional information"
-  bind:open="{showInfo}"
-&gt;
-  &lt;p&gt;Here is some contextual information.&lt;/p&gt;
-  &lt;button
-    type="button"
-    command="hide-popover"
-    commandfor="info"
-  &gt;
-    Close
-  &lt;/button&gt;
-&lt;/Popover&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="popover" role="dialog" aria-label="Details"&gt;&lt;p&gt;Popover content&lt;/p&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

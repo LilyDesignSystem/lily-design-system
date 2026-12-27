@@ -10,9 +10,6 @@ description: a multi-line text area with a live character counter
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;TextAreaInputWithCharacterCounter
-  label="Feedback"
-  maxLength="{500}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="text-area-input-with-character-counter"&gt;&lt;textarea aria-label="Feedback" aria-describedby="text-area-counter-demo" maxlength="500"&gt;&lt;/textarea&gt;&lt;span id="text-area-counter-demo"&gt;&lt;span aria-hidden="true"&gt;0 / 500&lt;/span&gt;&lt;span class="screen-reader-span" role="status"&gt;0 / 500&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

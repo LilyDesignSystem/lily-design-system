@@ -25,7 +25,7 @@ MedicationView is a headless read-only display of a medicine: its name, strength
 
 ## Usage
 
-```html
+```svelte
 <MedicationView
   nameSegments={[{ text: "hydr" }, { text: "ALAZINE", tallMan: true }]}
   strength="25 mg"

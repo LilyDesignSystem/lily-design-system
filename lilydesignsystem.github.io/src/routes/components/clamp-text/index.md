@@ -39,9 +39,9 @@ Default two-line clamp:
 
 Three-line clamp with accessible label:
 
-```html
+```svelte
 <ClampText
-  lines="{3}"
+  lines={3}
   label="Product description"
 >
   A longer marketing block of text that should clamp to three lines.

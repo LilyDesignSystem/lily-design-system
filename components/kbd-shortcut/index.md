@@ -21,9 +21,15 @@ KbdShortcut renders a keyboard shortcut such as Ctrl + K as an outer `<kbd>` hol
 
 ## Usage
 
-```html
-<KbdShortcut keys={["Ctrl", "K"]} label="Control K" />
-<KbdShortcut keys={["G", "H"]} separator=" then " />
+```svelte
+<KbdShortcut
+  keys={["Ctrl", "K"]}
+  label="Control K"
+/>
+<KbdShortcut
+  keys={["G", "H"]}
+  separator=" then "
+/>
 ```
 
 ## Several shortcuts for one action

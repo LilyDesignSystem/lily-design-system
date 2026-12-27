@@ -25,12 +25,12 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
 
 ## Usage
 
-```html
+```svelte
 <Field label="Can you describe how you move about?">
   <Hint>For example, if you use crutches, sticks, or a walking frame</Hint>
   <TextAreaInput
     label="Mobility description"
-    rows="{5}"
+    rows={5}
   />
 </Field>
 
@@ -38,7 +38,7 @@ Unlike a single-line text input, a text-area-input provides a larger, scrollable
   <Hint>Include any relevant medical history or current medications</Hint>
   <TextAreaInput
     label="Referral notes"
-    rows="{8}"
+    rows={8}
   />
 </Field>
 ```

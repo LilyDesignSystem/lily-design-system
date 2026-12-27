@@ -19,10 +19,10 @@ AlbaCommunityHealthIndexView is a headless read-only display of Scotland's Commu
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Community Health Index">
-    <AlbaCommunityHealthIndexView value="{value}" />
+    <AlbaCommunityHealthIndexView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

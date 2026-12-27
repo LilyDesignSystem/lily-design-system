@@ -22,14 +22,14 @@ LietuvaAsmensKodasInput is a headless input for entering Lithuania's Asmens koda
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Code"
   required
 >
   <LietuvaAsmensKodasInput
     label="Personal Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint

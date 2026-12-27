@@ -22,21 +22,20 @@ UruguayCedulaDeIdentidadInput is a headless input for entering Uruguay's Cedula 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cedula de Identidad Number"
   required
 >
   <UruguayCedulaDeIdentidadInput
     label="Cedula de Identidad Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint
     >Six or seven digits plus a trailing check digit, written 1.234.567-2. The body is left-padded
     with zeros to seven digits, multiplied by the weights 2,9,8,7,6,3,4 and summed, and the check
-    digit is the amount that brings the sum to the next multiple of 10 (0 when it already is
-    one).</Hint
+    digit is the amount that brings the sum to the next multiple of 10 (0 when it already is one).</Hint
   >
   <ErrorMessage>Please enter a valid Cedula de Identidad Number</ErrorMessage>
 </Field>

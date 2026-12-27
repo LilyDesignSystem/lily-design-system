@@ -16,12 +16,6 @@ description: paired start and end date inputs
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;DateRange
-  label="Stay dates"
-  startLabel="Check-in"
-  endLabel="Check-out"
-  start="{checkIn}"
-  end="{checkOut}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;fieldset class="date-range" aria-label="Project dates"&gt;&lt;input class="date-input" type="date" aria-label="Start date" value="2026-01-01"&gt;&lt;input class="date-input" type="date" aria-label="End date" value="2026-12-31"&gt;&lt;/fieldset&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

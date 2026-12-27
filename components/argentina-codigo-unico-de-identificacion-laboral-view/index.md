@@ -19,12 +19,12 @@ ArgentinaCodigoUnicoDeIdentificacionLaboralView is a headless read-only display 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Código Único de Identificación Laboral (CUIL)">
     <ArgentinaCodigoUnicoDeIdentificacionLaboralView
       label="Código Único de Identificación Laboral (CUIL)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"england-national-health-service-number-view\">EnglandNationalHealthServiceNumberView</span>";
   const svelteSource: string = "// In your Svelte component:\nimport EnglandNationalHealthServiceNumberView from \"lily-design-system-svelte-headless/components/EnglandNationalHealthServiceNumberView/EnglandNationalHealthServiceNumberView.svelte\";\n\n<EnglandNationalHealthServiceNumberView label=\"Label\" value=\"Sample value\" />\n";
-  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"National Health Service Number\">\n    <EnglandNationalHealthServiceNumberView value=\"{value}\" />\n  </SummaryListItem>\n</SummaryList>\n";
+  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"National Health Service Number\">\n    <EnglandNationalHealthServiceNumberView {value} />\n  </SummaryListItem>\n</SummaryList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

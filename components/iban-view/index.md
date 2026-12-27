@@ -19,10 +19,10 @@ IbanView is a headless read-only display of an International Bank Account Number
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="IBAN">
-    <IbanView value="{value}" />
+    <IbanView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

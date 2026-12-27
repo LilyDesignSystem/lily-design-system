@@ -57,14 +57,14 @@ The consumer is responsible for providing the slide content as children and impl
 </Carousel>
 ```
 
-```html
+```svelte
 <Carousel label="Featured articles">
   <div
     role="group"
     aria-roledescription="slide"
     aria-label="Slide 1 of 2"
   >
-    <image
+    <Image
       src="/images/article-1.jpg"
       alt="Accessible design patterns"
     />
@@ -76,7 +76,7 @@ The consumer is responsible for providing the slide content as children and impl
     aria-roledescription="slide"
     aria-label="Slide 2 of 2"
   >
-    <image
+    <Image
       src="/images/article-2.jpg"
       alt="Component composition"
     />

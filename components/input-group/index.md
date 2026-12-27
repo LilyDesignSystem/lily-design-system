@@ -31,30 +31,30 @@ contextual addons clarify the value.
 
 Currency input with leading symbol:
 
-```html
+```svelte
 <InputGroup label="Amount">
   <span slot="prefix">$</span>
   <TextInput
     label="Amount"
-    value="{amount}"
-    onChange="{setAmount}"
+    value={amount}
+    onChange={setAmount}
   />
 </InputGroup>
 ```
 
 Search input with trailing icon button:
 
-```html
+```svelte
 <InputGroup label="Search">
   <SearchInput
     label="Search"
-    value="{query}"
-    onChange="{setQuery}"
+    value={query}
+    onChange={setQuery}
   />
   <IconButton
     slot="suffix"
     label="Submit search"
-    onclick="{submit}"
+    onclick={submit}
   >
     🔍
   </IconButton>
@@ -63,12 +63,12 @@ Search input with trailing icon button:
 
 Percentage input with trailing unit:
 
-```html
+```svelte
 <InputGroup label="Discount">
   <NumberInput
     label="Discount"
-    value="{discount}"
-    onChange="{setDiscount}"
+    value={discount}
+    onChange={setDiscount}
   />
   <span slot="suffix">%</span>
 </InputGroup>

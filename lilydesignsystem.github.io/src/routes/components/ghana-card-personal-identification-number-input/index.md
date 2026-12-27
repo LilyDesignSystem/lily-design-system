@@ -22,14 +22,14 @@ GhanaCardPersonalIdentificationNumberInput is a headless input for entering Ghan
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Ghana Card PIN"
   required
 >
   <GhanaCardPersonalIdentificationNumberInput
     label="Ghana Card PIN"
-    value="{value}"
+    {value}
     required
   />
   <Hint

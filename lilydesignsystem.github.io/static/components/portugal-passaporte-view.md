@@ -19,10 +19,10 @@ PortugalPassaporteView is a headless read-only display of Portugal's Passaporte,
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Portuguese Passport">
-    <PortugalPassaporteView value="{value}" />
+    <PortugalPassaporteView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

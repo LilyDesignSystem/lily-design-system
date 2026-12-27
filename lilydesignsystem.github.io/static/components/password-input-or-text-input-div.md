@@ -31,11 +31,11 @@ This component is useful for login forms, registration forms, account settings, 
 
 ## Usage
 
-```html
+```svelte
 <Field label="Password">
   <PasswordInputOrTextInputDiv
     label="Password"
-    value="{value}"
+    {value}
   />
 </Field>
 
@@ -44,7 +44,7 @@ This component is useful for login forms, registration forms, account settings, 
   <PasswordInputOrTextInputDiv
     label="Create a password"
     toggleLabel="Show password"
-    value="{value}"
+    {value}
   />
 </Field>
 
@@ -52,7 +52,7 @@ This component is useful for login forms, registration forms, account settings, 
   <PasswordInputOrTextInputDiv
     label="Confirm password"
     toggleLabel="Show password"
-    value="{confirmValue}"
+    value={confirmValue}
   />
 </Field>
 ```

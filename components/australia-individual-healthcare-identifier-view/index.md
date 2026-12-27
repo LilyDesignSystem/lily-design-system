@@ -19,10 +19,10 @@ AustraliaIndividualHealthcareIdentifierView is a headless read-only display of A
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Individual Healthcare Identifier">
-    <AustraliaIndividualHealthcareIdentifierView value="{value}" />
+    <AustraliaIndividualHealthcareIdentifierView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

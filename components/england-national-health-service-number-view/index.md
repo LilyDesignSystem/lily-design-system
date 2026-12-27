@@ -19,10 +19,10 @@ EnglandNationalHealthServiceNumberView is a headless read-only display of Englan
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Health Service Number">
-    <EnglandNationalHealthServiceNumberView value="{value}" />
+    <EnglandNationalHealthServiceNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

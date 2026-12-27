@@ -22,14 +22,14 @@ AlbaCommunityHealthIndexInput is a headless input for entering Scotland's Commun
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Community Health Index"
   required
 >
   <AlbaCommunityHealthIndexInput
     label="Community Health Index"
-    value="{value}"
+    {value}
     required
   />
   <Hint

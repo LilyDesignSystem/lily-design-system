@@ -30,46 +30,28 @@ The component manages its own focus lifecycle: when the menu opens, focus moves 
 
 "More actions" dropdown on a card component:
 
-```html
+```svelte
 <DropdownMenu
   label="More actions"
-  open="{menuOpen}"
+  open={menuOpen}
 >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleEdit()}>Edit</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleDuplicate()}>Duplicate</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleDelete()}>Delete</menuitem
-  >
+  <MenuItem onclick={() => handleEdit()}>Edit</MenuItem>
+  <MenuItem onclick={() => handleDuplicate()}>Duplicate</MenuItem>
+  <MenuItem onclick={() => handleDelete()}>Delete</MenuItem>
 </DropdownMenu>
 ```
 
 Settings dropdown with dynamic items:
 
-```html
+```svelte
 <DropdownMenu
   label="Settings"
-  open="{settingsOpen}"
+  open={settingsOpen}
 >
   {#each settingsOptions as option}
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleOption(option)}> {option.label}
-  </menuitem>
+    <MenuItem onclick={() => handleOption(option)}>
+      {option.label}
+    </MenuItem>
   {/each}
 </DropdownMenu>
 ```

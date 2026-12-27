@@ -19,10 +19,10 @@ HrvatskaOsobniIdentifikacijskiBrojView is a headless read-only display of Croati
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identification Number">
-    <HrvatskaOsobniIdentifikacijskiBrojView value="{value}" />
+    <HrvatskaOsobniIdentifikacijskiBrojView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

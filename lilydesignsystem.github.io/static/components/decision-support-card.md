@@ -35,7 +35,7 @@ DecisionSupportCard is a headless clinical decision support card in the shape of
 
 ## Usage
 
-```html
+```svelte
 <DecisionSupportCard
   summary="Penicillin allergy recorded"
   indicator="critical"

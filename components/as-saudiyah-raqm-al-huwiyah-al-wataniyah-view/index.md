@@ -19,12 +19,12 @@ AsSaudiyahRaqmAlHuwiyahAlWataniyahView is a headless read-only display of Saudi 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Identification Number">
     <AsSaudiyahRaqmAlHuwiyahAlWataniyahView
       label="National Identification Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

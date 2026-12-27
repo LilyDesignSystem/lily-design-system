@@ -26,27 +26,27 @@ This component is useful in forms where users need to enter a calendar date. The
 
 ## Usage
 
-```html
-<fieldset legend="What is your date of birth?">
+```svelte
+<Fieldset legend="What is your date of birth?">
   <Hint>For example, 15 3 1984</Hint>
   <DateInput
     label="Date of birth"
     autocomplete="bday"
   />
-</fieldset>
+</Fieldset>
 ```
 
-```html
-<fieldset legend="When did your symptoms start?">
+```svelte
+<Fieldset legend="When did your symptoms start?">
   <Hint>For example, 27 11 2024</Hint>
   <DateInput label="Symptom start date" />
-</fieldset>
+</Fieldset>
 ```
 
-```html
+```svelte
 <DateInput
   label="Deadline"
-  value="{value}"
+  {value}
   min="2024-01-01"
   max="2024-12-31"
   required

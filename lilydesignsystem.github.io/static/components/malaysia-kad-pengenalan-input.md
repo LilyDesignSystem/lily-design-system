@@ -22,14 +22,14 @@ MalaysiaKadPengenalanInput is a headless input for entering Malaysia's MyKad Num
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="MyKad Number (NRIC)"
   required
 >
   <MalaysiaKadPengenalanInput
     label="MyKad Number (NRIC)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

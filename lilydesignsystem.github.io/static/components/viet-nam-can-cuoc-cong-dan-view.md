@@ -19,12 +19,12 @@ VietNamCanCuocCongDanView is a headless read-only display of Viet Nam's Citizen 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Citizen Identification Number (CCCD)">
     <VietNamCanCuocCongDanView
       label="Citizen Identification Number (CCCD)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

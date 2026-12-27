@@ -34,27 +34,25 @@ one or many leaves or branches.
 
 ## Usage
 
-```html
+```svelte
 <TreeSelect
   label="Select category"
-  expanded="{isOpen}"
-  value="{selectedLabel}"
+  expanded={isOpen}
+  value={selectedLabel}
   placeholder="Choose…"
-  onclick="{togglePanel}"
+  onclick={togglePanel}
 >
-  <ul role="tree">
-    ...
-  </ul>
+  <ul role="tree">...</ul>
 </TreeSelect>
 ```
 
-```html
+```svelte
 <TreeSelect
   label="Select multiple departments"
   multiple
-  expanded="{isOpen}"
-  value="{selectedNames}"
-  onclick="{togglePanel}"
+  expanded={isOpen}
+  value={selectedNames}
+  onclick={togglePanel}
 >
   <ul
     role="tree"

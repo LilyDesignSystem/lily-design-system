@@ -26,8 +26,8 @@ This component is ideal when you need a bare checkbox that you will wrap in your
 
 ## Usage
 
-```html
-<fieldset legend="What symptoms are you experiencing?">
+```svelte
+<Fieldset legend="What symptoms are you experiencing?">
   <Hint>Select all that apply</Hint>
   <CheckboxGroup>
     <CheckboxInput
@@ -51,24 +51,24 @@ This component is ideal when you need a bare checkbox that you will wrap in your
       value="fatigue"
     />
   </CheckboxGroup>
-</fieldset>
+</Fieldset>
 ```
 
-```html
+```svelte
 <CheckboxInput
   label="I agree to the terms and conditions"
-  checked="{agreed}"
+  checked={agreed}
   required
   name="terms"
   value="yes"
 />
 ```
 
-```html
+```svelte
 <CheckboxInput
   label="Subscribe to newsletter"
-  checked="{subscribed}"
-  disabled="{!hasEmail}"
+  checked={subscribed}
+  disabled={!hasEmail}
 />
 ```
 

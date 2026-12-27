@@ -19,12 +19,12 @@ AlImaratRaqmAlHuwiyahView is a headless read-only display of the United Arab Emi
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Emirates ID number">
     <AlImaratRaqmAlHuwiyahView
       label="Emirates ID number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -35,14 +35,14 @@ Display a five-level status in a report:
 
 Display dynamic status in a summary list:
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem>
     <dt>Alert status</dt>
     <dd>
       <RedOrangeYellowGreenBlueView
         label="Alert status"
-        value="{level}"
+        value={level}
       />
     </dd>
   </SummaryListItem>

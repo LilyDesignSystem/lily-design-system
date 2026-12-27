@@ -19,12 +19,12 @@ PeruDocumentoNacionalDeIdentidadView is a headless read-only display of Peru's D
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Documento Nacional de Identidad (DNI)">
     <PeruDocumentoNacionalDeIdentidadView
       label="Documento Nacional de Identidad (DNI)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

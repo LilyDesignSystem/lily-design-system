@@ -22,14 +22,14 @@ TurkiyeTcKimlikNumarasiInput is a headless input for entering Turkey's T.C. Kiml
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="T.C. Kimlik Numarası"
   required
 >
   <TurkiyeTcKimlikNumarasiInput
     label="T.C. Kimlik Numarası"
-    value="{value}"
+    {value}
     required
   />
   <Hint

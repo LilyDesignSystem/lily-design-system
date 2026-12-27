@@ -22,14 +22,14 @@ PortugalNumeroDeIdentificacaoFiscalInput is a headless input for entering Portug
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Tax Identification Number"
   required
 >
   <PortugalNumeroDeIdentificacaoFiscalInput
     label="Tax Identification Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>9 digits</Hint>

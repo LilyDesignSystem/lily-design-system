@@ -19,12 +19,12 @@ PrathetThaiLekPrajamTuaPrachachonView is a headless read-only display of Thailan
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)">
     <PrathetThaiLekPrajamTuaPrachachonView
       label="เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

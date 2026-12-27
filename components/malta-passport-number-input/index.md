@@ -22,14 +22,14 @@ MaltaPassportNumberInput is a headless input for entering Malta's Malta Passport
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Malta Passport Number"
   required
 >
   <MaltaPassportNumberInput
     label="Malta Passport Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>7 numerical digits issued by the Civil Registration Directorate</Hint>

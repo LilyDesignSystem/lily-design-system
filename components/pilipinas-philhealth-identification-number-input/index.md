@@ -22,14 +22,14 @@ PilipinasPhilhealthIdentificationNumberInput is a headless input for entering th
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="PhilHealth Identification Number (PIN)"
   required
 >
   <PilipinasPhilhealthIdentificationNumberInput
     label="PhilHealth Identification Number (PIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

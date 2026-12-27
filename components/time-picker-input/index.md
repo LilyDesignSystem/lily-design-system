@@ -24,10 +24,10 @@ This headless component wraps a native `<input type="time">` element with an acc
 
 Appointment booking with 15-minute intervals:
 
-```html
+```svelte
 <TimePickerInput
   label="Appointment time"
-  value="{appointmentTime}"
+  value={appointmentTime}
   step="900"
   required
 />
@@ -35,19 +35,19 @@ Appointment booking with 15-minute intervals:
 
 Reservation time selection:
 
-```html
+```svelte
 <TimePickerInput
   label="Reservation time"
-  value="{reservationTime}"
+  value={reservationTime}
 />
 ```
 
 Shift scheduling with constrained hours:
 
-```html
+```svelte
 <TimePickerInput
   label="Shift start"
-  value="{shiftStart}"
+  value={shiftStart}
   min="06:00"
   max="22:00"
   step="1800"

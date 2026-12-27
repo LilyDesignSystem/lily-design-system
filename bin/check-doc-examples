@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""bin/check-doc-examples — an example marked html in the component docs is HTML, and nothing else (tasks.md P92-T5b).
+
+Prettier formats the code in a fence by the fence's language. Svelte in an html fence is read as broken HTML and rewritten:
+onclick={() => save()} becomes onclick="{()" ="" and stray text, value={name} gains quotes, and <Dialog> becomes <dialog>,
+another element. That happened to about 540 examples on 2026-10-28. So in every components/**/*.md, and in each headless
+package's own docs, an html fence has:
+
+1. no attribute whose value is an expression in braces, quoted or not, and no lone ="" left by a rewritten one;
+2. no component whose name is an HTML element's but for its capitals (<Button>, <Dialog>), which Prettier would lower.
+
+Mark such an example with its framework: svelte in the catalog, tsx, vue, razor or njk in a package.
+"""
+
+import glob
+import os
+import re
+import sys
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FENCE = re.compile(r"^( *)```html[^\n]*\n(.*?)^ *```\s*$", re.S | re.M)
+ELEMENTS = set("""
+address article aside audio base blockquote body button canvas caption cite code data datalist details dialog fieldset figure
+footer form header iframe image input kbd label legend link main map mark menu meter nav object option output picture progress
+search section select slot small source style summary table template textarea time title track video
+""".split())
+# name={x}, name="{x}" and name="{`…, but not a message template ("{count} of {max}") nor Alpine's own x-data="{ open: false }".
+EXPRESSION = re.compile(r'(?<![\w:@.-])(?!x-)[\w-]+=(?:\{|"\{[^"{}]*\}"|"\{[`(])')
+LONE = re.compile(r'^\s*=""\s*$', re.M)
+TAG = re.compile(r"</?([A-Z][A-Za-z]*)\b")
+
+
+def problems_in(path, text):
+    for fence in FENCE.finditer(text):
+        code, start = fence.group(2), fence.start(2)
+        found = [(m.start(), f"{m.group(0)}…: an expression in braces") for m in EXPRESSION.finditer(code)]
+        found += [(m.start(), 'a lone ="", left by a rewritten expression') for m in LONE.finditer(code)]
+        found += [
+            (m.start(), f"<{m.group(1)}>, which Prettier turns into <{m.group(1).lower()}>")
+            for m in TAG.finditer(code)
+            if m.group(1).lower() in ELEMENTS
+        ]
+        if found:
+            at, what = min(found)
+            line = text.count("\n", 0, start + at) + 1
+            yield f"{path}:{line}: {what} in an html fence; mark the example with its framework, such as svelte"
+
+
+def main():
+    problems, files = [], 0
+    for pattern in ("components/**/*.md", "lily-design-system-*-headless/**/*.md", "lily-design-system-*-headless-identifiers/**/*.md"):
+        for path in sorted(glob.glob(os.path.join(TOP, pattern), recursive=True)):
+            if os.path.islink(path) or re.search(r"/(node_modules|dist|bin|obj|AGENTS|spec)/", path):
+                continue
+            files += 1
+            with open(path, encoding="utf-8") as f:
+                problems += problems_in(os.path.relpath(path, TOP), f.read())
+    if files < 1500:
+        problems.append(f"only {files} files were checked: the component docs were not found")
+    for problem in problems:
+        print(f"check-doc-examples: {problem}", file=sys.stderr)
+    if not problems:
+        print(f"check-doc-examples: OK ({files} files)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

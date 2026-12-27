@@ -19,10 +19,10 @@ EestiIsikukoodView is a headless read-only display of Estonia's Isikukood (IK), 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identification Code">
-    <EestiIsikukoodView value="{value}" />
+    <EestiIsikukoodView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

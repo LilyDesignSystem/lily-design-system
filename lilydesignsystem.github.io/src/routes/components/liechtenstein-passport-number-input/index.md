@@ -22,14 +22,14 @@ LiechtensteinPassportNumberInput is a headless input for entering Liechtenstein'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Liechtenstein Passport Number"
   required
 >
   <LiechtensteinPassportNumberInput
     label="Liechtenstein Passport Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>1 letter followed by 5 digits (e.g. R00536)</Hint>

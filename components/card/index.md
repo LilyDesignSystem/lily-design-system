@@ -29,10 +29,10 @@ The component renders a `<div>`, which becomes `role="group"` when a `label` nam
 
 Card with linked heading for a condition page:
 
-```html
+```svelte
 <Card
   heading="Diabetes"
-  headingLevel="{2}"
+  headingLevel={2}
   href="/conditions/diabetes"
 >
   <p>

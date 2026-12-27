@@ -21,17 +21,6 @@ description: a structured field for entering date components
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;DateField
-  label="Date of birth"
-  dayLabel="Day"
-  monthLabel="Month"
-  yearLabel="Year"
-  order="dmy"
-  name="dob"
-  autocomplete="bday"
-  value="{dateOfBirth}"
-  description="For example, 27 3 2007"
-  required
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;fieldset class="date-field" aria-describedby="demo-dob-desc"&gt;&lt;legend&gt;Date of birth&lt;/legend&gt;&lt;label for="demo-dob-day"&gt;Day&lt;/label&gt;&lt;input class="date-field-day" id="demo-dob-day" name="dob-day" type="text" inputmode="numeric" autocomplete="bday-day" maxlength="2" value="27" /&gt;&lt;label for="demo-dob-month"&gt;Month&lt;/label&gt;&lt;input class="date-field-month" id="demo-dob-month" name="dob-month" type="text" inputmode="numeric" autocomplete="bday-month" maxlength="2" value="03" /&gt;&lt;label for="demo-dob-year"&gt;Year&lt;/label&gt;&lt;input class="date-field-year" id="demo-dob-year" name="dob-year" type="text" inputmode="numeric" autocomplete="bday-year" maxlength="4" value="2007" /&gt;&lt;p id="demo-dob-desc"&gt;For example, 27 3 2007&lt;/p&gt;&lt;/fieldset&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

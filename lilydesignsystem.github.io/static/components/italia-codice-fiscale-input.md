@@ -22,14 +22,14 @@ ItaliaCodiceFiscaleInput is a headless input for entering Italy's Codice fiscale
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Italian Fiscal Code"
   required
 >
   <ItaliaCodiceFiscaleInput
     label="Italian Fiscal Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint

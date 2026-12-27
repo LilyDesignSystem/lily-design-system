@@ -28,16 +28,16 @@ must remain visible while the user scrolls past long-form content.
 
 Pin a sidebar 16 pixels from the top of the viewport:
 
-```html
-<Affix offsetTop="{16}">
+```svelte
+<Affix offsetTop={16}>
   <nav>...</nav>
 </Affix>
 ```
 
 Pin a footer action bar 0 pixels from the bottom:
 
-```html
-<Affix offsetBottom="{0}">
+```svelte
+<Affix offsetBottom={0}>
   <div role="toolbar">...</div>
 </Affix>
 ```

@@ -37,19 +37,19 @@ Tab stop, toggled with Space or Enter. For exactly one of a few options moved th
 
 Basic group with a primary and secondary action:
 
-```html
+```svelte
 <ButtonGroup label="Form actions">
-  <button type="submit">Save</button>
-  <button type="button">Cancel</button>
+  <Button type="submit">Save</Button>
+  <Button type="button">Cancel</Button>
 </ButtonGroup>
 ```
 
 Pagination-style group:
 
-```html
+```svelte
 <ButtonGroup label="Pagination controls">
-  <button>Previous</button>
-  <button>Next</button>
+  <Button>Previous</Button>
+  <Button>Next</Button>
 </ButtonGroup>
 ```
 

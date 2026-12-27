@@ -35,17 +35,12 @@ closes the drawer.
 
 ## Usage
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  (isOpen = true)}>Open menu
-</button>
+```svelte
+<button onclick={() => (isOpen = true)}>Open menu</button>
 
 <SlideOutDrawer
   label="Navigation menu"
-  open="{isOpen}"
+  open={isOpen}
 >
   <nav>
     <ul>
@@ -54,32 +49,24 @@ closes the drawer.
       <li><a href="/contact">Contact</a></li>
     </ul>
   </nav>
-  <button
-    onclick="{()"
-    =""
-  >
-    (isOpen = false)}>Close
-  </button>
+  <button onclick={() => (isOpen = false)}>Close</button>
 </SlideOutDrawer>
 ```
 
 Settings panel:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  (settingsOpen = true)}>Settings
-</button>
+```svelte
+<button onclick={() => (settingsOpen = true)}>Settings</button>
 
 <SlideOutDrawer
   label="Settings panel"
-  open="{settingsOpen}"
+  open={settingsOpen}
 >
   <h2>Settings</h2>
   <form>
-    <label> <input type="checkbox" /> Enable notifications </label>
+    <label>
+      <input type="checkbox" /> Enable notifications
+    </label>
   </form>
 </SlideOutDrawer>
 ```

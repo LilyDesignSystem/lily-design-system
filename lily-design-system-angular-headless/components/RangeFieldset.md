@@ -35,12 +35,12 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 Price filter:
 
 ```html
-<RangeFieldset
+<lily-range-fieldset
   legend="Price"
   minimumLabel="Lowest price"
   maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
+  [(minimum)]="minPrice"
+  [(maximum)]="maxPrice"
   minimumName="price-min"
   maximumName="price-max"
 />
@@ -49,14 +49,14 @@ Price filter:
 Age range in a search form:
 
 ```html
-<RangeFieldset
+<lily-range-fieldset
   legend="Age"
   minimumLabel="Youngest age"
   maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
+  [min]="0"
+  [max]="120"
+  [(minimum)]="youngest"
+  [(maximum)]="oldest"
 />
 ```
 

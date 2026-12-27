@@ -19,10 +19,10 @@ CeskoCestovniPasView is a headless read-only display of Czech Republic's Cestovn
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Czech Passport">
-    <CeskoCestovniPasView value="{value}" />
+    <CeskoCestovniPasView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

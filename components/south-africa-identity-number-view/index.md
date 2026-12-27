@@ -19,12 +19,12 @@ SouthAfricaIdentityNumberView is a headless read-only display of South Africa's 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="South African Identity Number">
     <SouthAfricaIdentityNumberView
       label="South African Identity Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

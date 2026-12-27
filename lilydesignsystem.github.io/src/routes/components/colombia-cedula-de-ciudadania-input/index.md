@@ -22,14 +22,14 @@ ColombiaCedulaDeCiudadaniaInput is a headless input for entering Colombia's Cedu
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cedula de Ciudadania Number"
   required
 >
   <ColombiaCedulaDeCiudadaniaInput
     label="Cedula de Ciudadania Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

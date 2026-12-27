@@ -34,14 +34,14 @@ Display RAG status in a project dashboard:
 
 Display dynamic status in a summary card:
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem>
     <dt>Health check</dt>
     <dd>
       <RedAmberGreenView
         label="Health check status"
-        value="{status}"
+        value={status}
       />
     </dd>
   </SummaryListItem>

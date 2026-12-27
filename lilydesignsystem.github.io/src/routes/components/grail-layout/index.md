@@ -20,10 +20,10 @@ Use GrailLayout as the outermost wrapper for pages that need a header, two sideb
 
 ## Usage
 
-```html
+```svelte
 <GrailLayout>
   <GrailLayoutTopHeader>
-    <header label="Clinical Portal" />
+    <Header label="Clinical Portal" />
   </GrailLayoutTopHeader>
   <GrailLayoutLeftAside>
     <TreeNav label="Sections">...</TreeNav>
@@ -34,12 +34,10 @@ Use GrailLayout as the outermost wrapper for pages that need a header, two sideb
   </GrailLayoutCenterMain>
   <GrailLayoutRightAside>
     <h2>Quick links</h2>
-    <ul>
-      <li><a href="/help">Help</a></li>
-    </ul>
+    <ul><li><a href="/help">Help</a></li></ul>
   </GrailLayoutRightAside>
   <GrailLayoutBottomFooter>
-    <footer />
+    <Footer />
   </GrailLayoutBottomFooter>
 </GrailLayout>
 ```

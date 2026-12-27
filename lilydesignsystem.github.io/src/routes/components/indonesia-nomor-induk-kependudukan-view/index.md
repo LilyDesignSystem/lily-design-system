@@ -19,12 +19,12 @@ IndonesiaNomorIndukKependudukanView is a headless read-only display of Indonesia
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Nomor Induk Kependudukan (NIK)">
     <IndonesiaNomorIndukKependudukanView
       label="Nomor Induk Kependudukan (NIK)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

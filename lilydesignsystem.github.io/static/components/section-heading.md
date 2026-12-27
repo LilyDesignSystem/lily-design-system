@@ -37,9 +37,9 @@ Basic section heading:
 
 With eyebrow and subtitle, h3 level:
 
-```html
+```svelte
 <SectionHeading
-  level="{3}"
+  level={3}
   eyebrow="Why Lily"
   heading="Designed for healthcare"
   subtitle="Patient-first, clinician-tested, accessible by default."

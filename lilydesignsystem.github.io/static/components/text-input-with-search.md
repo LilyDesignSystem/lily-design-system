@@ -32,36 +32,36 @@ This component is useful for search bars, filter inputs, lookup fields, and any 
 
 Patient lookup with custom labels:
 
-```html
+```svelte
 <TextInputWithSearch
   label="Patient lookup"
   inputLabel="Patient name"
   searchLabel="Find"
-  value="{query}"
-  onsearch="{handlePatientSearch}"
+  value={query}
+  onsearch={handlePatientSearch}
   placeholder="Enter patient name or ID"
 />
 ```
 
 Address lookup triggering an external API:
 
-```html
+```svelte
 <TextInputWithSearch
   label="Address search"
   inputLabel="Postcode or street"
   searchLabel="Look up"
-  value="{address}"
-  onsearch="{handleAddressLookup}"
+  value={address}
+  onsearch={handleAddressLookup}
   placeholder="e.g. SW1A 1AA"
 />
 ```
 
 Site-wide search bar with button:
 
-```html
+```svelte
 <TextInputWithSearch
   label="Site search"
-  onsearch="{handleSiteSearch}"
+  onsearch={handleSiteSearch}
   placeholder="Search..."
 />
 ```

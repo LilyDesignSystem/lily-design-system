@@ -24,30 +24,32 @@ This headless component uses a `<div>` element that wraps content and passes a v
 
 ## Usage
 
-```html
+```svelte
 <Visible
   once
-  threshold="{0.5}"
+  threshold={0.5}
 >
-  {(isVisible) => isVisible ?
-  <img
-    src="photo.jpg"
-    alt="Lazy loaded photo"
-  />
-  :
-  <div class="placeholder" />
-  }
+  {#snippet children(isVisible)}
+    {#if isVisible}
+      <img
+        src="photo.jpg"
+        alt="The clinic's new entrance on Mill Road"
+      />
+    {:else}
+      <div class="placeholder"></div>
+    {/if}
+  {/snippet}
 </Visible>
 ```
 
-```html
+```svelte
 <Visible threshold={0.1}>
-  {(isVisible) => (
+  {#snippet children(isVisible)}
     <section class={isVisible ? "animate-in" : "hidden"}>
       <h2>Welcome</h2>
       <p>This section animates when scrolled into view.</p>
     </section>
-  )}
+  {/snippet}
 </Visible>
 ```
 

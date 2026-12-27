@@ -19,12 +19,12 @@ SchweizAhvNummerView is a headless read-only display of Switzerland's AHV-Nummer
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="AHV-Nummer / Numéro AVS">
     <SchweizAhvNummerView
       label="AHV-Nummer / Numéro AVS"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

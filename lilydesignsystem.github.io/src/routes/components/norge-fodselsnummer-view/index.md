@@ -19,10 +19,10 @@ NorgeFodselsnummerView is a headless read-only display of Norway's Fødselsnumme
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Norwegian Birth Number">
-    <NorgeFodselsnummerView value="{value}" />
+    <NorgeFodselsnummerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

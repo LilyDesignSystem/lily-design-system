@@ -23,9 +23,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic tablet landscape mockup:
 
-```html
+```svelte
 <MockupTabletLandscape label="App in landscape mode">
-  <image
+  <Image
     src="app-landscape.png"
     alt="App screenshot in landscape"
   />
@@ -34,10 +34,10 @@ Basic tablet landscape mockup:
 
 Tablet mockup for a video player demo:
 
-```html
+```svelte
 <MockupTabletLandscape label="Video streaming app in landscape mode">
   <div class="video-player-demo">
-    <image
+    <Image
       src="video-player.png"
       alt="Video player showing nature documentary"
     />
@@ -54,16 +54,16 @@ Tablet mockup for a video player demo:
 
 Tablet mockup in a device comparison layout:
 
-```html
+```svelte
 <div class="device-showcase">
   <MockupPhonePortrait label="Mobile view of the calendar app">
-    <image
+    <Image
       src="calendar-phone.png"
       alt="Calendar app on phone"
     />
   </MockupPhonePortrait>
   <MockupTabletLandscape label="Tablet landscape view of the calendar app">
-    <image
+    <Image
       src="calendar-tablet.png"
       alt="Calendar app on tablet in landscape"
     />

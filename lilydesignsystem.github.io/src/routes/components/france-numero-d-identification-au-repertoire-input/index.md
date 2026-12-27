@@ -25,14 +25,14 @@ The NIR is a 15-digit number printed on the Carte Vitale. The display format is 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Numéro de Sécurité Sociale"
   required
 >
   <FranceNumeroDIdentificationAuRepertoireInput
     label="NIR"
-    value="{nir}"
+    value={nir}
     required
   />
   <Hint>Format: X XX XX XX XXX XXX XX (15 digits from your Carte Vitale)</Hint>

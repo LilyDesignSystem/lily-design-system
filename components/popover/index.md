@@ -29,7 +29,7 @@ Unlike tooltips, popovers can contain rich interactive content such as text, for
 
 A trigger that needs no script:
 
-```html
+```svelte
 <button
   type="button"
   aria-haspopup="dialog"
@@ -43,7 +43,7 @@ A trigger that needs no script:
 <Popover
   id="info"
   label="Additional information"
-  bind:open="{showInfo}"
+  bind:open={showInfo}
 >
   <p>Here is some contextual information.</p>
   <button
@@ -58,7 +58,7 @@ A trigger that needs no script:
 
 Popover with an inline edit form:
 
-```html
+```svelte
 <button
   type="button"
   command="toggle-popover"
@@ -69,14 +69,14 @@ Popover with an inline edit form:
 <Popover
   id="edit-name"
   label="Edit display name"
-  bind:open="{editOpen}"
+  bind:open={editOpen}
 >
-  <form onsubmit="{save}">
+  <form onsubmit={save}>
     <label for="display-name">Display name</label>
     <input
       type="text"
       id="display-name"
-      value="{name}"
+      value={name}
     />
     <button type="submit">Save</button>
   </form>

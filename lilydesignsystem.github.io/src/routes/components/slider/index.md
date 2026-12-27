@@ -26,37 +26,37 @@ This headless component wraps a native `<input type="range">` element with confi
 
 Volume control with step increments:
 
-```html
+```svelte
 <Slider
   label="Volume"
-  value="{volume}"
-  min="{0}"
-  max="{100}"
-  step="{5}"
+  value={volume}
+  min={0}
+  max={100}
+  step={5}
 />
 ```
 
 Brightness adjustment with displayed value:
 
-```html
+```svelte
 <Slider
   label="Brightness"
-  value="{brightness}"
-  min="{0}"
-  max="{100}"
+  value={brightness}
+  min={0}
+  max={100}
 />
 <p>Brightness: {brightness}%</p>
 ```
 
 Price range filter:
 
-```html
+```svelte
 <Slider
   label="Maximum price"
-  value="{maxPrice}"
-  min="{0}"
-  max="{500}"
-  step="{10}"
+  value={maxPrice}
+  min={0}
+  max={500}
+  step={10}
 />
 ```
 

@@ -26,30 +26,30 @@ Search inputs are commonly used for site-wide search bars, filtering lists, and 
 
 Site-wide search bar:
 
-```html
+```svelte
 <SearchInput
   label="Search the site"
-  value="{query}"
+  value={query}
   placeholder="Search..."
 />
 ```
 
 Filtering a product list:
 
-```html
+```svelte
 <SearchInput
   label="Filter products"
-  value="{productFilter}"
+  value={productFilter}
   required
 />
 ```
 
 Table search within an admin panel:
 
-```html
+```svelte
 <SearchInput
   label="Search patients"
-  value="{patientSearch}"
+  value={patientSearch}
   placeholder="Name or ID..."
 />
 ```

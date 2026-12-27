@@ -32,10 +32,10 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 
 Country selector with a flag icon before the select:
 
-```html
+```svelte
 <SelectWithExtras
   label="Country"
-  value="{country}"
+  value={country}
 >
   {#snippet before()}<span class="flag-icon">🏳</span>{/snippet}
   <option value="us">United States</option>
@@ -46,10 +46,10 @@ Country selector with a flag icon before the select:
 
 Currency selector with symbol after the select:
 
-```html
+```svelte
 <SelectWithExtras
   label="Currency"
-  value="{currency}"
+  value={currency}
 >
   <option value="GBP">British Pound</option>
   <option value="USD">US Dollar</option>
@@ -60,10 +60,10 @@ Currency selector with symbol after the select:
 
 Unit selector with a label before:
 
-```html
+```svelte
 <SelectWithExtras
   label="Measurement unit"
-  value="{unit}"
+  value={unit}
 >
   {#snippet before()}<span>Unit:</span>{/snippet}
   <option value="kg">Kilograms</option>

@@ -22,14 +22,14 @@ BangladeshNationalIdentityCardInput is a headless input for entering Bangladesh'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National ID (NID) number"
   required
 >
   <BangladeshNationalIdentityCardInput
     label="National ID (NID) number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

@@ -50,7 +50,7 @@ This headless component uses a `<div>` element with `role="group"` and an option
 </Scroller>
 ```
 
-```html
+```svelte
 <Scroller
   label="How a vaccine works"
   bind:index
@@ -58,8 +58,8 @@ This headless component uses a `<div>` element with `role="group"` and an option
 >
   <div slot="background">
     <Animation
-      frame="{index}"
-      progress="{progress}"
+      frame={index}
+      {progress}
     />
   </div>
   <div class="step">

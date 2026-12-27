@@ -34,29 +34,29 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 
 Price filter:
 
-```html
+```razor
 <RangeFieldset
-  legend="Price"
-  minimumLabel="Lowest price"
-  maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
-  minimumName="price-min"
-  maximumName="price-max"
+  Legend="Price"
+  MinimumLabel="Lowest price"
+  MaximumLabel="Highest price"
+  @bind-Minimum="minPrice"
+  @bind-Maximum="maxPrice"
+  MinimumName="price-min"
+  MaximumName="price-max"
 />
 ```
 
 Age range in a search form:
 
-```html
+```razor
 <RangeFieldset
-  legend="Age"
-  minimumLabel="Youngest age"
-  maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
+  Legend="Age"
+  MinimumLabel="Youngest age"
+  MaximumLabel="Oldest age"
+  Min="0"
+  Max="120"
+  @bind-Minimum="youngest"
+  @bind-Maximum="oldest"
 />
 ```
 

@@ -20,9 +20,9 @@ This headless component uses an `<article>` element for self-contained organizat
 
 ## Usage
 
-```html
+```svelte
 <Organization label="St James's Hospital, Cardiology Department">
-  <image
+  <Image
     src="/logos/stjames.png"
     label="St James's Hospital logo"
   />

@@ -19,12 +19,12 @@ HongKongIdentityCardView is a headless read-only display of Hong Kong's Identity
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Hong Kong Identity Card Number">
     <HongKongIdentityCardView
       label="Hong Kong Identity Card Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

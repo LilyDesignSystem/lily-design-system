@@ -29,29 +29,29 @@ Switch inputs are commonly used for settings, preferences, and feature toggles w
 
 Notification toggle in a settings panel:
 
-```html
+```svelte
 <SwitchButton
   label="Enable notifications"
-  checked="{notificationsEnabled}"
+  checked={notificationsEnabled}
 />
 ```
 
 Dark mode toggle with disabled state when locked by admin:
 
-```html
+```svelte
 <SwitchButton
   label="Dark mode"
-  checked="{darkMode}"
-  disabled="{locked}"
+  checked={darkMode}
+  disabled={locked}
 />
 ```
 
 Feature flag toggle in a dashboard:
 
-```html
+```svelte
 <SwitchButton
   label="Enable beta features"
-  checked="{betaEnabled}"
+  checked={betaEnabled}
 />
 ```
 

@@ -28,10 +28,10 @@ GrailLayoutTopHeader is a headless container for the top header section of a Gra
 
 ## Usage
 
-```html
+```svelte
 <GrailLayout>
   <GrailLayoutTopHeader>
-    <header label="Clinical Portal" />
+    <Header label="Clinical Portal" />
   </GrailLayoutTopHeader>
   <GrailLayoutLeftAside>...</GrailLayoutLeftAside>
   <GrailLayoutCenterMain>...</GrailLayoutCenterMain>

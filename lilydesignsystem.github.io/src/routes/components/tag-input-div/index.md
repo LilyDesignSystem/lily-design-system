@@ -34,40 +34,40 @@ This component is commonly used alongside TagGroup to build tag management inter
 
 Basic tag input, with the tags in its default slot:
 
-```html
+```svelte
 <TagInputDiv
   label="Add tag"
-  bind:value="{tagText}"
-  onadd="{(tag)"
-  =""
+  bind:value={tagText}
+  onadd={(tag) => {
+    tags = [...tags, tag];
+  }}
 >
-  { tags = [...tags, tag]; }} > {#each tags as tag}
-  <Tag>{tag}</Tag>
+  {#each tags as tag (tag)}
+    <Tag>{tag}</Tag>
   {/each}
 </TagInputDiv>
 ```
 
 Removable tags on a profile. The remove button and its accessible name are the consumer's:
 
-```html
+```svelte
 <Field label="Skills">
   <TagInputDiv
     label="Add a skill"
-    bind:value="{newSkill}"
-    onadd="{(skill)"
-    =""
+    bind:value={newSkill}
+    onadd={(skill) => {
+      skills = [...skills, skill];
+    }}
+    placeholder="Type a skill and press Enter"
   >
-    { skills = [...skills, skill]; }} placeholder="Type a skill and press Enter" > {#each skills as
-    skill}
-    <Tag
-      >{skill}
-      <button
-        onclick="{()"
-        =""
+    {#each skills as skill (skill)}
+      <Tag
+        >{skill}
+        <button
+          onclick={() => removeSkill(skill)}
+          aria-label={`Remove ${skill}`}>x</button
+        ></Tag
       >
-        removeSkill(skill)} aria-label="Remove {skill}">x
-      </button></Tag
-    >
     {/each}
   </TagInputDiv>
 </Field>

@@ -17,10 +17,6 @@ description: an ordered list of check list item components
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;CheckList label="Onboarding tasks"&gt;
-  &lt;CheckListItem checked="{accountCreated}"&gt;Create account&lt;/CheckListItem&gt;
-  &lt;CheckListItem checked="{profileSetUp}"&gt;Set up profile&lt;/CheckListItem&gt;
-  &lt;CheckListItem&gt;Invite team members&lt;/CheckListItem&gt;
-&lt;/CheckList&gt;
+<pre tabindex="0"><code>{% raw %}&lt;ol class="check-list"&gt;&lt;li class="check-list-item"&gt;&lt;label&gt;&lt;input type="checkbox" /&gt; Task 1&lt;/label&gt;&lt;/li&gt;&lt;li class="check-list-item"&gt;&lt;label&gt;&lt;input type="checkbox" checked /&gt; Task 2&lt;/label&gt;&lt;/li&gt;&lt;/ol&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

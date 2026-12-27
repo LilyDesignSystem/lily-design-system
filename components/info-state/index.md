@@ -34,31 +34,29 @@ success acknowledgment.
 
 Empty state with action:
 
-```html
+```svelte
 <InfoState
   level="empty"
   title="No results found"
   description="Try adjusting your filters."
 >
   <svg slot="illustration">...</svg>
-  <button slot="action">Clear filters</button>
+  <Button slot="action">Clear filters</Button>
 </InfoState>
 ```
 
 Error state:
 
-```html
+```svelte
 <InfoState
   level="error"
   title="Could not load orders"
   description="Please try again or contact support."
 >
-  <button
+  <Button
     slot="action"
-    onclick="{retry}"
+    onclick={retry}>Retry</Button
   >
-    Retry
-  </button>
 </InfoState>
 ```
 

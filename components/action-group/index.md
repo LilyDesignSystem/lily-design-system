@@ -31,17 +31,19 @@ overflow items move into a menu behind a single trigger.
 
 ## Usage
 
-```html
+```svelte
 <ActionGroup
   label="Text formatting"
-  overflowOpen={open}
+  bind:overflowOpen={open}
   overflowLabel="More actions"
   onOverflowToggle={handleToggle}
-  overflow={<Menu>...</Menu>}
 >
   <Button label="Bold">B</Button>
   <Button label="Italic">I</Button>
   <Button label="Underline">U</Button>
+  {#snippet overflow()}
+    <Menu label="More actions"><MenuItem>Strikethrough</MenuItem></Menu>
+  {/snippet}
 </ActionGroup>
 ```
 
@@ -76,11 +78,14 @@ overflow items move into a menu behind a single trigger.
 Action groups commonly contain `Button`, `ToggleButton`, or `ActionBarButton`
 children, and pair with a `Menu` for overflow content.
 
-```html
-<ActionGroup label="Alignment" overflow={<Menu>...</Menu>}>
+```svelte
+<ActionGroup label="Alignment">
   <ToggleButton label="Left">L</ToggleButton>
   <ToggleButton label="Center">C</ToggleButton>
   <ToggleButton label="Right">R</ToggleButton>
+  {#snippet overflow()}
+    <Menu label="More alignments"><MenuItem>Justify</MenuItem></Menu>
+  {/snippet}
 </ActionGroup>
 ```
 

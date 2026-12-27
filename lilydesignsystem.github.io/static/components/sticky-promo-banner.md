@@ -37,11 +37,11 @@ launches.
 
 Bottom banner with dismiss handler:
 
-```html
+```svelte
 <StickyPromoBanner
   label="Beta program promotion"
   dismissLabel="Dismiss banner"
-  ondismiss="{handleDismiss}"
+  ondismiss={handleDismiss}
 >
   <p>Try our new beta features. <a href="/beta">Learn more</a>.</p>
 </StickyPromoBanner>
@@ -49,16 +49,14 @@ Bottom banner with dismiss handler:
 
 Top banner, hidden until `open` becomes `true`:
 
-```html
+```svelte
 <StickyPromoBanner
   label="Maintenance window"
   position="top"
-  open="{isOpen}"
+  open={isOpen}
   dismissLabel="Dismiss"
-  ondismiss="{()"
-  =""
+  ondismiss={() => setIsOpen(false)}
 >
-  setIsOpen(false)} >
   <p>Scheduled maintenance Saturday 22:00–23:00 UTC.</p>
 </StickyPromoBanner>
 ```

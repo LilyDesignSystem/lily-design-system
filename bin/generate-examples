@@ -118,6 +118,15 @@ const fitsApp = {
   html: ["html", "text"],
 };
 
+// The catalog's usage for an app, or null. An example without a brace (`<Button type="submit">Save</Button>`) reads the same in
+// every framework that names its components so, though its fence says svelte (tasks.md P92-T5b); HTML, Nunjucks and Angular do not.
+const NAMES_COMPONENTS = new Set(["react", "solid", "vue", "blazor"]);
+function catalogUsage(app, c) {
+  const u = usageFrom(catalogDoc(c));
+  if (!u || fitsApp[app].includes(u.lang)) return u;
+  return u.lang === "svelte" && !u.code.includes("{") && NAMES_COMPONENTS.has(app) ? { lang: "html", code: u.code } : null;
+}
+
 // A usage block that is only a placeholder (`<Kbd>...</Kbd>`, `<X />`) teaches nothing.
 const trivial = (u) => !u || (u.code.trim().length < 70 && /(\u2026|\.\.\.|\/>\s*$)/.test(u.code));
 
@@ -155,9 +164,9 @@ function exampleFor(app, c) {
   // A library's own doc can hold another framework's code (the Vue docs have Svelte, tasks.md P65-T27): never show it.
   if (usage && !fitsApp[app].includes(usage.lang)) usage = null;
   if (app === "solid") usage = solidUsage(usage);
-  const cat = usageFrom(catalogDoc(c));
-  if (trivial(usage) && cat && !trivial(cat) && fitsApp[app].includes(cat.lang)) usage = cat;
-  if (!usage && cat && fitsApp[app].includes(cat.lang)) usage = cat;
+  const cat = catalogUsage(app, c);
+  if (trivial(usage) && cat && !trivial(cat)) usage = cat;
+  if (!usage && cat) usage = cat;
   if (app === "solid") usage = solidUsage(usage);
   // Still a placeholder (or nothing)? The demo's own HTML markup is real usage.
   if (trivial(usage) && demos[c.slug]) usage = { lang: "html", code: demos[c.slug].replace(/\s+$/, "") + "\n" };

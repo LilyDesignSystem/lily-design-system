@@ -19,10 +19,10 @@ LatvijaPersonasKodsView is a headless read-only display of Latvia's Personas kod
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Code">
-    <LatvijaPersonasKodsView value="{value}" />
+    <LatvijaPersonasKodsView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

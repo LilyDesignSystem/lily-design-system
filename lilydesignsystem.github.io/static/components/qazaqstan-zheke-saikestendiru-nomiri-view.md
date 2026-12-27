@@ -19,12 +19,12 @@ QazaqstanZhekeSaikestendiruNomiriView is a headless read-only display of Kazakhs
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Individual Identification Number (IIN)">
     <QazaqstanZhekeSaikestendiruNomiriView
       label="Individual Identification Number (IIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

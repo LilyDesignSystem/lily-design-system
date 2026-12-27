@@ -17,10 +17,10 @@ Use ToggleButton for a pressed or unpressed action, such as Bold in a text toolb
 
 ## Syntax
 
-```html
+```svelte
 <ToggleButton
   label="..."
-  pressed="{pressed}"
+  {pressed}
 />
 ```
 
@@ -28,29 +28,29 @@ Use ToggleButton for a pressed or unpressed action, such as Bold in a text toolb
 
 Bold formatting toggle in a text editor toolbar:
 
-```html
+```svelte
 <ToggleButton
   label="Bold"
-  pressed="{isBold}"
+  pressed={isBold}
 />
 ```
 
 Mute control in a media player:
 
-```html
+```svelte
 <ToggleButton
   label="Mute audio"
-  pressed="{muted}"
-  disabled="{locked}"
+  pressed={muted}
+  disabled={locked}
 />
 ```
 
 Favourite toggle on a content card:
 
-```html
+```svelte
 <ToggleButton
   label="Favourite"
-  pressed="{isFavourited}"
+  pressed={isFavourited}
 />
 ```
 
@@ -67,10 +67,10 @@ Favourite toggle on a content card:
 
 Feature flag control:
 
-```html
+```svelte
 <ToggleButton
   label="Enable beta features"
-  pressed="{betaFeatures}"
+  pressed={betaFeatures}
 />
 ```
 

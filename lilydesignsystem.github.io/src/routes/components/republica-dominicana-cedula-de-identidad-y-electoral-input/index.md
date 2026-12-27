@@ -22,14 +22,14 @@ RepublicaDominicanaCedulaDeIdentidadYElectoralInput is a headless input for ente
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cédula de Identidad y Electoral"
   required
 >
   <RepublicaDominicanaCedulaDeIdentidadYElectoralInput
     label="Cédula de Identidad y Electoral"
-    value="{value}"
+    {value}
     required
   />
   <Hint

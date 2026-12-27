@@ -34,10 +34,10 @@ once a user understands the icon.
 
 Close button with required label:
 
-```html
+```svelte
 <IconButton
   label="Close"
-  onclick="{handleDismiss}"
+  onclick={handleDismiss}
 >
   <svg>...</svg>
 </IconButton>
@@ -45,11 +45,11 @@ Close button with required label:
 
 Toggle favorite:
 
-```html
+```svelte
 <IconButton
   label="Favorite"
-  pressed="{isFavorited}"
-  onclick="{toggleFavorite}"
+  pressed={isFavorited}
+  onclick={toggleFavorite}
 >
   ★
 </IconButton>

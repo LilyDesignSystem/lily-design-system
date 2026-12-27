@@ -11,13 +11,6 @@ description: an input for selecting a measurement unit
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;NumberInput
-  label="Weight"
-  value="{weightValue}"
-/&gt;
-&lt;MeasurementUnitInput
-  label="Weight unit"
-  value="{weightUnit}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;select class="measurement-unit-input" aria-label="Unit"&gt;&lt;option&gt;cm&lt;/option&gt;&lt;option&gt;m&lt;/option&gt;&lt;option&gt;km&lt;/option&gt;&lt;/select&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

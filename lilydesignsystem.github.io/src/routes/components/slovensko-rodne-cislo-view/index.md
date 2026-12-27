@@ -19,10 +19,10 @@ SlovenskoRodneCisloView is a headless read-only display of Slovakia's Rodné č�
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Slovak Personal Number">
-    <SlovenskoRodneCisloView value="{value}" />
+    <SlovenskoRodneCisloView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

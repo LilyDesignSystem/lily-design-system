@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"ellada-dematerialised-securities-system-view\">ElladaDematerialisedSecuritiesSystemView</span>";
   const svelteSource: string = "// In your Svelte component:\nimport ElladaDematerialisedSecuritiesSystemView from \"lily-design-system-svelte-headless/components/ElladaDematerialisedSecuritiesSystemView/ElladaDematerialisedSecuritiesSystemView.svelte\";\n\n<ElladaDematerialisedSecuritiesSystemView label=\"Label\" value=\"Sample value\" />\n";
-  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"Dematerialised Securities System\">\n    <ElladaDematerialisedSecuritiesSystemView value=\"{value}\" />\n  </SummaryListItem>\n</SummaryList>\n";
+  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"Dematerialised Securities System\">\n    <ElladaDematerialisedSecuritiesSystemView {value} />\n  </SummaryListItem>\n</SummaryList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

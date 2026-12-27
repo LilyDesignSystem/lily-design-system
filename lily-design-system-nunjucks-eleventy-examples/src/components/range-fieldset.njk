@@ -18,14 +18,15 @@ description: a fieldset of two range inputs for a minimum and a maximum that can
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;RangeFieldset
-  legend="Price"
-  minimumLabel="Lowest price"
-  maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
-  minimumName="price-min"
-  maximumName="price-max"
-/&gt;
+<pre tabindex="0"><code>{% raw %}{% from "components/range-fieldset/macro.njk" import rangeFieldset %}
+{{ rangeFieldset({
+  legend: "Price",
+  minimumLabel: "Lowest price",
+  maximumLabel: "Highest price",
+  minimum: 20,
+  maximum: 80,
+  minimumName: "price-min",
+  maximumName: "price-max"
+}) }}
 {% endraw %}</code></pre>
 {# END generated: examples #}

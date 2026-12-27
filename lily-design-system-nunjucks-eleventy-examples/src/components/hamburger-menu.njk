@@ -15,15 +15,6 @@ description: a toggle button that opens a mobile navigation menu
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;HamburgerMenu
-  label="Main menu"
-  open="{menuOpen}"
-&gt;
-  &lt;ul&gt;
-    &lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;
-    &lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-  &lt;/ul&gt;
-&lt;/HamburgerMenu&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="hamburger-menu"&gt;&lt;button class="hamburger-menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hamburger-menu-nav-demo"&gt;☰&lt;/button&gt;&lt;nav class="hamburger-menu-nav" id="hamburger-menu-nav-demo" aria-label="Menu" hidden&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/nav&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

@@ -33,7 +33,7 @@ The component renders a `<p>` element with `role="alert"`, making it an assertiv
 </Field>
 ```
 
-```html
+```svelte
 <Field
   label="Email address"
   error="true"
@@ -42,7 +42,7 @@ The component renders a `<p>` element with `role="alert"`, making it an assertiv
   <EmailInput
     label="Email address"
     aria-invalid="true"
-    value="{email}"
+    value={email}
   />
 </Field>
 ```

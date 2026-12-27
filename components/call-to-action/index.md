@@ -34,8 +34,8 @@ Navigation CTA linking to a sign-up page:
 
 Action CTA triggering a workflow:
 
-```html
-<CallToAction onclick="{handleAction}">Get Started</CallToAction>
+```svelte
+<CallToAction onclick={handleAction}>Get Started</CallToAction>
 ```
 
 Hero section with a primary CTA:

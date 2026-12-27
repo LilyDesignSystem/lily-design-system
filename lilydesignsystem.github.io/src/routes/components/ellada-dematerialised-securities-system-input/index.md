@@ -22,14 +22,14 @@ ElladaDematerialisedSecuritiesSystemInput is a headless input for entering Greec
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Dematerialised Securities System"
   required
 >
   <ElladaDematerialisedSecuritiesSystemInput
     label="Dematerialised Securities System"
-    value="{value}"
+    {value}
     required
   />
   <Hint

@@ -27,20 +27,20 @@ This component is useful for date-related forms where the user needs to select a
 
 Credit card expiry month:
 
-```html
+```svelte
 <MonthInput
   label="Card expiry"
-  value="{expiryMonth}"
+  value={expiryMonth}
   required
 />
 ```
 
 Reporting period selection with constraints:
 
-```html
+```svelte
 <MonthInput
   label="Report month"
-  value="{reportMonth}"
+  value={reportMonth}
   min="2025-01"
   max="2026-12"
 />
@@ -48,10 +48,10 @@ Reporting period selection with constraints:
 
 Billing cycle start:
 
-```html
+```svelte
 <MonthInput
   label="Billing start month"
-  value="{billingMonth}"
+  value={billingMonth}
 />
 ```
 

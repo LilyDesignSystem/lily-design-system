@@ -4928,9 +4928,13 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       pressed button shown by colour alone, under 3:1 in 15 of 74: all 74 now draw the bar a joined set has
       (`pressed-button-themed.browser.ts`, three browsers). The `segment-group` and `split-button` pages no longer tell the reader
       to write the keyboard and closing behaviour the components have.
-- [ ] **P92-T5b Garbled usage examples.** The Prettier reformat of 2026-10-28 (`5668261515`) broke the examples with `{...}`
-      attributes in 33 components' `index.md` (`checked="{mode" ="" ="" ="grid" }`), and so the site's pages. Restore them from
-      before that commit, in a fence Prettier leaves alone or formats correctly, with a check that fails on a garbled one.
+- [x] **P92-T5b Garbled usage examples.** Done 2026-12-26. The Prettier reformat of 2026-10-28 (`5668261515`) read Svelte in
+      `html` fences as broken HTML: about 540 examples in 386 components' `index.md` had quoted or split expressions
+      (`checked="{mode" ="" ="" ="grid" }`), and `<Dialog>` had become `<dialog>`. Each is restored from before that commit, with
+      later edits merged in, and marked `svelte`, which Prettier formats correctly. The example apps had shown them: the Angular app
+      on 344 component pages, Vue on 223, Solid on 221 and React on 202; an app now shows its own markup instead. The five
+      `RangeFieldset` package docs that held Svelte have their framework's syntax. `bin/check-doc-examples` (in `bin/test`) fails
+      on an `html` fence that is not HTML.
 
 Declined, with the reasons in the lessons page: an M3E reference theme, shape assets and morphing, press-to-widen as
 behaviour, hide-on-scroll as a component feature.

@@ -6,17 +6,17 @@ A headless paired start/end date range control. It renders a `<fieldset aria-lab
 
 DateRange renders:
 
-```html
-<fieldset aria-label="{label}">
+```text
+<fieldset aria-label={label}>
   <input
     type="date"
-    aria-label="{startLabel}"
-    bind:value="{start}"
+    aria-label={startLabel}
+    bind:value={start}
   />
   <input
     type="date"
-    aria-label="{endLabel}"
-    bind:value="{end}"
+    aria-label={endLabel}
+    bind:value={end}
   />
 </fieldset>
 ```

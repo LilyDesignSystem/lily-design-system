@@ -22,9 +22,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic window mockup with a screenshot:
 
-```html
+```svelte
 <MockupWindow label="Application settings panel">
-  <image
+  <Image
     src="settings.png"
     alt="Settings panel screenshot"
   />
@@ -41,16 +41,16 @@ Window mockup for a text editor preview:
 
 Window mockup in a feature comparison:
 
-```html
+```svelte
 <div class="feature-grid">
   <MockupWindow label="File manager showing grid view">
-    <image
+    <Image
       src="file-manager-grid.png"
       alt="File manager in grid view"
     />
   </MockupWindow>
   <MockupWindow label="File manager showing list view">
-    <image
+    <Image
       src="file-manager-list.png"
       alt="File manager in list view"
     />

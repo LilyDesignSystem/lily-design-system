@@ -28,16 +28,11 @@ The `side` prop indicates which edge the drawer enters from via a `data-side` at
 
 Mobile navigation drawer sliding in from the left:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  (navOpen = true)}>Menu
-</button>
+```svelte
+<button onclick={() => (navOpen = true)}>Menu</button>
 <Drawer
   label="Main navigation"
-  open="{navOpen}"
+  open={navOpen}
   side="left"
 >
   <nav>
@@ -47,21 +42,16 @@ Mobile navigation drawer sliding in from the left:
       <li><a href="/contact">Contact</a></li>
     </ul>
   </nav>
-  <button
-    onclick="{()"
-    =""
-  >
-    (navOpen = false)}>Close
-  </button>
+  <button onclick={() => (navOpen = false)}>Close</button>
 </Drawer>
 ```
 
 Filter panel sliding in from the right:
 
-```html
+```svelte
 <Drawer
   label="Search filters"
-  open="{showFilters}"
+  open={showFilters}
   side="right"
 >
   <form>

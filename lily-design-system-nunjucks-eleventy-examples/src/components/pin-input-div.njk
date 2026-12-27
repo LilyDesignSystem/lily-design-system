@@ -14,10 +14,6 @@ description: a series of single-digit inputs for entering a PIN or OTP code
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;PinInputDiv
-  label="Enter PIN"
-  value="{pin}"
-/&gt;
-&lt;p&gt;Entered PIN: {pin}&lt;/p&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="pin-input-div" role="group" aria-label="PIN code"&gt;&lt;input type="text" maxlength="1" size="1" aria-label="Digit 1" /&gt; &lt;input type="text" maxlength="1" size="1" aria-label="Digit 2" /&gt; &lt;input type="text" maxlength="1" size="1" aria-label="Digit 3" /&gt; &lt;input type="text" maxlength="1" size="1" aria-label="Digit 4" /&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

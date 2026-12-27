@@ -24,31 +24,31 @@ This component is useful whenever a form needs to carry data that the user shoul
 
 CSRF token included in a form:
 
-```html
-<form
+```svelte
+<Form
   label="Update settings"
-  onsubmit="{save}"
+  onsubmit={save}
 >
   <HiddenInput
     name="_csrf"
-    value="{csrfToken}"
+    value={csrfToken}
   />
   <Field label="Display name">
     <TextInput
       label="Display name"
-      value="{displayName}"
+      value={displayName}
     />
   </Field>
   <SubmitInput value="Save" />
-</form>
+</Form>
 ```
 
 Record ID for an update operation:
 
-```html
+```svelte
 <HiddenInput
   name="recordId"
-  value="{patient.id}"
+  value={patient.id}
 />
 ```
 

@@ -22,14 +22,14 @@ ArgentinaCodigoUnicoDeIdentificacionLaboralInput is a headless input for enterin
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Código Único de Identificación Laboral (CUIL)"
   required
 >
   <ArgentinaCodigoUnicoDeIdentificacionLaboralInput
     label="Código Único de Identificación Laboral (CUIL)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

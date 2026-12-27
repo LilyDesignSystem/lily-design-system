@@ -19,12 +19,12 @@ UruguayCedulaDeIdentidadView is a headless read-only display of Uruguay's Cedula
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cedula de Identidad Number">
     <UruguayCedulaDeIdentidadView
       label="Cedula de Identidad Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

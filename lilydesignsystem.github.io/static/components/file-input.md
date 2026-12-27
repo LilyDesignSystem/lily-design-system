@@ -28,11 +28,11 @@ This component is useful in upload forms, profile editors, document management i
 
 Document attachment allowing multiple files:
 
-```html
+```svelte
 <FileInput
   label="Attach supporting documents"
   accept=".pdf,.doc,.docx"
-  multiple="{true}"
+  multiple={true}
   required
 />
 ```

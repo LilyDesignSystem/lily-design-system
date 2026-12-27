@@ -22,14 +22,14 @@ OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiInput is a headless input
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal identification number (JShShIR / PINFL)"
   required
 >
   <OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiInput
     label="Personal identification number (JShShIR / PINFL)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

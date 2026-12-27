@@ -22,14 +22,14 @@ BulgariaEdinenGrazhdanskiNomerInput is a headless input for entering Bulgaria's 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Uniform Civil Number"
   required
 >
   <BulgariaEdinenGrazhdanskiNomerInput
     label="Uniform Civil Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

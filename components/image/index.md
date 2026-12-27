@@ -22,28 +22,27 @@ The component renders a plain `<img>` element; a caption belongs to the `figure`
 
 ## Usage
 
-```html
-<image
+```svelte
+<Image
   src="/images/stretch-marks.jpg"
   alt="Close-up of a person's skin showing pink and silver stretch marks across the abdomen"
 />
 ```
 
-```html
-<figure>
-  <image
+```svelte
+<Figure>
+  <Image
     src="/images/chickenpox-rash.jpg"
     alt="Small red spots on a child's chest and arms, typical of chickenpox"
   />
-  <caption>
-    Chickenpox starts with small, itchy spots. They can appear anywhere on the body.
-  </caption>
-</figure>
+  <Caption>Chickenpox starts with small, itchy spots. They can appear anywhere on the body.</Caption
+  >
+</Figure>
 ```
 
-```html
+```svelte
 <!-- Lazy-loaded image below the fold -->
-<image
+<Image
   src="/images/physiotherapy-exercise.jpg"
   alt="A person performing a seated hamstring stretch with one leg extended"
   loading="lazy"
