@@ -5780,6 +5780,18 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Nunjucks headless were outside their vitest `include`, so they had never run there. All passed once included.
       `bin/check-tests-run` (in `bin/test`) fails for a file no `include` matches.
 
+- [x] **P99-T19 (P1) A translated docs-site page downloads every translation.** (done 2026-12-27)
+      `page-content.ts` globbed all page bodies eagerly: `/ta-001/roadmap/` fetched one 12.7 MB script (2.9 MB gzipped) and
+      scored 90. Each route now imports its own file, one chunk per language: 441 KiB, 99. In the same pass the preload
+      list in the app entry names stylesheets only, which took every page's entry script from 118 KB to 66 KB gzipped; a
+      framework component page's image has `fetchpriority="high"`; and the Lighthouse baselines are CI's own scores, with
+      two more pages. Verify: `bin/check-lighthouse`, `tests/translated-page-weight.spec.ts`.
+
+- [ ] **P99-T20 (P3) Load only the current language's header and footer strings on the docs site.**
+      `src/lib/i18n.ts` holds every language and every page downloads it (41 KB gzipped, more than the theme). The locale
+      names behind the language picker are another 23 KB. A framework component page scores 93 against 96 to 100 elsewhere.
+      Verify: a page fetches no other language's strings, and the Lighthouse baselines are not lower.
+
 ## Phase 100 — Lessons from EliteGrid (2026-12-26)
 
 From [spec/lessons/elitegrid.dev](spec/lessons/elitegrid.dev/index.md), in priority order. All built 2026-12-26, not yet

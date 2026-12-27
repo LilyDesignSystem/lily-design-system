@@ -1,30 +1,42 @@
 {
   "/en-us/": {
-    "performance": 84,
+    "performance": 98,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
   "/fr-fr/": {
-    "performance": 85,
+    "performance": 100,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
   "/components/": {
-    "performance": 83,
+    "performance": 96,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
   "/components/button/": {
-    "performance": 85,
+    "performance": 100,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
   },
   "/tutorials/": {
-    "performance": 84,
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "/react/components/button/": {
+    "performance": 93,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "/ta-001/roadmap/": {
+    "performance": 99,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100

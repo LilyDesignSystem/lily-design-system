@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/tutorials-theming/lt.html?raw';
 </script>
 
-<LocalizedPage slug="tutorials-theming" locale="lt-001" />
+<LocalizedPage {source} locale="lt-001" />

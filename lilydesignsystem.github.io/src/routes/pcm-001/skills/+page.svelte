@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/skills/pcm.html?raw';
 </script>
 
-<LocalizedPage slug="skills" locale="pcm-001" />
+<LocalizedPage {source} locale="pcm-001" />

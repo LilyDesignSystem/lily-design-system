@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/accessibility/kw.html?raw';
 </script>
 
-<LocalizedPage slug="accessibility" locale="kw-gb" />
+<LocalizedPage {source} locale="kw-gb" />

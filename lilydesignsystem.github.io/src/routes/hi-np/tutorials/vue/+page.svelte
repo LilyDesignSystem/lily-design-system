@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/tutorials-vue/hi.html?raw';
 </script>
 
-<LocalizedPage slug="tutorials-vue" locale="hi-np" />
+<LocalizedPage {source} locale="hi-np" />

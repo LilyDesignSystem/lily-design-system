@@ -16,8 +16,17 @@ test("text is gzipped for a client that accepts it, and images are not", (t) => 
     mkdirSync(join(root, "bin"));
     copyFileSync(new URL("check-lighthouse", import.meta.url), join(root, "bin/check-lighthouse"));
     const build = "lilydesignsystem.github.io/build";
-    for (const page of ["", "en-us/", "fr-fr/", "components/", "components/button/", "tutorials/"])
-        write(`${build}/${page}index.html`, "<p>hello</p>".repeat(100));
+    const pages = [
+        "/en-us/",
+        "/fr-fr/",
+        "/components/",
+        "/components/button/",
+        "/tutorials/",
+        "/react/components/button/",
+        "/ta-001/roadmap/",
+    ];
+    for (const page of ["/", ...pages])
+        write(`${build}${page}index.html`, "<p>hello</p>".repeat(100));
     write(`${build}/image.png`, "not text");
     write(
         "lighthouse",
@@ -47,13 +56,7 @@ const get = (path, accept) =>
     );
     write(
         "lilydesignsystem.github.io/lighthouse-baseline.json",
-        JSON.stringify(
-            Object.fromEntries(
-                ["/en-us/", "/fr-fr/", "/components/", "/components/button/", "/tutorials/"].map(
-                    (page) => [page, { performance: 100 }],
-                ),
-            ),
-        ),
+        JSON.stringify(Object.fromEntries(pages.map((page) => [page, { performance: 100 }]))),
     );
     const result = spawnSync(process.execPath, ["bin/check-lighthouse"], {
         cwd: root,
@@ -62,5 +65,5 @@ const get = (path, accept) =>
         timeout: 60_000,
     });
     assert.equal(result.status, 0, result.stdout + result.stderr);
-    assert.match(result.stdout, /5 pages: OK/);
+    assert.match(result.stdout, /7 pages: OK/);
 });

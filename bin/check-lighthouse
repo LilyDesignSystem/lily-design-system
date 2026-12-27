@@ -26,7 +26,16 @@ const site = path.join(top, "lilydesignsystem.github.io");
 const BUILD = path.join(site, "build");
 const BASELINE = path.join(site, "lighthouse-baseline.json");
 const VERSION = "13.6.0";
-const PAGES = ["/en-us/", "/fr-fr/", "/components/", "/components/button/", "/tutorials/"];
+const PAGES = [
+    "/en-us/",
+    "/fr-fr/",
+    "/components/",
+    "/components/button/",
+    "/tutorials/",
+    // A component page with a large image, and a translated page with a long body (tasks.md P99-T19).
+    "/react/components/button/",
+    "/ta-001/roadmap/",
+];
 const PERF_SLACK = 10;
 const update = process.argv.includes("--update");
 

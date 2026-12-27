@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/compare/cs.html?raw';
 </script>
 
-<LocalizedPage slug="compare" locale="cs-001" />
+<LocalizedPage {source} locale="cs-001" />

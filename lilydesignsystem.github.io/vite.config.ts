@@ -15,6 +15,25 @@ const site = adapter({
 });
 
 export default defineConfig({
+  build: {
+    modulePreload: { resolveDependencies: (_file: string, deps: string[]) => deps.filter((dep) => dep.endsWith('.css')) },
+    rolldownOptions: {
+      output: {
+        // One chunk per language for the translated page bodies (tasks.md P99-T19). A chunk per page adds a file
+        // name to the preload list in the app entry, which every page on the site downloads.
+        codeSplitting: {
+          groups: [
+            {
+              name: (id: string) => {
+                const language = /\/src\/lib\/pages\/[^/]+\/([a-z]+)\.html\?raw$/.exec(id)?.[1];
+                return language ? `pages-${language}` : null;
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
   plugins: [
     sveltekit({
       preprocess: vitePreprocess(),

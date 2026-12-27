@@ -1,10 +1,11 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/roadmap/fr.html?raw';
 
   let { data } = $props();
 </script>
 
-<LocalizedPage slug="roadmap" locale="fr-ca" />
+<LocalizedPage {source} locale="fr-ca" />
 
 <section class="prose doc-render">
   {@html data.html}

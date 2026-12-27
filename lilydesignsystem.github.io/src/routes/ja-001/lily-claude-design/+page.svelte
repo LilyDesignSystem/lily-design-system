@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/lily-claude-design/ja.html?raw';
 </script>
 
-<LocalizedPage slug="lily-claude-design" locale="ja-001" />
+<LocalizedPage {source} locale="ja-001" />

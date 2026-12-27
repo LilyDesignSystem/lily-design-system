@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/lily-figma/sl.html?raw';
 </script>
 
-<LocalizedPage slug="lily-figma" locale="sl-si" />
+<LocalizedPage {source} locale="sl-si" />

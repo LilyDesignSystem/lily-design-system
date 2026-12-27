@@ -1,10 +1,11 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/news/zh.html?raw';
 
   let { data } = $props();
 </script>
 
-<LocalizedPage slug="news" locale="zh-cn" />
+<LocalizedPage {source} locale="zh-cn" />
 
 <section class="prose doc-render">
   {@html data.html}

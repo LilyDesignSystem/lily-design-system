@@ -39,6 +39,7 @@
         alt=""
         width="600"
         height="400"
+        fetchpriority="high"
     />
 
     <h2>Install</h2>

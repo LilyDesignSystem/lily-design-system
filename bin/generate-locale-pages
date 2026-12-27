@@ -5,7 +5,7 @@
 //   lilydesignsystem.github.io/src/routes/<code>/<slug>/+page.svelte
 // for every locale directory whose language has all eight page files under src/lib/pages/<slug>/
 // (see src/lib/pages.ts). English locales use the English routes and get none. Route files for a locale
-// that has lost its translations are removed.
+// that has lost its translations are removed. Each route imports its own page body, and no other (tasks.md P99-T19).
 //
 //   bin/generate-locale-pages          write / prune
 //   bin/generate-locale-pages --check  exit 1 if anything would change
@@ -28,6 +28,9 @@ const note = (m) => {
   changes++;
   console.log(m);
 };
+const imports = (slug, lang) => `  import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/${slug}/${lang}.html?raw';`;
+const element = (code) => `<LocalizedPage {source} locale="${code}" />`;
 
 for (const code of codes) {
   const lang = code.split("-")[0];
@@ -35,10 +38,10 @@ for (const code of codes) {
   for (const slug of SLUGS) {
     const file = path.join(localesDir, code, slug, "+page.svelte");
     const want = `<script lang="ts">
-  import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+${imports(slug, lang)}
 </script>
 
-<LocalizedPage slug="${slug}" locale="${code}" />
+${element(code)}
 `;
     const have = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
     if (translated && have !== want) {
@@ -57,11 +60,11 @@ for (const code of codes) {
 }
 // Extra pages: one route per page a language has translated (a language need not have them all).
 const extraRoute = (code, page) => {
-  const bare = `<LocalizedPage slug="${page.slug}" locale="${code}" />`;
-  const imports = `  import LocalizedPage from '#lib/components/LocalizedPage.svelte';`;
+  const bare = element(code);
+  const own = imports(page.slug, code.split("-")[0]);
   if (page.slug === "locales") {
     return `<script lang="ts">
-${imports}
+${own}
   import LocaleList from '#lib/components/LocaleList.svelte';
 </script>
 
@@ -72,7 +75,7 @@ ${bare}
   }
   if (page.introOnly) {
     return `<script lang="ts">
-${imports}
+${own}
 
   let { data } = $props();
 </script>
@@ -85,7 +88,7 @@ ${bare}
 `;
   }
   return `<script lang="ts">
-${imports}
+${own}
 </script>
 
 ${bare}

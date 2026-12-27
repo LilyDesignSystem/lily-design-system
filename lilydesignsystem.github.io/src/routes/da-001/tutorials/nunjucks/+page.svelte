@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/tutorials-nunjucks/da.html?raw';
 </script>
 
-<LocalizedPage slug="tutorials-nunjucks" locale="da-001" />
+<LocalizedPage {source} locale="da-001" />

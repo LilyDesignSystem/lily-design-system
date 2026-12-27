@@ -1,5 +1,6 @@
 <script lang="ts">
   import LocalizedPage from '#lib/components/LocalizedPage.svelte';
+  import source from '#lib/pages/tutorials-blazor/cs.html?raw';
 </script>
 
-<LocalizedPage slug="tutorials-blazor" locale="cs-cz" />
+<LocalizedPage {source} locale="cs-cz" />
