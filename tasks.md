@@ -5913,3 +5913,9 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       Verify the Kotlin build and publish through Maven Central with the maintainer's signing credentials.
 - [ ] **P102-T6 Repeat the full grid timing suite on an idle machine.** All four cases produced three samples and passed
       functional checks on 27 December. The runner timed out under load. Verify the timing gate without relaxing the timeout.
+- [ ] **P102-T7 Reconcile dependency ranges.** `pnpm deps:check` still flags the TypeScript toolchains, the Eleventy
+      Nunjucks alias, Svelte packaging pins and internal dependency ranges. Preserve documented compatibility when
+      reconciling them. Check frozen installs and the packed consumers before tightening any public range.
+- [ ] **P102-T8 Check the generated site format.** A broader Prettier check flags the generated ScrollerVideo Svelte page
+      outside the normal format scope. Reconcile the generator and formatter before extending the check. Verify with
+      `bin/generate-site-pages --check` and the site build.
