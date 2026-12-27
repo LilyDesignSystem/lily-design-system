@@ -102,7 +102,7 @@ ContentsLink	1168	620
 ContentsList	633	403
 ContentsListItem	646	409
 ContentsNav	4911	2054
-ContextMenu	6469	2444
+ContextMenu	6787	2552
 ContextMenuItem	1275	688
 ContextualHelp	3413	1433
 ConvertDiv	681	428
@@ -340,7 +340,7 @@ ProgressBar	1894	909
 ProgressCircle	2148	1017
 ProgressSpinner	1000	559
 QrCodeImage	683	433
-QuantityInputDiv	7468	2675
+QuantityInputDiv	7468	2676
 Question	720	440
 QuickExitLink	1671	854
 RadarChart	1064	568
@@ -486,7 +486,7 @@ Watermark	1179	623
 WeekInput	3170	1396
 WheelPicker	10979	4051
 svelte-calendar	95367	24510
-svelte-data-grid	127321	32009
+svelte-data-grid	127352	32008
 svelte-filter	32016	8645
-svelte-gantt-chart	145911	37360
+svelte-gantt-chart	146136	37383
 svelte-kanban-board	118229	29842
