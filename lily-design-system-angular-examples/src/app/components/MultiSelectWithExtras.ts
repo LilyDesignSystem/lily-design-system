@@ -36,7 +36,7 @@ import { provideFormValue } from "./form-value";
       multiple
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.name]="name()" [attr.form]="form()"
-      [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
+      [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
       [attr.size]="size() ?? null"
       [required]="required()"
       [disabled]="disabled()"
@@ -44,7 +44,13 @@ import { provideFormValue } from "./form-value";
     ><ng-content /></select>
     <ng-content select="[after]" />
   </div>`,
-    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
+    host: {
+        "[attr.aria-label]": "null",
+        "[attr.aria-labelledby]": "null",
+        "[attr.aria-describedby]": "null",
+        "[attr.aria-invalid]": "null",
+        "[attr.aria-errormessage]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MultiSelectWithExtras implements OnInit {
@@ -54,6 +60,16 @@ export class MultiSelectWithExtras implements OnInit {
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
+    /** The ids of the description and error text, written as `aria-describedby`; they go on the element inside. */
+    readonly ariaDescribedby = input<string | undefined>(undefined, { alias: "aria-describedby" });
+    /** `aria-invalid`, for an error found by a script or the server; it goes on the element inside. */
+    readonly ariaInvalid = input<boolean | string | undefined>(undefined, {
+        alias: "aria-invalid",
+    });
+    /** The id of the error message, written as `aria-errormessage`; it goes on the element inside. */
+    readonly ariaErrormessage = input<string | undefined>(undefined, {
+        alias: "aria-errormessage",
+    });
     /** The id of the inner control, for a <label for> such as Field's; a visible label then names it, and label is optional (tasks.md P85-T24). */
     readonly inputId = input<string | undefined>();
     readonly name = input<string | undefined>();

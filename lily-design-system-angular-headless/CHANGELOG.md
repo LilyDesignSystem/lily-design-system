@@ -7,6 +7,10 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
+  `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
+  `TreeSelect`, an `aria-describedby`, `aria-invalid` or `aria-errormessage` you set stayed on the host element, where a
+  screen reader does not read it. They are now inputs that go to the control that takes focus, as `aria-label` does.
 - **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
   A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
