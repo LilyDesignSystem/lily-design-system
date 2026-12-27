@@ -559,7 +559,7 @@ Long-term: versioned releases per subproject npm/NuGet package
 
 ### 14.1 Changelog highlights
 
-[0.11.0, 27 December 2026](../CHANGELOG.md) adds form bindings for composite inputs and fixes focus recovery in nested navigation across the web catalogs.
+[0.11.0, 27 December 2026](../CHANGELOG.md) adds form bindings for composite inputs and fixes focus recovery in nested navigation across the web catalogs. The HTML and Web Components Gantt charts also wait for a save that can fail, and those Gantt charts and kanban boards no longer lose a click on the next field.
 
 [0.10.0, 27 December 2026](../CHANGELOG.md) adds server-side grid processing and asynchronous saves.
 It also fixes accessible descriptions, keyboard navigation and video previews across the web catalogs.

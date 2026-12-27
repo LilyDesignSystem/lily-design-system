@@ -16,6 +16,8 @@ highlights.
 - **Added** form ownership and field names for composite text inputs in eight web catalogs. Form submission now includes the text entered in the inner control.
 - **Fixed** nested navigation in all ten web catalogs. Back returns focus to the current opener after a render. Unavailable controls are skipped, and editing a reported path no longer redirects focus.
 - **Fixed** coverage checks that could accept stale reports or totals inconsistent with the underlying files.
+- **Added** (HTML and Web Components Gantt chart helpers, 0.10.0) a field edit that waits for a save and keeps what was typed when it fails.
+- **Fixed** (HTML and Web Components Gantt chart and kanban board helpers) a click on another field lost while one was being edited.
 
 ## 0.10.0 — 2026-12-27
 

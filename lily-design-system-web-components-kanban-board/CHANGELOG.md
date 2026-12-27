@@ -5,7 +5,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.1 — 2026-12-27
+
 - **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1e).
+
 ## 0.9.0 — 2026-12-27
 
 - **Added:** a save that can fail. `onFieldEdit` and `onTitleEdit` may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`, and for a title `labels.savingTitle` and `labels.saveTitleFailed`; tasks.md P89-T1b).

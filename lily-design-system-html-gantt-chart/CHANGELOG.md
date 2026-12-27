@@ -5,6 +5,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-27
+
 - **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1e).
 - **Added:** a save that can fail. `onFieldEdit` may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1b). `onTaskChange` does not wait yet.
 - **Changed:** a callback that is already `async` is now waited for. Before, its edit closed at once and was announced as made, even when the save then failed.
