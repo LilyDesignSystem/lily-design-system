@@ -19,6 +19,10 @@ export interface EditableProps {
     labelledBy?: string;
     /** Whether the component is in edit mode. Bindable. */
     editing?: boolean;
+    /** Form field name. A form then submits what is shown: the draft while editing, else the value. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Whether editing is disabled. */
     disabled?: boolean;
     /** Callback when value changes. */
@@ -35,6 +39,8 @@ export default function Editable({
     inputId,
     labelledBy,
     editing: editingProp,
+    name,
+    form,
     disabled = false,
     onValueChange,
     onEditingChange,
@@ -73,7 +79,15 @@ export default function Editable({
 
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
     const inputRef = useRef<HTMLInputElement>(null);
-    useFormReset(inputRef, () => setDraft(currentValue));
+    const hiddenRef = useRef<HTMLInputElement>(null);
+    const initial = useRef(value ?? "");
+    // A named control joins its form, so a reset restores what it started with, as a native field does.
+    function restore() {
+        if (initial.current !== currentValue) setValue(initial.current);
+        setDraft(initial.current);
+    }
+    useFormReset(inputRef, () => (name ? restore() : setDraft(currentValue)));
+    useFormReset(hiddenRef, restore);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const focusNext = useRef<"input" | "button" | null>(null);
     useLayoutEffect(() => {
@@ -136,31 +150,47 @@ export default function Editable({
                     type="text"
                     id={inputId}
                     {...aria.control}
+                    name={name}
+                    form={form}
                     value={draft}
                     disabled={disabled}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={handleKeyDown}
                 />
             ) : (
-                <button
-                    ref={buttonRef}
-                    className="editable-button"
-                    type="button"
-                    id={currentValue || fieldLabelledBy ? buttonId : (inputId ?? buttonId)}
-                    aria-labelledby={fieldLabelledBy ? `${buttonId} ${fieldLabelledBy}` : undefined}
-                    aria-describedby={aria.control["aria-describedby"]}
-                    aria-label={
-                        fieldLabel
-                            ? currentValue
-                                ? `${currentValue}, ${fieldLabel}`
-                                : fieldLabel
-                            : undefined
-                    }
-                    disabled={disabled}
-                    onClick={startEditing}
-                >
-                    {currentValue}
-                </button>
+                <>
+                    <button
+                        ref={buttonRef}
+                        className="editable-button"
+                        type="button"
+                        id={currentValue || fieldLabelledBy ? buttonId : (inputId ?? buttonId)}
+                        aria-labelledby={
+                            fieldLabelledBy ? `${buttonId} ${fieldLabelledBy}` : undefined
+                        }
+                        aria-describedby={aria.control["aria-describedby"]}
+                        aria-label={
+                            fieldLabel
+                                ? currentValue
+                                    ? `${currentValue}, ${fieldLabel}`
+                                    : fieldLabel
+                                : undefined
+                        }
+                        disabled={disabled}
+                        onClick={startEditing}
+                    >
+                        {currentValue}
+                    </button>
+                    {name ? (
+                        <input
+                            ref={hiddenRef}
+                            type="hidden"
+                            name={name}
+                            form={form}
+                            value={currentValue}
+                            disabled={disabled}
+                        />
+                    ) : null}
+                </>
             )}
         </div>
     );

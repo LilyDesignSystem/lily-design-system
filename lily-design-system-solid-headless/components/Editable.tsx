@@ -51,6 +51,7 @@ import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 import { compositeAria } from "./composite-aria";
 import { attr } from "./attr";
+import { afterFormReset, formOwner } from "./after-form-reset";
 
 export interface EditableProps {
     class?: string;
@@ -64,6 +65,10 @@ export interface EditableProps {
     labelledBy?: string;
     /** Whether the component is in edit mode. Bindable. */
     editing?: boolean;
+    /** Form field name. A form then submits what is shown: the draft while editing, else the value. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Whether editing is disabled. */
     disabled?: boolean;
     /** Callback when value changes. */
@@ -86,6 +91,8 @@ export default function Editable(props: EditableProps) {
         "inputId",
         "labelledBy",
         "editing",
+        "name",
+        "form",
         "disabled",
         "onValueChange",
         "onEditingChange",
@@ -134,6 +141,24 @@ export default function Editable(props: EditableProps) {
             }),
     );
 
+    const hiddenRef: { current: HTMLInputElement | null } = { current: null };
+    const initial = untrack(() => p.value);
+    // A named control joins its form, so a reset restores what it started with, as a native field does.
+    createEffect(
+        () => [editing(), p.name],
+        () =>
+            untrack(() => {
+                const owner = formOwner(editing() ? inputRef.current : hiddenRef.current);
+                if (!p.name || !owner) return;
+                return afterFormReset(owner, () =>
+                    untrack(() => {
+                        if (initial !== currentValue()) setValue(initial);
+                        setDraft(initial);
+                        if (editing() && inputRef.current) inputRef.current.value = initial;
+                    }),
+                );
+            }),
+    );
     function startEditing() {
         if (p.disabled) return;
         setDraft(currentValue());
@@ -187,6 +212,8 @@ export default function Editable(props: EditableProps) {
                     type="text"
                     id={p.inputId}
                     {...aria().control}
+                    name={p.name}
+                    form={p.form}
                     // Solid writes a true boolean as an empty attribute, which says "not invalid".
                     aria-invalid={attr(aria().control["aria-invalid"])}
                     value={draft()}
@@ -196,27 +223,41 @@ export default function Editable(props: EditableProps) {
                     onKeyDown={handleKeyDown}
                 />
             ) : (
-                <button
-                    ref={(el) => (buttonRef.current = el)}
-                    class="editable-button"
-                    type="button"
-                    id={currentValue() || fieldLabelledBy() ? buttonId : (p.inputId ?? buttonId)}
-                    aria-labelledby={
-                        fieldLabelledBy() ? `${buttonId} ${fieldLabelledBy()}` : undefined
-                    }
-                    aria-describedby={aria().control["aria-describedby"]}
-                    aria-label={
-                        fieldLabel()
-                            ? currentValue()
-                                ? `${currentValue()}, ${fieldLabel()}`
-                                : fieldLabel()
-                            : undefined
-                    }
-                    disabled={p.disabled}
-                    onClick={startEditing}
-                >
-                    {currentValue()}
-                </button>
+                <>
+                    <button
+                        ref={(el) => (buttonRef.current = el)}
+                        class="editable-button"
+                        type="button"
+                        id={
+                            currentValue() || fieldLabelledBy() ? buttonId : (p.inputId ?? buttonId)
+                        }
+                        aria-labelledby={
+                            fieldLabelledBy() ? `${buttonId} ${fieldLabelledBy()}` : undefined
+                        }
+                        aria-describedby={aria().control["aria-describedby"]}
+                        aria-label={
+                            fieldLabel()
+                                ? currentValue()
+                                    ? `${currentValue()}, ${fieldLabel()}`
+                                    : fieldLabel()
+                                : undefined
+                        }
+                        disabled={p.disabled}
+                        onClick={startEditing}
+                    >
+                        {currentValue()}
+                    </button>
+                    {p.name ? (
+                        <input
+                            ref={(el) => (hiddenRef.current = el)}
+                            type="hidden"
+                            name={p.name}
+                            form={p.form}
+                            value={currentValue()}
+                            disabled={p.disabled}
+                        />
+                    ) : null}
+                </>
             )}
         </div>
     );

@@ -20,6 +20,8 @@
     //   length — number, default 4. Number of digit inputs to render.
     //   digitLabel — (position, length) => string, optional. Each input's accessible name; defaults to `label`.
     //   value — string, default "". Bindable combined string of all entered digits.
+    //   name — string, optional. A form then submits the whole code under it, from a hidden field.
+    //   form — string, optional. The id of the form the code belongs to, when the component is outside it.
     //   disabled — boolean, default false. Whether all inputs are disabled.
     //   ...restProps — additional HTML attributes spread onto the group <div>.
     //
@@ -67,6 +69,8 @@
         length = 4,
         digitLabel,
         value = $bindable(""),
+        name = undefined,
+        form = undefined,
         disabled = false,
         ...restProps
     }: {
@@ -81,12 +85,16 @@
         digitLabel?: (position: number, length: number) => string;
         /** Combined string of all entered digits, bindable */
         value?: string;
+        /** Form field name. A form then submits the whole code, from a hidden field. */
+        name?: string;
+        /** The id of the form the code belongs to, when the component is outside it. */
+        form?: string;
         /** Whether all inputs are disabled */
         disabled?: boolean;
         /** Additional HTML attributes */
     } & Omit<
         SvelteHTMLElements["div"],
-        "label" | "length" | "digitLabel" | "value" | "disabled"
+        "label" | "length" | "digitLabel" | "value" | "name" | "form" | "disabled"
     > = $props();
 
     $effect(() =>
@@ -105,6 +113,7 @@
     let digits = $state.raw(untrack(() => pinSlots(initial, count)));
     let inputRefs: HTMLInputElement[] = $state([]);
     let root: HTMLDivElement | undefined = $state();
+    let hidden: HTMLInputElement | undefined = $state();
 
     function update(next: string[]) {
         digits = next;
@@ -132,7 +141,8 @@
 
     const follow = followReset(() => restore(pinSlots(initial, count)));
     $effect(() => {
-        follow(root?.closest("form") ?? null);
+        // The hidden field knows its owner, which `form` may put elsewhere in the document.
+        follow((hidden ? hidden.form : root?.closest("form")) ?? null);
         return () => follow(null);
     });
 
@@ -198,4 +208,14 @@
             onkeydown={(e) => handleKeydown(index, e)}
         />
     {/each}
+    {#if name}
+        <input
+            bind:this={hidden}
+            type="hidden"
+            {name}
+            {form}
+            value={digits.join("")}
+            {disabled}
+        />
+    {/if}
 </div>

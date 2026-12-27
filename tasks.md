@@ -5353,7 +5353,7 @@ only when two applications write the same code.
       erased typed text on a re-render; fixed. The other bindable Svelte props all have a Vue `v-model`.
       Composite text inputs done 2026-12-27: five had no `name`, so a form post left out what was typed; `name` and `form` now
       go on the inner control in all web catalogs. Web Components need no `ElementInternals` for these: their controls are in
-      the light DOM. Left of the same kind: `PinInputDiv` and `Editable`.
+      the light DOM. `PinInputDiv` and `Editable` followed (P103-T8).
 - [ ] P96-T59 Ask the maintainer (added 2026-12-17 at their request): the eight administration compositions
       (PageHeader, StickyFooter, AppShell, SearchableChecklist, PeoplePicker, RecordComparison, UnsavedChanges, LoadingList)
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so
@@ -5971,5 +5971,6 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       pre-push hook also runs for pushes to export repositories, so `bin/publish-swift` from a worktree without
       `node_modules` stops after its own CI check has passed: skip the hook's checks for remotes other than the
       monorepo's.
-- [ ] **P103-T8 Name the two composite inputs still without `name`.** `PinInputDiv` and `Editable` take no
-      `name` for their inner fields, so their text is not submitted with a form (left from P96-T58).
+- [x] **P103-T8 Name the two composite inputs still without `name`.** Done 2026-12-27: `PinInputDiv` and `Editable`
+      submit their value in every web catalog and follow a form reset (Blazor follows no reset; Nunjucks
+      `PinInputDiv` already named each box).

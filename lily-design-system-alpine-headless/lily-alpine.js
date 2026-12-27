@@ -2305,18 +2305,29 @@ export default function lily(Alpine) {
     // one. Non-digits are dropped. `lily:complete` fires when every box is filled.
     Alpine.data("lilyPinInput", () => ({
         init() {
-            const first = this.boxes()[0];
-            if (first)
-                this.stopReset = afterFieldReset(first, () => {
-                    // A native reset changes the digits without completing a new code.
+            const owner = this.hidden()[0] ?? this.boxes()[0];
+            if (owner)
+                this.stopReset = afterFieldReset(owner, () => {
+                    // `form` may put the owner elsewhere, so the browser does not reset the boxes.
+                    for (const box of this.boxes()) box.value = box.defaultValue;
+                    // A reset changes the digits without completing a new code.
                     this.$root.dataset.value = this.value;
+                    this.mirror();
                 });
+            this.mirror();
         },
         destroy() {
             this.stopReset?.();
         },
         boxes() {
-            return Array.from(this.$root.querySelectorAll("input"));
+            return Array.from(this.$root.querySelectorAll("input:not([type=hidden])"));
+        },
+        // Hidden fields are the consumer's: each takes the whole code, for a form.
+        hidden() {
+            return Array.from(this.$root.querySelectorAll("input[type=hidden]"));
+        },
+        mirror() {
+            for (const field of this.hidden()) field.value = this.value;
         },
         get value() {
             return this.boxes()
@@ -2326,6 +2337,7 @@ export default function lily(Alpine) {
         sync() {
             const value = this.value;
             this.$root.dataset.value = value;
+            this.mirror();
             if (value.length === this.boxes().length) this.$dispatch("lily:complete", { value });
         },
         fill(boxes, from, digits) {
@@ -2602,6 +2614,21 @@ export default function lily(Alpine) {
     // Space or a click edits; Enter confirms; Escape cancels. The display's
     // accessible name is "value, label" so the visible text is in the name.
     Alpine.data("lilyEditable", (value = "", editing = false, label = "", disabled = false) => ({
+        // A field given a name joins its form, so a reset restores what it started with, as a native field does.
+        init() {
+            const initial = value;
+            this.$nextTick(() => {
+                const field = this.$refs.input;
+                if (!field?.name) return;
+                this.stopReset = afterFieldReset(field, () => {
+                    this.value = this.draft = initial;
+                    field.value = initial;
+                });
+            });
+        },
+        destroy() {
+            this.stopReset?.();
+        },
         value,
         draft: value,
         editing,
@@ -2651,8 +2678,12 @@ export default function lily(Alpine) {
             ":aria-label"() {
                 return this.label || null;
             },
+            // The field stays in the page, so it holds what is shown: a form never sends a cancelled draft.
             ":value"() {
-                return this.draft;
+                return this.editing ? this.draft : this.value;
+            },
+            ":disabled"() {
+                return this.disabled;
             },
             ":hidden"() {
                 return !this.editing;

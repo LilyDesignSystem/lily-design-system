@@ -8,6 +8,7 @@ import {
     model,
     OnInit,
     signal,
+    viewChild,
     viewChildren,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
@@ -40,6 +41,9 @@ import { provideFormValue } from "./form-value";
         (keydown)="onKeydown(i, $event)"
       />
     }
+    @if (name()) {
+      <input #hidden type="hidden" [attr.name]="name()" [attr.form]="form() || null" [value]="digits().join('')" [disabled]="disabled()" />
+    }
   </div>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,12 +61,17 @@ export class PinInputDiv implements OnInit {
     );
     /** The digits entered so far, as one string. Two-way bindable. */
     readonly value = model<string>("");
+    /** Form field name. A form then submits the whole code, from a hidden field. */
+    readonly name = input<string>("");
+    /** The id of the form the code belongs to, when the component is outside it. */
+    readonly form = input<string>("");
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
     protected readonly digits = signal<string[]>([]);
     protected readonly indexes = computed(() => Array.from({ length: this.length() }, (_, i) => i));
     private readonly inputs = viewChildren<ElementRef<HTMLInputElement>>("digit");
+    private readonly hidden = viewChild<ElementRef<HTMLInputElement>>("hidden");
     private initial = "";
     private readonly takeReset: () => boolean;
 
@@ -74,7 +83,8 @@ export class PinInputDiv implements OnInit {
             this.value.set(this.digits().join(""));
         });
         this.takeReset = restoreOnOwnFormReset(
-            () => this.inputs()[0]?.nativeElement.form ?? null,
+            // The hidden field knows its owner, which `form` may put elsewhere in the document.
+            () => (this.hidden() ?? this.inputs()[0])?.nativeElement.form ?? null,
             () => this.restore(pinSlots(this.initial, this.length())),
         );
     }

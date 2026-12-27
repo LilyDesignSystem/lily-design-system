@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `name` and `form` on `lily-pin-input-div` and `lily-editable` now put the code, or the value shown, in the form, and a reset restores it (tasks.md P103-T8).
+
 ## 0.22.0 — 2026-12-27
 
 - **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.

@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown, and a reset restores it; before, what was typed was left out (tasks.md P103-T8).
+
 ## 0.22.0 — 2026-12-27
 
 - **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.

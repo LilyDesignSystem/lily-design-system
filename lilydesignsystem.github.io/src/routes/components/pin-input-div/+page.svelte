@@ -102,6 +102,7 @@
       <li><code>length</code>: number (default: 4) -- number of digit inputs</li>
       <li><code>digitLabel</code>: (position: number, length: number) =&gt; string (optional) -- each input's accessible name; defaults to <code>label</code></li>
       <li><code>value</code>: string (default: "") -- bindable combined string of all digits</li>
+      <li><code>name</code>, <code>form</code>: string (optional) -- a form then submits the whole code, from a hidden field inside the group (tasks.md P103-T8). In HTML and Alpine, put your own <code>&lt;input type="hidden" name="…"&gt;</code> in the group; Nunjucks already names each box.</li>
       <li><code>disabled</code>: boolean (default: false) -- disables all inputs</li>
       <li><code>...restProps</code>: Any additional HTML attributes on the group div</li>
     </ul>

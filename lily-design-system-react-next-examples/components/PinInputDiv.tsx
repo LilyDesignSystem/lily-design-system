@@ -67,6 +67,10 @@ export interface PinInputDivProps {
     digitLabel?: (position: number, length: number) => string;
     /** Combined string of all entered digits */
     value?: string;
+    /** Form field name. A form then submits the whole code, from a hidden field. */
+    name?: string;
+    /** The id of the form the code belongs to, when the component is outside it. */
+    form?: string;
     /** Whether all inputs are disabled */
     disabled?: boolean;
     /** Callback when value changes. */
@@ -80,6 +84,8 @@ export default function PinInputDiv({
     length = 4,
     digitLabel,
     value,
+    name,
+    form,
     disabled = false,
     onChange,
     ...restProps
@@ -88,6 +94,7 @@ export default function PinInputDiv({
     const count = Number.isFinite(length) ? Math.max(0, Math.trunc(length)) : 4;
     const initial = useRef(value ?? "");
     const root = useRef<HTMLDivElement>(null);
+    const hidden = useRef<HTMLInputElement>(null);
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
     const [edit, setEdit] = useState(() => ({
         source: value,
@@ -107,7 +114,10 @@ export default function PinInputDiv({
         if (combined !== digits.join("")) onChange?.(combined);
     }
 
-    const takeReset = useFormReset(root, () => update(pinSlots(initial.current, count)));
+    // The hidden field knows its owner, which `form` may put elsewhere in the document.
+    const takeReset = useFormReset(name ? hidden : root, () =>
+        update(pinSlots(initial.current, count)),
+    );
 
     function focus(index: number): void {
         const input = inputs.current[index];
@@ -177,6 +187,16 @@ export default function PinInputDiv({
                     />
                 );
             })}
+            {name ? (
+                <input
+                    ref={hidden}
+                    type="hidden"
+                    name={name}
+                    form={form}
+                    value={digits.join("")}
+                    disabled={disabled}
+                />
+            ) : null}
         </div>
     );
 }

@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown; before, what was typed was left out (tasks.md P103-T8).
+
 ## 0.18.0 — 2026-12-27
 
 - **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.

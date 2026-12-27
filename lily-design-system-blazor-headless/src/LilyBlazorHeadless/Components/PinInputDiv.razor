@@ -31,6 +31,10 @@
                disabled="@Disabled"
                @onkeydown="e => OnKeyDown(index, e)" />
     }
+    @if (!string.IsNullOrEmpty(Name))
+    {
+        <input type="hidden" name="@Name" form="@Form" value="@string.Join("", _digits)" disabled="@Disabled" />
+    }
 </div>
 
 @code {
@@ -42,6 +46,10 @@
     /// <summary>The digits entered, joined. Bindable.</summary>
     [Parameter] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Form field name. A form then submits the whole code, from a hidden field.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form the code belongs to, when the component is outside it.</summary>
+    [Parameter] public string? Form { get; set; }
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

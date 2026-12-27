@@ -26,8 +26,16 @@
       var input = root.querySelector('.editable-input');
       if (!button || !input) return;
       var label = input.getAttribute('aria-label') || '';
+      // The field stays in the page, so a form takes its value (give it a name): it holds what is shown.
+      if (!input.hasAttribute('value')) input.defaultValue = button.textContent.trim();
+      if (button.disabled) input.disabled = true;
+      function show(value) {
+        button.textContent = value;
+        if (label) button.setAttribute('aria-label', value ? value + ', ' + label : label);
+      }
       function begin() {
         if (button.disabled) return;
+        input.disabled = false;
         input.value = button.textContent.trim();
         button.hidden = true;
         input.hidden = false;
@@ -35,10 +43,8 @@
       }
       function end(confirm) {
         var value = input.value;
-        if (confirm) {
-          button.textContent = value;
-          if (label) button.setAttribute('aria-label', value ? value + ', ' + label : label);
-        }
+        if (confirm) show(value);
+        else input.value = button.textContent.trim();
         input.hidden = true;
         button.hidden = false;
         button.focus();
@@ -55,6 +61,12 @@
           end(false);
         }
       });
+      // A named field joins its form: the reset puts its first value back, so show it.
+      if (input.name && input.form) {
+        input.form.addEventListener('reset', function (e) {
+          setTimeout(function () { if (!e.defaultPrevented) show(input.value); }, 0);
+        });
+      }
     });
   })();
 </script>

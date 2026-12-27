@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `name` and `form` on the `editable` macro. The field sends the value shown, never a cancelled draft, and a reset restores it (tasks.md P103-T8).
+
 ## 0.18.0 — 2026-12-27
 
 - **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.

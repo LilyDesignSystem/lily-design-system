@@ -12,6 +12,7 @@ import {
     viewChild,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
+import { restoreOnOwnFormReset } from "./form-reset";
 
 let nextId = 0;
 
@@ -33,6 +34,7 @@ let nextId = 0;
       type="text"
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.id]="inputId() || null" [attr.aria-labelledby]="namedBy() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
+      [attr.name]="name() || null" [attr.form]="form() || null"
       [value]="draft()"
       [disabled]="disabled()"
       (input)="draft.set($any($event.target).value)"
@@ -50,6 +52,9 @@ let nextId = 0;
       [disabled]="disabled()"
       (click)="startEditing()"
     >{{ value() }}</button>
+    @if (name()) {
+      <input #hidden type="hidden" [attr.name]="name()" [attr.form]="form() || null" [value]="value()" [disabled]="disabled()" />
+    }
   }
 </div>`,
     host: {
@@ -85,6 +90,10 @@ export class Editable implements OnInit {
     readonly value = model<string>("");
     /** Whether the text field is showing. Two-way bindable. */
     readonly editing = model<boolean>(false);
+    /** Form field name. A form then submits what is shown: the draft while editing, else the value. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>("");
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
@@ -95,6 +104,8 @@ export class Editable implements OnInit {
     private readonly field = viewChild<ElementRef<HTMLInputElement>>("field");
     private readonly view = viewChild<ElementRef<HTMLButtonElement>>("view");
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
+    private readonly hidden = viewChild<ElementRef<HTMLInputElement>>("hidden");
+    private initial = "";
     private focusNext: "field" | "view" | null = null;
     private readonly moveFocus = afterRenderEffect(() => {
         const field = this.field();
@@ -105,6 +116,20 @@ export class Editable implements OnInit {
             this.focusNext = null;
         });
     });
+
+    constructor() {
+        // A named control joins its form, so a reset restores what it started with, as a native field does.
+        restoreOnOwnFormReset(
+            () =>
+                this.name() ? ((this.field() ?? this.hidden())?.nativeElement.form ?? null) : null,
+            () => {
+                this.value.set(this.initial);
+                this.draft.set(this.initial);
+                const field = this.field()?.nativeElement;
+                if (field) field.value = this.initial;
+            },
+        );
+    }
 
     protected startEditing(): void {
         if (this.disabled()) return;
@@ -129,6 +154,7 @@ export class Editable implements OnInit {
     }
 
     ngOnInit(): void {
+        this.initial = this.value();
         warnMissingName(
             "Editable",
             this.label(),

@@ -36,21 +36,43 @@ import {
     describeControl,
     DESCRIBED,
 } from "../lib/dom-utils.js";
+import { followReset } from "../lib/after-form-reset.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class Editable extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["input-id", "labelled-by", "label", "value", "editing", "disabled", ...DESCRIBED];
+        return [
+            "input-id",
+            "labelled-by",
+            "label",
+            "value",
+            "editing",
+            "disabled",
+            "name",
+            "form",
+            ...DESCRIBED,
+        ];
     }
 
     #built = false;
     #displayId = nextId("lily-editable");
     #display: HTMLButtonElement | null = null;
     #input: HTMLInputElement | null = null;
+    /** What a form reset goes back to. */
+    #initial = "";
+    // A named control joins its form, so a reset restores what it started with, as a native field does.
+    #follow = followReset(() => {
+        this.setAttribute("value", this.#initial);
+        if (this.#input) this.#input.value = this.#initial;
+    });
 
     connectedCallback(): void {
-        if (this.#built) return;
+        if (this.#built) {
+            this.#listen();
+            return;
+        }
         this.#built = true;
+        this.#initial = this.value;
 
         applySelfClassName(this, "editable");
 
@@ -66,11 +88,21 @@ export class Editable extends HTMLElement {
         input.type = "text";
         input.addEventListener("keydown", this.#onInputKeydown);
         this.#input = input;
+        input.defaultValue = this.#initial;
 
         this.appendChild(display);
         this.appendChild(input);
 
         this.#sync();
+    }
+
+    disconnectedCallback(): void {
+        this.#follow(null);
+    }
+
+    #listen(): void {
+        const input = this.#input;
+        this.#follow(input?.name ? input.form : null);
     }
 
     attributeChangedCallback(name: string): void {
@@ -119,9 +151,12 @@ export class Editable extends HTMLElement {
 
         display.hidden = editing;
         input.hidden = !editing;
-        if (editing) {
-            input.value = value;
-        }
+        // The field stays in the page, so it holds what is shown: a form never sends a cancelled draft.
+        input.value = value;
+        setOrRemove(input, "name", this.getAttribute("name"));
+        setOrRemove(input, "form", this.getAttribute("form"));
+        input.disabled = disabled;
+        this.#listen();
     }
 
     #startEditing(): void {

@@ -25,6 +25,7 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 - `labelledBy`: string (optional) -- the id of a visible label that is not a `<label>` (a heading, a legend), set as `aria-labelledby` on the inner control; an `aria-labelledby` passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).
 - `inputId`: string (optional) -- the id of the inner control, so a visible `<label for>` (such as `Field`'s `inputId`) names it (tasks.md P85-T24).
 - `editing`: boolean (default: false) -- whether the component is in edit mode; bindable
+- `name`, `form`: string (optional) -- a form then submits what is shown (the draft while editing, else the value), and a form reset restores the first value (tasks.md P103-T8). Blazor does not follow a reset. In HTML and Alpine, put `name` on `.editable-input`.
 - `disabled`: boolean (default: false) -- whether editing is disabled
 
 ## Usage

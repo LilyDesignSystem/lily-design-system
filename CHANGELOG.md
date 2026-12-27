@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Fixed** text typed into `PinInputDiv` and `Editable` was left out of a form post in the web catalogs. Both now take `name` (or a named field of yours) and follow a form reset.
+
 ## 0.11.0 — 2026-12-27
 
 - **Added** form ownership and field names for composite text inputs in eight web catalogs. Form submission now includes the text entered in the inner control.

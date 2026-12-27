@@ -47,7 +47,8 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nextTick, ref, useAttrs, useId, watch } from "vue";
+import { computed, nextTick, ref, useAttrs, useId, watch } from "vue";
+import { useFormResetOf } from "./form-reset";
 import { compositeAria } from "./composite-aria";
 import { warnMissingName } from "./dev-warning";
 
@@ -62,6 +63,10 @@ const props = withDefaults(
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Form field name. A form then submits what is shown: the draft while editing, else the value. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         /** Whether editing is disabled. */
         disabled?: boolean;
     }>(),
@@ -91,6 +96,16 @@ watch([modelValue, editing], ([saved]) => {
 });
 const input = ref<HTMLInputElement | null>(null);
 const button = ref<HTMLButtonElement | null>(null);
+const hidden = ref<HTMLInputElement | null>(null);
+
+// A named control joins its form, so a reset restores what it started with, as a native field does.
+const initial = modelValue.value;
+const owned = computed<Element | null>(() => (props.name ? (input.value ?? hidden.value) : null));
+useFormResetOf(owned, () => {
+    modelValue.value = initial;
+    draft.value = initial;
+    if (input.value) input.value.value = initial;
+});
 
 // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
 async function startEditing() {
@@ -156,6 +171,8 @@ const buttonLabel = () => {
             type="text"
             :id="inputId"
             v-bind="aria().control"
+            :name="name"
+            :form="form"
             v-model="draft"
             :disabled="disabled"
             @keydown="onkeydown"
@@ -178,5 +195,14 @@ const buttonLabel = () => {
         >
             {{ modelValue }}
         </button>
+        <input
+            v-if="name && !editing"
+            ref="hidden"
+            type="hidden"
+            :name="name"
+            :form="form"
+            :value="modelValue"
+            :disabled="disabled"
+        />
     </div>
 </template>

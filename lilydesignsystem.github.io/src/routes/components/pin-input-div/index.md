@@ -33,6 +33,7 @@ position (e.g., "Digit 1 of 4", supplied through `digitLabel` in the page's lang
 - `length`: number (default: 4) -- number of digit inputs
 - `digitLabel`: (position: number, length: number) => string (optional) -- each input's accessible name; defaults to `label`
 - `value`: string (default: "") -- bindable combined string of all digits
+- `name`, `form`: string (optional) -- a form then submits the whole code, from a hidden field inside the group (tasks.md P103-T8). In HTML and Alpine, put your own `<input type="hidden" name="…">` in the group; Nunjucks already names each box.
 - `disabled`: boolean (default: false) -- disables all inputs
 - `...restProps`: Any additional HTML attributes on the group div
 

@@ -16,6 +16,9 @@
     //     optional, and an empty label renders no aria-label (tasks.md P85-T24).
     //   editing — boolean, default false. Whether the component is in edit mode; bindable.
     //   disabled — boolean, default false. Whether editing is disabled.
+    //   name — string, optional. A form then submits what is shown (the draft while editing), and a form reset restores
+    //     the first value.
+    //   form — string, optional. The id of the form the control belongs to, when the component is outside it.
     //   ...restProps — additional HTML attributes spread onto the root <div>.
     //
     // Syntax:
@@ -52,7 +55,8 @@
     import { compositeAria } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { syncIsolatedReset } from "../Form/isolated-reset";
-    import { tick } from "svelte";
+    import { tick, untrack } from "svelte";
+    import { followReset } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -62,6 +66,8 @@
         inputId = undefined,
         labelledBy = undefined,
         editing = $bindable(false),
+        name = undefined,
+        form = undefined,
         disabled = false,
         ...restProps
     }: {
@@ -75,9 +81,16 @@
         labelledBy?: string;
         /** Whether the component is in edit mode. Bindable. */
         editing?: boolean;
+        /** Form field name. A form then submits what is shown: the draft while editing, else the value. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         /** Whether editing is disabled. */
         disabled?: boolean;
-    } & Omit<SvelteHTMLElements["div"], "value" | "label" | "editing" | "disabled"> = $props();
+    } & Omit<
+        SvelteHTMLElements["div"],
+        "value" | "label" | "editing" | "name" | "form" | "disabled"
+    > = $props();
 
     const aria = $derived(compositeAria(restProps, { label, inputId, labelledBy }));
 
@@ -101,6 +114,20 @@
     let draft = $derived(editing ? value : "");
     let input: HTMLInputElement | undefined = $state();
     let button: HTMLButtonElement | undefined = $state();
+    let hidden: HTMLInputElement | undefined = $state();
+
+    // A named control joins its form, so a reset restores what it started with, as a native field does.
+    const initial = untrack(() => value);
+    const follow = followReset(() => {
+        value = initial;
+        draft = initial;
+        if (input) input.value = initial;
+    });
+    $effect(() => {
+        const field = editing ? input : hidden;
+        follow((name ? field?.form : null) ?? null);
+        return () => follow(null);
+    });
 
     // The element that had focus is removed by the switch, so focus follows the user to the element that replaces it.
     async function startEditing(event: MouseEvent) {
@@ -159,6 +186,8 @@
             type="text"
             id={inputId}
             {...aria.control}
+            {name}
+            {form}
             bind:value={draft}
             defaultValue={value}
             use:syncIsolatedReset={(field) => (draft = field.value)}
@@ -179,5 +208,15 @@
         >
             {value}
         </button>
+        {#if name}
+            <input
+                bind:this={hidden}
+                type="hidden"
+                {name}
+                {form}
+                {value}
+                {disabled}
+            />
+        {/if}
     {/if}
 </div>

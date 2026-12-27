@@ -68,6 +68,10 @@ export interface PinInputDivProps {
     digitLabel?: (position: number, length: number) => string;
     /** Combined string of all entered digits */
     value?: string;
+    /** Form field name. A form then submits the whole code, from a hidden field. */
+    name?: string;
+    /** The id of the form the code belongs to, when the component is outside it. */
+    form?: string;
     /** Whether all inputs are disabled */
     disabled?: boolean;
     /** Callback when value changes. */
@@ -87,6 +91,8 @@ export default function PinInputDiv(props: PinInputDivProps) {
         "length",
         "digitLabel",
         "value",
+        "name",
+        "form",
         "disabled",
         "onChange",
     );
@@ -99,8 +105,10 @@ export default function PinInputDiv(props: PinInputDivProps) {
     const inputRefs: { current: (HTMLInputElement | null)[] } = { current: [] };
 
     const rootRef: { current: HTMLDivElement | null } = { current: null };
+    const hiddenRef: { current: HTMLInputElement | null } = { current: null };
+    // The hidden field knows its owner, which `form` may put elsewhere in the document.
     const takeReset = useFormReset(
-        () => rootRef.current,
+        () => (p.name ? hiddenRef.current : rootRef.current),
         () => setDigits(pinSlots(initial, p.length)),
     );
 
@@ -176,6 +184,16 @@ export default function PinInputDiv(props: PinInputDivProps) {
                     onKeyDown={(e) => handleKeyDown(index, e)}
                 />
             ))}
+            {p.name ? (
+                <input
+                    ref={(el) => (hiddenRef.current = el)}
+                    type="hidden"
+                    name={p.name}
+                    form={p.form}
+                    value={digits().join("")}
+                    disabled={p.disabled}
+                />
+            ) : null}
         </div>
     );
 }

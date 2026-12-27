@@ -84,10 +84,16 @@ function pinEntry(digits                   , index        , text        )       
 }
 /* END shared/pin-keys.ts */
     document.querySelectorAll('.pin-input-div').forEach(function(root) {
-      function inputs() { return Array.from(root.querySelectorAll('input')); }
+      function inputs() { return Array.from(root.querySelectorAll('input:not([type=hidden])')); }
+      // A hidden field of yours in the group takes the whole code, for a form.
+      var hidden = root.querySelector('input[type=hidden]');
+      function code() { return inputs().map(function(i) { return i.value; }).join(''); }
+      function mirror() { if (hidden) hidden.value = code(); }
       function publish() {
-        root.setAttribute('data-value', inputs().map(function(i) { return i.value; }).join(''));
+        mirror();
+        root.setAttribute('data-value', code());
       }
+      mirror();
       root.addEventListener('input', function(e) {
         var all = inputs();
         var index = all.indexOf(e.target);
@@ -114,11 +120,16 @@ function pinEntry(digits                   , index        , text        )       
           publish();
         } else if (action !== undefined) all[action].focus();
       });
-      var form = root.closest('form');
+      var form = hidden ? hidden.form : root.closest('form');
       if (form) {
         form.addEventListener('reset', function(e) {
           // the browser restores each input one tick after the event; a cancelled reset changes nothing
-          setTimeout(function() { if (!e.defaultPrevented) publish(); }, 0);
+          setTimeout(function() {
+            if (e.defaultPrevented) return;
+            // `form` may put the owner elsewhere, so the browser does not reset the boxes
+            inputs().forEach(function(i) { i.value = i.defaultValue; });
+            publish();
+          }, 0);
         });
       }
     });

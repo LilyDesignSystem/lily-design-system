@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** an `Editable` field with a `name` now sends the value shown, not a cancelled draft, and a reset restores it. A hidden field in a `PinInputDiv` group takes the whole code and is no longer counted as a digit box (tasks.md P103-T8).
+
 ## 0.20.1 — 2026-12-27
 
 - **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.

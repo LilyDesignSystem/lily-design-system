@@ -439,8 +439,14 @@ export function attachEditable(root) {
         (onButton ? input : button).removeAttribute("id");
         (onButton ? button : input).id = inputId;
     };
+    // The field stays in the page, so a form takes its value: it holds what is shown, never a cancelled draft.
+    const show = (value) => {
+        button.textContent = value;
+        if (label) button.setAttribute("aria-label", value ? `${value}, ${label}` : label);
+    };
     const begin = () => {
         if (button.disabled) return;
+        input.disabled = false;
         input.value = button.textContent.trim();
         button.hidden = true;
         input.hidden = false;
@@ -449,10 +455,8 @@ export function attachEditable(root) {
     };
     const end = (keep) => {
         const value = input.value;
-        if (keep) {
-            button.textContent = value;
-            if (label) button.setAttribute("aria-label", value ? `${value}, ${label}` : label);
-        }
+        if (keep) show(value);
+        else input.value = button.textContent.trim();
         input.hidden = true;
         button.hidden = false;
         placeId();
@@ -472,6 +476,16 @@ export function attachEditable(root) {
             }
         }),
     ];
+    // A named field joins its form: the reset puts its first value back, so show it.
+    if (input.name && input.form) {
+        stops.push(
+            listen(input.form, "reset", (event) =>
+                setTimeout(() => {
+                    if (!event.defaultPrevented) show(input.value);
+                }),
+            ),
+        );
+    }
     return () => stops.forEach((stop) => stop());
 }
 

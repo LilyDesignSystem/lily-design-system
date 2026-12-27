@@ -34,9 +34,17 @@
 import { pinKey } from "../lib/pin-keys.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
+import { followReset } from "../lib/after-form-reset.js";
 
 export class PinInputDiv extends HTMLElement {
     #inputs: HTMLInputElement[] = [];
+    /** Holds the whole code for a form, when the element has a name. */
+    #hidden: HTMLInputElement | null = null;
+    // `form` may put the owner elsewhere, so the browser does not reset the boxes: put them back, then the field.
+    #follow = followReset(() => {
+        for (const input of this.#inputs) input.value = input.defaultValue;
+        this.#publish();
+    });
     #digitLabel: ((position: number, length: number) => string) | undefined;
 
     get digitLabel(): ((position: number, length: number) => string) | undefined {
@@ -63,7 +71,7 @@ export class PinInputDiv extends HTMLElement {
     // A change to label, length, value (the default digits), disabled or class is shown (tasks.md P50-T28). A new length builds the
     // boxes again, keeping the digits typed so far.
     static get observedAttributes(): string[] {
-        return ["label", "length", "value", "disabled", "class"];
+        return ["label", "length", "value", "disabled", "class", "name", "form"];
     }
 
     attributeChangedCallback(name: string): void {
@@ -83,6 +91,7 @@ export class PinInputDiv extends HTMLElement {
                 const input = this.#inputs[index];
                 if (input && digit !== null) input.value = digit;
             });
+            this.#publish();
             return;
         }
         const initial = this.getAttribute("value") ?? "";
@@ -91,16 +100,43 @@ export class PinInputDiv extends HTMLElement {
             input.defaultValue = initial[index] ?? "";
             input.disabled = this.hasAttribute("disabled");
         });
+        this.#publish();
+    }
+
+    #publish(): void {
+        const name = this.getAttribute("name");
+        if (!name) {
+            this.#hidden?.remove();
+            this.#hidden = null;
+            this.#follow(null);
+            return;
+        }
+        const hidden = (this.#hidden ??= document.createElement("input"));
+        hidden.type = "hidden";
+        hidden.name = name;
+        setOrRemove(hidden, "form", this.getAttribute("form"));
+        hidden.value = this.value;
+        hidden.disabled = this.hasAttribute("disabled");
+        if (hidden.parentElement !== this) this.append(hidden);
+        this.#follow(hidden.form);
+    }
+
+    disconnectedCallback(): void {
+        this.#follow(null);
     }
 
     connectedCallback(): void {
-        if (this.#inputs.length > 0) return;
+        if (this.#inputs.length > 0) {
+            this.#publish();
+            return;
+        }
 
         applySelfClassName(this, "pin-input-div");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
         if (label) this.setAttribute("aria-label", label);
         this.#build();
+        this.#publish();
     }
 
     #build(): void {
@@ -133,6 +169,7 @@ export class PinInputDiv extends HTMLElement {
         this.#inputs.forEach((input, index) => {
             input.value = v[index] ?? "";
         });
+        this.#publish();
     }
 
     #onInput(index: number, event: Event): void {
@@ -143,12 +180,17 @@ export class PinInputDiv extends HTMLElement {
         const text = input.value;
         if (!/^[0-9]*$/.test(text)) {
             input.value = "";
+            this.#publish();
             return;
         }
-        if (!text) return;
+        if (!text) {
+            this.#publish();
+            return;
+        }
         const end = Math.min(index + text.length, this.#inputs.length);
         for (let i = index; i < end; i++) this.#inputs[i].value = text[i - index];
         this.#inputs[Math.min(end, this.#inputs.length - 1)].focus();
+        this.#publish();
     }
 
     #onKeydown(index: number, event: KeyboardEvent): void {
@@ -159,6 +201,7 @@ export class PinInputDiv extends HTMLElement {
             const target = !input.value && index > 0 ? index - 1 : index;
             this.#inputs[target].value = "";
             if (target !== index) this.#inputs[target].focus();
+            this.#publish();
         } else if (action !== undefined) this.#inputs[action].focus();
     }
 }

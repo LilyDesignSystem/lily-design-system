@@ -101,6 +101,7 @@
       <li><code>label</code>: string (optional when a <code>&lt;label for&gt;</code> (through <code>inputId</code>) or <code>labelledBy</code> names the control; tasks.md P85-T24) -- accessible name for the editable control, applied via <code>aria-label</code></li>
       <li><code>labelledBy</code>: string (optional) -- the id of a visible label that is not a <code>&lt;label&gt;</code> (a heading, a legend), set as <code>aria-labelledby</code> on the inner control; an <code>aria-labelledby</code> passed through the rest props lands on the root (tasks.md P85-T24; Svelte so far).</li>
       <li><code>editing</code>: boolean (default: false) -- whether the component is in edit mode; bindable</li>
+      <li><code>name</code>, <code>form</code>: string (optional) -- a form then submits what is shown (the draft while editing, else the value), and a form reset restores the first value (tasks.md P103-T8). Blazor does not follow a reset. In HTML and Alpine, put <code>name</code> on <code>.editable-input</code>.</li>
       <li><code>disabled</code>: boolean (default: false) -- whether editing is disabled</li>
     </ul>
 </section>

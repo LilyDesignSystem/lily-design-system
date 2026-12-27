@@ -71,6 +71,10 @@ const props = withDefaults(
          * Without it each input is named by `label`: no English default.
          */
         digitLabel?: (position: number, length: number) => string;
+        /** Form field name. A form then submits the whole code, from a hidden field. */
+        name?: string;
+        /** The id of the form the code belongs to, when the component is outside it. */
+        form?: string;
         /** Whether all inputs are disabled */
         disabled?: boolean;
     }>(),
@@ -109,7 +113,10 @@ function restore(next: string[]) {
         if (input) input.value = next[i];
     });
 }
-const takeReset = useFormResetOf(root, () => restore(pinSlots(initial, props.length)));
+const hidden = ref<HTMLInputElement | null>(null);
+// The hidden field knows its owner, which `form` may put elsewhere in the document.
+const owned = computed<Element | null>(() => hidden.value ?? root.value);
+const takeReset = useFormResetOf(owned, () => restore(pinSlots(initial, props.length)));
 const combinedValue = computed(() => digits.value.join(""));
 
 function enter(index: number, text: string, backspace = false) {
@@ -173,6 +180,15 @@ watchEffect(() => {
             :disabled="disabled"
             @input="(e: any) => handleInput(index, e)"
             @keydown="(e: any) => handleKeydown(index, e)"
+        />
+        <input
+            v-if="name"
+            ref="hidden"
+            type="hidden"
+            :name="name"
+            :form="form"
+            :value="combinedValue"
+            :disabled="disabled"
         />
     </div>
 </template>
