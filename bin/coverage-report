@@ -46,6 +46,16 @@ function sharedCopies(dir) {
     return found;
 }
 
+const metrics = ["lines", "branches", "functions", "statements"];
+function validCounts(metric) {
+    return (
+        Number.isSafeInteger(metric?.total) &&
+        Number.isSafeInteger(metric?.covered) &&
+        metric.covered >= 0 &&
+        metric.covered <= metric.total
+    );
+}
+
 function vitestCoverage(dir, include, exclude = []) {
     const cwd = join(top, dir);
     if (!existsSync(join(cwd, "node_modules", "@vitest", "coverage-v8"))) {
@@ -79,25 +89,37 @@ function vitestCoverage(dir, include, exclude = []) {
     const vitestBin = join(cwd, "node_modules/.bin/vitest");
     const cmd = existsSync(vitestBin) ? vitestBin : "npx";
     const cmdArgs = existsSync(vitestBin) ? args.slice(1) : args;
+    const report = join(cwd, "reports/coverage/coverage-summary.json");
+    // A successful command that wrote no report must not inherit a previous run's coverage.
+    rmSync(report, { force: true });
     execFileSync(cmd, cmdArgs, {
         cwd,
         stdio: ["ignore", "ignore", "inherit"],
         env,
     });
-    const summary = JSON.parse(
-        readFileSync(join(cwd, "reports/coverage/coverage-summary.json"), "utf8"),
-    );
+    if (!existsSync(report)) fail(dir + ": no coverage summary written");
+    const summary = JSON.parse(readFileSync(report, "utf8"));
+    if (!summary?.total) fail(dir + ": missing coverage totals");
     if (dir === "shared") {
         const missing = sharedSources(cwd).filter((file) => !summary[join(cwd, file)]);
         if (missing.length) fail("shared coverage omitted " + missing.join(", "));
     }
-    const pick = (k) => summary.total?.[k];
-    return {
-        lines: pick("lines"),
-        branches: pick("branches"),
-        functions: pick("functions"),
-        statements: pick("statements"),
-    };
+    const { total, ...files } = summary;
+    const entries = Object.entries(files);
+    if (!entries.length) fail(dir + ": no file coverage");
+    for (const kind of metrics) {
+        let covered = 0;
+        let count = 0;
+        for (const [file, row] of entries) {
+            const metric = row?.[kind];
+            if (!validCounts(metric)) fail(`${dir}: invalid ${kind} coverage for ${file}`);
+            covered += metric.covered;
+            count += metric.total;
+        }
+        if (covered !== total[kind]?.covered || count !== total[kind]?.total)
+            fail(`${dir}: ${kind} coverage total differs from file counts`);
+    }
+    return total;
 }
 
 function findFile(dir, name) {
@@ -225,16 +247,10 @@ if (existsSync(floorFile)) {
 const rows = selectedPackages.map(({ key, name, run }) => {
     console.log(`coverage: ${name}`);
     const result = run();
-    for (const kind of ["lines", "branches", "functions", "statements"]) {
+    for (const kind of metrics) {
         const metric = result[kind];
         if (metric === null && (kind === "functions" || kind === "statements")) continue;
-        if (
-            !Number.isSafeInteger(metric?.total) ||
-            !Number.isSafeInteger(metric?.covered) ||
-            metric.covered < 0 ||
-            metric.covered > metric.total ||
-            (kind === "lines" && !metric.total)
-        )
+        if (!validCounts(metric) || (kind === "lines" && !metric.total))
             fail(`${key}: invalid ${kind} coverage`);
     }
     return { key, name, ...result };

@@ -42,10 +42,8 @@ fs.copyFileSync("../summary.json", dir + "/coverage-summary.json");
     const metric = { total: 5, covered: 4 };
     function summary(lines = metric) {
         const branches = { total: 0, covered: 0 };
-        write(
-            "summary.json",
-            JSON.stringify({ total: { lines, branches, functions: metric, statements: metric } }),
-        );
+        const total = { lines, branches, functions: metric, statements: metric };
+        write("summary.json", JSON.stringify({ total, "component.ts": total }));
     }
     summary();
     const invoke = (...args) =>
@@ -168,5 +166,32 @@ test("malformed floors and missing or impossible counts cannot pass", (t) => {
         const result = run("--only", "shared");
         assert.equal(result.status, 1);
         assert.match(result.stderr, /invalid.*lines/i);
+    }
+});
+
+test("a runner that writes nothing cannot reuse a previous successful summary", (t) => {
+    const { run, write } = fixture(t);
+    const first = run("--only", "shared");
+    assert.equal(first.status, 0, first.stderr);
+    write("shared/node_modules/.bin/vitest", "#!/bin/sh\nexit 0\n");
+    const stale = run("--only", "shared");
+    assert.equal(stale.status, 1);
+    assert.match(stale.stderr, /shared.*no coverage summary/);
+});
+
+test("aggregate counts cannot hide missing, invalid or inconsistent file metrics", (t) => {
+    const { run, write, read } = fixture(t);
+    const { total } = JSON.parse(read("summary.json"));
+    for (const files of [
+        {},
+        { "component.ts": {} },
+        { "component.ts": { ...total, lines: { covered: 6, total: 5 } } },
+        { "component.ts": { ...total, branches: { covered: 0, total: 1 } } },
+        { "component.ts": { ...total, statements: { covered: 3, total: 5 } } },
+    ]) {
+        write("summary.json", JSON.stringify({ total, ...files }));
+        const result = run("--only", "react-headless");
+        assert.equal(result.status, 1, JSON.stringify(files));
+        assert.match(result.stderr, /react-headless.*(file|coverage)/);
     }
 });
