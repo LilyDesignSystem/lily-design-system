@@ -12,6 +12,16 @@ test.describe("axe: full component catalog", () => {
     for (const c of components) {
         test(`/components/${c.slug}`, async ({ page }) => {
             await page.goto(`/components/${c.slug}`);
+            // A theme fades an open dialog in (@starting-style), and axe measured its text half-way.
+            await page.waitForLoadState("networkidle");
+            await page.evaluate(() =>
+                Promise.all(
+                    document
+                        .getAnimations()
+                        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+                        .map((a) => a.finished.catch(() => undefined)),
+                ),
+            );
             const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
             const summary = results.violations
                 .map(

@@ -1,18 +1,18 @@
 <script lang="ts">
     // Move a card by touch (tasks.md P81-T1, the kanban-board spec §16). Native drag and drop does not start from a touch
-    // on most phones, so the board names its Move button (labels.moveButton) and a tap on it opens the card's "Move to"
+    // on most phones, so the board names its Move button (messages.moveButton) and a tap on it opens the card's "Move to"
     // list; a tap on a column moves the card there. The labels come from the English label pack, not written by hand.
     // e2e/task-board.spec.ts checks it with touch emulation in Chromium and WebKit.
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
     import KanbanBoard, {
         type KanbanCard,
         type KanbanColumn,
-        type KanbanLabels,
+        type KanbanMessages,
     } from "@lilydesignsystem/svelte-kanban-board";
     import { labelsFor, type LabelPack } from "@lilydesignsystem/svelte-locale-translations";
     import english from "@lilydesignsystem/svelte-locale-translations/en-001";
 
-    const labels = labelsFor("kanban-board", english as unknown as LabelPack) as KanbanLabels;
+    const messages = labelsFor("kanban-board", english as unknown as LabelPack) as KanbanMessages;
 
     const columns: KanbanColumn[] = [
         { id: "todo", title: "To do" },
@@ -49,7 +49,7 @@
         label="Team tasks"
         {columns}
         {cards}
-        {labels}
+        {messages}
         onMove={move}
     />
 </main>

@@ -3,6 +3,9 @@ import { test, expect } from "@playwright/test";
 // Control on Windows/Linux, Meta on macOS: Playwright's ControlOrMeta picks the platform's.
 const UNDO = "ControlOrMeta+z";
 const REDO = "ControlOrMeta+Shift+z";
+// WebKit on macOS merges consecutive insertText edits into one undo step; on Linux it does not, as CI showed.
+const mergesEdits = (browserName: string) =>
+    browserName === "webkit" && process.platform === "darwin";
 
 test.beforeEach(async ({ page }) => {
     await page.goto("/");
@@ -27,7 +30,7 @@ test("a tool applies, then native undo takes it back, then redo reapplies it", a
     await expect(ta).toHaveValue("**hello** world");
 });
 
-test("two tools undo back to the start (one step each; WebKit merges them into one)", async ({
+test("two tools undo back to the start (one step each; macOS WebKit merges them into one)", async ({
     page,
     browserName,
 }) => {
@@ -37,8 +40,7 @@ test("two tools undo back to the start (one step each; WebKit merges them into o
     await expect(ta).toHaveValue("***hello*** world");
 
     await page.keyboard.press(UNDO);
-    if (browserName === "webkit") {
-        // WebKit coalesces consecutive insertText edits into one undo step.
+    if (mergesEdits(browserName)) {
         await expect(ta).toHaveValue("hello world");
         return;
     }
@@ -64,7 +66,7 @@ test("the formatted text stays selected after a tool, so tools stack", async ({ 
     expect(sel).toBe("hello");
 });
 
-test("typing after a tool, undo removes the typing (WebKit also removes the tool: it merges the two)", async ({
+test("typing after a tool, undo removes the typing (macOS WebKit also removes the tool: it merges the two)", async ({
     page,
     browserName,
 }) => {
@@ -76,7 +78,7 @@ test("typing after a tool, undo removes the typing (WebKit also removes the tool
     await page.keyboard.type("!");
     await expect(ta).toHaveValue("**hello** world!");
     await page.keyboard.press(UNDO);
-    await expect(ta).toHaveValue(browserName === "webkit" ? "hello world" : "**hello** world");
+    await expect(ta).toHaveValue(mergesEdits(browserName) ? "hello world" : "**hello** world");
 });
 
 test("the value submits with a form under the field name", async ({ page }) => {

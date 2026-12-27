@@ -2,9 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 // Move a card by touch (tasks.md P81-T1, the kanban-board spec §16). Native drag and drop does not start from a touch on
 // most phones, so the board's Move button is the touch path: a tap opens the card's "Move to" list and a tap on a column
-// moves the card. Runs with touch emulation in Chromium and, as the webkit-touch project, on a phone-sized WebKit. The move's
-// announcement is not checked yet: the published 0.8.3 replaces it with the search count, fixed in the source on
-// 2026-12-13 and checked here after the next release.
+// moves the card. Runs with touch emulation in Chromium and, as the webkit-touch project, on a phone-sized WebKit.
 
 test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
 
@@ -39,6 +37,9 @@ test("a tap on the Move button, then on a column, moves the card", async ({ page
 
     await page.getByRole("listbox").getByRole("option", { name: "Done" }).tap();
     expect(await columnOf(page, "Book the meeting room")).toContain("Done");
+    await expect(page.locator(".kanban-board-status")).toHaveText(
+        "Book the meeting room moved to Done",
+    );
 });
 
 test("every movable card has a named Move button", async ({ page }) => {

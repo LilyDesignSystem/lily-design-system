@@ -46,9 +46,9 @@ test("a property drawer and a contact, then undo back to the start", async ({ pa
     await page.keyboard.type("abc");
     await expect(ta).toHaveValue("* Ship the release\n:PROPERTIES:\n:ID: abc\n:END:");
     await page.keyboard.press(UNDO);
-    // Chromium undoes the typing alone; WebKit merges it with the tool before it.
+    // The typing is undone alone, except by WebKit on macOS, which merges it with the tool before it.
     await expect(ta).toHaveValue(
-        info.project.name === "webkit"
+        info.project.name === "webkit" && process.platform === "darwin"
             ? "* Ship the release"
             : "* Ship the release\n:PROPERTIES:\n:ID: \n:END:",
     );

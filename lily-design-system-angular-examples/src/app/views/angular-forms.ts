@@ -57,7 +57,8 @@ import { CheckboxInput } from "../components/CheckboxInput";
         </lily-radio-group>
 
         <p>
-          <lily-switch-button label="Reminders" formControlName="reminders">Reminders</lily-switch-button>
+          <span>Reminders</span>
+          <lily-switch-button label="Reminders" formControlName="reminders" />
         </p>
 
         <p>
