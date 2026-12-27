@@ -1,5 +1,5 @@
-// Escape in a search field (tasks.md P96-T53, P96-T60). Shared by the Vue, Solid, Angular and Web Components catalogs;
-// Svelte (SearchInput.svelte) and React (SearchInput.tsx) have the same rule.
+// Escape in a search field (tasks.md P96-T53, P96-T60). Shared by every web catalog except Svelte
+// (SearchInput.svelte) and React (SearchInput.tsx), which write the same rule in the component.
 
 /**
  * A `keydown` listener for the field itself. Escape clears text that is there, in every browser, fires `input`, and

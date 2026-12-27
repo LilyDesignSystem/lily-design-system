@@ -4209,7 +4209,7 @@
    "story": "lily-design-system-alpine-headless/components/search-input.stories.ts",
    "use": "node_modules/@lilydesignsystem/alpine-headless/components/search-input.html",
    "docPath": "lily-design-system-alpine-headless/components/search-input.md",
-   "doc": "# SearchInput\n\nAn input for entering a search query `<input type=\"search\">`.\n\n- HTML tag: `<input>`\n- CSS class: `search-input`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<input\n  class=\"search-input\"\n  type=\"search\"\n  aria-label=\"\"\n/>\n```\n\n## Keyboard\n\nTab to focus, standard input keyboard interactions\n\n## Accessibility\n\nthe search input's implicit searchbox role, aria-label for accessible name\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
+   "doc": "# SearchInput\n\nAn input for entering a search query `<input type=\"search\">`.\n\n- HTML tag: `<input>`\n- CSS class: `search-input`\n\n## Markup\n\nThe markup to copy, as the package ships it.\n\n```html\n<input\n  class=\"search-input\"\n  type=\"search\"\n  aria-label=\"\"\n  x-data\n  x-lily-search-input\n/>\n```\n\n## Keyboard\n\nEscape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. Otherwise standard text input keys.\n\n## Accessibility\n\nthe search input's implicit searchbox role, aria-label for accessible name\n\n## Requires\n\nAlpine.js with the Lily plugin (lily-alpine.js)\n"
   },
   "section-heading": {
    "name": "SectionHeading",

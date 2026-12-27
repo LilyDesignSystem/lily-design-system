@@ -3827,7 +3827,7 @@
    "test": "lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/Components/SearchInputTests.cs",
    "use": "@using LilyBlazorHeadless.Components",
    "docPath": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.md",
-   "doc": "# SearchInput\n\nAn input for entering a search query <input type=\"search\">.\n\nSee `components/search-input/index.md` for canonical documentation.\n\n## Parameters\n\n- `Label`: string (required) — accessible label set on `aria-label`\n- `CssClass`: string — extra CSS classes appended to `search-input`\n- `ChildContent`: RenderFragment — component content\n- `AdditionalAttributes`: catches unmatched HTML attributes\n\n## Usage\n\n```razor\n<SearchInput Label=\"...\">\n    Content\n</SearchInput>\n```\n"
+   "doc": "# SearchInput\n\nAn input for entering a search query <input type=\"search\">.\n\nSee `components/search-input/index.md` for canonical documentation.\n\n## Parameters\n\n- `Label`: string (required) — accessible label set on `aria-label`\n- `CssClass`: string — extra CSS classes appended to `search-input`\n- `ChildContent`: RenderFragment — component content\n- `AdditionalAttributes`: catches unmatched HTML attributes\n\n## Usage\n\n```razor\n<SearchInput Label=\"...\">\n    Content\n</SearchInput>\n```\n\n## Keyboard\n\nEscape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. The component loads `SearchInput.razor.js` for this, so a bUnit test that renders it sets `JSInterop.Mode = JSRuntimeMode.Loose`, or sets up `SearchInput.ModulePath`.\n"
   },
   "section-heading": {
    "name": "SectionHeading",

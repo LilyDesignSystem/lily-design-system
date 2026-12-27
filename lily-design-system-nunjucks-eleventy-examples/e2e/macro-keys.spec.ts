@@ -13,6 +13,15 @@ test("tool-bar: the arrows move between its buttons", async ({ page }) => {
     await expect(buttons.first()).toBeFocused();
 });
 
+test("search-input: Escape clears the text", async ({ page }) => {
+    await page.goto("/components/search-input/");
+    const input = page.locator("input.search-input").first();
+    await input.fill("flu");
+    // A synthetic key has no default action, so only the script can have cleared it (tasks.md P96-T60).
+    await input.dispatchEvent("keydown", { key: "Escape" });
+    await expect(input).toHaveValue("");
+});
+
 test("scroll-bar: Page Down moves aria-valuenow", async ({ page }) => {
     await page.goto("/components/scroll-bar/");
     const bar = page.locator(".scroll-bar").first();

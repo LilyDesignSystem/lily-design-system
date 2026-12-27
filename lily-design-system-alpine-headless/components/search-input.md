@@ -14,12 +14,14 @@ The markup to copy, as the package ships it.
   class="search-input"
   type="search"
   aria-label=""
+  x-data
+  x-lily-search-input
 />
 ```
 
 ## Keyboard
 
-Tab to focus, standard input keyboard interactions
+Escape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. Otherwise standard text input keys.
 
 ## Accessibility
 

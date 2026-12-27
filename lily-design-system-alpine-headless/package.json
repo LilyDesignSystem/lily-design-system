@@ -68,6 +68,7 @@
     "dial-keys.js",
     "pin-keys.js",
     "search-action.js",
+    "search-escape.js",
     "clipboard-copy.js",
     "accordion-reset.js",
     "after-form-reset.js",

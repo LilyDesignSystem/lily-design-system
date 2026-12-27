@@ -4209,7 +4209,7 @@
    "story": "lily-design-system-nunjucks-headless/components/search-input/macro.stories.ts",
    "use": "{% from \"components/search-input/macro.njk\" import searchInput %}",
    "docPath": "lily-design-system-nunjucks-headless/components/search-input/index.md",
-   "doc": "# SearchInput\n\nAn input for entering a search query <input type=\"search\">.\n\n## Canonical documentation\n\nSee [components/search-input/index.md](../../../components/search-input/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/search-input/macro.njk\" import searchInput %}\n\n{{ searchInput({ }) }}\n```\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
+   "doc": "# SearchInput\n\nAn input for entering a search query <input type=\"search\">.\n\n## Canonical documentation\n\nSee [components/search-input/index.md](../../../components/search-input/index.md) for the full component documentation, including ARIA, keyboard interactions, params, and usage guidance.\n\n## Nunjucks usage\n\n```njk\n{% from \"components/search-input/macro.njk\" import searchInput %}\n\n{{ searchInput({ }) }}\n```\n\n## Keyboard\n\nEscape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. `components/widget-init.js` does this: call `autoInit()` once.\n\n## Files\n\n- `macro.njk` — Nunjucks macro implementation\n- `macro.test.js` — vitest render test\n\n---\n\nLily™ and Lily Design System™ are trademarks.\n"
   },
   "section-heading": {
    "name": "SectionHeading",

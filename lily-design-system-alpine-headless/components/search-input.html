@@ -4,7 +4,7 @@
   Description: an input for entering a search query <input type="search">
   HTML tag: <input>
   CSS class: search-input
-  Keyboard: Tab to focus, standard input keyboard interactions
+  Keyboard: Escape clears the text, and keeps a dialog or popup around the field open; standard text input keys otherwise
   Accessibility: the search input's implicit searchbox role, aria-label for accessible name
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
@@ -13,4 +13,6 @@
   class="search-input"
   type="search"
   aria-label=""
+  x-data
+  x-lily-search-input
 />

@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `SearchInput`: Escape clears the text and stops there, so a dialog or popup around the field stays open; WebKit did neither by itself. The component now loads `SearchInput.razor.js`, so a bUnit test that renders it needs `JSInterop.Mode = JSRuntimeMode.Loose` or a set up for `SearchInput.ModulePath` (tasks.md P96-T60).
 - **Added:** `Expander` takes `Trigger` (the button's content in place of the label), `Actions` (controls beside the button, never inside it, in `.expander-actions`) and `Region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).
 - **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Fixed:** `Splitter`: a `Value`, `Min`, `Max` or `UnitSize` changed from outside moved `aria-valuenow` but not the divider. `--splitter-position` is rendered now, a value outside the range is reported in range, and a comma-decimal culture writes a point (tasks.md P85-T9).

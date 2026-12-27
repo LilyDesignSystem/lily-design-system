@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `searchInput`: with `widget-init.js`, Escape clears the text and stops there, so a dialog or popup around the field stays open. WebKit did neither by itself (tasks.md P96-T60).
 - **Fixed:** `expander`: the button also has `expander-trigger`, the sub-class themes style; `expander-button` stays (tasks.md P96-T75).
 - **Fixed:** `insetText` with a `role` in `attributes` wrote the attribute twice, and `note` won. It takes `role` now, from either, once; `false` leaves it out (tasks.md P85-T26).
 - **Fixed:** a `disabledFocusable` button ran a handler the page had attached before `widget-init.js`, such as an `onclick` attribute, while disabled. The refusal now runs first (tasks.md P85-T15).

@@ -13,6 +13,7 @@
 
 import { composerEnter, syncComposerSend } from "./composer-enter.js";
 import { searchValue } from "./search-action.js";
+import { clearOnEscape } from "./search-escape.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
 import { dialKey, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
@@ -381,6 +382,12 @@ export default function lily(Alpine) {
         };
         el.addEventListener("click", refuse, true);
         cleanup(() => el.removeEventListener("click", refuse, true));
+    });
+
+    // A search field: x-lily-search-input. Escape clears the text and stops there, so a dialog around it stays open.
+    Alpine.directive("lily-search-input", (el, _, { cleanup }) => {
+        el.addEventListener("keydown", clearOnEscape);
+        cleanup(() => el.removeEventListener("keydown", clearOnEscape));
     });
 
     // A split view, on its root: the divider's keys, and data-split-percent kept in step.
