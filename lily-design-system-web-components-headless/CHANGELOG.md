@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` written on a composite (`lily-autosuggest`, `lily-editable`, `lily-tree-select` and nine more) stayed on the wrapper, where nothing reads them. They now go on the control inside, after any id the control already has, and follow a change (tasks.md P96-T30).
 - **Fixed:** `lily-field` around a composite (`lily-combobox`, `lily-select-with-extras`, `lily-tree-select` and eight more)
   gave its id to the composite's host, so the inner control had no label, description or error state unless both elements
   had the same `input-id`. Field now passes its id to the composite's `input-id`, and uses the composite's own when it

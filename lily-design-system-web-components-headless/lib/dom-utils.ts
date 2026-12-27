@@ -252,9 +252,14 @@ export function passThroughAttributes(
 /**
  * Name the control inside a composite from its host (tasks.md P85-T24): `input-id` is the control's id, for a <label for>;
  * `labelled-by` is its aria-labelledby; `label` its aria-label. An empty one names nothing. A popup list, which has no
- * <label>, takes the last two.
+ * <label>, takes the last two. The host's description and error state go on the control too (describeControl).
  */
-export function nameControl(host: Element, control: Element, popup?: Element | null): void {
+export function nameControl(
+    host: Element,
+    control: Element,
+    popup?: Element | null,
+    own?: OwnDescription,
+): void {
     const set = (el: Element, name: string, value: string | null) =>
         value ? el.setAttribute(name, value) : el.removeAttribute(name);
     set(control, "id", host.getAttribute("input-id"));
@@ -262,6 +267,59 @@ export function nameControl(host: Element, control: Element, popup?: Element | n
         set(el, "aria-labelledby", host.getAttribute("labelled-by"));
         set(el, "aria-label", host.getAttribute("label"));
     }
+    describeControl(host, control, own);
+}
+
+/** The attributes of a composite's host that belong on the control inside; a composite observes them. */
+export const DESCRIBED: readonly string[] = [
+    "aria-describedby",
+    "aria-invalid",
+    "aria-errormessage",
+];
+
+export interface OwnDescription {
+    /** Ids a component takes by an attribute of its own, such as Combobox's described-by. */
+    ids?: string | null;
+    /** An error shown by an attribute of its own, such as Combobox's invalid. */
+    invalid?: boolean;
+    /** False for a control that takes no error state, such as Editable's button. */
+    state?: boolean;
+}
+
+// What was last put on each control, so only that is taken back: a counter's id or a Field's words stay.
+const forwarded = new WeakMap<Element, { ids: string[]; attributes: Set<string> }>();
+
+const tokens = (value: string | null | undefined): string[] =>
+    (value ?? "").split(/\s+/).filter(Boolean);
+
+/**
+ * Put the host's aria-describedby, aria-invalid and aria-errormessage on the control inside a composite (tasks.md P96-T30):
+ * on the host they describe the wrapper, which nothing reads. Ids already on the control stay, ahead of the host's.
+ */
+export function describeControl(host: Element, control: Element, own: OwnDescription = {}): void {
+    const before = forwarded.get(control) ?? { ids: [], attributes: new Set<string>() };
+    const current = tokens(control.getAttribute("aria-describedby")).filter(
+        (id) => !before.ids.includes(id),
+    );
+    const wanted = [...tokens(own.ids), ...tokens(host.getAttribute("aria-describedby"))];
+    const added = [...new Set(wanted)].filter((id) => !current.includes(id));
+    if (before.ids.length || added.length) {
+        const next = [...current, ...added].join(" ");
+        if (next) control.setAttribute("aria-describedby", next);
+        else control.removeAttribute("aria-describedby");
+    }
+    const state = own.state !== false;
+    const values = [
+        ["aria-invalid", own.invalid ? "true" : host.getAttribute("aria-invalid")],
+        ["aria-errormessage", host.getAttribute("aria-errormessage")],
+    ] as const;
+    for (const [name, value] of values) {
+        if (state && value !== null) {
+            control.setAttribute(name, value);
+            before.attributes.add(name);
+        } else if (before.attributes.delete(name)) control.removeAttribute(name);
+    }
+    forwarded.set(control, { ids: added, attributes: before.attributes });
 }
 
 /** The elements a <label> can label (HTML's labelable elements, less the form-associated custom elements). */

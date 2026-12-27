@@ -29,12 +29,18 @@
 //   - components/editable/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nameControl, nextId, applySelfClassName } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    nextId,
+    applySelfClassName,
+    describeControl,
+    DESCRIBED,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class Editable extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["input-id", "labelled-by", "label", "value", "editing", "disabled"];
+        return ["input-id", "labelled-by", "label", "value", "editing", "disabled", ...DESCRIBED];
     }
 
     #built = false;
@@ -67,8 +73,16 @@ export class Editable extends HTMLElement {
         this.#sync();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    attributeChangedCallback(name: string): void {
+        // A description or error state changes nothing else, so what is being typed is left alone.
+        if (!DESCRIBED.includes(name)) this.#sync();
+        else if (this.#built) this.#describe();
+    }
+
+    // The button that shows the value takes the description too; only the input takes the error state.
+    #describe(): void {
+        describeControl(this, this.#input!);
+        describeControl(this, this.#display!, { state: false });
     }
 
     get value(): string {
@@ -90,6 +104,7 @@ export class Editable extends HTMLElement {
         const input = this.#input!;
 
         nameControl(this, input);
+        describeControl(this, display, { state: false });
         // Both controls are in the page, one hidden, so the id a <label for> points to goes to the one that shows. The
         // button's name starts with its own value; the visible label labelled-by points to is added to it.
         const labelledBy = this.getAttribute("labelled-by");
