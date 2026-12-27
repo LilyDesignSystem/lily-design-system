@@ -7,6 +7,9 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.18.0 — 2026-12-27
+
+- **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.
 - **Added:** `form` on the `inputWithMask`, `mentionsInput`, `passwordInputOrTextInputDiv`, `textAreaInputWithCharacterCounter` and `textInputWithSearch` macros, for a control outside its form (tasks.md P96-T58).
 
 ## 0.17.0 — 2026-12-27

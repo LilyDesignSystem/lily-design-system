@@ -15,6 +15,9 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.22.0 — 2026-12-27
+
+- **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.
 - **Fixed:** `name` and `form` on `lily-input-with-mask`, `lily-mentions-input`, `lily-password-input-or-text-input-div`, `lily-text-area-input-with-character-counter` and `lily-text-input-with-search` now reach the inner control, so a form submits what was typed (tasks.md P96-T58).
 
 ## 0.21.0 — 2026-12-27

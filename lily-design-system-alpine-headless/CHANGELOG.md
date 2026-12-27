@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.10.1 — 2026-12-27
+
+- **Fixed** nested navigation now skips unavailable controls, returns focus to the current opener after a render and keeps its path when a listener edits the reported values.
+
 ## 0.10.0 — 2026-12-27
 
 - **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.

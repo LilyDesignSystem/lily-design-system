@@ -11,6 +11,12 @@ highlights.
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-27
+
+- **Added** form ownership and field names for composite text inputs in eight web catalogs. Form submission now includes the text entered in the inner control.
+- **Fixed** nested navigation in all ten web catalogs. Back returns focus to the current opener after a render. Unavailable controls are skipped, and editing a reported path no longer redirects focus.
+- **Fixed** coverage checks that could accept stale reports or totals inconsistent with the underlying files.
+
 ## 0.10.0 — 2026-12-27
 
 - **Added** server-side processing for data grids and support for asynchronous saves in grids and boards. Rejected edits keep the draft so the user can correct it.

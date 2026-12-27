@@ -4,7 +4,7 @@
  "language": "vue",
  "package": "@lilydesignsystem/vue-headless",
  "identifiersPackage": "@lilydesignsystem/vue-headless-identifiers",
- "version": "0.19.0",
+ "version": "0.20.0",
  "identifiersVersion": "0.4.1",
  "supports": "vue ^3.4.0",
  "registry": "npm",

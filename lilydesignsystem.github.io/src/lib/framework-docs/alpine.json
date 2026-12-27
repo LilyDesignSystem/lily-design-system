@@ -4,7 +4,7 @@
  "language": "html",
  "package": "@lilydesignsystem/alpine-headless",
  "identifiersPackage": "@lilydesignsystem/alpine-headless-identifiers",
- "version": "0.10.0",
+ "version": "0.10.1",
  "identifiersVersion": "0.4.1",
  "supports": "alpinejs ^3.14.0",
  "registry": "npm",
