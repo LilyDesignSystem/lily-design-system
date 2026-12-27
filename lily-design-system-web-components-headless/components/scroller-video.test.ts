@@ -66,6 +66,17 @@ describe("ScrollerVideo", () => {
         expect(video.playsInline).toBe(true);
     });
 
+    test("applies the localized role description and preload when first connected", () => {
+        const host = render(
+            '<lily-scroller-video src="/story.mp4" alt="Le port" role-description="vidéo" preload="metadata"></lily-scroller-video>',
+        );
+
+        const background = host.querySelector('[role="img"]')!;
+        expect(background.getAttribute("aria-label")).toBe("Le port");
+        expect(background.getAttribute("aria-roledescription")).toBe("vidéo");
+        expect(background.querySelector("video")?.preload).toBe("metadata");
+    });
+
     test("wraps the video in a role=img background with aria-roledescription and alt text", () => {
         const host = render(MARKUP);
 
