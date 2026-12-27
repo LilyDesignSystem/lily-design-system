@@ -27,30 +27,30 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 Weight measurement in a patient record form:
 
-```html
+```svelte
 <MeasurementInstanceInput
   label="Weight"
-  value="{weight}"
+  value={weight}
   required
 />
 ```
 
 Temperature measurement with disabled state:
 
-```html
+```svelte
 <MeasurementInstanceInput
   label="Body temperature"
-  value="{temperature}"
-  disabled="{isReadOnly}"
+  value={temperature}
+  disabled={isReadOnly}
 />
 ```
 
 Dosage entry in a pharmacy application:
 
-```html
+```svelte
 <MeasurementInstanceInput
   label="Dosage"
-  value="{dosage}"
+  value={dosage}
 />
 ```
 

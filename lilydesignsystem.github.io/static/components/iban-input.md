@@ -22,14 +22,14 @@ IbanInput is a headless input for entering an International Bank Account Number 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="IBAN"
   required
 >
   <IbanInput
     label="IBAN"
-    value="{value}"
+    {value}
     required
   />
   <Hint

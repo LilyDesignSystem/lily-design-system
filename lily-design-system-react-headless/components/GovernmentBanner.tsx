@@ -97,7 +97,9 @@ export default function GovernmentBanner({
             {...restProps}
         >
             <header className="government-banner-header">
-                <span className="government-banner-text">{headerText}</span>
+                <span className="government-banner-headline government-banner-text">
+                    {headerText}
+                </span>
                 <button
                     type="button"
                     className="government-banner-toggle"

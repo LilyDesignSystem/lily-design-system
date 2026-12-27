@@ -16,14 +16,15 @@
     Unmatched attributes spread onto the root <div>.
 *@
 
-<div class="@($"editable {CssClass}".Trim())" @attributes="AdditionalAttributes">
+@{ var aria = Aria; }
+<div class="@($"editable {CssClass}".Trim())" @attributes="aria.Wrapper">
     @if (Editing)
     {
-        <input @ref="_input" class="editable-input" type="text" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" value="@_draft" @oninput="e => _draft = e.Value?.ToString() ?? string.Empty" @onkeydown="OnInputKeyDown" />
+        <input @ref="_input" class="editable-input" type="text" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" value="@_draft" @oninput="e => _draft = e.Value?.ToString() ?? string.Empty" @onkeydown="OnInputKeyDown" />
     }
     else
     {
-        <button @ref="_button" type="button" class="editable-button" id="@ButtonId" aria-labelledby="@(string.IsNullOrEmpty(LabelledBy) ? null : $"{ButtonId} {LabelledBy}")" aria-label="@AccessibleName" disabled="@Disabled" @onclick="StartEditing">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Value)))</button>
+        <button @ref="_button" type="button" class="editable-button" id="@ButtonId" aria-labelledby="@(aria.LabelledBy is null ? null : $"{ButtonId} {aria.LabelledBy}")" aria-describedby="@aria.DescribedBy" aria-label="@AccessibleName(aria.Label)" disabled="@Disabled" @onclick="StartEditing">@(ChildContent ?? (RenderFragment)(b => b.AddContent(0, Value)))</button>
     }
 </div>
 
@@ -62,13 +63,15 @@
         }
         catch (InvalidOperationException) { } // not interactive (static rendering): nothing to focus
     }
-    private string? AccessibleName =>
-        string.IsNullOrEmpty(Label) ? null : string.IsNullOrEmpty(Value) ? Label : $"{Value}, {Label}";
+    private string? AccessibleName(string? field) =>
+        field is null ? null : string.IsNullOrEmpty(Value) ? field : $"{Value}, {field}";
     private readonly string _buttonId = $"editable-{Guid.NewGuid():N}";
     // The button's name starts with its own value; the visible label LabelledBy points to is added to it. An empty button
     // takes InputId, so a <label for> names it.
     private string ButtonId =>
-        string.IsNullOrEmpty(Value) && string.IsNullOrEmpty(LabelledBy) && !string.IsNullOrEmpty(InputId) ? InputId : _buttonId;
+        string.IsNullOrEmpty(Value) && Aria.LabelledBy is null && !string.IsNullOrEmpty(InputId) ? InputId : _buttonId;
+
+    private CompositeAria Aria => CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy);
 
     protected override void OnInitialized() => _draft = Value;
 

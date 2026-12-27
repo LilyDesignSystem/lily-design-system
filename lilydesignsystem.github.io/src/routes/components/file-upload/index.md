@@ -29,18 +29,18 @@ A file upload component provides a button-triggered file picker for uploading fi
 
 ## Usage
 
-```html
+```svelte
 <Field label="Upload a scan of your referral letter">
   <Hint>The file must be a JPG, PNG, or PDF and be smaller than 5MB</Hint>
   <FileUpload
     label="Upload files"
     accept=".jpg,.png,.pdf"
-    onchange="{handleFiles}"
+    onchange={handleFiles}
   />
 </Field>
 ```
 
-```html
+```svelte
 <Field
   label="Upload your test results"
   error="true"
@@ -49,7 +49,7 @@ A file upload component provides a button-triggered file picker for uploading fi
   <FileUpload
     label="Upload files"
     accept=".jpg,.png,.pdf"
-    onchange="{handleFiles}"
+    onchange={handleFiles}
   />
 </Field>
 ```

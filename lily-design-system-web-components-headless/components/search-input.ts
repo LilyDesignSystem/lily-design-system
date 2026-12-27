@@ -10,14 +10,16 @@
 //   required, disabled — presence-based booleans.
 //   ...rest — spread onto the <input>.
 //
-// Keyboard: Escape clears the field, Enter submits the containing form —
-// both native <input type="search"> behaviour.
+// Keyboard: Escape clears text that is there, in every browser, and stops there so a dialog
+// or popup around it stays open; on an empty field it passes through (tasks.md P96-T60). Enter submits the containing
+// form, as a native <input type="search"> does.
 //
 // References:
 //   - components/search-input/index.md (canonical contract)
 //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
 import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { clearOnEscape } from "../lib/search-escape.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled"]);
 
@@ -45,6 +47,7 @@ export class SearchInput extends HTMLElement {
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);
+        input.addEventListener("keydown", clearOnEscape);
 
         this.appendChild(input);
         this.#input = input;

@@ -1,0 +1,32 @@
+---
+title: "Card: a publication"
+components: [card]
+tags: [card, publication, document, link]
+---
+
+<!-- A publication as one card (tasks.md P95-T11). The link's text is the title and leads to the page you can read; what
+     kind of publication it is and its dates are words, each date in a <time>, linked to the link with aria-describedby.
+     The other format is its own link, above the card's link, and says which publication it is, its type and its size, so
+     it still makes sense when a screen reader lists the links. Every word, date format and unit is the consumer's. -->
+<div class="card">
+  <h3>
+    <a
+      href="/publications/winter-vaccination-guidance"
+      aria-describedby="winter-guidance-details"
+      data-lily-card-link
+      >Winter vaccination guidance for care homes</a
+    >
+  </h3>
+  <p id="winter-guidance-details">
+    Guidance, published <time datetime="2026-11-03">3 November 2026</time>, updated
+    <time datetime="2026-12-01">1 December 2026</time>
+  </p>
+  <p>Who is offered which vaccine, when to book, and how to record consent.</p>
+  <p>
+    <a
+      href="/publications/winter-vaccination-guidance.pdf"
+      type="application/pdf"
+      >Winter vaccination guidance as a PDF, 640 KB</a
+    >
+  </p>
+</div>

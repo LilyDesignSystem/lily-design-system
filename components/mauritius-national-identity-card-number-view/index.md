@@ -19,12 +19,12 @@ MauritiusNationalIdentityCardNumberView is a headless read-only display of Mauri
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Identity Card number">
     <MauritiusNationalIdentityCardNumberView
       label="National Identity Card number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

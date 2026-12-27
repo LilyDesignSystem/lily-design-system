@@ -19,12 +19,12 @@ OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiView is a headless read-o
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal identification number (JShShIR / PINFL)">
     <OzbekistonJismoniyShaxsningShaxsiyIdentifikatsionRaqamiView
       label="Personal identification number (JShShIR / PINFL)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

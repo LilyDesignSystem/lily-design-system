@@ -20,11 +20,11 @@ EmptyState is a headless container for the state shown when a list, table, searc
 
 ## Usage
 
-```html
+```svelte
 <EmptyState label="No messages">
   <h2>No messages yet</h2>
   <p>Messages you receive will appear here.</p>
-  <button type="button">Write a message</button>
+  <Button type="button">Write a message</Button>
 </EmptyState>
 ```
 

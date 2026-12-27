@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, toRef } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, toRef, watch, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { attachMentions } from "./widget-keys";
 import { usePopoverState } from "./popover";
 // MentionsInput component
@@ -40,9 +41,12 @@ import { usePopoverState } from "./popover";
 //   - Ant Design Mentions: https://ant.design/components/mentions
 
 import { useId, ref } from "vue";
-import { useFormResetToProp } from "./form-reset";
+import { useFormResetOf } from "./form-reset";
 
 const suggestionsId = `${useId()}-suggestions`;
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -53,6 +57,9 @@ const props = withDefaults(
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
         labelledBy?: string;
         /** Input value. */
+        /** v-model. */
+        modelValue?: string;
+        /** The text, one way. */
         value?: string;
         /** Character that opens the suggestions panel. */
         triggerChar?: string;
@@ -64,7 +71,8 @@ const props = withDefaults(
         disabled?: boolean;
     }>(),
     {
-        value: "",
+        modelValue: undefined,
+        value: undefined,
         triggerChar: "@",
         expanded: false,
         placeholder: undefined,
@@ -72,15 +80,35 @@ const props = withDefaults(
     },
 );
 
-const field = ref<HTMLInputElement | null>(null);
-useFormResetToProp(field, () => props.value);
-
 const emit = defineEmits<{
     (e: "input", event: Event): void;
     (e: "update:expanded", open: boolean): void;
     (e: "query", query: string): void;
     (e: "select", value: string): void;
+    (e: "update:modelValue", value: string): void;
 }>();
+
+const field = ref<HTMLInputElement | null>(null);
+
+// What the field shows: v-model's value, else `value`, else what was typed. Bound to `value` alone, a re-render
+// wrote that prop back over the typed text (tasks.md P96-T58).
+const given = () => props.modelValue ?? props.value;
+const typed = ref(given() ?? "");
+watch(given, (next) => (typed.value = next ?? ""));
+const initial = props.modelValue;
+useFormResetOf(field, () => {
+    // v-model goes back to what it started with; otherwise the field goes back to `value`.
+    const next = (initial === undefined ? props.value : initial) ?? "";
+    typed.value = next;
+    field.value!.value = next; // a reset is only followed for a field that is there
+    if (initial !== undefined) emit("update:modelValue", next);
+});
+
+function onInput(event: Event) {
+    typed.value = (event.target as HTMLInputElement).value;
+    emit("update:modelValue", typed.value);
+    emit("input", event);
+}
 const panelEl = shallowRef<HTMLElement | null>(null);
 usePopoverState(panelEl, toRef(props, "expanded"));
 const rootEl = shallowRef<HTMLElement | null>(null);
@@ -93,6 +121,14 @@ onMounted(() => {
     });
 });
 onBeforeUnmount(() => detach?.());
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -101,23 +137,23 @@ onBeforeUnmount(() => detach?.());
         ref="rootEl"
         class="mentions-input"
         :data-trigger-char="triggerChar"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <input
             class="mentions-input-control"
             type="text"
             role="combobox"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             aria-haspopup="listbox"
             :aria-controls="suggestionsId"
             :aria-expanded="expanded"
             aria-autocomplete="list"
             ref="field"
-            :value="value"
+            :value="typed"
             :placeholder="placeholder"
             :disabled="disabled"
-            @input="$emit('input', $event)"
+            @input="onInput"
         />
         <div
             class="mentions-input-suggestions"

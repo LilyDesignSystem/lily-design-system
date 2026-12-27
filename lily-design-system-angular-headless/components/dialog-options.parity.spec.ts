@@ -153,3 +153,26 @@ test("Dialog never closes by its backdrop when dismissible is false", () => {
     click(outside, outside);
     expect(open()).toBe(true);
 });
+
+// Safari does not focus a button it is clicked on (tasks.md P85-T38). jsdom's click() does not either, so a dialog opened
+// while the click is being dispatched finds no focused opener.
+test.each(["Dialog", "AlertDialog", "Drawer"])(
+    "%s gives focus back to a button that was clicked but not focused",
+    (kind) => {
+        const fixture = TestBed.createComponent(Page);
+        document.body.append(fixture.nativeElement);
+        fixture.componentInstance.kind = kind;
+        fixture.detectChanges();
+        const opener = button("Open");
+        const set = (value: boolean) => {
+            fixture.componentInstance.open.set(value);
+            fixture.detectChanges();
+        };
+        // As a zone.js app: change detection runs before the click is over.
+        opener.addEventListener("click", () => set(true));
+        opener.click();
+        expect(document.querySelector("dialog")!.contains(document.activeElement)).toBe(true);
+        set(false);
+        expect(document.activeElement).toBe(opener);
+    },
+);

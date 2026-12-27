@@ -24,10 +24,10 @@ The component supports `selected` for pre-selecting an option and `disabled` for
 
 ## Usage
 
-```html
+```svelte
 <select>
-  <option value="us">United States</option>
-  <option value="uk">United Kingdom</option>
+  <Option value="us">United States</Option>
+  <Option value="uk">United Kingdom</Option>
 </select>
 ```
 

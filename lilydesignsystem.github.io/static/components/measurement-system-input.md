@@ -27,19 +27,19 @@ The component uses `aria-label` for accessible labeling in a headless context, a
 
 Measurement system selection in a user preferences form:
 
-```html
+```svelte
 <MeasurementSystemInput
   label="Measurement system"
-  value="{system}"
+  value={system}
 />
 ```
 
 Required measurement system in a clinical configuration:
 
-```html
+```svelte
 <MeasurementSystemInput
   label="System"
-  value="{system}"
+  value={system}
   required
 />
 ```

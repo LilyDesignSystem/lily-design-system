@@ -564,3 +564,61 @@ describe("an error of the form as a whole (tasks.md P86-T6)", () => {
         expect(box()).toBeNull();
     });
 });
+
+describe("ownLabel and errorPrefix (tasks.md P85-T4)", () => {
+    test("an ownLabel field draws its own label, hint and error; the editor draws none and passes their ids", async () => {
+        const el = document.createElement("lily-record-editor") as RecordEditor<"outline">;
+        el.setAttribute("label", "Edit");
+        el.setAttribute("confirm-label", "Done");
+        el.setAttribute("cancel-label", "Cancel");
+        el.setAttribute("error-prefix", "Error:");
+        const draft = createRecordDraft<"outline">(
+            [
+                {
+                    key: "outline",
+                    kind: "custom",
+                    label: "Outline",
+                    hint: "One per row",
+                    ownLabel: true,
+                },
+            ],
+            {},
+        );
+        const seen: RecordEditorCustomField<"outline">[] = [];
+        el.renderCustom = (field) => {
+            seen.push(field);
+            const area = document.createElement("textarea");
+            area.id = field.id;
+            return { node: area, update: () => {} };
+        };
+        el.draft = draft;
+        document.body.append(el);
+        const wrapper = document.querySelector('[data-key="outline"]')!;
+        expect(wrapper.querySelector(".record-editor-label, .record-editor-hint")).toBeNull();
+        const id = wrapper.querySelector("textarea")!.id;
+        expect(seen[0]).toMatchObject({
+            label: "Outline",
+            hint: "One per row",
+            hintId: `${id}-hint`,
+            errorId: `${id}-error`,
+            errorPrefix: "Error:",
+        });
+        expect(el.reject({ outline: "Too deep" })).toBe("outline");
+        expect(wrapper.querySelector(".record-editor-error")).toBeNull();
+        await vi.waitFor(() =>
+            expect(document.activeElement).toBe(wrapper.querySelector("textarea")),
+        );
+    });
+
+    test("errorPrefix is put before each error, in its own span, and described by the control", () => {
+        const { el, byLabel, button, type } = setup();
+        el.setAttribute("error-prefix", "Gwall:");
+        type(byLabel<HTMLInputElement>("Title"), "");
+        button("Done").click();
+        const title = byLabel<HTMLInputElement>("Title");
+        const error = el.querySelector('[data-key="title"] .record-editor-error')!;
+        expect(error.querySelector(".record-editor-error-prefix")!.textContent).toBe("Gwall:");
+        expect(error.textContent!.replace(/\s+/g, " ").trim()).toBe("Gwall: Enter a title");
+        expect(title.getAttribute("aria-describedby")).toContain(error.id);
+    });
+});

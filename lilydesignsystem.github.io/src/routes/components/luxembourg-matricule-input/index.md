@@ -22,14 +22,14 @@ LuxembourgMatriculeInput is a headless input for entering Luxembourg's Numéro d
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Numéro d'Identification Nationale (Matricule)"
   required
 >
   <LuxembourgMatriculeInput
     label="Numéro d'Identification Nationale (Matricule)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

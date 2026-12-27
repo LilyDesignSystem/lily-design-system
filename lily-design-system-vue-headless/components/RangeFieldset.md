@@ -34,30 +34,34 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 
 Price filter:
 
-```html
-<RangeFieldset
-  legend="Price"
-  minimumLabel="Lowest price"
-  maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
-  minimumName="price-min"
-  maximumName="price-max"
-/>
+```vue
+<template>
+  <RangeFieldset
+    legend="Price"
+    minimum-label="Lowest price"
+    maximum-label="Highest price"
+    v-model:minimum="minPrice"
+    v-model:maximum="maxPrice"
+    minimum-name="price-min"
+    maximum-name="price-max"
+  />
+</template>
 ```
 
 Age range in a search form:
 
-```html
-<RangeFieldset
-  legend="Age"
-  minimumLabel="Youngest age"
-  maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
-/>
+```vue
+<template>
+  <RangeFieldset
+    legend="Age"
+    minimum-label="Youngest age"
+    maximum-label="Oldest age"
+    :min="0"
+    :max="120"
+    v-model:minimum="youngest"
+    v-model:maximum="oldest"
+  />
+</template>
 ```
 
 ## Keyboard Interactions

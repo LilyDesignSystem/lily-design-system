@@ -41,11 +41,11 @@ The component manages the input value and dropdown open state as bindable props,
 
 Country selector with type-ahead filtering:
 
-```html
+```svelte
 <Combobox
   label="Select country"
-  value="{country}"
-  open="{countryOpen}"
+  value={country}
+  open={countryOpen}
 >
   <div role="option">United Kingdom</div>
   <div role="option">United States</div>
@@ -55,14 +55,14 @@ Country selector with type-ahead filtering:
 
 Medication picker with dynamic filtering:
 
-```html
+```svelte
 <Combobox
   label="Search medications"
-  value="{medQuery}"
-  open="{medOpen}"
+  value={medQuery}
+  open={medOpen}
 >
   {#each filteredMedications as med}
-  <div role="option">{med.name} ({med.dosage})</div>
+    <div role="option">{med.name} ({med.dosage})</div>
   {/each}
 </Combobox>
 ```

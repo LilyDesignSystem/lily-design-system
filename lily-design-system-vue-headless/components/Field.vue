@@ -66,8 +66,10 @@
 //   - WAI Forms Tutorial: https://www.w3.org/WAI/tutorials/forms/
 //   - WAI-ARIA Error Handling: https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21
 
-import { computed, ref, useId, watchEffect } from "vue";
+import { computed, onBeforeUpdate, ref, shallowRef, useAttrs, useId, watchEffect } from "vue";
 import { attachFieldLink, newFieldLinkMemory } from "./field-control";
+
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -120,12 +122,27 @@ const errorId = computed(() => `${fieldId.value}-error`);
 
 const generatedId = `field-${useId()}`;
 
+// The caller's attributes are placed by hand, so their aria-describedby cannot replace the ids below. It is read last,
+// on the fieldset or the control; a wrapper with a role keeps it. $attrs is not reactive, so it is noted per update.
+const attrs = useAttrs();
+const noteAttrs = () => ({
+    own: attrs["aria-describedby"] as string | undefined,
+    keepsOwn: props.as !== "fieldset" && Boolean(attrs.role),
+});
+const caller = shallowRef(noteAttrs());
+onBeforeUpdate(() => {
+    const next = noteAttrs();
+    if (next.own !== caller.value.own || next.keepsOwn !== caller.value.keepsOwn)
+        caller.value = next;
+});
+
 const describedByIds = computed(
     () =>
         [
             props.description ? descId.value : undefined,
             props.error ? errorId.value : undefined,
             props.describedBy,
+            caller.value.keepsOwn ? undefined : caller.value.own,
         ]
             .filter(Boolean)
             .join(" ") || undefined,
@@ -161,7 +178,10 @@ watchEffect(
         class="field"
         :data-required="required || undefined"
         :data-invalid="error ? '' : undefined"
-        :aria-describedby="as === 'fieldset' ? describedByIds : undefined"
+        v-bind="$attrs"
+        :aria-describedby="
+            as === 'fieldset' ? describedByIds : caller.keepsOwn ? caller.own : undefined
+        "
     >
         <component
             :is="as === 'fieldset' ? 'legend' : 'label'"

@@ -5,6 +5,31 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
+  `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
+  `TreeSelect`, your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` stayed on
+  the wrapper, where a screen reader does not read them. They now go to the control that takes focus, as in Svelte and
+  React; a wrapper with a `role` keeps them.
+- **Fixed:** an `aria-describedby` you pass to `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` or
+  `SignaturePad` replaced its description, error or attestation. It is now read after it, as in Svelte (tasks.md P96-T46).
+- **Fixed:** an `aria-describedby` you pass to `Field` replaced the description and error ids on `as="fieldset"`, so
+  neither was read. It is now read after them. On a plain field it goes to the control, as in Svelte, not the wrapper
+  (a wrapper with a `role` keeps it) (tasks.md P96-T46).
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
+- **Fixed:** the dialogs ignored `returnFocus` in real browsers: closing gives focus back to the opener by itself, which the
+  component then took for focus having moved elsewhere. So a dialog that deleted its own opener left focus on the page.
+  `Dialog` and `AlertDialog`, the two that take it (tasks.md P85-T16).
+- **Fixed:** `InputWithMask` and `MentionsInput` erased what was typed at the next re-render, such as when the suggestions opened, unless `value` was kept up to date by hand. Both now take `v-model` (`value` still works), and `FloatingPanel` takes `v-model:open`, so a parent hears a `popovertarget` button open or close it (tasks.md P96-T58).
+- **Fixed:** `SelectWithExtras` and `MultiSelectWithExtras` take `name` and `form` to their `<select>`. They landed on the wrapper `<div>`, so a posted form left the choice out (tasks.md P96-T76).
+- **Fixed:** `NewsletterSignup`'s email field is named `email` with `method="post"`, as in Svelte; before, a posted form left the address out. `GovernmentBanner`'s header text also has `government-banner-headline` (tasks.md P96-T76).
+- **Added:** `Expander` takes `trigger` (the button's content in place of the label), `actions` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).
+- **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
+- **Fixed:** `SearchInput`: Escape now clears text that is there in every browser, and stops there so a dialog or popup around the field stays open; on an empty field it passes through. In WebKit the first Escape closed a modal dialog and kept the text (tasks.md P96-T60).
+- **Fixed (accessibility):** in Safari, which does not focus a button it is clicked on, closing a dialog or drawer opened by a click gave focus to nothing; it now goes back to the button (WCAG 2.4.3; tasks.md P85-T38).
 - **Fixed:** `CurrencyInput`: a new `locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).
 
 ## 0.18.0 — 2026-12-24

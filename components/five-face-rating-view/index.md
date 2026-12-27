@@ -21,22 +21,22 @@ A read-only five-face rating display that shows a text label corresponding to a 
 
 ## Usage
 
-```html
+```svelte
 <FiveFaceRatingView
-  value="{4}"
+  value={4}
   label="Patient satisfaction: Good"
 />
 ```
 
 In a feedback summary:
 
-```html
+```svelte
 <SummaryList label="Survey results">
   <SummaryListItem>
     <dt>Satisfaction</dt>
     <dd>
       <FiveFaceRatingView
-        value="{3}"
+        value={3}
         label="Satisfaction rating: Okay"
       />
     </dd>

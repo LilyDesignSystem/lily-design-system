@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<label class=\"label\" for=\"demo-currency\">Amount</label><input class=\"currency-input\" type=\"text\" id=\"demo-currency\" data-currency-code=\"USD\" value=\"$1,234.56\" />";
   const svelteSource: string = "// In your Svelte component:\nimport CurrencyInput from \"lily-design-system-svelte-headless/components/CurrencyInput/CurrencyInput.svelte\";\n\n<CurrencyInput label=\"Label\" />\n";
-  const usageCode: string = "<CurrencyInput\n  label=\"Price\"\n  value=\"{amount}\"\n  currencyCode=\"USD\"\n/>\n";
+  const usageCode: string = "<CurrencyInput\n  label=\"Price\"\n  value={amount}\n  currencyCode=\"USD\"\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

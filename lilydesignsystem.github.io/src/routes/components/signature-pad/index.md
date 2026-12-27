@@ -42,10 +42,10 @@ Basic signature pad with a canvas:
 
 Signature pad in a consent form:
 
-```html
-<form
+```svelte
+<Form
   label="Patient consent"
-  onsubmit="{handleConsent}"
+  onsubmit={handleConsent}
 >
   <p>I consent to the proposed treatment plan as described above.</p>
   <Field
@@ -63,20 +63,18 @@ Signature pad in a consent form:
   <Field label="Date">
     <DateInput
       label="Date of signature"
-      value="{signatureDate}"
+      value={signatureDate}
       required
     />
   </Field>
   <div class="actions">
-    <button
+    <Button
       type="button"
-      onclick="{clearSignature}"
+      onclick={clearSignature}>Clear signature</Button
     >
-      Clear signature
-    </button>
-    <button type="submit">Submit consent</button>
+    <Button type="submit">Submit consent</Button>
   </div>
-</form>
+</Form>
 ```
 
 Signature pad for a delivery confirmation:

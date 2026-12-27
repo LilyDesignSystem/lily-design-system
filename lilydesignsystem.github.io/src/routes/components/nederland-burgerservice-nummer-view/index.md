@@ -19,10 +19,10 @@ NederlandBurgerserviceNummerView is a headless read-only display of Netherlands'
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Citizen Service Number">
-    <NederlandBurgerserviceNummerView value="{value}" />
+    <NederlandBurgerserviceNummerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

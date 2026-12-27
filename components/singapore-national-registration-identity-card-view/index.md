@@ -19,14 +19,14 @@ SingaporeNationalRegistrationIdentityCardView is a headless read-only display of
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem
     term="National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"
   >
     <SingaporeNationalRegistrationIdentityCardView
       label="National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

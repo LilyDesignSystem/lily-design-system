@@ -82,10 +82,12 @@ describe("InfoState", () => {
         );
         const section = host.querySelector("section")!;
 
-        expect(section.firstElementChild!.getAttribute("data-slot")).toBe("illustration");
-        expect(section.querySelector("h2")!.previousElementSibling!.getAttribute("data-slot")).toBe(
+        // Inside Svelte's wrapper, which the themes style.
+        expect(section.firstElementChild!.className).toBe("info-state-illustration");
+        expect(section.firstElementChild!.firstElementChild!.getAttribute("data-slot")).toBe(
             "illustration",
         );
+        expect(section.querySelector("h2")!.previousElementSibling).toBe(section.firstElementChild);
     });
 
     test("unflagged children (the action area) render after the description", () => {
@@ -120,5 +122,14 @@ describe("InfoState", () => {
         el.removeAttribute("description");
         await new Promise((resolve) => setTimeout(resolve, 0));
         expect(span.querySelector(".info-state-description")).toBeNull();
+    });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("wraps the slotted illustration and action in their sub-classes", () => {
+        const host = render(
+            '<lily-info-state title="T"><svg data-slot="illustration"></svg><button data-slot="action">A</button></lily-info-state>',
+        );
+        expect(host.querySelector(".info-state-illustration > svg")).toBeTruthy();
+        expect(host.querySelector(".info-state-action > button")).toBeTruthy();
     });
 });

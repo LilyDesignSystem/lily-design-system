@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<div class=\"autosuggest\"><input class=\"autosuggest-input\" type=\"text\" role=\"combobox\" autocomplete=\"off\" aria-label=\"Find a service\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"demo-autosuggest-list\" value=\"den\" /><ul class=\"autosuggest-list\" role=\"listbox\" id=\"demo-autosuggest-list\" aria-label=\"Find a service\" hidden><li class=\"autosuggest-option\" role=\"option\" id=\"demo-autosuggest-option-0\" aria-selected=\"false\" data-value=\"dentist\">Dentist</li><li class=\"autosuggest-option\" role=\"option\" id=\"demo-autosuggest-option-1\" aria-selected=\"false\" data-value=\"dental-hygienist\">Dental hygienist</li></ul></div>";
   const svelteSource: string = "// In your Svelte component:\nimport Autosuggest from \"lily-design-system-svelte-headless/components/Autosuggest/Autosuggest.svelte\";\n\n<Autosuggest>\n  <!-- content -->\n</Autosuggest>\n";
-  const usageCode: string = "<Autosuggest\n  label=\"Find a service\"\n  bind:value=\"{query}\"\n  suggestions=\"{current}\"\n  onInput=\"{handleQuery}\"\n  onSelect=\"{handleSelect}\"\n/>\n";
+  const usageCode: string = "<Autosuggest\n  label=\"Find a service\"\n  bind:value={query}\n  suggestions={current}\n  onInput={handleQuery}\n  onSelect={handleSelect}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

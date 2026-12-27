@@ -35,7 +35,7 @@ Pair it with `ValidationListItem` children to render the rule set.
 
 Password requirements:
 
-```html
+```svelte
 <ValidationList label="Password requirements">
   <ValidationListItem status={lengthOk ? "passed" : "failed"}>
     At least 8 characters

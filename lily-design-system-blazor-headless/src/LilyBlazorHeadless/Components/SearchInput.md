@@ -18,3 +18,7 @@ See `components/search-input/index.md` for canonical documentation.
     Content
 </SearchInput>
 ```
+
+## Keyboard
+
+Escape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. The component loads `SearchInput.razor.js` for this, so a bUnit test that renders it sets `JSInterop.Mode = JSRuntimeMode.Loose`, or sets up `SearchInput.ModulePath`.

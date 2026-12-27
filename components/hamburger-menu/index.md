@@ -27,10 +27,10 @@ When activated, the button toggles the visibility of a navigation region contain
 
 Mobile navigation with site links:
 
-```html
+```svelte
 <HamburgerMenu
   label="Main menu"
-  open="{menuOpen}"
+  open={menuOpen}
 >
   <ul>
     <li><a href="/">Home</a></li>
@@ -42,10 +42,10 @@ Mobile navigation with site links:
 
 Dashboard navigation hidden behind hamburger toggle:
 
-```html
+```svelte
 <HamburgerMenu
   label="Dashboard menu"
-  open="{navOpen}"
+  open={navOpen}
 >
   <ul>
     <li><a href="/dashboard">Dashboard</a></li>

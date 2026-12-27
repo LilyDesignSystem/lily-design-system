@@ -59,17 +59,24 @@ public struct LabelPack: Sendable {
               let data = try? Data(contentsOf: url),
               let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
         else { return nil }
-        return LabelPack(
+        return decoded(object, for: locale)
+    }
+
+    /// A pack from its parsed JSON. A field a pack lacks takes the value that claims least: the locale asked for, not
+    /// reviewed, left to right, and no words.
+    static func decoded(_ object: [String: Any], for locale: String) -> LabelPack {
+        LabelPack(
             locale: object["locale"] as? String ?? locale,
             reviewed: object["reviewed"] as? Bool ?? false,
             direction: object["direction"] as? String ?? "ltr",
-            root: sendable(object) as? [String: any Sendable] ?? [:]
+            root: object.mapValues(sendable)
         )
     }
 
     /// The locales with a bundled pack, sorted.
     public static var locales: [String] {
-        (Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: "LabelPacks") ?? [])
+        // The packs are in the package's resources: without them the build is broken, not empty.
+        Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: "LabelPacks")!
             .map { $0.deletingPathExtension().lastPathComponent }
             .sorted()
     }

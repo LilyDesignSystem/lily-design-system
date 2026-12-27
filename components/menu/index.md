@@ -26,56 +26,33 @@ The component manages vertical focus movement between menu items via arrow keys,
 
 Actions menu with MenuItem children:
 
-```html
-<menu label="Actions">
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleCut()}>Cut</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleCopy()}>Copy</menuitem
-  >
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handlePaste()}>Paste</menuitem
-  >
-</menu>
+```svelte
+<Menu label="Actions">
+  <MenuItem onclick={() => handleCut()}>Cut</MenuItem>
+  <MenuItem onclick={() => handleCopy()}>Copy</MenuItem>
+  <MenuItem onclick={() => handlePaste()}>Paste</MenuItem>
+</Menu>
 ```
 
 Dynamic actions menu from a list:
 
-```html
-<menu label="File actions">
+```svelte
+<Menu label="File actions">
   {#each actions as action}
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleAction(action)}> {action.label}
-  </menuitem>
+    <MenuItem onclick={() => handleAction(action)}>
+      {action.label}
+    </MenuItem>
   {/each}
-</menu>
+</Menu>
 ```
 
 Menu with a disabled item:
 
-```html
-<menu label="Edit">
-  <menuitem
-    onclick="{()"
-    =""
-  >
-    handleUndo()}>Undo</menuitem
-  >
-  <menuitem aria-disabled="true">Redo</menuitem>
-</menu>
+```svelte
+<Menu label="Edit">
+  <MenuItem onclick={() => handleUndo()}>Undo</MenuItem>
+  <MenuItem aria-disabled="true">Redo</MenuItem>
+</Menu>
 ```
 
 ## Keyboard Interactions

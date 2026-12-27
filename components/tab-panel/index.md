@@ -27,39 +27,29 @@ is selected.
 
 ## Usage
 
-```html
+```svelte
 <TabBar>
   <TabBarButton
     id="tab-overview"
     controls="panel-overview"
-    selected
-    >Overview</TabBarButton
+    selected>Overview</TabBarButton
   >
   <TabBarButton
     id="tab-details"
-    controls="panel-details"
-    >Details</TabBarButton
+    controls="panel-details">Details</TabBarButton
   >
 </TabBar>
 <TabPanel
   id="panel-overview"
   labelledBy="tab-overview"
-  selected="{tab"
-  =""
-  =""
-  ="overview"
-  }
+  selected={tab === "overview"}
 >
   Overview content...
 </TabPanel>
 <TabPanel
   id="panel-details"
   labelledBy="tab-details"
-  selected="{tab"
-  =""
-  =""
-  ="details"
-  }
+  selected={tab === "details"}
 >
   Details content...
 </TabPanel>

@@ -19,12 +19,12 @@ LuxembourgMatriculeView is a headless read-only display of Luxembourg's Numéro 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Numéro d'Identification Nationale (Matricule)">
     <LuxembourgMatriculeView
       label="Numéro d'Identification Nationale (Matricule)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

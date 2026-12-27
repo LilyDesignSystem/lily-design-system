@@ -25,11 +25,11 @@ A progress circle indicates completion status using a `<div>` with ARIA Progress
 
 Dashboard widget showing project completion:
 
-```html
+```svelte
 <ProgressCircle
   label="Project completion"
-  value="{75}"
-  max="{100}"
+  value={75}
+  max={100}
 >
   <span>75%</span>
 </ProgressCircle>
@@ -37,12 +37,12 @@ Dashboard widget showing project completion:
 
 Profile completion indicator:
 
-```html
+```svelte
 <ProgressCircle
   label="Profile completion"
-  value="{4}"
-  min="{0}"
-  max="{6}"
+  value={4}
+  min={0}
+  max={6}
 >
   <span>4 of 6</span>
 </ProgressCircle>
@@ -50,10 +50,10 @@ Profile completion indicator:
 
 File upload card with circular indicator:
 
-```html
+```svelte
 <ProgressCircle
   label="Uploading document"
-  value="{42}"
+  value={42}
 >
   <span>42%</span>
 </ProgressCircle>

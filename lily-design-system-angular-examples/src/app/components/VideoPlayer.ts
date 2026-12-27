@@ -1,4 +1,5 @@
 import {
+    afterEveryRender,
     afterNextRender,
     ChangeDetectionStrategy,
     Component,
@@ -15,13 +16,14 @@ import { warnMissingName } from "./dev-warning";
  * VideoPlayer — a video player with play-in-view behavior, custom controls, and IntersectionObserver support
  *
  * Headless Angular component: the contract's `<figure>` holding a native `<video>`. Project custom controls with the `controls`
- * attribute and a caption with the `caption` attribute (`<figcaption caption>`). Autoplay means play while in view, and browsers block sound, so pair
+ * attribute and a caption with the `caption` attribute (`<figcaption caption>`); they are given the classes
+ * `video-player-controls` and `video-player-caption`. Autoplay means play while in view, and browsers block sound, so pair
  * it with `muted`. Ships zero CSS.
  */
 @Component({
     selector: "lily-video-player",
     standalone: true,
-    template: `<figure class="video-player {{ className() }}" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+    template: `<figure #figure class="video-player {{ className() }}" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <video
             #video
             class="video-player-element"
@@ -54,9 +56,17 @@ export class VideoPlayer implements OnInit {
     readonly className = input<string>("");
 
     private readonly video = viewChild.required<ElementRef<HTMLVideoElement>>("video");
+    private readonly figure = viewChild.required<ElementRef<HTMLElement>>("figure");
 
     constructor() {
         const destroyRef = inject(DestroyRef);
+        // Projected content keeps the consumer's own element, so its class is added to it; it may arrive later.
+        afterEveryRender(() => {
+            for (const part of ["controls", "caption"]) {
+                for (const el of this.figure().nativeElement.querySelectorAll(`:scope > [${part}]`))
+                    el.classList.add(`video-player-${part}`);
+            }
+        });
         afterNextRender(() => {
             if (!this.autoplay() || typeof IntersectionObserver === "undefined") return;
             const video = this.video().nativeElement;

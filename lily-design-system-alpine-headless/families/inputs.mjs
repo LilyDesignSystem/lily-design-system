@@ -488,6 +488,43 @@ const add = async (text) => { field().value = text; await press(field(), "Enter"
   });`,
     },
 
+    "search-input": {
+        tag: "input",
+        keyboard:
+            "Escape clears the text, and keeps a dialog or popup around the field open; standard text input keys otherwise",
+        aria: "the search input's implicit searchbox role, aria-label for accessible name",
+        markup: `<input class="search-input" type="search" aria-label="" x-data x-lily-search-input />`,
+        sel: "input.search-input",
+        test: `
+  const escape = () => {
+    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    el().dispatchEvent(event);
+    return event;
+  };
+  it("is a search field", async () => {
+    await mount("search-input");
+    expect(el().type).toBe("search");
+  });
+  it("Escape clears the text, fires input and stops there", async () => {
+    await mount("search-input");
+    const inputs = vi.fn();
+    const outside = vi.fn();
+    el().addEventListener("input", inputs);
+    document.body.addEventListener("keydown", outside);
+    el().value = "lily";
+    const event = escape();
+    document.body.removeEventListener("keydown", outside);
+    expect(el().value).toBe("");
+    expect(inputs).toHaveBeenCalledTimes(1);
+    expect(event.defaultPrevented).toBe(true);
+    expect(outside).not.toHaveBeenCalled();
+  });
+  it("Escape on an empty field passes through", async () => {
+    await mount("search-input");
+    expect(escape().defaultPrevented).toBe(false);
+  });`,
+    },
+
     "text-input-with-search": {
         tag: "div",
         keyboard:
@@ -764,7 +801,7 @@ const named = (args) => snippet("editable").replace("lilyEditable('', false, '')
   </header>
   <label class="newsletter-signup-label">
     <!-- Consumer provides email label text -->
-    <input type="email" class="newsletter-signup-email" placeholder="" x-bind="field">
+    <input type="email" class="newsletter-signup-input newsletter-signup-email" placeholder="" x-bind="field">
   </label>
   <button type="submit" class="newsletter-signup-submit" x-bind="submit"><!-- Consumer provides submit button text --></button>
   <p class="newsletter-signup-success" role="status" aria-live="polite" hidden x-bind="success"><!-- Consumer provides success message text --></p>

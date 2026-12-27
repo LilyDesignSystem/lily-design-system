@@ -10,6 +10,7 @@ a native multiple-choice select with before and after content slots
 ## Props
 
 - `label`: string (required)
+- `name`, `form` — strings, optional. The inner `<select>`'s submission name and owning form.
 - `modelValue` / `v-model`: string[] (default `[]`)
 - `size`, `required`, `disabled`
 - slots: default (options), `before`, `after`

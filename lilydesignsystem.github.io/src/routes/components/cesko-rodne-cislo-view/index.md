@@ -19,10 +19,10 @@ CeskoRodneCisloView is a headless read-only display of Czech Republic's RodnÃ© Ä
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Czech Personal Number">
-    <CeskoRodneCisloView value="{value}" />
+    <CeskoRodneCisloView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

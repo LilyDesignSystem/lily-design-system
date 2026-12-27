@@ -156,7 +156,6 @@ export default function AlertDialog(props: AlertDialogProps) {
                         class={`alert-dialog ${p.class}`}
                         role="alertdialog"
                         aria-labelledby={titleId()}
-                        aria-describedby={p.description ? descriptionId() : undefined}
                         aria-modal="true"
                         onKeyDown={handleKeyDown}
                         onCancel={handleCancel}
@@ -165,6 +164,14 @@ export default function AlertDialog(props: AlertDialogProps) {
                             if ((event.currentTarget as Element).isConnected) p.onChange?.(false);
                         }}
                         {...restProps}
+                        aria-describedby={
+                            [
+                                p.description ? descriptionId() : undefined,
+                                p["aria-describedby"] as string | undefined,
+                            ]
+                                .filter(Boolean)
+                                .join(" ") || undefined
+                        }
                     >
                         <div class="alert-dialog-content">
                             <Title

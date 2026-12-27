@@ -45,4 +45,26 @@ struct LabelPackTests {
         #expect(throws: LabelPack.MalformedLocale(locale: "CY-001")) { try LabelPack.load("CY-001") }
         #expect(throws: LabelPack.MalformedLocale(locale: "")) { try LabelPack.load("") }
     }
+
+    // What a pack lacks is never made up: no bundled pack is like these, so they are written here.
+    @Test func aPackThatLacksFieldsClaimsTheLeast() {
+        let pack = LabelPack.decoded([:], for: "xx-001")
+        #expect(pack.locale == "xx-001" && !pack.reviewed && pack.direction == "ltr")
+        #expect(pack.string("data-grid", "sortAscending") == nil)
+        #expect(pack.plural(1, "data-grid", "rows") == nil)
+    }
+
+    @Test func pluralFormsFollowThePacksOwnTable() {
+        let forms: [String: Any] = ["rows": ["one": "one", "many": "many", "other": "other"], "list": ["a"], "gap": NSNull()]
+        // Every count is "one" (1) here but a million, at index 200, which is "many" (4).
+        let pack = LabelPack.decoded(forms.merging(["pluralCategories": String(repeating: "1", count: 200) + "4"]) { $1 }, for: "xx-001")
+        #expect(pack.plural(7, "rows") == "one")
+        #expect(pack.plural(1_000_000, "rows") == "many")
+        #expect(pack.plural(-1, "rows") == "other")
+        #expect(pack.string("list") == nil && pack.string("gap") != "")
+        // A table that names no category, or no table, gives "other".
+        let unknown = LabelPack.decoded(forms.merging(["pluralCategories": String(repeating: "9", count: 201)]) { $1 }, for: "xx-001")
+        #expect(unknown.plural(1, "rows") == "other")
+        #expect(LabelPack.decoded(forms, for: "xx-001").plural(1, "rows") == "other")
+    }
 }

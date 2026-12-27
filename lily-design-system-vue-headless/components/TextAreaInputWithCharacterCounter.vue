@@ -39,8 +39,12 @@
 //   - Headless: no CSS, no styles — consumer provides all styling
 
 import { computed, onBeforeUnmount, useId, ref, useAttrs, watch } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -97,16 +101,26 @@ watch(counterText, (next) => {
     timer = setTimeout(() => (announced.value = next), props.announceDelay);
 });
 onBeforeUnmount(() => clearTimeout(timer));
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+        describedBy: counterId,
+    });
 </script>
 
 <template>
     <!-- TextAreaInputWithCharacterCounter.vue -->
-    <div class="text-area-input-with-character-counter">
+    <div
+        class="text-area-input-with-character-counter"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <textarea
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
-            :aria-describedby="counterId"
+            v-bind="aria().control"
             ref="field"
             v-model="modelValue"
             :maxlength="maxLength"

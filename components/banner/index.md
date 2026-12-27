@@ -32,7 +32,7 @@ Banners may be persistent or dismissible, depending on the message's importance.
 
 ## Usage
 
-```html
+```svelte
 <!-- Information banner for a service-wide delay -->
 <Banner
   type="info"
@@ -53,7 +53,7 @@ Banners may be persistent or dismissible, depending on the message's importance.
   type="warning"
   dismissible
   closeLabel="Dismiss warning"
-  onclose="{handleDismiss}"
+  onclose={handleDismiss}
 >
   <p>Planned maintenance is scheduled for Saturday 12 April from 09:00 to 13:00.</p>
 </Banner>

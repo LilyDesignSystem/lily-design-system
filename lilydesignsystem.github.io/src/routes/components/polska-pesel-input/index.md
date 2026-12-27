@@ -22,14 +22,14 @@ PolskaPeselInput is a headless input for entering Poland's PESEL, Poland's natio
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="PESEL"
   required
 >
   <PolskaPeselInput
     label="PESEL"
-    value="{value}"
+    {value}
     required
   />
   <Hint>11 numeric digits</Hint>

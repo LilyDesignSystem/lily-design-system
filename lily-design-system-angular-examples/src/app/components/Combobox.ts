@@ -1,5 +1,6 @@
 import {
     afterRenderEffect,
+    computed,
     effect,
     signal,
     AfterViewInit,
@@ -48,8 +49,9 @@ let nextId = 0;
       [attr.id]="inputId() || null"
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null"
-      [attr.aria-describedby]="describedBy() || null"
-      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-describedby]="described()"
+      [attr.aria-errormessage]="ariaErrormessage() || null"
+      [attr.aria-invalid]="invalid() ? 'true' : (ariaInvalid() ?? null)"
       [attr.aria-expanded]="open() ? 'true' : 'false'"
       [attr.aria-controls]="listboxId"
       aria-autocomplete="list"
@@ -64,7 +66,13 @@ let nextId = 0;
       <p class="combobox-status" role="status" [attr.data-results]="resultCount() ?? null">{{ status() }}</p>
     }
   </div>`,
-    host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
+    host: {
+        "[attr.aria-label]": "null",
+        "[attr.aria-labelledby]": "null",
+        "[attr.aria-describedby]": "null",
+        "[attr.aria-invalid]": "null",
+        "[attr.aria-errormessage]": "null",
+    },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Combobox implements OnInit, AfterViewInit {
@@ -87,6 +95,20 @@ export class Combobox implements OnInit, AfterViewInit {
     readonly ariaLabelledby = input<string | undefined>(undefined, { alias: "aria-labelledby" });
     /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
+    /** The ids of the description and error text, written as `aria-describedby`; they go on the element inside. */
+    readonly ariaDescribedby = input<string | undefined>(undefined, { alias: "aria-describedby" });
+    /** `aria-invalid`, for an error found by a script or the server; it goes on the element inside. */
+    readonly ariaInvalid = input<boolean | string | undefined>(undefined, {
+        alias: "aria-invalid",
+    });
+    /** The id of the error message, written as `aria-errormessage`; it goes on the element inside. */
+    readonly ariaErrormessage = input<string | undefined>(undefined, {
+        alias: "aria-errormessage",
+    });
+    /** The field's ids first, then the caller's. */
+    protected readonly described = computed(
+        () => [this.describedBy(), this.ariaDescribedby()].filter(Boolean).join(" ") || null,
+    );
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
     /**

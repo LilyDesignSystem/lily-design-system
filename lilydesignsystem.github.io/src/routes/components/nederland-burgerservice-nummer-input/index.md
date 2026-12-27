@@ -22,14 +22,14 @@ NederlandBurgerserviceNummerInput is a headless input for entering Netherlands's
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Citizen Service Number"
   required
 >
   <NederlandBurgerserviceNummerInput
     label="Citizen Service Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>9-digit number issued via the Personal Records Database (BRP)</Hint>

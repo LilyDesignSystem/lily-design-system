@@ -6,7 +6,8 @@
 // lib/dom-utils.applySelfClassName).
 //
 // Attributes: none beyond the base class + rest-props (already present
-// on the host).
+// on the host). A role you write is kept: role="region" with a name, or
+// role="none" where the text is not a note (tasks.md P85-T26).
 //
 // References:
 //   - components/inset-text/index.md (canonical contract)
@@ -33,6 +34,6 @@ export class InsetText extends HTMLElement {
         this.#built = true;
 
         applySelfClassName(this, "inset-text");
-        this.setAttribute("role", "note");
+        if (!this.hasAttribute("role")) this.setAttribute("role", "note");
     }
 }

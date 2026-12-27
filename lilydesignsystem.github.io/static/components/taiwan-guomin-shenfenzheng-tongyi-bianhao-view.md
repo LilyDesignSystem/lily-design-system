@@ -19,12 +19,12 @@ TaiwanGuominShenfenzhengTongyiBianhaoView is a headless read-only display of Tai
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Identification Card Number">
     <TaiwanGuominShenfenzhengTongyiBianhaoView
       label="National Identification Card Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

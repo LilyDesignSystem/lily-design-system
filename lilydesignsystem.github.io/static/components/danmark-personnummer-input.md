@@ -22,14 +22,14 @@ DanmarkPersonnummerInput is a headless input for entering Denmark's Personnummer
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identity Code"
   required
 >
   <DanmarkPersonnummerInput
     label="Personal Identity Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint>10 digits in the format DDMMYYXXXX where the first 6 are the date of birth (DDMMYY)</Hint>

@@ -34,9 +34,9 @@ Use `qr-code` for a 2D matrix code that you draw inside a `<div role="img">` con
 
 Patient wristband example:
 
-```html
+```svelte
 <BarcodeImage
-  src="{patientBarcodeImageDataUrl}"
+  src={patientBarcodeImageDataUrl}
   alt="Patient identifier 943 476 5919"
 />
 ```

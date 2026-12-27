@@ -19,10 +19,10 @@ DanmarkPersonnummerView is a headless read-only display of Denmark's Personnumme
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identity Code">
-    <DanmarkPersonnummerView value="{value}" />
+    <DanmarkPersonnummerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

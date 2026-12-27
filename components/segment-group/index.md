@@ -24,74 +24,39 @@ Use SegmentGroup when you need a set of visually distinct toggle buttons where o
 
 View mode toggle between Grid and List:
 
-```html
+```svelte
 <SegmentGroup label="View mode">
   <SegmentGroupItem
-    checked="{mode"
-    =""
-    =""
-    ="grid"
-    }
+    checked={mode === "grid"}
     value="grid"
-    onclick="{()"
-    =""
-  >
-    mode = 'grid'}>Grid</SegmentGroupItem
+    onclick={() => (mode = "grid")}>Grid</SegmentGroupItem
   >
   <SegmentGroupItem
-    checked="{mode"
-    =""
-    =""
-    ="list"
-    }
+    checked={mode === "list"}
     value="list"
-    onclick="{()"
-    =""
-  >
-    mode = 'list'}>List</SegmentGroupItem
+    onclick={() => (mode = "list")}>List</SegmentGroupItem
   >
 </SegmentGroup>
 ```
 
 Task status filter:
 
-```html
+```svelte
 <SegmentGroup label="Task filter">
   <SegmentGroupItem
-    checked="{filter"
-    =""
-    =""
-    ="all"
-    }
+    checked={filter === "all"}
     value="all"
-    onclick="{()"
-    =""
-  >
-    filter = 'all'}>All</SegmentGroupItem
+    onclick={() => (filter = "all")}>All</SegmentGroupItem
   >
   <SegmentGroupItem
-    checked="{filter"
-    =""
-    =""
-    ="active"
-    }
+    checked={filter === "active"}
     value="active"
-    onclick="{()"
-    =""
-  >
-    filter = 'active'}>Active</SegmentGroupItem
+    onclick={() => (filter = "active")}>Active</SegmentGroupItem
   >
   <SegmentGroupItem
-    checked="{filter"
-    =""
-    =""
-    ="completed"
-    }
+    checked={filter === "completed"}
     value="completed"
-    onclick="{()"
-    =""
-  >
-    filter = 'completed'}>Completed</SegmentGroupItem
+    onclick={() => (filter = "completed")}>Completed</SegmentGroupItem
   >
 </SegmentGroup>
 ```

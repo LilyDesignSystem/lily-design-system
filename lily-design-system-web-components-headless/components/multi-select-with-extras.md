@@ -21,6 +21,7 @@ From the Storybook story, `components/multi-select-with-extras.stories.ts`.
 - `label` — REQUIRED. Accessible name on the `<select>`, via aria-label.
 - `value` — initial selection (JSON array or comma-separated); also a live `value` property of type string[]. See MultiSelect for the deviation.
 - `size` — optional number of visible rows.
+- `name`, `form` — the inner `<select>`'s submission name and owning form.
 - `required`, `disabled` — presence-based booleans (on the `<select>`).
 - `...rest` — stays on the wrapper (the host itself).
 

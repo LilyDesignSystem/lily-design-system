@@ -87,4 +87,18 @@ describe("InfoState", () => {
         expect(screen.getByText("Custom content.")).toBeTruthy();
         expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("wraps each part in its sub-class", () => {
+        const { container } = render(
+            <Subject
+                title="T"
+                description="D"
+                illustration={<svg />}
+                action={<button type="button">A</button>}
+            />,
+        );
+        for (const part of ["illustration", "title", "description", "action"])
+            expect(container.querySelector(`.info-state-${part}`)).toBeTruthy();
+    });
 });

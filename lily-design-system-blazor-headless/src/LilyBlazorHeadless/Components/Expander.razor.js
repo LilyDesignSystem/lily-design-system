@@ -9,7 +9,7 @@ export function attach(root, focusOnOpen) {
     let focusFirst = focusOnOpen;
     let inside = false;
     const trigger = () => root.querySelector(":scope > button");
-    const region = () => root.querySelector(':scope > [role="region"]');
+    const region = () => root.querySelector(":scope > .expander-content");
     let hadRegion = !!region();
 
     // Where focus last arrived inside the expander. The browser fires no event when it removes a focused element, so this

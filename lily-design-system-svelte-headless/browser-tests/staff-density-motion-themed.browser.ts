@@ -286,22 +286,24 @@ describe("component motion", () => {
             document.body.innerHTML =
                 '<div class="loading" role="status" aria-label="Wrthi’n llwytho"></div><div class="skeleton"></div>';
             const spinner = document.querySelector(".loading")!;
+            // The turning ring is the spinner's ::before, so the words beside it stay still (tasks.md P92-T3b).
+            const ring = () => getComputedStyle(spinner, "::before").animationDuration;
+            const turning = () =>
+                spinner.getAnimations({ subtree: true }).filter((a) => a.playState === "running");
             const skeleton = document.querySelector(".skeleton")!;
-            expect(getComputedStyle(spinner).animationDuration).toBe("0.8s");
+            expect(ring()).toBe("0.8s");
             expect(getComputedStyle(skeleton).animationDuration).toBe("1.4s");
             document.documentElement.style.setProperty("--lily-duration-loading", "1s");
-            expect(getComputedStyle(spinner).animationDuration, "one token retimes both").toBe(
-                "1s",
-            );
+            expect(ring(), "one token retimes both").toBe("1s");
             expect(getComputedStyle(skeleton).animationDuration).toBe("1.75s");
             document.documentElement.style.removeProperty("--lily-duration-loading");
-            expect(running(spinner).length).toBeGreaterThan(0);
+            expect(turning().length).toBeGreaterThan(0);
             document.documentElement.dataset.motion = "reduce";
             await frame();
             // A loaded CI runner can take more than one frame to restyle; the animations must still stop, so poll
             // briefly rather than read once (it failed once each in two runs on 2026-12-17, both times in one theme).
             await expect
-                .poll(() => running(spinner).length, {
+                .poll(() => turning().length, {
                     message: "no travelling arc",
                     timeout: 1000,
                 })

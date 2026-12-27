@@ -33,30 +33,31 @@ RangeFieldset is a two-thumb range: a span of values chosen with two sliders on 
 
 Price filter:
 
-```html
-<RangeFieldset
-  legend="Price"
-  minimumLabel="Lowest price"
-  maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
-  minimumName="price-min"
-  maximumName="price-max"
-/>
+```njk
+{% from "components/range-fieldset/macro.njk" import rangeFieldset %}
+{{ rangeFieldset({
+  legend: "Price",
+  minimumLabel: "Lowest price",
+  maximumLabel: "Highest price",
+  minimum: 20,
+  maximum: 80,
+  minimumName: "price-min",
+  maximumName: "price-max"
+}) }}
 ```
 
 Age range in a search form:
 
-```html
-<RangeFieldset
-  legend="Age"
-  minimumLabel="Youngest age"
-  maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
-/>
+```njk
+{{ rangeFieldset({
+  legend: "Age",
+  minimumLabel: "Youngest age",
+  maximumLabel: "Oldest age",
+  min: 0,
+  max: 120,
+  minimum: 18,
+  maximum: 65
+}) }}
 ```
 
 ## Keyboard Interactions

@@ -34,7 +34,7 @@
 ## Props
 
 - `count`: number (default: 0) -- current character count
-  - To count the way the field's validator does, take both from `measureText(value, max, { trim, unit })` (exported by the Svelte, React, Vue, Solid, Angular and Web Components packages; Svelte also has it alone, as `@lilydesignsystem/svelte-headless/text-length`): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31).
+  - To count the way the field's validator does, take both from `measureText(value, max, { trim, unit })` (exported by the Svelte, React, Vue, Solid, Angular and Web Components packages; Svelte also has it alone, as `@lilydesignsystem/svelte-headless/text-length`): grapheme clusters by default, so an emoji with a skin tone or a flag is one character; `unit: "utf16"` matches a native `maxlength` (tasks.md P85-T31). Swift (`LilyCore`) and Kotlin (`lily-core`) have the same two functions; they have no CharacterCounter component, so your view shows the words.
 - `max`: number (optional) -- maximum allowed characters; when provided, enables remaining/over-limit tracking
 - `label`: string (optional) -- names the status, via `aria-label`
 - `announceDelay`: number (default: 1000) -- milliseconds of quiet before the status takes the new count

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { TestBed } from "@angular/core/testing";
+import { Component } from "@angular/core";
 
 import { InsetText } from "./InsetText";
 
@@ -27,5 +28,31 @@ describe("InsetText", () => {
         const el = fixture.nativeElement.querySelector(".inset-text");
         expect(el.getAttribute("role")).toBe("note");
         expect(el.getAttribute("aria-label")).toBe("Story");
+    });
+
+    // The note role can be replaced or removed (tasks.md P85-T26).
+    test("[role] replaces the note role, and null removes it", () => {
+        const fixture = TestBed.createComponent(InsetText);
+        fixture.componentRef.setInput("role", "region");
+        fixture.detectChanges();
+        const el = fixture.nativeElement.querySelector(".inset-text");
+        expect(el.getAttribute("role")).toBe("region");
+        fixture.componentRef.setInput("role", null);
+        fixture.detectChanges();
+        expect(el.hasAttribute("role")).toBe(false);
+    });
+
+    test("a role written on the element is not left on the host too", () => {
+        @Component({
+            standalone: true,
+            imports: [InsetText],
+            template: '<lily-inset-text role="region" label="Aside">x</lily-inset-text>',
+        })
+        class Host {}
+        const fixture = TestBed.createComponent(Host);
+        fixture.detectChanges();
+        const host = fixture.nativeElement.querySelector("lily-inset-text");
+        expect(host.querySelector(".inset-text").getAttribute("role")).toBe("region");
+        expect(host.hasAttribute("role")).toBe(false);
     });
 });

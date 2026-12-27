@@ -22,14 +22,14 @@ SriLankaNationalIdentityCardInput is a headless input for entering Sri Lanka's N
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Identity Card (NIC) number"
   required
 >
   <SriLankaNationalIdentityCardInput
     label="National Identity Card (NIC) number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

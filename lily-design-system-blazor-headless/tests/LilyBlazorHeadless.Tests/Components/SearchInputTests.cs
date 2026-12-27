@@ -6,6 +6,8 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 public class SearchInputTests : TestContext
 {
+    public SearchInputTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+
     [Fact]
     public void Renders_with_kebab_base_class()
     {
@@ -30,5 +32,15 @@ public class SearchInputTests : TestContext
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".search-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
+    }
+
+    [Fact]
+    public void Attaches_the_Escape_script_and_disposes_it()
+    {
+        // The keys themselves are SearchInput.razor.js, which bUnit does not run (tasks.md P96-T60).
+        var module = JSInterop.SetupModule(SearchInput.ModulePath);
+        module.Mode = JSRuntimeMode.Loose;
+        var cut = RenderComponent<SearchInput>();
+        cut.WaitForAssertion(() => Assert.Single(module.Invocations["attach"]));
     }
 }

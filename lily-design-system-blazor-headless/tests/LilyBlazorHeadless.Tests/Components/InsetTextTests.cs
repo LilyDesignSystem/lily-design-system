@@ -34,4 +34,14 @@ public class InsetTextTests : TestContext
         var root = cut.Find(".inset-text");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    // The note role can be replaced or removed (tasks.md P85-T26).
+    [Fact]
+    public void A_role_attribute_replaces_the_note_role_and_null_removes_it()
+    {
+        var region = RenderComponent<InsetText>(p => p.AddUnmatched("role", "region"));
+        Assert.Equal("region", region.Find(".inset-text").GetAttribute("role"));
+        var none = RenderComponent<InsetText>(p => p.AddUnmatched("role", null));
+        Assert.False(none.Find(".inset-text").HasAttribute("role"));
+    }
 }

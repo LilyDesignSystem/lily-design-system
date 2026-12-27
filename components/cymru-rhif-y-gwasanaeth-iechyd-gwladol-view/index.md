@@ -19,10 +19,10 @@ CymruRhifYGwasanaethIechydGwladolView is a headless read-only display of Wales's
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Health Service Number">
-    <CymruRhifYGwasanaethIechydGwladolView value="{value}" />
+    <CymruRhifYGwasanaethIechydGwladolView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

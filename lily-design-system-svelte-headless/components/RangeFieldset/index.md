@@ -37,13 +37,17 @@ When the maximum falls below the minimum, the track has one position at the mini
 
 Price filter:
 
-```html
+```svelte
+<script lang="ts">
+  import RangeFieldset from "./RangeFieldset.svelte";
+</script>
+
 <RangeFieldset
   legend="Price"
   minimumLabel="Lowest price"
   maximumLabel="Highest price"
-  minimum="{20}"
-  maximum="{80}"
+  minimum={20}
+  maximum={80}
   minimumName="price-min"
   maximumName="price-max"
 />
@@ -51,15 +55,19 @@ Price filter:
 
 Age range in a search form:
 
-```html
+```svelte
+<script lang="ts">
+  import RangeFieldset from "./RangeFieldset.svelte";
+</script>
+
 <RangeFieldset
   legend="Age"
   minimumLabel="Youngest age"
   maximumLabel="Oldest age"
-  min="{0}"
-  max="{120}"
-  minimum="{18}"
-  maximum="{65}"
+  min={0}
+  max={120}
+  minimum={18}
+  maximum={65}
 />
 ```
 

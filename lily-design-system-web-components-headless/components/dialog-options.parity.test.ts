@@ -104,3 +104,19 @@ test("a dialog never closes by its backdrop when dismissible is false", () => {
     click(outside, outside);
     expect(host.hasAttribute("open")).toBe(true);
 });
+
+// Safari does not focus a button it is clicked on (tasks.md P85-T38). jsdom's click() does not either, so a dialog opened
+// while the click is being dispatched finds no focused opener.
+test.each(["lily-dialog", "lily-alert-dialog", "lily-drawer"])(
+    "%s gives focus back to a button that was clicked but not focused",
+    (tag) => {
+        document.body.innerHTML = `<button>Open</button><${tag} title="Delete?" label="Filters"><button>Cancel</button></${tag}>`;
+        const host = document.querySelector(tag)!;
+        const opener = button("Open");
+        opener.addEventListener("click", () => host.setAttribute("open", ""));
+        opener.click();
+        expect(host.querySelector("dialog")!.contains(document.activeElement)).toBe(true);
+        host.removeAttribute("open");
+        expect(document.activeElement).toBe(opener);
+    },
+);

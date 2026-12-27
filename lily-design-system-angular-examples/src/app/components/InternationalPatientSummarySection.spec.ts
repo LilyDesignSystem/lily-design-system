@@ -165,4 +165,22 @@ describe("InternationalPatientSummarySection", () => {
             ]);
         });
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("gives projected meta and warning their sub-classes, and draws no empty box", () => {
+        const fixture = TestBed.createComponent(SlotHost);
+        fixture.detectChanges();
+        TestBed.tick();
+        const el = fixture.nativeElement;
+        expect(
+            el.querySelector(".international-patient-summary-section-meta.meta-text"),
+        ).toBeTruthy();
+        expect(
+            el.querySelector(".international-patient-summary-section-warning.warning-text"),
+        ).toBeTruthy();
+        const bare = TestBed.createComponent(LevelHost);
+        bare.detectChanges();
+        TestBed.tick();
+        expect(bare.nativeElement.querySelector("[class*='section-warning']")).toBeNull();
+    });
 });

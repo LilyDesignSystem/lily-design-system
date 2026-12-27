@@ -24,16 +24,19 @@ This component sets the CSS `aspect-ratio` property on a wrapper `<div>` element
 
 Widescreen video container:
 
-```html
-<AspectRatioContainer ratio={16/9}>
-  <video src="video.mp4" controls></video>
+```svelte
+<AspectRatioContainer ratio={16 / 9}>
+  <video
+    src="video.mp4"
+    controls
+  ></video>
 </AspectRatioContainer>
 ```
 
 Square avatar container:
 
-```html
-<AspectRatioContainer ratio="{1}">
+```svelte
+<AspectRatioContainer ratio={1}>
   <img
     src="avatar.jpg"
     alt="User avatar"
@@ -44,24 +47,36 @@ Square avatar container:
 
 Embedded map with a 4:3 ratio:
 
-```html
-<AspectRatioContainer ratio={4/3}>
-  <iframe src="https://maps.example.com/embed?q=London" title="Map of London"></iframe>
+```svelte
+<AspectRatioContainer ratio={4 / 3}>
+  <iframe
+    src="https://maps.example.com/embed?q=London"
+    title="Map of London"
+  ></iframe>
 </AspectRatioContainer>
 ```
 
 Thumbnail grid with consistent proportions:
 
-```html
+```svelte
 <div class="thumbnail-grid">
-  <AspectRatioContainer ratio={3/2}>
-    <Image src="photo-1.jpg" alt="Beach at sunrise" />
+  <AspectRatioContainer ratio={3 / 2}>
+    <Image
+      src="photo-1.jpg"
+      alt="Beach at sunrise"
+    />
   </AspectRatioContainer>
-  <AspectRatioContainer ratio={3/2}>
-    <Image src="photo-2.jpg" alt="Mountain landscape" />
+  <AspectRatioContainer ratio={3 / 2}>
+    <Image
+      src="photo-2.jpg"
+      alt="Mountain landscape"
+    />
   </AspectRatioContainer>
-  <AspectRatioContainer ratio={3/2}>
-    <Image src="photo-3.jpg" alt="City skyline at night" />
+  <AspectRatioContainer ratio={3 / 2}>
+    <Image
+      src="photo-3.jpg"
+      alt="City skyline at night"
+    />
   </AspectRatioContainer>
 </div>
 ```

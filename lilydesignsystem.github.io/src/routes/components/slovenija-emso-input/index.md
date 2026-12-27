@@ -22,14 +22,14 @@ SlovenijaEmsoInput is a headless input for entering Slovenia's Enotna MatiÄna Å
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Unique Master Citizen Number"
   required
 >
   <SlovenijaEmsoInput
     label="Unique Master Citizen Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

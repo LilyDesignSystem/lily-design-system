@@ -22,14 +22,14 @@ QazaqstanZhekeSaikestendiruNomiriInput is a headless input for entering Kazakhst
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Individual Identification Number (IIN)"
   required
 >
   <QazaqstanZhekeSaikestendiruNomiriInput
     label="Individual Identification Number (IIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

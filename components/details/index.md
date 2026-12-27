@@ -24,23 +24,23 @@ The native `<details>` element provides built-in accessibility support without r
 
 ## Usage
 
-```html
-<details summary="Why are we asking about your ethnicity?">
+```svelte
+<Details summary="Why are we asking about your ethnicity?">
   <p>
     We ask about ethnicity to help ensure services are meeting the needs of all communities. This
     information is optional and will not affect your care.
   </p>
-</details>
+</Details>
 ```
 
-```html
-<details summary="How to find your NHS number">
+```svelte
+<Details summary="How to find your NHS number">
   <p>Your NHS number is a 10-digit number, like 485 777 3456.</p>
   <p>
     You can find it on any letter the NHS has sent you, on a prescription, or by logging in to your
     GP surgery's online services.
   </p>
-</details>
+</Details>
 ```
 
 ## Keyboard Interactions

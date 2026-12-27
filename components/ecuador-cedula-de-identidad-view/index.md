@@ -19,12 +19,12 @@ EcuadorCedulaDeIdentidadView is a headless read-only display of Ecuador's Cedula
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cedula de Identidad Number">
     <EcuadorCedulaDeIdentidadView
       label="Cedula de Identidad Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -92,10 +92,14 @@ export default function PopconfirmDialog(props: PopconfirmDialogProps) {
             role="alertdialog"
             aria-modal="false"
             aria-labelledby={titleId()}
-            aria-describedby={p.description ? descId() : undefined}
             ref={(el) => (panelRef.current = el)}
             popover="manual"
             {...restProps}
+            aria-describedby={
+                [p.description ? descId() : undefined, p["aria-describedby"] as string | undefined]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+            }
         >
             <h2
                 class="popconfirm-dialog-title"

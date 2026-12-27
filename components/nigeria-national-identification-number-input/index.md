@@ -22,14 +22,14 @@ NigeriaNationalIdentificationNumberInput is a headless input for entering Nigeri
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Identification Number (NIN)"
   required
 >
   <NigeriaNationalIdentificationNumberInput
     label="National Identification Number (NIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

@@ -22,14 +22,14 @@ ItyopyaFaydaIdentificationNumberInput is a headless input for entering Ethiopia'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Fayda Identification Number (FIN)"
   required
 >
   <ItyopyaFaydaIdentificationNumberInput
     label="Fayda Identification Number (FIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

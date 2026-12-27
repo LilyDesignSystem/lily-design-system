@@ -25,7 +25,7 @@
 
 ## Keyboard
 
-- Escape: clears the search field (browser-native behavior for search inputs)
+- Escape: clears text that is there and stops there, so a dialog or popup around the field stays open; on an empty field it passes through. Svelte, React, Vue, Solid, Angular and Web Components do this themselves; so do the HTML snippet (its script), Nunjucks (`widget-init.js`), Alpine.js (`x-lily-search-input`) and Blazor (`SearchInput.razor.js`). Markup without the script leaves it to the browser, and WebKit neither clears the field nor keeps a modal dialog open (measured 2026-12-27)
 - Enter: submits the containing form (standard input behavior)
 
 ## Props

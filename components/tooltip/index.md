@@ -26,58 +26,60 @@ Tooltips are used to clarify the function or meaning of an element without clutt
 
 Tooltip on an icon button:
 
-```html
+```svelte
 <button
   aria-describedby="save-tip"
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (showSaveTip = true)}
+  onmouseleave={() => (showSaveTip = false)}
+  onfocusin={() => (showSaveTip = true)}
+  onfocusout={() => (showSaveTip = false)}
 >
-  showSaveTip = true} onmouseleave={() => showSaveTip = false} onfocusin={() => showSaveTip = true}
-  onfocusout={() => showSaveTip = false} >
   <Icon name="save" />
   <ScreenReaderSpan>Save document</ScreenReaderSpan>
 </button>
 <Tooltip
   id="save-tip"
   label="Save document"
-  visible="{showSaveTip}"
+  visible={showSaveTip}
 />
 ```
 
 Tooltip explaining an abbreviation:
 
-```html
+```svelte
 <span
   aria-describedby="a11y-tip"
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (showA11yTip = true)}
+  onmouseleave={() => (showA11yTip = false)}
+  onfocusin={() => (showA11yTip = true)}
+  onfocusout={() => (showA11yTip = false)}
+  tabindex="0"
 >
-  showA11yTip = true} onmouseleave={() => showA11yTip = false} onfocusin={() => showA11yTip = true}
-  onfocusout={() => showA11yTip = false} tabindex="0" > WCAG
+  WCAG
 </span>
 <Tooltip
   id="a11y-tip"
   label="Web Content Accessibility Guidelines"
-  visible="{showA11yTip}"
+  visible={showA11yTip}
 />
 ```
 
 Tooltip for a toolbar action:
 
-```html
+```svelte
 <button
   aria-describedby="delete-tip"
-  onmouseenter="{()"
-  =""
+  onmouseenter={() => (showDeleteTip = true)}
+  onmouseleave={() => (showDeleteTip = false)}
+  onfocusin={() => (showDeleteTip = true)}
+  onfocusout={() => (showDeleteTip = false)}
 >
-  showDeleteTip = true} onmouseleave={() => showDeleteTip = false} onfocusin={() => showDeleteTip =
-  true} onfocusout={() => showDeleteTip = false} >
   <Icon name="trash" />
 </button>
 <Tooltip
   id="delete-tip"
   label="Delete selected items"
-  visible="{showDeleteTip}"
+  visible={showDeleteTip}
 />
 ```
 

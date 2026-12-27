@@ -11,6 +11,13 @@ highlights.
 
 ## Unreleased
 
+- **Added:** an accessibility statement page recipe, `recipes/article-layout/accessibility-statement.html`, with the headings of the European Union's model statement; every sentence is the adopter's to write (tasks.md P95-T5).
+- **Added:** an "about the data" recipe for under a chart, `recipes/bar-chart/about-the-data.html`: source, period, last updated, methods link and a note on suppressed values (tasks.md P95-T6).
+- **Added (HTML, Nunjucks, Alpine.js):** `data-clipboard-fallback` on the copy button (`fallback` in the Nunjucks macro) names the element whose text is selected, a field also focused, when the copy fails, as on a plain-HTTP page. The other catalogs already had it (tasks.md P85-T9).
+- **Added:** two card recipes, a document to download (`recipes/card/download-card.html`) and a publication (`recipes/card/publication-card.html`): the title is the one link the card follows, and the type, size, language and dates are words said with it (tasks.md P95-T11).
+- **Fixed (tests):** the Swift package's coverage gate failed: five `LilyCore` files were below 100%. Their branches are tested now, two of them by new shared cases (a timestamp with a negative offset, and an age asked before birth) that TypeScript and Kotlin replay too.
+- **Added (Swift, Kotlin):** `textLength` and `measureText` in `LilyCore` and `lily-core`: one count for a field's validator and the count you show, by grapheme cluster, code point or UTF-16 unit, trimming as JavaScript does (tasks.md P85-T31).
+- **Fixed (looks):** the themes drew the turning ring on the `loading` and `progress-spinner` box itself, 1.5rem square, so the words inside, which the docs ask for, were squeezed into it and turned with it. The ring is now drawn as `::before`, beside the words, in all 74 themes, and an adopter's own `aria-hidden` shape replaces it. The example apps' spinner demo says what is loading in words, and the Nunjucks `progressSpinner` macro takes `text`, `html` or a call block (tasks.md P92-T3b, P92-T3c).
 - **Fixed:** [25 December audit](docs/audits/2026-12-25.md). Date pickers recheck pending input and respect new locks. Grids protect refreshed rows and numeric drafts, cancel interrupted resize gestures, and reuse sort keys. Workbook exports preserve early dates and complete sheet names.
 - **Changed:** the component index follows the search URL through navigation. The site loads translated page bodies only on translated routes and minifies the theme stylesheets in the production build.
 

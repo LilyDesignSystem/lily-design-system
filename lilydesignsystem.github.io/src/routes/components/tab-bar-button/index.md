@@ -34,18 +34,13 @@ tabindex pattern where only the selected tab participates in the tab order.
 
 ## Usage
 
-```html
+```svelte
 <TabBarButton
-  selected="{activeTab"
-  =""
-  =""
-  ="overview"
-  }
+  selected={activeTab === "overview"}
   controls="panel-overview"
-  onclick="{()"
-  =""
+  onclick={() => (activeTab = "overview")}
 >
-  activeTab = 'overview'} > Overview
+  Overview
 </TabBarButton>
 ```
 

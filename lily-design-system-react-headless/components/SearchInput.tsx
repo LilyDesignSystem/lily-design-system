@@ -24,7 +24,7 @@
 //   <SearchInput label="Search articles" value={value} onChange={setValue} placeholder="Type to search..." name="q" />
 //
 // Keyboard:
-//   - Escape: clears text that is there, in every browser (Firefox does not natively), firing `input` (so onChange gets
+//   - Escape: clears text that is there, in every browser, firing `input` (so onChange gets
 //     ""), and stops there so a parent dialog or popup stays open; Escape on an empty field passes through, so a second
 //     Escape closes the dialog (tasks.md P96-T53, as in the Svelte catalog). Not when disabled or read-only, or when the
 //     consumer's onKeyDown prevented it.

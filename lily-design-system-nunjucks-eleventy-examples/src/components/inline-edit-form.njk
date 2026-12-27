@@ -14,32 +14,6 @@ description: a form wrapper for inline editing
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;button
-  onclick="{()"
-  =""
-&gt;
-  (editing = true)}&gt;Edit profile
-&lt;/button&gt;
-&lt;InlineEditForm
-  label="Edit profile"
-  editing="{editing}"
-  onsubmit="{saveProfile}"
-  oncancel="{revertProfile}"
-&gt;
-  &lt;Field label="Full name"&gt;
-    &lt;TextInput
-      label="Full name"
-      value="{fullName}"
-    /&gt;
-  &lt;/Field&gt;
-  &lt;button type="submit"&gt;Save&lt;/button&gt;
-  &lt;button
-    type="button"
-    onclick="{()"
-    =""
-  &gt;
-    (editing = false)}&gt;Cancel
-  &lt;/button&gt;
-&lt;/InlineEditForm&gt;
+<pre tabindex="0"><code>{% raw %}&lt;form class="inline-edit-form" aria-label="Edit"&gt;&lt;label for="demo-editable"&gt;Content&lt;/label&gt;&lt;input id="demo-editable" type="text" value="Editable content" /&gt;&lt;button type="submit"&gt;Save&lt;/button&gt;&lt;/form&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

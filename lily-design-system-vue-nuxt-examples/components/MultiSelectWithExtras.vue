@@ -12,8 +12,12 @@
 //   ...attrs -- fall through onto the wrapper <div>.
 
 import { ref, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -23,6 +27,10 @@ const props = withDefaults(
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Submission name of the inner select. */
+        name?: string;
+        /** Id of an external form that owns the select. */
+        form?: string;
         /** Number of visible rows. */
         size?: number;
         /** Whether required. */
@@ -32,6 +40,8 @@ const props = withDefaults(
     }>(),
     {
         size: undefined,
+        name: undefined,
+        form: undefined,
         required: false,
         disabled: false,
     },
@@ -49,17 +59,29 @@ warnMissingName(
 const modelValue = defineModel<string[]>({ default: () => [] });
 const field = ref<HTMLSelectElement | null>(null);
 useFormReset(modelValue, field);
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
     <!-- MultiSelectWithExtras.vue -->
-    <div class="multi-select-with-extras">
+    <div
+        class="multi-select-with-extras"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <slot name="before" />
         <select
             multiple
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            :name="name"
+            :form="form"
+            v-bind="aria().control"
             :size="size"
             ref="field"
             v-model="modelValue"

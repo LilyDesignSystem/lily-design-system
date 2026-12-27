@@ -19,12 +19,12 @@ CanadaSocialInsuranceNumberView is a headless read-only display of Canada's Soci
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Social Insurance Number (SIN)">
     <CanadaSocialInsuranceNumberView
       label="Social Insurance Number (SIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

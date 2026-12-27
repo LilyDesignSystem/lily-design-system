@@ -43,6 +43,7 @@
 - `trigger`: snippet (optional) -- the button's content in place of `label` (a translated summary, a count, a decorative chevron); phrasing content only, and its text names the button (tasks.md P85-T7)
 - `actions`: snippet (optional) -- controls beside the button, never inside it, in `.expander-actions` (stable sub-class) between the button and the region
 - `region`: boolean (default: true) -- whether the content is a labelled `role="region"`; set false when the content names itself (a fieldset with a legend), so the name is not announced twice. The content keeps its id for `aria-controls` either way
+- `trigger`, `actions`, `region` across catalogs: snippets in Svelte, props in React and Solid, slots in Vue, `<ng-template #trigger>` and `#actions` in Angular, `slot="trigger"` and `slot="actions"` in Web Components, `Trigger`, `Actions` and `Region` in Blazor; in HTML, Nunjucks and Alpine.js, write the markup yourself
 - Sub-classes (stable): `.expander-trigger` on the button and `.expander-content` on the content, besides `.expander-actions`
 - `children`: slot (required) -- expandable content rendered when expanded is true
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper

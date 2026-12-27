@@ -70,9 +70,27 @@ private func wheelOptions(_ value: Any) -> [WheelOption] {
 }
 
 /// Calls the named function with JSON arguments and returns a JSON-shaped result (NSNull for nil).
+private func textUnit(_ options: [String: Any]) throws -> TextLengthUnit {
+    guard let unit = TextLengthUnit(rawValue: options["unit"] as? String ?? "grapheme") else {
+        throw Unknown(description: "unknown text unit")
+    }
+    return unit
+}
+
 private func call(_ fn: String, _ args: [Any]) throws -> Any {
     func string(_ i: Int) -> String { args[i] as! String }
     switch fn {
+    case "textLength":
+        let o = args.count > 1 ? args[1] as! [String: Any] : [:]
+        return textLength(string(0), unit: try textUnit(o), trim: o["trim"] as? Bool ?? false)
+    case "measureText":
+        let max = args.count > 1 ? try whole(args[1], or: TextLengthError.max) : nil
+        let o = args.count > 2 ? args[2] as! [String: Any] : [:]
+        let m = try measureText(string(0), max: max, unit: try textUnit(o), trim: o["trim"] as? Bool ?? false)
+        var json: [String: Any] = ["count": m.count, "over": m.over]
+        json["max"] = m.max
+        json["remaining"] = m.remaining
+        return json
     case "foldText": return foldText(string(0))
     case "searchTerms": return searchTerms(string(0))
     case "matchesSearch": return matchesSearch(string(0), string(1))
@@ -280,7 +298,7 @@ private func same(_ a: Any, _ b: Any) throws -> Bool {
 @Test func everyVectorFileIsReadAndPasses() throws {
     let files = try loadVectorFiles()
     #expect(Set(files.map(\.name)) == [
-        "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "typeahead.json",
+        "clinical-format.json", "edit-history.json", "form-parts.json", "ips-sections.json", "middle-truncation.json", "national-identifiers.json", "search-text.json", "text-length.json", "typeahead.json",
         "wheel-picker.json", "zones.json",
     ])
     var count = 0

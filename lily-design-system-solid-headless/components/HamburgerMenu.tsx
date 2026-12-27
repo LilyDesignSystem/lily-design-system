@@ -61,7 +61,7 @@
 //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apd/practices/landmark-regions/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createSignal, createUniqueId } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -79,7 +79,7 @@ export interface HamburgerMenuProps {
 export default function HamburgerMenu(props: HamburgerMenuProps) {
     const p = withDefaults({ class: "" as const, open: false }, props);
     const restProps = omit(p, "class", "label", "open", "onChange", "children");
-    const [open, setOpen] = createSignal(untrack(() => p.open));
+    const [open, setOpen] = createSignal(() => p.open);
     warnMissingName("HamburgerMenu", p.label, p["aria-labelledby"]);
     const menuId = createUniqueId();
 

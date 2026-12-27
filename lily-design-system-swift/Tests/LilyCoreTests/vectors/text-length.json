@@ -1,0 +1,325 @@
+{
+  "module": "text-length",
+  "description": "textLength and measureText from shared/text-length.ts. Which characters join into one grapheme cluster follows each platform's Unicode version, so the cases use only long-settled ones.",
+  "cases": [
+    {
+      "fn": "textLength",
+      "args": [""],
+      "expected": 0
+    },
+    {
+      "fn": "textLength",
+      "args": ["abc"],
+      "expected": 3
+    },
+    {
+      "fn": "textLength",
+      "args": ["h\u00e9llo"],
+      "expected": 5
+    },
+    {
+      "fn": "textLength",
+      "args": ["\ud83d\udc4d\ud83c\udffd"],
+      "expected": 1
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83d\udc4d\ud83c\udffd",
+        {
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83d\udc4d\ud83c\udffd",
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "fn": "textLength",
+      "args": ["\ud83c\uddec\ud83c\udde7"],
+      "expected": 1
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83c\uddec\ud83c\udde7",
+        {
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83c\uddec\ud83c\udde7",
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "fn": "textLength",
+      "args": ["\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66"],
+      "expected": 1
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+        {
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 7
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66",
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": 11
+    },
+    {
+      "fn": "textLength",
+      "args": ["w\u0302"],
+      "expected": 1
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "w\u0302",
+        {
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "w\u0302",
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "textLength",
+      "args": ["a\r\nb"],
+      "expected": 3
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "a\r\nb",
+        {
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "a\r\nb",
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": 4
+    },
+    {
+      "fn": "textLength",
+      "args": ["  a b  "],
+      "expected": 7
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "  a b  ",
+        {
+          "trim": true
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "   ",
+        {
+          "trim": true
+        }
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\t\u00a0\ufeff\u2003x\u3000\u2028\u202f",
+        {
+          "trim": true,
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\u0085x\u200b",
+        {
+          "trim": true,
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        "\u001cx",
+        {
+          "trim": true,
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "textLength",
+      "args": [
+        " \u0301a",
+        {
+          "trim": true,
+          "unit": "codepoint"
+        }
+      ],
+      "expected": 2
+    },
+    {
+      "fn": "measureText",
+      "args": ["abc"],
+      "expected": {
+        "count": 3,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["abc", 5],
+      "expected": {
+        "count": 3,
+        "max": 5,
+        "remaining": 2,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["abcde", 5],
+      "expected": {
+        "count": 5,
+        "max": 5,
+        "remaining": 0,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["abcdef", 5],
+      "expected": {
+        "count": 6,
+        "max": 5,
+        "remaining": -1,
+        "over": true
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["abc", 0],
+      "expected": {
+        "count": 3,
+        "max": 0,
+        "remaining": -3,
+        "over": true
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["", 0],
+      "expected": {
+        "count": 0,
+        "max": 0,
+        "remaining": 0,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": [
+        "  ab  ",
+        2,
+        {
+          "trim": true
+        }
+      ],
+      "expected": {
+        "count": 2,
+        "max": 2,
+        "remaining": 0,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["\ud83d\udc4d\ud83c\udffd", 3],
+      "expected": {
+        "count": 1,
+        "max": 3,
+        "remaining": 2,
+        "over": false
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": [
+        "\ud83d\udc4d\ud83c\udffd",
+        3,
+        {
+          "unit": "utf16"
+        }
+      ],
+      "expected": {
+        "count": 4,
+        "max": 3,
+        "remaining": -1,
+        "over": true
+      }
+    },
+    {
+      "fn": "measureText",
+      "args": ["abc", -1],
+      "throws": true
+    },
+    {
+      "fn": "measureText",
+      "args": ["abc", 1.5],
+      "throws": true
+    }
+  ]
+}

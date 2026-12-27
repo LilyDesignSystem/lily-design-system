@@ -22,14 +22,14 @@ BrasilCartaoNacionalDeSaudeInput is a headless input for entering Brazil's Cart�
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cartão Nacional de Saúde (CNS)"
   required
 >
   <BrasilCartaoNacionalDeSaudeInput
     label="Cartão Nacional de Saúde (CNS)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

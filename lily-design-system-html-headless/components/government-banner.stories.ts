@@ -5,7 +5,7 @@ const html = `<aside
   aria-label=""
 >
   <header class="government-banner-header">
-    <span class="government-banner-text"><!-- Consumer-provided headerText --></span>
+    <span class="government-banner-headline government-banner-text"><!-- Consumer-provided headerText --></span>
     <button
       type="button"
       class="government-banner-toggle"

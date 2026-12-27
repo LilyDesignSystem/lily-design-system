@@ -19,10 +19,10 @@ SverigePersonnummerView is a headless read-only display of Sweden's Personnummer
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identity Number">
-    <SverigePersonnummerView value="{value}" />
+    <SverigePersonnummerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

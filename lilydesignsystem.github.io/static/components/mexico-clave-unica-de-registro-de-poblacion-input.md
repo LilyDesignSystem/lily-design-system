@@ -22,14 +22,14 @@ MexicoClaveUnicaDeRegistroDePoblacionInput is a headless input for entering Mexi
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Clave Única de Registro de Población (CURP)"
   required
 >
   <MexicoClaveUnicaDeRegistroDePoblacionInput
     label="Clave Única de Registro de Población (CURP)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

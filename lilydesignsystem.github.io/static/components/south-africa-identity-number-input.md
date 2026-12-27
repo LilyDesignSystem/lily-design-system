@@ -22,14 +22,14 @@ SouthAfricaIdentityNumberInput is a headless input for entering South Africa's S
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="South African Identity Number"
   required
 >
   <SouthAfricaIdentityNumberInput
     label="South African Identity Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

@@ -19,10 +19,10 @@ BelgiqueNumeroDeRegistreNationalView is a headless read-only display of Belgium'
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Register Number">
-    <BelgiqueNumeroDeRegistreNationalView value="{value}" />
+    <BelgiqueNumeroDeRegistreNationalView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

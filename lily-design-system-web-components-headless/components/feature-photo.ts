@@ -59,6 +59,7 @@ export class FeaturePhoto extends HTMLElement {
         passThroughAttributes(this, figure, HANDLED);
 
         const img = document.createElement("img");
+        img.className = "feature-photo-image";
         applyImage(this, img);
         figure.appendChild(img);
 
@@ -66,6 +67,9 @@ export class FeaturePhoto extends HTMLElement {
         const credit = this.querySelector('[slot="credit"]');
         if (caption || credit) {
             const figcaption = document.createElement("figcaption");
+            figcaption.className = "feature-photo-caption";
+            caption?.classList.add("feature-photo-caption-text");
+            credit?.classList.add("feature-photo-credit");
             if (caption) figcaption.appendChild(caption);
             if (credit) figcaption.appendChild(credit);
             figure.appendChild(figcaption);

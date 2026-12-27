@@ -14,12 +14,6 @@ description: a text input that proposes matching options as users type
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;Autosuggest
-  label="Find a service"
-  bind:value="{query}"
-  suggestions="{current}"
-  onInput="{handleQuery}"
-  onSelect="{handleSelect}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="autosuggest"&gt;&lt;input class="autosuggest-input" type="text" role="combobox" autocomplete="off" aria-label="Find a service" aria-autocomplete="list" aria-expanded="false" aria-controls="demo-autosuggest-list" value="den" /&gt;&lt;ul class="autosuggest-list" role="listbox" id="demo-autosuggest-list" aria-label="Find a service" hidden&gt;&lt;li class="autosuggest-option" role="option" id="demo-autosuggest-option-0" aria-selected="false" data-value="dentist"&gt;Dentist&lt;/li&gt;&lt;li class="autosuggest-option" role="option" id="demo-autosuggest-option-1" aria-selected="false" data-value="dental-hygienist"&gt;Dental hygienist&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

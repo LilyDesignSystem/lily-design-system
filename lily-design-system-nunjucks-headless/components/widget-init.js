@@ -25,6 +25,7 @@ import {
     attachCountedTextarea,
     attachDial,
     attachExpander,
+    attachSearchInput,
     attachEditable,
     attachInlineEditForm,
     attachFileTree,
@@ -82,8 +83,9 @@ function refuseWhileDisabled(button) {
         event.preventDefault();
         event.stopImmediatePropagation();
     };
-    button.addEventListener("click", click);
-    return () => button.removeEventListener("click", click);
+    // Capture: before the page's own handlers on the button, an onclick attribute included.
+    button.addEventListener("click", click, true);
+    return () => button.removeEventListener("click", click, true);
 }
 
 /** Wire every widget on the page, once. Returns the cleanups. */
@@ -114,6 +116,7 @@ export function autoInit(doc = document) {
         ...all(".gantt-table", (el) => attachGrid(el)),
         ...all(".dial[role=slider]", attachDial),
         ...all(".expander", attachExpander),
+        ...all("input.search-input", attachSearchInput),
         ...all(".slider-button", attachSliderButton),
         ...all(".pin-input-div", attachPinInput),
         ...all(".quantity-input-div", attachQuantityInput),

@@ -22,14 +22,14 @@ UnitedKingdomNationalInsuranceNumberInput is a headless input for entering Unite
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Insurance Number"
   required
 >
   <UnitedKingdomNationalInsuranceNumberInput
     label="National Insurance Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>two prefix letters, six digits, and a suffix letter (A, B, C, or D) — e.g. AB123456A</Hint>

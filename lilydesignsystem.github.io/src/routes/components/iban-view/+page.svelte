@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<span class=\"iban-view\">GB82 WEST 1234 5698 7654 32</span>";
   const svelteSource: string = "// In your Svelte component:\nimport IbanView from \"lily-design-system-svelte-headless/components/IbanView/IbanView.svelte\";\n\n<IbanView label=\"Label\" value=\"Sample value\" />\n";
-  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"IBAN\">\n    <IbanView value=\"{value}\" />\n  </SummaryListItem>\n</SummaryList>\n";
+  const usageCode: string = "<SummaryList>\n  <SummaryListItem term=\"IBAN\">\n    <IbanView {value} />\n  </SummaryListItem>\n</SummaryList>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

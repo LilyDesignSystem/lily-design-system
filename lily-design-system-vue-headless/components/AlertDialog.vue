@@ -71,6 +71,9 @@ import type { FocusTarget } from "./dialog-options";
 //   - WAI-ARIA alertdialog role: https://www.w3.org/TR/wai-aria-1.2/#alertdialog
 //   - WAI-ARIA Alert and Message Dialogs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
+// The caller's attributes are placed by hand, so their aria-describedby is added to the component's, not put in its place.
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(
     defineProps<{
         /** The dialog title for the heading and aria-labelledby */
@@ -133,11 +136,16 @@ function onkeydown(event: KeyboardEvent) {
         class="alert-dialog"
         role="alertdialog"
         :aria-labelledby="titleId"
-        :aria-describedby="description ? descriptionId : undefined"
         aria-modal="true"
         @keydown="onkeydown"
         @cancel="oncancel"
         @close="(event: Event) => (event.currentTarget as Element).isConnected && (open = false)"
+        v-bind="$attrs"
+        :aria-describedby="
+            [description ? descriptionId : undefined, $attrs['aria-describedby']]
+                .filter(Boolean)
+                .join(' ') || undefined
+        "
     >
         <div class="alert-dialog-content">
             <component

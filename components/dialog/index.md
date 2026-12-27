@@ -26,31 +26,26 @@ This component uses the native `<dialog>` HTML element with conditional renderin
 - `dismissible`: boolean (default: true) -- when false, Escape and the native `cancel` request leave it open
 - `initialFocus`: element or function returning one (optional) -- where focus goes on opening
 - `returnFocus`: element or function returning one (optional) -- where focus goes on closing, instead of the opener
-- `closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does (not when `dismissible` is false). The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)
+- `closeOnBackdrop`: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets `open` to false, as Escape does (not when `dismissible` is false). The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (tasks.md P85-T16). Every web catalog has it: a prop or property, `CloseOnBackdrop` in Blazor, and `data-close-on-backdrop` in HTML, Nunjucks and Alpine.js
 - `children`: slot (required) -- dialog body content
 
 ## Usage
 
 Modal dialog with a form:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  showDialog = true}>Edit profile
-</button>
+```svelte
+<button onclick={() => (showDialog = true)}>Edit profile</button>
 
-<dialog
+<Dialog
   label="Edit profile"
-  open="{showDialog}"
+  open={showDialog}
 >
   <form>
     <label for="display-name">Display name</label>
     <input
       id="display-name"
       type="text"
-      value="{displayName}"
+      value={displayName}
     />
 
     <label for="bio">Bio</label>
@@ -58,32 +53,24 @@ Modal dialog with a form:
 
     <button
       type="button"
-      onclick="{()"
-      =""
+      onclick={() => (showDialog = false)}>Cancel</button
     >
-      showDialog = false}>Cancel
-    </button>
     <button type="submit">Save</button>
   </form>
-</dialog>
+</Dialog>
 ```
 
 Non-modal dialog for supplementary information:
 
-```html
-<dialog
+```svelte
+<Dialog
   label="Release notes"
-  open="{showNotes}"
-  modal="{false}"
+  open={showNotes}
+  modal={false}
 >
   <p>Version 2.4 includes performance improvements and accessibility fixes.</p>
-  <button
-    onclick="{()"
-    =""
-  >
-    showNotes = false}>Close
-  </button>
-</dialog>
+  <button onclick={() => (showNotes = false)}>Close</button>
+</Dialog>
 ```
 
 ## Keyboard Interactions

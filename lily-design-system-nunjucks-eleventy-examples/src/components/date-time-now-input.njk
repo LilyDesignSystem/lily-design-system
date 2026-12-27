@@ -10,14 +10,6 @@ description: an input for entering a date and time with a "now" button
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;DateTimeNowInput
-  label="Observation recorded"
-  dateLabel="Date"
-  timeLabel="Time"
-  nowLabel="Record now"
-  dateValue="{obsDate}"
-  timeValue="{obsTime}"
-  required
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="date-time-now-input" role="group" aria-label="Appointment date and time"&gt;&lt;label for="demo-dtn-date"&gt;Date&lt;/label&gt;&lt;input id="demo-dtn-date" type="date" /&gt;&lt;label for="demo-dtn-time"&gt;Time&lt;/label&gt;&lt;input id="demo-dtn-time" type="time" /&gt;&lt;button type="button"&gt;Now&lt;/button&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

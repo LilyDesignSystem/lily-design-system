@@ -43,6 +43,7 @@
 <div
   class="context-menu{% if p.classes %} {{ p.classes }}{% endif %}"
   role="menu"
+  tabindex="-1"
   {%- if not p.open %} popover="auto"{% endif %}
   {%- set subjectId = (p.id | default("context-menu")) + "-subject" -%}
   {%- if p.subjectLabel %} aria-labelledby="{{ subjectId }}"{% elif p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% elif p.label %} aria-label="{{ p.label }}"{% endif %}

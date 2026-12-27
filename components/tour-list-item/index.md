@@ -17,61 +17,40 @@ Use TourListItem for each individual step in a TourGuideList walkthrough. Common
 
 ## Syntax
 
-```html
+```svelte
 <TourListItem
-  label="..."
-  current="{...}"
+  label="Search your records"
+  current={step === 1}
 >
-  <!-- step content -->
+  <p>Type a name or a number in the search box.</p>
 </TourListItem>
 ```
 
 ## Usage
 
-```html
+```svelte
 <TourList
   label="Feature tour"
-  active="{showTour}"
+  active={showTour}
 >
   <TourListItem
     label="Search patients"
-    current="{step"
-    =""
-    =""
-    ="0}"
-    stepNumber="{1}"
-    totalSteps="{2}"
+    current={step === 0}
+    stepNumber={1}
+    totalSteps={2}
   >
     <p>Type a patient name or NHS number into the search bar to find their record.</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      step++}>Next
-    </button>
+    <button onclick={() => step++}>Next</button>
   </TourListItem>
   <TourListItem
     label="View results"
-    current="{step"
-    =""
-    =""
-    ="1}"
-    stepNumber="{2}"
-    totalSteps="{2}"
+    current={step === 1}
+    stepNumber={2}
+    totalSteps={2}
   >
     <p>Click a result to open the full patient record.</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      step--}>Back
-    </button>
-    <button
-      onclick="{()"
-      =""
-    >
-      showTour = false}>Done
-    </button>
+    <button onclick={() => step--}>Back</button>
+    <button onclick={() => (showTour = false)}>Done</button>
   </TourListItem>
 </TourList>
 ```
@@ -92,67 +71,38 @@ Use TourListItem for each individual step in a TourGuideList walkthrough. Common
 
 Multi-step tour:
 
-```html
+```svelte
 <TourGuideList
   label="Getting started"
-  active="{active}"
+  {active}
 >
   <TourListItem
     label="Welcome"
-    current="{step"
-    =""
-    =""
-    ="0}"
-    stepNumber="{1}"
-    totalSteps="{3}"
+    current={step === 0}
+    stepNumber={1}
+    totalSteps={3}
   >
     <p>Welcome to the app!</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      step++}>Next
-    </button>
+    <button onclick={() => step++}>Next</button>
   </TourListItem>
   <TourListItem
     label="Features"
-    current="{step"
-    =""
-    =""
-    ="1}"
-    stepNumber="{2}"
-    totalSteps="{3}"
+    current={step === 1}
+    stepNumber={2}
+    totalSteps={3}
   >
     <p>Here are the features.</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      step--}>Back
-    </button>
-    <button
-      onclick="{()"
-      =""
-    >
-      step++}>Next
-    </button>
+    <button onclick={() => step--}>Back</button>
+    <button onclick={() => step++}>Next</button>
   </TourListItem>
   <TourListItem
     label="Finish"
-    current="{step"
-    =""
-    =""
-    ="2}"
-    stepNumber="{3}"
-    totalSteps="{3}"
+    current={step === 2}
+    stepNumber={3}
+    totalSteps={3}
   >
     <p>You're all set!</p>
-    <button
-      onclick="{()"
-      =""
-    >
-      active = false}>Done
-    </button>
+    <button onclick={() => (active = false)}>Done</button>
   </TourListItem>
 </TourGuideList>
 ```

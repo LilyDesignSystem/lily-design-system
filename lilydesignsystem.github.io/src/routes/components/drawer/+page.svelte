@@ -99,7 +99,7 @@
       <li><code>open</code>: boolean (default: false) -- whether the drawer is visible, two-way bindable via <code>open</code></li>
       <li><code>label</code>: string (required) -- accessible name for the drawer</li>
       <li><code>side</code>: "left" | "right" | "top" | "bottom" (default: "left") -- which edge the drawer enters from</li>
-      <li><code>closeOnBackdrop</code>: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets <code>open</code> to false, as Escape does. The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (Svelte, tasks.md P85-T16; other catalogs to follow)</li>
+      <li><code>closeOnBackdrop</code>: boolean (default: false) -- when true, a click on the backdrop of a modal closes it and sets <code>open</code> to false, as Escape does. The press must start on the backdrop too, so a text selection dragged out of the dialog does not close it. Off by default, so a stray click does not lose what the person typed (tasks.md P85-T16). Every web catalog has it: a prop or property, <code>CloseOnBackdrop</code> in Blazor, and <code>data-close-on-backdrop</code> in HTML, Nunjucks and Alpine.js</li>
       <li><code>children</code>: slot (required) -- drawer content</li>
       <li>Closing (fixed): Escape closes it and sets <code>open</code> to false; a click outside does not, unless <code>closeOnBackdrop</code> is set.</li>
     </ul>

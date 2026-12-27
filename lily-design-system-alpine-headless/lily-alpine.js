@@ -13,7 +13,9 @@
 
 import { composerEnter, syncComposerSend } from "./composer-enter.js";
 import { searchValue } from "./search-action.js";
+import { clearOnEscape } from "./search-escape.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
+import { selectText } from "./select-text.js";
 import { dialKey, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
@@ -24,6 +26,7 @@ import { nestController } from "./nest-nav.js";
 import { attachMenu, handledOrComposing, ownItems, popupMenuKeydown } from "./menu-keys.js";
 import { choseItem, currentFocus } from "./menu-popup.js";
 import { keepOpenThroughOpeningRelease } from "./context-menu-release.js";
+import { popModal, pushModal } from "./modal-stack.js";
 import {
     attachCropper,
     attachGrid,
@@ -280,94 +283,29 @@ function treeCore({ wrap = false, exclusive = false, expanded = [] } = {}) {
     };
 }
 
-// One modal stack, shared with the other Lily catalogs on the page through the same globals (tasks.md P96-T31,
-// P85-T22; the Svelte catalog's Dialog/modal.ts). Modals beneath the top one are inert, each keeping its own value to
-// get back: WebKit lets Shift+Tab from a modal reach the modal opened before it. Without showModal() nothing makes the
-// page behind a modal inert, so every element beside the path from <body> to an open modal gets `inert` and
-// `aria-hidden="true"`: each element's own values are recorded once and given back only after the last fallback
-// modal closes, whatever order they close in.
-const openModals = (globalThis[Symbol.for("lily.openModals")] ??= []);
-const fallbackModals = (globalThis[Symbol.for("lily.openModals.fallback")] ??= new Set());
-const pageOwn = (globalThis[Symbol.for("lily.openModals.page")] ??= new Map());
-const ownInert = (globalThis[Symbol.for("lily.openModals.inert")] ??= new WeakMap());
-const UNRENDERED = new Set(["script", "style", "template", "link", "meta", "noscript"]);
-
-function restoreInert(node) {
-    if (!ownInert.has(node)) return;
-    node.toggleAttribute("inert", ownInert.get(node));
-    ownInert.delete(node);
-}
-
-function syncInert() {
-    const live = openModals.filter((node) => node.isConnected);
-    const top = live[live.length - 1];
-    for (const node of live) {
-        const below = node !== top && !(top && node.contains(top));
-        if (below && !ownInert.has(node)) {
-            ownInert.set(node, node.hasAttribute("inert"));
-            node.setAttribute("inert", "");
-        } else if (!below) restoreInert(node);
-    }
-}
-
-function pageBehind() {
-    const outside = new Set();
-    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
-    const kept = new Set();
-    for (const node of openModals) {
-        if (!node.isConnected) continue;
-        for (let el = node; el && el !== document.body; el = el.parentElement) kept.add(el);
-    }
-    for (const el of kept) {
-        const parent = el.parentElement;
-        if (!parent) continue;
-        for (const sibling of parent.children)
-            if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
-    }
-    return outside;
-}
-
-function syncPage() {
-    const outside = pageBehind();
-    for (const [el, own] of pageOwn) {
-        if (outside.has(el)) continue;
-        el.toggleAttribute("inert", own.inert);
-        if (own.ariaHidden === null) el.removeAttribute("aria-hidden");
-        else el.setAttribute("aria-hidden", own.ariaHidden);
-        pageOwn.delete(el);
-    }
-    for (const el of outside) {
-        if (pageOwn.has(el)) continue;
-        pageOwn.set(el, {
-            inert: el.hasAttribute("inert"),
-            ariaHidden: el.getAttribute("aria-hidden"),
-        });
-        el.setAttribute("inert", "");
-        el.setAttribute("aria-hidden", "true");
-    }
-}
-
-function popModal(node) {
-    const at = openModals.indexOf(node);
-    if (at >= 0) openModals.splice(at, 1);
-    fallbackModals.delete(node);
-    restoreInert(node);
-    syncInert();
-    syncPage();
-}
-
-function pushModal(node, native) {
-    popModal(node);
-    openModals.push(node);
-    if (!native) fallbackModals.add(node);
-    syncInert();
-    syncPage();
-}
-
 export default function lily(Alpine) {
     // An image cropper, on its root: the crop rectangle's keys.
     Alpine.directive("lily-cropper", (el, _, { cleanup }) => {
         cleanup(attachCropper(el));
+    });
+
+    // A button that stays focusable while it cannot be used (tasks.md P85-T15): x-lily-disabled-focusable, with the page
+    // setting aria-disabled="true", not the native disabled, while it cannot. A click, Enter, Space or a form's implicit
+    // submission then does nothing. Capture, so it runs before the page's own handlers.
+    Alpine.directive("lily-disabled-focusable", (el, _, { cleanup }) => {
+        const refuse = (event) => {
+            if (el.getAttribute("aria-disabled") !== "true") return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        };
+        el.addEventListener("click", refuse, true);
+        cleanup(() => el.removeEventListener("click", refuse, true));
+    });
+
+    // A search field: x-lily-search-input. Escape clears the text and stops there, so a dialog around it stays open.
+    Alpine.directive("lily-search-input", (el, _, { cleanup }) => {
+        el.addEventListener("keydown", clearOnEscape);
+        cleanup(() => el.removeEventListener("keydown", clearOnEscape));
     });
 
     // A split view, on its root: the divider's keys, and data-split-percent kept in step.
@@ -811,10 +749,16 @@ export default function lily(Alpine) {
         destroy() {
             this._clipboard.cancel();
         },
-        copy() {
+        copy(button = this.$el) {
             return this._clipboard.copy({
                 source: () => (typeof text === "function" ? text() : text),
                 duration,
+                // data-clipboard-fallback names the element whose text is selected when the copy fails.
+                fallback: () => {
+                    const selector = button.getAttribute("data-clipboard-fallback");
+                    const element = selector && button.getRootNode().querySelector(selector);
+                    if (element) selectText(element);
+                },
                 success: () => this.$dispatch("lily-success"),
                 failure: (error) => this.$dispatch("lily-error", { error }),
             });
@@ -830,7 +774,7 @@ export default function lily(Alpine) {
                     event.currentTarget.matches(':disabled, [aria-disabled="true"]')
                 )
                     return;
-                return this.copy();
+                return this.copy(event.currentTarget);
             },
         },
     }));
@@ -1507,7 +1451,8 @@ export default function lily(Alpine) {
                     value && this.$refs.menu
                         ? keepOpenThroughOpeningRelease(this.$refs.menu)
                         : null;
-                if (value) this.$nextTick(() => this.items()[0]?.focus());
+                // With nothing usable the menu itself takes focus (tasks.md P85-T17).
+                if (value) this.$nextTick(() => (this.items()[0] ?? this.$refs.menu)?.focus());
             });
             // Fallback only: with the Popover API the browser light-dismisses.
             this.outside = closeOnOutsideClick(
@@ -1555,6 +1500,8 @@ export default function lily(Alpine) {
         menu: {
             role: "menu",
             "x-ref": "menu",
+            // Not a tab stop, but focusable: it takes focus when no item can be used (tasks.md P85-T17).
+            tabindex: "-1",
             ":popover"() {
                 return this.native() ? "auto" : false;
             },

@@ -23,9 +23,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic laptop mockup with a screenshot:
 
-```html
+```svelte
 <MockupLaptop label="Dashboard application">
-  <image
+  <Image
     src="dashboard.png"
     alt="Dashboard screenshot"
   />
@@ -34,11 +34,11 @@ Basic laptop mockup with a screenshot:
 
 Laptop mockup for a product marketing section:
 
-```html
+```svelte
 <section class="hero">
   <h2>Built for productivity</h2>
   <MockupLaptop label="Project management application showing task board">
-    <image
+    <Image
       src="taskboard.png"
       alt="Task board with columns for To Do, In Progress, and Done"
     />

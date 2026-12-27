@@ -11,7 +11,7 @@ See [components/progress-spinner/index.md](../../../components/progress-spinner/
 ```njk
 {% from "components/progress-spinner/macro.njk" import progressSpinner %}
 
-{{ progressSpinner({ }) }}
+{{ progressSpinner({ label: "Loading your appointments", text: "Loading your appointments" }) }}
 ```
 
 ## Files

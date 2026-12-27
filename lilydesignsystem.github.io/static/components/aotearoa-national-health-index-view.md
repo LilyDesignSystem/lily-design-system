@@ -19,12 +19,12 @@ AotearoaNationalHealthIndexView is a headless read-only display of New Zealand's
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Health Index (NHI) Number">
     <AotearoaNationalHealthIndexView
       label="National Health Index (NHI) Number"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

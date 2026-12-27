@@ -20,15 +20,15 @@ Use this component within a Table to define the header section containing column
 
 ## Usage
 
-```html
-<table label="Users">
+```svelte
+<Table label="Users">
   <TableHead>
     <TableRow>
       <th>Name</th>
       <th>Email</th>
     </TableRow>
   </TableHead>
-</table>
+</Table>
 ```
 
 ## Keyboard Interactions

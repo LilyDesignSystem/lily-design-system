@@ -15,6 +15,16 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
+- **Fixed:** `government-banner`'s header text also has `government-banner-headline`, and `newsletter-signup`'s email field `newsletter-signup-input`, the sub-classes the other catalogs render (tasks.md P96-T76).
+- **Fixed:** `search-input`: the snippet now carries `x-lily-search-input`, so Escape clears the text and stops there, and a dialog or popup around the field stays open. WebKit did neither by itself (tasks.md P96-T60).
+- **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
+- **Added:** `x-lily-disabled-focusable`: a button with `aria-disabled="true"`, not the native `disabled`, stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).
+
 ## 0.9.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).

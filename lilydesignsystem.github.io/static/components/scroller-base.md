@@ -25,9 +25,9 @@ This headless component uses a `<div>` element with `role="group"` and an `aria-
 
 ## Usage
 
-```html
+```svelte
 <ScrollerBase
-  offset="{0.5}"
+  offset={0.5}
   bind:index
   bind:progress
 >
@@ -37,9 +37,9 @@ This headless component uses a `<div>` element with `role="group"` and an `aria-
 </ScrollerBase>
 ```
 
-```html
+```svelte
 <ScrollerBase
-  offset="{0.3}"
+  offset={0.3}
   bind:index
 >
   <div class="step">

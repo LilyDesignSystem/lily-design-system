@@ -19,10 +19,10 @@ BulgariaEdinenGrazhdanskiNomerView is a headless read-only display of Bulgaria's
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Uniform Civil Number">
-    <BulgariaEdinenGrazhdanskiNomerView value="{value}" />
+    <BulgariaEdinenGrazhdanskiNomerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

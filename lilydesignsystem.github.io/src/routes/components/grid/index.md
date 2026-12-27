@@ -40,9 +40,9 @@ Twelve-column default grid:
 
 Three-column card grid:
 
-```html
+```svelte
 <Grid
-  columns="{3}"
+  columns={3}
   gap="1.5rem"
 >
   <Card>One</Card>

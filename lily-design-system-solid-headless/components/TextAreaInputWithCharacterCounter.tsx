@@ -45,6 +45,8 @@
 import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
+import { attr } from "./attr";
 
 export interface TextAreaInputWithCharacterCounterProps {
     class?: string;
@@ -130,16 +132,25 @@ export default function TextAreaInputWithCharacterCounter(
             }),
     );
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+            describedBy: counterId,
+        });
+
     return (
         <div
             class={`text-area-input-with-character-counter ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             <textarea
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
-                aria-describedby={counterId}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 value={p.value}
                 defaultValue={p.value}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}

@@ -27,7 +27,7 @@ From the Storybook story, `components/field.stories.ts`.
 - `described-by` — optional ids of more text that describes the control, read after the description and the error.
 - `required` — presence-based boolean; sets `data-required`. There is no asterisk; put native `required` on the control yourself.
 - `required-text`, `optional-text` — optional words after the label of a required field, or of one that is not, read with the label.
-- `input-id` — optional id of the consumer's control to link the label to; auto-generated if omitted. When auto-generated, and the consumer's first child element carries no id of its own, that generated id is also assigned to it — otherwise an auto-generated `for` would not actually reference anything.
+- `input-id` — optional id of the consumer's control to link the label to; auto-generated if omitted. When auto-generated, and the consumer's first child element carries no id of its own, that generated id is also assigned to it — otherwise an auto-generated `for` would not actually reference anything. A composite (Combobox, SelectWithExtras and the rest) takes it through its own `input-id` instead, which Field sets when it has none, so its inner control is the one linked.
 
 ## References
 

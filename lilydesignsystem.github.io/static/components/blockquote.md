@@ -30,21 +30,21 @@ passages from articles, interviews, books, speeches, or testimonials.
 
 Basic blockquote with quoted content:
 
-```html
-<blockquote>
+```svelte
+<Blockquote>
   <p>The best way to predict the future is to invent it.</p>
-</blockquote>
+</Blockquote>
 ```
 
 Blockquote with citation and source URL:
 
-```html
-<blockquote
+```svelte
+<Blockquote
   cite="https://example.com/source"
   citationText="— Alan Kay, 1971"
 >
   <p>The best way to predict the future is to invent it.</p>
-</blockquote>
+</Blockquote>
 ```
 
 ## Keyboard Interactions

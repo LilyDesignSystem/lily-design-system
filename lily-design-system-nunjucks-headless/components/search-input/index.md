@@ -14,6 +14,10 @@ See [components/search-input/index.md](../../../components/search-input/index.md
 {{ searchInput({ }) }}
 ```
 
+## Keyboard
+
+Escape clears text that is there, and keeps a dialog or popup around the field open; on an empty field it passes through. `components/widget-init.js` does this: call `autoInit()` once.
+
 ## Files
 
 - `macro.njk` — Nunjucks macro implementation

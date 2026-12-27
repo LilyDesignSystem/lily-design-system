@@ -19,12 +19,12 @@ CostaRicaCedulaDeIdentidadView is a headless read-only display of Costa Rica's C
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cédula de Identidad">
     <CostaRicaCedulaDeIdentidadView
       label="Cédula de Identidad"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

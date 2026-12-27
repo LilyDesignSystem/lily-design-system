@@ -106,4 +106,60 @@ describe("MentionsInput", () => {
         await user.type(input, "a");
         expect(onInput).toHaveBeenCalled();
     });
+
+    // v-model works, as Svelte's bind:value does; `value` still works (tasks.md P96-T58).
+    test("supports v-model", async () => {
+        const user: UserEvent = userEvent.setup();
+        const onUpdate = vi.fn();
+        render(Subject, {
+            props: { label: "Reply", modelValue: "hi", "onUpdate:modelValue": onUpdate },
+        });
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+        expect(input.value).toBe("hi");
+        await user.type(input, "!");
+        expect(onUpdate).toHaveBeenLastCalledWith("hi!");
+    });
+
+    test("an unbound field keeps what was typed when the suggestions open", async () => {
+        const user: UserEvent = userEvent.setup();
+        const { rerender } = render(Subject, { props: { label: "Reply" } });
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+        await user.type(input, "@a");
+        await rerender({ label: "Reply", expanded: true });
+        expect(input.value).toBe("@a");
+    });
+
+    test.each([
+        ["v-model goes back to its first text, and says so", { modelValue: "one" }, "one", ["one"]],
+        ["a value goes back to the current value", { value: "one" }, "one", []],
+        ["an unbound field empties", {}, "", []],
+    ])("form reset: %s", async (_name, bound, expected, emitted) => {
+        const user: UserEvent = userEvent.setup();
+        const onUpdate = vi.fn();
+        const form = document.createElement("form");
+        document.body.append(form);
+        const props = {
+            label: "Reply",
+            ...bound,
+            ...("modelValue" in bound ? { "onUpdate:modelValue": onUpdate } : {}),
+        };
+        render(Subject, { props, container: form.appendChild(document.createElement("div")) });
+        const input = form.querySelector("input")!;
+        await user.type(input, "X");
+        onUpdate.mockClear();
+        form.reset();
+        await new Promise((done) => setTimeout(done, 10));
+        expect(input.value).toBe(expected);
+        expect(onUpdate.mock.calls.map(([text]) => text)).toEqual(emitted);
+        form.remove();
+    });
+
+    test("follows a new value, and empties when it is taken away", async () => {
+        const { rerender } = render(Subject, { props: { label: "Reply", value: "one" } });
+        const input = screen.getByRole("combobox") as HTMLInputElement;
+        await rerender({ label: "Reply", value: "two" });
+        expect(input.value).toBe("two");
+        await rerender({ label: "Reply", value: undefined });
+        expect(input.value).toBe("");
+    });
 });

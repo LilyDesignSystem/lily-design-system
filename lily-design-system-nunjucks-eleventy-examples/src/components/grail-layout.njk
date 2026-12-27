@@ -77,26 +77,6 @@ description: a responsive web design structure with header, left aside, center m
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;GrailLayout&gt;
-  &lt;GrailLayoutTopHeader&gt;
-    &lt;header label="Clinical Portal" /&gt;
-  &lt;/GrailLayoutTopHeader&gt;
-  &lt;GrailLayoutLeftAside&gt;
-    &lt;TreeNav label="Sections"&gt;...&lt;/TreeNav&gt;
-  &lt;/GrailLayoutLeftAside&gt;
-  &lt;GrailLayoutCenterMain&gt;
-    &lt;h1&gt;Patient Dashboard&lt;/h1&gt;
-    &lt;p&gt;Main content area&lt;/p&gt;
-  &lt;/GrailLayoutCenterMain&gt;
-  &lt;GrailLayoutRightAside&gt;
-    &lt;h2&gt;Quick links&lt;/h2&gt;
-    &lt;ul&gt;
-      &lt;li&gt;&lt;a href="/help"&gt;Help&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/GrailLayoutRightAside&gt;
-  &lt;GrailLayoutBottomFooter&gt;
-    &lt;footer /&gt;
-  &lt;/GrailLayoutBottomFooter&gt;
-&lt;/GrailLayout&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="grail-layout"&gt;&lt;header class="grail-layout-top-header"&gt;Header&lt;/header&gt;&lt;aside class="grail-layout-left-aside"&gt;Left sidebar&lt;/aside&gt;&lt;main class="grail-layout-center-main"&gt;Main content&lt;/main&gt;&lt;aside class="grail-layout-right-aside"&gt;Right sidebar&lt;/aside&gt;&lt;footer class="grail-layout-bottom-footer"&gt;Footer&lt;/footer&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

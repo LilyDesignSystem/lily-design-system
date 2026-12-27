@@ -9,6 +9,7 @@ import { watchAccordionReset } from "./accordion-reset.js";
 import { afterFieldReset, afterFormReset } from "./after-form-reset.js";
 import { slidePosition } from "./slide-keys.js";
 import { textLength } from "./text-length.js";
+import { clearOnEscape } from "./search-escape.js";
 import { watchWheelScroll, wheelKeyStep, wheelClickIndex } from "./wheel-picker.js";
 
 export { attachTransferFocus as attachTransferList } from "./transfer-list/transfer-focus.js";
@@ -81,6 +82,11 @@ export function attachDial(dial) {
 }
 
 /** .expander: the button shows and hides its region, and says which in aria-expanded. */
+/** Escape clears a search field and stops there, so a dialog around it stays open (tasks.md P96-T60). */
+export function attachSearchInput(input) {
+    return listen(input, "keydown", clearOnEscape);
+}
+
 export function attachExpander(root) {
     const button = root.querySelector(".expander-button");
     const region =

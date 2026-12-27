@@ -17,10 +17,10 @@ Use ThemeSelect when you need a dropdown for switching visual themes. Common sce
 
 ## Syntax
 
-```html
+```svelte
 <ThemeSelect
   label="..."
-  value="{value}"
+  {value}
 >
   <option value="...">...</option>
 </ThemeSelect>
@@ -30,10 +30,10 @@ Use ThemeSelect when you need a dropdown for switching visual themes. Common sce
 
 Basic light/dark theme dropdown:
 
-```html
+```svelte
 <ThemeSelect
   label="Theme"
-  value="{theme}"
+  value={theme}
 >
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
@@ -42,10 +42,10 @@ Basic light/dark theme dropdown:
 
 Extended theme options with system default:
 
-```html
+```svelte
 <ThemeSelect
   label="Color scheme"
-  value="{theme}"
+  value={theme}
 >
   <ThemeSelectOption value="system">System Default</ThemeSelectOption>
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
@@ -56,28 +56,27 @@ Extended theme options with system default:
 
 In a settings form:
 
-```html
-<form
+```svelte
+<Form
   label="Preferences"
-  onSubmit="{handleSubmit}"
+  onSubmit={handleSubmit}
 >
   <Field label="Theme">
     <ThemeSelect
       label="Theme"
-      value="{theme}"
+      value={theme}
     >
       <ThemeSelectOption
         value=""
-        disabled
-        >Choose a theme...</ThemeSelectOption
+        disabled>Choose a theme...</ThemeSelectOption
       >
       <ThemeSelectOption value="light">Light</ThemeSelectOption>
       <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
       <ThemeSelectOption value="high-contrast">High Contrast</ThemeSelectOption>
     </ThemeSelect>
   </Field>
-  <button type="submit">Save</button>
-</form>
+  <Button type="submit">Save</Button>
+</Form>
 ```
 
 ## Props
@@ -93,10 +92,10 @@ In a settings form:
 
 With theme application:
 
-```html
+```svelte
 <ThemeSelect
   label="Choose theme"
-  value="{theme}"
+  value={theme}
 >
   <option value="light">Light</option>
   <option value="dark">Dark</option>

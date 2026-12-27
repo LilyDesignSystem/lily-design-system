@@ -26,15 +26,15 @@ MultiSelect is a headless wrapper over the native `<select multiple>`. The binda
 
 ## Usage
 
-```html
+```svelte
 <MultiSelect
   label="Toppings"
-  bind:value="{toppings}"
-  size="{4}"
+  bind:value={toppings}
+  size={4}
 >
-  <option value="cheese">Cheese</option>
-  <option value="olives">Olives</option>
-  <option value="onion">Onion</option>
+  <Option value="cheese">Cheese</Option>
+  <Option value="olives">Olives</Option>
+  <Option value="onion">Onion</Option>
 </MultiSelect>
 ```
 

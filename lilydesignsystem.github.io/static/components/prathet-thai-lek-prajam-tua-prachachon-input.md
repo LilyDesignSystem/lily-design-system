@@ -22,14 +22,14 @@ PrathetThaiLekPrajamTuaPrachachonInput is a headless input for entering Thailand
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)"
   required
 >
   <PrathetThaiLekPrajamTuaPrachachonInput
     label="เลขประจำตัวประชาชน (Lek Prajam Tua Prachachon)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

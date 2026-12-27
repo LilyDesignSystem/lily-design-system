@@ -7,6 +7,22 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `lily-video-player` gives projected `[controls]` and `[caption]` content the classes `video-player-controls` and `video-player-caption` (tasks.md P96-T76).
+- **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
+  `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
+  `TreeSelect`, an `aria-describedby`, `aria-invalid` or `aria-errormessage` you set stayed on the host element, where a
+  screen reader does not read it. They are now inputs that go to the control that takes focus, as `aria-label` does.
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
+- **Fixed:** `MenuGroup` shows its label as `menu-group-heading`, hidden from assistive technology, as in Svelte; the group had a name nobody could see. Content marked `meta` or `warning` in `InternationalPatientSummarySection` gets the classes the themes style (tasks.md P96-T76).
+- **Added:** `Expander` takes `<ng-template #trigger>` (the button's content in place of the label), `<ng-template #actions>` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).
+- **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
+- **Fixed:** `SearchInput`: Escape now clears text that is there in every browser, and stops there so a dialog or popup around the field stays open; on an empty field it passes through. In WebKit the first Escape closed a modal dialog and kept the text (tasks.md P96-T60).
+- **Fixed (accessibility):** in Safari, which does not focus a button it is clicked on, closing a dialog or drawer opened by a click gave focus to nothing. In an app with zone.js it now goes back to the button; a zoneless app renders after the click is over, so pass `returnFocus` there (WCAG 2.4.3; tasks.md P85-T38).
+- **Added:** `InsetText` takes `role`: another role replaces `note`, and `[role]="null"` removes it where the text is not a note (tasks.md P85-T26).
 - **Fixed:** `CurrencyInput`: a new `locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).
 
 ## 0.20.0 — 2026-12-24

@@ -22,14 +22,14 @@ OsterreichSozialversicherungsnummerInput is a headless input for entering Austri
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Sozialversicherungsnummer (SVNR)"
   required
 >
   <OsterreichSozialversicherungsnummerInput
     label="Sozialversicherungsnummer (SVNR)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

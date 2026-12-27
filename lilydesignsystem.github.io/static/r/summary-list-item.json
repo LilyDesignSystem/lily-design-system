@@ -40,6 +40,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/summary-list-item/AGENTS.md",
   "recipes": [
     {
+      "title": "Bar chart: about the data",
+      "path": "recipes/bar-chart/about-the-data.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/bar-chart/about-the-data.html"
+    },
+    {
       "title": "Summary list: terms with actions, and a summary of named changes",
       "path": "recipes/summary-list/change-summary.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/summary-list/change-summary.html"

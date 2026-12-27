@@ -22,14 +22,14 @@ YisraelTeudatZehutInput is a headless input for entering Israel's Teudat Zehut (
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Teudat Zehut (תעודת זהות)"
   required
 >
   <YisraelTeudatZehutInput
     label="Teudat Zehut (תעודת זהות)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

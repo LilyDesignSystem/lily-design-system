@@ -23,11 +23,29 @@ BodyMap is a headless picker for marking regions of the body, such as wound or p
 
 ## Usage
 
-```html
-<BodyMap label="Where is the pain?" name="sites" regions={[{ id: "head", label: "Head" }, { id: "chest", label: "Chest" }]}>
+```svelte
+<BodyMap
+  label="Where is the pain?"
+  name="sites"
+  regions={[
+    { id: "head", label: "Head" },
+    { id: "chest", label: "Chest" },
+  ]}
+>
   <svg viewBox="0 0 40 80">
-    <circle data-region="head" cx="20" cy="8" r="7" />
-    <rect data-region="chest" x="10" y="17" width="20" height="22" />
+    <circle
+      data-region="head"
+      cx="20"
+      cy="8"
+      r="7"
+    />
+    <rect
+      data-region="chest"
+      x="10"
+      y="17"
+      width="20"
+      height="22"
+    />
   </svg>
 </BodyMap>
 ```

@@ -22,14 +22,14 @@ EnglandNationalHealthServiceNumberInput is a headless input for entering England
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Health Service Number"
   required
 >
   <EnglandNationalHealthServiceNumberInput
     label="National Health Service Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

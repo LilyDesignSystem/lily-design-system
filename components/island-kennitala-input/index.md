@@ -22,14 +22,14 @@ IslandKennitalaInput is a headless input for entering Iceland's Kennitala, Icela
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identity Code"
   required
 >
   <IslandKennitalaInput
     label="Personal Identity Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint>10 digits where the first 6 are the date of birth (DDMMYY)</Hint>

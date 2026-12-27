@@ -22,14 +22,14 @@ NederlandIdentiteitskaartNummerInput is a headless input for entering Netherland
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Dutch National Identity Card Number"
   required
 >
   <NederlandIdentiteitskaartNummerInput
     label="Dutch National Identity Card Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>9 characters following the same format as the passport number</Hint>

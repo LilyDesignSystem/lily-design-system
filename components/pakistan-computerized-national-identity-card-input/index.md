@@ -22,14 +22,14 @@ PakistanComputerizedNationalIdentityCardInput is a headless input for entering P
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Computerized National Identity Card Number (CNIC)"
   required
 >
   <PakistanComputerizedNationalIdentityCardInput
     label="Computerized National Identity Card Number (CNIC)"
-    value="{value}"
+    {value}
     required
   />
   <Hint
@@ -37,8 +37,7 @@ PakistanComputerizedNationalIdentityCardInput is a headless input for entering P
     district and tehsil), a seven-digit family number, and a final digit that is odd for a male and
     even for a female. There is no check digit.</Hint
   >
-  <ErrorMessage
-    >Please enter a valid Computerized National Identity Card Number (CNIC)</ErrorMessage
+  <ErrorMessage>Please enter a valid Computerized National Identity Card Number (CNIC)</ErrorMessage
   >
 </Field>
 ```

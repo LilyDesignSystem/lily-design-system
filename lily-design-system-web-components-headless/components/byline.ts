@@ -5,13 +5,8 @@
 // lib/dom-utils.applySelfClassName). Inspired by Reuters Graphics' Byline
 // component.
 //
-// Deviation: the canonical contract describes three separate slots
-// (author names/links, a publish timestamp, an update timestamp), but
-// this catalog is light-DOM-only with no named-slot mechanism, and
-// css-style-sheet-template.css defines no `byline-authors` /
-// `byline-published` sub-class hooks. The consumer's single children slot
-// therefore carries all three — author markup and any `<time datetime="…">`
-// elements together — exactly as authored, with no forced sub-structure.
+// Parts: children marked slot="published" or slot="updated" go into .byline-published and .byline-updated, and the
+// rest, the authors, into .byline-authors, as in the other catalogs. They are sorted once, when first shown.
 //
 // Attributes:
 //   label — optional. Accessible name via aria-label.
@@ -38,5 +33,28 @@ export class Byline extends HTMLElement {
         this.#built = true;
 
         applySelfClassName(this, "byline");
+        this.#sortIntoParts();
+    }
+
+    #sortIntoParts(): void {
+        if (this.querySelector(":scope > .byline-authors")) return;
+
+        const part = (name: string, nodes: Node[]): HTMLSpanElement => {
+            const span = document.createElement("span");
+            span.className = `byline-${name}`;
+            span.append(...nodes);
+            return span;
+        };
+        const marked = (name: string) =>
+            Array.from(this.querySelectorAll(`:scope > [slot="${name}"]`));
+        const published = marked("published");
+        const updated = marked("updated");
+        const authors = Array.from(this.childNodes).filter(
+            (node) => !published.includes(node as Element) && !updated.includes(node as Element),
+        );
+
+        this.append(part("authors", authors));
+        if (published.length) this.append(part("published", published));
+        if (updated.length) this.append(part("updated", updated));
     }
 }

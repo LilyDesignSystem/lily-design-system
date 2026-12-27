@@ -19,10 +19,10 @@ MaltaNationalIdentificationNumberView is a headless read-only display of Malta's
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Malta National Identification Number">
-    <MaltaNationalIdentificationNumberView value="{value}" />
+    <MaltaNationalIdentificationNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

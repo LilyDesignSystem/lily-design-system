@@ -66,6 +66,8 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 import { useFormReset } from "./form-reset";
+import { compositeAria } from "./composite-aria";
+import { attr } from "./attr";
 
 export interface SelectWithExtrasProps {
     class?: string;
@@ -75,6 +77,10 @@ export interface SelectWithExtrasProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Submission name of the inner select. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** Selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -103,6 +109,8 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "required",
         "disabled",
@@ -128,17 +136,28 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
             if (selectEl) selectEl.value = String(p.value ?? "");
         },
     );
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`select-with-extras ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             {p.before && p.before}
             <select
                 ref={(el) => (selectEl = el)}
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                name={p.name}
+                form={p.form}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 value={p.value}
                 onChange={(e) => p.onChange?.(e.currentTarget.value)}
                 required={p.required}

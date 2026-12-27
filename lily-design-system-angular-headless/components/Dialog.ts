@@ -21,7 +21,9 @@ import {
     returnTarget,
     type FocusTarget,
 } from "./dialog-options";
-import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
+import { openerOf } from "./dialog-opener";
+import { noteReturn, returnPoint } from "./modal-return";
+import { popModal, pushModal } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -54,7 +56,7 @@ export class ModalDialog implements OnDestroy {
             const node = this.host.nativeElement;
             if (this.lilyModalDialog()) {
                 if (node.open) return;
-                const from = document.activeElement as HTMLElement | null;
+                const from = openerOf(node.ownerDocument);
                 this.opener = from;
                 noteReturn(node, () => returnTarget(this.returnFocus(), from));
                 this.stopBackdrop = attachBackdropDismiss(node, () => this.backdropClick.emit());

@@ -11,22 +11,6 @@ description: an input for entering Costa Rica's Cédula de Identidad
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;Field
-  label="Cédula de Identidad"
-  required
-&gt;
-  &lt;CostaRicaCedulaDeIdentidadInput
-    label="Cédula de Identidad"
-    value="{value}"
-    required
-  /&gt;
-  &lt;Hint
-    &gt;A province digit, a volume (tomo) of up to four digits and an entry (asiento) of up to four
-    digits, written P-TTTT-AAAA (1-0613-0584) and often stored as nine or ten digits with the
-    leading zeroes padded. It has no check digit, so only the parts and their lengths can be
-    checked.&lt;/Hint
-  &gt;
-  &lt;ErrorMessage&gt;Please enter a valid Cédula de Identidad&lt;/ErrorMessage&gt;
-&lt;/Field&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="costa-rica-cedula-de-identidad-input" aria-label="an input for entering Costa Rica's Cédula de Identidad"&gt;CostaRicaCedulaDeIdentidadInput&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

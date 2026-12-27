@@ -20,15 +20,15 @@ Use this component within a Table to define the footer section, typically for to
 
 ## Usage
 
-```html
-<table label="Budget">
+```svelte
+<Table label="Budget">
   <TableFoot>
     <TableRow>
       <TableTD>Total</TableTD>
       <TableTD>$1,000</TableTD>
     </TableRow>
   </TableFoot>
-</table>
+</Table>
 ```
 
 ## Keyboard Interactions

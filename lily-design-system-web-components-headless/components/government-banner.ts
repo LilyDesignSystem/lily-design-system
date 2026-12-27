@@ -10,7 +10,7 @@
 //   label — REQUIRED. Accessible name for the aside landmark, via
 //     aria-label.
 //   header-text — REQUIRED. Rendered in
-//     <span class="government-banner-text"> inside the header.
+//     <span class="government-banner-headline government-banner-text"> inside the header.
 //   expand-label — REQUIRED. Rendered as the toggle button's text content.
 //   expanded — presence-based boolean; bindable. Controls the details
 //     panel's visibility.
@@ -56,7 +56,7 @@ export class GovernmentBanner extends HTMLElement {
         header.className = "government-banner-header";
 
         const span = document.createElement("span");
-        span.className = "government-banner-text";
+        span.className = "government-banner-headline government-banner-text";
         header.appendChild(span);
 
         const toggle = document.createElement("button");

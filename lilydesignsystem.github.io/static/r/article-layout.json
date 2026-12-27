@@ -37,5 +37,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/article-layout/",
   "markdown": "https://lilydesignsystem.com/components/article-layout.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/article-layout/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/article-layout/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Accessibility statement page",
+      "path": "recipes/article-layout/accessibility-statement.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/article-layout/accessibility-statement.html"
+    }
+  ]
 }

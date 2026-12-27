@@ -18,6 +18,7 @@ The markup to copy, as the package ships it.
   aria-label=""
 >
   <button
+    class="expander-trigger"
     data-trigger
     x-bind="trigger"
     aria-controls="expander-content-1"
@@ -25,6 +26,7 @@ The markup to copy, as the package ships it.
     <!-- Consumer provides trigger label -->
   </button>
   <div
+    class="expander-content"
     data-content
     id="expander-content-1"
     x-bind="content"

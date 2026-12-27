@@ -33,10 +33,10 @@ Basic image cropper with an image and overlay:
 
 Image cropper in an avatar upload flow:
 
-```html
-<form
+```svelte
+<Form
   label="Update profile photo"
-  onsubmit="{handleUpload}"
+  onsubmit={handleUpload}
 >
   <Field
     label="Profile photo"
@@ -44,22 +44,20 @@ Image cropper in an avatar upload flow:
   >
     <ImageCropper label="Crop your profile photo to a square">
       <img
-        src="{previewUrl}"
+        src={previewUrl}
         alt="Selected photo to crop"
         id="avatar-crop"
       />
     </ImageCropper>
   </Field>
   <div class="actions">
-    <button
+    <Button
       type="button"
-      onclick="{resetCrop}"
+      onclick={resetCrop}>Reset</Button
     >
-      Reset
-    </button>
-    <button type="submit">Save photo</button>
+    <Button type="submit">Save photo</Button>
   </div>
-</form>
+</Form>
 ```
 
 Image cropper for a document scan:

@@ -11,6 +11,7 @@
     label       string   Accessible name — aria-label on the <select>.
     id          string   id of the <select>.
     name        string   name of the <select>.
+    form        string   id of a <form> elsewhere that owns the <select>.
     value       array    Selected option values.
     options     array    { value, text, html, selected, disabled } descriptors;
                          if omitted, caller() content (<option>s) is used.
@@ -40,6 +41,7 @@
     {%- if params.label %} aria-label="{{ params.label }}"{% endif %}
     {%- if params.inputId or params.id %} id="{{ params.inputId or params.id }}"{% endif %}
     {%- if params.name %} name="{{ params.name }}"{% endif %}
+    {%- if params.form %} form="{{ params.form }}"{% endif %}
     {%- if params.size %} size="{{ params.size }}"{% endif %}
     {%- if params.required %} required{% endif %}
     {%- if params.disabled %} disabled{% endif %}

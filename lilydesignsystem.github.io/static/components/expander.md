@@ -19,6 +19,7 @@ This component is useful for progressive disclosure patterns such as FAQ section
 ## Props
 
 - `label`: string (required) -- button text and accessible name for both the button and the content region
+- `trigger`, `actions`, `region` across catalogs: snippets in Svelte, props in React and Solid, slots in Vue, `<ng-template #trigger>` and `#actions` in Angular, `slot="trigger"` and `slot="actions"` in Web Components, `Trigger`, `Actions` and `Region` in Blazor; in HTML, Nunjucks and Alpine.js, write the markup yourself
 - `expanded`: boolean (default: false) -- bindable boolean controlling whether the content is visible
 - `children`: slot (required) -- expandable content rendered when expanded is true
 - `...restProps`: unknown -- additional attributes spread onto the outer `<div>` wrapper
@@ -42,10 +43,10 @@ This component is useful for progressive disclosure patterns such as FAQ section
 </Expander>
 ```
 
-```html
+```svelte
 <Expander
   label="Advanced settings"
-  expanded="{showAdvanced}"
+  expanded={showAdvanced}
 >
   <form>...</form>
 </Expander>

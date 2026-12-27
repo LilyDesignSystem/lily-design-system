@@ -24,8 +24,8 @@ Properly associated labels are essential for form usability. When a user clicks 
 
 Label linked to a form control by ID:
 
-```html
-<label for="patient-name">Patient name</label>
+```svelte
+<Label for="patient-name">Patient name</Label>
 <input
   id="patient-name"
   type="text"
@@ -34,14 +34,16 @@ Label linked to a form control by ID:
 
 Label wrapping a checkbox (no `for` attribute needed):
 
-```html
-<label> <input type="checkbox" /> I agree to the terms and conditions </label>
+```svelte
+<Label>
+  <input type="checkbox" /> I agree to the terms and conditions
+</Label>
 ```
 
 Label for a select dropdown:
 
-```html
-<label for="country-select">Country</label>
+```svelte
+<Label for="country-select">Country</Label>
 <select id="country-select">
   <option>United Kingdom</option>
   <option>Ireland</option>

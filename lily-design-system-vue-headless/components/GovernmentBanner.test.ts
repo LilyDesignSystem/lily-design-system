@@ -115,4 +115,12 @@ describe("GovernmentBanner opens itself (P54-T1)", () => {
         await fireEvent.click(button);
         expect(details.hidden).toBe(true);
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("the header text carries government-banner-headline, and its older name", () => {
+        const { container } = render(Subject, { props: baseProps });
+        expect(
+            container.querySelector(".government-banner-headline.government-banner-text"),
+        ).toBeTruthy();
+    });
 });

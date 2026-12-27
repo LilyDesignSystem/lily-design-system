@@ -15,9 +15,10 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"input-with-mask {CssClass}".Trim())" data-mask="@Mask" @attributes="AdditionalAttributes">
+@{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
+<div class="@($"input-with-mask {CssClass}".Trim())" data-mask="@Mask" @attributes="aria.Wrapper">
     <span class="input-with-mask-display" aria-hidden="true">@Mask</span>
-    <input class="input-with-mask-control" type="text" id="@InputId" aria-labelledby="@LabelledBy" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" placeholder="@Placeholder" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
+    <input class="input-with-mask-control" type="text" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" placeholder="@Placeholder" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" />
 </div>
 
 @code {

@@ -22,14 +22,14 @@ AustraliaIndividualHealthcareIdentifierInput is a headless input for entering Au
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Individual Healthcare Identifier"
   required
 >
   <AustraliaIndividualHealthcareIdentifierInput
     label="Individual Healthcare Identifier"
-    value="{value}"
+    {value}
     required
   />
   <Hint>16 digits assigned by the Healthcare Identifiers Service</Hint>

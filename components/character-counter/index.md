@@ -26,29 +26,29 @@ The component announces the count once typing pauses, not on every keystroke: th
 
 Basic counter linked to a text-area-input:
 
-```html
+```svelte
 <CharacterCounter
-  count="{text.length}"
-  max="{280}"
+  count={text.length}
+  max={280}
   label="Characters remaining"
 />
 ```
 
 Counter with threshold display (consumer shows/hides based on data attributes):
 
-```html
+```svelte
 <CharacterCounter
-  count="{referralNotes.length}"
-  max="{500}"
+  count={referralNotes.length}
+  max={500}
   label="Referral note characters"
 />
 ```
 
 Counter without a maximum, showing only the current count:
 
-```html
+```svelte
 <CharacterCounter
-  count="{message.length}"
+  count={message.length}
   label="Message length"
 />
 ```

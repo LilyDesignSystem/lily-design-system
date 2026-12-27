@@ -26,25 +26,25 @@ This headless component renders a `<fieldset>` containing two native `<input typ
 
 Hotel booking date range:
 
-```html
+```svelte
 <DateRange
   label="Stay dates"
   startLabel="Check-in"
   endLabel="Check-out"
-  start="{checkIn}"
-  end="{checkOut}"
+  start={checkIn}
+  end={checkOut}
 />
 ```
 
 Report filter with date range:
 
-```html
+```svelte
 <DateRange
   label="Report period"
   startLabel="From date"
   endLabel="To date"
-  start="{reportStart}"
-  end="{reportEnd}"
+  start={reportStart}
+  end={reportEnd}
 />
 ```
 

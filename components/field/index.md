@@ -35,7 +35,7 @@ The component auto-generates IDs for linking the label to its input and for asso
 
 Text input with description hint:
 
-```html
+```svelte
 <Field
   label="Full name"
   description="Enter your first and last name"
@@ -43,7 +43,7 @@ Text input with description hint:
 >
   <TextInput
     label="Full name"
-    value="{fullName}"
+    value={fullName}
     required
   />
 </Field>
@@ -51,15 +51,15 @@ Text input with description hint:
 
 Email field with validation error:
 
-```html
+```svelte
 <Field
   label="Email address"
   required
-  error="{emailError}"
+  error={emailError}
 >
   <EmailInput
     label="Email address"
-    value="{email}"
+    value={email}
     required
   />
 </Field>
@@ -67,14 +67,14 @@ Email field with validation error:
 
 Optional field with helper text:
 
-```html
+```svelte
 <Field
   label="Notes"
   description="Any additional information (optional)"
 >
   <TextAreaInput
     label="Notes"
-    value="{notes}"
+    value={notes}
   />
 </Field>
 ```

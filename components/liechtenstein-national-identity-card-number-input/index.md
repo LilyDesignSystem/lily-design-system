@@ -22,14 +22,14 @@ LiechtensteinNationalIdentityCardNumberInput is a headless input for entering Li
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Liechtenstein National Identity Card Number"
   required
 >
   <LiechtensteinNationalIdentityCardNumberInput
     label="Liechtenstein National Identity Card Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>2 letters followed by 8 digits (e.g. ID022143586)</Hint>

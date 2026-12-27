@@ -22,14 +22,14 @@ PeruDocumentoNacionalDeIdentidadInput is a headless input for entering Peru's Do
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Documento Nacional de Identidad (DNI)"
   required
 >
   <PeruDocumentoNacionalDeIdentidadInput
     label="Documento Nacional de Identidad (DNI)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

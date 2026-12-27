@@ -14,7 +14,9 @@ import {
     type DialogFocus,
     type FocusTarget,
 } from "./dialog-options";
-import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack";
+import { openerOf } from "./dialog-opener";
+import { noteReturn, returnPoint } from "./modal-return";
+import { popModal, pushModal } from "./modal-stack";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -63,18 +65,19 @@ export function modalDialogRef(
         if (node === current) return;
         if (current) {
             stop?.();
-            hideDialog(current);
             // Only when focus went with this dialog: when another dialog is on top and holds focus, closing the one
-            // beneath must leave focus where it is (tasks.md P85-T20).
+            // beneath must leave focus where it is (tasks.md P85-T20). Asked before closing: the browser's close() itself
+            // gives focus back to the opener, and returnFocus must still win over that (tasks.md P85-T16).
             const active = document.activeElement;
             const lost = !active || active === document.body || current.contains(active);
+            hideDialog(current);
             const target = lost ? returnPoint(returnTarget(focus().returnFocus, opener)) : null;
             if (target && target !== document.body) target.focus();
             opener = null;
         }
         current = node;
         if (!node) return;
-        const from = document.activeElement as HTMLElement | null;
+        const from = openerOf(node.ownerDocument);
         opener = from;
         noteReturn(node, () => returnTarget(focus().returnFocus, from));
         if (backdrop) stop = attachBackdropDismiss(node, backdrop);

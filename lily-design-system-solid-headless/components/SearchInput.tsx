@@ -24,7 +24,9 @@
 //   <SearchInput label="Search articles" value={value} onChange={setValue} placeholder="Type to search..." name="q" />
 //
 // Keyboard:
-//   - Escape: clears the search field (browser-native behavior for search inputs)
+//   - Escape: clears text that is there, in every browser, calling onChange with "", and stops
+//     there so a dialog or popup around it stays open; on an empty field it passes through. The consumer's onKeyDown runs
+//     first and can keep the text by preventing the default (tasks.md P96-T60)
 //   - Enter: submits the containing form (standard input behavior)
 //
 // Accessibility:
@@ -47,6 +49,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
+import { clearOnEscape } from "./search-escape";
 
 export interface SearchInputProps {
     class?: string;
@@ -60,6 +63,8 @@ export interface SearchInputProps {
     disabled?: boolean;
     /** Callback when value changes. */
     onChange?: (value: string) => void;
+    /** Called first on each key press; preventing the default keeps Escape from clearing. */
+    onKeyDown?: (event: KeyboardEvent) => void;
     [key: string]: unknown;
 }
 
@@ -68,10 +73,31 @@ export default function SearchInput(props: SearchInputProps) {
         { class: "" as const, value: "" as const, required: false, disabled: false },
         props,
     );
-    const restProps = omit(p, "class", "label", "value", "required", "disabled", "onChange");
+    const restProps = omit(
+        p,
+        "class",
+        "label",
+        "value",
+        "required",
+        "disabled",
+        "onChange",
+        "onKeyDown",
+        "ref",
+    );
+    const named = nameWarning("SearchInput", p);
+    // A listener on the input itself: Solid delegates onKeyDown to the document, too late to stop a parent's own.
+    const attach = (input: HTMLInputElement) => {
+        named(input);
+        input.addEventListener("keydown", (event) => {
+            p.onKeyDown?.(event);
+            clearOnEscape(event);
+        });
+        const own = p.ref;
+        if (typeof own === "function") own(input);
+    };
     return (
         <input
-            ref={nameWarning("SearchInput", p)}
+            ref={attach}
             class={`search-input ${p.class}`}
             type="search"
             aria-label={p.label || undefined}

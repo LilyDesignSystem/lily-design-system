@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "../../test/render.js";
+import { autoInit } from "../widget-init.js";
 
 describe("search-input", () => {
     it("renders an <input type=search> with the base class", () => {
@@ -58,5 +59,34 @@ describe("search-input", () => {
         expect(html).not.toContain("<style");
         expect(html).not.toContain("<script");
         expect(html).not.toContain("style=");
+    });
+
+    it("autoInit makes Escape clear the text and stop there (tasks.md P96-T60)", () => {
+        const { document } = render("search-input", { id: "q", value: "flu" });
+        const el = document.querySelector("input");
+        const view = document.defaultView;
+        // Tests run in node: the script's `new Event` must be the document's own.
+        vi.stubGlobal("Event", view.Event);
+        const escape = () => {
+            const event = new view.KeyboardEvent("keydown", {
+                key: "Escape",
+                bubbles: true,
+                cancelable: true,
+            });
+            el.dispatchEvent(event);
+            return event;
+        };
+        let inputs = 0;
+        let outside = 0;
+        el.addEventListener("input", () => (inputs += 1));
+        document.body.addEventListener("keydown", () => (outside += 1));
+        const cleanups = autoInit(document);
+        expect(escape().defaultPrevented).toBe(true);
+        expect([el.value, inputs, outside]).toEqual(["", 1, 0]);
+        expect(escape().defaultPrevented).toBe(false);
+        cleanups.forEach((cleanup) => cleanup?.());
+        el.value = "flu";
+        expect(escape().defaultPrevented).toBe(false);
+        vi.unstubAllGlobals();
     });
 });

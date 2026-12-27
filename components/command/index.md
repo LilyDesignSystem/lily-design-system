@@ -27,58 +27,54 @@ The component renders a search region containing a text input and a listbox for 
 
 Application command palette triggered by Ctrl+K:
 
-```html
-<command
+```svelte
+<Command
   label="Command palette"
   placeholder="Type a command..."
-  value="{query}"
+  value={query}
 >
   <div
     role="option"
     tabindex="-1"
-    onclick="{()"
-    =""
+    onclick={() => navigate("/dashboard")}
   >
-    navigate('/dashboard')}>Go to Dashboard
+    Go to Dashboard
   </div>
   <div
     role="option"
     tabindex="-1"
-    onclick="{()"
-    =""
+    onclick={() => navigate("/settings")}
   >
-    navigate('/settings')}>Open Settings
+    Open Settings
   </div>
   <div
     role="option"
     tabindex="-1"
-    onclick="{()"
-    =""
+    onclick={() => toggleTheme()}
   >
-    toggleTheme()}>Toggle Dark Mode
+    Toggle Dark Mode
   </div>
-</command>
+</Command>
 ```
 
 Admin panel action launcher with dynamic filtering:
 
-```html
-<command
+```svelte
+<Command
   label="Actions"
   placeholder="Search actions..."
-  value="{actionQuery}"
+  value={actionQuery}
 >
   {#each filteredActions as action}
-  <div
-    role="option"
-    tabindex="-1"
-    onclick="{()"
-    =""
-  >
-    action.execute()}> {action.name} <kbd>{action.shortcut}</kbd>
-  </div>
+    <div
+      role="option"
+      tabindex="-1"
+      onclick={() => action.execute()}
+    >
+      {action.name} <kbd>{action.shortcut}</kbd>
+    </div>
   {/each}
-</command>
+</Command>
 ```
 
 ## Keyboard Interactions

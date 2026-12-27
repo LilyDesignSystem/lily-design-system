@@ -25,8 +25,8 @@ export default {
         keyboard: "Tab to the trigger, Enter or Space to expand and collapse",
         aria: "aria-expanded on the [data-trigger]; the [data-content] is hidden while collapsed",
         markup: `<div class="expander" x-data="lilyCollapsible(false)" x-bind="root" role="group" aria-label="">
-  <button data-trigger x-bind="trigger" aria-controls="expander-content-1"><!-- Consumer provides trigger label --></button>
-  <div data-content id="expander-content-1" x-bind="content"><!-- Consumer provides content --></div>
+  <button class="expander-trigger" data-trigger x-bind="trigger" aria-controls="expander-content-1"><!-- Consumer provides trigger label --></button>
+  <div class="expander-content" data-content id="expander-content-1" x-bind="content"><!-- Consumer provides content --></div>
 </div>`,
         test: `
   it("expands and collapses", async () => {
@@ -38,6 +38,13 @@ export default {
     expect(t.getAttribute("aria-expanded")).toBe("true");
     expect(c.hidden).toBe(false);
     expect(el().getAttribute("data-expanded")).toBe("true");
+  });
+
+  // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+  it("the button and the content carry their sub-classes", async () => {
+    await mount("expander");
+    expect(document.querySelector("[data-trigger]").className).toBe("expander-trigger");
+    expect(document.querySelector("[data-content]").className).toBe("expander-content");
   });`,
         sel: "div.expander",
     },
@@ -47,7 +54,7 @@ export default {
         aria: "aria-expanded and aria-controls on the toggle; details hidden while collapsed",
         markup: `<aside class="government-banner" x-data="lilyCollapsible(false)" x-bind="root" aria-label="">
   <header class="government-banner-header">
-    <span class="government-banner-text"><!-- Consumer provides header text --></span>
+    <span class="government-banner-headline government-banner-text"><!-- Consumer provides header text --></span>
     <button class="government-banner-toggle" x-bind="trigger" aria-controls="government-banner-panel-1">
       <!-- Consumer provides the toggle label -->
     </button>

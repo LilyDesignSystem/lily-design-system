@@ -22,9 +22,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic watch mockup with a screenshot:
 
-```html
+```svelte
 <MockupWatch label="Fitness tracking app">
-  <image
+  <Image
     src="fitness-watch.png"
     alt="Fitness app on watch"
   />
@@ -44,16 +44,16 @@ Watch mockup showing a notification preview:
 
 Watch mockup in a multi-device showcase:
 
-```html
+```svelte
 <div class="device-family">
   <MockupWatch label="Heart rate on watch">
-    <image
+    <Image
       src="heart-rate-watch.png"
       alt="Heart rate display on watch"
     />
   </MockupWatch>
   <MockupPhonePortrait label="Heart rate history on phone">
-    <image
+    <Image
       src="heart-rate-phone.png"
       alt="Heart rate history chart on phone"
     />

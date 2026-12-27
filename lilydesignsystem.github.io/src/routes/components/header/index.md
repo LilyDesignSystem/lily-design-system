@@ -21,37 +21,36 @@ The semantic `<header>` element helps assistive technologies identify the header
 
 ## Usage
 
-```html
-<header label="Service name">
+```svelte
+<Header label="Service name">
   <nav aria-label="Primary navigation">
     <ul>
       <li><a href="/dashboard">Dashboard</a></li>
       <li>
         <a
           href="/patients"
-          aria-current="page"
-          >Patients</a
+          aria-current="page">Patients</a
         >
       </li>
       <li><a href="/appointments">Appointments</a></li>
     </ul>
   </nav>
-</header>
+</Header>
 ```
 
-```html
+```svelte
 <!-- Simplified transactional header without navigation -->
-<header label="Register with a GP">
+<Header label="Register with a GP">
   <span>Register with a GP</span>
-</header>
+</Header>
 ```
 
-```html
+```svelte
 <!-- Section header with aria-label to distinguish from page header -->
-<header label="Article header">
+<Header label="Article header">
   <h2>Article Title</h2>
   <p>Published on 2024-01-15</p>
-</header>
+</Header>
 ```
 
 ## Keyboard Interactions

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, shallowRef, toRef } from "vue";
+import { onBeforeUnmount, onMounted, shallowRef, toRef, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
 import { attachTreePopup, type TreeSelection } from "./widget-keys";
 import { usePopoverState } from "./popover";
 // Cascader component
@@ -38,6 +39,9 @@ import { usePopoverState } from "./popover";
 // References:
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 //   - Ant Design Cascader: https://ant.design/components/cascader
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -81,6 +85,14 @@ onMounted(() => {
     });
 });
 onBeforeUnmount(() => detach?.());
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -88,6 +100,7 @@ onBeforeUnmount(() => detach?.());
     <div
         ref="rootEl"
         class="cascader"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <button
             class="cascader-trigger"
@@ -96,8 +109,7 @@ onBeforeUnmount(() => detach?.());
             aria-haspopup="tree"
             :aria-expanded="expanded"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             :disabled="disabled"
             @click="$emit('click', $event)"
         >

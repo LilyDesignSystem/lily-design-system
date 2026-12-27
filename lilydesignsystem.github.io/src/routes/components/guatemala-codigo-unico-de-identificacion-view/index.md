@@ -19,12 +19,12 @@ GuatemalaCodigoUnicoDeIdentificacionView is a headless read-only display of Guat
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Código Único de Identificación (CUI)">
     <GuatemalaCodigoUnicoDeIdentificacionView
       label="Código Único de Identificación (CUI)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -22,14 +22,14 @@ BelgiqueNumeroDeRegistreNationalInput is a headless input for entering Belgium's
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Register Number"
   required
 >
   <BelgiqueNumeroDeRegistreNationalInput
     label="National Register Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

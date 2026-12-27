@@ -93,6 +93,9 @@ EXTRA_TARGETS = {
         "lily-design-system-svelte-sveltekit-examples/src/lib/components/Field/composite-aria.ts",
         "lily-design-system-react-headless/components/composite-aria.ts",
         "lily-design-system-react-next-examples/components/composite-aria.ts",
+        "lily-design-system-vue-headless/components/composite-aria.ts",
+        "lily-design-system-vue-nuxt-examples/components/composite-aria.ts",
+        "lily-design-system-solid-headless/components/composite-aria.ts",
     ],
     "slide-keys.ts": [
         "lily-design-system-svelte-headless/components/SliderButton/slide-keys.ts",
@@ -413,6 +416,9 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/components/select-text.ts",
         "lily-design-system-web-components-headless/lib/select-text.ts",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ClipboardCopyButton.razor.js",
+        "lily-design-system-alpine-headless/select-text.js",
+        "lily-design-system-nunjucks-headless/components/select-text.js",
+        "lily-design-system-html-headless/components/clipboard-copy-button.html",
     ],
     # A text area that grows with its text (tasks.md P87-T16).
     "auto-resize.ts": [
@@ -432,6 +438,26 @@ EXTRA_TARGETS = {
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextAreaInput.razor.js",
     ],
     # Where a dialog's focus goes, and closing by the backdrop (tasks.md P85-T16).
+    "search-escape.ts": [
+        "lily-design-system-vue-headless/components/search-escape.ts",
+        "lily-design-system-vue-nuxt-examples/components/search-escape.ts",
+        "lily-design-system-solid-headless/components/search-escape.ts",
+        "lily-design-system-angular-headless/components/search-escape.ts",
+        "lily-design-system-angular-examples/src/app/components/search-escape.ts",
+        "lily-design-system-web-components-headless/lib/search-escape.ts",
+        "lily-design-system-nunjucks-headless/components/search-escape.js",
+        "lily-design-system-alpine-headless/search-escape.js",
+        "lily-design-system-html-headless/components/search-input.html",
+        "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.razor.js",
+    ],
+    "dialog-opener.ts": [
+        "lily-design-system-vue-headless/components/dialog-opener.ts",
+        "lily-design-system-vue-nuxt-examples/components/dialog-opener.ts",
+        "lily-design-system-solid-headless/components/dialog-opener.ts",
+        "lily-design-system-angular-headless/components/dialog-opener.ts",
+        "lily-design-system-angular-examples/src/app/components/dialog-opener.ts",
+        "lily-design-system-web-components-headless/lib/dialog-opener.ts",
+    ],
     "dialog-options.ts": [
         "lily-design-system-vue-headless/components/dialog-options.ts",
         "lily-design-system-vue-nuxt-examples/components/dialog-options.ts",
@@ -1030,7 +1056,42 @@ EXTRA_TARGETS["accordion-reset.ts"] = [
     "lily-design-system-html-headless/components/accordion-checkbox.html",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",
 ]
+# One modal stack and its fallback, and where a closing dialog sends focus (tasks.md P96-T54). Svelte has its own
+# (Dialog/modal.ts); Alpine takes modal-stack.js as a module, and HTML and Blazor inline both as regions.
+_components = [
+    "lily-design-system-vue-headless/components",
+    "lily-design-system-angular-headless/components",
+    "lily-design-system-web-components-headless/lib",
+]
+_stack_only = [
+    "lily-design-system-react-headless/components",
+    "lily-design-system-solid-headless/components",
+]
+EXTRA_TARGETS["modal-stack.ts"] = [
+    *(f"{directory}/modal-stack.ts" for directory in _components + _stack_only),
+    "lily-design-system-react-next-examples/components/modal-stack.ts",
+    "lily-design-system-vue-nuxt-examples/components/modal-stack.ts",
+    "lily-design-system-angular-examples/src/app/components/modal-stack.ts",
+    "lily-design-system-alpine-headless/modal-stack.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
+    "lily-design-system-html-headless/components/drawer.html",
+    "lily-design-system-html-headless/components/sheet.html",
+    "lily-design-system-html-headless/components/slide-out-drawer.html",
+]
+EXTRA_TARGETS["modal-return.ts"] = [
+    *(f"{directory}/modal-return.ts" for directory in _components),
+    "lily-design-system-vue-nuxt-examples/components/modal-return.ts",
+    "lily-design-system-angular-examples/src/app/components/modal-return.ts",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
+]
+for _module, _directories in (("modal-stack", _components + _stack_only), ("modal-return", _components)):
+    EXTRA_TARGETS[f"{_module}.test.ts"] = [
+        # Angular runs *.spec.ts
+        f"{directory}/{_module}.{'spec' if 'angular' in directory else 'test'}.ts" for directory in _directories
+    ]
+
 REGION_TARGETS = {
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ChatComposer.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js",
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js",
@@ -1046,6 +1107,7 @@ REGION_TARGETS = {
     "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js",
     "lily-design-system-html-headless/components/listbox-controller.js",
     "lily-design-system-blazor-kanban-board/KanbanBoard.razor.js",
+    "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.razor.js",
 }
 REGION_BEGIN = "/* BEGIN shared/%s (generated by bin/sync-shared-modules; do not edit) */"
 REGION_END = "/* END shared/%s */"
@@ -1176,6 +1238,14 @@ for source in sorted((top / "shared" / "vectors").glob("*.json")):
         if not check:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+
+# A .js copy with its types stripped keeps the gaps they left, which Prettier rejects, so each must be in .prettierignore:
+# without this, CI's lint fails on a new one where bin/test passed (tasks.md P96-T60).
+ignored = set((top / ".prettierignore").read_text().splitlines())
+unlisted = sorted({rel for targets in EXTRA_TARGETS.values() for rel in targets if rel.endswith(".js") and rel not in ignored})
+if unlisted:
+    print("\n".join(f"not in .prettierignore: {rel}" for rel in unlisted))
+    sys.exit(1)
 
 for path in drift:
     print(("drift: " if check else "synced: ") + str(path))

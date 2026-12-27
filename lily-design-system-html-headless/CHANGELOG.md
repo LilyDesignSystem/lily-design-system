@@ -7,6 +7,17 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Changed:** the `alert-dialog` snippet has the `.alert-dialog-content` wrapper of the other catalogs (tasks.md P96-T76).
+- **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
+  A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. The menu is now written with
+  `tabindex="-1"`, so it can take focus when every item is disabled (tasks.md P85-T17).
+- **Fixed:** `government-banner`'s header text also has `government-banner-headline`, and `newsletter-signup`'s email field `newsletter-signup-input`, the sub-classes the other catalogs render (tasks.md P96-T76).
+- **Fixed:** `search-input`: Escape clears the text and stops there, so a dialog or popup around the field stays open, through the snippet's script. WebKit did neither by itself (tasks.md P96-T60).
+- **Fixed:** `expander` was a bare `<div>` with a script and nothing for it to wire. The template now has the button (`expander-trigger`) and the collapsed content (`expander-content`) (tasks.md P96-T75).
+- **Added:** the `button` snippet has a focusable disabled state: with `data-disabled-focusable` and `aria-disabled="true"`, not the native `disabled`, the button stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing, through the snippet's script (tasks.md P85-T15).
+
 ## 0.19.0 — 2026-12-24
 
 - **Fixed (accessibility):** `NavigationMenu` in overflow mode: when the row widens and the focused More button goes, the first link it held takes focus. Focus was lost to the page (WCAG 2.4.3; tasks.md P98-T9).

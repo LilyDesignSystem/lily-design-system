@@ -7,7 +7,9 @@
 // `data-slot="illustration"` is moved above the title instead of after
 // the description — the closest headless equivalent to the framework
 // ports' separate illustration/action slot props, since this catalog has
-// no shadow root and therefore no native <slot> to name them with.
+// no shadow root and therefore no native <slot> to name them with. It is
+// wrapped in <div class="info-state-illustration">, and children flagged
+// `data-slot="action"` in <div class="info-state-action">.
 //
 // Attributes:
 //   title — REQUIRED. Heading text, rendered in <h2 class="info-state-title">.
@@ -57,9 +59,20 @@ export class InfoState extends LiveElement {
         }
         passThroughAttributes(this, section, HANDLED);
 
-        for (const child of Array.from(this.children)) {
-            if (child.getAttribute("data-slot") === "illustration") section.appendChild(child);
-        }
+        // The slotted parts, each in the wrapper the themes style (tasks.md P96-T76).
+        const slotted = (name: string): HTMLElement | null => {
+            const parts = Array.from(this.children).filter(
+                (c) => c.getAttribute("data-slot") === name,
+            );
+            if (parts.length === 0) return null;
+            const wrapper = document.createElement("div");
+            wrapper.className = `info-state-${name}`;
+            wrapper.append(...parts);
+            return wrapper;
+        };
+        const illustration = slotted("illustration");
+        if (illustration) section.appendChild(illustration);
+        const action = slotted("action");
 
         const h2 = document.createElement("h2");
         h2.className = "info-state-title";
@@ -74,6 +87,7 @@ export class InfoState extends LiveElement {
             section.appendChild(p);
         }
 
+        if (action) section.appendChild(action);
         moveChildrenInto(this, section);
         this.appendChild(section);
     }

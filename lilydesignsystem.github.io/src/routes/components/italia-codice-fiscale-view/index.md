@@ -19,10 +19,10 @@ ItaliaCodiceFiscaleView is a headless read-only display of Italy's Codice fiscal
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Italian Fiscal Code">
-    <ItaliaCodiceFiscaleView value="{value}" />
+    <ItaliaCodiceFiscaleView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

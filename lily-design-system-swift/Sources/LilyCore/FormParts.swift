@@ -88,7 +88,7 @@ private func pad(_ text: String, _ width: Int) -> String {
 /// The value once every part asked for fits its ISO width, padded to ISO 8601, else "". The calendar check is `isCalendarDate`'s.
 public func joinDateParts(_ parts: DateParts, _ precision: DateFieldPrecision) -> String {
     let shown = datePartsShown(precision)
-    guard shown.allSatisfy({ isDigits(parts[$0][...], from: 1, to: $0 == .year ? 4 : 2) }) else { return "" }
+    guard shown.allSatisfy({ isDigits(Substring(parts[$0]), from: 1, to: $0 == .year ? 4 : 2) }) else { return "" }
     let iso = [pad(parts.year, 4), pad(parts.month, 2), pad(parts.day, 2)]
     return iso.prefix(shown.count).joined(separator: "-")
 }
@@ -121,6 +121,10 @@ package let webWhitespace = CharacterSet.whitespacesAndNewlines
     .subtracting(CharacterSet(charactersIn: "\u{85}\u{200B}"))
     .union(CharacterSet(charactersIn: "\u{FEFF}"))
 
+/// NaN when `Double` refuses the text, which no comparison passes, so it is reported as not a number. The text built below
+/// is bounded and all digits, but the initialiser is failable and this is what a person typed.
+func parsedMagnitude(_ text: String) -> Double { Double(text) ?? .nan }
+
 /// What is wrong with a magnitude as typed, against its unit's limits, or nil when nothing is. The decimal mark is a full stop.
 public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) throws(FormPartsError) -> QuantityProblem? {
     if let min, !min.isFinite { throw .limit }
@@ -147,8 +151,7 @@ public func quantityProblem(_ magnitude: String, min: Double?, max: Double?) thr
         let tail = fraction.utf8.count > 1075 ? "1" : ""
         let whole = integer.isEmpty ? "0" : String(integer)
         let decimal = fraction.isEmpty ? "" : "." + String(fraction.prefix(1075)) + tail
-        guard let value = Double(sign + whole + decimal) else { return .notANumber }
-        n = value
+        n = parsedMagnitude(sign + whole + decimal)
     }
     if let min, n < min { return .belowMinimum }
     if let max, n > max { return .aboveMaximum }

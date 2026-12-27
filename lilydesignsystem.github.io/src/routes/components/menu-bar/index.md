@@ -27,46 +27,23 @@ The component manages horizontal focus movement between menu items, with Home an
 
 Desktop-style application menu bar:
 
-```html
+```svelte
 <MenuBar label="Application menu">
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openSubmenu('file')}>File</MenuBarButton
-  >
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openSubmenu('edit')}>Edit</MenuBarButton
-  >
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openSubmenu('view')}>View</MenuBarButton
-  >
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openSubmenu('help')}>Help</MenuBarButton
-  >
+  <MenuBarButton onclick={() => openSubmenu("file")}>File</MenuBarButton>
+  <MenuBarButton onclick={() => openSubmenu("edit")}>Edit</MenuBarButton>
+  <MenuBarButton onclick={() => openSubmenu("view")}>View</MenuBarButton>
+  <MenuBarButton onclick={() => openSubmenu("help")}>Help</MenuBarButton>
 </MenuBar>
 ```
 
 Dynamic menu bar from a configuration list:
 
-```html
+```svelte
 <MenuBar label="Main menu">
   {#each menuItems as item}
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openSubmenu(item)}> {item.label}
-  </MenuBarButton>
+    <MenuBarButton onclick={() => openSubmenu(item)}>
+      {item.label}
+    </MenuBarButton>
   {/each}
 </MenuBar>
 ```

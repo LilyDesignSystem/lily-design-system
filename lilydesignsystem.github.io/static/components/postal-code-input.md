@@ -28,19 +28,19 @@ This component is useful in address forms, checkout flows, shipping calculators,
 
 Basic postal code input:
 
-```html
+```svelte
 <PostalCodeInput
   label="Postal code"
-  value="{postalCode}"
+  value={postalCode}
 />
 ```
 
 Required ZIP code input for a US address form:
 
-```html
+```svelte
 <PostalCodeInput
   label="ZIP code"
-  value="{zipCode}"
+  value={zipCode}
   required
   placeholder="90210"
 />
@@ -48,25 +48,25 @@ Required ZIP code input for a US address form:
 
 UK postcode input with placeholder format hint:
 
-```html
+```svelte
 <PostalCodeInput
   label="Postcode"
-  value="{postcode}"
+  value={postcode}
   placeholder="SW1A 1AA"
 />
 ```
 
 Brazilian CEP and Japanese postal code, each labelled in its own language:
 
-```html
+```svelte
 <PostalCodeInput
   label="CEP"
-  value="{cep}"
+  value={cep}
   placeholder="01310-100"
 />
 <PostalCodeInput
   label="郵便番号"
-  value="{postalCode}"
+  value={postalCode}
   placeholder="100-0001"
 />
 ```
@@ -78,10 +78,10 @@ African countries), so do not make the field required for every country.
 
 Postal code input within an address form:
 
-```html
-<form
+```svelte
+<Form
   label="Shipping address"
-  onsubmit="{handleSubmit}"
+  onsubmit={handleSubmit}
 >
   <Field
     label="Street address"
@@ -89,7 +89,7 @@ Postal code input within an address form:
   >
     <TextInput
       label="Street address"
-      value="{street}"
+      value={street}
       required
     />
   </Field>
@@ -99,7 +99,7 @@ Postal code input within an address form:
   >
     <TextInput
       label="City"
-      value="{city}"
+      value={city}
       required
     />
   </Field>
@@ -109,13 +109,13 @@ Postal code input within an address form:
   >
     <PostalCodeInput
       label="Postcode"
-      value="{postcode}"
+      value={postcode}
       required
       placeholder="SW1A 1AA"
     />
   </Field>
-  <button type="submit">Save address</button>
-</form>
+  <Button type="submit">Save address</Button>
+</Form>
 ```
 
 ## Keyboard Interactions

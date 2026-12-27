@@ -25,10 +25,10 @@ Submit inputs provide a simple, semantic way to add form submission capability t
 
 Form with a descriptive submit label:
 
-```html
-<form
+```svelte
+<Form
   label="Contact us"
-  onsubmit="{handleSubmit}"
+  onsubmit={handleSubmit}
 >
   <Field
     label="Message"
@@ -36,20 +36,20 @@ Form with a descriptive submit label:
   >
     <TextAreaInput
       label="Message"
-      value="{message}"
+      value={message}
       required
     />
   </Field>
   <SubmitInput value="Send message" />
-</form>
+</Form>
 ```
 
 Disabled submit until form is valid:
 
-```html
+```svelte
 <SubmitInput
   value="Save changes"
-  disabled="{!formValid}"
+  disabled={!formValid}
 />
 ```
 

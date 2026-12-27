@@ -19,10 +19,10 @@ SuomiHenkilotunnusView is a headless read-only display of Finland's Henkilötunn
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identity Code">
-    <SuomiHenkilotunnusView value="{value}" />
+    <SuomiHenkilotunnusView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

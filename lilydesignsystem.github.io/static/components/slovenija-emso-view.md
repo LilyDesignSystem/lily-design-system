@@ -19,10 +19,10 @@ SlovenijaEmsoView is a headless read-only display of Slovenia's Enotna Matična 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Unique Master Citizen Number">
-    <SlovenijaEmsoView value="{value}" />
+    <SlovenijaEmsoView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

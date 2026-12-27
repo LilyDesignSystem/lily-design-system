@@ -19,12 +19,12 @@ NigeriaNationalIdentificationNumberView is a headless read-only display of Niger
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Identification Number (NIN)">
     <NigeriaNationalIdentificationNumberView
       label="National Identification Number (NIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -1,15 +1,17 @@
-// One modal stack for the catalog, shared by every modal dialog, and the fallback for a browser without showModal().
+// One modal stack for a catalog, shared by every modal dialog, and the fallback for a browser without showModal().
 //
-// A port of the Svelte catalog's Dialog/modal.ts (tasks.md P96-T31, P96-T22, P85-T22). The globals are the same
+// A port of the Svelte catalog's Dialog/modal.ts (tasks.md P96-T31, P96-T22, P85-T22, P96-T54). The globals are the same
 // Symbol.for keys, so modals from several Lily catalogs on one page share one stack.
 //
 // - Modals beneath the top one are inert, each keeping its own value to get back: native modality should do this,
 //   but WebKit lets Shift+Tab from a modal reach the modal opened before it. A lower modal that holds the top one in
 //   the DOM (an alert nested in a dialog) is left alone: making it inert would make the top one inert too.
 // - Without showModal() (jsdom, very old browsers) nothing makes the page behind a modal inert, so this module does:
-//   every element beside the path from <body> to an open modal gets `inert` and `aria-hidden="true"`. Each element's
-//   own values are recorded once, shared by every modal, and given back only after the last fallback modal closes,
-//   whatever order they close in.
+//   every element beside the path from <body> to an open modal gets `inert` and `aria-hidden="true"`. The path leaves
+//   a shadow root by its host. Each element's own values are recorded once, shared by every modal, and given back only
+//   after the last fallback modal closes, whatever order they close in.
+//
+// bin/sync-shared-modules copies this into the catalogs. Edit it here.
 
 type Store = Record<symbol, unknown>;
 const store = globalThis as unknown as Store;
@@ -35,11 +37,27 @@ function restoreInert(node: HTMLDialogElement): void {
     ownInert.delete(node);
 }
 
+// Cross shadow boundaries without relying on the current window's ShadowRoot
+// constructor. A dialog may be rendered in another document.
+function parentOf(node: Element): Element | null {
+    const parent = node.parentNode;
+    return parent?.nodeType === 11 ? ((parent as ShadowRoot).host ?? null) : node.parentElement;
+}
+
+function includesModal(outer: HTMLDialogElement, inner: HTMLDialogElement): boolean {
+    for (let node: Element | null = inner; node; node = parentOf(node)) {
+        if (node === outer) return true;
+    }
+    return false;
+}
+
 function syncInert(): void {
     const open = openModals.filter((node) => node.isConnected);
-    const top = open[open.length - 1];
+    const tops = new Map<Document, HTMLDialogElement>();
+    for (const node of open) tops.set(node.ownerDocument, node);
     for (const node of open) {
-        const below = node !== top && !(top && node.contains(top));
+        const top = tops.get(node.ownerDocument)!;
+        const below = node !== top && !includesModal(node, top);
         if (below && !ownInert.has(node)) {
             ownInert.set(node, node.hasAttribute("inert"));
             node.setAttribute("inert", "");
@@ -47,19 +65,39 @@ function syncInert(): void {
     }
 }
 
+// Only watch the ancestors of a fallback modal, and only for direct child
+// changes. Replacing an opener or mounting a new panel must not leave a
+// focusable sibling behind the modal. Native dialogs need no observer.
+const localFallbacks = new WeakSet<HTMLDialogElement>();
+let background: MutationObserver | undefined;
+
 /** The elements beside the paths from `<body>` to the open modals: the page behind them. */
 function pageBehind(): Set<Element> {
     const outside = new Set<Element>();
-    if (![...fallbackModals].some((node) => node.isConnected)) return outside;
+    background?.disconnect();
+    background = undefined;
+    const documents = new Set<Document>();
+    for (const node of fallbackModals) {
+        if (!node.isConnected) continue;
+        documents.add(node.ownerDocument);
+        if (localFallbacks.has(node) && typeof MutationObserver !== "undefined") {
+            background ??= new MutationObserver(syncPage);
+        }
+    }
+    if (!documents.size) return outside;
     const kept = new Set<Element>();
     for (const node of openModals) {
-        if (!node.isConnected) continue;
-        for (let el: Element | null = node; el && el !== document.body; el = el.parentElement)
-            kept.add(el);
+        if (!node.isConnected || !documents.has(node.ownerDocument)) continue;
+        const body = node.ownerDocument.body;
+        for (let el: Element | null = node; el && el !== body; el = parentOf(el)) kept.add(el);
     }
+    const visited = new Set<ParentNode>();
     for (const el of kept) {
-        const parent = el.parentElement;
-        if (!parent) continue;
+        // A direct child of a shadow root has siblings but no parentElement.
+        const parent = el.parentNode;
+        if (!parent || visited.has(parent)) continue;
+        visited.add(parent);
+        background?.observe(parent, { childList: true });
         for (const sibling of Array.from(parent.children))
             if (!kept.has(sibling) && !UNRENDERED.has(sibling.localName)) outside.add(sibling);
     }
@@ -96,9 +134,15 @@ function sync(): void {
  * the `open` attribute. Call {@link popModal} when it closes.
  */
 export function pushModal(node: HTMLDialogElement, native: boolean): void {
-    popModal(node);
-    openModals.push(node);
-    if (!native) fallbackModals.add(node);
+    if (openModals.includes(node)) popModal(node);
+    // Nested dialogs can mount together, the inner one first. Keep it on top in either order.
+    const child = openModals.findIndex((other) => includesModal(node, other));
+    if (child === -1) openModals.push(node);
+    else openModals.splice(child, 0, node);
+    if (!native) {
+        fallbackModals.add(node);
+        localFallbacks.add(node);
+    }
     sync();
 }
 
@@ -107,38 +151,7 @@ export function popModal(node: HTMLDialogElement): void {
     const at = openModals.indexOf(node);
     if (at >= 0) openModals.splice(at, 1);
     fallbackModals.delete(node);
+    localFallbacks.delete(node);
     restoreInert(node);
     sync();
-}
-
-// Where each dialog gives focus back, noted as it opens.
-const returnPoints = (store[Symbol.for("lily.openModals.returns")] ??= new WeakMap()) as WeakMap<
-    Element,
-    () => HTMLElement | null | undefined
->;
-
-/** Note, as a dialog opens, where it will give focus back. */
-export function noteReturn(
-    node: HTMLDialogElement,
-    target: () => HTMLElement | null | undefined,
-): void {
-    returnPoints.set(node, target);
-}
-
-/**
- * Where focus can really go when a dialog closes: its target, unless that target closed with the dialog it was in, as
- * when "Discard changes" closes a confirmation and the form beneath it. Then it is where that dialog gives focus back
- * (tasks.md P85-T34). Null when there is nowhere.
- */
-export function returnPoint(target: HTMLElement | null | undefined): HTMLElement | null {
-    const seen = new Set<Element>();
-    while (target) {
-        const beneath = target.closest("dialog");
-        if (target.isConnected && (!beneath || beneath.open)) return target;
-        // Two dialogs can each have been opened from inside the other.
-        if (!beneath || seen.has(beneath)) return null;
-        seen.add(beneath);
-        target = returnPoints.get(beneath)?.();
-    }
-    return null;
 }

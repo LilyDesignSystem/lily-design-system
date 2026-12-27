@@ -28,11 +28,11 @@ OneTimePasswordInput is a headless field for entering a one-time passcode (OTP) 
 
 ## Usage
 
-```html
+```svelte
 <OneTimePasswordInput
   label="Verification code"
-  length="{6}"
-  bind:value="{code}"
+  length={6}
+  bind:value={code}
   name="otp"
   required
 />
@@ -40,13 +40,13 @@ OneTimePasswordInput is a headless field for entering a one-time passcode (OTP) 
 
 Alphanumeric code:
 
-```html
+```svelte
 <OneTimePasswordInput
   label="Backup code"
-  length="{8}"
+  length={8}
   inputMode="text"
   pattern="[A-Za-z0-9]*"
-  bind:value="{backup}"
+  bind:value={backup}
 />
 ```
 

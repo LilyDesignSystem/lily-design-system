@@ -26,57 +26,34 @@ This component manages menu visibility, keyboard navigation, and focus. When ope
 
 Context menu with ContextMenuItem children:
 
-```html
+```svelte
 <ContextMenu
   label="Text actions"
-  open="{isContextMenuOpen}"
+  open={isContextMenuOpen}
 >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleCut()}>Cut</ContextMenuItem
-  >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleCopy()}>Copy</ContextMenuItem
-  >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handlePaste()}>Paste</ContextMenuItem
-  >
+  <ContextMenuItem onclick={() => handleCut()}>Cut</ContextMenuItem>
+  <ContextMenuItem onclick={() => handleCopy()}>Copy</ContextMenuItem>
+  <ContextMenuItem onclick={() => handlePaste()}>Paste</ContextMenuItem>
 </ContextMenu>
 ```
 
 Triggered on right-click of a target element:
 
-```html
+```svelte
 <div
-  oncontextmenu="{(e)"
-  =""
+  oncontextmenu={(e) => {
+    e.preventDefault();
+    isContextMenuOpen = true;
+  }}
 >
-  { e.preventDefault(); isContextMenuOpen = true; }}> Right-click this area for options
+  Right-click this area for options
 </div>
 <ContextMenu
   label="Item actions"
-  open="{isContextMenuOpen}"
+  open={isContextMenuOpen}
 >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleEdit()}>Edit</ContextMenuItem
-  >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleDelete()}>Delete</ContextMenuItem
-  >
+  <ContextMenuItem onclick={() => handleEdit()}>Edit</ContextMenuItem>
+  <ContextMenuItem onclick={() => handleDelete()}>Delete</ContextMenuItem>
 </ContextMenu>
 ```
 

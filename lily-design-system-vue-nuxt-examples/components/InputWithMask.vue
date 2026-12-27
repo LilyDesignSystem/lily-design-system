@@ -34,8 +34,12 @@
 // References:
 //   - USWDS Input mask: https://designsystem.digital.gov/components/input-mask/
 
-import { ref } from "vue";
-import { useFormResetToProp } from "./form-reset";
+import { ref, watch, useAttrs } from "vue";
+import { compositeAria } from "./composite-aria";
+import { useFormResetOf } from "./form-reset";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -48,6 +52,9 @@ const props = withDefaults(
         /** Format mask string (REQUIRED). */
         mask: string;
         /** Input value. */
+        /** v-model. */
+        modelValue?: string;
+        /** The text, one way. */
         value?: string;
         /** Placeholder text. */
         placeholder?: string;
@@ -55,18 +62,47 @@ const props = withDefaults(
         disabled?: boolean;
     }>(),
     {
-        value: "",
+        modelValue: undefined,
+        value: undefined,
         placeholder: undefined,
         disabled: false,
     },
 );
 
-const field = ref<HTMLInputElement | null>(null);
-useFormResetToProp(field, () => props.value);
-
-defineEmits<{
+const emit = defineEmits<{
     (e: "input", event: Event): void;
+    (e: "update:modelValue", value: string): void;
 }>();
+
+const field = ref<HTMLInputElement | null>(null);
+
+// What the field shows: v-model's value, else `value`, else what was typed. Bound to `value` alone, a re-render
+// wrote that prop back over the typed text (tasks.md P96-T58).
+const given = () => props.modelValue ?? props.value;
+const typed = ref(given() ?? "");
+watch(given, (next) => (typed.value = next ?? ""));
+const initial = props.modelValue;
+useFormResetOf(field, () => {
+    // v-model goes back to what it started with; otherwise the field goes back to `value`.
+    const next = (initial === undefined ? props.value : initial) ?? "";
+    typed.value = next;
+    field.value!.value = next; // a reset is only followed for a field that is there
+    if (initial !== undefined) emit("update:modelValue", next);
+});
+
+function onInput(event: Event) {
+    typed.value = (event.target as HTMLInputElement).value;
+    emit("update:modelValue", typed.value);
+    emit("input", event);
+}
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
@@ -74,6 +110,7 @@ defineEmits<{
     <div
         class="input-with-mask"
         :data-mask="mask"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <span
             class="input-with-mask-display"
@@ -84,13 +121,12 @@ defineEmits<{
             class="input-with-mask-control"
             type="text"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             ref="field"
-            :value="value"
+            :value="typed"
             :placeholder="placeholder"
             :disabled="disabled"
-            @input="$emit('input', $event)"
+            @input="onInput"
         />
     </div>
 </template>

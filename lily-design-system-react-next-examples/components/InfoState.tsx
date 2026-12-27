@@ -96,10 +96,12 @@ export default function InfoState({
                 children
             ) : (
                 <>
-                    {illustration !== undefined ? illustration : null}
-                    <h2>{title}</h2>
-                    {description !== undefined ? <p>{description}</p> : null}
-                    {action !== undefined ? action : null}
+                    {illustration ? (
+                        <div className="info-state-illustration">{illustration}</div>
+                    ) : null}
+                    <h2 className="info-state-title">{title}</h2>
+                    {description ? <p className="info-state-description">{description}</p> : null}
+                    {action ? <div className="info-state-action">{action}</div> : null}
                 </>
             )}
         </section>

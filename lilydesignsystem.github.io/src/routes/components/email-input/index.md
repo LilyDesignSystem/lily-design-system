@@ -25,22 +25,22 @@ An email input wraps a native `<input type="email">` with accessible labeling. A
 
 Contact form email field:
 
-```html
+```svelte
 <EmailInput
   label="Email address"
-  value="{email}"
+  value={email}
   required
 />
 ```
 
 Registration form with disabled state during submission:
 
-```html
+```svelte
 <EmailInput
   label="Work email"
-  value="{workEmail}"
+  value={workEmail}
   required
-  disabled="{isSubmitting}"
+  disabled={isSubmitting}
 />
 ```
 

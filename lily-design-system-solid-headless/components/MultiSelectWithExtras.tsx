@@ -20,6 +20,8 @@ import { omit, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
+import { compositeAria } from "./composite-aria";
+import { attr } from "./attr";
 
 export interface MultiSelectWithExtrasProps {
     class?: string;
@@ -29,6 +31,10 @@ export interface MultiSelectWithExtrasProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Submission name of the inner select. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** Selected values. Bindable. */
     value?: string[];
     /** Visible rows. */
@@ -64,6 +70,8 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "size",
         "required",
@@ -110,18 +118,29 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
             option.selected = selected.includes(option.value);
     });
 
+    const aria = () =>
+        compositeAria(p as Parameters<typeof compositeAria>[0], {
+            label: p.label,
+            inputId: p.inputId,
+            labelledBy: p.labelledBy,
+        });
+
     return (
         <div
             class={`multi-select-with-extras ${p.class}`}
             {...restProps}
+            {...aria().wrapper}
         >
             {p.before && p.before}
             <select
                 ref={(el) => (selectRef.current = el)}
                 multiple
                 id={p.inputId}
-                aria-labelledby={p.labelledBy}
-                aria-label={p.label || undefined}
+                name={p.name}
+                form={p.form}
+                {...aria().control}
+                // Solid writes a true boolean as an empty attribute, which says "not invalid".
+                aria-invalid={attr(aria().control["aria-invalid"])}
                 size={p.size}
                 onChange={(e) => {
                     const next = Array.from(e.target.selectedOptions).map((o) => o.value);

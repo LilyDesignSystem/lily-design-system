@@ -5,7 +5,7 @@ import { h } from "../stories/render.js";
 
 const SLOT =
     'By <a rel="author" href="/authors/jane-doe">Jane Doe</a> ' +
-    '<time datetime="2026-09-06">6 September 2026</time>';
+    '<time slot="published" datetime="2026-09-06">6 September 2026</time>';
 
 const meta: Meta = {
     title: "Content/Byline",

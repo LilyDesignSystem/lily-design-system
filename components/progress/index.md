@@ -25,37 +25,37 @@ The component supports both determinate progress (with a known value and maximum
 
 File upload with real-time percentage:
 
-```html
-<progress
+```svelte
+<Progress
   label="Uploading report.pdf"
-  value="{73}"
-  max="{100}"
+  value={73}
+  max={100}
 />
 ```
 
 Multi-step onboarding wizard:
 
-```html
-<progress
+```svelte
+<Progress
   label="Onboarding progress"
-  value="{2}"
-  max="{5}"
+  value={2}
+  max={5}
 />
 ```
 
 Indeterminate loading while fetching data:
 
-```html
-<progress label="Loading patient records" />
+```svelte
+<Progress label="Loading patient records" />
 ```
 
 Download progress with byte-based maximum:
 
-```html
-<progress
+```svelte
+<Progress
   label="Downloading update"
-  value="{450}"
-  max="{1024}"
+  value={450}
+  max={1024}
 />
 ```
 

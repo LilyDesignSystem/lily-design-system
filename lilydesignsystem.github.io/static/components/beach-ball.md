@@ -29,21 +29,21 @@ This headless component renders a `<div>` with `role="status"` and `aria-live="p
 <BeachBall label="Loading your dashboard" />
 ```
 
-```html
+```svelte
 <BeachBall
   label="Processing payment"
-  active="{isProcessing}"
+  active={isProcessing}
 />
 ```
 
-```html
+```svelte
 <!-- Conditional loading with a fallback message -->
 <BeachBall
   label="Fetching search results"
-  active="{isSearching}"
+  active={isSearching}
 />
 {#if !isSearching}
-<p>Showing {results.length} results</p>
+  <p>Showing {results.length} results</p>
 {/if}
 ```
 

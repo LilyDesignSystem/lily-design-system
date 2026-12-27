@@ -138,4 +138,12 @@ describe("NewsletterSignup", () => {
 
         expect(onSubmit).toHaveBeenCalled();
     });
+
+    // Named only when the form posts, so the address never lands in a URL, as in Svelte (tasks.md P96-T76).
+    test("names the email field only for method=post", () => {
+        const posts = render(Subject, { props: baseProps, attrs: { method: "post" } });
+        expect(posts.container.querySelector("input")!.getAttribute("name")).toBe("email");
+        const gets = render(Subject, { props: baseProps });
+        expect(gets.container.querySelector("input")!.getAttribute("name")).toBeNull();
+    });
 });

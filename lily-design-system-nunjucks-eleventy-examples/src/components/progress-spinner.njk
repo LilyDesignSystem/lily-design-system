@@ -7,18 +7,18 @@ description: an indeterminate spinning progress indicator
 {% from "components/progress-spinner/macro.njk" import progressSpinner %}
 
 <h2>Default</h2>
-<p>{{ progressSpinner({ label: "Loading" }) }}</p>
+<p>{{ progressSpinner({ label: "Loading your appointments", text: "Loading your appointments" }) }}</p>
 
 <h2>With custom label</h2>
-<p>{{ progressSpinner({ label: "Saving…" }) }}</p>
+<p>{{ progressSpinner({ label: "Saving changes", text: "Saving changes…" }) }}</p>
 
-<p>{{ progressSpinner({ label: "Checking availability…" }) }}</p>
+<p>{{ progressSpinner({ label: "Checking availability", text: "Checking availability…" }) }}</p>
 
 <h2>Accessibility</h2>
 <p>The macro sets
   <code>role="status" aria-live="polite" aria-busy="true"</code>
-  and always emits an <code>aria-label</code> (default "Loading"),
-  so the spinner is announced when it appears.</p>
+  and the words inside say what is loading; an <code>aria-label</code>
+  alone may never be read.</p>
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>

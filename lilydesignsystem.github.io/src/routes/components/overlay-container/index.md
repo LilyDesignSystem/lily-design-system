@@ -33,13 +33,13 @@ close the overlay or where a darkened scrim is required.
 
 Backdrop wrapping a dialog:
 
-```html
+```svelte
 <OverlayContainer
-  open="{isOpen}"
-  onclick="{close}"
+  open={isOpen}
+  onclick={close}
   label="Modal backdrop"
 >
-  <dialog open="{isOpen}">...</dialog>
+  <Dialog open={isOpen}>...</Dialog>
 </OverlayContainer>
 ```
 

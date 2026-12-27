@@ -104,9 +104,11 @@ shared/combobox-client.js
 shared/switch-button-client.js
 lily-design-system-alpine-headless/menu-keys.js
 lily-design-system-alpine-headless/context-menu-release.js
+lily-design-system-alpine-headless/modal-stack.js
 lily-design-system-alpine-headless/transfer-focus.js
 lily-design-system-nunjucks-headless/components/transfer-list/transfer-focus.js
 lily-design-system-nunjucks-headless/components/context-menu/context-menu-release.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Drawer.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/Popover.razor.js
 lily-design-system-alpine-headless/nest-nav.js
 lily-design-system-alpine-headless/amount-text.js
@@ -156,6 +158,7 @@ lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ChatCompose
 lily-design-system-alpine-headless/search-action.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/TextInputWithSearch.razor.js
 lily-design-system-alpine-headless/clipboard-copy.js
+lily-design-system-alpine-headless/select-text.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SortableListItem.razor.js
 lily-design-system-blazor-headless/src/LilyBlazorHeadless/wwwroot/accordion-checkbox.js
 lily-design-system-nunjucks-headless/components/accordion-reset.js
@@ -164,6 +167,7 @@ lily-design-system-nunjucks-headless/components/clipboard-button.js
 lily-design-system-alpine-headless/quantity-limits.js
 lily-design-system-nunjucks-headless/components/quantity-limits.js
 lily-design-system-nunjucks-headless/components/clipboard-copy.js
+lily-design-system-nunjucks-headless/components/select-text.js
 # Written by bin/generate-core
 docs/core.md
 docs/accessibility-conformance-report.md
@@ -213,3 +217,10 @@ lily-design-system-html-headless/components/tooltip.html
 lily-design-system-html-headless/components/rail-nav.html
 # Server HTML written by the server-render tests for the hydration tests (tasks.md P75-T3); not committed.
 **/ssr-tests/.out/
+# Generated from shared/*.ts by bin/sync-shared-modules; its --check fails on one missing here.
+lily-design-system-alpine-headless/page-check.js
+lily-design-system-alpine-headless/search-escape.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.razor.js
+lily-design-system-html-headless/components/page-check.js
+lily-design-system-nunjucks-headless/components/page-check.js
+lily-design-system-nunjucks-headless/components/search-escape.js

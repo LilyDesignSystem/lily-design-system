@@ -22,10 +22,10 @@ EarlyWarningScoreView is a headless read-only display of an early warning score:
 
 ## Usage
 
-```html
+```svelte
 <EarlyWarningScoreView
   system="NEWS2"
-  score="{7}"
+  score={7}
   band="high"
   bandLabel="High"
   escalation="Urgent response"

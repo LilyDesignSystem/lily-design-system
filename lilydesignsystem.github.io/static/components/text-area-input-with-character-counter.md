@@ -36,43 +36,43 @@ This component is useful for feedback forms, comment fields, bio inputs, and any
 
 Basic feedback field with a 500-character limit:
 
-```html
+```svelte
 <TextAreaInputWithCharacterCounter
   label="Feedback"
-  maxLength="{500}"
+  maxLength={500}
 />
 ```
 
 Referral notes with hint text, pre-filled value, and visible rows:
 
-```html
+```svelte
 <TextAreaInputWithCharacterCounter
   label="Additional notes for the referral"
-  value="{referralNotes}"
-  maxLength="{500}"
-  rows="{6}"
+  value={referralNotes}
+  maxLength={500}
+  rows={6}
   placeholder="Include any relevant medical history or current medications"
 />
 ```
 
 User bio with two-way binding:
 
-```html
+```svelte
 <TextAreaInputWithCharacterCounter
   label="Bio"
-  value="{bio}"
-  maxLength="{200}"
-  rows="{4}"
+  value={bio}
+  maxLength={200}
+  rows={4}
   placeholder="Tell us about yourself"
 />
 ```
 
 Internationalized counter text (French):
 
-```html
+```svelte
 <TextAreaInputWithCharacterCounter
   label="Commentaire"
-  maxLength="{300}"
+  maxLength={300}
   counterTemplate="{count} sur {max} caractères"
 />
 ```

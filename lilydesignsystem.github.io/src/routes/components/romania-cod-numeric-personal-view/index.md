@@ -19,10 +19,10 @@ RomaniaCodNumericPersonalView is a headless read-only display of Romania's Cod N
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Numerical Code">
-    <RomaniaCodNumericPersonalView value="{value}" />
+    <RomaniaCodNumericPersonalView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

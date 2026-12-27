@@ -13,24 +13,6 @@ description: a custom scrollbar element
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;ScrollArea
-  label="Chat messages"
-  style="max-height: 400px; overflow: auto;"
-&gt;
-  &lt;div
-    id="chat-messages"
-    class="messages"
-  &gt;
-    &lt;!-- chat messages --&gt;
-  &lt;/div&gt;
-  &lt;ScrollBar
-    orientation="vertical"
-    label="Chat scroll"
-    controls="chat-messages"
-    bind:value="{chatPosition}"
-  &gt;
-    &lt;div class="scroll-thumb"&gt;&lt;/div&gt;
-  &lt;/ScrollBar&gt;
-&lt;/ScrollArea&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="scroll-bar" role="scrollbar" aria-valuenow="50"&gt;&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

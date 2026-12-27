@@ -17,7 +17,7 @@
 // Internationalization: no hardcoded strings; the label and content are the consumer's.
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { hideDialog, popupTakesEscape, showDialog } from "./dialog";
-import { noteReturn, returnPoint } from "./modal-stack";
+import { noteReturn, returnPoint } from "./modal-return";
 
 const props = withDefaults(
     defineProps<{

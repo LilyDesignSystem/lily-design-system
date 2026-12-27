@@ -23,10 +23,10 @@ Use ThemeSelectOption for individual theme choices within a ThemeSelect dropdown
 
 Basic theme options inside a ThemeSelect:
 
-```html
+```svelte
 <ThemeSelect
   label="Theme"
-  value="{theme}"
+  value={theme}
 >
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
@@ -35,15 +35,14 @@ Basic theme options inside a ThemeSelect:
 
 With a disabled placeholder option:
 
-```html
+```svelte
 <ThemeSelect
   label="Theme"
-  value="{theme}"
+  value={theme}
 >
   <ThemeSelectOption
     value=""
-    disabled
-    >Choose a theme...</ThemeSelectOption
+    disabled>Choose a theme...</ThemeSelectOption
   >
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>
@@ -53,10 +52,10 @@ With a disabled placeholder option:
 
 With system default as the first selectable option:
 
-```html
+```svelte
 <ThemeSelect
   label="Appearance"
-  value="{theme}"
+  value={theme}
 >
   <ThemeSelectOption value="system">System Default</ThemeSelectOption>
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
@@ -77,15 +76,14 @@ With system default as the first selectable option:
 
 With disabled option:
 
-```html
+```svelte
 <ThemeSelect
   label="Theme"
-  value="{value}"
+  {value}
 >
   <ThemeSelectOption
     value=""
-    disabled
-    >Choose a theme...</ThemeSelectOption
+    disabled>Choose a theme...</ThemeSelectOption
   >
   <ThemeSelectOption value="light">Light</ThemeSelectOption>
   <ThemeSelectOption value="dark">Dark</ThemeSelectOption>

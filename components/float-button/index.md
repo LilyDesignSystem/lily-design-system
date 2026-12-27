@@ -34,21 +34,21 @@ scroll position.
 
 ## Usage
 
-```html
+```svelte
 <FloatButton
   label="Compose"
   position="bottom-right"
-  onclick="{openComposer}"
+  onclick={openComposer}
 >
   <svg>...</svg>
 </FloatButton>
 ```
 
-```html
+```svelte
 <FloatButton
   label="Scroll to top"
   position="bottom-left"
-  onclick="{scrollTop}"
+  onclick={scrollTop}
 >
   ↑
 </FloatButton>

@@ -19,12 +19,12 @@ UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivView is a headless r
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Реєстраційний номер облікової картки платника податків (РНОКПП)">
     <UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivView
       label="Реєстраційний номер облікової картки платника податків (РНОКПП)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

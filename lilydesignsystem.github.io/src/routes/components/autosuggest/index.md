@@ -36,13 +36,13 @@ Use it for searches over large or remote datasets (countries, services, contacts
 
 ## Usage
 
-```html
+```svelte
 <Autosuggest
   label="Find a service"
-  bind:value="{query}"
-  suggestions="{current}"
-  onInput="{handleQuery}"
-  onSelect="{handleSelect}"
+  bind:value={query}
+  suggestions={current}
+  onInput={handleQuery}
+  onSelect={handleSelect}
 />
 ```
 

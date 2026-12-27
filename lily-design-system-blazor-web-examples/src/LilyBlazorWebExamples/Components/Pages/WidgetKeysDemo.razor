@@ -33,6 +33,7 @@
 
 <Splitter Label="Sidebar size" @bind-Value="_split" data-testid="splitter" />
 <p data-testid="splitter-state">Splitter: @_split</p>
+<Button data-testid="splitter-set" @onclick="() => _split = 30">Set the sidebar to 30</Button>
 
 <SplitView Label="Reading pane" @bind-SplitPercent="_view" data-testid="split-view">
     <Primary>Inbox</Primary>

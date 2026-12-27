@@ -49,7 +49,7 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, omit, untrack } from "solid-js";
+import { createEffect, createSignal, omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { keepOpenForPrint } from "./print-open";
 export interface DetailsProps {
@@ -70,7 +70,7 @@ export interface DetailsProps {
 export default function Details(props: DetailsProps) {
     const p = withDefaults({ class: "" as const, open: false, printOpen: true }, props);
     const restProps = omit(p, "class", "summary", "open", "printOpen", "onChange", "children");
-    const [open, setOpen] = createSignal(untrack(() => p.open));
+    const [open, setOpen] = createSignal(() => p.open);
 
     let element: HTMLDetailsElement | undefined;
 

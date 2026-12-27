@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<input class=\"iban-input\" type=\"text\" aria-label=\"IBAN\" autocomplete=\"off\" value=\"GB82 WEST 1234 5698 7654 32\" />";
   const svelteSource: string = "// In your Svelte component:\nimport IbanInput from \"lily-design-system-svelte-headless/components/IbanInput/IbanInput.svelte\";\n\n<IbanInput label=\"Label\" />\n";
-  const usageCode: string = "<Field\n  label=\"IBAN\"\n  required\n>\n  <IbanInput\n    label=\"IBAN\"\n    value=\"{value}\"\n    required\n  />\n  <Hint\n    >Up to 34 letters and digits: a two-letter country code, two check digits, then the national\n    account number</Hint\n  >\n  <ErrorMessage>Please enter a valid IBAN</ErrorMessage>\n</Field>\n";
+  const usageCode: string = "<Field\n  label=\"IBAN\"\n  required\n>\n  <IbanInput\n    label=\"IBAN\"\n    {value}\n    required\n  />\n  <Hint\n    >Up to 34 letters and digits: a two-letter country code, two check digits, then the national\n    account number</Hint\n  >\n  <ErrorMessage>Please enter a valid IBAN</ErrorMessage>\n</Field>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

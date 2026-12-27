@@ -19,10 +19,10 @@ EspanaCodigoDeIdentificacionFiscalView is a headless read-only display of Spain'
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Tax Identification Code">
-    <EspanaCodigoDeIdentificacionFiscalView value="{value}" />
+    <EspanaCodigoDeIdentificacionFiscalView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

@@ -19,10 +19,10 @@ SlovenskoPasView is a headless read-only display of Slovakia's Pas, Slovakia's p
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Slovak Passport">
-    <SlovenskoPasView value="{value}" />
+    <SlovenskoPasView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

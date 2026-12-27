@@ -19,12 +19,12 @@ PilipinasPhilhealthIdentificationNumberView is a headless read-only display of t
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="PhilHealth Identification Number (PIN)">
     <PilipinasPhilhealthIdentificationNumberView
       label="PhilHealth Identification Number (PIN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

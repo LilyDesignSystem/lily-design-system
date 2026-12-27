@@ -14,6 +14,7 @@
 ## Key Behaviors
 
 - Renders a `<div>` with `role="note"` to semantically indicate supplementary content.
+- The consumer's own role replaces `note`, and can remove it, in every catalog (tasks.md P85-T26; index.md "Props").
 - Content is passed via the `children` slot, allowing any markup structure inside the inset.
 - Spreads `restProps` onto the container for consumer customization.
 - No internal state management; this is a purely presentational container.

@@ -28,10 +28,10 @@ This component is useful for scheduling interfaces, appointment forms, event pla
 
 Appointment scheduling with business hours constraint:
 
-```html
+```svelte
 <TimeInput
   label="Appointment time"
-  value="{appointmentTime}"
+  value={appointmentTime}
   min="09:00"
   max="17:00"
   required
@@ -40,25 +40,25 @@ Appointment scheduling with business hours constraint:
 
 Shift start and end times:
 
-```html
+```svelte
 <TimeInput
   label="Shift start"
-  value="{shiftStart}"
+  value={shiftStart}
   required
 />
 <TimeInput
   label="Shift end"
-  value="{shiftEnd}"
+  value={shiftEnd}
   required
 />
 ```
 
 Medication schedule entry:
 
-```html
+```svelte
 <TimeInput
   label="Take medication at"
-  value="{medTime}"
+  value={medTime}
 />
 ```
 

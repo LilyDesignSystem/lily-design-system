@@ -1,15 +1,17 @@
-// One modal stack for the catalog, shared by every modal dialog, and the fallback for a browser without showModal().
+// One modal stack for a catalog, shared by every modal dialog, and the fallback for a browser without showModal().
 //
-// A port of the Svelte catalog's Dialog/modal.ts (tasks.md P96-T31, P96-T22, P85-T22). The globals are the same
+// A port of the Svelte catalog's Dialog/modal.ts (tasks.md P96-T31, P96-T22, P85-T22, P96-T54). The globals are the same
 // Symbol.for keys, so modals from several Lily catalogs on one page share one stack.
 //
 // - Modals beneath the top one are inert, each keeping its own value to get back: native modality should do this,
 //   but WebKit lets Shift+Tab from a modal reach the modal opened before it. A lower modal that holds the top one in
 //   the DOM (an alert nested in a dialog) is left alone: making it inert would make the top one inert too.
 // - Without showModal() (jsdom, very old browsers) nothing makes the page behind a modal inert, so this module does:
-//   every element beside the path from <body> to an open modal gets `inert` and `aria-hidden="true"`. Each element's
-//   own values are recorded once, shared by every modal, and given back only after the last fallback modal closes,
-//   whatever order they close in.
+//   every element beside the path from <body> to an open modal gets `inert` and `aria-hidden="true"`. The path leaves
+//   a shadow root by its host. Each element's own values are recorded once, shared by every modal, and given back only
+//   after the last fallback modal closes, whatever order they close in.
+//
+// bin/sync-shared-modules copies this into the catalogs. Edit it here.
 
 type Store = Record<symbol, unknown>;
 const store = globalThis as unknown as Store;
@@ -36,7 +38,7 @@ function restoreInert(node: HTMLDialogElement): void {
 }
 
 // Cross shadow boundaries without relying on the current window's ShadowRoot
-// constructor. A portal may be rendered in another document.
+// constructor. A dialog may be rendered in another document.
 function parentOf(node: Element): Element | null {
     const parent = node.parentNode;
     return parent?.nodeType === 11 ? ((parent as ShadowRoot).host ?? null) : node.parentElement;
@@ -133,8 +135,7 @@ function sync(): void {
  */
 export function pushModal(node: HTMLDialogElement, native: boolean): void {
     if (openModals.includes(node)) popModal(node);
-    // React commits child layout effects first when nested dialogs mount
-    // together. Keep the innermost dialog on top in either mounting order.
+    // Nested dialogs can mount together, the inner one first. Keep it on top in either order.
     const child = openModals.findIndex((other) => includesModal(node, other));
     if (child === -1) openModals.push(node);
     else openModals.splice(child, 0, node);

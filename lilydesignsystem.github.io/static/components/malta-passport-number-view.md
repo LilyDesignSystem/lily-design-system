@@ -19,10 +19,10 @@ MaltaPassportNumberView is a headless read-only display of Malta's Malta Passpor
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Malta Passport Number">
-    <MaltaPassportNumberView value="{value}" />
+    <MaltaPassportNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

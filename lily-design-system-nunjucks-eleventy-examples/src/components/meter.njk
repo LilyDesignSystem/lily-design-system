@@ -14,13 +14,6 @@ description: a gauge displaying a scalar value within a known range
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;meter
-  label="Disk space used"
-  value="{72}"
-  max="{100}"
-  low="{25}"
-  high="{75}"
-  optimum="{50}"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;meter class="meter" value="0.7" min="0" max="1" aria-label="Meter"&gt;70%&lt;/meter&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

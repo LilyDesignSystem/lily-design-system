@@ -16,6 +16,12 @@
 //     button and the content region.
 //   expanded — presence-based boolean; bindable.
 //
+//   region — "false" leaves the content unnamed, when it names itself (a fieldset with a legend).
+//
+// Children, read at connect time:
+//   slot="trigger" — the button's content in place of label: phrasing content only, no controls.
+//   slot="actions" — controls beside the button, never inside it, moved into .expander-actions.
+//
 // Keyboard: Enter / Space toggle (native <button> behaviour).
 //
 // References:
@@ -30,11 +36,12 @@ const FOCUSABLE =
 
 export class Expander extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["label", "expanded", "focus-on-open"];
+        return ["label", "expanded", "focus-on-open", "region"];
     }
 
     #built = false;
     #wasExpanded: boolean | null = null;
+    #customTrigger = false;
     #button: HTMLButtonElement | null = null;
     #region: HTMLDivElement | null = null;
 
@@ -46,19 +53,36 @@ export class Expander extends HTMLElement {
 
         const contentId = nextId("lily-expander-content");
 
+        // Named children leave the light DOM before the rest moves into the region.
+        const summary = Array.from(this.querySelectorAll(':scope > [slot="trigger"]'));
+        const actions = Array.from(this.querySelectorAll(':scope > [slot="actions"]'));
+        for (const part of [...summary, ...actions]) {
+            part.removeAttribute("slot");
+            part.remove();
+        }
+
         const region = document.createElement("div");
         region.id = contentId;
-        region.setAttribute("role", "region");
+        region.className = "expander-content";
         moveChildrenInto(this, region);
         this.#region = region;
 
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "expander-trigger";
         button.setAttribute("aria-controls", contentId);
         button.addEventListener("click", this.#onClick);
+        button.append(...summary);
+        this.#customTrigger = summary.length > 0;
         this.#button = button;
 
         this.appendChild(button);
+        if (actions.length > 0) {
+            const beside = document.createElement("div");
+            beside.className = "expander-actions";
+            beside.append(...actions);
+            this.appendChild(beside);
+        }
         this.appendChild(region);
 
         this.#sync();
@@ -73,9 +97,15 @@ export class Expander extends HTMLElement {
         const label = this.getAttribute("label") ?? "";
         const expanded = this.hasAttribute("expanded");
 
-        this.#button!.textContent = label;
+        if (!this.#customTrigger) this.#button!.textContent = label;
         this.#button!.setAttribute("aria-expanded", String(expanded));
-        this.#region!.setAttribute("aria-label", label);
+        if (this.getAttribute("region") === "false") {
+            this.#region!.removeAttribute("role");
+            this.#region!.removeAttribute("aria-label");
+        } else {
+            this.#region!.setAttribute("role", "region");
+            this.#region!.setAttribute("aria-label", label);
+        }
         // Focus (tasks.md P85-T7). Hiding the region would drop focus inside it to the body: it returns to the trigger.
         // With focus-on-open, opening moves focus to the region's first control. The first sync never moves focus.
         const returnFocus = !expanded && this.#region!.contains(document.activeElement);

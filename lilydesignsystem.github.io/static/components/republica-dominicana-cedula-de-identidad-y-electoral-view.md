@@ -19,12 +19,12 @@ RepublicaDominicanaCedulaDeIdentidadYElectoralView is a headless read-only displ
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cédula de Identidad y Electoral">
     <RepublicaDominicanaCedulaDeIdentidadYElectoralView
       label="Cédula de Identidad y Electoral"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

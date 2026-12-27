@@ -39,7 +39,14 @@
 //   - components/wheel-picker/index.md (canonical contract)
 
 import { followReset, formOwner } from "../lib/after-form-reset.js";
-import { nameControl, nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    nextId,
+    passThroughAttributes,
+    rootClassName,
+    DESCRIBED,
+    describeControl,
+} from "../lib/dom-utils.js";
 import {
     watchWheelScroll,
     wheelKeyStep,
@@ -73,6 +80,7 @@ export class WheelPicker extends HTMLElement {
             "orientation",
             "name",
             "form",
+            ...DESCRIBED,
         ];
     }
 
@@ -152,8 +160,10 @@ export class WheelPicker extends HTMLElement {
         return this.getAttribute("orientation") === "horizontal" ? "horizontal" : "vertical";
     }
 
-    attributeChangedCallback(): void {
-        this.#render();
+    attributeChangedCallback(name: string): void {
+        // A description or error state redraws nothing.
+        if (!DESCRIBED.includes(name)) this.#render();
+        else if (this.#list) describeControl(this, this.#list);
     }
 
     get #selectedIndex(): number {

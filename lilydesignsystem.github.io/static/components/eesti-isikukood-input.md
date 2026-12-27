@@ -22,14 +22,14 @@ EestiIsikukoodInput is a headless input for entering Estonia's Isikukood (IK), E
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identification Code"
   required
 >
   <EestiIsikukoodInput
     label="Personal Identification Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint>11 digits in the form GYYMMDDSSSC: G is sex and century (odd male, even female</Hint>

@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { shallowRef, toRef } from "vue";
-import { usePopoverState } from "./popover";
+import { shallowRef } from "vue";
+import { toggleOpened, usePopoverState } from "./popover";
 // FloatingPanel component
 //
 // A floating panel container that overlays page content, typically used for tooltips,
-// popovers, dropdown menus, or contextual UI. It renders conditionally based on an
-// open prop, fully removing itself from the DOM when closed. Consumers are responsible
+// popovers, dropdown menus, or contextual UI. It stays in the DOM and is shown while
+// open is true. Consumers are responsible
 // for positioning the panel relative to a trigger element using their own CSS.
 //
 // Props:
 //   className — string, optional. CSS class name.
-//   open — boolean, default false. Whether the panel is visible.
+//   open — boolean, default false (v-model:open). Whether the panel is visible.
 //   label — string, required. Accessible name for the panel region via aria-label.
 //   default slot. Panel content to render inside.
 //   ...restProps — additional HTML attributes spread onto the div.
@@ -41,25 +41,19 @@ import { usePopoverState } from "./popover";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles — consumer provides all styling and positioning
-//   - Uses v-if="open" for conditional rendering (fully removed from DOM when closed)
-//   - Consumer manages show/hide logic externally
+//   - A popover="manual" element, shown and hidden through the Popover API
 //
 // References:
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-const props = withDefaults(
-    defineProps<{
-        /** Whether the panel is visible. */
-        open?: boolean;
-        /** Accessible name. */
-        label: string;
-    }>(),
-    {
-        open: false,
-    },
-);
+defineProps<{
+    /** Accessible name. */
+    label: string;
+}>();
+// v-model:open: a button with popovertarget opens and closes a manual popover too (tasks.md P96-T58).
+const open = defineModel<boolean>("open", { default: false });
 const panelEl = shallowRef<HTMLElement | null>(null);
-usePopoverState(panelEl, toRef(props, "open"));
+usePopoverState(panelEl, open);
 </script>
 
 <template>
@@ -67,6 +61,7 @@ usePopoverState(panelEl, toRef(props, "open"));
     <div
         ref="panelEl"
         popover="manual"
+        @toggle="open = toggleOpened($event)"
         class="floating-panel"
         role="region"
         :aria-label="label"

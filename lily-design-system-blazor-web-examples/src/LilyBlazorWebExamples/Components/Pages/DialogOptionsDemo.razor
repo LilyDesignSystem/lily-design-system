@@ -1,0 +1,63 @@
+@page "/demos/dialog-options"
+<PageTitle>Dialog options — Lily Blazor examples</PageTitle>
+
+@*
+    CloseOnBackdrop, InitialFocus and ReturnFocus on Dialog and Drawer (tasks.md P85-T16). The press, the focus and the
+    top layer are Drawer.razor.js in a browser: bUnit runs no JS and tests/js has a fake DOM. e2e/dialog-options.spec.ts
+    drives this page.
+*@
+
+<h1>Dialog options</h1>
+
+<p><button type="button" @onclick="() => _backdrop = true">Open a dialog that closes on its backdrop</button></p>
+<Dialog Label="Closes on its backdrop" @bind-Open="_backdrop" CloseOnBackdrop="true">
+    <p>Press outside this box to close it.</p>
+    <p><label>Note <input type="text" /></label></p>
+    <button type="button" @onclick="() => _backdrop = false">Close the note</button>
+</Dialog>
+
+<p><button type="button" @onclick="() => _plain = true">Open a plain dialog</button></p>
+<Dialog Label="Plain" @bind-Open="_plain">
+    <p>A press outside leaves this one open.</p>
+    <button type="button" @onclick="() => _plain = false">Close the plain dialog</button>
+</Dialog>
+
+<p><button type="button" @onclick="() => _mandatory = true">Open a mandatory dialog</button></p>
+<Dialog Label="Mandatory" @bind-Open="_mandatory" CloseOnBackdrop="true" Dismissible="false">
+    <p>Only the button below closes this one.</p>
+    <button type="button" @onclick="() => _mandatory = false">I understand</button>
+</Dialog>
+
+<p><button type="button" @onclick="() => _drawer = true">Open a drawer that closes on its backdrop</button></p>
+<Drawer Label="Filters" @bind-Open="_drawer" CloseOnBackdrop="true">
+    <p>Filters</p>
+    <button type="button" @onclick="() => _drawer = false">Close the filters</button>
+</Drawer>
+
+<h2>A row that goes while its dialog is open</h2>
+<p><button type="button" @ref="_add">Add a note</button></p>
+@if (_row)
+{
+    <p><button type="button" @onclick="() => _confirm = true">Delete the first note</button></p>
+}
+<Dialog Label="Delete the note" @bind-Open="_confirm" InitialFocus="() => _keep" ReturnFocus="() => _add">
+    <button type="button" @onclick="Delete">Delete</button>
+    <button type="button" @ref="_keep" @onclick="() => _confirm = false">Keep</button>
+</Dialog>
+
+@code {
+    private bool _backdrop;
+    private bool _plain;
+    private bool _mandatory;
+    private bool _drawer;
+    private bool _confirm;
+    private bool _row = true;
+    private ElementReference _add;
+    private ElementReference _keep;
+
+    private void Delete()
+    {
+        _row = false;
+        _confirm = false;
+    }
+}

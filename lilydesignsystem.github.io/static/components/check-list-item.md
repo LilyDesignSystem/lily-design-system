@@ -26,9 +26,9 @@ This headless component uses a `<li>` element containing a checkbox input, provi
 
 Checklist with completed, pending, and disabled items:
 
-```html
+```svelte
 <CheckList label="Daily tasks">
-  <CheckListItem checked="{true}">Buy groceries</CheckListItem>
+  <CheckListItem checked={true}>Buy groceries</CheckListItem>
   <CheckListItem>Clean the house</CheckListItem>
   <CheckListItem disabled>Optional task</CheckListItem>
 </CheckList>
@@ -36,10 +36,10 @@ Checklist with completed, pending, and disabled items:
 
 Checklist item with change handler:
 
-```html
+```svelte
 <CheckListItem
-  checked="{isComplete}"
-  onchange="{handleToggle}"
+  checked={isComplete}
+  onchange={handleToggle}
 >
   Review pull request
 </CheckListItem>

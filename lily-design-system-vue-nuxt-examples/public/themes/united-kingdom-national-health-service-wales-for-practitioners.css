@@ -3010,9 +3010,17 @@
             var(--lily-surface-sunken) 0
         );
     }
-    /* Spinner / loading — classic CSS rotating partial-ring. */
+    /* Spinner / loading — a turning partial ring beside the words, never around them.
+       An adopter's own aria-hidden shape replaces the ring. */
     :where(.progress-spinner, .loading) {
-        display: inline-block;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    :where(.progress-spinner, .loading):where(:not(:has(> [aria-hidden="true"])))::before {
+        content: "";
+        flex: none;
         width: 1rem;
         height: 1rem;
         border: 2px solid var(--lily-surface-sunken);
@@ -3050,7 +3058,8 @@
     /* Respect prefers-reduced-motion — kill the perpetual animations.
        (WCAG 2.3.3 Animation from interactions.) */
     @media (prefers-reduced-motion: reduce) {
-        :where(.progress-spinner, .loading, .skeleton, .beach-ball) {
+        :where(.skeleton, .beach-ball),
+        :where(.progress-spinner, .loading)::before {
             animation: none;
         }
     }
@@ -8352,7 +8361,7 @@
     --lily-duration-loading: 0s;
 }
 
-:where(.progress-spinner, .loading) {
+:where(.progress-spinner, .loading)::before {
     animation-duration: var(--lily-duration-loading);
 }
 

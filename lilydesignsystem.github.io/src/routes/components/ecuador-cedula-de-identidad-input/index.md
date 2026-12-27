@@ -22,14 +22,14 @@ EcuadorCedulaDeIdentidadInput is a headless input for entering Ecuador's Cedula 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Cedula de Identidad Number"
   required
 >
   <EcuadorCedulaDeIdentidadInput
     label="Cedula de Identidad Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

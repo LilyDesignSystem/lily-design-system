@@ -175,9 +175,13 @@ export default function DateField(props: DateFieldProps) {
             form={p.form}
             class={`date-field ${p.class}`}
             data-precision={attr(p.precision === "day" ? undefined : p.precision)}
-            aria-describedby={describedBy()}
             disabled={p.disabled}
             {...restProps}
+            aria-describedby={
+                [describedBy(), p["aria-describedby"] as string | undefined]
+                    .filter(Boolean)
+                    .join(" ") || undefined
+            }
         >
             <legend>{p.label}</legend>
             {dateSequence(p.order, shown()).map((part) => (

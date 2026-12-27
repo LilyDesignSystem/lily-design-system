@@ -11,12 +11,6 @@ description: a read-only display of an early warning score, with its band and es
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;EarlyWarningScoreView
-  system="NEWS2"
-  score="{7}"
-  band="high"
-  bandLabel="High"
-  escalation="Urgent response"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;span class="early-warning-score-view" data-band="high"&gt;&lt;span class="early-warning-score-view-system"&gt;NEWS2&lt;/span&gt; &lt;span class="early-warning-score-view-score"&gt;7&lt;/span&gt; &lt;span class="early-warning-score-view-band"&gt;High&lt;/span&gt; &lt;span class="early-warning-score-view-escalation"&gt;Urgent response&lt;/span&gt;&lt;/span&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

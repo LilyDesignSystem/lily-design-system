@@ -3,16 +3,31 @@
 A control that expands to reveal more content.
 
 - HTML tag: `<div>`
-- CSS class: `expander`
+- CSS class: `expander`, with `expander-trigger` and `expander-content`
 
 ## Usage
 
 ```html
-<div
-  class="expander"
-  aria-label="Example"
->
-  ...
+<div class="expander">
+  <button
+    class="expander-trigger"
+    type="button"
+    data-trigger
+    aria-expanded="false"
+    aria-controls="terms-content"
+  >
+    Terms and conditions
+  </button>
+  <div
+    class="expander-content"
+    id="terms-content"
+    data-content
+    role="region"
+    aria-label="Terms and conditions"
+    hidden
+  >
+    ...
+  </div>
 </div>
 ```
 
@@ -25,7 +40,25 @@ The markup to copy, as the package ships it, with the script that adds its behav
   class="expander"
   data-expanded="false"
 >
-  <!-- Consumer provides content -->
+  <button
+    class="expander-trigger"
+    type="button"
+    data-trigger
+    aria-expanded="false"
+    aria-controls="expander-content-1"
+  >
+    <!-- Consumer provides trigger label -->
+  </button>
+  <div
+    class="expander-content"
+    id="expander-content-1"
+    data-content
+    role="region"
+    aria-label=""
+    hidden
+  >
+    <!-- Consumer provides content -->
+  </div>
 </div>
 
 <script>
@@ -57,4 +90,4 @@ Tab to focus trigger, Enter or Space to toggle
 
 ## Accessibility
 
-none of its own: a `<div>` cannot take a name
+button: `aria-expanded`, `aria-controls`; content: a region named by `aria-label`, hidden while closed

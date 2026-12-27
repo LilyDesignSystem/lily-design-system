@@ -24,10 +24,10 @@ A form component wraps a native HTML `<form>` element with accessible labeling, 
 
 Login form with email and password fields:
 
-```html
-<form
+```svelte
+<Form
   label="Sign in"
-  onsubmit="{handleLogin}"
+  onsubmit={handleLogin}
 >
   <Field
     label="Email"
@@ -35,7 +35,7 @@ Login form with email and password fields:
   >
     <EmailInput
       label="Email"
-      value="{email}"
+      value={email}
       required
     />
   </Field>
@@ -45,21 +45,21 @@ Login form with email and password fields:
   >
     <PasswordInput
       label="Password"
-      value="{password}"
+      value={password}
       required
     />
   </Field>
-  <button type="submit">Sign in</button>
-</form>
+  <Button type="submit">Sign in</Button>
+</Form>
 ```
 
 Contact form with reset support:
 
-```html
-<form
+```svelte
+<Form
   label="Contact us"
-  onsubmit="{handleSubmit}"
-  onreset="{handleReset}"
+  onsubmit={handleSubmit}
+  onreset={handleReset}
 >
   <Field
     label="Name"
@@ -67,7 +67,7 @@ Contact form with reset support:
   >
     <TextInput
       label="Name"
-      value="{name}"
+      value={name}
       required
     />
   </Field>
@@ -77,13 +77,13 @@ Contact form with reset support:
   >
     <TextAreaInput
       label="Message"
-      value="{message}"
+      value={message}
       required
     />
   </Field>
   <SubmitInput value="Send message" />
   <ResetInput value="Clear form" />
-</form>
+</Form>
 ```
 
 ## Keyboard Interactions

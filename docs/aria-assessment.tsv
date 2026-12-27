@@ -239,7 +239,7 @@ information-callout	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 input	ARIA evidence incomplete	no	no	no	yes	8	2	no	-
 input-group	automated evidence complete	no	no	no	yes	1	8	no	-
 input-with-mask	automated evidence complete	no	no	no	yes	1	8	no	-
-inset-text	ARIA evidence incomplete	no	no	no	yes	8	5	no	-
+inset-text	automated evidence complete	no	no	no	yes	8	8	no	-
 international-patient-summary	automated evidence complete	no	no	no	yes	1	8	no	-
 international-patient-summary-section	automated evidence complete	no	no	no	yes	1	8	no	-
 eire-individual-health-identifier-input	ARIA evidence incomplete	no	no	no	yes	1	2	no	-
@@ -289,7 +289,7 @@ mentions-input	automated evidence complete	no	yes	yes	yes	8	8	no	-
 menu	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar-button	key evidence incomplete	no	yes	yes	yes	1	4	no	-
-menu-group	key evidence incomplete	no	yes	yes	yes	1	7	no	-
+menu-group	key evidence incomplete	no	yes	yes	yes	1	8	no	-
 menu-item	key evidence incomplete	no	yes	yes	yes	1	7	no	-
 meter	ARIA evidence incomplete	no	no	no	yes	8	5	no	-
 mockup-browser	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
@@ -380,7 +380,7 @@ scroll-bar	automated evidence complete	no	yes	yes	yes	8	8	no	-
 scroller	automated evidence complete	no	no	no	yes	1	8	no	-
 scroller-base	automated evidence complete	no	no	no	yes	0	8	yes	-
 scroller-video	automated evidence complete	no	no	no	yes	1	8	no	-
-search-input	key evidence incomplete	no	yes	yes	yes	3	3	no	-
+search-input	key evidence incomplete	no	yes	yes	yes	6	3	no	-
 section-heading	automated evidence complete	no	no	no	no	1	8	no	-
 section-link	key evidence incomplete	no	yes	no	yes	1	2	no	-
 section-list	automated evidence complete	no	no	no	no	8	2	no	-
@@ -412,7 +412,7 @@ split-button	key evidence incomplete	no	yes	yes	yes	5	8	no	-
 split-view	automated evidence complete	no	yes	yes	yes	8	8	no	-
 splitter	automated evidence complete	no	yes	yes	yes	8	8	no	-
 statistic	automated evidence complete	no	no	no	yes	1	8	no	-
-status-light	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+status-light	automated evidence complete	no	no	no	yes	1	8	no	-
 status-tag	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 step-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 step-list-item	ARIA evidence incomplete	no	no	no	yes	1	7	no	-

@@ -22,14 +22,14 @@ AotearoaNationalHealthIndexInput is a headless input for entering New Zealand's 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Health Index (NHI) Number"
   required
 >
   <AotearoaNationalHealthIndexInput
     label="National Health Index (NHI) Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

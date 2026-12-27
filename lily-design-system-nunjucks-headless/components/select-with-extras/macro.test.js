@@ -33,3 +33,14 @@ describe("select-with-extras", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+// `form` associates the field with a <form> elsewhere on the page; on the wrapper it did nothing (tasks.md P96-T76).
+it("puts form on the <select>", () => {
+    const { document } = render("select-with-extras", {
+        name: "country",
+        label: "Country",
+        form: "outer",
+    });
+    expect(document.querySelector("select").getAttribute("form")).toBe("outer");
+    expect(document.querySelector(".select-with-extras").hasAttribute("form")).toBe(false);
+});

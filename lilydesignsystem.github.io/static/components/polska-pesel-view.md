@@ -19,10 +19,10 @@ PolskaPeselView is a headless read-only display of Poland's PESEL, Poland's nati
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="PESEL">
-    <PolskaPeselView value="{value}" />
+    <PolskaPeselView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

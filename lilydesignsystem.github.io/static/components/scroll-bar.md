@@ -35,7 +35,7 @@ This component renders the structural markup and ARIA attributes for a custom sc
 
 Vertical scrollbar inside a chat message area:
 
-```html
+```svelte
 <ScrollArea
   label="Chat messages"
   style="max-height: 400px; overflow: auto;"
@@ -50,7 +50,7 @@ Vertical scrollbar inside a chat message area:
     orientation="vertical"
     label="Chat scroll"
     controls="chat-messages"
-    bind:value="{chatPosition}"
+    bind:value={chatPosition}
   >
     <div class="scroll-thumb"></div>
   </ScrollBar>

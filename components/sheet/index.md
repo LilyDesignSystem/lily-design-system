@@ -29,10 +29,10 @@ Use Sheet when you need a temporary panel that slides in from the top, right, bo
 
 Settings panel sliding in from the right:
 
-```html
+```svelte
 <Sheet
   label="Settings"
-  open="{settingsOpen}"
+  open={settingsOpen}
   side="right"
 >
   <h2>Preferences</h2>
@@ -40,21 +40,16 @@ Settings panel sliding in from the right:
     <label><input type="checkbox" /> Enable notifications</label>
     <label><input type="checkbox" /> Dark mode</label>
   </form>
-  <button
-    onclick="{()"
-    =""
-  >
-    (settingsOpen = false)}>Close
-  </button>
+  <button onclick={() => (settingsOpen = false)}>Close</button>
 </Sheet>
 ```
 
 Mobile action sheet sliding up from the bottom:
 
-```html
+```svelte
 <Sheet
   label="Share options"
-  open="{shareOpen}"
+  open={shareOpen}
   side="bottom"
 >
   <ul>

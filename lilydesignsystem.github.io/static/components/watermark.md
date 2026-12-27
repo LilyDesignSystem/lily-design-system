@@ -30,20 +30,20 @@ identifiers that span a page or region.
 
 ## Usage
 
-```html
+```svelte
 <Watermark
   text="DRAFT"
-  rotate="{-22}"
+  rotate={-22}
   gap="120px"
 >
   <article>...</article>
 </Watermark>
 ```
 
-```html
+```svelte
 <Watermark
   imageUrl="/brand.svg"
-  rotate="{0}"
+  rotate={0}
   gap="200px"
 >
   <main>...</main>

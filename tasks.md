@@ -4171,7 +4171,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       4 Playwright tests in three engines (Enter while busy, the prefix in the accessible description, midnight, a
       Today button); seven bite checks each fail a test. The other five editors pass the new custom-field arguments;
       their features follow in P85-T4.
-- [ ] P85-T4 Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
+- [x] P85-T4 (done 2026-12-27: the features arrived with P86-T6 on 2026-12-18; added the missing tests for an `ownLabel`
+      field and the error prefix span, and broke each of the nine P85-T3 behaviours in each of the five ports to see a test
+      fail) Port P85-T3 to the React, Vue, Solid, Angular and Web Components record editors, then continue P84-T2.
 - [x] P85-T5 Live regions [11, 16, 20] (2026-12-15, all ten catalogs): `Badge` `live` prop (`role="status"` only when
       live; breaking, approved: a static badge has no role, or `role="img"` with a `label`); no whitespace in an empty
       `Alert` (only Svelte's had a space; `Notification` and `Toast` were already empty); `live={null}` keeps the role and
@@ -4189,7 +4191,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       the five typed catalogs and Blazor; Expander's `aria-controls` only while the region is mounted, focus back to the
       button when the region closes around it, and `focusOnOpen` (Blazor through `Expander.razor.js`).
       Roadmaps follow-up 2026-12-16 (Svelte): Expander `trigger` (the button's content) and `actions` (controls beside
-      the button, `.expander-actions`); a labelled fieldset in the region is tested.
+      the button, `.expander-actions`); a labelled fieldset in the region is tested. The other catalogs: P96-T75, done.
 - [x] P85-T8 Menu opening focus policy and DropdownMenu trigger snippet with positioning hooks [26, 32]. All catalogs.
       Done 2026-12-15 in all ten: Enter, Space and ArrowDown open on the checked item or the first, ArrowUp on the last,
       a pointer opening focuses the menu (`tabindex="-1"`); a `trigger` snippet, slot or fragment; the
@@ -4214,6 +4216,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `inputAttributes` done in Vue, Solid, Angular, Web Components and Blazor the same day (`pasteTags` in
       `shared/tag-entry.ts`). Still open in HTML, Nunjucks and Alpine.js: `unitSize`, the copy button's options and `parse`; in Blazor and Web
       Components a Splitter value changed from outside does not move `--splitter-position`.
+      The copy button's `fallback` done in HTML, Nunjucks and Alpine.js 2026-12-27 (`data-clipboard-fallback`), so there `unitSize`
+      and `parse` remain. Fixed in Blazor 2026-12-27 (rendered from C#, with the value kept in range); Web Components already moves when the
+      `value` attribute changes.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.
@@ -4243,13 +4248,15 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [x] P85-T14 Accept part of a saved draft [39] (2026-12-15): `draft.accept(values)` moves the baseline and opening value
       of the given fields and clears their errors; a retry after one addition saved and one removal failed sends only
       the removal. Three shared tests, passing in all six packages; three bite checks each fail a test.
-- [ ] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
+- [x] P85-T15 Focusable disabled Button [40]: `disabledFocusable` in all catalogs; keyboard users reach it and hear its
       description; click, Enter, Space and implicit form submission do nothing.
       Svelte done 2026-12-16: `aria-disabled="true"`, no native `disabled`, the click cancelled (so a submit or reset
       never runs); Button.test.ts and browser-tests/button-disabled-focusable.browser.ts (implicit submission in four
       browser projects), both bite-checked. The other catalogs follow.
       Checked 2026-12-19: React, Vue, Solid, Angular, Web Components, Blazor and Nunjucks have it. Left: HTML and Alpine.js.
-- [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
+      Done 2026-12-27: HTML (`data-disabled-focusable` and the snippet's script) and Alpine.js (`x-lily-disabled-focusable`).
+      Nunjucks refused the click with a bubbling listener, so an `onclick` attribute still ran; it refuses in capture now.
+- [x] P85-T16 (done 2026-12-27) Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
       Svelte done 2026-12-17: `initialFocus`, `returnFocus` and `headingLevel` (2026-12-16), and `closeOnBackdrop` on Dialog
       and Drawer: off by default, closes only when the press starts and ends outside the box (a selection dragged out does
@@ -4264,8 +4271,25 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       (`tests/js/drawer-options.test.mjs` and bUnit; not yet run in a real browser).
       HTML, Nunjucks and Alpine.js done 2026-12-19 with attributes (`shared/dialog-attributes.ts`): `data-close-on-backdrop`,
       `data-return-focus`, `data-dismissible`, and the native `autofocus`; a title is the page's own heading. Checked with real
-      presses in Chrome (`dialog-options.test.js` in HTML). Left: Swift and Kotlin.
-- [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
+      presses in Chrome (`dialog-options.test.js` in HTML).
+      Swift and Kotlin, checked 2026-12-27: nothing to add, `dialog`, `alert-dialog` and `drawer` are `native` there
+      (`mobile/components-mobile.tsv`). Blazor run in a real browser the same day (`e2e/dialog-options.spec.ts`, three
+      engines, five breaks of `Drawer.razor.js` each caught), which found P85-T38. The last real-browser run (for Vue,
+      Solid, Angular and Web Components) was left then.
+      The last real-browser run, 2026-12-27 (one-off harness; Chromium, Firefox, WebKit; 56 checks each): Solid, Angular,
+      Web Components and Svelte pass; Vue ignored `returnFocus` in all three, fixed (the focus question is now asked before
+      the dialog is closed).
+- [ ] P85-T38 Focus after a Safari click (found 2026-12-27 by P85-T16's Blazor browser test). Safari does not focus a button
+      it is clicked on, so a dialog opened that way notes `<body>` as its opener and focus is lost on closing. Svelte and
+      React recover the opener from the click still being dispatched (no listener).
+      Vue, Solid, Angular and Web Components done 2026-12-27 (`shared/dialog-opener.ts`). WebKit runs, with and without
+      the change: Vue in `e2e/dialog-opener.spec.ts` (Nuxt examples), Solid and Web Components in a one-off harness
+      (their examples apps build from the published packages or do not exist), Angular with its examples app switched to
+      zone.js for the run. **A zoneless Angular app is not fixed**: it renders after the click is over, so it must pass
+      `returnFocus`. Left, for a maintainer decision: zoneless Angular and Blazor, which would each need a document
+      listener while dialogs are closed, which [spec/headless](spec/headless/index.md) forbids. Blazor's click test is
+      skipped in WebKit.
+- [x] P85-T17 (done 2026-12-27) Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole
       and reachable without anchor positioning (`browser-tests/popup-placement-edge.browser.ts`); `.menu-group-heading`
@@ -4275,6 +4299,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Vue, Solid, Angular and Web Components done 2026-12-19: `menuLabel`, `initialFocus`, `triggerAttributes`, `popupAttributes`
       and the popover's source on ArrowDown (`dropdown-menu-options` tests, jsdom only; `shared/part-attributes.ts`). Blazor
       the same; HTML, Nunjucks and Alpine.js `data-initial-focus="first"`, the rest being the consumer's own markup there.
+      Real-browser runs 2026-12-27 (one-off harness; Chromium, Firefox, WebKit): `DropdownMenu` passes 56 checks in Svelte,
+      Vue, Solid, Angular and Web Components. `ContextMenu` did not in any catalog: after a right-click in Firefox and
+      WebKit focus was lost on closing, and Vue, Solid, Angular, Web Components, Alpine and Blazor did not focus a menu with
+      every item disabled. Fixed (`shared/context-menu-release.ts` and the components); Chromium and Firefox then pass 33
+      checks in Svelte, React, Vue, Solid, Angular and Web Components. Safari itself blurs the clicked element on the right
+      button's press, before the menu exists, so there focus is not restored after a mouse opening.
 - [x] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).
@@ -4369,14 +4399,17 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       tolerance, bite-checked); the migration guide says so. Done 2026-12-16: button density variables (942e3f4fe2,
       `bin/check-theme` rule 27); an inverse header through three `--lily-header-*` variables and a neutral phase banner
       (72f847aaf1), with every link state in the header (f003117565); browser tests for each. Published in themes 0.13.0.
-- [ ] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
+- [x] P85-T26 Recipes and hooks [58, 62, 63, 64]: Lily beside Tailwind (layer order, token mapping, `@source`); InsetText
       without its note role; AlertDialog `alert-dialog-title`, `-description` and `-content` classes (with P85-T10).
       Svelte AlertDialog classes done 2026-12-16 (AlertDialog.test.ts). Tailwind recipe done 2026-12-16:
       docs/patterns/tailwind, checked with Tailwind v4.3.5 in three browsers (without `layer(lily)` the theme beat
       `rounded-none`). InsetText done in Svelte 2026-12-16: `role={undefined}` removes the note role, tested. The other
       catalogs remain.
       React AlertDialog classes done 2026-12-18.
-- [ ] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
+      Done 2026-12-27: InsetText's role can be replaced or removed in every catalog (Angular had it fixed, Web Components
+      overwrote yours, Nunjucks wrote it twice). Vue, Solid, Angular, Web Components and Blazor render the AlertDialog
+      classes; in HTML, Nunjucks and Alpine.js the dialog's contents are the consumer's markup.
+- [x] P85-T31 Shared text length [Roadmaps tracker, "share the saved length calculation"]: `measureText` and
       `textLength`, one count for a field's validator and its CharacterCounter (graphemes by default; `codepoint`, or
       `utf16` to match a native maxlength; a bad limit throws). Svelte done 2026-12-16: shared/text-length.ts (tests with
       emoji, a flag, a combining mark and trailing spaces), exported from the barrel and
@@ -4385,7 +4418,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Done 2026-12-19 in HTML, Nunjucks, Alpine.js (a `text-length` copy in each, `threshold`, `unit` and words from the app;
       their default stays `utf16`, as they follow a field with a native maxlength) and Blazor (`TextLength.cs`). Found on the
       way: the Nunjucks packages' `exports` used `"./components/"`, which Node dropped in 17, so no documented script import
-      worked; fixed, with `test/package-exports.test.js`. Still to do: Swift and Kotlin.
+      worked; fixed, with `test/package-exports.test.js`. Swift and Kotlin done 2026-12-27
+      (`LilyCore`, `lily-core`; `shared/vectors/text-length.json`, each port bite-checked). Neither has a CharacterCounter.
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
@@ -4916,8 +4950,13 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       put a `ProgressSpinner`, a status region, inside a status region; the `progress` docs named a role `Progress` that does not
       exist (the code is right); and three Svelte and Angular comments said the role is not rendered when it is.
       `bin/check-documented-roles` (in `bin/test`) fails on the first two. Tests: `Loading.test.ts`, Svelte only.
-- [ ] **P92-T3b The `progress-spinner` demo breaks the rule.** `component-demos.ts` shows a bare `⟳` with an `aria-label` and no words.
-      Hide the glyph (`aria-hidden`) and add the words as text, in every example app, with their ARIA baselines.
+- [x] **P92-T3b The `progress-spinner` demo breaks the rule.** Done 2026-12-27: every example app's demo says "Loading your
+      appointments" in text, without the `⟳`, and the Nunjucks macro can take words (it could only render an empty region). The
+      ARIA baseline records attribute names only, so it is unchanged.
+- [x] **P92-T3c The themes turned the words.** Done 2026-12-27, found by P92-T3b: all 74 themes drew the ring on the
+      `loading` and `progress-spinner` box, so words inside were squeezed into 1.5rem and rotated. The ring is now `::before`
+      beside them, replaced by an adopter's `aria-hidden` shape. `browser-tests/loading-words-themed.browser.ts` checks every
+      theme (592 of its 1,184 cases failed before).
 - [x] **P92-T4 A toolbar that hides never hides from the keyboard.** Done 2026-12-26: the rule in `tool-bar`'s docs and
       docs/accessibility-recipes, the recipe `recipes/tool-bar/hides-on-scroll.html`, and `/hiding-tool-bar.html` in the HTML examples
       app with `e2e/hiding-tool-bar.spec.ts` (three browsers). From Compose's floating toolbar, which stays expanded under TalkBack's
@@ -4928,9 +4967,13 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       pressed button shown by colour alone, under 3:1 in 15 of 74: all 74 now draw the bar a joined set has
       (`pressed-button-themed.browser.ts`, three browsers). The `segment-group` and `split-button` pages no longer tell the reader
       to write the keyboard and closing behaviour the components have.
-- [ ] **P92-T5b Garbled usage examples.** The Prettier reformat of 2026-10-28 (`5668261515`) broke the examples with `{...}`
-      attributes in 33 components' `index.md` (`checked="{mode" ="" ="" ="grid" }`), and so the site's pages. Restore them from
-      before that commit, in a fence Prettier leaves alone or formats correctly, with a check that fails on a garbled one.
+- [x] **P92-T5b Garbled usage examples.** Done 2026-12-26. The Prettier reformat of 2026-10-28 (`5668261515`) read Svelte in
+      `html` fences as broken HTML: about 540 examples in 386 components' `index.md` had quoted or split expressions
+      (`checked="{mode" ="" ="" ="grid" }`), and `<Dialog>` had become `<dialog>`. Each is restored from before that commit, with
+      later edits merged in, and marked `svelte`, which Prettier formats correctly. The example apps had shown them: the Angular app
+      on 344 component pages, Vue on 223, Solid on 221 and React on 202; an app now shows its own markup instead. The five
+      `RangeFieldset` package docs that held Svelte have their framework's syntax. `bin/check-doc-examples` (in `bin/test`) fails
+      on an `html` fence that is not HTML.
 
 Declined, with the reasons in the lessons page: an M3E reference theme, shape assets and morphing, press-to-widen as
 behaviour, hide-on-scroll as a component feature.
@@ -5025,9 +5068,13 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [ ] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
       Accessibility Directive, Section 508, the Accessible Canada Act, Australia's DDA, Legge Stanca, Ley 26.653) to WCAG 2.2,
       with what stays the adopter's (a statement, a feedback route).
-- [ ] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
-- [ ] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
+- [x] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
+      Done: `recipes/article-layout/accessibility-statement.html`, the headings of the annex to Commission Implementing
+      Decision (EU) 2018/1523, with a note on where else to look.
+- [x] P95-T6 An "about the data" recipe under the chart pattern: source, last updated in `<time>`, a methods link and
       suppression notes, after Canada's Guidelines for health data and dashboards.
+      Done: `recipes/bar-chart/about-the-data.html` (source, period, last updated, methods link and a suppression note; a
+      suppressed value is a word in the table, with no bar).
 - [ ] P95-T7 Record each theme's transferred size with a budget, in the style of `bin/check-package-sizes`.
 - [ ] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
       needs for 4.5:1, never colour-only meaning.
@@ -5036,8 +5083,10 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [x] (checked 2026-12-18: all nine catalogs set `lang` only when the text is the language's own name, never on a consumer's label;
       nothing to fix) P95-T10 Check that `locale-picker` shows each language's endonym with `lang` on its option in all catalogs (WCAG
       3.1.2); fix where it does not.
-- [ ] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
+- [x] P95-T11 Publication card and download card recipes on `card` (file type, size and language in text, the whole-card
       link pattern).
+      Done 2026-12-27: `recipes/card/download-card.html` and `recipes/card/publication-card.html`; in Chromium, Firefox and
+      WebKit at 320px the card's text follows its link and the other format keeps its own target. No example page.
 - [x] (done 2026-12-18 as `browser-tests/rtl-mirror-themed.browser.ts`; it found the select arrow, joined fields, care card, timeline,
       slider and NHS Wales details and inset text drawn on fixed sides in the 74 themes, fixed, and kept by `bin/check-theme` rule 34)
       P95-T12 One Arabic `dir="rtl"` page in the responsive sweep, loaded in every theme.
@@ -5148,10 +5197,13 @@ only when two applications write the same code.
       `#f5bb6b`), and many DHCW token descriptions cite old Sass key names; rewrite them from `themes/dhcw-role-mapping.tsv`.
       Progress 2026-12-18: the colour, and the five descriptions whose value is one the mapping names. Left: the longer ones, and
       three values DHCW has since changed (focus text, warning heading and warning background), which are a decision on looks.
-- [ ] P96-T30 Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
+- [x] P96-T30 (done under P96-T39; checked 2026-12-27) Port Combobox's `describedBy` and `invalid` (P96-T17) to React, Vue, Angular, Solid, Web Components,
       HTML, Nunjucks, Alpine, Blazor, Swift and Kotlin; add the two new specs to the Firefox and WebKit runs; make
       `CheckListItem`'s checkbox bindable so the searchable checklist can use it (done in Svelte and React); an HTML recipe for the
       people picker.
+      Fixed 2026-12-27: in Vue, a caller's `aria-describedby`, `aria-invalid`, `aria-errormessage` and name stayed on the wrapper of eleven composite controls (Combobox, Autosuggest, Editable and eight more), as did React's Editable; they now go to the focusable control through `shared/composite-aria.ts`, as in Svelte and React. Solid followed the same day. Blazor followed (`CompositeAria.cs`). Angular followed (`aria-describedby`, `aria-invalid` and `aria-errormessage` inputs). Web Components done the same day: the host's `aria-describedby`, `aria-invalid` and `aria-errormessage` are put on the control inside the eleven composites and `lily-wheel-picker` (`describeControl` in `lib/dom-utils.ts`). Then the single controls: what a host is given after first showing is followed
+      (`passThroughAttributes`), and `lily-date-field`, `lily-signature-pad` and `lily-alert-dialog` keep the host's ids beside
+      their own.
 - [ ] P96-T32 Follow-ups to P96-T8 and T9: framework-native `alert-dismiss` (and `alert-icon`) slots in React, Vue, Angular,
       Solid, Web Components, Blazor, Nunjucks and Alpine; a themed page and e2e test for alerts and checkbox sizes in each
       examples app; confirm `data-density="comfortable"` (40px choices), added on 2026-12-17, as a public value.
@@ -5197,7 +5249,7 @@ only when two applications write the same code.
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
-- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: Web Components CheckListItem, the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
+- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm; no Web Components CheckListItem, which its spec §2 permanently excludes with the other interactive list items) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
       React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
       Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
       `slide-out-drawer` fallbacks.
@@ -5211,6 +5263,13 @@ only when two applications write the same code.
 - [ ] P96-T46 (every web catalog done 2026-12-17 with `shared/field-control.ts`, HTML and Alpine through `readFieldMarkup`/`linkFieldMarkup`; Blazor's link and form reset need interactive rendering; left: Swift and Kotlin, React Field `describedBy` and `errorPrefix`) Field does not set `aria-describedby` on its input, so examples wire it by hand (user report 2026-12-17).
       Field links its description and error to the control it wraps (and `aria-invalid` with an error), keeping any
       ids the consumer already set; Svelte first, then every catalog; remove the hand wiring from the examples.
+      2026-12-27: React `Field` already has `describedBy` and `errorPrefix`. Fixed in React, Vue, Solid and Blazor: a
+      caller's `aria-describedby` replaced the description and error ids on a fieldset; it is now read after them, and on a
+      plain field goes to the control, as in Svelte. Left: Swift and Kotlin.
+      The same day, the same fault in `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` and `SignaturePad` in
+      those four catalogs: fixed, a test per catalog. Svelte already merged; Angular and Web Components leave the attribute on
+      their host element.
+      Fixed 2026-12-27: in Web Components, `lily-field` around any of the eleven composites linked nothing unless both had the same `input-id`: the generated id went to the composite's host. It goes to the composite's `input-id` now.
 - [x] P96-T47 (done 2026-12-17: `LilyFormControl` for 54 Angular controls, `/angular-forms` example; left: CheckboxGroup, ChatComposer, Dial, Editable, DateRange, QuantityInputDiv, RangeFieldset, the identifier inputs) An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
       `formControlName` and `ngModel` (user report 2026-12-17).
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
@@ -5245,10 +5304,14 @@ only when two applications write the same code.
       `open` takes effect one render late (an Escape straight after opening reaches the element behind) and has no
       `returnFocus`; TagInputDiv has no `inputAttributes`; TextAreaInput has no `autoResize`. Also
       `popups-in-a-modal` fails axe colour contrast with the modal open in the React examples app.
-- [ ] P96-T54 (Svelte done 2026-12-18: the fallback's path to `<body>` crosses shadow roots through their hosts, so the page
+- [x] P96-T54 (done 2026-12-27) (Svelte done 2026-12-18: the fallback's path to `<body>` crosses shadow roots through their hosts, so the page
       around the component and its other shadow content are inert and aria-hidden; modal-focus.test.ts, bite-checked) Shadow
       DOM and the modal fallback: in `modal.ts`, a fallback modal inside a shadow root makes nothing behind it inert (found
       2026-12-17 by the coverage work). Decide and test the behaviour in every catalog's modal stack.
+      2026-12-27: Vue, Solid, Angular, Web Components, HTML, Alpine.js and Blazor done; React already did it. Their seven
+      hand-kept stacks are now `shared/modal-stack.ts` (taken from React's) and `shared/modal-return.ts`. The same source
+      stops a nested modal that opened first being made inert, and keeps a stack per document. Tests failed 4 ways on the
+      old Vue stack.
 - [x] P96-T55 (done 2026-12-17: WarningText in every catalog; `/hidden-text-separators` with an exposed-text e2e in the SvelteKit, Next.js, Nuxt and Angular apps; the 82 Angular identifier views assert their hidden label; France NIR reads "Numéro d'inscription au répertoire" in HTML and Alpine; Solid waits for a solid-headless release after 0.7.0) Follow-ups to P96-T41: WarningText docs and `component-demos.ts` still show "Warning" then a plain space
       before the text (use a no-break space; the demo data is generated, so change its source); the exposed-text browser
       test for React, Vue, Solid, Angular and Web Components (each examples app's e2e with `exposed-text.ts`); assertions on
@@ -5278,18 +5341,28 @@ only when two applications write the same code.
       component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
       `formDisabledCallback`, `formResetCallback`); Blazor `EditForm` with `@bind-Value` and `ValueExpression`
       (`InputBase<T>`); the Angular controls P96-T47 left out.
+      Vue done 2026-12-27: `InputWithMask`, `MentionsInput` and `FloatingPanel` lacked `v-model`, and the first two
+      erased typed text on a re-render; fixed. The other bindable Svelte props all have a Vue `v-model`.
 - [ ] P96-T59 Ask the maintainer (added 2026-12-17 at their request): the eight administration compositions
       (PageHeader, StickyFooter, AppShell, SearchableChecklist, PeoplePicker, RecordComparison, UnsavedChanges, LoadingList)
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so
       the Roadmaps project would have to copy them. Ask whether Roadmaps copies them, or Lily publishes them as a package
       (for example `@lilydesignsystem/svelte-compositions`), and record the decision here before any release that Roadmaps adopts.
-- [ ] P96-T60 Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
+- [x] P96-T60 (done 2026-12-27) Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
       render late (only Dialog was fixed; done 2026-12-18: Drawer, Sheet, SlideOutDrawer and LightboxDialog had it, the others
       never did, `components/modal-open-timing.test.tsx`); React Field follows Svelte (done 2026-12-18, P86-T3); check Vue, Solid and
       Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
       `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
       `popups-in-a-modal` axe test should wait for animations as the React one now does (done 2026-12-18).
+      SearchInput Escape in Vue, Solid, Angular and Web Components: done 2026-12-27 (`shared/search-escape.ts`; checked in
+      a modal dialog in Playwright's three engines with the Web Components element). HTML, Nunjucks, Alpine and Blazor:
+      done 2026-12-27, each with its own small script around the same module.
+      The Combobox race checked 2026-12-27 by typing in three engines: Solid lost the first keystroke (P96-T77, fixed);
+      Vue, Angular and Svelte did not. The late Dialog `open` in Vue, Solid and Angular,
+      checked 2026-12-27 by reading their dialogs: each applies `open` in an effect of the same render, with no timer or frame.
+      Solid done 2026-12-27: seven components took a changed `open`, `expanded`, `checked` or `pressed` prop never, not
+      late (`components/followed-prop.test.tsx`), and `Expander` closed from outside now returns focus.
       Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
       MultiSelect, MultiSelectWithExtras, QuantityInputDiv, DateField, ShowMore, Thinking, ToolCall, ContextualHelp, DropdownMenu,
       SplitButton, ActionGroup); one hook now does it, `followed-prop.ts`, with `components/followed-prop-timing.test.tsx`.
@@ -5326,6 +5399,29 @@ only when two applications write the same code.
       dense staff tools, while AGENTS/responsive.md says no author rule puts text under 1rem (P96-T40, decided later). Either
       record them as the exception, or set them at 1rem and let staff choose `data-density="high"`.
 - [x] P96-T70 (Svelte and all 74 themes done 2026-12-18) A step list's state was shown by colour alone and never said: the themes now draw a tick, an exclamation mark and a bold current step (`browser-tests/step-list-status-themed.browser.ts`), and the Svelte booking wizard puts `aria-current="step"` on the current step and "(completed)" after a finished one (`e2e/book-an-appointment.spec.ts`). The other booking pages, 2026-12-18: React, Vue, HTML, Alpine and Nunjucks now mark the current step and say "(completed)", each with the same test; Angular and Blazor already said each step's state; Solid has no booking page.
+- [x] P96-T75 (done 2026-12-27) `Expander` parity (found in P96-T60): `expander-trigger` and `expander-content` in all eight
+      catalogs that missed them (the HTML template also gained its button and content, which it never had; Nunjucks keeps
+      `expander-button` too), and `trigger`, `actions` and `region` in Vue, Solid, Angular, Web Components and Blazor.
+      HTML, Nunjucks and Alpine are markup the adopter writes.
+- [ ] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
+      `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
+      render each component and compare with the Svelte catalog's classes.
+      First source scan done 2026-12-27 (45 components differed; most HTML and Alpine gaps are optional parts their snippets
+      do not show). Fixed the same day: `InfoState` had no sub-classes in React and Solid; `MenuGroup` showed no heading in
+      Angular and Blazor; Blazor `StatusLight` with no content was empty; `NewsletterSignup`'s email field had no name with
+      `method="post"` in Vue, Solid and Web Components; `government-banner-headline`, `newsletter-signup-input`,
+      `feature-photo` and Web Components `info-state` parts; Angular's patient summary `meta` and `warning`. Left:
+      Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
+      `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
+      Done since: `lily-byline`'s three parts, Angular `VideoPlayer` controls and caption classes, and `.alert-dialog-content`
+      in Nunjucks and HTML. Nunjucks `dropdown-menu` is the popup alone, so it keeps the root class only (the headless rule).
+      Form names compared too (2026-12-27): `SelectWithExtras` and `MultiSelectWithExtras` in Vue, Solid and Web
+      Components put `name` and `form` on the wrapper, not the `<select>`; fixed. The Nunjucks `selectWithExtras`,
+      `multiSelectWithExtras` and `dateField` had no `form`; added.
+- [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
+      handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
+      WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom
+      cannot show it, so each new test flushes from a listener on the wrapper, which is the draw a real key press allows.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

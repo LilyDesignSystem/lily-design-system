@@ -22,14 +22,14 @@ ZhongguoJuminShenfenzhengHaomaInput is a headless input for entering China's 居
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)"
   required
 >
   <ZhongguoJuminShenfenzhengHaomaInput
     label="居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

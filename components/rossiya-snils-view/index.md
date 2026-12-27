@@ -19,12 +19,12 @@ RossiyaSnilsView is a headless read-only display of Russia's СНИЛС (Strakho
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)">
     <RossiyaSnilsView
       label="СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

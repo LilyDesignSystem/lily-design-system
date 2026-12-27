@@ -21,6 +21,32 @@ From the Storybook story, `components/expander.stories.ts`.
 - `label` — REQUIRED. Button text and accessible name for both the button and the content region.
 - `expanded` — presence-based boolean; bindable.
 
+## Trigger, actions and region
+
+```html
+<lily-expander
+  label="Opening date"
+  region="false"
+>
+  <span slot="trigger">Opening date: 1 May</span>
+  <button
+    slot="actions"
+    type="button"
+  >
+    Clear
+  </button>
+  <fieldset>
+    <legend>Opening date</legend>
+    ...
+  </fieldset>
+</lily-expander>
+```
+
+- `trigger`: the button's content in place of the label (a summary, a count, a decorative chevron). Phrasing content only, no controls; its text is the button's name.
+- `actions`: controls beside the button, never inside it, in `.expander-actions`, between the button and the content.
+- `region`: `true` by default. Turn it off when the content names itself, such as a fieldset with a legend, so the name is not announced twice.
+- Here `trigger` and `actions` are children with `slot="trigger"` and `slot="actions"`, read when the element connects.
+
 ## Keyboard
 
 Enter / Space toggle (native `<button>` behaviour).

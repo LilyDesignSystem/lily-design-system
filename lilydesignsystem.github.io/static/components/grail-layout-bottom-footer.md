@@ -28,14 +28,14 @@ GrailLayoutBottomFooter is a headless container for the bottom footer section of
 
 ## Usage
 
-```html
+```svelte
 <GrailLayout>
   <GrailLayoutTopHeader>...</GrailLayoutTopHeader>
   <GrailLayoutLeftAside>...</GrailLayoutLeftAside>
   <GrailLayoutCenterMain>...</GrailLayoutCenterMain>
   <GrailLayoutRightAside>...</GrailLayoutRightAside>
   <GrailLayoutBottomFooter>
-    <footer />
+    <Footer />
   </GrailLayoutBottomFooter>
 </GrailLayout>
 ```

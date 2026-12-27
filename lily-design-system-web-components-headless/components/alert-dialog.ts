@@ -21,15 +21,23 @@ import {
     passThroughAttributes,
     nextId,
     rootClassName,
+    idTokens,
 } from "../lib/dom-utils.js";
 import type { FocusTarget } from "../lib/dialog-options.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 
-const HANDLED = new Set(["open", "title", "description", "heading-level", "dismissible"]);
+const HANDLED = new Set([
+    "open",
+    "title",
+    "description",
+    "heading-level",
+    "dismissible",
+    "aria-describedby",
+]);
 
 export class AlertDialog extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["open", "title", "description", "heading-level"];
+        return ["open", "title", "description", "heading-level", "aria-describedby"];
     }
 
     /** Where focus goes on opening, instead of the first focusable element: an element or a function. Set it before opening. */
@@ -128,7 +136,12 @@ export class AlertDialog extends HTMLElement {
             this.#descriptionEl.textContent = description ?? "";
             this.#descriptionEl.hidden = description === null;
         }
-        if (description !== null) dialog.setAttribute("aria-describedby", this.#descriptionId);
+        // The dialog's own description, then whatever the host adds.
+        const describedBy = [
+            ...(description === null ? [] : [this.#descriptionId]),
+            ...idTokens(this.getAttribute("aria-describedby")),
+        ];
+        if (describedBy.length) dialog.setAttribute("aria-describedby", describedBy.join(" "));
         else dialog.removeAttribute("aria-describedby");
         this.#modal?.sync(this.hasAttribute("open"));
     }

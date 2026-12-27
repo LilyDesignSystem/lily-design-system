@@ -19,12 +19,12 @@ BrasilCartaoNacionalDeSaudeView is a headless read-only display of Brazil's Cart
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Cartão Nacional de Saúde (CNS)">
     <BrasilCartaoNacionalDeSaudeView
       label="Cartão Nacional de Saúde (CNS)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

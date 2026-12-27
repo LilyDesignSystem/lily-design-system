@@ -14,13 +14,21 @@
 //   label — optional when visible text names it. Accessible label for the select, via aria-label.
 //   value — initial value; also a live `value` property that proxies to
 //     the inner <select>.
+//   name, form — the <select>'s submission name and owning form.
 //   required, disabled — presence-based booleans.
 //
 // References:
 //   - components/select-with-extras/index.md (canonical contract)
 //   - HTML <select> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select
 
-import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    moveChildrenInto,
+    DESCRIBED,
+    describeControl,
+} from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 import { defaultValues, followSelect } from "../lib/list-values.js";
 
 export class SelectWithExtras extends HTMLElement {
@@ -28,16 +36,31 @@ export class SelectWithExtras extends HTMLElement {
 
     // A change to label, value (the default choice), required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
-        return ["input-id", "labelled-by", "label", "value", "required", "disabled", "class"];
+        return [
+            "input-id",
+            "labelled-by",
+            "label",
+            "name",
+            "form",
+            "value",
+            "required",
+            "disabled",
+            "class",
+            ...DESCRIBED,
+        ];
     }
 
     attributeChangedCallback(name: string): void {
         const select = this.#select;
         if (!select) return;
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (DESCRIBED.includes(name)) return describeControl(this, select);
         if (!this.classList.contains("select-with-extras"))
             applySelfClassName(this, "select-with-extras");
         followSelect(this, select);
         nameControl(this, select);
+        // Only a change to the host's own name or form: one set on the select itself stays.
+        if (name === "name" || name === "form") setOrRemove(select, name, this.getAttribute(name));
         const value = this.getAttribute("value");
         if (name === "value") defaultValues(select, value === null ? [] : [value]);
     }
@@ -52,6 +75,7 @@ export class SelectWithExtras extends HTMLElement {
 
         const select = document.createElement("select");
         nameControl(this, select);
+        for (const key of ["name", "form"]) setOrRemove(select, key, this.getAttribute(key));
         if (this.hasAttribute("required")) select.required = true;
         if (this.hasAttribute("disabled")) select.disabled = true;
 

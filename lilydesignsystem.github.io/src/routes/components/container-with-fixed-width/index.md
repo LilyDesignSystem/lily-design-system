@@ -27,9 +27,9 @@ maximum width.
 
 Default 1200px wrapper:
 
-```html
+```svelte
 <ContainerWithFixedWidth>
-  <article>...</article>
+  <Article>...</Article>
 </ContainerWithFixedWidth>
 ```
 

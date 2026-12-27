@@ -18,6 +18,10 @@ The component renders its content within a semantic container that screen reader
 
 - `children`: slot (required) -- content to display inside the inset text block.
 - `...restProps`: unknown -- additional attributes spread onto the container `<div>`.
+- The role is `note`. Where the text is only set apart for emphasis, not a note, remove it, so a screen reader does not
+  announce one: `role={undefined}` in Svelte, React and Solid, `role` bound to `undefined` in Vue, `[role]="null"` in Angular,
+  `role="none"` in Web Components, a `null` `role` attribute in Blazor and `role: false` in Nunjucks. Another role
+  replaces it the same way. Without a role, do not give it an `aria-label`: a plain `<div>` cannot be named.
 
 ## Usage
 

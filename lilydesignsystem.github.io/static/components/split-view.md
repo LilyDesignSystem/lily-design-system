@@ -32,14 +32,15 @@ panels.
 
 ## Usage
 
-```html
+```svelte
 <SplitView
   label="Files and editor"
   orientation="horizontal"
   splitPercent={30}
-  primary={<FileBrowser />}
-  secondary={<Editor />}
-/>
+>
+  {#snippet primary()}<FileBrowser />{/snippet}
+  {#snippet secondary()}<Editor />{/snippet}
+</SplitView>
 ```
 
 ## Keyboard Interactions

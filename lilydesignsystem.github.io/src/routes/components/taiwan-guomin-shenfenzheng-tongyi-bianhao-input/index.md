@@ -22,14 +22,14 @@ TaiwanGuominShenfenzhengTongyiBianhaoInput is a headless input for entering Taiw
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Identification Card Number"
   required
 >
   <TaiwanGuominShenfenzhengTongyiBianhaoInput
     label="National Identification Card Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

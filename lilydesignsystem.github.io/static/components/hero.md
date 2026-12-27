@@ -21,11 +21,11 @@ This headless component uses a `<section>` element with an `aria-label` to creat
 
 ## Usage
 
-```html
+```svelte
 <Hero label="Welcome to our platform">
   <h1>Build Something Amazing</h1>
   <p>The fastest way to create beautiful, accessible web applications.</p>
-  <button>Get Started</button>
+  <Button>Get Started</Button>
 </Hero>
 ```
 
@@ -37,12 +37,12 @@ This headless component uses a `<section>` element with an `aria-label` to creat
 </Hero>
 ```
 
-```html
+```svelte
 <Hero label="Lily Design System">
   <h1>Lily Design System</h1>
   <p>Headless, accessible components for healthcare and government services.</p>
-  <button>View components</button>
-  <button>Read the docs</button>
+  <Button>View components</Button>
+  <Button>Read the docs</Button>
 </Hero>
 ```
 

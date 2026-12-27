@@ -23,42 +23,26 @@ This component renders as a div with `role="menuitem"` and `tabindex="-1"`, foll
 
 Context menu items inside a ContextMenu with click handlers:
 
-```html
+```svelte
 <ContextMenu
   label="Text actions"
-  open="{open}"
+  {open}
 >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleCut()}>Cut</ContextMenuItem
-  >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handleCopy()}>Copy</ContextMenuItem
-  >
-  <ContextMenuItem
-    onclick="{()"
-    =""
-  >
-    handlePaste()}>Paste</ContextMenuItem
-  >
+  <ContextMenuItem onclick={() => handleCut()}>Cut</ContextMenuItem>
+  <ContextMenuItem onclick={() => handleCopy()}>Copy</ContextMenuItem>
+  <ContextMenuItem onclick={() => handlePaste()}>Paste</ContextMenuItem>
   <ContextMenuItem aria-disabled="true">Delete</ContextMenuItem>
 </ContextMenu>
 ```
 
 Context menu item with keyboard shortcut hint:
 
-```html
+```svelte
 <ContextMenuItem
   aria-keyshortcuts="Control+C"
-  onclick="{()"
-  =""
+  onclick={() => handleCopy()}
 >
-  handleCopy()}> Copy
+  Copy
 </ContextMenuItem>
 ```
 

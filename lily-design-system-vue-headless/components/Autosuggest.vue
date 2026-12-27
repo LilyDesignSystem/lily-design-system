@@ -46,9 +46,13 @@
 //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { computed, ref, useId, useAttrs, watch } from "vue";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { autosuggestKey, suggestionIndex } from "./autosuggest-keys";
 import { warnMissingName } from "./dev-warning";
+
+// The caller's aria-* attributes belong to the control that takes focus, not to the wrapper (shared/composite-aria.ts).
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -138,11 +142,22 @@ function onblur() {
     wanted.value = false;
     activeValue.value = undefined;
 }
+
+const attrs = useAttrs() as Parameters<typeof compositeAria>[0];
+const aria = () =>
+    compositeAria(attrs, {
+        label: props.label,
+        inputId: props.inputId,
+        labelledBy: props.labelledBy,
+    });
 </script>
 
 <template>
     <!-- Autosuggest.vue -->
-    <div class="autosuggest">
+    <div
+        class="autosuggest"
+        v-bind="{ ...$attrs, ...aria().wrapper }"
+    >
         <input
             ref="field"
             class="autosuggest-input"
@@ -150,8 +165,7 @@ function onblur() {
             role="combobox"
             autocomplete="off"
             :id="inputId"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().control"
             aria-autocomplete="list"
             :aria-expanded="open"
             :aria-controls="listId"
@@ -168,8 +182,7 @@ function onblur() {
             :id="listId"
             class="autosuggest-list"
             role="listbox"
-            :aria-labelledby="labelledBy"
-            :aria-label="label || undefined"
+            v-bind="aria().name"
             :hidden="!open"
             @mousedown.prevent
         >

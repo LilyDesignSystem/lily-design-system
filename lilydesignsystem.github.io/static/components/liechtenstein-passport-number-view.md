@@ -19,10 +19,10 @@ LiechtensteinPassportNumberView is a headless read-only display of Liechtenstein
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Liechtenstein Passport Number">
-    <LiechtensteinPassportNumberView value="{value}" />
+    <LiechtensteinPassportNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

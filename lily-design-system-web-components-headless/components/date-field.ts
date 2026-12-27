@@ -24,7 +24,7 @@
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
 import { afterFieldReset } from "../lib/after-form-reset.js";
-import { nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { nextId, passThroughAttributes, rootClassName, idTokens } from "../lib/dom-utils.js";
 
 import { dateParts, dateSequence, join, split, type Part, type Parts } from "../lib/date-parts.js";
 
@@ -44,6 +44,7 @@ const HANDLED = new Set([
     "required",
     "disabled",
     "id",
+    "aria-describedby",
 ]);
 
 export class DateField extends HTMLElement {
@@ -227,6 +228,8 @@ export class DateField extends HTMLElement {
             this.#errorEl.remove();
             this.#errorEl = null;
         }
+        // The host's own description is read after the field's words.
+        describedBy.push(...idTokens(this.getAttribute("aria-describedby")));
         if (describedBy.length) fieldset.setAttribute("aria-describedby", describedBy.join(" "));
         else fieldset.removeAttribute("aria-describedby");
         for (const part of sequence) {

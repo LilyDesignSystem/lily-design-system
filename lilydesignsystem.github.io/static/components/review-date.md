@@ -23,37 +23,33 @@ The component is commonly used in dashboards, compliance tracking, audit logs, a
 
 ## Usage
 
-```html
+```svelte
 <!-- Display last reviewed and next review dates at the bottom of a content page -->
 <p>
   Page last reviewed:
   <ReviewDate
     label="Last reviewed"
-    datetime="2025-03-15"
-    >15 March 2025</ReviewDate
+    datetime="2025-03-15">15 March 2025</ReviewDate
   >
 </p>
 <p>
   Next review due:
   <ReviewDate
     label="Next review due"
-    datetime="2028-03-15"
-    >15 March 2028</ReviewDate
+    datetime="2028-03-15">15 March 2028</ReviewDate
   >
 </p>
 
 <!-- Single review date in a compliance dashboard -->
 <ReviewDate
   label="Last audit"
-  datetime="2025-01-08"
-  >8 January 2025</ReviewDate
+  datetime="2025-01-08">8 January 2025</ReviewDate
 >
 
 <!-- Dynamic date with locale-formatted display text -->
 <ReviewDate
   label="Next review"
-  datetime="{isoDate}"
-  >{formattedDate}</ReviewDate
+  datetime={isoDate}>{formattedDate}</ReviewDate
 >
 ```
 

@@ -6,6 +6,7 @@ A wrapper `<div>` with optional before/after content around a native `<select mu
 
 - `class` — string, optional. CSS class name (wrapper).
 - `label` — string, required. aria-label on the `<select>`.
+- `name`, `form` — strings, optional. The inner `<select>`'s submission name and owning form.
 - `value` — string[], default []. Selected values; onChange receives the array.
 - `size` — number, optional. Visible rows.
 - `required, disabled` — standard form props (on the select).

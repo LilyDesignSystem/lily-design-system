@@ -22,14 +22,14 @@ HongKongIdentityCardInput is a headless input for entering Hong Kong's Identity 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Hong Kong Identity Card Number"
   required
 >
   <HongKongIdentityCardInput
     label="Hong Kong Identity Card Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

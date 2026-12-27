@@ -47,11 +47,17 @@
 import { afterFieldReset } from "../lib/after-form-reset.js";
 import { autosuggestKey } from "../lib/autosuggest-keys.js";
 import { optionValue } from "../lib/option-highlight.js";
-import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    nextId,
+    describeControl,
+    DESCRIBED,
+} from "../lib/dom-utils.js";
 
 export class Autosuggest extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["input-id", "labelled-by", "label", "placeholder", "name"];
+        return ["input-id", "labelled-by", "label", "placeholder", "name", ...DESCRIBED];
     }
 
     #built = false;
@@ -119,8 +125,10 @@ export class Autosuggest extends HTMLElement {
         this.#close();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    attributeChangedCallback(name: string): void {
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (!DESCRIBED.includes(name)) this.#sync();
+        else if (this.#input) describeControl(this, this.#input);
     }
 
     #sync(): void {

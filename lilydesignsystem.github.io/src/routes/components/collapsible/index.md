@@ -31,26 +31,26 @@ Basic collapsible section:
 
 Programmatically controlled collapsible for advanced settings:
 
-```html
+```svelte
 <Collapsible
   summary="Advanced settings"
-  open="{showAdvanced}"
+  open={showAdvanced}
 >
   <label for="timeout">Timeout (seconds)</label>
   <NumberInput
     label="Timeout"
     id="timeout"
-    value="{timeout}"
-    min="{1}"
-    max="{300}"
+    value={timeout}
+    min={1}
+    max={300}
   />
   <label for="retries">Max retries</label>
   <NumberInput
     label="Max retries"
     id="retries"
-    value="{retries}"
-    min="{0}"
-    max="{10}"
+    value={retries}
+    min={0}
+    max={10}
   />
 </Collapsible>
 ```

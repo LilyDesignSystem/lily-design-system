@@ -35,14 +35,14 @@ This component is useful for event logging, timestamping, incident reporting, an
 
 Clinical observation timestamp with "Now" button:
 
-```html
+```svelte
 <DateTimeNowInput
   label="Observation recorded"
   dateLabel="Date"
   timeLabel="Time"
   nowLabel="Record now"
-  dateValue="{obsDate}"
-  timeValue="{obsTime}"
+  dateValue={obsDate}
+  timeValue={obsTime}
   required
 />
 ```
@@ -50,28 +50,28 @@ Clinical observation timestamp with "Now" button:
 Incident reporting in Spanish, with the three names from the `es-001` pack (`dateTimeNowInputLabels(es)` gives
 `dateLabel="Fecha"`, `timeLabel="Hora"` and `nowLabel="Ahora"`):
 
-```html
+```svelte
 <DateTimeNowInput
   label="Hora del incidente"
   dateLabel="Fecha"
   timeLabel="Hora"
   nowLabel="Ahora"
-  dateValue="{incidentDate}"
-  timeValue="{incidentTime}"
+  dateValue={incidentDate}
+  timeValue={incidentTime}
 />
 ```
 
 Locked timestamp that has already been recorded:
 
-```html
+```svelte
 <DateTimeNowInput
   label="Administered at"
   dateLabel="Date"
   timeLabel="Time"
   nowLabel="Now"
-  dateValue="{adminDate}"
-  timeValue="{adminTime}"
-  disabled="{true}"
+  dateValue={adminDate}
+  timeValue={adminTime}
+  disabled={true}
 />
 ```
 

@@ -38,6 +38,9 @@ const uid = useId();
 const titleId = `coachmark-title-${uid}`;
 const descId = `coachmark-desc-${uid}`;
 
+// The caller's attributes are placed by hand, so their aria-describedby is added to the component's, not put in its place.
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(
     defineProps<{
         /** Whether the coachmark is visible. */
@@ -69,9 +72,14 @@ usePopoverState(panelEl, toRef(props, "open"));
         role="dialog"
         aria-modal="false"
         :aria-labelledby="titleId"
-        :aria-describedby="description ? descId : undefined"
         ref="panelEl"
         popover="manual"
+        v-bind="$attrs"
+        :aria-describedby="
+            [description ? descId : undefined, $attrs['aria-describedby']]
+                .filter(Boolean)
+                .join(' ') || undefined
+        "
     >
         <h2
             class="coachmark-title"

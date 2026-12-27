@@ -23,9 +23,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic tablet portrait mockup:
 
-```html
+```svelte
 <MockupTabletPortrait label="Reading app in portrait mode">
-  <image
+  <Image
     src="reader-portrait.png"
     alt="Reading app screenshot in portrait"
   />
@@ -34,10 +34,10 @@ Basic tablet portrait mockup:
 
 Tablet portrait mockup for an e-commerce product page:
 
-```html
+```svelte
 <MockupTabletPortrait label="Online store product page on tablet">
   <div class="product-page">
-    <image
+    <Image
       src="product-photo.jpg"
       alt="Running shoes product photo"
     />
@@ -50,16 +50,16 @@ Tablet portrait mockup for an e-commerce product page:
 
 Tablet portrait mockup in a responsive design showcase:
 
-```html
+```svelte
 <div class="responsive-showcase">
   <MockupPhonePortrait label="Mobile view of the news feed">
-    <image
+    <Image
       src="news-phone.png"
       alt="News feed on phone"
     />
   </MockupPhonePortrait>
   <MockupTabletPortrait label="Tablet portrait view of the news feed">
-    <image
+    <Image
       src="news-tablet.png"
       alt="News feed on tablet in portrait"
     />

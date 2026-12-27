@@ -19,10 +19,10 @@ LietuvaAsmensKodasView is a headless read-only display of Lithuania's Asmens kod
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Code">
-    <LietuvaAsmensKodasView value="{value}" />
+    <LietuvaAsmensKodasView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

@@ -19,12 +19,12 @@ MexicoClaveUnicaDeRegistroDePoblacionView is a headless read-only display of Mex
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Clave Única de Registro de Población (CURP)">
     <MexicoClaveUnicaDeRegistroDePoblacionView
       label="Clave Única de Registro de Población (CURP)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

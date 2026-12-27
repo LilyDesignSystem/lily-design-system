@@ -2,6 +2,7 @@
 // starts an edit, confirms it with Enter or cancels it with Escape.
 
 import React, { useId, useLayoutEffect, useRef } from "react";
+import { compositeAria } from "./composite-aria";
 import { useFormReset } from "./form-reset";
 import { useFollowedProp } from "./followed-prop";
 import { warnMissingName } from "./dev-warning";
@@ -81,6 +82,11 @@ export default function Editable({
         focusNext.current = null;
     }, [editing]);
 
+    const aria = compositeAria(restProps, { label, inputId, labelledBy });
+    // The button's name starts with its own value, so a label is added to it, not put in its place.
+    const fieldLabel = aria.name["aria-label"];
+    const fieldLabelledBy = aria.name["aria-labelledby"];
+
     function startEditing(event: React.MouseEvent<HTMLButtonElement>) {
         if (event.defaultPrevented || disabled || event.currentTarget.matches(":disabled")) return;
         focusNext.current = "input";
@@ -121,6 +127,7 @@ export default function Editable({
         <div
             className={`editable ${className}`}
             {...restProps}
+            {...aria.wrapper}
         >
             {editing ? (
                 <input
@@ -128,8 +135,7 @@ export default function Editable({
                     className="editable-input"
                     type="text"
                     id={inputId}
-                    aria-labelledby={labelledBy}
-                    aria-label={label || undefined}
+                    {...aria.control}
                     value={draft}
                     disabled={disabled}
                     onChange={(e) => setDraft(e.target.value)}
@@ -140,10 +146,15 @@ export default function Editable({
                     ref={buttonRef}
                     className="editable-button"
                     type="button"
-                    id={currentValue || labelledBy ? buttonId : (inputId ?? buttonId)}
-                    aria-labelledby={labelledBy ? `${buttonId} ${labelledBy}` : undefined}
+                    id={currentValue || fieldLabelledBy ? buttonId : (inputId ?? buttonId)}
+                    aria-labelledby={fieldLabelledBy ? `${buttonId} ${fieldLabelledBy}` : undefined}
+                    aria-describedby={aria.control["aria-describedby"]}
                     aria-label={
-                        label ? (currentValue ? `${currentValue}, ${label}` : label) : undefined
+                        fieldLabel
+                            ? currentValue
+                                ? `${currentValue}, ${fieldLabel}`
+                                : fieldLabel
+                            : undefined
                     }
                     disabled={disabled}
                     onClick={startEditing}

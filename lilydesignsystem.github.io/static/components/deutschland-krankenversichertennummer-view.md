@@ -19,10 +19,10 @@ DeutschlandKrankenversichertennummerView is a headless read-only display of Germ
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Health Insurance Number">
-    <DeutschlandKrankenversichertennummerView value="{value}" />
+    <DeutschlandKrankenversichertennummerView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

@@ -22,14 +22,14 @@ MisrAlRaqmAlQawmiInput is a headless input for entering Egypt's الرقم ال�
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="الرقم القومي (Al-Raqm Al-Qawmi)"
   required
 >
   <MisrAlRaqmAlQawmiInput
     label="الرقم القومي (Al-Raqm Al-Qawmi)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

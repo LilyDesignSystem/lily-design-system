@@ -19,12 +19,12 @@ PakistanComputerizedNationalIdentityCardView is a headless read-only display of 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Computerized National Identity Card Number (CNIC)">
     <PakistanComputerizedNationalIdentityCardView
       label="Computerized National Identity Card Number (CNIC)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

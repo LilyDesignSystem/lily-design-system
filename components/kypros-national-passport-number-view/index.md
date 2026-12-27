@@ -19,10 +19,10 @@ KyprosNationalPassportNumberView is a headless read-only display of Kypros's Nat
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Passport Number">
-    <KyprosNationalPassportNumberView value="{value}" />
+    <KyprosNationalPassportNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

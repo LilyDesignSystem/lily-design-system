@@ -23,36 +23,20 @@ Focus management is delegated to the parent MenuBar, which uses roving tabindex 
 
 Menu bar buttons inside a MenuBar:
 
-```html
+```svelte
 <MenuBar label="Application menu">
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openFileMenu()}>File</MenuBarButton
-  >
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openEditMenu()}>Edit</MenuBarButton
-  >
-  <MenuBarButton
-    onclick="{()"
-    =""
-  >
-    openViewMenu()}>View</MenuBarButton
-  >
+  <MenuBarButton onclick={() => openFileMenu()}>File</MenuBarButton>
+  <MenuBarButton onclick={() => openEditMenu()}>Edit</MenuBarButton>
+  <MenuBarButton onclick={() => openViewMenu()}>View</MenuBarButton>
 </MenuBar>
 ```
 
 Menu bar button with submenu expansion:
 
-```html
+```svelte
 <MenuBarButton
   aria-haspopup="true"
-  aria-expanded="{isFileMenuOpen}"
-  >File</MenuBarButton
+  aria-expanded={isFileMenuOpen}>File</MenuBarButton
 >
 ```
 

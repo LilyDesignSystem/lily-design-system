@@ -79,6 +79,8 @@ export class ContextMenu extends HTMLElement {
             this.#built = true;
             applySelfClassName(this, "context-menu");
             this.setAttribute("role", "menu");
+            // Not a tab stop, but focusable: it takes focus when no item can be used (tasks.md P85-T17).
+            if (!this.hasAttribute("tabindex")) this.tabIndex = -1;
             // popover="auto" with no declarative trigger (a right-click or long-press opens it, tasks.md P18-T11):
             // `open` shows it with showPopover() in the top layer; Escape and light dismiss come from the browser and
             // the toggle event writes `open` back. Positioning at the pointer stays the consumer's CSS.
@@ -114,7 +116,7 @@ export class ContextMenu extends HTMLElement {
         syncPopover(this, open);
         if (open && !this.#wasOpen) {
             this.#stopReleaseWatch = keepOpenThroughOpeningRelease(this);
-            ownItems(this)[0]?.focus();
+            (ownItems(this)[0] ?? this).focus();
         }
         if (!open && this.#wasOpen) this.#stopWatching();
         this.#wasOpen = open;

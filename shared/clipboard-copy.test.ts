@@ -149,6 +149,52 @@ describe("standalone clipboard button", () => {
         dispose();
     });
 
+    test("selects the fallback element's text only when the copy fails", async () => {
+        const code = document.body.appendChild(document.createElement("code"));
+        code.textContent = "sample";
+        const button = document.body.appendChild(document.createElement("button"));
+        button.dataset.clipboardTarget = "code";
+        button.dataset.clipboardFallback = "code";
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.defineProperty(window.navigator, "clipboard", {
+            configurable: true,
+            value: { writeText },
+        });
+        const failure = vi.fn();
+        button.addEventListener("lily-error", failure);
+        const dispose = attachClipboardButton(button);
+        window.getSelection()!.removeAllRanges();
+        button.click();
+        await Promise.resolve();
+        expect(window.getSelection()!.toString()).toBe("");
+        writeText.mockRejectedValue(new Error("refused"));
+        button.click();
+        await vi.waitFor(() => expect(failure).toHaveBeenCalledOnce());
+        expect(window.getSelection()!.toString()).toBe("sample");
+        dispose();
+    });
+
+    test("focuses and selects a fallback field inside the button's own shadow tree", async () => {
+        const { root, button, writeText, failure, dispose } = mount();
+        const input = root.appendChild(document.createElement("input"));
+        input.value = "sample";
+        button.dataset.clipboardFallback = "input";
+        writeText.mockRejectedValue(new Error("refused"));
+        button.click();
+        await vi.waitFor(() => expect(failure).toHaveBeenCalledOnce());
+        expect(root.activeElement).toBe(input);
+        expect([input.selectionStart, input.selectionEnd]).toEqual([0, 6]);
+        // A selector that matches nothing, or is not a selector, still reports the failed copy.
+        for (const selector of ["#none", "[["]) {
+            failure.mockClear();
+            button.dataset.clipboardFallback = selector;
+            button.click();
+            await vi.waitFor(() => expect(failure).toHaveBeenCalledOnce());
+            expect(failure.mock.calls[0][0].detail.error.message).toBe("refused");
+        }
+        dispose();
+    });
+
     test("reports missing targets without copying the button label", () => {
         const { button, failure, writeText, dispose } = mount();
         button.dataset.clipboardTarget = "#missing";

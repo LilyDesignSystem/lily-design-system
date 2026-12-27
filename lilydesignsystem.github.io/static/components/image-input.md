@@ -36,20 +36,20 @@ Use this component when you need a graphical submit button in forms, such as cus
 />
 ```
 
-```html
+```svelte
 <ImageInput
   src="/icons/search.svg"
   alt="Search"
-  width="{24}"
-  height="{24}"
+  width={24}
+  height={24}
 />
 ```
 
-```html
+```svelte
 <ImageInput
   src="/branding/go-button.png"
   alt="Go"
-  disabled="{!formValid}"
+  disabled={!formValid}
 />
 ```
 

@@ -28,12 +28,27 @@
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { attachTreePopup } from "../lib/widget-keys.js";
-import { nameControl, applySelfClassName, nextId } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    nextId,
+    describeControl,
+    DESCRIBED,
+} from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class Cascader extends HTMLElement {
     static get observedAttributes(): string[] {
-        return ["input-id", "labelled-by", "expanded", "label", "disabled", "placeholder", "value"];
+        return [
+            "input-id",
+            "labelled-by",
+            "expanded",
+            "label",
+            "disabled",
+            "placeholder",
+            "value",
+            ...DESCRIBED,
+        ];
     }
 
     #built = false;
@@ -71,8 +86,10 @@ export class Cascader extends HTMLElement {
         this.#sync();
     }
 
-    attributeChangedCallback(): void {
-        this.#sync();
+    attributeChangedCallback(name: string): void {
+        // A description or error state changes nothing else, so what was typed is left alone.
+        if (!DESCRIBED.includes(name)) this.#sync();
+        else if (this.#trigger) describeControl(this, this.#trigger);
     }
 
     #sync(): void {

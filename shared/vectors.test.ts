@@ -36,6 +36,7 @@ import {
     ipsSectionId,
     ipsSectionIsRequired,
 } from "./ips-sections";
+import { measureText, textLength } from "./text-length";
 import { foldText, highlightSegments, matchesSearch, searchTerms } from "./search-text";
 import { findTypeaheadMatch, isTypeaheadKey, nextTypeaheadState } from "./typeahead";
 import {
@@ -56,6 +57,8 @@ const clusters = (text: string) => splitGraphemes(text).length;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const FUNCTIONS: Record<string, (...args: any[]) => unknown> = {
+    textLength,
+    measureText,
     foldText,
     searchTerms,
     matchesSearch,

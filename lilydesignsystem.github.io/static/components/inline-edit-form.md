@@ -28,48 +28,40 @@ The form is only rendered when the `editing` prop is true. Submitting the form a
 
 Inline profile editor with save and cancel:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  (editing = true)}>Edit profile
-</button>
+```svelte
+<button onclick={() => (editing = true)}>Edit profile</button>
 <InlineEditForm
   label="Edit profile"
-  editing="{editing}"
-  onsubmit="{saveProfile}"
-  oncancel="{revertProfile}"
+  {editing}
+  onsubmit={saveProfile}
+  oncancel={revertProfile}
 >
   <Field label="Full name">
     <TextInput
       label="Full name"
-      value="{fullName}"
+      bind:value={fullName}
     />
   </Field>
   <button type="submit">Save</button>
   <button
     type="button"
-    onclick="{()"
-    =""
+    onclick={() => (editing = false)}>Cancel</button
   >
-    (editing = false)}>Cancel
-  </button>
 </InlineEditForm>
 ```
 
 Renaming an item inline:
 
-```html
+```svelte
 <InlineEditForm
   label="Rename item"
-  editing="{renaming}"
-  onsubmit="{rename}"
-  oncancel="{revert}"
+  editing={renaming}
+  onsubmit={rename}
+  oncancel={revert}
 >
   <input
     name="title"
-    value="{title}"
+    value={title}
   />
   <button type="submit">OK</button>
 </InlineEditForm>

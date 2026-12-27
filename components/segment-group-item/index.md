@@ -27,65 +27,45 @@ Use SegmentGroupItem inside a SegmentGroup to build custom segmented controls su
 
 View mode toggle showing Grid and List options:
 
-```html
+```svelte
 <SegmentGroup label="View mode">
   <SegmentGroupItem
-    checked="{mode"
-    =""
-    =""
-    ="grid"
-    }
+    checked={mode === "grid"}
     value="grid"
-    onclick="{()"
-    =""
+    onclick={() => (mode = "grid")}
   >
-    mode = 'grid'}> Grid
+    Grid
   </SegmentGroupItem>
   <SegmentGroupItem
-    checked="{mode"
-    =""
-    =""
-    ="list"
-    }
+    checked={mode === "list"}
     value="list"
-    onclick="{()"
-    =""
+    onclick={() => (mode = "list")}
   >
-    mode = 'list'}> List
+    List
   </SegmentGroupItem>
 </SegmentGroup>
 ```
 
 Display density selector with a disabled option:
 
-```html
+```svelte
 <SegmentGroup label="Display density">
   <SegmentGroupItem
-    checked="{density"
-    =""
-    =""
-    ="compact"
-    }
+    checked={density === "compact"}
     value="compact"
-    onclick="{()"
-    =""
+    onclick={() => (density = "compact")}
   >
-    density = 'compact'}> Compact
+    Compact
   </SegmentGroupItem>
   <SegmentGroupItem
-    checked="{density"
-    =""
-    =""
-    ="normal"
-    }
+    checked={density === "normal"}
     value="normal"
-    onclick="{()"
-    =""
+    onclick={() => (density = "normal")}
   >
-    density = 'normal'}> Normal
+    Normal
   </SegmentGroupItem>
   <SegmentGroupItem
-    checked="{false}"
+    checked={false}
     value="spacious"
     disabled
   >

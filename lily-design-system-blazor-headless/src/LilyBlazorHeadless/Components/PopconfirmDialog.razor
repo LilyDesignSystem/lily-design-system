@@ -17,7 +17,7 @@
         CssClass, AdditionalAttributes (spread onto the root).
 *@
 
-<div class="@($"popconfirm-dialog {CssClass}".Trim())" role="alertdialog" aria-modal="false" aria-labelledby="@_titleId" aria-describedby="@(string.IsNullOrEmpty(Description) ? null : _descriptionId)" popover="manual" @ref="Root" @attributes="AdditionalAttributes">
+<div class="@($"popconfirm-dialog {CssClass}".Trim())" role="alertdialog" aria-modal="false" aria-labelledby="@_titleId" popover="manual" @ref="Root" @attributes="AdditionalAttributes" aria-describedby="@AriaIds.Join(string.IsNullOrEmpty(Description) ? null : _descriptionId, AdditionalAttributes?.GetValueOrDefault("aria-describedby"))">
     <h2 class="popconfirm-dialog-title" id="@_titleId">@Title</h2>
     @if (!string.IsNullOrEmpty(Description))
     {

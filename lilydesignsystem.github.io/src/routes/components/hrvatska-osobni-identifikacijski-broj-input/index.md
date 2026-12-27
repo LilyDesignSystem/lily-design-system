@@ -22,14 +22,14 @@ HrvatskaOsobniIdentifikacijskiBrojInput is a headless input for entering Croatia
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identification Number"
   required
 >
   <HrvatskaOsobniIdentifikacijskiBrojInput
     label="Personal Identification Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>11 digits — 10 random digits plus a check digit</Hint>

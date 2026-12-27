@@ -34,42 +34,41 @@ accessibility and keyboard support. It supports toggle button semantics via the
 
 Submit button for saving progress:
 
-```html
-<button type="submit">Save and continue</button>
+```svelte
+<Button type="submit">Save and continue</Button>
 ```
 
 Action button that stays unavailable until a form is valid (use `disabled` for this, not for work in progress; see "Pending (async) actions"):
 
-```html
-<button
-  onclick="{handleSave}"
-  disabled="{!formIsValid}"
+```svelte
+<Button
+  onclick={handleSave}
+  disabled={!formIsValid}
 >
   Save your progress
-</button>
+</Button>
 ```
 
 Toggle button with pressed state:
 
-```html
-<button
-  pressed="{isBold}"
-  onclick="{()"
-  =""
+```svelte
+<Button
+  pressed={isBold}
+  onclick={() => (isBold = !isBold)}
 >
-  isBold = !isBold}> Bold
-</button>
+  Bold
+</Button>
 ```
 
 With accessible label override:
 
-```html
-<button
+```svelte
+<Button
   label="Close notification"
-  onclick="{handleDismiss}"
+  onclick={handleDismiss}
 >
   ✕
-</button>
+</Button>
 ```
 
 ## Pending (async) actions

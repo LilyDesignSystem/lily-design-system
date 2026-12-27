@@ -26,34 +26,34 @@ URL inputs are commonly used in profile forms, link submission pages, and any co
 
 Basic website URL input:
 
-```html
+```svelte
 <UrlInput
   label="Website URL"
-  value="{websiteUrl}"
+  value={websiteUrl}
   placeholder="https://example.com"
 />
 ```
 
 Required portfolio link in a profile form:
 
-```html
+```svelte
 <UrlInput
   label="Portfolio link"
-  value="{portfolioUrl}"
+  value={portfolioUrl}
   required
 />
 ```
 
 Webhook URL configuration field:
 
-```html
+```svelte
 <Field
   label="Webhook URL"
   required
 >
   <UrlInput
     label="Webhook URL"
-    value="{webhookUrl}"
+    value={webhookUrl}
     required
     placeholder="https://api.example.com/webhook"
   />
@@ -63,27 +63,27 @@ Webhook URL configuration field:
 
 Social media link in a user profile form:
 
-```html
-<form
+```svelte
+<Form
   label="Social links"
-  onsubmit="{saveProfile}"
+  onsubmit={saveProfile}
 >
   <Field label="Personal website">
     <UrlInput
       label="Personal website"
-      value="{website}"
+      value={website}
       placeholder="https://yoursite.com"
     />
   </Field>
   <Field label="LinkedIn profile">
     <UrlInput
       label="LinkedIn profile URL"
-      value="{linkedin}"
+      value={linkedin}
       placeholder="https://linkedin.com/in/username"
     />
   </Field>
-  <button type="submit">Save</button>
-</form>
+  <Button type="submit">Save</Button>
+</Form>
 ```
 
 ## Keyboard Interactions

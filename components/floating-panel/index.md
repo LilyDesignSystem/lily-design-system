@@ -23,15 +23,10 @@ A floating panel is a container that overlays page content, typically used for t
 
 Chat widget floating above page content:
 
-```html
-<button
-  onclick="{()"
-  =""
->
-  (chatOpen = !chatOpen)}>Chat
-</button>
+```svelte
+<button onclick={() => (chatOpen = !chatOpen)}>Chat</button>
 <FloatingPanel
-  open="{chatOpen}"
+  open={chatOpen}
   label="Live chat"
 >
   <h3>Support chat</h3>
@@ -45,9 +40,9 @@ Chat widget floating above page content:
 
 Help panel triggered by a button:
 
-```html
+```svelte
 <FloatingPanel
-  open="{showHelp}"
+  open={showHelp}
   label="Help"
 >
   <h3>Need assistance?</h3>

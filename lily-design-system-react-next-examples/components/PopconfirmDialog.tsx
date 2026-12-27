@@ -46,6 +46,7 @@
 //   - WAI-ARIA Alertdialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/
 
 import React, { useId } from "react";
+import { descriptionIds } from "./composite-aria";
 import { usePopoverState } from "./Popover";
 
 export interface PopconfirmDialogProps {
@@ -89,10 +90,13 @@ export default function PopconfirmDialog({
             role="alertdialog"
             aria-modal="false"
             aria-labelledby={titleId}
-            aria-describedby={description ? descId : undefined}
             ref={panelRef}
             popover="manual"
             {...restProps}
+            aria-describedby={descriptionIds(
+                description ? descId : undefined,
+                restProps["aria-describedby"] as string | undefined,
+            )}
         >
             <h2
                 className="popconfirm-dialog-title"

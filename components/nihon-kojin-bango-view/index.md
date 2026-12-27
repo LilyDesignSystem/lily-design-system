@@ -19,12 +19,12 @@ NihonKojinBangoView is a headless read-only display of Japan's Individual Number
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Individual Number / My Number (マイナンバー)">
     <NihonKojinBangoView
       label="Individual Number / My Number (マイナンバー)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

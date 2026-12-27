@@ -20,20 +20,20 @@ A read-only five-star rating display that renders filled and empty star characte
 
 ## Usage
 
-```html
+```svelte
 <FiveStarRatingView
-  value="{4}"
+  value={4}
   label="4 out of 5 stars"
 />
 ```
 
 In a product listing:
 
-```html
+```svelte
 <Card>
   <h3>Wireless Headphones</h3>
   <FiveStarRatingView
-    value="{4}"
+    value={4}
     label="Rated 4 out of 5 stars"
   />
   <p>Based on 128 reviews</p>

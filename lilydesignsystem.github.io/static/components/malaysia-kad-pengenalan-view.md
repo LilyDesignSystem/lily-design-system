@@ -19,12 +19,12 @@ MalaysiaKadPengenalanView is a headless read-only display of Malaysia's MyKad Nu
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="MyKad Number (NRIC)">
     <MalaysiaKadPengenalanView
       label="MyKad Number (NRIC)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

@@ -26,40 +26,40 @@ Search inputs are commonly used for site-wide search bars, filtering lists, and 
 
 Site-wide search bar:
 
-```html
+```svelte
 <SearchInput
   label="Search the site"
-  value="{query}"
+  value={query}
   placeholder="Search..."
 />
 ```
 
 Filtering a product list:
 
-```html
+```svelte
 <SearchInput
   label="Filter products"
-  value="{productFilter}"
+  value={productFilter}
   required
 />
 ```
 
 Table search within an admin panel:
 
-```html
+```svelte
 <SearchInput
   label="Search patients"
-  value="{patientSearch}"
+  value={patientSearch}
   placeholder="Name or ID..."
 />
 ```
 
 ## Keyboard Interactions
 
-- Escape: clears the search field (browser-native behavior for search inputs)
+- Escape: clears text that is there and stops there, so a dialog or popup around the field stays open; on an empty field it passes through. Svelte, React, Vue, Solid, Angular and Web Components do this themselves; so do the HTML snippet (its script), Nunjucks (`widget-init.js`), Alpine.js (`x-lily-search-input`) and Blazor (`SearchInput.razor.js`). Markup without the script leaves it to the browser, and WebKit neither clears the field nor keeps a modal dialog open (measured 2026-12-27)
 - Enter: submits the containing form (standard input behavior)
 
-Note: keyboard interactions are provided natively by the `<input type="search">` element.
+Note: apart from Escape, keyboard interactions are provided natively by the `<input type="search">` element.
 
 ## ARIA
 

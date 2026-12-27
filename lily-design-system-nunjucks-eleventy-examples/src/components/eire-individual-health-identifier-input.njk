@@ -24,17 +24,6 @@ description: an input for entering an Eire Individual Health Identifier
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;Field
-  label="Individual Health Identifier"
-  required
-&gt;
-  &lt;EireIndividualHealthIdentifierInput
-    label="IHI"
-    value="{ihi}"
-    required
-  /&gt;
-  &lt;Hint&gt;Enter the 10-digit IHI from your HSE records&lt;/Hint&gt;
-  &lt;ErrorMessage&gt;Please enter a valid 10-digit IHI&lt;/ErrorMessage&gt;
-&lt;/Field&gt;
+<pre tabindex="0"><code>{% raw %}&lt;label class="label" for="demo-input"&gt;Label&lt;/label&gt;&lt;input class="eire-individual-health-identifier-input" id="demo-input" aria-label="an input for entering Eire Individual Health Identifier (IHI) unique national healthcare identifier" /&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

@@ -45,7 +45,7 @@ Basic product card:
 
 Product card with description and actions:
 
-```html
+```svelte
 <ProductCard
   name="Premium notebook"
   price="$19.99"
@@ -54,7 +54,7 @@ Product card with description and actions:
 >
   <p>180 pages, dot-grid, hardcover.</p>
   <FlexStack direction="row">
-    <button>Add to cart</button>
+    <Button>Add to cart</Button>
     <IconButton label="Save for later">♡</IconButton>
   </FlexStack>
 </ProductCard>

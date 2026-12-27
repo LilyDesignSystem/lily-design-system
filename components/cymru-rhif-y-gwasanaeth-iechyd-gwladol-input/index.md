@@ -22,14 +22,14 @@ CymruRhifYGwasanaethIechydGwladolInput is a headless input for entering Wales's 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Health Service Number"
   required
 >
   <CymruRhifYGwasanaethIechydGwladolInput
     label="National Health Service Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

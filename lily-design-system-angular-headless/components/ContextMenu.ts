@@ -35,6 +35,7 @@ const ITEMS = "[role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradi
     #menu
     class="context-menu {{ className() }}"
     role="menu"
+    tabindex="-1"
     [attr.aria-label]="subjectLabel() ? null : label() || ariaLabel() || null"
     [attr.aria-labelledby]="subjectLabel() ? subjectId : ariaLabelledby() || null"
     popover="auto"
@@ -81,7 +82,7 @@ export class ContextMenu implements OnInit {
                 afterNextRender(
                     () => {
                         const menu = this.menu()?.nativeElement;
-                        if (menu) ownItems(menu)[0]?.focus();
+                        if (menu) (ownItems(menu)[0] ?? menu).focus();
                     },
                     { injector },
                 );

@@ -37,7 +37,7 @@ The `value` prop is bindable and is an ISO 8601 date once all three parts are fi
 
 Date of birth, day first:
 
-```html
+```svelte
 <DateField
   label="Date of birth"
   dayLabel="Day"
@@ -46,7 +46,7 @@ Date of birth, day first:
   order="dmy"
   name="dob"
   autocomplete="bday"
-  value="{dateOfBirth}"
+  value={dateOfBirth}
   description="For example, 27 3 2007"
   required
 />
@@ -54,13 +54,13 @@ Date of birth, day first:
 
 With a validation error, year first:
 
-```html
+```svelte
 <DateField
   label="Appointment date"
   dayLabel="Day"
   monthLabel="Month"
   yearLabel="Year"
-  value="{appointmentDate}"
+  value={appointmentDate}
   error="The date must be in the future"
   required
 />

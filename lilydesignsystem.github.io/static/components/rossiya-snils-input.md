@@ -22,14 +22,14 @@ RossiyaSnilsInput is a headless input for entering Russia's СНИЛС (Strakhov
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)"
   required
 >
   <RossiyaSnilsInput
     label="СНИЛС (Strakhovoy Nomer Individualnogo Litsevogo Scheta)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

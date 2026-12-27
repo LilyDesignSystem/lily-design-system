@@ -19,12 +19,12 @@ ZhongguoJuminShenfenzhengHaomaView is a headless read-only display of China's �
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)">
     <ZhongguoJuminShenfenzhengHaomaView
       label="居民身份证号码 (Jūmín Shēnfènzhèng Hàomǎ)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

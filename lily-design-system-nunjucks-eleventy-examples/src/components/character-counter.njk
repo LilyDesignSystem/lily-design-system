@@ -11,10 +11,6 @@ description: a counter showing remaining or used characters
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;CharacterCounter
-  count="{text.length}"
-  max="{280}"
-  label="Characters remaining"
-/&gt;
+<pre tabindex="0"><code>{% raw %}&lt;span class="character-counter" data-count="42" data-max="100" data-remaining="58"&gt;&lt;span class="character-counter-text" aria-hidden="true"&gt;42 / 100&lt;/span&gt;&lt;span class="character-counter-status screen-reader-span" role="status" aria-label="Characters used"&gt;42 / 100&lt;/span&gt;&lt;/span&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

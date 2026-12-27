@@ -22,14 +22,14 @@ SverigePersonnummerInput is a headless input for entering Sweden's Personnummer,
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identity Number"
   required
 >
   <SverigePersonnummerInput
     label="Personal Identity Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint

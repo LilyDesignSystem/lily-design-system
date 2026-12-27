@@ -22,14 +22,14 @@ AustraliaTaxFileNumberInput is a headless input for entering Australia's Tax Fil
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Tax File Number (TFN)"
   required
 >
   <AustraliaTaxFileNumberInput
     label="Tax File Number (TFN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

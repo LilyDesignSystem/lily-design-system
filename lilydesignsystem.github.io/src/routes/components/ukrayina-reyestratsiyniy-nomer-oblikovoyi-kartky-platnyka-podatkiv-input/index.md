@@ -22,14 +22,14 @@ UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput is a headless 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Реєстраційний номер облікової картки платника податків (РНОКПП)"
   required
 >
   <UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput
     label="Реєстраційний номер облікової картки платника податків (РНОКПП)"
-    value="{value}"
+    {value}
     required
   />
   <Hint

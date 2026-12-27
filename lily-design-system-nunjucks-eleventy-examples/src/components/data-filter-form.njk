@@ -14,17 +14,6 @@ description: a form for filtering data by criteria
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;DataFilterForm
-  label="Filter results"
-  onsubmit="{applyFilters}"
-&gt;
-  &lt;label
-    &gt;Category
-    &lt;select&gt;
-      ...
-    &lt;/select&gt;&lt;/label
-  &gt;
-  &lt;button type="submit"&gt;Apply&lt;/button&gt;
-&lt;/DataFilterForm&gt;
+<pre tabindex="0"><code>{% raw %}&lt;form class="data-filter-form" aria-label="Filter"&gt;&lt;label&gt;Status: &lt;select&gt;&lt;option&gt;All&lt;/option&gt;&lt;option&gt;Active&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button type="submit"&gt;Apply&lt;/button&gt;&lt;/form&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

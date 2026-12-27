@@ -43,32 +43,32 @@ Use CurrencyInput for payment forms, price fields, budget inputs, and any form f
 
 Price input (the consumer states the currency):
 
-```html
+```svelte
 <CurrencyInput
   label="Price"
-  value="{amount}"
+  value={amount}
   currencyCode="USD"
 />
 ```
 
 EUR budget input with min/max constraints:
 
-```html
+```svelte
 <CurrencyInput
   label="Annual budget"
-  value="{budget}"
+  value={budget}
   currencyCode="EUR"
-  min="{0}"
-  max="{10000}"
+  min={0}
+  max={10000}
 />
 ```
 
 JPY total input (no decimal places):
 
-```html
+```svelte
 <CurrencyInput
   label="Total"
-  value="{total}"
+  value={total}
   currencyCode="JPY"
   required
 />
@@ -76,10 +76,10 @@ JPY total input (no decimal places):
 
 Currency input in a payment form:
 
-```html
-<form
+```svelte
+<Form
   label="Payment details"
-  onsubmit="{handlePayment}"
+  onsubmit={handlePayment}
 >
   <Field
     label="Payment amount"
@@ -87,22 +87,22 @@ Currency input in a payment form:
   >
     <CurrencyInput
       label="Payment amount"
-      value="{paymentAmount}"
+      value={paymentAmount}
       currencyCode="GBP"
-      min="{1}"
+      min={1}
       required
     />
   </Field>
   <Field label="Tip (optional)">
     <CurrencyInput
       label="Tip amount"
-      value="{tipAmount}"
+      value={tipAmount}
       currencyCode="GBP"
-      min="{0}"
+      min={0}
     />
   </Field>
-  <button type="submit">Pay now</button>
-</form>
+  <Button type="submit">Pay now</Button>
+</Form>
 ```
 
 ## Keyboard Interactions

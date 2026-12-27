@@ -150,3 +150,17 @@ it("falls back to ISO order for inherited keys and preserves short numeric parts
         "7",
     ]);
 });
+
+// `form` associates the field with a <form> elsewhere on the page; on the wrapper it did nothing (tasks.md P96-T76).
+it("puts form on the fieldset and on every part, as Svelte does", () => {
+    const { document } = render("date-field", {
+        label: "Date",
+        ...labels,
+        name: "dob",
+        form: "outer",
+    });
+    const owners = [...document.querySelectorAll("fieldset, input")].map((el) =>
+        el.getAttribute("form"),
+    );
+    expect(owners).toEqual(["outer", "outer", "outer", "outer"]);
+});

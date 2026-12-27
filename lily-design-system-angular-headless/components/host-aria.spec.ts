@@ -84,11 +84,16 @@ describe.each(taking("aria-label"))("%s", (name) => {
 });
 
 describe.each(taking("aria-describedby"))("%s", (name) => {
-    test("aria-describedby and aria-invalid go on the field inside", async () => {
+    test("aria-describedby and aria-invalid go on the control inside", async () => {
         const host = await show(name, 'aria-describedby="hint error" aria-invalid="true"');
         expect(host.matches("[aria-describedby], [aria-invalid]")).toBe(false);
-        const field = host.querySelector('[aria-describedby="hint error"]')!;
-        expect(field.matches("input, select, textarea, fieldset")).toBe(true);
-        expect(field.getAttribute("aria-invalid")).toBe("true");
+        // The caller's ids stay together; a component may add an id of its own, such as a character counter's.
+        const control = host.querySelector('[aria-describedby*="hint error"]')!;
+        const controls =
+            "input, select, textarea, fieldset, button[role=combobox], button.editable-button";
+        expect(control.matches(controls)).toBe(true);
+        // Editable shows a button until it is edited, and that button takes no error state, as in the other catalogs.
+        const invalid = control.matches(".editable-button") ? null : "true";
+        expect(control.getAttribute("aria-invalid")).toBe(invalid);
     });
 });

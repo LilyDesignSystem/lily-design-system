@@ -19,12 +19,12 @@ MagyarorszagTajSzamView is a headless read-only display of Hungary's Társadalom
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Társadalombiztosítási Azonosító Jel (TAJ)">
     <MagyarorszagTajSzamView
       label="Társadalombiztosítási Azonosító Jel (TAJ)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

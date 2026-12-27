@@ -40,14 +40,14 @@ subscription landing pages.
 
 Idle state with heading and description:
 
-```html
+```svelte
 <NewsletterSignup
   label="Subscribe to the newsletter"
   heading="Stay in the loop"
   description="One email per week, no spam."
   emailLabel="Email address"
   submitLabel="Subscribe"
-  onsubmit="{handleSubmit}"
+  onsubmit={handleSubmit}
 />
 ```
 

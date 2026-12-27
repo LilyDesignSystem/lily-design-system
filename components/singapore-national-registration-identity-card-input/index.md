@@ -22,14 +22,14 @@ SingaporeNationalRegistrationIdentityCardInput is a headless input for entering 
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"
   required
 >
   <SingaporeNationalRegistrationIdentityCardInput
     label="National Registration Identity Card Number / Foreign Identification Number (NRIC/FIN)"
-    value="{value}"
+    {value}
     required
   />
   <Hint
@@ -40,8 +40,7 @@ SingaporeNationalRegistrationIdentityCardInput is a headless input for entering 
     through a lookup table to a letter.</Hint
   >
   <ErrorMessage
-    >Please enter a valid National Registration Identity Card Number / Foreign Identification
-    Number</ErrorMessage
+    >Please enter a valid National Registration Identity Card Number / Foreign Identification Number</ErrorMessage
   >
 </Field>
 ```

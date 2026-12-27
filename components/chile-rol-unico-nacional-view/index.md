@@ -19,12 +19,12 @@ ChileRolUnicoNacionalView is a headless read-only display of Chile's Rol Único 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Rol Único Nacional (RUN)">
     <ChileRolUnicoNacionalView
       label="Rol Único Nacional (RUN)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

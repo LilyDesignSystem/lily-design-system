@@ -19,8 +19,8 @@ The component uses the native `<footer>` element, which is automatically recogni
 
 ## Usage
 
-```html
-<footer>
+```svelte
+<Footer>
   <nav aria-label="Support links">
     <ul>
       <li><a href="/accessibility">Accessibility statement</a></li>
@@ -31,7 +31,7 @@ The component uses the native `<footer>` element, which is automatically recogni
     </ul>
   </nav>
   <p>&copy; NHS England</p>
-</footer>
+</Footer>
 ```
 
 ## Keyboard Interactions

@@ -31,30 +31,30 @@ This headless component is a `<div class="editable">` that holds a native `<butt
 
 Inline-editable project name:
 
-```html
+```svelte
 <Editable
   label="Project name"
-  value="{projectName}"
+  value={projectName}
 />
 ```
 
 Editable status text with controlled edit state:
 
-```html
+```svelte
 <Editable
   label="Status"
-  value="{statusText}"
-  editing="{isEditing}"
+  value={statusText}
+  editing={isEditing}
 />
 ```
 
 Disabled editable field for read-only users:
 
-```html
+```svelte
 <Editable
   label="Owner"
-  value="{ownerName}"
-  disabled="{!canEdit}"
+  value={ownerName}
+  disabled={!canEdit}
 />
 ```
 

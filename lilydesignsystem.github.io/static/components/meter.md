@@ -31,42 +31,42 @@ This component is useful for displaying disk usage, battery level, password stre
 
 Disk usage gauge with thresholds:
 
-```html
-<meter
+```svelte
+<Meter
   label="Disk space used"
-  value="{72}"
-  max="{100}"
-  low="{25}"
-  high="{75}"
-  optimum="{50}"
+  value={72}
+  max={100}
+  low={25}
+  high={75}
+  optimum={50}
 />
 ```
 
 Battery level indicator:
 
-```html
-<meter
+```svelte
+<Meter
   label="Battery level"
-  value="{35}"
-  min="{0}"
-  max="{100}"
-  low="{20}"
-  high="{80}"
-  optimum="{100}"
+  value={35}
+  min={0}
+  max={100}
+  low={20}
+  high={80}
+  optimum={100}
 />
 ```
 
 Password strength meter:
 
-```html
-<meter
+```svelte
+<Meter
   label="Password strength"
-  value="{3}"
-  min="{0}"
-  max="{5}"
-  low="{1}"
-  high="{4}"
-  optimum="{5}"
+  value={3}
+  min={0}
+  max={5}
+  low={1}
+  high={4}
+  optimum={5}
 />
 ```
 

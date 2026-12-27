@@ -19,10 +19,10 @@ IslandKennitalaView is a headless read-only display of Iceland's Kennitala, Icel
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Personal Identity Code">
-    <IslandKennitalaView value="{value}" />
+    <IslandKennitalaView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

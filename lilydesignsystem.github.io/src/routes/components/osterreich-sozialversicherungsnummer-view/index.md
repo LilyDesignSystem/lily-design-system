@@ -19,12 +19,12 @@ OsterreichSozialversicherungsnummerView is a headless read-only display of Austr
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Sozialversicherungsnummer (SVNR)">
     <OsterreichSozialversicherungsnummerView
       label="Sozialversicherungsnummer (SVNR)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

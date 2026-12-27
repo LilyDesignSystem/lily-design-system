@@ -26,4 +26,26 @@ describe("SearchInput", function () {
         const label = await el.getAttribute("aria-label");
         expect(label).not.toBeNull();
     });
+
+    it("Escape clears the text, fires input and stops there (tasks.md P96-T60)", async function () {
+        const input = await $("input.search-input");
+        await browser.execute(function () {
+            window.inputs = 0;
+            window.outside = 0;
+            document.querySelector("input.search-input").addEventListener("input", function () {
+                window.inputs += 1;
+            });
+            document.body.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") window.outside += 1;
+            });
+        });
+        await input.setValue("flu");
+        await browser.execute(function () {
+            window.inputs = 0;
+        });
+        await input.click();
+        await browser.keys("Escape");
+        expect(await input.getValue()).toBe("");
+        expect(await browser.execute(() => [window.inputs, window.outside])).toEqual([1, 0]);
+    });
 });

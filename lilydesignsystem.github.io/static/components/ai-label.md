@@ -39,8 +39,8 @@ Custom label with explainability context:
 
 Wrapped in a button as an explainability trigger:
 
-```html
-<button onclick="{showExplainability}">
+```svelte
+<button onclick={showExplainability}>
   <AiLabel
     text="AI assisted"
     label="AI assisted diagnosis -- click for details"

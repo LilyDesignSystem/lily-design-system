@@ -39,27 +39,27 @@ Vertical stack with default 1rem gap:
 
 Horizontal toolbar:
 
-```html
+```svelte
 <FlexStack
   direction="row"
   gap="0.5rem"
   align="center"
 >
-  <button>Save</button>
-  <button>Cancel</button>
+  <Button>Save</Button>
+  <Button>Cancel</Button>
 </FlexStack>
 ```
 
 Horizontal row with space-between justification:
 
-```html
+```svelte
 <FlexStack
   direction="row"
   justify="space-between"
   align="center"
 >
   <h2>Title</h2>
-  <button>Action</button>
+  <Button>Action</Button>
 </FlexStack>
 ```
 

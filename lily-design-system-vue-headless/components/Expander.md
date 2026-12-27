@@ -35,6 +35,20 @@ This component is useful for progressive disclosure patterns such as FAQ section
 </Expander>
 ```
 
+## Trigger, actions and region
+
+```vue
+<Expander label="Opening date" :region="false">
+  <template #trigger>Opening date: 1 May</template>
+  <template #actions><button type="button">Clear</button></template>
+  <fieldset><legend>Opening date</legend>...</fieldset>
+</Expander>
+```
+
+- `trigger`: the button's content in place of the label (a summary, a count, a decorative chevron). Phrasing content only, no controls; its text is the button's name.
+- `actions`: controls beside the button, never inside it, in `.expander-actions`, between the button and the content.
+- `region`: `true` by default. Turn it off when the content names itself, such as a fieldset with a legend, so the name is not announced twice.
+
 ## Keyboard Interactions
 
 - Enter: Toggles the expander open/closed when the button has focus (native button behavior)

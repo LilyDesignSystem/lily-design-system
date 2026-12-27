@@ -24,18 +24,18 @@ longer menus easier to scan.
 
 ## Usage
 
-```html
-<menu label="File menu">
+```svelte
+<Menu label="File menu">
   <MenuGroup label="File">
-    <menuitem>New</menuitem>
-    <menuitem>Open</menuitem>
-    <menuitem>Save</menuitem>
+    <MenuItem>New</MenuItem>
+    <MenuItem>Open</MenuItem>
+    <MenuItem>Save</MenuItem>
   </MenuGroup>
   <MenuGroup label="Edit">
-    <menuitem>Undo</menuitem>
-    <menuitem>Redo</menuitem>
+    <MenuItem>Undo</MenuItem>
+    <MenuItem>Redo</MenuItem>
   </MenuGroup>
-</menu>
+</Menu>
 ```
 
 ## Keyboard Interactions
@@ -66,13 +66,13 @@ longer menus easier to scan.
 
 Menu groups sit inside a parent menu and contain `MenuItem` children:
 
-```html
-<menu label="Actions">
+```svelte
+<Menu label="Actions">
   <MenuGroup label="Recent files">
-    <menuitem>report.pdf</menuitem>
-    <menuitem>notes.md</menuitem>
+    <MenuItem>report.pdf</MenuItem>
+    <MenuItem>notes.md</MenuItem>
   </MenuGroup>
-</menu>
+</Menu>
 ```
 
 ## Headless

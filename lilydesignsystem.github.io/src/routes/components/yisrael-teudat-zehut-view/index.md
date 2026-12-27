@@ -19,12 +19,12 @@ YisraelTeudatZehutView is a headless read-only display of Israel's Teudat Zehut 
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Teudat Zehut (תעודת זהות)">
     <YisraelTeudatZehutView
       label="Teudat Zehut (תעודת זהות)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

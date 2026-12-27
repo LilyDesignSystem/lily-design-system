@@ -19,12 +19,12 @@ IranKodEMelliView is a headless read-only display of Iran's National Code (Kod-e
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Code (Kod-e Melli)">
     <IranKodEMelliView
       label="National Code (Kod-e Melli)"
-      value="{value}"
+      {value}
     />
   </SummaryListItem>
 </SummaryList>

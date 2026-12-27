@@ -27,20 +27,20 @@ Week inputs are useful for scheduling applications, time tracking systems, repor
 
 Sprint planning week selection:
 
-```html
+```svelte
 <WeekInput
   label="Sprint week"
-  value="{sprintWeek}"
+  value={sprintWeek}
   required
 />
 ```
 
 Payroll period with constrained range:
 
-```html
+```svelte
 <WeekInput
   label="Payroll week"
-  value="{payrollWeek}"
+  value={payrollWeek}
   min="2026-W01"
   max="2026-W52"
   required
@@ -49,10 +49,10 @@ Payroll period with constrained range:
 
 Weekly report filter:
 
-```html
+```svelte
 <WeekInput
   label="Report week"
-  value="{reportWeek}"
+  value={reportWeek}
 />
 ```
 

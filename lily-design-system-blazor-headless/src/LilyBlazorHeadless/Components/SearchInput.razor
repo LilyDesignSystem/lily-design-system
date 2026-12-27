@@ -1,15 +1,40 @@
 @namespace LilyBlazorHeadless.Components
 @inherits ValueInputBase
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 @*
     SearchInput component
     an input for entering a search query <input type="search">
+
+    Escape clears the text and keeps a dialog or popup around the field open, through SearchInput.razor.js (tasks.md P96-T60).
 *@
 
-<input class="@($"search-input {CssClass}".Trim())" type="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" @attributes="AdditionalAttributes" />
+<input class="@($"search-input {CssClass}".Trim())" type="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput" @ref="_field" @attributes="AdditionalAttributes" />
 
 @code {
     [Parameter] public string Label { get; set; } = "";
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    /// <summary>Module path, relative to the app base (static web asset of this library).</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.Headless/Components/SearchInput.razor.js";
+
+    private ElementReference _field;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _handle;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _module = await JS.ImportAsync(ModulePath);
+        _handle = await _module.CallAsync<IJSObjectReference>("attach", _field);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _handle.DetachAsync("dispose");
+        await _module.ReleaseAsync();
+    }
 }

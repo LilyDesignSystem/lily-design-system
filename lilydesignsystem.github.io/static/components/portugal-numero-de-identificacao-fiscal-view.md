@@ -19,10 +19,10 @@ PortugalNumeroDeIdentificacaoFiscalView is a headless read-only display of Portu
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="Tax Identification Number">
-    <PortugalNumeroDeIdentificacaoFiscalView value="{value}" />
+    <PortugalNumeroDeIdentificacaoFiscalView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

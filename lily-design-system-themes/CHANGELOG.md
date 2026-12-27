@@ -7,6 +7,7 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks, can change layout):** the themes drew the turning ring on the `loading` and `progress-spinner` box itself, 1.5rem square, so the words inside, which the docs ask for, were squeezed into it and turned with it, in all 74 themes. The element is now `inline-flex` and draws the ring as `::before`, the same size as before; an `aria-hidden="true"` child replaces the ring. If you restyled the ring through `.loading` or `.progress-spinner` (its `width`, `border` or `animation`), target `::before` instead (tasks.md P92-T3c).
 - **Fixed (looks):** a pressed button (`aria-pressed="true"` on `toggle-button`, `button`, `icon-button` or any `*-button`) has a bar along its lower edge in all 74 themes, as the pressed button of a joined set already had. Its fill alone showed the state, and in 15 themes that was under 3:1 from an unpressed button's (1.16:1 in `retro`), so the state rested on colour alone (WCAG 1.4.1). The bar is a `background-image` in the text colour: set `background-image: none` to remove it (tasks.md P92-T5).
 
 ## 0.17.0 — 2026-12-24

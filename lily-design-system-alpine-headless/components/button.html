@@ -6,6 +6,9 @@
   CSS class: button
   Keyboard: Tab to focus, Enter or Space to activate
   Accessibility: Implicit button role, aria-label for accessible name
+  Focusable while disabled: add x-lily-disabled-focusable and set aria-disabled="true", not the native
+    disabled. The button stays in the tab order, and a click, Enter, Space or a form's implicit submission does
+    nothing until aria-disabled is removed
   Requires: Alpine.js with the Lily plugin (lily-alpine.js)
 -->
 

@@ -22,14 +22,14 @@ LietuvaPasasInput is a headless input for entering Lithuania's Pasas, Lithuania'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Lithuanian Passport"
   required
 >
   <LietuvaPasasInput
     label="Lithuanian Passport"
-    value="{value}"
+    {value}
     required
   />
   <Hint>8-digit passport or identity card number</Hint>

@@ -30,10 +30,10 @@ The component uses `<button type="button">` to avoid unintended form submissions
 </TaskBar>
 ```
 
-```html
+```svelte
 <TaskBar label="Patient actions">
-  <TaskBarButton onclick="{handleReferral}">New Referral</TaskBarButton>
-  <TaskBarButton onclick="{handleAppointment}">Book Appointment</TaskBarButton>
+  <TaskBarButton onclick={handleReferral}>New Referral</TaskBarButton>
+  <TaskBarButton onclick={handleAppointment}>Book Appointment</TaskBarButton>
 </TaskBar>
 ```
 

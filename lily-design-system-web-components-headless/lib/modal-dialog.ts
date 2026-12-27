@@ -7,8 +7,10 @@
 // (jsdom). Opening moves focus to the first focusable descendant (as showModal does), else the dialog; closing
 // returns focus to the element that had it when the dialog opened.
 
+import { openerOf } from "./dialog-opener.js";
 import { focusChosen, returnTarget, type DialogFocus } from "./dialog-options.js";
-import { noteReturn, popModal, pushModal, returnPoint } from "./modal-stack.js";
+import { noteReturn, returnPoint } from "./modal-return.js";
+import { popModal, pushModal } from "./modal-stack.js";
 
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
@@ -28,7 +30,7 @@ export class ModalDialogState {
     sync(open: boolean, modal = true): void {
         const dialog = this.#dialog;
         if (open && !dialog.open) {
-            const from = document.activeElement as HTMLElement | null;
+            const from = openerOf(dialog.ownerDocument);
             this.#opener = from;
             noteReturn(dialog, () => returnTarget(this.#focus.returnFocus, from));
             const native = modal && dialog.isConnected && typeof dialog.showModal === "function";

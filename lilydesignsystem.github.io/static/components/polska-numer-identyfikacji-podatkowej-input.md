@@ -22,14 +22,14 @@ PolskaNumerIdentyfikacjiPodatkowejInput is a headless input for entering Poland'
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Tax Identification Number"
   required
 >
   <PolskaNumerIdentyfikacjiPodatkowejInput
     label="Tax Identification Number"
-    value="{value}"
+    {value}
     required
   />
   <Hint>10 numeric digits used for tax identification</Hint>

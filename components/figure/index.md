@@ -23,46 +23,42 @@ This headless component renders a `<figure>` element with `role="img"` and an ac
 
 Figure with an SVG chart:
 
-```html
-<figure label="Monthly revenue for 2024">
+```svelte
+<Figure label="Monthly revenue for 2024">
   <svg><!-- bar chart SVG here --></svg>
-</figure>
+</Figure>
 ```
 
 Figure with a canvas visualization:
 
-```html
-<figure label="User growth trend">
+```svelte
+<Figure label="User growth trend">
   <canvas><!-- canvas chart here --></canvas>
-</figure>
+</Figure>
 ```
 
 Figure with an image and a visible caption:
 
-```html
-<figure label="System architecture diagram">
-  <image
+```svelte
+<Figure label="System architecture diagram">
+  <Image
     src="architecture.png"
     alt="System architecture showing frontend, API, and database layers"
   />
-  <caption>
-    Figure 1: High-level system architecture for the patient portal.
-  </caption>
-</figure>
+  <Caption>Figure 1: High-level system architecture for the patient portal.</Caption>
+</Figure>
 ```
 
 Figure with a code example:
 
-```html
-<figure label="Example HTML form structure">
+```svelte
+<Figure label="Example HTML form structure">
   <CodeBlock language="html">
     &lt;form&gt; &lt;label for="name"&gt;Name&lt;/label&gt; &lt;input type="text" id="name" /&gt;
     &lt;/form&gt;
   </CodeBlock>
-  <caption>
-    Figure 2: Basic form with a labelled text input.
-  </caption>
-</figure>
+  <Caption>Figure 2: Basic form with a labelled text input.</Caption>
+</Figure>
 ```
 
 ## Keyboard Interactions

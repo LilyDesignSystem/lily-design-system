@@ -11,22 +11,6 @@ description: an input for entering Guatemala's Código Único de Identificación
 
 {# BEGIN generated: examples (bin/generate-examples) #}
 <h2>Usage</h2>
-<pre tabindex="0"><code>{% raw %}&lt;Field
-  label="Código Único de Identificación (CUI)"
-  required
-&gt;
-  &lt;GuatemalaCodigoUnicoDeIdentificacionInput
-    label="Código Único de Identificación (CUI)"
-    value="{value}"
-    required
-  /&gt;
-  &lt;Hint
-    &gt;Thirteen digits, written 4-5-4 on the DPI card: eight assigned in sequence, one check digit,
-    then two for the department and two for the municipality of birth (RENAP). RENAP does not
-    publish the check-digit formula; open-source validators use weights 2 to 9 over the first eight
-    digits, modulo 11, but that is not confirmed by the registry.&lt;/Hint
-  &gt;
-  &lt;ErrorMessage&gt;Please enter a valid Código Único de Identificación (CUI)&lt;/ErrorMessage&gt;
-&lt;/Field&gt;
+<pre tabindex="0"><code>{% raw %}&lt;div class="guatemala-codigo-unico-de-identificacion-input" aria-label="an input for entering Guatemala's Código Único de Identificación (CUI)"&gt;GuatemalaCodigoUnicoDeIdentificacionInput&lt;/div&gt;
 {% endraw %}</code></pre>
 {# END generated: examples #}

@@ -87,7 +87,10 @@ export class NewsletterSignup extends HTMLElement {
         emailLabel.appendChild(document.createTextNode(this.getAttribute("email-label") ?? ""));
         const email = document.createElement("input");
         email.type = "email";
-        email.className = "newsletter-signup-email";
+        // newsletter-signup-email is the older name, kept; -input is the one the other catalogs render.
+        email.className = "newsletter-signup-input newsletter-signup-email";
+        // Named only when the form posts, so the address never lands in a URL (tasks.md P96-T76).
+        if (form.getAttribute("method")?.toLowerCase() === "post") email.name = "email";
         const placeholder = this.getAttribute("email-placeholder");
         if (placeholder !== null) email.placeholder = placeholder;
         emailLabel.appendChild(email);

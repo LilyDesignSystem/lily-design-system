@@ -23,45 +23,45 @@ This headless component uses a `<div>` element with `role="group"` and an `aria-
 
 Audio mixer with volume, bass, and treble controls:
 
-```html
+```svelte
 <DialGroup label="Audio controls">
   <Dial
     label="Volume"
-    value="{volume}"
-    min="{0}"
-    max="{100}"
+    value={volume}
+    min={0}
+    max={100}
   />
   <Dial
     label="Bass"
-    value="{bass}"
-    min="{0}"
-    max="{100}"
+    value={bass}
+    min={0}
+    max={100}
   />
   <Dial
     label="Treble"
-    value="{treble}"
-    min="{0}"
-    max="{100}"
+    value={treble}
+    min={0}
+    max={100}
   />
 </DialGroup>
 ```
 
 HVAC control panel:
 
-```html
+```svelte
 <DialGroup label="Climate controls">
   <Dial
     label="Temperature"
-    value="{temperature}"
-    min="{16}"
-    max="{30}"
-    step="{0.5}"
+    value={temperature}
+    min={16}
+    max={30}
+    step={0.5}
   />
   <Dial
     label="Fan speed"
-    value="{fanSpeed}"
-    min="{1}"
-    max="{5}"
+    value={fanSpeed}
+    min={1}
+    max={5}
   />
 </DialGroup>
 ```

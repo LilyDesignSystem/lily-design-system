@@ -42,6 +42,25 @@ An expander that shows or hides additional content with a toggle button. Similar
 </Expander>
 ```
 
+## Trigger, actions and region
+
+```tsx
+<Expander
+  label="Opening date"
+  trigger="Opening date: 1 May"
+  actions={<button type="button">Clear</button>}
+  region={false}
+>
+  <fieldset>
+    <legend>Opening date</legend>...
+  </fieldset>
+</Expander>
+```
+
+- `trigger`: the button's content in place of the label (a summary, a count, a decorative chevron). Phrasing content only, no controls; its text is the button's name.
+- `actions`: controls beside the button, never inside it, in `.expander-actions`, between the button and the content.
+- `region`: `true` by default. Turn it off when the content names itself, such as a fieldset with a legend, so the name is not announced twice.
+
 ## Keyboard
 
 - Enter: toggles the expander open/closed (native button behavior)

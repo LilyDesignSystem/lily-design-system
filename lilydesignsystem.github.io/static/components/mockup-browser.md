@@ -23,9 +23,9 @@ This headless component uses a `<div>` element with `role="img"` and `aria-label
 
 Basic browser mockup with a screenshot:
 
-```html
+```svelte
 <MockupBrowser label="Example website homepage">
-  <image
+  <Image
     src="homepage.png"
     alt="Homepage screenshot"
   />
@@ -53,16 +53,16 @@ Browser mockup with live HTML content for a documentation demo:
 
 Browser mockup in a marketing comparison layout:
 
-```html
+```svelte
 <div class="comparison-grid">
   <MockupBrowser label="Dashboard before redesign">
-    <image
+    <Image
       src="dashboard-before.png"
       alt="Dashboard before redesign"
     />
   </MockupBrowser>
   <MockupBrowser label="Dashboard after redesign">
-    <image
+    <Image
       src="dashboard-after.png"
       alt="Dashboard after redesign"
     />

@@ -19,10 +19,10 @@ UnitedKingdomNationalInsuranceNumberView is a headless read-only display of Unit
 
 ## Usage
 
-```html
+```svelte
 <SummaryList>
   <SummaryListItem term="National Insurance Number">
-    <UnitedKingdomNationalInsuranceNumberView value="{value}" />
+    <UnitedKingdomNationalInsuranceNumberView {value} />
   </SummaryListItem>
 </SummaryList>
 ```

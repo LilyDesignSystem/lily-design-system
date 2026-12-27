@@ -22,14 +22,14 @@ SuomiHenkilotunnusInput is a headless input for entering Finland's Henkilötunnu
 
 ## Usage
 
-```html
+```svelte
 <Field
   label="Personal Identity Code"
   required
 >
   <SuomiHenkilotunnusInput
     label="Personal Identity Code"
-    value="{value}"
+    {value}
     required
   />
   <Hint

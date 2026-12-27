@@ -170,6 +170,14 @@ describe("ContextMenu keyboard", function () {
         await browser.waitUntil(async () => !(await shown()));
         expect(await active()).toBe("next");
     });
+    // tasks.md P85-T17: with every item disabled the menu takes focus, so it is heard and Escape reaches it.
+    it("focuses the menu itself when no item can be used", async function () {
+        await load('<div id="a" role="menuitem" tabindex="-1" aria-disabled="true">No</div>');
+        await openMenu();
+        await browser.waitUntil(async () =>
+            browser.execute(() => document.activeElement === document.querySelector("[role=menu]")),
+        );
+    });
     it("Escape closes it and returns focus to the opener", async function () {
         await load(ITEMS);
         await browser.execute(() => {
