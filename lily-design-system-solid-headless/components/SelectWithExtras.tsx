@@ -75,6 +75,10 @@ export interface SelectWithExtrasProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Submission name of the inner select. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** Selected value. Bindable. */
     value?: string;
     /** Whether required. */
@@ -103,6 +107,8 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "required",
         "disabled",
@@ -137,6 +143,8 @@ export default function SelectWithExtras(props: SelectWithExtrasProps) {
             <select
                 ref={(el) => (selectEl = el)}
                 id={p.inputId}
+                name={p.name}
+                form={p.form}
                 aria-labelledby={p.labelledBy}
                 aria-label={p.label || undefined}
                 value={p.value}

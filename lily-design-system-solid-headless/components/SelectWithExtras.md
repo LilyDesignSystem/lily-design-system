@@ -6,6 +6,7 @@ A headless enhanced select that wraps a native `<select>` element with optional 
 
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible label for the select via aria-label.
+- `name`, `form` — strings, optional. The inner `<select>`'s submission name and owning form.
 - `value` — string, default "". Currently selected value; bindable with value + onChange.
 - `required` — boolean, default false. Whether the select is required for form validation.
 - `disabled` — boolean, default false. Whether the select is disabled.

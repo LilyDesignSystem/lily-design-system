@@ -133,3 +133,18 @@ test("removing the value attribute releases the old form default", () => {
     form.reset();
     expect(host.value).toBe("us");
 });
+
+// name and form belong on the <select>; on the wrapper, a posted form left the choice out (tasks.md P96-T76).
+test("the select takes name and form, and follows a change to them", () => {
+    const host = render(
+        '<form id="outer"><lily-select-with-extras label="L" name="unit" form="outer" value=\'b\'><option value="a">A</option><option value="b">B</option></lily-select-with-extras></form>',
+    ) as HTMLFormElement;
+    const wrapper = host.firstElementChild!;
+    const select = host.querySelector("select")!;
+    expect(select.getAttribute("form")).toBe("outer");
+    expect(new FormData(host).getAll("unit")).toEqual(["b"]);
+    wrapper.setAttribute("name", "other");
+    expect(select.name).toBe("other");
+    wrapper.removeAttribute("name");
+    expect(select.hasAttribute("name")).toBe(false);
+});

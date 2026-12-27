@@ -11,6 +11,7 @@
 //   value — initial selection (JSON array or comma-separated); also a live
 //     `value` property of type string[]. See MultiSelect for the deviation.
 //   size — optional number of visible rows.
+//   name, form — the <select>'s submission name and owning form.
 //   required, disabled — presence-based booleans (on the <select>).
 //   ...rest — stays on the wrapper (the host itself).
 //
@@ -20,6 +21,7 @@
 //   - components/multi-select-with-extras/index.md (canonical contract)
 
 import { nameControl, applySelfClassName, moveChildrenInto } from "../lib/dom-utils.js";
+import { setOrRemove } from "../lib/live-element.js";
 import { defaultValues, followSelect, parseValues, selectValues } from "../lib/list-values.js";
 
 export class MultiSelectWithExtras extends HTMLElement {
@@ -31,6 +33,8 @@ export class MultiSelectWithExtras extends HTMLElement {
             "input-id",
             "labelled-by",
             "label",
+            "name",
+            "form",
             "value",
             "size",
             "required",
@@ -46,6 +50,8 @@ export class MultiSelectWithExtras extends HTMLElement {
             applySelfClassName(this, "multi-select-with-extras");
         followSelect(this, select);
         nameControl(this, select);
+        // Only a change to the host's own name or form: one set on the select itself stays.
+        if (name === "name" || name === "form") setOrRemove(select, name, this.getAttribute(name));
         if (name === "value") defaultValues(select, parseValues(this.getAttribute("value")));
     }
 
@@ -60,6 +66,7 @@ export class MultiSelectWithExtras extends HTMLElement {
         const select = document.createElement("select");
         select.multiple = true;
         nameControl(this, select);
+        for (const key of ["name", "form"]) setOrRemove(select, key, this.getAttribute(key));
         const size = this.getAttribute("size");
         if (size !== null) select.setAttribute("size", size);
         if (this.hasAttribute("required")) select.required = true;

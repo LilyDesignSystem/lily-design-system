@@ -22,6 +22,7 @@ From the Storybook story, `components/select-with-extras.stories.ts`.
 
 - `label` — REQUIRED. Accessible label for the select, via aria-label.
 - `value` — initial value; also a live `value` property that proxies to the inner `<select>`.
+- `name`, `form` — the inner `<select>`'s submission name and owning form.
 - `required`, `disabled` — presence-based booleans.
 
 ## References

@@ -16,6 +16,7 @@ Use SelectWithExtras when you need a native select dropdown with additional visu
 ## Props
 
 - `label`: string (required) -- accessible label for the select element, applied via `aria-label`
+- `name`, `form` — strings, optional. The inner `<select>`'s submission name and owning form.
 - `value`: string (default: `""`) -- the currently selected value; bindable via `v-model`
 - `required`: boolean (default: `false`) -- whether the select is required for form validation
 - `disabled`: boolean (default: `false`) -- whether the select is disabled

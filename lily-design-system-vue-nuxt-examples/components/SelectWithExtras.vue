@@ -74,12 +74,18 @@ const props = withDefaults(
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Submission name of the inner select. */
+        name?: string;
+        /** Id of an external form that owns the select. */
+        form?: string;
         /** Whether required. */
         required?: boolean;
         /** Whether disabled. */
         disabled?: boolean;
     }>(),
     {
+        name: undefined,
+        form: undefined,
         required: false,
         disabled: false,
     },
@@ -105,6 +111,8 @@ useFormReset(modelValue, field);
         <slot name="before" />
         <select
             :id="inputId"
+            :name="name"
+            :form="form"
             :aria-labelledby="labelledBy"
             :aria-label="label || undefined"
             ref="field"

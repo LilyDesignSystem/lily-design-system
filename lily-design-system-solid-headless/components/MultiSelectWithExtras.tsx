@@ -29,6 +29,10 @@ export interface MultiSelectWithExtrasProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Submission name of the inner select. */
+    name?: string;
+    /** Id of an external form that owns the select. */
+    form?: string;
     /** Selected values. Bindable. */
     value?: string[];
     /** Visible rows. */
@@ -64,6 +68,8 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "size",
         "required",
@@ -120,6 +126,8 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
                 ref={(el) => (selectRef.current = el)}
                 multiple
                 id={p.inputId}
+                name={p.name}
+                form={p.form}
                 aria-labelledby={p.labelledBy}
                 aria-label={p.label || undefined}
                 size={p.size}

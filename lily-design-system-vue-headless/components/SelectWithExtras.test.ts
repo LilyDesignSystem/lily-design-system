@@ -43,4 +43,21 @@ describe("SelectWithExtras", () => {
         });
         expect(screen.getByTestId("swe")).toBeTruthy();
     });
+
+    // name and form belong on the <select>; on the wrapper, a posted form left the choice out (tasks.md P96-T76).
+    test("the select takes name and form, so a form submits the choice", () => {
+        const form = document.createElement("form");
+        form.id = "outer";
+        document.body.append(form);
+        render(Subject, {
+            container: form.appendChild(document.createElement("div")),
+            props: { label: "L", name: "unit", form: "outer", modelValue: "b" },
+            slots: { default: '<option value="a">A</option><option value="b">B</option>' },
+        });
+        const select = form.querySelector("select")!;
+        expect(select.getAttribute("form")).toBe("outer");
+        expect(new FormData(form).getAll("unit")).toEqual(["b"]);
+        expect(form.querySelector("div[name], div[form]")).toBeNull();
+        form.remove();
+    });
 });
