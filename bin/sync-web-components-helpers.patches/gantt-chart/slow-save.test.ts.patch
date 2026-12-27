@@ -1,0 +1,20 @@
+--- generated-from-html/slow-save.test.ts
++++ lily-design-system-web-components-gantt-chart/slow-save.test.ts
+@@ -106,7 +106,7 @@
+     enter();
+ }
+ const undo = () =>
+-    key(document.querySelector(".gantt-table-td[data-row]")!, "z", { ctrlKey: true });
++    key(document.querySelector(".gantt-chart-td[data-row]")!, "z", { ctrlKey: true });
+
+ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
+     test("the field is busy and its editor open until the save settles", async () => {
+@@ -124,7 +124,7 @@
+         expect(status()).toBe("Points is 8");
+         expect(arrived).not.toContain("Points is 8");
+         expect(document.activeElement).toBe(
+-            document.querySelector('.gantt-table-td[tabindex="0"]'),
++            document.querySelector('.gantt-chart-td[tabindex="0"]'),
+         );
+         expect(asked).toHaveLength(1);
+     });
