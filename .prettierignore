@@ -213,3 +213,11 @@ lily-design-system-html-headless/components/tooltip.html
 lily-design-system-html-headless/components/rail-nav.html
 # Server HTML written by the server-render tests for the hydration tests (tasks.md P75-T3); not committed.
 **/ssr-tests/.out/
+# Generated from shared/*.ts by bin/sync-shared-modules; its --check fails on one missing here.
+lily-design-system-alpine-headless/page-check.js
+lily-design-system-alpine-headless/search-escape.js
+lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput.razor.js
+lily-design-system-html-css-js-examples/assets/js/listbox-controller.js
+lily-design-system-html-headless/components/page-check.js
+lily-design-system-nunjucks-headless/components/page-check.js
+lily-design-system-nunjucks-headless/components/search-escape.js

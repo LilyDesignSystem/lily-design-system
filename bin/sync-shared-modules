@@ -1198,6 +1198,14 @@ for source in sorted((top / "shared" / "vectors").glob("*.json")):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
 
+# A .js copy with its types stripped keeps the gaps they left, which Prettier rejects, so each must be in .prettierignore:
+# without this, CI's lint fails on a new one where bin/test passed (tasks.md P96-T60).
+ignored = set((top / ".prettierignore").read_text().splitlines())
+unlisted = sorted({rel for targets in EXTRA_TARGETS.values() for rel in targets if rel.endswith(".js") and rel not in ignored})
+if unlisted:
+    print("\n".join(f"not in .prettierignore: {rel}" for rel in unlisted))
+    sys.exit(1)
+
 for path in drift:
     print(("drift: " if check else "synced: ") + str(path))
 if check and drift:
