@@ -8,6 +8,7 @@
   "subClasses": [
     "government-banner-details",
     "government-banner-header",
+    "government-banner-headline",
     "government-banner-text",
     "government-banner-toggle"
   ],

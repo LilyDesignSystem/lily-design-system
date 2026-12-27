@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `government-banner`'s header text also has `government-banner-headline`, and `newsletter-signup`'s email field `newsletter-signup-input`, the sub-classes the other catalogs render (tasks.md P96-T76).
 - **Fixed:** `search-input`: the snippet now carries `x-lily-search-input`, so Escape clears the text and stops there, and a dialog or popup around the field stays open. WebKit did neither by itself (tasks.md P96-T60).
 - **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Added:** `x-lily-disabled-focusable`: a button with `aria-disabled="true"`, not the native `disabled`, stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).

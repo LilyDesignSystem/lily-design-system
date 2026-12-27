@@ -289,7 +289,7 @@ mentions-input	automated evidence complete	no	yes	yes	yes	8	8	no	-
 menu	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar-button	key evidence incomplete	no	yes	yes	yes	1	4	no	-
-menu-group	key evidence incomplete	no	yes	yes	yes	1	7	no	-
+menu-group	key evidence incomplete	no	yes	yes	yes	1	8	no	-
 menu-item	key evidence incomplete	no	yes	yes	yes	1	7	no	-
 meter	ARIA evidence incomplete	no	no	no	yes	8	5	no	-
 mockup-browser	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
@@ -412,7 +412,7 @@ split-button	key evidence incomplete	no	yes	yes	yes	5	8	no	-
 split-view	automated evidence complete	no	yes	yes	yes	8	8	no	-
 splitter	automated evidence complete	no	yes	yes	yes	8	8	no	-
 statistic	automated evidence complete	no	no	no	yes	1	8	no	-
-status-light	ARIA evidence incomplete	no	no	no	yes	1	7	no	-
+status-light	automated evidence complete	no	no	no	yes	1	8	no	-
 status-tag	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 step-list	ARIA evidence incomplete	no	no	no	yes	1	6	no	-
 step-list-item	ARIA evidence incomplete	no	no	no	yes	1	7	no	-

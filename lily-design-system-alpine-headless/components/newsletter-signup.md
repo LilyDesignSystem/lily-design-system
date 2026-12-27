@@ -26,7 +26,7 @@ The markup to copy, as the package ships it.
     <!-- Consumer provides email label text -->
     <input
       type="email"
-      class="newsletter-signup-email"
+      class="newsletter-signup-input newsletter-signup-email"
       placeholder=""
       x-bind="field"
     />

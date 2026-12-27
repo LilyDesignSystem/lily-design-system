@@ -17,7 +17,9 @@ The markup to copy, as the package ships it.
   aria-label=""
 >
   <header class="government-banner-header">
-    <span class="government-banner-text"><!-- Consumer provides header text --></span>
+    <span class="government-banner-headline government-banner-text"
+      ><!-- Consumer provides header text --></span
+    >
     <button
       class="government-banner-toggle"
       x-bind="trigger"

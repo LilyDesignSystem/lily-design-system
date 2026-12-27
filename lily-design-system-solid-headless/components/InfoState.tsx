@@ -53,7 +53,7 @@
 //   - WAI-ARIA role="status": https://www.w3.org/WAI/ARIA/apg/patterns/alert/
 
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { children, omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface InfoStateProps {
@@ -88,6 +88,9 @@ export default function InfoState(props: InfoStateProps) {
         "action",
         "children",
     );
+    // Resolved once: reading a JSX prop twice would build it twice.
+    const illustration = children(() => p.illustration);
+    const action = children(() => p.action);
     return (
         <section
             class={`info-state ${p.class}`}
@@ -100,10 +103,12 @@ export default function InfoState(props: InfoStateProps) {
                 p.children
             ) : (
                 <>
-                    {p.illustration !== undefined ? p.illustration : null}
-                    <h2>{p.title}</h2>
-                    {p.description !== undefined ? <p>{p.description}</p> : null}
-                    {p.action !== undefined ? p.action : null}
+                    {illustration() ? (
+                        <div class="info-state-illustration">{illustration()}</div>
+                    ) : null}
+                    <h2 class="info-state-title">{p.title}</h2>
+                    {p.description ? <p class="info-state-description">{p.description}</p> : null}
+                    {action() ? <div class="info-state-action">{action()}</div> : null}
                 </>
             )}
         </section>

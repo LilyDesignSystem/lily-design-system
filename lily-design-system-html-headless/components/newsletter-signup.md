@@ -21,7 +21,7 @@ An email subscription form composition with idle, submitting, success, and error
     Email
     <input
       type="email"
-      class="newsletter-signup-email"
+      class="newsletter-signup-input newsletter-signup-email"
       placeholder="you@example.com"
     />
   </label>
@@ -71,7 +71,7 @@ The markup to copy, as the package ships it, with the script that adds its behav
     <!-- Consumer provides email label text -->
     <input
       type="email"
-      class="newsletter-signup-email"
+      class="newsletter-signup-input newsletter-signup-email"
       placeholder=""
     />
   </label>

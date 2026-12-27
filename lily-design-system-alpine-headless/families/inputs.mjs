@@ -801,7 +801,7 @@ const named = (args) => snippet("editable").replace("lilyEditable('', false, '')
   </header>
   <label class="newsletter-signup-label">
     <!-- Consumer provides email label text -->
-    <input type="email" class="newsletter-signup-email" placeholder="" x-bind="field">
+    <input type="email" class="newsletter-signup-input newsletter-signup-email" placeholder="" x-bind="field">
   </label>
   <button type="submit" class="newsletter-signup-submit" x-bind="submit"><!-- Consumer provides submit button text --></button>
   <p class="newsletter-signup-success" role="status" aria-live="polite" hidden x-bind="success"><!-- Consumer provides success message text --></p>

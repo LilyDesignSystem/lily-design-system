@@ -185,4 +185,26 @@ describe("NewsletterSignup", () => {
         await user.click(screen.getByRole("button", { name: "Subscribe" }));
         expect(handleSubmit).toHaveBeenCalledOnce();
     });
+
+    // Named only when the form posts, so the address never lands in a URL, as in Svelte (tasks.md P96-T76).
+    test("names the email field only for method=post", () => {
+        const { container } = render(() => (
+            <>
+                <Subject
+                    label="A"
+                    emailLabel="Email"
+                    submitLabel="Go"
+                    method="post"
+                />
+                <Subject
+                    label="B"
+                    emailLabel="Email"
+                    submitLabel="Go"
+                />
+            </>
+        ));
+        expect([...container.querySelectorAll("input")].map((i) => i.getAttribute("name"))).toEqual(
+            ["email", null],
+        );
+    });
 });

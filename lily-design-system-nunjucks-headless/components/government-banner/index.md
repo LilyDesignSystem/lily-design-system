@@ -67,7 +67,7 @@ re-renders (or toggles) `expanded` and updates the DOM.
 ## Headless
 
 No CSS or JavaScript bundled. Sub-element classes
-(`government-banner-header`, `government-banner-header-text`,
+(`government-banner-header`, `government-banner-headline` (with its older name, `government-banner-header-text`),
 `government-banner-toggle`, `government-banner-details`) are
 provided as styling hooks only.
 

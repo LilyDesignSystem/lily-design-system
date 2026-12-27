@@ -95,4 +95,16 @@ describe("FeaturePhoto follows its attributes (P50-T28)", () => {
         expect(img.getAttribute("height")).toBe("20");
         expect(figure.querySelector("figcaption")?.textContent).toBe("Cap");
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("classes the image, the caption and its parts", () => {
+        const host = render(
+            '<lily-feature-photo src="/dog.jpg" alt="A dog"><span slot="caption">C</span><span slot="credit">P</span></lily-feature-photo>',
+        );
+        expect(host.querySelector("img")!.className).toBe("feature-photo-image");
+        expect(
+            host.querySelector("figcaption.feature-photo-caption > .feature-photo-caption-text"),
+        ).toBeTruthy();
+        expect(host.querySelector("figcaption > .feature-photo-credit")).toBeTruthy();
+    });
 });

@@ -100,4 +100,12 @@ describe("GovernmentBanner", () => {
             false,
         );
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("the header text carries government-banner-headline", () => {
+        const host = render(`<lily-government-banner ${ATTRS}></lily-government-banner>`);
+        expect(
+            host.querySelector(".government-banner-headline.government-banner-text"),
+        ).toBeTruthy();
+    });
 });

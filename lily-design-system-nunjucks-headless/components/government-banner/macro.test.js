@@ -133,4 +133,12 @@ describe("government-banner", () => {
         button.click();
         expect(details.hidden).toBe(true);
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    it("the header text carries government-banner-headline", () => {
+        const { document } = render("government-banner", baseParams);
+        expect(
+            document.querySelector(".government-banner-headline.government-banner-header-text"),
+        ).toBeTruthy();
+    });
 });

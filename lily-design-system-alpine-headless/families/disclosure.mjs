@@ -54,7 +54,7 @@ export default {
         aria: "aria-expanded and aria-controls on the toggle; details hidden while collapsed",
         markup: `<aside class="government-banner" x-data="lilyCollapsible(false)" x-bind="root" aria-label="">
   <header class="government-banner-header">
-    <span class="government-banner-text"><!-- Consumer provides header text --></span>
+    <span class="government-banner-headline government-banner-text"><!-- Consumer provides header text --></span>
     <button class="government-banner-toggle" x-bind="trigger" aria-controls="government-banner-panel-1">
       <!-- Consumer provides the toggle label -->
     </button>

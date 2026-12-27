@@ -13,7 +13,7 @@ A banner identifying a website as belonging to a government, with an expandable 
   aria-label="Official government website"
 >
   <header class="government-banner-header">
-    <span class="government-banner-text">An official website of …</span>
+    <span class="government-banner-headline government-banner-text">An official website of …</span>
     <button
       type="button"
       class="government-banner-toggle"
@@ -43,7 +43,9 @@ The markup to copy, as the package ships it, with the script that adds its behav
   aria-label=""
 >
   <header class="government-banner-header">
-    <span class="government-banner-text"><!-- Consumer-provided headerText --></span>
+    <span class="government-banner-headline government-banner-text"
+      ><!-- Consumer-provided headerText --></span
+    >
     <button
       type="button"
       class="government-banner-toggle"

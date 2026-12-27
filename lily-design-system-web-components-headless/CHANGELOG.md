@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `lily-newsletter-signup` with `method="post"` names its email field `email`; before, the address was left out of the form. The field also has `newsletter-signup-input`. `lily-feature-photo` classes its image, caption and credit; `lily-info-state` wraps its illustration (and children marked `data-slot="action"`) in the wrappers themes style; `government-banner-headline` is on the header text (tasks.md P96-T76).
 - **Added:** `Expander` takes `slot="trigger"` (the button's content in place of the label), `slot="actions"` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).
 - **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Fixed:** `SearchInput`: Escape now clears text that is there in every browser, and stops there so a dialog or popup around the field stays open; on an empty field it passes through. In WebKit the first Escape closed a modal dialog and kept the text (tasks.md P96-T60).

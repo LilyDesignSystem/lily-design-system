@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // NewsletterSignup component
 //
+import { useAttrs } from "vue";
+
 // An email subscription form composition with idle, submitting, success, and
 // error states. Renders a <form> with optional <header>, an email <input>,
 // a submit <button>, and conditional success/error messages.
@@ -73,6 +75,11 @@ withDefaults(
     },
 );
 
+// Named only when the form posts, so the address never lands in a URL (as in Svelte; tasks.md P96-T76).
+const attrs = useAttrs();
+// A function, not computed: attrs is not reactive, and a render reads it afresh.
+const emailName = () => (String(attrs.method ?? "").toLowerCase() === "post" ? "email" : undefined);
+
 defineEmits<{
     (e: "submit", event: Event): void;
 }>();
@@ -108,6 +115,7 @@ defineEmits<{
             <input
                 type="email"
                 class="newsletter-signup-input"
+                :name="emailName()"
                 :placeholder="emailPlaceholder"
                 :disabled="state === 'submitting'"
             />

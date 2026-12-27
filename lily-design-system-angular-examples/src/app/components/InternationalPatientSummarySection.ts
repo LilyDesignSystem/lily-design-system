@@ -1,4 +1,5 @@
 import {
+    afterEveryRender,
     ChangeDetectionStrategy,
     Component,
     ElementRef,
@@ -86,6 +87,16 @@ export class InternationalPatientSummarySection implements OnInit {
     private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
     constructor() {
+        // Projected meta and warning get the classes the themes style; Svelte wraps them instead, and an always-present
+        // wrapper here would draw an empty warning box (tasks.md P96-T76). After every render: they may come later.
+        afterEveryRender(() => {
+            for (const part of ["meta", "warning"])
+                this.host.nativeElement
+                    .querySelectorAll(`:scope > section > [${part}]`)
+                    .forEach((el) =>
+                        el.classList.add(`international-patient-summary-section-${part}`),
+                    );
+        });
         effect((onCleanup) => {
             if (this.status() !== "none-known") {
                 this.found.set(false);

@@ -104,6 +104,11 @@ export default function NewsletterSignup(props: NewsletterSignupProps) {
         "onSubmit",
     );
     const submitting = () => p.state === "submitting";
+    // Named only when the form posts, so the address never lands in a URL (as in Svelte; tasks.md P96-T76).
+    const emailName = () => {
+        const method = (p as Record<string, unknown>).method;
+        return typeof method === "string" && method.toLowerCase() === "post" ? "email" : undefined;
+    };
     return (
         <form
             class={`newsletter-signup ${p.class}`}
@@ -123,6 +128,7 @@ export default function NewsletterSignup(props: NewsletterSignupProps) {
                 <input
                     class="newsletter-signup-input"
                     type="email"
+                    name={emailName()}
                     disabled={submitting()}
                     placeholder={p.emailPlaceholder}
                 />

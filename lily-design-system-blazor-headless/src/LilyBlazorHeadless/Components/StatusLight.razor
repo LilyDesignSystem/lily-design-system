@@ -5,7 +5,16 @@
     a small colored dot status indicator paired with a status label
 *@
 
-<span class="@($"status-light {CssClass}".Trim())" data-variant="@Variant" role="status" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</span>
+<span class="@($"status-light {CssClass}".Trim())" data-variant="@Variant" role="status" aria-label="@(ChildContent is null ? null : Label)" @attributes="AdditionalAttributes">
+    @if (ChildContent is null)
+    {
+        <span class="status-light-dot" aria-hidden="true"></span><span class="status-light-label">@Label</span>
+    }
+    else
+    {
+        @ChildContent
+    }
+</span>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";

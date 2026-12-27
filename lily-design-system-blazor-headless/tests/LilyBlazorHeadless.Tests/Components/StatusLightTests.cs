@@ -41,4 +41,22 @@ public class StatusLightTests : TestContext
         Assert.Equal("neutral", RenderComponent<StatusLight>(p => p.Add(x => x.Label, "S")).Find(".status-light").GetAttribute("data-variant"));
         Assert.Equal("positive", RenderComponent<StatusLight>(p => p.Add(x => x.Label, "S").Add(x => x.Variant, "positive")).Find(".status-light").GetAttribute("data-variant"));
     }
+
+    // With no content it rendered an empty span: nothing to see, nothing to announce (tasks.md P96-T76).
+    [Fact]
+    public void Without_content_renders_the_dot_and_the_visible_label()
+    {
+        var cut = RenderComponent<StatusLight>(p => p.Add(x => x.Label, "Online"));
+        Assert.Equal("Online", cut.Find(".status-light-label").TextContent);
+        Assert.Equal("true", cut.Find(".status-light-dot").GetAttribute("aria-hidden"));
+        Assert.Null(cut.Find(".status-light").GetAttribute("aria-label"));
+    }
+
+    [Fact]
+    public void Content_replaces_the_dot_and_label_and_keeps_the_name()
+    {
+        var cut = RenderComponent<StatusLight>(p => p.Add(x => x.Label, "Online").AddChildContent("mine"));
+        Assert.Empty(cut.FindAll(".status-light-dot"));
+        Assert.Equal("Online", cut.Find(".status-light").GetAttribute("aria-label"));
+    }
 }

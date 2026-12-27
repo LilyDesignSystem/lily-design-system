@@ -1,6 +1,6 @@
 # InfoState
 
-A `<section role="status">` composition for empty, error, info, or success state messages: an optional illustration, a required `<h2>` title, an optional `<p>` description, and consumer content (typically an action area) appended after. A light-DOM child flagged `data-slot="illustration"` is moved above the title instead of after the description — the closest headless equivalent to the framework ports' separate illustration/action slot props, since this catalog has no shadow root and therefore no native `<slot>` to name them with.
+A `<section role="status">` composition for empty, error, info, or success state messages: an optional illustration, a required `<h2>` title, an optional `<p>` description, and consumer content (typically an action area) appended after. A light-DOM child flagged `data-slot="illustration"` is moved above the title, inside `<div class="info-state-illustration">`, instead of after the description; children flagged `data-slot="action"` are wrapped in `<div class="info-state-action">` — the closest headless equivalent to the framework ports' separate illustration/action slot props, since this catalog has no shadow root and therefore no native `<slot>` to name them with.
 
 - Element: `<lily-info-state>`
 

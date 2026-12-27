@@ -17,7 +17,7 @@ const html = `<form
     <!-- Consumer provides email label text -->
     <input
       type="email"
-      class="newsletter-signup-email"
+      class="newsletter-signup-input newsletter-signup-email"
       placeholder=""
     >
   </label>

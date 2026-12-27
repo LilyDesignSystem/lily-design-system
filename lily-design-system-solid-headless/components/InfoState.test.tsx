@@ -87,4 +87,19 @@ describe("InfoState", () => {
         expect(screen.getByText("Custom content.")).toBeTruthy();
         expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
     });
+
+    // The stable sub-classes the Svelte catalog renders (tasks.md P96-T76).
+    test("wraps each part in its sub-class, building each slot once", () => {
+        const { container } = render(() => (
+            <Subject
+                title="T"
+                description="D"
+                illustration={<svg />}
+                action={<button type="button">A</button>}
+            />
+        ));
+        for (const part of ["illustration", "title", "description", "action"])
+            expect(container.querySelectorAll(`.info-state-${part}`).length).toBe(1);
+        expect(container.querySelectorAll("button").length).toBe(1);
+    });
 });

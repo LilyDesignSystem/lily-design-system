@@ -5,7 +5,13 @@
     a labeled section of menu items within a menu
 *@
 
-<div class="@($"menu-group {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"menu-group {CssClass}".Trim())" role="group" aria-label="@Label" @attributes="AdditionalAttributes">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <div class="menu-group-heading" aria-hidden="true">@Label</div>
+    }
+    @ChildContent
+</div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";

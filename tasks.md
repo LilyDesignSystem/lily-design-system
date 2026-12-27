@@ -5316,7 +5316,7 @@ only when two applications write the same code.
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so
       the Roadmaps project would have to copy them. Ask whether Roadmaps copies them, or Lily publishes them as a package
       (for example `@lilydesignsystem/svelte-compositions`), and record the decision here before any release that Roadmaps adopts.
-- [ ] P96-T60 Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
+- [x] P96-T60 (done 2026-12-27) Follow-ups to P96-T53: AlertDialog, Drawer, Sheet and the other React modals still apply a changed `open` one
       render late (only Dialog was fixed; done 2026-12-18: Drawer, Sheet, SlideOutDrawer and LightboxDialog had it, the others
       never did, `components/modal-open-timing.test.tsx`); React Field follows Svelte (done 2026-12-18, P86-T3); check Vue, Solid and
       Angular for the Combobox controlled-value race and the late Dialog `open`; port SearchInput Escape, Expander
@@ -5327,7 +5327,8 @@ only when two applications write the same code.
       a modal dialog in Playwright's three engines with the Web Components element). HTML, Nunjucks, Alpine and Blazor:
       done 2026-12-27, each with its own small script around the same module.
       The Combobox race checked 2026-12-27 by typing in three engines: Solid lost the first keystroke (P96-T77, fixed);
-      Vue, Angular and Svelte did not. Still to check: the late Dialog `open` in Vue, Solid and Angular.
+      Vue, Angular and Svelte did not. The late Dialog `open` in Vue, Solid and Angular,
+      checked 2026-12-27 by reading their dialogs: each applies `open` in an effect of the same render, with no timer or frame.
       Solid done 2026-12-27: seven components took a changed `open`, `expanded`, `checked` or `pressed` prop never, not
       late (`components/followed-prop.test.tsx`), and `Expander` closed from outside now returns focus.
       Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
@@ -5373,6 +5374,13 @@ only when two applications write the same code.
 - [ ] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
       `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
       render each component and compare with the Svelte catalog's classes.
+      First source scan done 2026-12-27 (45 components differed; most HTML and Alpine gaps are optional parts their snippets
+      do not show). Fixed the same day: `InfoState` had no sub-classes in React and Solid; `MenuGroup` showed no heading in
+      Angular and Blazor; Blazor `StatusLight` with no content was empty; `NewsletterSignup`'s email field had no name with
+      `method="post"` in Vue, Solid and Web Components; `government-banner-headline`, `newsletter-signup-input`,
+      `feature-photo` and Web Components `info-state` parts; Angular's patient summary `meta` and `warning`. Left:
+      Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
+      `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
 - [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
       handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
       WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom

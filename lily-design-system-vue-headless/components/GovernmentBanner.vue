@@ -75,7 +75,7 @@ const panelId: string = `government-banner-panel-${useId()}`;
         :aria-label="label"
     >
         <header class="government-banner-header">
-            <span class="government-banner-text">{{ headerText }}</span>
+            <span class="government-banner-headline government-banner-text">{{ headerText }}</span>
             <button
                 type="button"
                 class="government-banner-toggle"

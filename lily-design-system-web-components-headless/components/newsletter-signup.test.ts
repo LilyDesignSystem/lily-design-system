@@ -120,4 +120,18 @@ describe("NewsletterSignup", () => {
             "Monthly updates, no spam.",
         );
     });
+
+    // Named only when the form posts, so the address never lands in a URL, as in Svelte (tasks.md P96-T76).
+    test("names the email field only for method=post, so FormData has the address", () => {
+        const posts = render(
+            `<lily-newsletter-signup method="post" ${BASE_ATTRS}></lily-newsletter-signup>`,
+        );
+        expect(posts.querySelector("input")!.className).toBe(
+            "newsletter-signup-input newsletter-signup-email",
+        );
+        posts.querySelector("input")!.value = "ada@example.com";
+        expect(new FormData(posts.querySelector("form")!).get("email")).toBe("ada@example.com");
+        const gets = render(`<lily-newsletter-signup ${BASE_ATTRS}></lily-newsletter-signup>`);
+        expect(gets.querySelector("input")!.getAttribute("name")).toBeNull();
+    });
 });
