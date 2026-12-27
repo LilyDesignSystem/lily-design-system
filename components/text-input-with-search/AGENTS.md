@@ -45,6 +45,7 @@
 - `onsearch`: `(value: string) => void` (optional) -- callback when search is triggered
 - `required`: boolean (default: false) -- whether the input is required
 - `disabled`: boolean (default: false) -- whether the input and button are disabled
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`
 
 ## Acceptance Criteria

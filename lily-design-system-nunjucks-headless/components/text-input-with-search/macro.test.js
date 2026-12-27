@@ -56,3 +56,10 @@ it("the server form validates the required query for Enter and the named submit 
         [button, "café"],
     ]);
 });
+
+it("puts name and form on the control, so a form submits it (tasks.md P96-T58)", () => {
+    const { document } = render("text-input-with-search", { name: "n", form: "owner" });
+    const control = document.querySelector("input, textarea");
+    expect(control.getAttribute("name")).toBe("n");
+    expect(control.getAttribute("form")).toBe("owner");
+});

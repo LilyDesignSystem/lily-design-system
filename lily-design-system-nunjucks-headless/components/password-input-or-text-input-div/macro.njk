@@ -6,7 +6,7 @@
   CSS class: password-input-or-text-input-div
 
   Params:
-    id (required for labelling), name, value, label,
+    id (required for labelling), name, form (the id of an outside form), value, label,
     showLabel, hideLabel,
     required, disabled, classes, attributes.
     labelledBy: id(s) of visible text (a heading, a legend) naming the control inside, its aria-labelledby.
@@ -29,6 +29,7 @@
     type="password"
     {%- if p.inputId or p.id %} id="{{ p.inputId or (p.id ~ '-input') }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}
+    {%- if p.form %} form="{{ p.form }}"{% endif %}
     value="{{ p.value | default('') }}"
     {%- if p.required %} required{% endif %}
     {%- if p.disabled %} disabled{% endif %}

@@ -11,6 +11,10 @@ export interface MentionsInputProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Omit for native editing, or update this value in onInput. */
     value?: string;
     /** Character that opens the suggestions panel */
@@ -39,6 +43,8 @@ export default function MentionsInput({
     label,
     inputId,
     labelledBy,
+    name,
+    form,
     value,
     triggerChar = "@",
     expanded = false,
@@ -102,6 +108,8 @@ export default function MentionsInput({
             {...aria.wrapper}
         >
             <input
+                name={name}
+                form={form}
                 className="mentions-input-control"
                 type="text"
                 role="combobox"

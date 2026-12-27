@@ -376,3 +376,12 @@ export function nextId(prefix: string): string {
     uid += 1;
     return `${prefix}-${uid}`;
 }
+
+/** The host's form name and owner, on the control that holds the value, so a form submits it. */
+export function nameFormControl(host: Element, control: Element): void {
+    for (const attribute of ["name", "form"]) {
+        const value = host.getAttribute(attribute);
+        if (value === null) control.removeAttribute(attribute);
+        else control.setAttribute(attribute, value);
+    }
+}

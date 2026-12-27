@@ -23,7 +23,13 @@
 //   - US Web Design System Input Mask: https://designsystem.digital.gov/components/input-mask/
 //   - WAI-ARIA aria-hidden: https://www.w3.org/TR/wai-aria-1.2/#aria-hidden
 
-import { nameControl, applySelfClassName, DESCRIBED, describeControl } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    DESCRIBED,
+    describeControl,
+    nameFormControl,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class InputWithMask extends HTMLElement {
@@ -32,6 +38,8 @@ export class InputWithMask extends HTMLElement {
     // A change to mask, label, value (the default), placeholder, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
         return [
+            "name",
+            "form",
             "input-id",
             "labelled-by",
             "mask",
@@ -56,6 +64,7 @@ export class InputWithMask extends HTMLElement {
         this.setAttribute("data-mask", mask);
         display.textContent = mask;
         nameControl(this, input);
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         setOrRemove(input, "placeholder", this.getAttribute("placeholder"));
         input.disabled = this.hasAttribute("disabled");
@@ -77,6 +86,7 @@ export class InputWithMask extends HTMLElement {
         input.type = "text";
         input.className = "input-with-mask-control";
         nameControl(this, input);
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         const placeholder = this.getAttribute("placeholder");
         if (placeholder !== null) input.placeholder = placeholder;

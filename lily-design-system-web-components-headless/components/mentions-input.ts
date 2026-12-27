@@ -33,12 +33,15 @@ import {
     nextId,
     describeControl,
     DESCRIBED,
+    nameFormControl,
 } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class MentionsInput extends HTMLElement {
     static get observedAttributes(): string[] {
         return [
+            "name",
+            "form",
             "input-id",
             "labelled-by",
             "label",
@@ -101,6 +104,7 @@ export class MentionsInput extends HTMLElement {
         if (!input || !suggestions) return;
 
         nameControl(this, input);
+        nameFormControl(this, input);
 
         const value = this.getAttribute("value");
         // defaultValue too: a form reset restores an input to its default, so the initial value must be it.

@@ -65,6 +65,10 @@ export interface PasswordInputOrTextInputDivProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     value?: string;
     showToggle?: boolean;
     toggleLabel: string;
@@ -91,6 +95,8 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "showToggle",
         "toggleLabel",
@@ -133,6 +139,8 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
             {...aria().wrapper}
         >
             <input
+                name={p.name}
+                form={p.form}
                 ref={(el) => {
                     field = el;
                 }}

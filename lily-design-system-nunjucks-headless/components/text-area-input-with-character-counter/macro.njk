@@ -8,7 +8,7 @@
   HTML tag: <div> wrapping <textarea> + <span>
   CSS class: text-area-input-with-character-counter
 
-  Params: id, name, value, maximum, rows (default 5), label, required,
+  Params: id, name, form (the id of an outside form), value, maximum, rows (default 5), label, required,
     disabled, placeholder, classes, attributes.
     counterTemplate: the counter's words in the page's language, {count} and {max} filled in.
       Default "{count} / {max}".
@@ -33,6 +33,7 @@
     id="{{ p.inputId or (textAreaInputId ~ '-textarea') }}"
     rows="{{ p.rows | default(5) }}"
     {%- if p.name %} name="{{ p.name }}"{% endif %}
+    {%- if p.form %} form="{{ p.form }}"{% endif %}
     {%- if p.maximum %} maxlength="{{ p.maximum }}" aria-describedby="{{ textAreaInputId }}-counter"{% endif %}
     {%- if p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.label %} aria-label="{{ p.label }}"{% endif %}

@@ -104,6 +104,7 @@
       <li><code>onsearch</code>: <code>(value: string) =&gt; void</code> (optional) -- callback when search is triggered</li>
       <li><code>required</code>: boolean (default: false) -- whether the input is required</li>
       <li><code>disabled</code>: boolean (default: false) -- whether the input and button are disabled</li>
+      <li><code>name</code>, <code>form</code>: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the wrapper <code>&lt;div&gt;</code></li>
     </ul>
 </section>

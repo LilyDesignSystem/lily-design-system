@@ -53,6 +53,10 @@ const props = withDefaults(
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Form field name, on the inner control, so a form submits what was typed. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         maxLength: number;
         counterTemplate?: string;
         /** Milliseconds of quiet before the counter's status takes the new count. */
@@ -119,6 +123,8 @@ const aria = () =>
         v-bind="{ ...$attrs, ...aria().wrapper }"
     >
         <textarea
+            :name="name"
+            :form="form"
             :id="inputId"
             v-bind="aria().control"
             ref="field"

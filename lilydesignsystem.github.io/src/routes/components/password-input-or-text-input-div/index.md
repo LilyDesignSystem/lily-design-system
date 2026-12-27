@@ -27,6 +27,7 @@ This component is useful for login forms, registration forms, account settings, 
 - `toggleLabel`: string (required) -- accessible label for the toggle button
 - `required`: boolean (default: `false`) -- whether the input is required
 - `disabled`: boolean (default: `false`) -- whether the input is disabled
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`
 
 ## Usage

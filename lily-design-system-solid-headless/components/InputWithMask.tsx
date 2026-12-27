@@ -53,6 +53,10 @@ export interface InputWithMaskProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Format mask, e.g. "(___) ___-____" */
     mask: string;
     /** Input value */
@@ -74,6 +78,8 @@ export default function InputWithMask(props: InputWithMaskProps) {
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "mask",
         "value",
         "placeholder",
@@ -101,6 +107,8 @@ export default function InputWithMask(props: InputWithMaskProps) {
                 {p.mask}
             </span>
             <input
+                name={p.name}
+                form={p.form}
                 class="input-with-mask-control"
                 type="text"
                 id={p.inputId}

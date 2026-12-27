@@ -20,7 +20,7 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => PasswordInputOrTextInputDiv, "value")],
     standalone: true,
     template: `<div class="password-input-or-text-input-div {{ className() }}">
-        <input
+        <input [attr.name]="name() || null" [attr.form]="form() || null"
             [type]="visible() ? 'text' : 'password'"
             [attr.aria-label]="label() || ariaLabel() || null"
             [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
@@ -72,6 +72,10 @@ export class PasswordInputOrTextInputDiv implements OnInit {
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>();
     readonly toggleLabel = input.required<string>();
     readonly value = model<string>("");
     readonly showToggle = input<boolean>(true);

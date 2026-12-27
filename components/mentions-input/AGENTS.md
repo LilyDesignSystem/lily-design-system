@@ -49,6 +49,7 @@ Filtering is the consumer's, from the query it is told. From `shared/widget-keys
 - `disabled`: boolean (default: false)
 - `oninput` / `onInput`: callback (optional)
 - `children`: slot — suggestions content
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: any additional HTML attributes
 - Wrapping (fixed): ArrowDown and ArrowUp wrap while the list is open.
 - Closing (fixed): Escape, writing a mention and leaving the input close the list.

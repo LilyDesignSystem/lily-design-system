@@ -32,7 +32,7 @@ let nextId = 0;
     providers: [provideFormValue(() => MentionsInput, "value")],
     standalone: true,
     template: `<div class="mentions-input {{ className() }}" [attr.data-trigger-char]="triggerChar()">
-        <input
+        <input [attr.name]="name() || null" [attr.form]="form() || null"
             class="mentions-input-control"
             type="text"
             role="combobox"
@@ -100,6 +100,10 @@ export class MentionsInput {
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>();
     /** The text (two-way). */
     readonly value = model<string>("");
     /** The character that opens the suggestions, published as data-trigger-char. */

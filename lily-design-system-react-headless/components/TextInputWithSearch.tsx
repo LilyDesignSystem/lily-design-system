@@ -52,6 +52,10 @@ export interface TextInputWithSearchProps {
     label?: string;
     /** Accessible name for the text input */
     inputLabel: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Accessible label and text for the search button */
     searchLabel: string;
     /** Optional controlled value. Omit for native text editing. */
@@ -73,6 +77,8 @@ export default function TextInputWithSearch({
     className = "",
     label,
     inputLabel,
+    name,
+    form,
     searchLabel,
     value,
     placeholder = undefined,
@@ -106,6 +112,8 @@ export default function TextInputWithSearch({
             {...restProps}
         >
             <input
+                name={name}
+                form={form}
                 ref={field}
                 type="text"
                 aria-label={inputLabel}

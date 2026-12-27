@@ -14,7 +14,7 @@ import { provideFormValue } from "./form-value";
     standalone: true,
     template: `<div class="input-with-mask {{ className() }}" [attr.data-mask]="mask()">
         <span class="input-with-mask-display" aria-hidden="true">{{ mask() }}</span>
-        <input
+        <input [attr.name]="name() || null" [attr.form]="form() || null"
             class="input-with-mask-control"
             type="text"
             [attr.aria-label]="label() || ariaLabel() || null" [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
@@ -53,6 +53,10 @@ export class InputWithMask {
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>();
     readonly mask = input.required<string>();
     readonly value = model<string>("");
     readonly placeholder = input<string>("");

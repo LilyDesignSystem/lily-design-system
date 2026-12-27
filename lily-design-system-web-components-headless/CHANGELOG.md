@@ -15,10 +15,11 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `name` and `form` on `lily-input-with-mask`, `lily-mentions-input`, `lily-password-input-or-text-input-div`, `lily-text-area-input-with-character-counter` and `lily-text-input-with-search` now reach the inner control, so a form submits what was typed (tasks.md P96-T58).
+
 ## 0.21.0 — 2026-12-27
 
 - **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
-
 - **Fixed:** `lily-byline` had no sub-classes. The authors are now in `.byline-authors`, and children marked `slot="published"` or `slot="updated"` in `.byline-published` and `.byline-updated`, as in the other catalogs (tasks.md P96-T76).
 - **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` set on an element after it was shown, as validation does, never reached the input, select, textarea, button or fieldset inside; only the values present at first were copied. They are followed now, beside any words a `lily-field` adds. `lily-date-field`, `lily-signature-pad` and `lily-alert-dialog` read your `aria-describedby` after their own description instead of replacing it (tasks.md P96-T30).
 - **Fixed:** `aria-describedby`, `aria-invalid` and `aria-errormessage` written on a composite (`lily-autosuggest`, `lily-editable`, `lily-tree-select` and nine more) stayed on the wrapper, where nothing reads them. They now go on the control inside, after any id the control already has, and follow a change (tasks.md P96-T30).

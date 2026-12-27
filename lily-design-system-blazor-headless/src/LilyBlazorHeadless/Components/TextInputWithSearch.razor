@@ -20,13 +20,17 @@
 *@
 
 <div class="@($"text-input-with-search {CssClass}".Trim())" role="search" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
-    <input type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="EditAsync" @bind:event="oninput" />
+    <input name="@Name" form="@Form" type="text" aria-label="@InputLabel" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @ref="_field" @bind:get="Value" @bind:set="EditAsync" @bind:event="oninput" />
     <button type="button" aria-label="@SearchLabel" disabled="@Disabled" @ref="_button" @onclick="SearchAsync">@SearchLabel</button>
 </div>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public string InputLabel { get; set; } = "";
+    /// <summary>Form field name, on the inner control, so a form submits what was typed.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form the control belongs to, when the component is outside it.</summary>
+    [Parameter] public string? Form { get; set; }
     [Parameter, EditorRequired] public string SearchLabel { get; set; } = "";
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public bool Required { get; set; }

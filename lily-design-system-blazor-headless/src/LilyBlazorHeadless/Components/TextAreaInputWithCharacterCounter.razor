@@ -22,7 +22,7 @@
 
 @{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy, _counterId); }
 <div class="@($"text-area-input-with-character-counter {CssClass}".Trim())" @attributes="aria.Wrapper">
-    <textarea id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
+    <textarea name="@Name" form="@Form" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" maxlength="@MaxLength" rows="@Rows" placeholder="@Placeholder" required="@Required" disabled="@Disabled" @bind:get="Value" @bind:set="SetValueAsync" @bind:event="oninput"></textarea>
     <span id="@_counterId"><span aria-hidden="true">@CounterText</span><span class="screen-reader-span" role="status"><DelayedContent Content="@StatusText" Version="@_version" /></span></span>
 </div>
 
@@ -35,6 +35,10 @@
     [Parameter] public string? InputId { get; set; }
     /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
     [Parameter] public string? LabelledBy { get; set; }
+    /// <summary>Form field name, on the inner control, so a form submits what was typed.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form the control belongs to, when the component is outside it.</summary>
+    [Parameter] public string? Form { get; set; }
     [Parameter, EditorRequired] public int MaxLength { get; set; }
     [Parameter, EditorRequired] public string CounterTemplate { get; set; } = "";
     [Parameter] public int? Rows { get; set; }

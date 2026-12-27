@@ -32,6 +32,7 @@ another trigger.
 - `disabled`: boolean (default: false)
 - `oninput` / `onInput`: callback (optional) -- input change handler
 - `children`: slot -- suggestions panel content (typically a Listbox)
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: any additional HTML attributes
 
 ## Usage

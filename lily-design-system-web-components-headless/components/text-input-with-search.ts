@@ -25,7 +25,7 @@
 //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
 import { searchValue } from "../lib/search-action.js";
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFormControl } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class TextInputWithSearch extends HTMLElement {
@@ -37,6 +37,8 @@ export class TextInputWithSearch extends HTMLElement {
     // (tasks.md P50-T28).
     static get observedAttributes(): string[] {
         return [
+            "name",
+            "form",
             "label",
             "input-label",
             "search-label",
@@ -56,6 +58,7 @@ export class TextInputWithSearch extends HTMLElement {
             applySelfClassName(this, "text-input-with-search");
         setOrRemove(this, "aria-label", this.getAttribute("label"));
         setOrRemove(input, "aria-label", this.getAttribute("input-label"));
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         setOrRemove(input, "placeholder", this.getAttribute("placeholder"));
         input.required = this.hasAttribute("required");
@@ -80,6 +83,7 @@ export class TextInputWithSearch extends HTMLElement {
         input.type = "text";
         const inputLabel = this.getAttribute("input-label");
         if (inputLabel !== null) input.setAttribute("aria-label", inputLabel);
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         const placeholder = this.getAttribute("placeholder");
         if (placeholder !== null) input.placeholder = placeholder;

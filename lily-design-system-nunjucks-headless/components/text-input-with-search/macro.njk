@@ -4,7 +4,7 @@
   HTML tag: <div> wrapping <input type="search"> + <button>
   CSS class: text-input-with-search
 
-  Params: id, name, value, label (names the search landmark, and the input unless inputLabel does),
+  Params: id, name, form (the id of an outside form), value, label (names the search landmark, and the input unless inputLabel does),
     inputLabel, placeholder, searchLabel (required),
     required, disabled, classes, attributes.
     labelledBy: id(s) of visible text (a heading, a legend) naming the group, and any field inside with no name of its
@@ -31,6 +31,7 @@
     id="{{ inputId }}"
     value="{{ p.value | default('') }}"
     {%- if p.name %} name="{{ p.name }}"{% endif %}
+    {%- if p.form %} form="{{ p.form }}"{% endif %}
     {%- if p.inputLabel or p.label %} aria-label="{{ p.inputLabel or p.label }}"
     {%- elif p.labelledBy %} aria-labelledby="{{ p.labelledBy }}"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}

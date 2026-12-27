@@ -100,6 +100,7 @@
       <li><code>placeholder</code>: string (optional)</li>
       <li><code>disabled</code>: boolean (default: false)</li>
       <li><code>onInput</code> / <code>oninput</code>: callback (optional)</li>
+      <li><code>name</code>, <code>form</code>: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).</li>
       <li><code>...restProps</code>: any additional HTML attributes</li>
     </ul>
 </section>

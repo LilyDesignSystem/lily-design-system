@@ -28,6 +28,7 @@ import {
     nextId,
     DESCRIBED,
     describeControl,
+    nameFormControl,
 } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -45,6 +46,8 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
     // shown (tasks.md P50-T28), and the count is written again.
     static get observedAttributes(): string[] {
         return [
+            "name",
+            "form",
             "input-id",
             "labelled-by",
             "label",
@@ -68,6 +71,7 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
         if (!this.classList.contains("text-area-input-with-character-counter"))
             applySelfClassName(this, "text-area-input-with-character-counter");
         nameControl(this, textarea);
+        nameFormControl(this, textarea);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         this.#maxLength = Number(this.getAttribute("max-length") ?? "0") || 0;
         textarea.maxLength = this.#maxLength;
@@ -99,6 +103,7 @@ export class TextAreaInputWithCharacterCounter extends HTMLElement {
         const counterId = nextId("text-area-input-with-character-counter-counter");
         textarea.setAttribute("aria-describedby", counterId);
         nameControl(this, textarea);
+        nameFormControl(this, textarea);
 
         const counter = document.createElement("span");
         counter.id = counterId;

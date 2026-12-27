@@ -44,6 +44,8 @@
         label = undefined,
         inputId = undefined,
         labelledBy = undefined,
+        name = undefined,
+        form = undefined,
         mask,
         value = $bindable(""),
         placeholder = undefined,
@@ -59,6 +61,10 @@
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Form field name, on the inner control, so a form submits what was typed. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         /** Format mask placeholder (REQUIRED) */
         mask: string;
         /** Bindable input value */
@@ -102,6 +108,8 @@
         aria-hidden="true">{mask}</span
     >
     <input
+        {name}
+        {form}
         {@attach inputReset(null, (input) => (value = input.value))}
         class="input-with-mask-control"
         type="text"

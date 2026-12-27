@@ -21,6 +21,7 @@
     disabled     boolean  Disables the input.
     id           string   id for the inner input.
     name         string   name for the inner input.
+    form         string   The id of the form the control belongs to, when the component is outside it.
     text         string   Plain text content for the suggestions
                           panel (escaped).
     html         string   Raw HTML content for the suggestions panel
@@ -57,6 +58,7 @@
     value="{{ p.value | default('') }}"
     {%- if p.inputId or p.id %} id="{{ p.inputId or p.id }}"{% endif %}
     {%- if p.name %} name="{{ p.name }}"{% endif %}
+    {%- if p.form %} form="{{ p.form }}"{% endif %}
     {%- if p.placeholder %} placeholder="{{ p.placeholder }}"{% endif %}
     {%- if p.disabled %} disabled{% endif %}
   >

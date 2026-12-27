@@ -56,6 +56,8 @@
         label = undefined,
         inputId = undefined,
         labelledBy = undefined,
+        name = undefined,
+        form = undefined,
         value = $bindable(""),
         maxLength,
         counterTemplate = "{count} / {max}",
@@ -71,6 +73,10 @@
         inputId?: string;
         /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby. Takes precedence over the forwarded name (tasks.md P85-T24). */
         labelledBy?: string;
+        /** Form field name, on the inner control, so a form submits what was typed. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         value?: string;
         maxLength: number;
         counterTemplate?: string;
@@ -141,6 +147,8 @@
     {...aria.wrapper}
 >
     <textarea
+        {name}
+        {form}
         id={inputId}
         {...aria.control}
         defaultValue={initialValue}

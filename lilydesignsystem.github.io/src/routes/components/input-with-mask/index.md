@@ -29,6 +29,7 @@ identifiers that have a predictable character pattern.
 - `placeholder`: string (optional) -- input placeholder
 - `disabled`: boolean (default: false) -- disabled state
 - `onInput` / `oninput`: callback (optional) -- input change handler
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: any additional HTML attributes
 
 ## Usage

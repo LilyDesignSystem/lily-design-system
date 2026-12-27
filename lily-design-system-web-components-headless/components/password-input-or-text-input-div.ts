@@ -22,7 +22,13 @@
 //   - HTML password input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/password
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { nameControl, applySelfClassName, DESCRIBED, describeControl } from "../lib/dom-utils.js";
+import {
+    nameControl,
+    applySelfClassName,
+    DESCRIBED,
+    describeControl,
+    nameFormControl,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class PasswordInputOrTextInputDiv extends HTMLElement {
@@ -34,6 +40,8 @@ export class PasswordInputOrTextInputDiv extends HTMLElement {
     // P50-T28). The toggle comes and goes with show-toggle; hiding it hides the password again.
     static get observedAttributes(): string[] {
         return [
+            "name",
+            "form",
             "input-id",
             "labelled-by",
             "label",
@@ -55,6 +63,7 @@ export class PasswordInputOrTextInputDiv extends HTMLElement {
         if (!this.classList.contains("password-input-or-text-input-div"))
             applySelfClassName(this, "password-input-or-text-input-div");
         nameControl(this, input);
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         input.required = this.hasAttribute("required");
         input.disabled = this.hasAttribute("disabled");
@@ -93,6 +102,7 @@ export class PasswordInputOrTextInputDiv extends HTMLElement {
         // Revealed as text, a password would reach an enhanced spellchecker, which can send it to a cloud service.
         input.spellcheck = false;
         nameControl(this, input);
+        nameFormControl(this, input);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

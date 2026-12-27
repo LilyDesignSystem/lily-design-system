@@ -46,6 +46,10 @@ const props = withDefaults(
     defineProps<{
         label?: string;
         inputLabel: string;
+        /** Form field name, on the inner control, so a form submits what was typed. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         searchLabel: string;
         placeholder?: string;
         onsearch?: (value: string) => void;
@@ -94,6 +98,8 @@ function handleSearch(event: KeyboardEvent | MouseEvent) {
         :aria-label="label || undefined"
     >
         <input
+            :name="name"
+            :form="form"
             type="text"
             :aria-label="inputLabel"
             ref="field"

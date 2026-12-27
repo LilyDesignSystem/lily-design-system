@@ -7,10 +7,11 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `name` and `form` on `InputWithMask`, `MentionsInput`, `PasswordInputOrTextInputDiv`, `TextAreaInputWithCharacterCounter` and `TextInputWithSearch`. They go on the inner control, so a form now submits what was typed; before, `name` landed on the wrapper and the value was left out (tasks.md P96-T58).
+
 ## 0.21.0 — 2026-12-27
 
 - **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and respect the requested preload setting, including `none`. The default remains `auto`.
-
 - **Fixed:** `lily-video-player` gives projected `[controls]` and `[caption]` content the classes `video-player-controls` and `video-player-caption` (tasks.md P96-T76).
 - **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
   `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and

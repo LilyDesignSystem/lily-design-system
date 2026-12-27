@@ -28,7 +28,7 @@ let nextId = 0;
     providers: [provideFormValue(() => TextAreaInputWithCharacterCounter, "value")],
     standalone: true,
     template: `<div class="text-area-input-with-character-counter {{ className() }}">
-        <textarea
+        <textarea [attr.name]="name() || null" [attr.form]="form() || null"
             [attr.aria-label]="label() || ariaLabel() || null"
             [attr.id]="inputId() || null" [attr.aria-labelledby]="labelledBy() || ariaLabelledby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
             [attr.aria-describedby]="described()"
@@ -75,6 +75,10 @@ export class TextAreaInputWithCharacterCounter implements OnInit {
     readonly inputId = input<string | undefined>();
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     readonly labelledBy = input<string | undefined>();
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>();
     readonly maxLength = input.required<number>();
     readonly counterTemplate = input.required<string>();
     readonly value = model<string>("");

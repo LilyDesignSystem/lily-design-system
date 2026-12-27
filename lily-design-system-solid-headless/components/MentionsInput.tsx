@@ -51,6 +51,10 @@ export interface MentionsInputProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Input value */
     value?: string;
     /** Character that opens the suggestions panel */
@@ -91,6 +95,8 @@ export default function MentionsInput(props: MentionsInputProps) {
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "triggerChar",
         "expanded",
@@ -142,6 +148,8 @@ export default function MentionsInput(props: MentionsInputProps) {
             {...aria().wrapper}
         >
             <input
+                name={p.name}
+                form={p.form}
                 // On the field itself, and before the keys module's listener: that one asks the consumer to open the list, and
                 // a delegated onInput would come only after Solid had drawn the old value back over the keystroke (P96-T77).
                 ref={(el) =>

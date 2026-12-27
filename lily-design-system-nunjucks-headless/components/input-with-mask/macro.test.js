@@ -93,3 +93,10 @@ describe("input-with-mask", () => {
         expect(html).not.toContain("<style");
     });
 });
+
+it("puts name and form on the control, so a form submits it (tasks.md P96-T58)", () => {
+    const { document } = render("input-with-mask", { name: "n", form: "owner" });
+    const control = document.querySelector("input, textarea");
+    expect(control.getAttribute("name")).toBe("n");
+    expect(control.getAttribute("form")).toBe("owner");
+});

@@ -15,7 +15,7 @@ import { provideFormValue } from "./form-value";
     providers: [provideFormValue(() => TextInputWithSearch, "value")],
     standalone: true,
     template: `<div class="text-input-with-search {{ className() }}" role="search" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
-        <input #field
+        <input #field [attr.name]="name() || null" [attr.form]="form() || null"
             type="text"
             [attr.aria-label]="inputLabel() || null"
             [value]="value()"
@@ -44,6 +44,10 @@ export class TextInputWithSearch implements OnInit {
     /** An accessible name written as `aria-label`; like `label`, it goes on the element inside, not the host. */
     readonly ariaLabel = input<string | undefined>(undefined, { alias: "aria-label" });
     readonly inputLabel = input.required<string>();
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    readonly name = input<string>("");
+    /** The id of the form the control belongs to, when the component is outside it. */
+    readonly form = input<string>();
     readonly searchLabel = input.required<string>();
     readonly value = model<string>("");
     readonly placeholder = input<string>("");

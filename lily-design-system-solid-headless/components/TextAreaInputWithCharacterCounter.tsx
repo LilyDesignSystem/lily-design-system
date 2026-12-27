@@ -56,6 +56,10 @@ export interface TextAreaInputWithCharacterCounterProps {
     inputId?: string;
     /** The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24). */
     labelledBy?: string;
+    /** Form field name, on the inner control, so a form submits what was typed. */
+    name?: string;
+    /** The id of the form the control belongs to, when the component is outside it. */
+    form?: string;
     /** Current text-area-input value */
     value?: string;
     /** Maximum number of characters allowed */
@@ -97,6 +101,8 @@ export default function TextAreaInputWithCharacterCounter(
         "label",
         "inputId",
         "labelledBy",
+        "name",
+        "form",
         "value",
         "maxLength",
         "counterTemplate",
@@ -147,6 +153,8 @@ export default function TextAreaInputWithCharacterCounter(
             {...aria().wrapper}
         >
             <textarea
+                name={p.name}
+                form={p.form}
                 id={p.inputId}
                 {...aria().control}
                 // Solid writes a true boolean as an empty attribute, which says "not invalid".

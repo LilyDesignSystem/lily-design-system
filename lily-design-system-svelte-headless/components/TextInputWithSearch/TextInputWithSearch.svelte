@@ -51,6 +51,8 @@
         class: className = "",
         label = undefined,
         inputLabel,
+        name = undefined,
+        form = undefined,
         searchLabel,
         value = $bindable(""),
         placeholder = undefined,
@@ -62,6 +64,10 @@
         /** The group's name; optional when aria-labelledby names it, and an empty label renders no aria-label (tasks.md P85-T24). */
         label?: string;
         inputLabel: string;
+        /** Form field name, on the inner control, so a form submits what was typed. */
+        name?: string;
+        /** The id of the form the control belongs to, when the component is outside it. */
+        form?: string;
         searchLabel: string;
         value?: string;
         placeholder?: string;
@@ -107,6 +113,8 @@
     {...restProps}
 >
     <input
+        {name}
+        {form}
         bind:this={field}
         type="text"
         aria-label={inputLabel}

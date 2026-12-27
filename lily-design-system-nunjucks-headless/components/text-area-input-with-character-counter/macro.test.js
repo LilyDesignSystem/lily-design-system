@@ -70,3 +70,13 @@ describe("text-area-input-with-character-counter", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+it("puts name and form on the control, so a form submits it (tasks.md P96-T58)", () => {
+    const { document } = render("text-area-input-with-character-counter", {
+        name: "n",
+        form: "owner",
+    });
+    const control = document.querySelector("input, textarea");
+    expect(control.getAttribute("name")).toBe("n");
+    expect(control.getAttribute("form")).toBe("owner");
+});

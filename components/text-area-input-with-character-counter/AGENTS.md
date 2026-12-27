@@ -44,6 +44,7 @@
 - `placeholder`: string (optional) -- placeholder text for the text-area-input
 - `required`: boolean (default: false) -- whether the text-area-input is required
 - `disabled`: boolean (default: false) -- whether the text-area-input is disabled
+- `name`, `form`: string (optional) -- put on the inner control, so a form submits what was typed (tasks.md P96-T58).
 - `...restProps`: unknown -- additional attributes spread onto the wrapper `<div>`
 
 ## Acceptance Criteria

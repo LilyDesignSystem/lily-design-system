@@ -10,7 +10,7 @@
 
 @{ var aria = CompositeAria.For(AdditionalAttributes, Label, InputId, LabelledBy); }
 <div @ref="Root" class="@($"mentions-input {CssClass}".Trim())" data-trigger-char="@TriggerChar" @attributes="aria.Wrapper">
-    <input class="mentions-input-control" type="text" role="combobox" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" aria-haspopup="listbox" aria-controls="@_listId" aria-expanded="@(Expanded ? "true" : "false")" aria-autocomplete="list" @bind:get="Value" placeholder="@Placeholder" disabled="@Disabled" @bind:set="@(v => HandleInput(new ChangeEventArgs { Value = v }))" @bind:event="oninput" />
+    <input name="@Name" form="@Form" class="mentions-input-control" type="text" role="combobox" id="@InputId" aria-labelledby="@aria.LabelledBy" aria-label="@aria.Label" aria-describedby="@aria.DescribedBy" aria-invalid="@aria.Invalid" aria-errormessage="@aria.ErrorMessage" aria-haspopup="listbox" aria-controls="@_listId" aria-expanded="@(Expanded ? "true" : "false")" aria-autocomplete="list" @bind:get="Value" placeholder="@Placeholder" disabled="@Disabled" @bind:set="@(v => HandleInput(new ChangeEventArgs { Value = v }))" @bind:event="oninput" />
     <div class="mentions-input-suggestions" id="@_listId" popover="manual" @ref="Panel">@ChildContent</div>
 </div>
 
@@ -20,6 +20,10 @@
     [Parameter] public string? InputId { get; set; }
     /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
     [Parameter] public string? LabelledBy { get; set; }
+    /// <summary>Form field name, on the inner control, so a form submits what was typed.</summary>
+    [Parameter] public string? Name { get; set; }
+    /// <summary>The id of the form the control belongs to, when the component is outside it.</summary>
+    [Parameter] public string? Form { get; set; }
     /// <summary>The text, bindable.</summary>
     [Parameter] public string Value { get; set; } = "";
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
