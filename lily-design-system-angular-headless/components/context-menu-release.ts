@@ -6,8 +6,21 @@
 // with no pointerdown before it is the opening press's release, and the close it causes is undone before the
 // component's own toggle handler hears of it. Any other press or key ends the watch, and a closed menu keeps no
 // listeners.
+//
+// Call it before moving focus into the menu. A light dismiss gives focus back to nothing, and a popover shown again
+// gives it back to whatever has focus then: so what had focus before the menu is focused first, and Escape, a chosen
+// item and Tab find their way back to it.
+
+// What had focus before each menu, kept so that watching again while focus is already inside does not lose it.
+const openers = new WeakMap<HTMLElement, HTMLElement>();
 
 export function keepOpenThroughOpeningRelease(menu: HTMLElement): () => void {
+    const root = menu.getRootNode() as Document | ShadowRoot;
+    const focused = (): HTMLElement | null => root.activeElement as HTMLElement | null;
+    const before = focused();
+    if (!before || before === menu.ownerDocument.body) openers.delete(menu);
+    else if (!menu.contains(before)) openers.set(menu, before);
+    const opener = openers.get(menu);
     let pressed = false;
     let release = false;
     const down = (): void => {
@@ -23,8 +36,15 @@ export function keepOpenThroughOpeningRelease(menu: HTMLElement): () => void {
         if (!release || (event as ToggleEvent).newState !== "closed") return;
         release = false;
         event.stopImmediatePropagation();
+        const inside = focused();
+        opener?.focus();
         menu.showPopover?.();
-        menu.querySelector<HTMLElement>("[role='menuitem']")?.focus();
+        // Where the component had put it, else the first item that can be used, else the menu itself.
+        const usable = '[role^="menuitem"]:not(:disabled,[aria-disabled="true"],[hidden])';
+        (inside && menu.contains(inside)
+            ? inside
+            : (menu.querySelector<HTMLElement>(usable) ?? menu)
+        ).focus();
     };
     document.addEventListener("pointerdown", down, true);
     document.addEventListener("keydown", down, true);

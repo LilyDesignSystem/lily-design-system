@@ -4288,7 +4288,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `returnFocus`. Left, for a maintainer decision: zoneless Angular and Blazor, which would each need a document
       listener while dialogs are closed, which [spec/headless](spec/headless/index.md) forbids. Blazor's click test is
       skipped in WebKit.
-- [ ] P85-T17 Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
+- [x] P85-T17 (done 2026-12-27) Menu near a viewport edge [41], with P85-T8: anchor-positioning hooks with fallbacks, a `MenuGroup` heading
       hook, focus when every item is unavailable.
       Svelte done, checked 2026-12-18: `triggerAttributes` and `popupAttributes` take the anchor styles, and the popup stays whole
       and reachable without anchor positioning (`browser-tests/popup-placement-edge.browser.ts`); `.menu-group-heading`
@@ -4298,6 +4298,12 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Vue, Solid, Angular and Web Components done 2026-12-19: `menuLabel`, `initialFocus`, `triggerAttributes`, `popupAttributes`
       and the popover's source on ArrowDown (`dropdown-menu-options` tests, jsdom only; `shared/part-attributes.ts`). Blazor
       the same; HTML, Nunjucks and Alpine.js `data-initial-focus="first"`, the rest being the consumer's own markup there.
+      Real-browser runs 2026-12-27 (one-off harness; Chromium, Firefox, WebKit): `DropdownMenu` passes 56 checks in Svelte,
+      Vue, Solid, Angular and Web Components. `ContextMenu` did not in any catalog: after a right-click in Firefox and
+      WebKit focus was lost on closing, and Vue, Solid, Angular, Web Components, Alpine and Blazor did not focus a menu with
+      every item disabled. Fixed (`shared/context-menu-release.ts` and the components); Chromium and Firefox then pass 33
+      checks in Svelte, React, Vue, Solid, Angular and Web Components. Safari itself blurs the clicked element on the right
+      button's press, before the menu exists, so there focus is not restored after a mouse opening.
 - [x] P85-T18 Recipes [38, 42, 44, 46]: palette export from `themes/tokens/` mapped to host variables; conflict resolution
       with focus kept; drawer scroll lock and exit animation in CSS; a scrollable form dialog with a nested
       confirmation; a modal under a subtree a modal manager hid (and whether Lily offers a portal target).

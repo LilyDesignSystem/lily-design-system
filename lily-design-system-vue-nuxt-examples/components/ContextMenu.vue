@@ -107,7 +107,7 @@ watchEffect((onCleanup) => {
 });
 
 watchEffect(() => {
-    if (open.value && menuRef.value) ownItems(menuRef.value)[0]?.focus();
+    if (open.value && menuRef.value) (ownItems(menuRef.value)[0] ?? menuRef.value).focus();
 });
 </script>
 
@@ -115,6 +115,7 @@ watchEffect(() => {
     <div
         class="context-menu"
         role="menu"
+        tabindex="-1"
         :aria-label="subjectLabel ? undefined : label"
         :aria-labelledby="subjectLabel ? subjectId : undefined"
         popover="auto"

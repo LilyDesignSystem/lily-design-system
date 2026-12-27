@@ -173,3 +173,14 @@ test("with the Popover API, ArrowDown passes the trigger as the source, for anch
     assert.deepEqual(calls, [{ source: trigger }]);
     handle.dispose();
 });
+
+// With every item disabled the menu takes focus, so it is heard and Escape reaches it (tasks.md P85-T17).
+test("a menu without openFocus focuses itself when no item can be used", () => {
+    document.body.innerHTML =
+        '<div id="m" role="menu" tabindex="-1"><div role="menuitem" tabindex="-1" aria-disabled="true">No</div></div>';
+    const menu = document.getElementById("m");
+    const handle = attach(menu, dotnet, false, undefined, { menu: true, contextMenu: true });
+    handle.set(true);
+    assert.equal(document.activeElement, menu);
+    handle.dispose();
+});

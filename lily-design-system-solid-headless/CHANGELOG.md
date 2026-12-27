@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** `SelectWithExtras` and `MultiSelectWithExtras` take `name` and `form` to their `<select>`. They landed on the wrapper `<div>`, so a posted form left the choice out (tasks.md P96-T76).
 - **Fixed:** `InfoState` renders the sub-classes themes style (`info-state-illustration`, `-title`, `-description`, `-action`); it had none. `GovernmentBanner`'s header text also has `government-banner-headline`, and `NewsletterSignup`'s email field is named `email` with `method="post"`, as in Svelte; before, a posted form left the address out (tasks.md P96-T76).
 - **Fixed:** `Combobox` lost the first character typed, and `MentionsInput` with a controlled `expanded` lost more (typing `@ad` left `d`), in Chromium and WebKit: Solid drew the old value back before its delegated `input` handler ran. Both now listen on the field itself (tasks.md P96-T77).

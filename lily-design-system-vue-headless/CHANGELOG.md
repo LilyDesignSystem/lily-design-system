@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** the dialogs ignored `returnFocus` in real browsers: closing gives focus back to the opener by itself, which the
   component then took for focus having moved elsewhere. So a dialog that deleted its own opener left focus on the page.
   `Dialog` and `AlertDialog`, the two that take it (tasks.md P85-T16).

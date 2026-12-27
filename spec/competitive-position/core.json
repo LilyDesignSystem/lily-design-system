@@ -4909,7 +4909,7 @@
               "lily-design-system-vue-headless/components/ContextMenu.release.test.ts",
               "lily-design-system-vue-headless/components/ContextMenu.test.ts"
             ],
-            "keyEvent": "lily-design-system-vue-headless/components/ContextMenu.test.ts",
+            "keyEvent": "lily-design-system-vue-headless/components/ContextMenu.release.test.ts",
             "ariaAssertion": "lily-design-system-vue-headless/components/ContextMenu.test.ts"
           },
           "angular": {

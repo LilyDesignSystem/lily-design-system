@@ -15,6 +15,9 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** `MenuGroup` shows its label as `menu-group-heading`, hidden from assistive technology, as in Svelte; the group had a name nobody could see.
 - **Fixed (accessibility):** `StatusLight` with no content rendered an empty span: nothing to see or announce. It now renders the dot and the visible label, as in Svelte; content still replaces them (tasks.md P96-T76).
 - **Fixed:** `SearchInput`: Escape clears the text and stops there, so a dialog or popup around the field stays open; WebKit did neither by itself. The component now loads `SearchInput.razor.js`, so a bUnit test that renders it needs `JSInterop.Mode = JSRuntimeMode.Loose` or a set up for `SearchInput.ModulePath` (tasks.md P96-T60).

@@ -120,3 +120,20 @@ describe("ContextMenu — open state", () => {
         expect(subject.textContent).toBe("Ada Lovelace, blood pressure 3 Nov");
     });
 });
+
+// With every item disabled the menu takes focus, so it is heard and Escape reaches it (tasks.md P85-T17).
+describe("ContextMenu with nothing to use", () => {
+    test("focuses the menu itself", async () => {
+        const fixture = TestBed.createComponent(ContextMenu);
+        fixture.componentRef.setInput("label", "Actions");
+        fixture.detectChanges();
+        document.body.appendChild(fixture.nativeElement);
+        const menu = fixture.nativeElement.querySelector("[role='menu']") as HTMLElement;
+        menu.innerHTML = '<button role="menuitem" tabindex="-1" aria-disabled="true">No</button>';
+        fixture.componentRef.setInput("open", true);
+        fixture.detectChanges();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(menu);
+        fixture.nativeElement.remove();
+    });
+});

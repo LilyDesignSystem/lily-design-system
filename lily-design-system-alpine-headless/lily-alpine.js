@@ -1527,7 +1527,8 @@ export default function lily(Alpine) {
                     value && this.$refs.menu
                         ? keepOpenThroughOpeningRelease(this.$refs.menu)
                         : null;
-                if (value) this.$nextTick(() => this.items()[0]?.focus());
+                // With nothing usable the menu itself takes focus (tasks.md P85-T17).
+                if (value) this.$nextTick(() => (this.items()[0] ?? this.$refs.menu)?.focus());
             });
             // Fallback only: with the Popover API the browser light-dismisses.
             this.outside = closeOnOutsideClick(
@@ -1575,6 +1576,8 @@ export default function lily(Alpine) {
         menu: {
             role: "menu",
             "x-ref": "menu",
+            // Not a tab stop, but focusable: it takes focus when no item can be used (tasks.md P85-T17).
+            tabindex: "-1",
             ":popover"() {
                 return this.native() ? "auto" : false;
             },

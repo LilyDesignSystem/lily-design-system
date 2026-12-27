@@ -15,6 +15,9 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that
+  click's release, and then had nothing to give focus back to on Escape, a chosen item or Tab. With every item disabled, the
+  menu itself now takes focus (tasks.md P85-T17).
 - **Fixed:** `lily-select-with-extras` and `lily-multi-select-with-extras` give their `<select>` the host's `name` and `form`; a posted form left the choice out. A `name` you set on the `<select>` yourself stays (tasks.md P96-T76).
 - **Fixed:** `lily-newsletter-signup` with `method="post"` names its email field `email`; before, the address was left out of the form. The field also has `newsletter-signup-input`. `lily-feature-photo` classes its image, caption and credit; `lily-info-state` wraps its illustration (and children marked `data-slot="action"`) in the wrappers themes style; `government-banner-headline` is on the header text (tasks.md P96-T76).
 - **Added:** `Expander` takes `slot="trigger"` (the button's content in place of the label), `slot="actions"` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).

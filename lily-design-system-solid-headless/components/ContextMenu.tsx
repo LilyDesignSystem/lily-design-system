@@ -110,7 +110,8 @@ export default function ContextMenu(props: ContextMenuProps) {
     createEffect(
         () => p.open,
         (isOpen) => {
-            if (isOpen && menuRef.current) ownItems(menuRef.current)[0]?.focus();
+            if (isOpen && menuRef.current)
+                (ownItems(menuRef.current)[0] ?? menuRef.current).focus();
         },
     );
 
@@ -133,6 +134,7 @@ export default function ContextMenu(props: ContextMenuProps) {
         <div
             class={`context-menu ${p.class}`}
             role="menu"
+            tabindex={-1}
             aria-label={p.subjectLabel ? undefined : p.label}
             aria-labelledby={p.subjectLabel ? subjectId : undefined}
             popover="auto"
