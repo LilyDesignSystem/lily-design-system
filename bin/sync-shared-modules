@@ -416,6 +416,9 @@ EXTRA_TARGETS = {
         "lily-design-system-angular-examples/src/app/components/select-text.ts",
         "lily-design-system-web-components-headless/lib/select-text.ts",
         "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/ClipboardCopyButton.razor.js",
+        "lily-design-system-alpine-headless/select-text.js",
+        "lily-design-system-nunjucks-headless/components/select-text.js",
+        "lily-design-system-html-headless/components/clipboard-copy-button.html",
     ],
     # A text area that grows with its text (tasks.md P87-T16).
     "auto-resize.ts": [

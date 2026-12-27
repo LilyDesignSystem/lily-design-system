@@ -4216,7 +4216,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       `inputAttributes` done in Vue, Solid, Angular, Web Components and Blazor the same day (`pasteTags` in
       `shared/tag-entry.ts`). Still open in HTML, Nunjucks and Alpine.js: `unitSize`, the copy button's options and `parse`; in Blazor and Web
       Components a Splitter value changed from outside does not move `--splitter-position`.
-      Fixed in Blazor 2026-12-27 (rendered from C#, with the value kept in range); Web Components already moves when the
+      The copy button's `fallback` done in HTML, Nunjucks and Alpine.js 2026-12-27 (`data-clipboard-fallback`), so there `unitSize`
+      and `parse` remain. Fixed in Blazor 2026-12-27 (rendered from C#, with the value kept in range); Web Components already moves when the
       `value` attribute changes.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280

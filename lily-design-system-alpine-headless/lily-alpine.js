@@ -15,6 +15,7 @@ import { composerEnter, syncComposerSend } from "./composer-enter.js";
 import { searchValue } from "./search-action.js";
 import { clearOnEscape } from "./search-escape.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
+import { selectText } from "./select-text.js";
 import { dialKey, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
@@ -748,10 +749,16 @@ export default function lily(Alpine) {
         destroy() {
             this._clipboard.cancel();
         },
-        copy() {
+        copy(button = this.$el) {
             return this._clipboard.copy({
                 source: () => (typeof text === "function" ? text() : text),
                 duration,
+                // data-clipboard-fallback names the element whose text is selected when the copy fails.
+                fallback: () => {
+                    const selector = button.getAttribute("data-clipboard-fallback");
+                    const element = selector && button.getRootNode().querySelector(selector);
+                    if (element) selectText(element);
+                },
                 success: () => this.$dispatch("lily-success"),
                 failure: (error) => this.$dispatch("lily-error", { error }),
             });
@@ -767,7 +774,7 @@ export default function lily(Alpine) {
                     event.currentTarget.matches(':disabled, [aria-disabled="true"]')
                 )
                     return;
-                return this.copy();
+                return this.copy(event.currentTarget);
             },
         },
     }));

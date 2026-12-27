@@ -1,4 +1,5 @@
 import { createClipboardCopy } from "./clipboard-copy.js";
+import { selectText } from "./select-text.js";
 
 /** The standalone HTML button and the optional Nunjucks widget script. */
 export function attachClipboardButton(button: HTMLButtonElement) {
@@ -26,6 +27,14 @@ export function attachClipboardButton(button: HTMLButtonElement) {
             source,
             duration: Number(button.getAttribute("data-duration") ?? 2000),
             write: (text) => view.navigator.clipboard.writeText(text),
+            // When the copy fails, select the text so it can be copied by hand (tasks.md P85-T9).
+            fallback: () => {
+                const selector = button.getAttribute("data-clipboard-fallback");
+                if (!selector) return;
+                const root = button.getRootNode() as Document | ShadowRoot;
+                const element = root.querySelector<HTMLElement>(selector);
+                if (element) selectText(element);
+            },
             active: () => button.isConnected,
             success: () =>
                 button.dispatchEvent(new view.CustomEvent("lily-success", { bubbles: true })),

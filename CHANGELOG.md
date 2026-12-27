@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Added (HTML, Nunjucks, Alpine.js):** `data-clipboard-fallback` on the copy button (`fallback` in the Nunjucks macro) names the element whose text is selected, a field also focused, when the copy fails, as on a plain-HTTP page. The other catalogs already had it (tasks.md P85-T9).
 - **Added:** two card recipes, a document to download (`recipes/card/download-card.html`) and a publication (`recipes/card/publication-card.html`): the title is the one link the card follows, and the type, size, language and dates are words said with it (tasks.md P95-T11).
 - **Fixed (tests):** the Swift package's coverage gate failed: five `LilyCore` files were below 100%. Their branches are tested now, two of them by new shared cases (a timestamp with a negative offset, and an age asked before birth) that TypeScript and Kotlin replay too.
 - **Added (Swift, Kotlin):** `textLength` and `measureText` in `LilyCore` and `lily-core`: one count for a field's validator and the count you show, by grapheme cluster, code point or UTF-16 unit, trimming as JavaScript does (tasks.md P85-T31).
