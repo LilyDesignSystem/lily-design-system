@@ -1,7 +1,7 @@
 // The dialogs' focus targets, heading level, dismissible and backdrop, as Svelte's (tasks.md P85-T16, P85-T26). jsdom has no
 // layout, so the box is given here.
 import { fireEvent, render, screen } from "@testing-library/vue";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import type { Component } from "vue";
 
 import AlertDialog from "./AlertDialog.vue";
@@ -65,6 +65,42 @@ describe.each([
         const second = await show(subject, { returnFocus: gone });
         await second.rerender({ open: false });
         expect(document.activeElement).toBe(second.opener);
+    });
+});
+
+// A browser's close() gives focus back to what had it before showModal(); jsdom has neither, so they are stood in here.
+// The component then saw focus outside its dialog and left it on the opener, ignoring returnFocus (tasks.md P85-T16).
+describe("with a browser that restores focus on close()", () => {
+    const proto = HTMLDialogElement.prototype;
+    const before = new WeakMap<HTMLDialogElement, HTMLElement>();
+    beforeEach(() => {
+        proto.showModal = function () {
+            before.set(this, document.activeElement as HTMLElement);
+            this.setAttribute("open", "");
+        };
+        proto.close = function () {
+            this.removeAttribute("open");
+            before.get(this)?.focus();
+        };
+    });
+    afterEach(() => {
+        delete (proto as Partial<HTMLDialogElement>).showModal;
+        delete (proto as Partial<HTMLDialogElement>).close;
+    });
+
+    test.each([
+        ["Dialog", Dialog],
+        ["AlertDialog", AlertDialog],
+    ])("%s returnFocus wins over the restored opener", async (_name, subject) => {
+        const view = await show(subject, { returnFocus: () => button("Other") });
+        await view.rerender({ open: false });
+        expect(document.activeElement).toBe(view.other);
+    });
+
+    test("without returnFocus the opener has it", async () => {
+        const view = await show(Dialog);
+        await view.rerender({ open: false });
+        expect(document.activeElement).toBe(view.opener);
     });
 });
 

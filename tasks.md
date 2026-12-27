@@ -4255,7 +4255,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Checked 2026-12-19: React, Vue, Solid, Angular, Web Components, Blazor and Nunjucks have it. Left: HTML and Alpine.js.
       Done 2026-12-27: HTML (`data-disabled-focusable` and the snippet's script) and Alpine.js (`x-lily-disabled-focusable`).
       Nunjucks refused the click with a bubbling listener, so an `onclick` attribute still ran; it refuses in capture now.
-- [ ] P85-T16 Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
+- [x] P85-T16 (done 2026-12-27) Dialog `initialFocus` and `returnFocus` [43]; AlertDialog `headingLevel` [45]; opt-in `closeOnBackdrop` for
       Dialog and Drawer [44]. All catalogs; Playwright for focus return after an opener unmounts.
       Svelte done 2026-12-17: `initialFocus`, `returnFocus` and `headingLevel` (2026-12-16), and `closeOnBackdrop` on Dialog
       and Drawer: off by default, closes only when the press starts and ends outside the box (a selection dragged out does
@@ -4273,8 +4273,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       presses in Chrome (`dialog-options.test.js` in HTML).
       Swift and Kotlin, checked 2026-12-27: nothing to add, `dialog`, `alert-dialog` and `drawer` are `native` there
       (`mobile/components-mobile.tsv`). Blazor run in a real browser the same day (`e2e/dialog-options.spec.ts`, three
-      engines, five breaks of `Drawer.razor.js` each caught), which found P85-T38. Left: a real-browser run for Vue,
-      Solid, Angular and Web Components.
+      engines, five breaks of `Drawer.razor.js` each caught), which found P85-T38. The last real-browser run (for Vue,
+      Solid, Angular and Web Components) was left then.
+      The last real-browser run, 2026-12-27 (one-off harness; Chromium, Firefox, WebKit; 56 checks each): Solid, Angular,
+      Web Components and Svelte pass; Vue ignored `returnFocus` in all three, fixed (the focus question is now asked before
+      the dialog is closed).
 - [ ] P85-T38 Focus after a Safari click (found 2026-12-27 by P85-T16's Blazor browser test). Safari does not focus a button
       it is clicked on, so a dialog opened that way notes `<body>` as its opener and focus is lost on closing. Svelte and
       React recover the opener from the click still being dispatched (no listener).

@@ -5,6 +5,9 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the dialogs ignored `returnFocus` in real browsers: closing gives focus back to the opener by itself, which the
+  component then took for focus having moved elsewhere. So a dialog that deleted its own opener left focus on the page.
+  `Dialog` and `AlertDialog`, the two that take it (tasks.md P85-T16).
 - **Fixed:** `InputWithMask` and `MentionsInput` erased what was typed at the next re-render, such as when the suggestions opened, unless `value` was kept up to date by hand. Both now take `v-model` (`value` still works), and `FloatingPanel` takes `v-model:open`, so a parent hears a `popovertarget` button open or close it (tasks.md P96-T58).
 - **Fixed:** `SelectWithExtras` and `MultiSelectWithExtras` take `name` and `form` to their `<select>`. They landed on the wrapper `<div>`, so a posted form left the choice out (tasks.md P96-T76).
 - **Fixed:** `NewsletterSignup`'s email field is named `email` with `method="post"`, as in Svelte; before, a posted form left the address out. `GovernmentBanner`'s header text also has `government-banner-headline` (tasks.md P96-T76).
