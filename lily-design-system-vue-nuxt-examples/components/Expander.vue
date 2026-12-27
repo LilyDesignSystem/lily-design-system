@@ -90,6 +90,7 @@ watch(
     <div class="expander">
         <button
             type="button"
+            class="expander-trigger"
             :aria-expanded="expanded"
             ref="trigger"
             :aria-controls="expanded ? contentId : undefined"
@@ -101,6 +102,7 @@ watch(
             v-if="expanded"
             :id="contentId"
             ref="region"
+            class="expander-content"
             role="region"
             :aria-label="label"
         >

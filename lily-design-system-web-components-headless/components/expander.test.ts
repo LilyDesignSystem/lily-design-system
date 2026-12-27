@@ -64,4 +64,11 @@ describe("Expander", () => {
 
         expect(host.querySelector("p")!.textContent).toBe("Advanced settings go here.");
     });
+
+    // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+    test("the button and the content carry their sub-classes", () => {
+        const host = render('<lily-expander label="More" expanded><p>C</p></lily-expander>');
+        expect(host.querySelector("button")!.className).toBe("expander-trigger");
+        expect(host.querySelector("[role=region]")!.className).toBe("expander-content");
+    });
 });

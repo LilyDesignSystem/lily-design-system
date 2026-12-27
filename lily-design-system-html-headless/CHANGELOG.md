@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** `expander` was a bare `<div>` with a script and nothing for it to wire. The template now has the button (`expander-trigger`) and the collapsed content (`expander-content`) (tasks.md P96-T75).
 - **Added:** the `button` snippet has a focusable disabled state: with `data-disabled-focusable` and `aria-disabled="true"`, not the native `disabled`, the button stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing, through the snippet's script (tasks.md P85-T15).
 
 ## 0.19.0 — 2026-12-24

@@ -17,6 +17,7 @@
   aria-label=""
 >
   <button
+    class="expander-trigger"
     data-trigger
     x-bind="trigger"
     aria-controls="expander-content-1"
@@ -24,6 +25,7 @@
     <!-- Consumer provides trigger label -->
   </button>
   <div
+    class="expander-content"
     data-content
     id="expander-content-1"
     x-bind="content"

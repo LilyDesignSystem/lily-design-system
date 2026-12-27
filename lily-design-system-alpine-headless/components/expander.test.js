@@ -24,4 +24,11 @@ describe("Expander", () => {
         expect(c.hidden).toBe(false);
         expect(el().getAttribute("data-expanded")).toBe("true");
     });
+
+    // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+    it("the button and the content carry their sub-classes", async () => {
+        await mount("expander");
+        expect(document.querySelector("[data-trigger]").className).toBe("expander-trigger");
+        expect(document.querySelector("[data-content]").className).toBe("expander-content");
+    });
 });

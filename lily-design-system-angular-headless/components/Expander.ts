@@ -32,6 +32,7 @@ const FOCUSABLE =
     template: `<div class="expander {{ className() }}">
         <button
             type="button"
+            class="expander-trigger"
             [attr.aria-expanded]="expanded()"
             [attr.aria-labelledby]="label() ? null : ariaLabelledby() || null"
             #trigger
@@ -41,7 +42,7 @@ const FOCUSABLE =
             {{ label() }}
         </button>
         @if (expanded()) {
-            <div #region [attr.id]="contentId" role="region" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
+            <div #region class="expander-content" [attr.id]="contentId" role="region" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
                 <ng-content />
             </div>
         }

@@ -5367,7 +5367,10 @@ only when two applications write the same code.
 - [ ] P96-T75 `Expander` parity (found 2026-12-27 in P96-T60). The contract's stable sub-classes are missing, so a theme's
       `.expander-trigger` rules do nothing there: neither class in Vue, Solid, Angular, Web Components, HTML or Blazor;
       Nunjucks renders `expander-button`, not `expander-trigger`; Alpine has no trigger class. Add them, then port
-      `trigger`, `actions` and `region` to the catalogs with slots.
+      `trigger`, `actions` and `region` to the catalogs with slots. Classes done 2026-12-27 in all eight (the HTML
+      template also gained its button and content, which it never had; Nunjucks keeps `expander-button` too). Left: the
+      three ports. Other components may have the same gap: audit rendered output, since a source scan over-reports names
+      built at run time.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says

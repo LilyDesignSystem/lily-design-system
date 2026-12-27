@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Added:** `x-lily-disabled-focusable`: a button with `aria-disabled="true"`, not the native `disabled`, stays in the tab order and a click, Enter, Space or a form's implicit submission does nothing (tasks.md P85-T15).
 
 ## 0.9.0 — 2026-12-24

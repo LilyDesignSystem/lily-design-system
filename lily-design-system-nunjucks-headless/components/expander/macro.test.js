@@ -21,6 +21,13 @@ describe("expander", () => {
         expect(region.textContent).toBe("Body");
     });
 
+    // The stable sub-class a theme styles (tasks.md P96-T75); expander-button stays, for pages that use it.
+    it("the button carries the trigger sub-class", () => {
+        const { document } = render("expander", { id: "x", label: "L" });
+        expect(document.querySelector("button").classList.contains("expander-trigger")).toBe(true);
+        expect(document.querySelector("button").classList.contains("expander-button")).toBe(true);
+    });
+
     it("has no English default text", () => {
         const { document } = render("expander", { id: "x" });
         expect(document.querySelector(".expander-button").textContent).toBe("");

@@ -18,10 +18,10 @@
 *@
 
 <div class="@($"expander {CssClass}".Trim())" @ref="_root" @attributes="AdditionalAttributes">
-    <button type="button" aria-expanded="@(Expanded ? "true" : "false")" aria-controls="@(Expanded ? _contentId : null)" @onclick="ToggleAsync">@Label</button>
+    <button type="button" class="expander-trigger" aria-expanded="@(Expanded ? "true" : "false")" aria-controls="@(Expanded ? _contentId : null)" @onclick="ToggleAsync">@Label</button>
     @if (Expanded)
     {
-        <div id="@_contentId" role="region" aria-label="@Label">@ChildContent</div>
+        <div id="@_contentId" class="expander-content" role="region" aria-label="@Label">@ChildContent</div>
     }
 </div>
 

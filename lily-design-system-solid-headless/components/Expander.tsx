@@ -119,6 +119,7 @@ export default function Expander(props: ExpanderProps) {
             <button
                 ref={(el: HTMLButtonElement) => (trigger = el)}
                 type="button"
+                class="expander-trigger"
                 aria-expanded={attr(expanded())}
                 aria-controls={expanded() ? contentId : undefined}
                 onClick={handleClick}
@@ -128,6 +129,7 @@ export default function Expander(props: ExpanderProps) {
             {expanded() && (
                 <div
                     id={contentId}
+                    class="expander-content"
                     ref={(el: HTMLDivElement) => {
                         region = el;
                         // Mounted by a click on the trigger, never by the first render (tasks.md P85-T7).

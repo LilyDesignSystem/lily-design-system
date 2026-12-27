@@ -69,4 +69,18 @@ describe("Expander", () => {
         ));
         expect(screen.getByTestId("exp")).toBeTruthy();
     });
+
+    // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+    test("the button and the content carry their sub-classes", () => {
+        const { container } = render(() => (
+            <Subject
+                label="More"
+                expanded
+            >
+                C
+            </Subject>
+        ));
+        expect(container.querySelector("button")!.className).toBe("expander-trigger");
+        expect(container.querySelector("[role=region]")!.className).toBe("expander-content");
+    });
 });

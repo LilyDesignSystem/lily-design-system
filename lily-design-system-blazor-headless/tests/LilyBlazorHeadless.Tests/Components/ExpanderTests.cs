@@ -43,6 +43,15 @@ public class ExpanderTests : TestContext
         Assert.Equal("body", region.TextContent);
     }
 
+    // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+    [Fact]
+    public void The_button_and_the_content_carry_their_sub_classes()
+    {
+        var cut = Make(p => p.Add(x => x.Expanded, true));
+        Assert.Equal("expander-trigger", cut.Find("button").GetAttribute("class"));
+        Assert.Equal("expander-content", cut.Find("[role=region]").GetAttribute("class"));
+    }
+
     [Fact]
     public void Toggling_reports()
     {

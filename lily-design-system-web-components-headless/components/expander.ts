@@ -48,12 +48,14 @@ export class Expander extends HTMLElement {
 
         const region = document.createElement("div");
         region.id = contentId;
+        region.className = "expander-content";
         region.setAttribute("role", "region");
         moveChildrenInto(this, region);
         this.#region = region;
 
         const button = document.createElement("button");
         button.type = "button";
+        button.className = "expander-trigger";
         button.setAttribute("aria-controls", contentId);
         button.addEventListener("click", this.#onClick);
         this.#button = button;

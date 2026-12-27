@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `Expander` renders its stable sub-classes, `expander-trigger` on the button and `expander-content` on the content, so a theme's rules reach them (tasks.md P96-T75).
 - **Fixed:** `Splitter`: a `Value`, `Min`, `Max` or `UnitSize` changed from outside moved `aria-valuenow` but not the divider. `--splitter-position` is rendered now, a value outside the range is reported in range, and a comma-decimal culture writes a point (tasks.md P85-T9).
 - **Fixed:** `CurrencyInput`: a new `Locale` left the text as it was, so "12,50" typed in French was read as 1250 at the next edit in English. A readable amount is now written for the new locale; text that cannot be read stays (tasks.md P98-T16).
 

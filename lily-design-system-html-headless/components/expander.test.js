@@ -43,6 +43,15 @@ describe("Expander", function () {
         });
     });
 
+    // The stable sub-classes a theme styles (components/expander; tasks.md P96-T75).
+    it("ships a button and its collapsed content, with their sub-classes", async function () {
+        const trigger = await $("button.expander-trigger[data-trigger]");
+        const content = await $("div.expander-content[data-content]");
+        expect(await trigger.getAttribute("aria-expanded")).toBe("false");
+        expect(await trigger.getAttribute("aria-controls")).toBe(await content.getAttribute("id"));
+        expect(await content.getAttribute("hidden")).not.toBeNull();
+    });
+
     it("should not name the generic div", async function () {
         const el = await $("div.expander");
         expect(await el.getAttribute("aria-label")).toBeNull();

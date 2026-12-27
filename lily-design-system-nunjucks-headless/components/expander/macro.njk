@@ -28,7 +28,7 @@
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >
-  <button class="expander-button" type="button" aria-expanded="{{ 'true' if p.expanded else 'false' }}" aria-controls="{{ contentId }}">{{ p.label }}</button>
+  <button class="expander-trigger expander-button" type="button" aria-expanded="{{ 'true' if p.expanded else 'false' }}" aria-controls="{{ contentId }}">{{ p.label }}</button>
   <div class="expander-content" id="{{ contentId }}" role="region"{% if p.label %} aria-label="{{ p.label }}"{% endif %}{% if not p.expanded %} hidden{% endif %}>
     {%- if p.html -%}{{ p.html | safe }}
     {%- elif p.text -%}{{ p.text }}
