@@ -1,26 +1,28 @@
 # FloatingPanel
 
-A floating panel is a container that overlays page content, typically used for tooltips, popovers, dropdown menus, or contextual UI. It renders conditionally based on an `open` prop, making it suitable for toggle-based visibility patterns. The component is headless, so consumers are responsible for positioning the panel relative to a trigger element using their own CSS.
+A floating panel is a container that overlays page content, typically used for tooltips, popovers, dropdown menus, or contextual UI. It is shown while `open` is true. The component is headless, so consumers position the panel relative to a trigger element with their own CSS.
 
 ## Implementation Notes
 
-- Renders a `<div>` with `role="region"` only when the `open` prop is true
-- Uses `v-if="open"` for conditional rendering (fully removed from DOM when closed)
+- Renders a `<div popover="manual">` with `role="region"`, shown and hidden through the Popover API
+- A button with `command="toggle-popover"` (or `popovertarget`) naming the panel's `id` opens and closes it too, and `v-model:open` follows
 - Accepts a default slot for panel content
-- Provides `aria-label` for accessible naming of the panel region
-- Spreads `restProps` for consumer customization (e.g., positioning attributes)
+- Extra attributes fall through to the `<div>`
 
 ## Props
 
-- `open`: boolean (default: `false`) -- whether the panel is visible
+- `open`: boolean (default: `false`, `v-model:open`) -- whether the panel is shown
 - `label`: string (required) -- accessible name for the panel region via `aria-label`
-- default slot (required) -- panel content to render inside
-- `...restProps`: unknown -- additional attributes spread onto the `<div>`
+- default slot -- panel content
+
+## Events
+
+- `update:open(open: boolean)` -- the panel opened or closed
 
 ## Usage
 
 ```vue
-<FloatingPanel :open="showPanel" label="Options">
+<FloatingPanel v-model:open="showPanel" label="Options">
   <p>Panel content</p>
 </FloatingPanel>
 ```

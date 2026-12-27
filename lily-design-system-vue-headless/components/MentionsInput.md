@@ -12,7 +12,8 @@ A text input with at-mention autocomplete suggestions. Renders a wrapper `<div>`
 ## Props
 
 - `label`: string (**required**) — accessible name (aria-label)
-- `value`: string (default `""`) — input value
+- `modelValue`: string (`v-model`) — input value
+- `value`: string (optional) — the text, one way; `v-model` wins. Without either, the field keeps what was typed
 - `triggerChar`: string (default `"@"`) — character that opens suggestions
 - `expanded`: boolean (default `false`) — whether the suggestions panel is open
 - `placeholder`: string — input placeholder
@@ -23,16 +24,17 @@ A text input with at-mention autocomplete suggestions. Renders a wrapper `<div>`
 ## Events
 
 - `input(event: Event)` — emitted on each input change
+- `update:modelValue(value: string)` — the typed text, and a chosen mention
+- `update:expanded(open: boolean)`, `query(query: string)`, `select(value: string)`
 
 ## Usage
 
 ```vue
 <MentionsInput
   label="Reply"
-  :value="text"
-  :expanded="showSuggestions"
+  v-model="text"
+  v-model:expanded="showSuggestions"
   placeholder="Type @ to mention someone…"
-  @input="onInput"
 >
     <ul role="listbox">
         <li role="option">alice</li>

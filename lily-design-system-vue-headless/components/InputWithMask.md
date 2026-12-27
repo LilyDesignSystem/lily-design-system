@@ -13,18 +13,20 @@ An input displaying a format mask placeholder for the user to fill in (e.g., `(_
 
 - `label`: string (**required**) — accessible name (aria-label)
 - `mask`: string (**required**) — format mask text
-- `value`: string (default `""`)
+- `modelValue`: string (`v-model`)
+- `value`: string (optional) — the text, one way; `v-model` wins. Without either, the field keeps what was typed
 - `placeholder`: string (optional)
 - `disabled`: boolean (default `false`)
 
 ## Events
 
 - `input(event: Event)` — fired on every input change
+- `update:modelValue(value: string)` — the typed text
 
 ## Usage
 
 ```vue
-<InputWithMask label="Phone number" mask="(___) ___-____" :value="phone" @input="onInput" />
+<InputWithMask label="Phone number" mask="(___) ___-____" v-model="phone" />
 ```
 
 ## ARIA

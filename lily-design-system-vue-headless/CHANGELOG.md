@@ -5,6 +5,7 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `InputWithMask` and `MentionsInput` erased what was typed at the next re-render, such as when the suggestions opened, unless `value` was kept up to date by hand. Both now take `v-model` (`value` still works), and `FloatingPanel` takes `v-model:open`, so a parent hears a `popovertarget` button open or close it (tasks.md P96-T58).
 - **Fixed:** `SelectWithExtras` and `MultiSelectWithExtras` take `name` and `form` to their `<select>`. They landed on the wrapper `<div>`, so a posted form left the choice out (tasks.md P96-T76).
 - **Fixed:** `NewsletterSignup`'s email field is named `email` with `method="post"`, as in Svelte; before, a posted form left the address out. `GovernmentBanner`'s header text also has `government-banner-headline` (tasks.md P96-T76).
 - **Added:** `Expander` takes `trigger` (the button's content in place of the label), `actions` (controls beside the button, never inside it, in `.expander-actions`) and `region` (off when the content names itself), as in Svelte and React (tasks.md P96-T75).

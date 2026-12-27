@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/vue";
-import { describe, expect, test } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/vue";
+import { describe, expect, test, vi } from "vitest";
 
 import Subject from "./FloatingPanel.vue";
 
@@ -25,5 +25,17 @@ describe("FloatingPanel", () => {
             slots: { default: "C" },
         });
         expect(screen.getByTestId("fp")).toBeTruthy();
+    });
+
+    // A button with popovertarget can open or close it, so the parent has to hear (tasks.md P96-T58).
+    test("reports open through update:open", async () => {
+        const onUpdate = vi.fn();
+        render(Subject, {
+            props: { label: "Panel", "onUpdate:open": onUpdate },
+            slots: { default: "C" },
+        });
+        const panel = document.querySelector(".floating-panel")!;
+        await fireEvent(panel, Object.assign(new Event("toggle"), { newState: "open" }));
+        expect(onUpdate).toHaveBeenLastCalledWith(true);
     });
 });

@@ -5311,6 +5311,8 @@ only when two applications write the same code.
       component; form-associated custom elements in Web Components (`ElementInternals`: `setFormValue`,
       `formDisabledCallback`, `formResetCallback`); Blazor `EditForm` with `@bind-Value` and `ValueExpression`
       (`InputBase<T>`); the Angular controls P96-T47 left out.
+      Vue done 2026-12-27: `InputWithMask`, `MentionsInput` and `FloatingPanel` lacked `v-model`, and the first two
+      erased typed text on a re-render; fixed. The other bindable Svelte props all have a Vue `v-model`.
 - [ ] P96-T59 Ask the maintainer (added 2026-12-17 at their request): the eight administration compositions
       (PageHeader, StickyFooter, AppShell, SearchableChecklist, PeoplePicker, RecordComparison, UnsavedChanges, LoadingList)
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so
