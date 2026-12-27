@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `lily-field` around a composite (`lily-combobox`, `lily-select-with-extras`, `lily-tree-select` and eight more)
+  gave its id to the composite's host, so the inner control had no label, description or error state unless both elements
+  had the same `input-id`. Field now passes its id to the composite's `input-id`, and uses the composite's own when it
+  has one.
 - **Fixed:** without `showModal()`, a modal inside a shadow root now makes the page around it inert, which it did not.
   A modal nested in another also stays usable when it opened before the one holding it (tasks.md P96-T54).
 - **Fixed:** `ContextMenu` lost focus to the page in Firefox after a right-click: the menu is shown again after that

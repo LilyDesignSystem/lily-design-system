@@ -5260,6 +5260,7 @@ only when two applications write the same code.
       The same day, the same fault in `AlertDialog`, `Coachmark`, `PopconfirmDialog`, `DateField` and `SignaturePad` in
       those four catalogs: fixed, a test per catalog. Svelte already merged; Angular and Web Components leave the attribute on
       their host element.
+      Fixed 2026-12-27: in Web Components, `lily-field` around any of the eleven composites linked nothing unless both had the same `input-id`: the generated id went to the composite's host. It goes to the composite's `input-id` now.
 - [x] P96-T47 (done 2026-12-17: `LilyFormControl` for 54 Angular controls, `/angular-forms` example; left: CheckboxGroup, ChatComposer, Dial, Editable, DateRange, QuantityInputDiv, RangeFieldset, the identifier inputs) An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
       `formControlName` and `ngModel` (user report 2026-12-17).
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
