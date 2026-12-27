@@ -82,3 +82,29 @@ import Testing
         #expect(nextTypeaheadState(previous, key: "b", now: end) == TypeaheadState(prefix: "b", at: end))
     }
 }
+
+@Test func aQuantityLimitThatIsNotFiniteIsAnError() {
+    for bad in [Double.nan, .infinity, -.infinity] {
+        #expect(throws: FormPartsError.limit) { try quantityProblem("1", min: bad, max: nil) }
+        #expect(throws: FormPartsError.limit) { try quantityProblem("1", min: nil, max: bad) }
+    }
+}
+
+@Test func textDoubleRefusesIsNotANumber() {
+    #expect(parsedMagnitude("x").isNaN)
+    #expect(parsedMagnitude("-2.5") == -2.5)
+}
+
+@Test func anIdentifierResultSaysWhetherItIsValid() {
+    #expect(IdentifierResult.valid.isValid)
+    #expect(!IdentifierResult.invalid(.checksum).isValid)
+}
+
+@Test func aDatePartIsReadAndSetByName() {
+    var parts = DateParts()
+    parts[.year] = "2026"
+    parts[.month] = "3"
+    parts[.day] = "9"
+    #expect(parts == DateParts(year: "2026", month: "3", day: "9"))
+    #expect([parts[.year], parts[.month], parts[.day]] == ["2026", "3", "9"])
+}

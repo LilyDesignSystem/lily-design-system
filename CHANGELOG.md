@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (tests):** the Swift package's coverage gate failed: five `LilyCore` files were below 100%. Their branches are tested now, two of them by new shared cases (a timestamp with a negative offset, and an age asked before birth) that TypeScript and Kotlin replay too.
 - **Added (Swift, Kotlin):** `textLength` and `measureText` in `LilyCore` and `lily-core`: one count for a field's validator and the count you show, by grapheme cluster, code point or UTF-16 unit, trimming as JavaScript does (tasks.md P85-T31).
 - **Fixed (looks):** the themes drew the turning ring on the `loading` and `progress-spinner` box itself, 1.5rem square, so the words inside, which the docs ask for, were squeezed into it and turned with it. The ring is now drawn as `::before`, beside the words, in all 74 themes, and an adopter's own `aria-hidden` shape replaces it. The example apps' spinner demo says what is loading in words, and the Nunjucks `progressSpinner` macro takes `text`, `html` or a call block (tasks.md P92-T3b, P92-T3c).
 - **Fixed:** [25 December audit](docs/audits/2026-12-25.md). Date pickers recheck pending input and respect new locks. Grids protect refreshed rows and numeric drafts, cancel interrupted resize gestures, and reuse sort keys. Workbook exports preserve early dates and complete sheet names.
