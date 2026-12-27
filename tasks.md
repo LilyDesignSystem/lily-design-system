@@ -19,6 +19,10 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
+## Release handoff — 2026-12-27
+
+See Phase 102 for the 0.10.0 release and the outstanding package checks. The 17 December notes below are historical.
+
 ## Work in progress handoff — 2026-12-17
 
 Nothing is half-edited: every change is committed and pushed to GitHub, GitLab and the codefloe.com mirror.
@@ -5888,3 +5892,24 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       appeared at 0% and the shared coverage floor exited 1.
 - [x] **P101-T16 (P2) Reject an empty coverage selector.** Fixed in `75e30eafa3`. Verified on 27 December that
       `bin/coverage-report --floor-only --only=` returns usage exit 2.
+
+## Phase 102 — Release and dependency follow-up (2026-12-27)
+
+- [x] **P102-T1 Update compatible npm and NuGet dependencies.** Updated ESLint, jsdom, ChromeDriver, Nunjucks, vue-tsc,
+      the .NET test SDK, coverage collector, xUnit runner, ASP.NET Core and MAUI in `8c327645ad`. Verify with
+      `bin/check-lockfiles` (213 passed), frozen installs, the Vue type check, the Nunjucks Field test and
+      Svelte and Web Components builds. GitHub reported no open Dependabot alerts, issues or pull requests.
+- [ ] **P102-T2 Migrate the test projects to bUnit 2.** bUnit 1.40 brings in AngleSharp 1.2.0
+      ([GHSA-pgww-w46g-26qg](https://github.com/advisories/GHSA-pgww-w46g-26qg)). Overriding it to 1.5.0 breaks
+      collection indexing and 1.11.4 breaks element wrappers. Update the context and rendering API together.
+      Verify all Blazor tests and run `dotnet list package --vulnerable --include-transitive` for each test project.
+- [ ] **P102-T3 Adapt Svelte packaging to version 4.** The 4.0.1 trial emitted `dist/src` and `dist/types` and failed the
+      `dist/index.js` check. Preserve public imports in all 23 builds and verify packed consumers before upgrading.
+      Keep the TypeScript constraints until Angular and Vue toolchains support the upgrade. See P74-T1 for formatting.
+- [ ] **P102-T4 Confirm the 0.10.0 package rollout.** Verify full CI and the tag dry run, obtain production approval for
+      the headless and helper packages, and check all 89 npm and 10 NuGet versions with `bin/check-registry-versions --days 0`.
+      Verify npm's `next` tag before promotion. The two MAUI IDs still require their first manual publication.
+- [ ] **P102-T5 Finish native releases.** Verify Swift package tests and export the next SwiftPM tag from a green checkout.
+      Verify the Kotlin build and publish through Maven Central with the maintainer's signing credentials.
+- [ ] **P102-T6 Repeat the full grid timing suite on an idle machine.** All four cases produced three samples and passed
+      functional checks on 27 December. The runner timed out under load. Verify the timing gate without relaxing the timeout.

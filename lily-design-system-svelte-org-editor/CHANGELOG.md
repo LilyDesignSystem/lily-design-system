@@ -5,6 +5,10 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-27
+
+- **Fixed:** Modified toolbar navigation keys remain available to the browser.
+
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.
 
 ## 0.2.0 — 2026-12-16

@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-27
+
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+
 - **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
   `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
   `TreeSelect`, your `aria-describedby`, `aria-invalid`, `aria-errormessage`, `aria-label` and `aria-labelledby` stayed on

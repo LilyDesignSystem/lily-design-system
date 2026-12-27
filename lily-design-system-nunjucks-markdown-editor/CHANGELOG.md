@@ -5,6 +5,10 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-27
+
+- **Fixed:** Modified toolbar navigation keys remain available to the browser.
+
 ## 0.2.0 — 2026-12-16
 
 - Released to npm `latest` with the changes made in `lily-design-system-nunjucks-markdown-editor/` since 0.1.0; see the monorepo history for this directory.

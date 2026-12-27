@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-27
+
 - **Added:** server mode. `processing: "server"` shows `rows` as your server filtered, sorted and paged them, and `totalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (tasks.md P88-T1b).
 - **Added:** the `lily:filter` event, `busy` (`aria-busy`), and the row count as a third argument of `labels.pageStatus`.
 - **Changed:** `lily:page` is also sent when a sort or search goes back to the first page.

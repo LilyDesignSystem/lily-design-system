@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-27
+
 - Fixed: `FilterModel.ToPredicate` compared a `DateOnly`, `DateTime` or `DateTimeOffset` cell as "03/01/2026", so "on or after 1 January 2026" rejected 1 March 2026. It now compares the ISO date (tasks.md P88-T4c). ISO text is read as before.
 
 ## 0.4.0 — 2026-12-10

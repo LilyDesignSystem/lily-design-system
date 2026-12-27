@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.1.1 — 2026-12-27
+
+- **Fixed:** Modified toolbar navigation keys remain available to the browser.
+
 ## 0.1.0 — 2026-12-16
 
 - First release on npm.

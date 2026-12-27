@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.2.5 — 2026-12-27
+
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.
 - **Fixed:** Initializing the picker again retires the previous controller. Buttons from an earlier month can no longer change the selection.
 

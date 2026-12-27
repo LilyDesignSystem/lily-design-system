@@ -11,6 +11,13 @@ highlights.
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-27
+
+- **Added** server-side processing for data grids and support for asynchronous saves in grids and boards. Rejected edits keep the draft so the user can correct it.
+- **Fixed** how field descriptions reach controls, how repeated HTML fields initialize, and how video previews handle localized descriptions and preloading.
+- **Fixed** incomplete dependency scans that could report success. Release checks now reject contradictory options. Benchmark checks verify that sorting, row replacement and scrolling actually happen.
+- **Changed** the editor and data grid browser suites run on code changes. Updated compatible JavaScript and .NET dependencies.
+
 - **Added:** an accessibility statement page recipe, `recipes/article-layout/accessibility-statement.html`, with the headings of the European Union's model statement; every sentence is the adopter's to write (tasks.md P95-T5).
 - **Added:** an "about the data" recipe for under a chart, `recipes/bar-chart/about-the-data.html`: source, period, last updated, methods link and a note on suppressed values (tasks.md P95-T6).
 - **Added (HTML, Nunjucks, Alpine.js):** `data-clipboard-fallback` on the copy button (`fallback` in the Nunjucks macro) names the element whose text is selected, a field also focused, when the copy fails, as on a plain-HTTP page. The other catalogs already had it (tasks.md P85-T9).

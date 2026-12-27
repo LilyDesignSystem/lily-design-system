@@ -1,6 +1,6 @@
 {
   "name": "@lilydesignsystem/react-kanban-board",
-  "version": "0.8.6",
+  "version": "0.9.0",
   "engines": {
     "node": ">=26"
   },

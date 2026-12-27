@@ -6,6 +6,8 @@ All notable changes to this package. Format follows
 
 ## Unreleased
 
+## 0.2.6 — 2026-12-27
+
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.
 
 ## 0.2.5 — 2026-12-25

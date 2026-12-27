@@ -6,6 +6,8 @@ and this package uses [semantic versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.2.7 — 2026-12-27
+
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.
 - **Fixed:** Changing `inputId` updates the focused field in place. Controls from a previous render can no longer change the selection.
 

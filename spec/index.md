@@ -543,9 +543,9 @@ Long-term: versioned releases per subproject npm/NuGet package
 ## 14. Tracking
 
 - Package: lily
-- Version: 0.9.1
+- Version: 0.10.0
 - Created: 2025-08-09
-- Updated: 2026-12-20
+- Updated: 2026-12-27
 - License: `MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OGL-UK-3.0 OR CC-BY-SA-4.0 OR CECILL-B`
   (SPDX expression; or contact for other terms). See
   [LICENSE.md](../LICENSE.md) — it is the single source of truth, and every
@@ -558,6 +558,9 @@ Long-term: versioned releases per subproject npm/NuGet package
 - Source and publishing: this monorepo only (subtree mirrors deleted 2026-10-10; the docs site's own repository is pushed by `make publish-github-pages`)
 
 ### 14.1 Changelog highlights
+
+[0.10.0, 27 December 2026](../CHANGELOG.md) adds server-side grid processing and asynchronous saves.
+It also fixes accessible descriptions, keyboard navigation and video previews across the web catalogs.
 
 The dated, per-event narrative moved to [history](history/index.md) on 2026-10-06 (it had
 grown to more than half of this file). [CHANGELOG.md](../CHANGELOG.md) remains the

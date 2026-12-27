@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.12.0 — 2026-12-27
+
 - **Fixed:** resizing a column did nothing on screen when the columns were too wide to fit together. A resized column now also has its width as `min-width`, so the table scrolls (Svelte spec §8.184; tasks.md P88-T6).
 - **Added:** server mode. `Processing="DataGridProcessing.Server"` shows `Rows` as your server filtered, sorted and paged them, and `TotalRows` sets the pager and `aria-rowcount`. The grid still fetches nothing (Svelte spec §8.180–§8.183; tasks.md P88-T1b).
 - **Changed:** `PageChanged` is no longer raised with 1 when a search changes and the page is 1 already.

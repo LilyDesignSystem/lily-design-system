@@ -7,6 +7,10 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.21.0 — 2026-12-27
+
+- **Fixed:** Field descriptions and error state reach the control. Scroller video previews accept localized descriptions and default to no video preload.
+
 - **Fixed:** `lily-video-player` gives projected `[controls]` and `[caption]` content the classes `video-player-controls` and `video-player-caption` (tasks.md P96-T76).
 - **Fixed:** in `Autosuggest`, `Cascader`, `Combobox`, `Editable`, `InputWithMask`, `MentionsInput`,
   `MultiSelectWithExtras`, `PasswordInputOrTextInputDiv`, `SelectWithExtras`, `TextAreaInputWithCharacterCounter` and
