@@ -10,6 +10,7 @@ import {
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
+import { clearOnEscape } from "./search-escape";
 
 /**
  * SearchInput — an input for entering a search query <input type="search">
@@ -17,6 +18,9 @@ import { provideFormValue } from "./form-value";
  * Headless Angular component. Renders the semantic HTML root with the
  * kebab-case class hook `search-input` and the consumer-provided `className`.
  * Ships zero CSS; the consumer styles via the class hook.
+ *
+ * Keyboard: Escape clears text that is there, in every browser, and stops there so a dialog
+ * or popup around it stays open; on an empty field it passes through (tasks.md P96-T60).
  */
 @Component({
     selector: "lily-search-input",
@@ -31,6 +35,7 @@ import { provideFormValue } from "./form-value";
       autocomplete="off"
       [value]="value()"
       (input)="value.set($any($event.target).value)"
+      (keydown)="clearOnEscape($event)"
       [disabled]="disabled()"
       [required]="required()"
     />`,
@@ -45,6 +50,7 @@ import { provideFormValue } from "./form-value";
 })
 export class SearchInput implements AfterViewInit {
     private readonly lilyHost = inject(ElementRef);
+    protected readonly clearOnEscape = clearOnEscape;
 
     /** Accessible label, applied to aria-label; optional when a <label for>, a wrapping <label> or aria-labelledby names it (P85-T24). */
     readonly label = input<string>("");

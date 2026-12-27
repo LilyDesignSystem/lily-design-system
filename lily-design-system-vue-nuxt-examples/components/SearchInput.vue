@@ -25,7 +25,9 @@
 //   <SearchInput label="Search articles" v-model placeholder="Type to search..." name="q" />
 //
 // Keyboard:
-//   - Escape: clears the search field (browser-native behavior for search inputs)
+//   - Escape: clears text that is there, in every browser, and stops there so a dialog or popup
+//     around it stays open; on an empty field it passes through. A consumer's @keydown runs first and can keep the text
+//     by preventing the default (tasks.md P96-T60)
 //   - Enter: submits the containing form (standard input behavior)
 //
 // Accessibility:
@@ -48,6 +50,10 @@
 import { ref } from "vue";
 import { useFormReset } from "./form-reset";
 import { useNameWarning } from "./name-warning";
+import { clearOnEscape } from "./search-escape";
+
+// The attributes are bound by hand, before @keydown, so a consumer's handler runs before the component's.
+defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(
     defineProps<{
@@ -80,5 +86,7 @@ useFormReset(modelValue, field);
         v-model="modelValue"
         :required="required"
         :disabled="disabled"
+        v-bind="$attrs"
+        @keydown="clearOnEscape"
     />
 </template>

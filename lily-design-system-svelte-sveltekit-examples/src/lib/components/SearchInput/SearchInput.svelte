@@ -25,7 +25,7 @@
     //   <SearchInput label="Search articles" bind:value placeholder="Type to search..." name="q" />
     //
     // Keyboard:
-    //   - Escape: clears text that is there, in every browser (Firefox does not natively), firing `input`, and stops there so a
+    //   - Escape: clears text that is there, in every browser, firing `input`, and stops there so a
     //     parent dialog or popup stays open; Escape on an empty field passes through, so a second Escape closes the dialog
     //     (the Roadmaps tracker, 2026-12-16). Not when disabled or read-only, or when the consumer's onkeydown prevented it.
     //   - Enter: submits the containing form (standard input behavior)

@@ -5323,6 +5323,9 @@ only when two applications write the same code.
       `trigger`/`actions`/`region` with focus return, Dialog `returnFocus`/`initialFocus`, Field ids-to-children and
       `errorPrefix`, TagInputDiv `inputAttributes` and TextAreaInput `autoResize` to the other catalogs; the SvelteKit
       `popups-in-a-modal` axe test should wait for animations as the React one now does (done 2026-12-18).
+      SearchInput Escape in Vue, Solid, Angular and Web Components: done 2026-12-27 (`shared/search-escape.ts`; checked in
+      a modal dialog in Playwright's three engines with the Web Components element). Still open there: HTML, Nunjucks,
+      Alpine and Blazor, whose search input is bare markup with no script.
       Done 2026-12-18: thirteen more React components showed a changed value or open prop one render late (CheckboxInput, SwitchButton,
       MultiSelect, MultiSelectWithExtras, QuantityInputDiv, DateField, ShowMore, Thinking, ToolCall, ContextualHelp, DropdownMenu,
       SplitButton, ActionGroup); one hook now does it, `followed-prop.ts`, with `components/followed-prop-timing.test.tsx`.

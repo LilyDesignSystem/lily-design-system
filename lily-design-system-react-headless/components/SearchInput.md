@@ -45,7 +45,7 @@ Escape clears an editable search field. A parent can keep the text by preventing
 
 ## Keyboard Interactions
 
-- Escape: clears text that is there, in every browser (Firefox does not natively), firing `input` so `onChange` gets `""`, and stops there so a parent dialog or popup stays open; on an empty field it passes through, so a second Escape closes the dialog. Not when disabled or read-only, or when the consumer's `onKeyDown` prevented it (tasks.md P96-T53)
+- Escape: clears text that is there, in every browser, firing `input` so `onChange` gets `""`, and stops there so a parent dialog or popup stays open; on an empty field it passes through, so a second Escape closes the dialog. Not when disabled or read-only, or when the consumer's `onKeyDown` prevented it (tasks.md P96-T53)
 - Enter: submits the containing form (standard input behavior)
 
 Note: keyboard interactions are provided natively by the `<input type="search">` element.
