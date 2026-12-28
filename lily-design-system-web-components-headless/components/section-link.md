@@ -14,7 +14,7 @@ From the Storybook story, `components/section-link.stories.ts`.
 
 ## Attributes
 
-- `href` — REQUIRED. Link target.
+- `href` — link target (default "#top").
 - `current` — presence-based boolean; sets aria-current="page" when this link represents the current page.
 - `...rest` — spread onto the `<a>`.
 

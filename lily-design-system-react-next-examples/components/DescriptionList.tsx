@@ -26,7 +26,7 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders no aria-label; this React component does not (the Svelte one is canonical)
+//   - Differs from the Svelte component, which accepts `label` but renders no aria-label; this one renders it (tasks.md P22-T32)
 //
 // References:
 //   - MDN <dl>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl

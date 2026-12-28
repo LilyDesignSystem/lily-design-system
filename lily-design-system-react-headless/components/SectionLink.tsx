@@ -37,6 +37,7 @@ import { resolveLabel } from "./resolve-label";
 export interface SectionLinkProps {
     className?: string;
     label?: string;
+    href?: string;
     children: React.ReactNode;
     [key: string]: unknown;
 }
@@ -44,12 +45,14 @@ export interface SectionLinkProps {
 export default function SectionLink({
     className = "",
     label = undefined,
+    href = "#top",
     children,
     ...restProps
 }: SectionLinkProps) {
     return (
         <a
             className={`section-link ${className}`}
+            href={href}
             {...restProps}
             aria-label={resolveLabel(label, restProps["aria-label"])}
         >

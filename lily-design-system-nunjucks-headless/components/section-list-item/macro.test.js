@@ -24,4 +24,11 @@ describe("section-list-item", () => {
         const { document } = render("section-list-item", { label: "Ignored" }, "x");
         expect(document.querySelector(".section-list-item").hasAttribute("aria-label")).toBe(false);
     });
+
+    it("sets data-current only when current", () => {
+        const current = render("section-list-item", { current: true }, "x").document;
+        expect(current.querySelector(".section-list-item").getAttribute("data-current")).toBe("");
+        const plain = render("section-list-item", {}, "x").document;
+        expect(plain.querySelector(".section-list-item").hasAttribute("data-current")).toBe(false);
+    });
 });

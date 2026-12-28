@@ -11,4 +11,11 @@ describe("SectionLink", () => {
         const el = container.querySelector(".section-link");
         expect(el).toBeTruthy();
     });
+
+    it("links to #top by default, or to href", () => {
+        const { container } = render(SectionLink, { props: { label: "Test" } });
+        expect(container.querySelector(".section-link")?.getAttribute("href")).toBe("#top");
+        const own = render(SectionLink, { props: { label: "Test", href: "#start" } });
+        expect(own.container.querySelector(".section-link")?.getAttribute("href")).toBe("#start");
+    });
 });

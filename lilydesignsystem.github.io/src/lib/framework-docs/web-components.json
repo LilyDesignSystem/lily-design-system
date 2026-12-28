@@ -4279,7 +4279,7 @@
    "use": "import \"@lilydesignsystem/web-components-headless\";",
    "tag": "lily-section-link",
    "docPath": "lily-design-system-web-components-headless/components/section-link.md",
-   "doc": "# SectionLink\n\nOne section link in the navigation.\n\n- Element: `<lily-section-link>`\n\n## Usage\n\nFrom the Storybook story, `components/section-link.stories.ts`.\n\n```html\n<lily-section-link href=\"/section-1\">Section 1</lily-section-link>\n```\n\n## Attributes\n\n- `href` — REQUIRED. Link target.\n- `current` — presence-based boolean; sets aria-current=\"page\" when this link represents the current page.\n- `...rest` — spread onto the `<a>`.\n\n## References\n\n- `components/section-link/index.md` (canonical contract)\n- MDN aria-current: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current\n"
+   "doc": "# SectionLink\n\nOne section link in the navigation.\n\n- Element: `<lily-section-link>`\n\n## Usage\n\nFrom the Storybook story, `components/section-link.stories.ts`.\n\n```html\n<lily-section-link href=\"/section-1\">Section 1</lily-section-link>\n```\n\n## Attributes\n\n- `href` — link target (default \"#top\").\n- `current` — presence-based boolean; sets aria-current=\"page\" when this link represents the current page.\n- `...rest` — spread onto the `<a>`.\n\n## References\n\n- `components/section-link/index.md` (canonical contract)\n- MDN aria-current: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current\n"
   },
   "section-list": {
    "name": "SectionList",

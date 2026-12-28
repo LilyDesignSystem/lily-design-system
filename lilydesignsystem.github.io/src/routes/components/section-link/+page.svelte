@@ -93,7 +93,7 @@
     </ul>
     <h3>Props</h3>
     <ul>
-      <li><code>href</code>: string (required) (default: —) — Link target</li>
+      <li><code>href</code>: string (default: <code>#top</code>) — Link target</li>
       <li><code>aria-current</code>: string (rest prop) — <code>"page"</code> on the link to the current page</li>
       <li><code>children</code>: slot (required) (default: —) — Link text</li>
       <li><code>...restProps</code>: HTML attributes (default: —) — Spread onto the root <code>&lt;a&gt;</code></li>

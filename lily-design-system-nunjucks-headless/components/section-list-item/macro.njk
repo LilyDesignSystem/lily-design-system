@@ -6,8 +6,6 @@
   Accessibility: the native <li> element supplies the semantics; any ARIA
     is passed through `attributes`.
 
-  Port gap: the Svelte component also sets data-current on its root; this macro does not.
-
   Internationalization: no hardcoded user-facing strings; all text is
     supplied by the caller.
 
@@ -17,6 +15,7 @@
     id          string
     classes     string   Extra classes, after the `section-list-item` base class.
     attributes  object   Extra attributes written onto the root.
+    current     boolean  Marks the current item with data-current, for CSS; put aria-current on its link.
 
   Body content: `caller()` when neither `html` nor `text` is given.
 
@@ -28,6 +27,7 @@
 {%- set p = params | default({}) -%}
 <li
   class="section-list-item{% if p.classes %} {{ p.classes }}{% endif %}"
+  {%- if p.current %} data-current{% endif %}
   {%- if p.id %} id="{{ p.id }}"{% endif %}
   {%- if p.attributes %}{% for k, v in p.attributes %} {{ k }}="{{ v }}"{% endfor %}{% endif %}
 >

@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased
 
+- **Fixed** in React, Vue, Solid, Angular, Web Components and Blazor: a `go-to-top` or `section-link` with no `href` links to
+  `#top`, so it stays a real, focusable link.
+- **Added** to React, Solid and Nunjucks: `current` on `section-list-item`.
 - **Fixed** in HTML, Nunjucks and Alpine.js headless: a `.field` has `data-invalid` while its error is shown, as the component
   catalogs set it, so `.field[data-invalid]` styles work.
 - **Added** to HTML, Nunjucks and Alpine.js headless: a splitter position in pixels (`unitSize`) and a tag input `parse` for

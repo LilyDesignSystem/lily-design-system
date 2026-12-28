@@ -19,4 +19,15 @@ describe("SectionListItem", () => {
             false,
         );
     });
+
+    it("sets data-current only when current", () => {
+        const { container } = render(<SectionListItem current>content</SectionListItem>);
+        expect(container.querySelector(".section-list-item")?.getAttribute("data-current")).toBe(
+            "",
+        );
+        const plain = render(<SectionListItem>content</SectionListItem>);
+        expect(
+            plain.container.querySelector(".section-list-item")?.hasAttribute("data-current"),
+        ).toBe(false);
+    });
 });

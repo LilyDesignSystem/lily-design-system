@@ -32,14 +32,19 @@ import { warnMissingName } from "./dev-warning";
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog defaults href to "#top" and does not render `label`; this Vue component does the opposite (the Svelte one is canonical)
 //
 // References:
 //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
 
-const props = defineProps<{
-    label: string;
-}>();
+const props = withDefaults(
+    defineProps<{
+        label: string;
+        href?: string;
+    }>(),
+    {
+        href: "#top",
+    },
+);
 
 warnMissingName("GoToTop", props.label, useAttrs()["aria-label"], useAttrs()["aria-labelledby"]);
 </script>
@@ -48,6 +53,7 @@ warnMissingName("GoToTop", props.label, useAttrs()["aria-label"], useAttrs()["ar
     <!-- GoToTop.vue -->
     <a
         class="go-to-top"
+        :href="href"
         :aria-label="label"
     >
         <slot />

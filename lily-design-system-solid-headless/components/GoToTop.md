@@ -1,12 +1,12 @@
 # GoToTop
 
-A link back to the top of the page. Renders an `<a>` with the `go-to-top` hook; pass href="#top" (or another target) through restProps.
+A link back to the top of the page. Renders an `<a>` with the `go-to-top` hook; it links to `#top` unless `href` says otherwise.
 
 ## Props
 
 - `class` — string, optional. CSS class name.
 - `label` — string, required. Accessible name, rendered as aria-label (it replaces the link text as the name; keep the visible text in it).
-- `href` — passed through restProps; unlike the Svelte port there is no "#top" default, so always pass one.
+- `href` — string, default "#top". The link target.
 - `children` — JSX.Element, required. The content.
 - `...restProps` — additional HTML attributes spread onto the root `<a>`.
 

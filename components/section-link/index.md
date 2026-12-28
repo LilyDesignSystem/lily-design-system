@@ -14,7 +14,7 @@ One section link in the navigation.
 
 | Prop           | Type               | Default | Description                              |
 | -------------- | ------------------ | ------- | ---------------------------------------- |
-| `href`         | string (required)  | —       | Link target                              |
+| `href`         | string             | `#top`  | Link target                              |
 | `aria-current` | string (rest prop) | —       | `"page"` on the link to the current page |
 | `children`     | slot (required)    | —       | Link text                                |
 | `...restProps` | HTML attributes    | —       | Spread onto the root `<a>`               |

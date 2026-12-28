@@ -29,7 +29,7 @@
 
 ## Props
 
-- `href`: string (required) (default: —) — Link target
+- `href`: string (default: `#top`) — Link target
 - `aria-current`: string (rest prop) — `"page"` on the link to the current page
 - `children`: slot (required) (default: —) — Link text
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<a>`

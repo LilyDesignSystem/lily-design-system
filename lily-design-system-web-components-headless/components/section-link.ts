@@ -3,7 +3,7 @@
 // One section link in the navigation.
 //
 // Attributes:
-//   href — REQUIRED. Link target.
+//   href — link target. Default "#top".
 //   current — presence-based boolean; sets aria-current="page" when this
 //     link represents the current page.
 //   ...rest — spread onto the <a>.
@@ -26,9 +26,7 @@ export class SectionLink extends HTMLElement {
         const el = this.querySelector<HTMLAnchorElement>(":scope > a.section-link");
         if (!el) return;
         el.className = rootClassName(this, "section-link");
-        const href = this.getAttribute("href");
-        if (href !== null) el.href = href;
-        else el.removeAttribute("href");
+        el.setAttribute("href", this.getAttribute("href") ?? "#top");
         if (this.hasAttribute("current")) el.setAttribute("aria-current", "page");
         else el.removeAttribute("aria-current");
     }
@@ -38,8 +36,7 @@ export class SectionLink extends HTMLElement {
 
         const a = document.createElement("a");
         a.className = rootClassName(this, "section-link");
-        const href = this.getAttribute("href");
-        if (href !== null) a.href = href;
+        a.setAttribute("href", this.getAttribute("href") ?? "#top");
         if (this.hasAttribute("current")) a.setAttribute("aria-current", "page");
         passThroughAttributes(this, a, HANDLED);
 

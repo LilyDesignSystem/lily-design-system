@@ -30,7 +30,6 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog defaults href to "#top" and does not render `label`; this Vue component does the opposite (the Svelte one is canonical)
 //
 // References:
 //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
@@ -38,9 +37,11 @@
 withDefaults(
     defineProps<{
         label?: string;
+        href?: string;
     }>(),
     {
         label: undefined,
+        href: "#top",
     },
 );
 </script>
@@ -49,6 +50,7 @@ withDefaults(
     <!-- SectionLink.vue -->
     <a
         class="section-link"
+        :href="href"
         :aria-label="label"
     >
         <slot />

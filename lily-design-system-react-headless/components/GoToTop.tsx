@@ -37,15 +37,23 @@ import { warnMissingName } from "./dev-warning";
 export interface GoToTopProps {
     className?: string;
     label: string;
+    href?: string;
     children: React.ReactNode;
     [key: string]: unknown;
 }
 
-export default function GoToTop({ className = "", label, children, ...restProps }: GoToTopProps) {
+export default function GoToTop({
+    className = "",
+    label,
+    href = "#top",
+    children,
+    ...restProps
+}: GoToTopProps) {
     warnMissingName("GoToTop", label, restProps["aria-label"], restProps["aria-labelledby"]);
     return (
         <a
             className={`go-to-top ${className}`}
+            href={href}
             aria-label={label}
             {...restProps}
         >

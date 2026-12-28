@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** `GoToTop` and `SectionLink` link to `#top` when no `href` is given, as the other catalogs do; before, the `<a>` had no `href`, so the keyboard could not reach it (tasks.md P96-T76).
+- **Added:** `current` on `SectionListItem` (`data-current`) (tasks.md P96-T76).
 - **Fixed:** a `SortableListItem` moved up and pressed again at once no longer loses the key in Firefox, which lays the moved row out late (tasks.md P77-T1).
 - **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown, and a reset restores it; before, what was typed was left out (tasks.md P103-T8).
 

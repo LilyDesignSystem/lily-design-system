@@ -25,7 +25,6 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders no aria-label; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <ul>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul

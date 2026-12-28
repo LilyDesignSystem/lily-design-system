@@ -10,11 +10,11 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "lily-section-link",
     standalone: true,
-    template: `<a class="section-link {{ className() }}" [attr.href]="href() || '#'" [attr.aria-label]="label() || null"><ng-content /></a>`,
+    template: `<a class="section-link {{ className() }}" [attr.href]="href()" [attr.aria-label]="label() || null"><ng-content /></a>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SectionLink {
-    readonly href = input<string>("");
+    readonly href = input<string>("#top");
     readonly label = input<string>("");
     readonly className = input<string>("");
 }

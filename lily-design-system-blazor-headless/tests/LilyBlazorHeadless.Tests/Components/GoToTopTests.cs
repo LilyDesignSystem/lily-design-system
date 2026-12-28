@@ -34,4 +34,16 @@ public class GoToTopTests : TestContext
         var root = cut.Find(".go-to-top");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    [Fact]
+    public void Links_to_top_by_default_or_to_Href()
+    {
+        var cut = RenderComponent<GoToTop>(p => p
+            .AddChildContent("body"));
+        Assert.Equal("#top", cut.Find(".go-to-top").GetAttribute("href"));
+        cut = RenderComponent<GoToTop>(p => p
+            .AddChildContent("body")
+            .Add(x => x.Href, "#start"));
+        Assert.Equal("#start", cut.Find(".go-to-top").GetAttribute("href"));
+    }
 }

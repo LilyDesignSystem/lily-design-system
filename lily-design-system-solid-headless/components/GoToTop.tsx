@@ -40,17 +40,19 @@ import { warnMissingName } from "./dev-warning";
 export interface GoToTopProps {
     class?: string;
     label: string;
+    href?: string;
     children: JSX.Element;
     [key: string]: unknown;
 }
 
 export default function GoToTop(props: GoToTopProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "label", "children");
+    const p = withDefaults({ class: "" as const, href: "#top" }, props);
+    const restProps = omit(p, "class", "label", "href", "children");
     warnMissingName("GoToTop", p.label, p["aria-label"], p["aria-labelledby"]);
     return (
         <a
             class={`go-to-top ${p.class}`}
+            href={p.href}
             aria-label={p.label}
             {...restProps}
         >

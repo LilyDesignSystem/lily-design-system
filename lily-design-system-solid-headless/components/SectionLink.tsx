@@ -29,7 +29,6 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog defaults href to "#top" and does not render `label`; this Solid component does the opposite (the Svelte one is canonical)
 //
 // References:
 //   - MDN <a>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a
@@ -40,16 +39,18 @@ import { withDefaults } from "./defaults";
 export interface SectionLinkProps {
     class?: string;
     label?: string;
+    href?: string;
     children: JSX.Element;
     [key: string]: unknown;
 }
 
 export default function SectionLink(props: SectionLinkProps) {
-    const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "label", "children");
+    const p = withDefaults({ class: "" as const, href: "#top" }, props);
+    const restProps = omit(p, "class", "label", "href", "children");
     return (
         <a
             class={`section-link ${p.class}`}
+            href={p.href}
             aria-label={p.label}
             {...restProps}
         >

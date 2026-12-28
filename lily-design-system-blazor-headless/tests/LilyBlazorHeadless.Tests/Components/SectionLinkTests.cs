@@ -34,4 +34,16 @@ public class SectionLinkTests : TestContext
         var root = cut.Find(".section-link");
         Assert.Equal("value", root.GetAttribute("data-test"));
     }
+
+    [Fact]
+    public void Links_to_top_by_default_or_to_Href()
+    {
+        var cut = RenderComponent<SectionLink>(p => p
+            .AddChildContent("body"));
+        Assert.Equal("#top", cut.Find(".section-link").GetAttribute("href"));
+        cut = RenderComponent<SectionLink>(p => p
+            .AddChildContent("body")
+            .Add(x => x.Href, "#start"));
+        Assert.Equal("#start", cut.Find(".section-link").GetAttribute("href"));
+    }
 }

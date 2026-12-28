@@ -5,6 +5,7 @@ One item in a SectionList. Renders an `<li>` with the `section-list-item` hook.
 ## Props
 
 - `class` — string, optional. CSS class name.
+- `current` — boolean, default false. Sets an empty `data-current`, for CSS; put `aria-current` on the link.
 - `children` — JSX.Element, required. The content.
 - `...restProps` — additional HTML attributes spread onto the root `<li>`.
 

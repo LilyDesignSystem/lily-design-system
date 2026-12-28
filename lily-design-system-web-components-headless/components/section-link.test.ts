@@ -80,4 +80,14 @@ describe("SectionLink", () => {
         el.removeAttribute("current");
         expect(a.hasAttribute("aria-current")).toBe(false);
     });
+
+    test("links to #top without an href, also after the href is removed", () => {
+        const host = render("<lily-section-link>Top</lily-section-link>");
+        const a = host.querySelector("a")!;
+        expect(a.getAttribute("href")).toBe("#top");
+        host.setAttribute("href", "#b");
+        expect(a.getAttribute("href")).toBe("#b");
+        host.removeAttribute("href");
+        expect(a.getAttribute("href")).toBe("#top");
+    });
 });

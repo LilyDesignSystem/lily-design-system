@@ -25,7 +25,6 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders a `current` prop that sets data-current; this Solid component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <li>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
@@ -35,16 +34,18 @@ import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface SectionListItemProps {
     class?: string;
+    current?: boolean;
     children: JSX.Element;
     [key: string]: unknown;
 }
 
 export default function SectionListItem(props: SectionListItemProps) {
     const p = withDefaults({ class: "" as const }, props);
-    const restProps = omit(p, "class", "children");
+    const restProps = omit(p, "class", "current", "children");
     return (
         <li
             class={`section-list-item ${p.class}`}
+            data-current={p.current ? "" : undefined}
             {...restProps}
         >
             {p.children}

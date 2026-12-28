@@ -25,25 +25,27 @@
 //
 // Claude rules:
 //   - Headless: no CSS, no styles -- consumer provides all styling
-//   - Port gap: the Svelte catalog renders a `current` prop that sets data-current; this React component does not (the Svelte one is canonical)
 //
 // References:
 //   - MDN <li>: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/li
 
 export interface SectionListItemProps {
     className?: string;
+    current?: boolean;
     children: React.ReactNode;
     [key: string]: unknown;
 }
 
 export default function SectionListItem({
     className = "",
+    current = false,
     children,
     ...restProps
 }: SectionListItemProps) {
     return (
         <li
             className={`section-list-item ${className}`}
+            data-current={current ? "" : undefined}
             {...restProps}
         >
             {children}
