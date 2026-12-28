@@ -168,8 +168,15 @@ private struct CustomInsetStyle: InsetTextStyle {
             }))
 }
 
+/// The height of a view once it has laid out as a live one does. NestNav learns which rows exist from a preference, so the
+/// level its path names appears a pass after the first: macOS 27's ImageRenderer takes that pass, macOS 26's does not.
 @MainActor private func height(_ view: some View) -> Int {
-    ImageRenderer(content: view.frame(width: 320)).cgImage?.height ?? 0
+    let host = NSHostingView(rootView: view.frame(width: 320))
+    for _ in 0..<5 {
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+    }
+    return Int(host.fittingSize.height.rounded())
 }
 
 /// Top level: one link and one button. Below "services": a back button and three links.
