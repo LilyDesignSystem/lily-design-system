@@ -24,13 +24,13 @@
 
 A Claude Skill explaining how to consume
 [`@lilydesignsystem/alpine-headless`](../lily-design-system-alpine-headless/),
-the Alpine.js implementation of Lily's canonical catalog: 583 of 608
-components as snippets, the interactive ones with hand-written `Alpine.data`
+the Alpine.js implementation of Lily's canonical catalog: 486 of its 674
+components as snippets (the 188 national identifiers are a separate package), the interactive ones with hand-written `Alpine.data`
 behaviour, and the six Alpine helpers and the example app built on it. It ships no components of its own.
 
 ## Rules
 
 - Keep every claim scoped to what the Alpine package's `spec/index.md` says is
-  built. Do not imply Alpine pickers, `picker-bar`, `filter` or a published npm package.
+  built. Do not imply Alpine pickers, `picker-bar` or `filter`.
 - When the package's component count, behaviour list or events change,
   update `SKILL.md` in the same change.

@@ -6,9 +6,9 @@ license: MIT OR Apache-2.0 OR GPL-2.0-only OR GPL-3.0-only OR BSD-3-Clause OR OG
 
 # Lily Design System™ — Alpine.js headless usage
 
-`@lilydesignsystem/alpine-headless` (0.1.0, added 2026-10-21, **not yet
-published to npm**) is Lily's ninth headless catalog. It covers **all 473 core
-components**. Alpine has no component model, so a Lily component here is
+`@lilydesignsystem/alpine-headless` (added 2026-10-21) is Lily's ninth
+headless catalog, on npm. It has 486 of the 674 catalog components; the 188
+national identifiers are in `@lilydesignsystem/alpine-headless-identifiers`. Alpine has no component model, so a Lily component here is
 two things:
 
 - a **snippet**, `components/{slug}.html`: the semantic element, the

@@ -4757,7 +4757,7 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       pressed and visited colours and a focused link's text on its focus fill (all pass; a 1:1 fill fails). Done
       2026-12-16. The collapsible shift was the consumer's inline-flex summary, not a theme rule: the themes' summary is
       block.
-- [ ] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
+- [x] P87-T16 (A3, P1) Menus, tooltips and text areas. Checked: `DropdownMenu` does not close on Tab (the APG menu
       button does) and has no separate `menuLabel` for a trigger whose visible text is the current value (WCAG 2.5.3);
       `Tooltip` takes only `triggerId` (an element or `{@attach}` trigger is P85-T10); `TextAreaInput` has no
       `autoResize` (`field-sizing: content` where supported, else a ResizeObserver while mounted). A script positioning
@@ -4774,6 +4774,8 @@ Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; asses
       it from P96-T53); then Blazor, HTML, Nunjucks and Alpine.js.
       Fixed the same day in every catalog: `field-sizing: content` ignores `rows` and shrinks an unsized field to its text in all
       three engines, so the height is always fitted by the script (`text-area-auto-resize-rows.browser.ts`).
+      Closed 2026-12-28: every item is done, and `docs/supported-browsers.md` lists no browser without CSS anchor
+      positioning, so no script positioning fallback is written.
 
 Release:
 
@@ -5478,6 +5480,8 @@ only when two applications write the same code.
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
       "inscription"; identifier labels in a local language (the NIR one) carry no `lang`.
+      2026-12-28: `bin/generate-examples` runs through; the Alpine status lines, and the identifier packages' "478 other
+      components", are corrected. Left: the Solid e2e, the France slug (a rename, so P87-T5) and the `lang` on labels.
 - [x] P96-T64 (Svelte done 2026-12-17: Enter and a paste keep only the rejected tags, each with the separator that followed
       it, a paste's at the caret; unit tests) Refused tags on paste (Roadmaps component tracker, 2026-12-17, against
       0.22.0): with `parse`, a paste split into several tags ignored `onadd` returning `false`, so a rejected tag was lost,

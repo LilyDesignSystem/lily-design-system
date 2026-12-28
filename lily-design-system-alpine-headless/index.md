@@ -2,7 +2,7 @@
 
 Headless components for [Alpine.js](https://alpinejs.dev/): annotated, semantic HTML snippets that carry the ARIA, class hooks and Alpine directives, plus one small Alpine plugin that owns state and keyboard behaviour. Zero CSS, zero text, zero icons. Targets WCAG 2.2 AAA.
 
-**Status: 583 of the 608 catalog components** — every component that is pure markup (488) plus 83 with Alpine behaviour. The whole catalog is covered; the [example app](../lily-design-system-alpine-examples/) and four helpers ([data grid](../lily-design-system-alpine-data-grid/), [kanban board](../lily-design-system-alpine-kanban-board/), [calendar](../lily-design-system-alpine-calendar/), [Gantt chart](../lily-design-system-alpine-gantt-chart/)) exist; what is left (the other helpers, the publish pipeline) is in [spec/index.md](spec/index.md).
+**Status: the whole catalog is covered**, 674 components: 486 here (398 pure markup, 88 with Alpine behaviour) and the 188 national identifiers in [alpine-headless-identifiers](../lily-design-system-alpine-headless-identifiers/). the The [example app](../lily-design-system-alpine-examples/) and six helpers ([data grid](../lily-design-system-alpine-data-grid/), [kanban board](../lily-design-system-alpine-kanban-board/), [calendar](../lily-design-system-alpine-calendar/), [Gantt chart](../lily-design-system-alpine-gantt-chart/), [Markdown editor](../lily-design-system-alpine-markdown-editor/), [Org editor](../lily-design-system-alpine-org-editor/)) exist; what is left (the other helpers) is in [spec/index.md](spec/index.md).
 
 ## How it works
 
@@ -30,8 +30,8 @@ The snippet fixes the element, the base class (first, as in every Lily catalog) 
 
 ## Components
 
-- **Static markup (488):** every html-headless snippet with no behaviour, e.g. `alert`, `badge`, `breadcrumb-nav`, `button`, `card`, `table`, the national identifiers. Their tests check the element, base class and ARIA role, not behaviour.
-- **Hand-written (83), by family** (the `families/*.mjs` modules, plus the first 12 in the generator):
+- **Static markup (398):** every html-headless snippet with no behaviour, e.g. `alert`, `badge`, `breadcrumb-nav`, `button`, `card`, `table`. Their tests check the element, base class and ARIA role, not behaviour.
+- **With behaviour (88), by family** (the `families/*.mjs` modules, plus the first 12 in the generator):
   - _Toggles and disclosure:_ `toggle-button` (`lilyToggleButton`), `switch-button` (`lilySwitchButton`), `toggle-group` (`lilyToggleGroup`), `collapsible`, `expander`, `government-banner`, `hamburger-menu` (`lilyCollapsible`), `show-more` (`lilyShowMore`), `accordion-nav` (`lilyAccordion`), `accordion-checkbox` (`lilyCheckboxAccordion`), `medical-banner`, `sticky-promo-banner` (`lilyDismissible`), `hover-card` (`lilyHoverCard`), `tooltip` (`lilyTooltip`), `popover`, `contextual-help` (`lilyPopover`), `clipboard-copy-button` (`lilyClipboardCopy`), `tab-bar`, `tab-bar-button`, `tab-panel` (`lilyTabs`).
   - _Overlays:_ `dialog`, `alert-dialog`, `file-dialog` (`lilyDialog`), `drawer`, `slide-out-drawer`, `sheet` (`lilyModalSurface`: a `<dialog>` opened with `showModal()`), `popup`, `overlay-container` (`lilyOverlay`), `popconfirm-dialog` (`lilyConfirm`).
   - _Menus:_ `menu`, `menu-bar` (`lilyMenu`), `dropdown-menu`, `split-button`, `action-group` (`lilyDropdownMenu`), `context-menu` (`lilyContextMenu`).
@@ -40,6 +40,7 @@ The snippet fixes the element, the base class (first, as in every Lily catalog) 
   - _Text and form inputs:_ `character-counter`, `text-area-input-with-character-counter`, `password-input-or-text-input-div`, `pin-input-div`, `tag-input-div`, `currency-input`, `text-input-with-search`, `mentions-input`, `editable`, `inline-edit-form`, `data-filter-form`, `newsletter-signup`, `date-time-now-input`, `time-picker-input`.
   - _Value controls and guided widgets:_ `slider`, `dial`, `color-radio-group`, `splitter`, `resizable`, `scroll-area`, `carousel`, `tour`, `coachmark`, `file-upload`.
   - _Container-only (role and name, no behaviour):_ `calendar-range-picker`, `emoji-character-radio-group`, `image-cropper`, `signature-pad`, `file-manager`, `float-button`, `toast`, `sonner`, `timer`.
+  - _Also:_ `angle-slider-range-input`, `autosuggest`, `chat-composer`, `cookie-banner`, `field`, `lightbox-dialog`, `middle-truncation`, `navigation-menu`, `nest-nav`, `page-feedback`, `quantity-input-div`, `quick-exit-link`, `rail-nav`, `range-fieldset`, `scroll-bar`, `search-input`, `slider-button`, `sortable-list`, `tile-map`, `tool-bar`, `tour-list`, `transfer-list`, `tree-list`, `wheel-picker`.
 
 ## Develop
 

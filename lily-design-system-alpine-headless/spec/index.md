@@ -10,14 +10,13 @@ A ninth framework family alongside HTML, Svelte, React, Vue, Angular, Blazor, Nu
 
 ### In scope
 
-- `lily-design-system-alpine-headless`, **583 of 608 components** (488 static, 83 with Alpine behaviour), each with a snippet, a vitest test and a Storybook story.
+- `lily-design-system-alpine-headless`, **486 of the 674 catalog components** (398 static, 88 with Alpine behaviour; the 188 national identifiers are in `lily-design-system-alpine-headless-identifiers`), each with a snippet, a vitest test and a Storybook story.
 - The Alpine plugin `lily-alpine.js`.
 
 ### Explicitly out of scope (later passes)
 
-- The other 12 `lily-design-system-alpine-*` helper packages (the ten pickers, `picker-bar`, `filter`). The example app `lily-design-system-alpine-examples` and the helpers `alpine-data-grid`, `alpine-kanban-board`, `alpine-calendar` and `alpine-gantt-chart` exist (each with its own spec).
-- Wiring into `bin/check-coverage`, `bin/check-class-names`, `bin/publish-headless`, `bin/smoke-packages`, and the root catalog-count prose: this catalog is deliberately not yet a full-catalog peer, so the 7-library coverage checks do not include it.
-- Agent skills (`lily-design-system-alpine-skill`, `-headless-skill`, `-helpers-skill`).
+- The other 12 `lily-design-system-alpine-*` helper packages (the ten pickers, `picker-bar`, `filter`). The example app `lily-design-system-alpine-examples` and the helpers `alpine-data-grid`, `alpine-kanban-board`, `alpine-calendar`, `alpine-gantt-chart`, `alpine-markdown-editor` and `alpine-org-editor` exist (each with its own spec).
+- The agent skills `lily-design-system-alpine-skill` and `-helpers-skill` (`-headless-skill` exists).
 
 ## 3. Architecture
 
