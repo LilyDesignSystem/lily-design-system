@@ -5281,9 +5281,12 @@ only when two applications write the same code.
       components/screen-reader-span/AGENTS.md, the summary-card pattern in AGENTS/components.md and the pages P93-T5
       touched, in every catalog, with a test of the exposed text, not only the accessible name; the separator example in
       the other examples apps.
-- [ ] P96-T38 (ports done 2026-12-17 in every catalog with the components, and Angular Button now passes `data-density`; the themed staff-density browser test for React, Swift and Kotlin is left, after P96-T34) Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
+- [x] P96-T38 (ports done 2026-12-17 in every catalog with the components, and Angular Button now passes `data-density`; the themed staff-density browser test for React, Swift and Kotlin is left, after P96-T34) Port InlineEditForm `closeOnSubmit` and TagInputDiv's refusing `onadd` (P96-T16) to the other catalogs; a
       staff-density themed browser test (P96-T6) for React, Swift and Kotlin first, and confirm each catalog's Button passes
       `data-density` through to the `<button>`.
+      Done 2026-12-28: `react-headless/browser-tests/staff-density-themed.browser.tsx` renders React's Button in the light,
+      dark and DHCW themes (Chromium, Firefox, WebKit; bite-checked). Swift and Kotlin ship no button and use no CSS
+      themes, so there is nothing to test there.
 - [x] P96-T39 (done 2026-12-17: Svelte CheckListItem bindable with name, value and description; `recipes/field/people-picker.html`; React layout CSP browser test; Swift and Kotlin combobox is native, covered by Field) The rest of P96-T30: Combobox `describedBy` and `invalid` in Swift and Kotlin; `CheckListItem` with a bindable
       checkbox; an HTML recipe for the people picker; browser tests under `style-src 'self'` for the non-Svelte catalogs'
       FlexStack and Grid.
@@ -5310,10 +5313,11 @@ only when two applications write the same code.
       never-the-default rule in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor; drafts of the three step
       names in the 63 other label packs (then remove them from `AWAITING_DRAFTS`); reconcile staff density's 0.875rem
       `small` text (P96-T6), set by the author, with the rule that the author never sets text below 1rem.
-- [ ] P96-T45 (every web catalog done 2026-12-17: SwitchButton `name`/`value`/`form`, Combobox `name`/`form`/`selected`, Web Components form-associated with ElementInternals; Nunjucks now puts `name` on a hidden input, a behaviour change; left: Swift and Kotlin) SwitchButton and Combobox send no form value, so examples add a hidden input (user report 2026-12-17). Give
+- [x] P96-T45 (every web catalog done 2026-12-17: SwitchButton `name`/`value`/`form`, Combobox `name`/`form`/`selected`, Web Components form-associated with ElementInternals; Nunjucks now puts `name` on a hidden input, a behaviour change; left: Swift and Kotlin) SwitchButton and Combobox send no form value, so examples add a hidden input (user report 2026-12-17). Give
       each a `name` (and `value` where it applies) so the chosen value is submitted with the form and reset by a form
       reset, Svelte first, then every catalog; remove the hidden-input workarounds from the examples.
-- [ ] P96-T46 (every web catalog done 2026-12-17 with `shared/field-control.ts`, HTML and Alpine through `readFieldMarkup`/`linkFieldMarkup`; Blazor's link and form reset need interactive rendering; left: Swift and Kotlin, React Field `describedBy` and `errorPrefix`) Field does not set `aria-describedby` on its input, so examples wire it by hand (user report 2026-12-17).
+      Closed 2026-12-28: Swift and Kotlin ship no switch or combobox (native controls first) and have no form submission.
+- [x] P96-T46 (every web catalog done 2026-12-17 with `shared/field-control.ts`, HTML and Alpine through `readFieldMarkup`/`linkFieldMarkup`; Blazor's link and form reset need interactive rendering; left: Swift and Kotlin, React Field `describedBy` and `errorPrefix`) Field does not set `aria-describedby` on its input, so examples wire it by hand (user report 2026-12-17).
       Field links its description and error to the control it wraps (and `aria-invalid` with an error), keeping any
       ids the consumer already set; Svelte first, then every catalog; remove the hand wiring from the examples.
       2026-12-27: React `Field` already has `describedBy` and `errorPrefix`. Fixed in React, Vue, Solid and Blazor: a
@@ -5323,6 +5327,9 @@ only when two applications write the same code.
       those four catalogs: fixed, a test per catalog. Svelte already merged; Angular and Web Components leave the attribute on
       their host element.
       Fixed 2026-12-27: in Web Components, `lily-field` around any of the eleven composites linked nothing unless both had the same `input-id`: the generated id went to the composite's host. It goes to the composite's `input-id` now.
+      Closed 2026-12-28: Swift's `Field` gives the control the label and a hint with the error and description, and Kotlin's
+      gives it the description and error semantics, so both already link them; React `Field` has `describedBy` and
+      `errorPrefix`.
 - [x] P96-T47 (done 2026-12-17: `LilyFormControl` for 54 Angular controls, `/angular-forms` example; left: CheckboxGroup, ChatComposer, Dial, Editable, DateRange, QuantityInputDiv, RangeFieldset, the identifier inputs) An Angular form-control adapter (`ControlValueAccessor`) for Lily's form inputs, so they work with
       `formControlName` and `ngModel` (user report 2026-12-17).
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
