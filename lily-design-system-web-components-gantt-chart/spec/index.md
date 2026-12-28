@@ -200,18 +200,18 @@ remove, not a full-grid rebuild.
 
 ## 5. Public surface
 
-| Member                   | Kind                 | Type                             | Required | Default                       |
-| ------------------------ | -------------------- | -------------------------------- | -------- | ----------------------------- |
-| `label`                  | attribute + property | `string`                         | yes      | —                             |
-| `caption`                | attribute + property | `string`                         | no       | —                             |
-| `today`                  | attribute + property | `string` (ISO date)              | no       | — (no marker unless supplied) |
-| `time-unit` / `timeUnit` | attribute + property | `"day" \| "week" \| "month"`     | no       | `"day"`                       |
-| `range`                  | property-only        | `{ start: string; end: string }` | yes      | `{start:"",end:""}`           |
-| `tasks`                  | property-only        | `GanttTask[]`                    | yes      | `[]`                          |
-| `taskLabel`              | property-only        | `(task: GanttTask) => string`    | no       | `task.label`                  |
-| `onTaskChange`           | property-only        | `(taskId, start, end) => void`   | no       | —                             |
-| `labels`                 | property-only        | `GanttLabels`                    | no       | `{}`                          |
-| `class`                  | attribute            | `string`                         | no       | `""`                          |
+| Member                   | Kind                 | Type                              | Required | Default                       |
+| ------------------------ | -------------------- | --------------------------------- | -------- | ----------------------------- |
+| `label`                  | attribute + property | `string`                          | yes      | —                             |
+| `caption`                | attribute + property | `string`                          | no       | —                             |
+| `today`                  | attribute + property | `string` (ISO date)               | no       | — (no marker unless supplied) |
+| `time-unit` / `timeUnit` | attribute + property | `"day" \| "week" \| "month"`      | no       | `"day"`                       |
+| `range`                  | property-only        | `{ start: string; end: string }`  | yes      | `{start:"",end:""}`           |
+| `tasks`                  | property-only        | `GanttTask[]`                     | yes      | `[]`                          |
+| `taskLabel`              | property-only        | `(task: GanttTask) => string`     | no       | `task.label`                  |
+| `onTaskChange`           | property-only        | `(taskId, start, end) => unknown` | no       | —                             |
+| `labels`                 | property-only        | `GanttLabels`                     | no       | `{}`                          |
+| `class`                  | attribute            | `string`                          | no       | `""`                          |
 
 `GanttTask`: `id` (required), `label` (required), `start`/`end` (ISO
 dates, required, inclusive; equal values mean a milestone),
@@ -324,7 +324,9 @@ for all edit announcements.
   `labels.dateTimePickerLabels` is supplied; a parent row does not
   open one.
 - §8.10 Saving the edit region calls `onTaskChange` with the task's id
-  and the edited `start`/`end`, then closes the region.
+  and the edited `start`/`end`, then closes the region. When `onTaskChange`
+  returns a promise, the region closes only once that resolves (P89-T1j,
+  `slow-save.test.ts`).
 - §8.11 Cancelling the edit region discards changes without calling
   `onTaskChange`.
 - §8.12 A pointer drag-reschedule of a task's bar calls `onTaskChange`
@@ -454,7 +456,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate, an end before the start): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `labels.editRefused(task, header, reason)` is announced, falling back to `labels.editInvalid`.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through `onFieldEdit` and the `fieldedit` event** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without `onFieldEdit` and the `fieldedit` event. `labels.undoAnnouncement(task, header, text)` / `labels.redoAnnouncement(task, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
 - **Never over a later change** (P98-T5): undo applies only while the task still holds what the edit left and the field can still be edited, and redo only while it holds what the undo left. Otherwise the step is dropped, `onFieldEdit` is not called, and `labels.undoSkipped(task, field)` is announced when you give it. Write each edit into your tasks, as the value now is read from them.
-- **A save that can fail** (P89-T1b): `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit(task, header)` is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed(task, header)` beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the property. `onTaskChange` (dates and progress) does not wait.
+- **A save that can fail** (P89-T1b): `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit(task, header)` is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed(task, header)` beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the property. **Dates and progress** (P89-T1j): `onTaskChange` may return a promise too, whether the change came from the edit region, a drag or a key. Until it settles the task's row is `aria-busy`, and no other change is saved; the edit region stays open with Save `aria-disabled`, and Cancel and Escape wait. The messages name the change by your own `startLabel` and `endLabel` (or your `percentLabel` when only the progress changed). If it rejects, the region stays with your drafts and the failure beside Save, or, for a drag or a key, the task's name cell says it. Setting `tasks` or other properties meanwhile keeps the region and what is typed in it. Focus that has moved on stays where it is.
 - **A click while editing** (P89-T1c): pressing another control of the component with a mouse or a finger leaves the editor, but the edit is saved, and the editor closed, only when that click arrives, just before the control acts on it. So nothing moves under the pointer and the click is not lost. A press that ends without a click (a drag, a context menu, a release elsewhere) saves straight after; Tab, or a press elsewhere on the page, saves at once.
 
 ## Weekend, holiday and time-off indicators (0.7.0, 2026-10-17)

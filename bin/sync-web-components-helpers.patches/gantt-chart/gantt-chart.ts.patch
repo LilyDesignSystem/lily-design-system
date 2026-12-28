@@ -175,7 +175,7 @@
  export type GanttColumn = LayoutColumn;
  export type GanttFlatRow = LayoutRow<GanttTask>;
 
-@@ -311,7 +312,45 @@
+@@ -311,9 +312,46 @@
      return `gantt-chart-${uid}`;
  }
 
@@ -220,9 +220,11 @@
 +// Custom element
 +// ---------------------------------------------------------------------
 
- /** A field, and what it says when its save failed with no editor open (an undo). */
- type SaveAt = { taskId: string; fieldId: string; error?: string };
-@@ -324,8 +363,8 @@
+-/** A field, and what it says when its save failed with no editor open (an undo). */
+ /** A field, or a task's dates (no `fieldId`), and what it says when its save failed with no editor open. */
+ type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: string };
+ const EDITOR = ".gantt-chart-field-editor";
+@@ -325,8 +363,8 @@
          return [
              "label",
              "caption",
@@ -232,7 +234,7 @@
              "class",
              "readonly",
              "selected-task-id",
-@@ -334,48 +373,28 @@
+@@ -335,48 +373,33 @@
          ];
      }
 
@@ -243,10 +245,15 @@
      #tasks: GanttTask[] = [];
 -    #taskLabel: (task: GanttTask) => string = defaultTaskLabel;
 -    #onTaskChange:
--        | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
+-        | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
 -        | undefined;
 +    #taskLabel: (task: GanttTask) => string = (task) => task.label;
-+    #onTaskChange?: (taskId: string, start: string, end: string, percentComplete?: number) => void;
++    #onTaskChange?: (
++        taskId: string,
++        start: string,
++        end: string,
++        percentComplete?: number,
++    ) => unknown;
      #editPercentEl: HTMLInputElement | null = null;
      #labels: GanttLabels = {};
      #markers: GanttMarker[] = [];
@@ -288,7 +295,7 @@
      #draggingTaskId: string | null = null;
 
      #fields: GanttField[] | undefined;
-@@ -413,9 +432,19 @@
+@@ -414,9 +437,19 @@
      #scrollTop = 0;
      #scrollEl: HTMLDivElement | null = null;
      #windowSig = "";
@@ -308,7 +315,7 @@
      // ---- Property accessors ----
 
      get label(): string {
-@@ -433,12 +462,12 @@
+@@ -434,12 +467,12 @@
          else this.removeAttribute("caption");
      }
 
@@ -326,7 +333,7 @@
      }
 
      /** The selected task's id (attribute `selected-task-id`). A click on a task's row or the `s` key on it selects (again deselects); `aria-selected`, `data-selected`. */
-@@ -467,7 +496,7 @@
+@@ -468,7 +501,7 @@
          this.#render();
      }
 
@@ -335,7 +342,7 @@
      get onCollapsedTaskIdsChange(): ((collapsedTaskIds: string[]) => void) | undefined {
          return this.#onCollapsedTaskIdsChange;
      }
-@@ -484,15 +513,51 @@
+@@ -485,15 +518,57 @@
          this.#render();
      }
 
@@ -376,14 +383,20 @@
 +        this.#render();
 +    }
 +
++    /**
++     * Called with a task's new dates (and progress), by pointer, keyboard or the edit region. Set `tasks` to show the change.
++     * Return a promise when the save can fail: the task is `aria-busy` and the edit region stays open until it settles, and one
++     * that rejects says so, with `labels.savingEdit` and `labels.saveFailed` naming the change by your Start, End or progress
++     * labels. Reject with text to give the person your own reason.
++     */
 +    get onTaskChange():
-+        | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
++        | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
 +        | undefined {
 +        return this.#onTaskChange;
 +    }
 +    set onTaskChange(
 +        fn:
-+            | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
++            | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
 +            | undefined,
 +    ) {
 +        this.#onTaskChange = fn;
@@ -393,7 +406,7 @@
      get markers(): GanttMarker[] {
          return [...this.#markers];
      }
-@@ -501,7 +566,6 @@
+@@ -502,7 +577,6 @@
          this.#render();
      }
 
@@ -401,7 +414,7 @@
      get isNonWorking(): ((isoDate: string) => boolean) | undefined {
          return this.#isNonWorking;
      }
-@@ -510,7 +574,6 @@
+@@ -511,7 +585,6 @@
          this.#render();
      }
 
@@ -409,7 +422,7 @@
      get weekends(): number[] | undefined {
          return this.#weekends;
      }
-@@ -570,7 +633,6 @@
+@@ -571,7 +644,6 @@
          this.#onCopy = fn;
      }
 
@@ -417,7 +430,7 @@
      get dependencyArrows(): boolean {
          return this.hasAttribute("dependency-arrows");
      }
-@@ -579,7 +641,6 @@
+@@ -580,7 +652,6 @@
          else this.removeAttribute("dependency-arrows");
      }
 
@@ -425,7 +438,7 @@
      get readonly(): boolean {
          return this.hasAttribute("readonly");
      }
-@@ -588,43 +649,6 @@
+@@ -589,49 +660,6 @@
          else this.removeAttribute("readonly");
      }
 
@@ -453,14 +466,20 @@
 -        this.#render();
 -    }
 -
+-    /**
+-     * Called with a task's new dates (and progress), by pointer, keyboard or the edit region, before the `taskchange` event.
+-     * Set `tasks` to show the change. Return a promise when the save can fail: the task is `aria-busy` and the edit region stays
+-     * open until it settles, and one that rejects says so, with `labels.savingEdit` and `labels.saveFailed` naming the change by
+-     * your Start, End or progress labels. Reject with text to give the person your own reason.
+-     */
 -    get onTaskChange():
--        | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
+-        | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
 -        | undefined {
 -        return this.#onTaskChange;
 -    }
 -    set onTaskChange(
 -        fn:
--            | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
+-            | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
 -            | undefined,
 -    ) {
 -        this.#onTaskChange = fn;
@@ -469,7 +488,7 @@
      /** Typed fields: a column per field between the task name and the timeline, read from `task.values`. Editable types edit in place (click the value, or F2 on the task's row for the first editable field; Tab moves to the next) when `onFieldEdit` is set or `editableFields` is on. */
      get fields(): GanttField[] | undefined {
          return this.#fields ? [...this.#fields] : undefined;
-@@ -701,20 +725,16 @@
+@@ -708,20 +736,16 @@
          return { ...this.#labels };
      }
      set labels(v: GanttLabels | undefined) {
@@ -495,7 +514,7 @@
          svg.setAttribute("class", "gantt-chart-collapse-icon");
          svg.setAttribute("viewBox", "0 0 16 16");
          svg.setAttribute("width", "0.85rem");
-@@ -725,71 +745,59 @@
+@@ -732,71 +756,59 @@
          svg.setAttribute("stroke-width", "1.8");
          svg.setAttribute("stroke-linecap", "round");
          svg.setAttribute("stroke-linejoin", "round");
@@ -600,7 +619,7 @@
          return generateColumns(this.#range, this.timeUnit);
      }
 
-@@ -814,7 +822,7 @@
+@@ -821,7 +833,7 @@
          return orderTasks(this.#tasks, this.#compare);
      }
 
@@ -609,7 +628,7 @@
          // Matches plus their ancestors, so a match is never shown without its context; searching ignores collapse.
          const matched = this.#matchedIds();
          const shown = matched ? withAncestors(matched, this.#taskById()) : null;
-@@ -1294,7 +1302,7 @@
+@@ -1351,7 +1363,7 @@
      #exportTasks(): GanttTask[] {
          return (
              this.#exportScope === "visible"
@@ -618,7 +637,7 @@
                  : flattenTasks(this.#orderedTasks(), new Set<string>())
          ).map((r) => r.task);
      }
-@@ -1412,7 +1420,7 @@
+@@ -1469,7 +1481,7 @@
          const v = this.#virtualize;
          if (!v || !this.#scrollEl) return;
          this.#scrollTop = this.#scrollEl.scrollTop;
@@ -627,7 +646,7 @@
          if (this.#windowIndices(rowCount).join(",") === this.#windowSig) return;
          // The rebuild replaces the cells: keep focus on the cursor's cell if it was there.
          const hadFocus =
-@@ -1423,7 +1431,9 @@
+@@ -1480,7 +1492,9 @@
          if (hadFocus) this.#focusActiveCell();
      }
 
@@ -638,7 +657,7 @@
 
      #reportCollapsed(): void {
          const ids = [...this.#collapsed];
-@@ -1446,59 +1456,53 @@
+@@ -1503,28 +1517,27 @@
          this.#collapsed = new Set(value ? this.#parentIds() : []);
          this.#reportCollapsed();
          this.#render();
@@ -676,28 +695,55 @@
 +    // Edit — keyboard (composed DateTimePicker) and pointer (native DnD)
 +    // ---------------------------------------------------------------
 
-     #applyChange(task: GanttTask, start: string, end: string, percentComplete?: number): void {
-         if (percentComplete === undefined) this.#onTaskChange?.(task.id, start, end);
-         else this.#onTaskChange?.(task.id, start, end, percentComplete);
--        this.dispatchEvent(
--            new CustomEvent<GanttChartTaskChangeDetail>("taskchange", {
--                detail:
--                    percentComplete === undefined
--                        ? { taskId: task.id, start, end }
--                        : { taskId: task.id, start, end, percentComplete },
--                bubbles: true,
--                composed: true,
--            }),
--        );
-         this.#announce(this.#labels.dateAnnouncement?.(this.#taskLabel(task), start, end));
+     /** What a date or progress change is called while it is saved: the consumer's own labels, so no new words. */
+     #changeName(task: GanttTask, start: string, end: string, percent?: number): string {
+@@ -1544,7 +1557,7 @@
+     }
+
+     /**
+-     * Reports new dates through `onTaskChange` and the `taskchange` event. `done` runs once they are certain. Waits its turn
++     * Hands new dates to `onTaskChange`. `done` runs once they are certain. Waits its turn
+      * behind a save under way.
+      */
+     #applyChange(
+@@ -1560,23 +1573,10 @@
+         const label = this.#taskLabel(task);
+         this.#saveError = null;
+         this.#showChange();
+-        const send = (): unknown => {
+-            const result =
+-                percentComplete === undefined
+-                    ? this.#onTaskChange?.(task.id, start, end)
+-                    : this.#onTaskChange?.(task.id, start, end, percentComplete);
+-            this.dispatchEvent(
+-                new CustomEvent<GanttChartTaskChangeDetail>("taskchange", {
+-                    detail:
+-                        percentComplete === undefined
+-                            ? { taskId: task.id, start, end }
+-                            : { taskId: task.id, start, end, percentComplete },
+-                    bubbles: true,
+-                    composed: true,
+-                }),
+-            );
+-            return result;
+-        };
++        const send = (): unknown =>
++            percentComplete === undefined
++                ? this.#onTaskChange?.(task.id, start, end)
++                : this.#onTaskChange?.(task.id, start, end, percentComplete);
+         handOverEdit(send, {
+             busy: (on) => {
+                 this.#saving = on ? at : null;
+@@ -1603,20 +1603,26 @@
      }
 
      #openEdit(task: GanttTask): void {
 -        const dateTimePickerLabels = this.#labels.dateTimePickerLabels;
 -        if (!dateTimePickerLabels || !this.#canEdit()) return;
++        if (!this.#canEdit()) return;
+         if (this.#saving?.fieldId === null && this.#waitsForSave()) return;
 -        if (this.#editingTaskId && this.#editingTaskId !== task.id) this.#closeEdit();
 -
-+        if (!this.#canEdit()) return;
 +        if (this.#editingTaskId) this.#closeEditRow();
          this.#editingTaskId = task.id;
 -        const row = this.#rowEls.get(task.id);
@@ -705,6 +751,7 @@
 +        this.#editStart = task.start ?? "";
 +        this.#editEnd = task.end ?? "";
 +        this.#insertEditRow(task);
++        this.#showChange(); // a failure left on the task's name moves beside Save
 +    }
 +
 +    #insertEditRow(task: GanttTask): void {
@@ -722,7 +769,7 @@
          td.addEventListener("keydown", (event) => {
              // Escape cancels, unless a date picker's own dialog used it to close itself.
              if (event.key === "Escape" && !event.defaultPrevented) {
-@@ -1507,20 +1511,30 @@
+@@ -1625,20 +1631,30 @@
              }
          });
 
@@ -759,7 +806,7 @@
          td.appendChild(endPicker);
 
          this.#editPercentEl = null;
-@@ -1547,11 +1561,9 @@
+@@ -1665,11 +1681,9 @@
          saveButton.addEventListener("click", () => this.#saveEdit(task));
          td.appendChild(saveButton);
          // Save is disabled while either date is empty.
@@ -773,7 +820,7 @@
 
          const cancelButton = document.createElement("button");
          cancelButton.type = "button";
-@@ -1559,56 +1571,53 @@
+@@ -1677,29 +1691,18 @@
          cancelButton.textContent = this.#labels.cancelLabel ?? "";
          cancelButton.addEventListener("click", () => this.#cancelEdit());
          td.appendChild(cancelButton);
@@ -787,6 +834,7 @@
          this.#editRowEl = tr;
 -        this.#editStartPickerEl = startPicker;
 -        this.#editEndPickerEl = endPicker;
+-        this.#showChange(); // a failure left on the task's name moves beside Save
          // Focus moves into the region it opened, onto the start date's field.
          startPicker
              .querySelector<HTMLElement>(".date-time-picker-input")
@@ -803,29 +851,44 @@
 -    }
 -
      /**
-      * A range entered end-first is saved start-first. The region closes before
-      * the consumer hears of the change — its `tasks` update rebuilds the chart —
-      * and focus then returns to the grid's tab stop on the edited row.
+      * A range entered end-first is saved start-first. The region closes once the change is certain, and focus returns to the
+      * grid's tab stop on the edited row, unless the person has gone elsewhere while a save ran. It stays open when the save
+@@ -1707,14 +1710,14 @@
       */
      #saveEdit(task: GanttTask): void {
--        const a = this.#editStartPickerEl?.value;
--        const b = this.#editEndPickerEl?.value;
+         const region = this.#editRowEl;
+-        const startEl = this.#editStartPickerEl;
+-        const endEl = this.#editEndPickerEl;
+         const percentEl = this.#editPercentEl;
+-        if (!region || !startEl?.value || !endEl?.value) return;
+-        const { start, end } = orderedRange(startEl.value, endEl.value);
 +        const a = this.#editStart;
 +        const b = this.#editEnd;
-         if (!a || !b) return;
-         const { start, end } = orderedRange(a, b);
-         const raw = this.#editPercentEl?.value ?? "";
++        if (!region || !a || !b) return;
++        const { start, end } = orderedRange(a, b);
+         const raw = percentEl?.value ?? "";
          const rounded = raw === "" ? NaN : Math.min(100, Math.max(0, Math.round(Number(raw))));
--        this.#closeEdit();
-+        this.#closeEditRow();
-         this.#applyChange(task, start, end, Number.isFinite(rounded) ? rounded : undefined);
-         this.#focusActiveCell();
+-        const drafts = () => [startEl.value, endEl.value, percentEl?.value ?? ""].join("\n");
++        const drafts = () => [this.#editStart, this.#editEnd, percentEl?.value ?? ""].join("\n");
+         const sent = drafts();
+         this.#applyChange(task, start, end, Number.isFinite(rounded) ? rounded : undefined, () => {
+             // Another task's region, or this one with something new in it, is left alone.
+@@ -1722,7 +1725,7 @@
+             const root = this.getRootNode() as Document | ShadowRoot;
+             const active = root.activeElement ?? document.activeElement;
+             const away = !!active && active !== document.body && !region.contains(active);
+-            this.#closeEdit();
++            this.#closeEditRow();
+             if (!away) this.#focusActiveCell();
+         });
      }
-
-     /** Cancel returns focus to the grid's tab stop, on the edited task's row. */
-     #cancelEdit(): void {
+@@ -1735,16 +1738,23 @@
+         const id = this.#editingTaskId;
+         if (id && this.#savingDates(id) && this.#waitsForSave()) return;
+         if (this.#saveError?.fieldId === null) this.#saveError = null;
 -        this.#closeEdit();
 +        this.#closeEditRow();
+         this.#showChange();
          this.#focusActiveCell();
      }
 
@@ -846,7 +909,7 @@
 
      #onHandleDragStart(task: GanttTask, edge: "start" | "end", event: DragEvent): void {
          event.stopPropagation();
-@@ -1640,15 +1649,15 @@
+@@ -1776,15 +1786,15 @@
      // ---- Keyboard shift / resize (Alt+Arrow) ----
 
      #shiftTask(task: GanttTask, delta: 1 | -1, endOnly: boolean): void {
@@ -866,7 +929,7 @@
          event.preventDefault();
          if (this.readonly) return;
          const taskId = this.#draggingTaskId ?? event.dataTransfer?.getData("text/plain");
-@@ -1659,52 +1668,65 @@
+@@ -1795,52 +1805,65 @@
          // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
          const next = task ? droppedRange(task, column, edge) : null;
          if (next) this.#applyChange(task!, next.start, next.end);
@@ -963,7 +1026,7 @@
          // The horizontal arrows are visual: in a right-to-left layout the later date is on the left, so ArrowLeft goes forward.
          const key = logicalKey(event.key, isRtl(cell));
          const historyAction =
-@@ -1729,7 +1751,12 @@
+@@ -1865,7 +1888,12 @@
          if (event.altKey && (key === "ArrowLeft" || key === "ArrowRight")) {
              // Alt+Arrow shifts the task one column; Alt+Shift+Arrow moves only its end.
              const row = rows[this.#focusedRow];
@@ -977,7 +1040,7 @@
                  event.preventDefault();
                  this.#shiftTask(row.task, key === "ArrowLeft" ? -1 : 1, event.shiftKey);
                  return;
-@@ -1737,7 +1764,7 @@
+@@ -1873,7 +1901,7 @@
          }
          // Type-ahead: letters typed in quick succession move to the next task whose label starts with them. A lone "s" stays the
          // select shortcut; it joins a prefix already in progress ("ds" for "Design Sprint").
@@ -986,7 +1049,7 @@
              const now = Date.now();
              const continuing = this.#typeahead.prefix !== "" && now - this.#typeahead.at <= 700;
              if (continuing || (event.key !== "s" && event.key !== "S")) {
-@@ -1750,7 +1777,7 @@
+@@ -1886,7 +1914,7 @@
                  if (hit !== -1) {
                      this.#typeahead = state;
                      event.preventDefault();
@@ -995,7 +1058,7 @@
                      return;
                  }
              }
-@@ -1768,7 +1795,7 @@
+@@ -1904,7 +1932,7 @@
          );
          if (move) {
              event.preventDefault();
@@ -1004,7 +1067,7 @@
              return;
          }
          switch (key) {
-@@ -1776,7 +1803,7 @@
+@@ -1912,7 +1940,7 @@
              case "S": {
                  if (event.ctrlKey || event.metaKey || event.altKey) break;
                  const row = rows[this.#focusedRow];
@@ -1013,7 +1076,7 @@
                      event.preventDefault();
                      this.#selectTask(row.task.id);
                  }
-@@ -1792,9 +1819,11 @@
+@@ -1928,9 +1956,11 @@
              default:
                  break;
          }
@@ -1027,14 +1090,17 @@
 
      /**
       * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
-@@ -1826,7 +1855,15 @@
+@@ -1962,8 +1992,18 @@
      #render(): void {
          if (!this.isConnected) return;
 
--        this.#closeEdit();
-+        // A structural rebuild cannot preserve an in-progress edit region.
-+        this.#editingTaskId = null;
-+        this.#editRowEl = null;
++        // A structural rebuild drops the edit region, unless its change is being saved or has failed.
+         const kept = this.#keepsRegion() ? this.#editRowEl : null;
+-        if (!kept) this.#closeEdit();
++        if (!kept) {
++            this.#editingTaskId = null;
++            this.#editRowEl = null;
++        }
 +
 +        const columns = this.#gridColumns();
 +        const rows = this.#gridRows();
@@ -1044,7 +1110,7 @@
          this.#cellEls = new Map();
          this.#rowEls = new Map();
 
-@@ -1834,6 +1871,7 @@
+@@ -1971,6 +2011,7 @@
          const root = document.createElement("div");
          root.className = `gantt-chart ${extraClass}`.trim();
          if (this.readonly) root.setAttribute("data-readonly", "");
@@ -1052,7 +1118,7 @@
 
          if (this.#labels.search) {
              const input = document.createElement("input");
-@@ -1956,8 +1994,10 @@
+@@ -2093,8 +2134,10 @@
              root.appendChild(group);
          }
 
@@ -1065,7 +1131,7 @@
          table.addEventListener("click", (event) => {
              const t = event.target as HTMLElement;
              if (
-@@ -1967,45 +2007,31 @@
+@@ -2104,45 +2147,31 @@
              const id = t.closest<HTMLElement>("[data-task-id]")?.dataset.taskId;
              if (id) this.#selectTask(id);
          });
@@ -1089,11 +1155,11 @@
 -        const rows = this.#rows();
 -        const timeUnit = this.timeUnit;
 -        const todayIso = this.today || null;
--
--        this.#focusedCol = Math.min(Math.max(this.#focusedCol, 0), Math.max(columns.length - 1, 0));
--        this.#focusedRow = Math.min(Math.max(this.#focusedRow, 0), Math.max(rows.length - 1, 0));
 +        const today = this.today || null;
 
+-        this.#focusedCol = Math.min(Math.max(this.#focusedCol, 0), Math.max(columns.length - 1, 0));
+-        this.#focusedRow = Math.min(Math.max(this.#focusedRow, 0), Math.max(rows.length - 1, 0));
+-
 -        // ---- thead ----
          const thead = document.createElement("thead");
 -        thead.className = "gantt-table-thead";
@@ -1119,7 +1185,7 @@
          const columnMarkers = markersByColumn(columns, this.#markers);
          const columnNonWorking = nonWorkingColumns(columns, this.#isNonWorking);
          const columnWeekend = weekendColumns(columns, this.#weekends);
-@@ -2014,10 +2040,9 @@
+@@ -2151,10 +2180,9 @@
              unavailableIn(this.#unavailable, column.start, column.end),
          );
          columns.forEach((column, columnIndex) => {
@@ -1132,7 +1198,7 @@
              th.setAttribute("scope", "col");
              if (isToday) th.setAttribute("data-today", "");
              if (columnNonWorking[columnIndex]) th.setAttribute("data-non-working", "");
-@@ -2037,7 +2062,8 @@
+@@ -2174,7 +2202,8 @@
                  th.setAttribute("data-marker", markers.map((m) => m.kind ?? "marker").join(" "));
              th.appendChild(
                  document.createTextNode(
@@ -1142,7 +1208,7 @@
                  ),
              );
              for (const marker of markers) {
-@@ -2059,10 +2085,7 @@
+@@ -2196,10 +2225,7 @@
          thead.appendChild(headRow);
          table.appendChild(thead);
 
@@ -1153,7 +1219,7 @@
          const ranges = effectiveRanges(this.#tasks);
          if (this.#virtualize) table.setAttribute("aria-rowcount", String(rows.length + 1));
          const windowIdx = this.#windowIndices(rows.length);
-@@ -2084,106 +2107,101 @@
+@@ -2221,106 +2247,101 @@
              if (this.#virtualize && rowIndex - previousIdx > 1) spacer(rowIndex - previousIdx - 1);
              previousIdx = rowIndex;
              const row = rows[rowIndex];
@@ -1296,7 +1362,7 @@
                  tr.appendChild(fieldTd);
              }
 
-@@ -2192,20 +2210,17 @@
+@@ -2329,20 +2350,17 @@
                      !!start && !!end && rangesOverlap(column.start, column.end, start, end);
                  const isMilestone = inRange && start === end;
                  const isToday =
@@ -1322,7 +1388,7 @@
                  if (inRange) td.setAttribute("data-in-range", "");
                  if (isMilestone) td.setAttribute("data-milestone", "");
                  if (isToday) td.setAttribute("data-today", "");
-@@ -2222,40 +2237,40 @@
+@@ -2359,40 +2377,40 @@
                          unavailableKinds(columnUnavailable[colIndex].items) ?? "",
                      );
                  if (columnMarkers[colIndex].length) td.setAttribute("data-marker", "");
@@ -1379,7 +1445,7 @@
                          );
                          bar.appendChild(startHandle);
                      }
-@@ -2271,8 +2286,8 @@
+@@ -2408,8 +2426,8 @@
                      endHandle.className = "gantt-chart-bar-handle gantt-chart-bar-handle-end";
                      endHandle.setAttribute("draggable", "true");
                      endHandle.setAttribute("aria-hidden", "true");
@@ -1390,7 +1456,7 @@
                      );
                      td.appendChild(endHandle);
                  }
-@@ -2282,11 +2297,10 @@
+@@ -2419,11 +2437,10 @@
              });
 
              tbody.appendChild(tr);
@@ -1403,13 +1469,21 @@
          table.appendChild(tbody);
          // The scroll area is structural: a virtualized chart renders only the rows in view inside it.
          const scroll = document.createElement("div");
-@@ -2310,7 +2324,8 @@
-         this.#replacing = true;
+@@ -2449,13 +2466,14 @@
+             const row = this.#rowEls.get(this.#editingTaskId!);
+             if (row) {
+                 (kept.firstElementChild as HTMLTableCellElement).colSpan =
+-                    this.#columns().length + 1 + this.#resolvedFields.length;
++                    this.#gridColumns().length + 1 + this.#resolvedFields.length;
+                 row.after(kept);
+-            } else this.#closeEdit();
++            } else this.#closeEditRow();
+         }
          this.replaceChildren(root);
          this.#replacing = false;
 -        this.#rootEl = root;
 +        upgradeNestedCustomElements(root);
 +
          this.#statusEl = status;
+         this.#showChange();
          if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
-         restoreFocus();

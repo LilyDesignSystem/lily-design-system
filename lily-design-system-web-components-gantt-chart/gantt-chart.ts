@@ -352,8 +352,8 @@ type DateTimePickerElement = HTMLElement & {
 // Custom element
 // ---------------------------------------------------------------------
 
-/** A field, and what it says when its save failed with no editor open (an undo). */
-type SaveAt = { taskId: string; fieldId: string; error?: string };
+/** A field, or a task's dates (no `fieldId`), and what it says when its save failed with no editor open. */
+type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: string };
 const EDITOR = ".gantt-chart-field-editor";
 type Editor = HTMLInputElement | HTMLSelectElement;
 
@@ -377,7 +377,12 @@ export class GanttChart extends HTMLElement {
     #range: { start: string; end: string } = { start: "", end: "" };
     #tasks: GanttTask[] = [];
     #taskLabel: (task: GanttTask) => string = (task) => task.label;
-    #onTaskChange?: (taskId: string, start: string, end: string, percentComplete?: number) => void;
+    #onTaskChange?: (
+        taskId: string,
+        start: string,
+        end: string,
+        percentComplete?: number,
+    ) => unknown;
     #editPercentEl: HTMLInputElement | null = null;
     #labels: GanttLabels = {};
     #markers: GanttMarker[] = [];
@@ -545,14 +550,20 @@ export class GanttChart extends HTMLElement {
         this.#render();
     }
 
+    /**
+     * Called with a task's new dates (and progress), by pointer, keyboard or the edit region. Set `tasks` to show the change.
+     * Return a promise when the save can fail: the task is `aria-busy` and the edit region stays open until it settles, and one
+     * that rejects says so, with `labels.savingEdit` and `labels.saveFailed` naming the change by your Start, End or progress
+     * labels. Reject with text to give the person your own reason.
+     */
     get onTaskChange():
-        | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
+        | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
         | undefined {
         return this.#onTaskChange;
     }
     set onTaskChange(
         fn:
-            | ((taskId: string, start: string, end: string, percentComplete?: number) => void)
+            | ((taskId: string, start: string, end: string, percentComplete?: number) => unknown)
             | undefined,
     ) {
         this.#onTaskChange = fn;
@@ -899,8 +910,58 @@ export class GanttChart extends HTMLElement {
         );
     }
 
-    #isAt(at: SaveAt | null, taskId: string, fieldId: string): boolean {
+    #isAt(
+        at: { taskId: string; fieldId: string | null } | null,
+        taskId: string,
+        fieldId: string,
+    ): boolean {
         return at?.taskId === taskId && at.fieldId === fieldId;
+    }
+
+    #savingDates(taskId: string): boolean {
+        return this.#saving?.taskId === taskId && this.#saving.fieldId === null;
+    }
+
+    /** What a task says when its dates or progress were not saved. */
+    #changeError(taskId: string): string | undefined {
+        const at = this.#saveError;
+        return at?.taskId === taskId && at.fieldId === null ? at.error : undefined;
+    }
+
+    /** A redraw keeps the open edit region, and what is typed in it, while its change is being saved or after it failed. */
+    #keepsRegion(): boolean {
+        const id = this.#editingTaskId;
+        return !!id && (this.#savingDates(id) || !!this.#changeError(id));
+    }
+
+    /** Puts what is known about a date or progress save on the task rows and the open region, without redrawing them. */
+    #showChange(): void {
+        for (const [taskId, row] of this.#rowEls) {
+            if (this.#savingDates(taskId)) row.setAttribute("aria-busy", "true");
+            else row.removeAttribute("aria-busy");
+            row.querySelector("th .gantt-chart-field-error")?.remove();
+            const error = this.#changeError(taskId);
+            if (error && taskId !== this.#editingTaskId)
+                row.querySelector("th")?.append(
+                    this.#errorNode(
+                        error,
+                        `${this.#baseId}-change-error`,
+                        "gantt-chart-field-error",
+                    ),
+                );
+        }
+        const region = this.#editRowEl;
+        const save = region?.querySelector(".gantt-chart-save-button");
+        if (!region || !save || !this.#editingTaskId) return;
+        if (this.#savingDates(this.#editingTaskId)) save.setAttribute("aria-disabled", "true");
+        else save.removeAttribute("aria-disabled");
+        region.querySelector("td > .gantt-chart-field-error")?.remove();
+        save.removeAttribute("aria-describedby");
+        const error = this.#changeError(this.#editingTaskId);
+        if (!error) return;
+        const id = `${this.#baseId}-change-error`;
+        save.setAttribute("aria-describedby", id);
+        region.firstElementChild!.append(this.#errorNode(error, id, "gantt-chart-field-error"));
     }
 
     /** Whether an edit has to wait for the save under way; says which one it waits for. */
@@ -908,9 +969,25 @@ export class GanttChart extends HTMLElement {
         const at = this.#saving;
         if (!at) return false;
         const task = this.#tasks.find((t) => t.id === at.taskId);
-        const f = this.#resolvedFields.find((x) => x.id === at.fieldId);
-        if (task && f) this.#announce(this.#labels.savingEdit?.(this.#taskLabel(task), f.header));
+        if (task) this.#announce(this.#labels.savingEdit?.(this.#taskLabel(task), at.header));
         return true;
+    }
+
+    /** Says that a save failed, and keeps the words where the person can read them. `keep` puts them there and redraws. */
+    #refuse(task: GanttTask, header: string, reason: unknown, keep: (text: string) => void): void {
+        const label = this.#taskLabel(task);
+        const text = saveErrorText(reason, this.#labels.saveFailed?.(label, header));
+        keep(text);
+        this.#announce(
+            text === reason ? (this.#labels.editRefused?.(label, header, text) ?? text) : text,
+        );
+        if (this.isConnected)
+            warnMissingProp(
+                "GanttChart",
+                "labels.saveFailed",
+                text,
+                "A save failed and nothing says so.",
+            );
     }
 
     /** Says that a save is under way, on the open editor itself: drawing it again would make a screen reader read it out anew. */
@@ -921,7 +998,7 @@ export class GanttChart extends HTMLElement {
         if (status) status.textContent = this.#statusMessage;
         const at = this.#saving!;
         const editor = this.querySelector<Editor>(EDITOR);
-        if (!editor || !this.#isAt(this.#editingField, at.taskId, at.fieldId))
+        if (!editor || !this.#isAt(this.#editingField, at.taskId, at.fieldId!))
             return this.#render();
         (editor.closest("[data-field]") ?? editor).setAttribute("aria-busy", "true");
         this.#lock(editor);
@@ -993,7 +1070,7 @@ export class GanttChart extends HTMLElement {
             return result;
         };
         const certain = handOverEdit(save, {
-            busy: (on) => (this.#saving = on ? at : null),
+            busy: (on) => (this.#saving = on ? { ...at, header: f.header } : null),
             waiting: () =>
                 this.#showSaving(this.#labels.savingEdit?.(this.#taskLabel(task), f.header)),
             settle: (finish) => this.#settle(finish, after),
@@ -1003,29 +1080,13 @@ export class GanttChart extends HTMLElement {
                 // After the redraw: a new live region that arrives with its words is not read out.
                 this.#announce(message);
             },
-            refused: (reason) => {
-                const text = saveErrorText(
-                    reason,
-                    this.#labels.saveFailed?.(this.#taskLabel(task), f.header),
-                );
-                if (this.#editingField && this.#isAt(this.#editingField, at.taskId, at.fieldId))
-                    this.#editingField = { ...this.#editingField, error: text, invalid: true };
-                else this.#saveError = { ...at, error: text };
-                this.#render();
-                this.#announce(
-                    text === reason
-                        ? (this.#labels.editRefused?.(this.#taskLabel(task), f.header, text) ??
-                              text)
-                        : text,
-                );
-                if (this.isConnected)
-                    warnMissingProp(
-                        "GanttChart",
-                        "labels.saveFailed",
-                        text,
-                        "A save failed and nothing says so.",
-                    );
-            },
+            refused: (reason) =>
+                this.#refuse(task, f.header, reason, (text) => {
+                    if (this.#editingField && this.#isAt(this.#editingField, at.taskId, at.fieldId))
+                        this.#editingField = { ...this.#editingField, error: text, invalid: true };
+                    else this.#saveError = { ...at, header: f.header, error: text };
+                    this.#render();
+                }),
         });
         if (certain) after?.();
     }
@@ -1478,19 +1539,78 @@ export class GanttChart extends HTMLElement {
     // Edit — keyboard (composed DateTimePicker) and pointer (native DnD)
     // ---------------------------------------------------------------
 
-    #applyChange(task: GanttTask, start: string, end: string, percentComplete?: number): void {
-        if (percentComplete === undefined) this.#onTaskChange?.(task.id, start, end);
-        else this.#onTaskChange?.(task.id, start, end, percentComplete);
-        this.#announce(this.#labels.dateAnnouncement?.(this.#taskLabel(task), start, end));
+    /** What a date or progress change is called while it is saved: the consumer's own labels, so no new words. */
+    #changeName(task: GanttTask, start: string, end: string, percent?: number): string {
+        if (
+            percent !== undefined &&
+            percent !== task.percentComplete &&
+            start === task.start &&
+            end === task.end
+        )
+            return this.#labels.percentLabel ?? "";
+        return [
+            this.#labels.startLabel ?? this.#labels.exportHeaders?.start,
+            this.#labels.endLabel ?? this.#labels.exportHeaders?.end,
+        ]
+            .filter(Boolean)
+            .join(" – ");
+    }
+
+    /**
+     * Hands new dates to `onTaskChange`. `done` runs once they are certain. Waits its turn
+     * behind a save under way.
+     */
+    #applyChange(
+        task: GanttTask,
+        start: string,
+        end: string,
+        percentComplete?: number,
+        done?: () => void,
+    ): void {
+        if (this.#waitsForSave()) return;
+        const header = this.#changeName(task, start, end, percentComplete);
+        const at: SaveAt = { taskId: task.id, fieldId: null, header };
+        const label = this.#taskLabel(task);
+        this.#saveError = null;
+        this.#showChange();
+        const send = (): unknown =>
+            percentComplete === undefined
+                ? this.#onTaskChange?.(task.id, start, end)
+                : this.#onTaskChange?.(task.id, start, end, percentComplete);
+        handOverEdit(send, {
+            busy: (on) => {
+                this.#saving = on ? at : null;
+                this.#showChange();
+            },
+            waiting: () => {
+                // Cleared first, so the same failure twice is announced twice.
+                this.#statusMessage = this.#labels.savingEdit?.(label, header) ?? "";
+                if (this.#statusEl) this.#statusEl.textContent = this.#statusMessage;
+            },
+            settle: (finish) => {
+                if (this.isConnected) finish();
+            },
+            saved: () => {
+                this.#announce(this.#labels.dateAnnouncement?.(label, start, end));
+                done?.();
+            },
+            refused: (reason) =>
+                this.#refuse(task, header, reason, (text) => {
+                    this.#saveError = { ...at, error: text };
+                    this.#showChange();
+                }),
+        });
     }
 
     #openEdit(task: GanttTask): void {
         if (!this.#canEdit()) return;
+        if (this.#saving?.fieldId === null && this.#waitsForSave()) return;
         if (this.#editingTaskId) this.#closeEditRow();
         this.#editingTaskId = task.id;
         this.#editStart = task.start ?? "";
         this.#editEnd = task.end ?? "";
         this.#insertEditRow(task);
+        this.#showChange(); // a failure left on the task's name moves beside Save
     }
 
     #insertEditRow(task: GanttTask): void {
@@ -1584,25 +1704,42 @@ export class GanttChart extends HTMLElement {
     }
 
     /**
-     * A range entered end-first is saved start-first. The region closes before
-     * the consumer hears of the change — its `tasks` update rebuilds the chart —
-     * and focus then returns to the grid's tab stop on the edited row.
+     * A range entered end-first is saved start-first. The region closes once the change is certain, and focus returns to the
+     * grid's tab stop on the edited row, unless the person has gone elsewhere while a save ran. It stays open when the save
+     * fails, or when something else has been typed while it ran.
      */
     #saveEdit(task: GanttTask): void {
+        const region = this.#editRowEl;
+        const percentEl = this.#editPercentEl;
         const a = this.#editStart;
         const b = this.#editEnd;
-        if (!a || !b) return;
+        if (!region || !a || !b) return;
         const { start, end } = orderedRange(a, b);
-        const raw = this.#editPercentEl?.value ?? "";
+        const raw = percentEl?.value ?? "";
         const rounded = raw === "" ? NaN : Math.min(100, Math.max(0, Math.round(Number(raw))));
-        this.#closeEditRow();
-        this.#applyChange(task, start, end, Number.isFinite(rounded) ? rounded : undefined);
-        this.#focusActiveCell();
+        const drafts = () => [this.#editStart, this.#editEnd, percentEl?.value ?? ""].join("\n");
+        const sent = drafts();
+        this.#applyChange(task, start, end, Number.isFinite(rounded) ? rounded : undefined, () => {
+            // Another task's region, or this one with something new in it, is left alone.
+            if (this.#editRowEl && (this.#editRowEl !== region || drafts() !== sent)) return;
+            const root = this.getRootNode() as Document | ShadowRoot;
+            const active = root.activeElement ?? document.activeElement;
+            const away = !!active && active !== document.body && !region.contains(active);
+            this.#closeEditRow();
+            if (!away) this.#focusActiveCell();
+        });
     }
 
-    /** Cancel returns focus to the grid's tab stop, on the edited task's row. */
+    /**
+     * Cancel returns focus to the grid's tab stop, on the edited task's row. A change on its way to the server cannot be taken
+     * back by closing.
+     */
     #cancelEdit(): void {
+        const id = this.#editingTaskId;
+        if (id && this.#savingDates(id) && this.#waitsForSave()) return;
+        if (this.#saveError?.fieldId === null) this.#saveError = null;
         this.#closeEditRow();
+        this.#showChange();
         this.#focusActiveCell();
     }
 
@@ -1855,9 +1992,12 @@ export class GanttChart extends HTMLElement {
     #render(): void {
         if (!this.isConnected) return;
 
-        // A structural rebuild cannot preserve an in-progress edit region.
-        this.#editingTaskId = null;
-        this.#editRowEl = null;
+        // A structural rebuild drops the edit region, unless its change is being saved or has failed.
+        const kept = this.#keepsRegion() ? this.#editRowEl : null;
+        if (!kept) {
+            this.#editingTaskId = null;
+            this.#editRowEl = null;
+        }
 
         const columns = this.#gridColumns();
         const rows = this.#gridRows();
@@ -2322,11 +2462,20 @@ export class GanttChart extends HTMLElement {
 
         const restoreFocus = this.#keepFocus();
         this.#replacing = true;
+        if (kept) {
+            const row = this.#rowEls.get(this.#editingTaskId!);
+            if (row) {
+                (kept.firstElementChild as HTMLTableCellElement).colSpan =
+                    this.#gridColumns().length + 1 + this.#resolvedFields.length;
+                row.after(kept);
+            } else this.#closeEditRow();
+        }
         this.replaceChildren(root);
         this.#replacing = false;
         upgradeNestedCustomElements(root);
 
         this.#statusEl = status;
+        this.#showChange();
         if (this.#virtualize) scroll.scrollTop = this.#scrollTop;
         restoreFocus();
         this.#measureArrows();

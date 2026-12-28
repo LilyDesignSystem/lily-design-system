@@ -5,6 +5,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a date or progress change that can fail. `onTaskChange` may return a promise; the task is `aria-busy` and the edit region stays open, redraws included, until it settles, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
+- **Changed:** an `onTaskChange` that is already `async` is now waited for, and announced with `labels.dateAnnouncement` only once it resolves. The edit region closes after the change, not before it.
+
 ## 0.10.0 — 2026-12-27
 
 - **Fixed:** a click on another field or button while a field is being edited was lost: saving on the press redrew the control before the button was released. The edit is saved when the click arrives, just before the control acts (tasks.md P89-T1e).
