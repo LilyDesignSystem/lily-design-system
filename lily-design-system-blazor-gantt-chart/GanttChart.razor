@@ -154,6 +154,7 @@
                               data-critical="@(row.Task.Critical ? "" : null)"
                               data-slack="@(row.Task.Slack?.ToString())"
                               data-task-id="@row.Task.Id"
+                              aria-busy="@(SavingDates(row.Task.Id) ? "true" : null)"
                               aria-rowindex="@(Virtualize is not null ? (rowIndex + 2).ToString() : null)"
                               data-unscheduled="@(!row.HasChildren && (string.IsNullOrEmpty(row.Task.Start) || string.IsNullOrEmpty(row.Task.End)) ? "" : null)"
                               aria-selected="@(SelectedTaskId == row.Task.Id ? "true" : null)"
@@ -175,6 +176,10 @@
                             </button>
                         }
                         @ResolveTaskLabel(row.Task)
+                        @if (_editingTaskId != row.Task.Id && ChangeError(row.Task.Id) is { } taskError)
+                        {
+                            <span class="gantt-chart-field-error">@taskError</span>
+                        }
                         @if (row.Task.Critical && Labels.CriticalLabel is not null)
                         {
                             <span class="gantt-chart-critical-label">@Labels.CriticalLabel</span>
@@ -339,12 +344,18 @@
                             <button type="button"
                                     class="gantt-chart-save-button"
                                     disabled="@(string.IsNullOrEmpty(_editStart) || string.IsNullOrEmpty(_editEnd))"
+                                    aria-disabled="@(SavingDates(editingTask.Id) ? "true" : null)"
+                                    aria-describedby="@(ChangeError(editingTask.Id) is null ? null : ChangeErrorId)"
                                     @onclick="@(() => SaveEditAsync(editingTask))">
                                 @(Labels.SaveLabel ?? "")
                             </button>
                             <button type="button" class="gantt-chart-cancel-button" @onclick="CancelEdit">
                                 @(Labels.CancelLabel ?? "")
                             </button>
+                            @if (ChangeError(editingTask.Id) is { } changeError)
+                            {
+                                <span class="gantt-chart-field-error" id="@ChangeErrorId">@changeError</span>
+                            }
                         </td>
                     </tr>
                 }

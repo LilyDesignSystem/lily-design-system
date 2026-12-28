@@ -363,4 +363,148 @@ public class GanttChartSlowSaveTests : TestContext
         _cut.Find(".gantt-chart-bar-handle-end").DragStart();
         Assert.Single(_asked);
     }
+
+    // The dates and progress of a task, saved by a server that answers when the test says so (tasks.md P89-T1j).
+    private readonly List<(string TaskId, string Start, string End, int? Percent)> _changes = new();
+    private readonly List<string> _raised = new();
+
+    private void MountDates()
+    {
+        _cut = RenderComponent<GanttChart>(p => p
+            .Add(x => x.Label, "B")
+            .Add(x => x.Range, new GanttRange { Start = "2026-10-01", End = "2026-10-04" })
+            .Add(x => x.Tasks, new[]
+            {
+                new GanttTask { Id = "t", Label = "T", Start = "2026-10-01", End = "2026-10-02", PercentComplete = 40 },
+                new GanttTask { Id = "u", Label = "U", Start = "2026-10-02", End = "2026-10-02" },
+            })
+            .Add(x => x.Labels, new GanttLabels
+            {
+                StartLabel = "Start",
+                EndLabel = "End",
+                PercentLabel = "Progress",
+                SaveLabel = "Save",
+                CancelLabel = "Cancel",
+                DateTimePickerLabels = new()
+                {
+                    PreviousYear = "py",
+                    PreviousMonth = "pm",
+                    PreviousWeek = "pw",
+                    PreviousDay = "pd",
+                    NextDay = "nd",
+                    NextWeek = "nw",
+                    NextMonth = "nm",
+                    NextYear = "ny",
+                    Confirm = "ok",
+                    Cancel = "no",
+                },
+                DateAnnouncement = (_, start, end) => $"{start} to {end}",
+                SavingEdit = (_, h) => $"Saving {h}",
+                SaveFailed = (_, h) => $"{h} was not saved",
+            })
+            .Add(x => x.TaskChangeHandler, change => { _changes.Add(change); return (_server = new()).Task; })
+            .Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, v => _raised.Add($"percent {v.Item2}")))
+            .Add(x => x.OnTaskChange, EventCallback.Factory.Create<(string, string, string)>(this, v => _raised.Add($"dates {v.Item2} {v.Item3}"))));
+    }
+
+    private IElement Cell => _cut.Find("td[data-row='0'][data-col='0']");
+    private IElement TaskRow => _cut.Find("tr[data-task-id='t']");
+    private bool RegionOpen => _cut.FindAll(".gantt-chart-edit-row").Count > 0;
+    private IElement SaveButton => _cut.Find(".gantt-chart-save-button");
+    private IElement Percent => _cut.Find(".gantt-chart-percent-input");
+    private void OpenRegion() => Cell.KeyDown(Key("Enter"));
+    private void MoveLater() => Cell.KeyDown(new KeyboardEventArgs { Key = "ArrowRight", AltKey = true });
+
+    [Fact]
+    public void P89_T1j_The_Edit_Region_Stays_Open_And_Busy_Until_The_Save_Settles()
+    {
+        MountDates();
+        OpenRegion();
+        SaveButton.Click();
+        Assert.True(RegionOpen);
+        Assert.Equal("true", TaskRow.GetAttribute("aria-busy"));
+        Assert.Equal("true", SaveButton.GetAttribute("aria-disabled"));
+        Assert.Equal("Saving Start – End", Status.Trim());
+        Assert.Empty(_raised);
+        Answer(server => server.SetResult());
+        _cut.WaitForState(() => !RegionOpen);
+        Assert.False(TaskRow.HasAttribute("aria-busy"));
+        Assert.Equal("2026-10-01 to 2026-10-02", Status.Trim());
+        Assert.Equal(new[] { "percent 40", "dates 2026-10-01 2026-10-02" }, _raised);
+    }
+
+    [Fact]
+    public void P89_T1j_A_Save_That_Fails_Keeps_The_Drafts_And_Can_Be_Tried_Again()
+    {
+        MountDates();
+        OpenRegion();
+        Percent.Change("70");
+        SaveButton.Click();
+        Assert.Equal("Saving Progress", Status.Trim());
+        Answer(server => server.SetException(new InvalidOperationException("secret")));
+        Assert.Equal("70", Percent.GetAttribute("value"));
+        var message = _cut.Find($"#{SaveButton.GetAttribute("aria-describedby")}");
+        Assert.Equal("Progress was not saved", message.TextContent.Trim());
+        Assert.Equal("Progress was not saved", Status.Trim());
+        Assert.False(SaveButton.HasAttribute("aria-disabled"));
+        Assert.Empty(_raised);
+        SaveButton.Click();
+        Assert.Equal(2, _changes.Count);
+        Answer(server => server.SetResult());
+        _cut.WaitForState(() => !RegionOpen);
+        Assert.Empty(_cut.FindAll(".gantt-chart-field-error"));
+    }
+
+    [Fact]
+    public void P89_T1j_A_Move_That_Fails_Is_Said_By_The_Task_With_Your_Own_Reason()
+    {
+        MountDates();
+        MoveLater();
+        Assert.Equal("true", TaskRow.GetAttribute("aria-busy"));
+        Answer(server => server.SetException(new DataGridSaveException("The ward is closed then")));
+        Assert.False(TaskRow.HasAttribute("aria-busy"));
+        Assert.Equal("The ward is closed then", TaskRow.QuerySelector("th .gantt-chart-field-error")!.TextContent.Trim());
+        Assert.Contains("The ward is closed then", Status);
+        Assert.Empty(_raised);
+    }
+
+    [Fact]
+    public void P89_T1j_One_Save_At_A_Time()
+    {
+        MountDates();
+        OpenRegion();
+        SaveButton.Click();
+        SaveButton.Click();
+        _cut.Find(".gantt-chart-cancel-button").Click();
+        MoveLater();
+        Assert.Single(_changes);
+        Assert.True(RegionOpen);
+        Assert.Equal("Saving Start – End", Status.Trim());
+        Answer(server => server.SetResult());
+        _cut.WaitForState(() => !RegionOpen);
+    }
+
+    [Fact]
+    public void P89_T1j_What_Is_Typed_While_The_Save_Runs_Is_Not_Thrown_Away()
+    {
+        MountDates();
+        OpenRegion();
+        SaveButton.Click();
+        Percent.Change("90");
+        Answer(server => server.SetResult());
+        Assert.True(RegionOpen);
+        Assert.Equal("90", Percent.GetAttribute("value"));
+    }
+
+    [Fact]
+    public void P89_T1j_Focus_Returns_To_The_Grid_Only_When_It_Has_Nowhere_Else_To_Be()
+    {
+        MountDates();
+        OpenRegion();
+        SaveButton.Click();
+        var before = Scripts("!a||a===document.body");
+        Answer(server => server.SetResult());
+        _cut.WaitForState(() => !RegionOpen);
+        _cut.WaitForAssertion(() => Assert.Equal(before + 1, Scripts("!a||a===document.body")));
+    }
 }

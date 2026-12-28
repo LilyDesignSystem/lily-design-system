@@ -292,6 +292,14 @@ public partial class GanttChart : ComponentBase
     /// <summary>Called after a task's start/end changes, by pointer or by the edit region.</summary>
     [Parameter] public EventCallback<(string TaskId, string Start, string End)> OnTaskChange { get; set; }
 
+    /// <summary>
+    /// Saves a date or progress change, for a save that can fail. While its task runs the task's row is <c>aria-busy</c> and the edit
+    /// region stays open; <see cref="OnTaskPercentChange"/> and <see cref="OnTaskChange"/> are raised once it has succeeded, and are
+    /// where to update <c>Tasks</c>. A task that faults or is cancelled says so with <c>Labels.SaveFailed</c>, naming the change by
+    /// your Start, End or progress labels, or with your own reason when it throws <see cref="DataGridSaveException"/>.
+    /// </summary>
+    [Parameter] public Func<(string TaskId, string Start, string End, int? PercentComplete), Task>? TaskChangeHandler { get; set; }
+
     /// <summary>Raised with the new 0–100 progress (clamped, rounded) when the edit region's progress field is shown, just before <c>OnTaskChange</c>.</summary>
     [Parameter] public EventCallback<(string TaskId, int PercentComplete)> OnTaskPercentChange { get; set; }
 
@@ -721,6 +729,23 @@ public partial class GanttChart : ComponentBase
     private readonly FieldSaves _saves = new();
     private string FieldErrorId => $"{_baseId}-field-error";
 
+    // A date or progress change is saved with no field of its own.
+    private const string Dates = "";
+    private string _changeHeader = "";
+    private bool _focusCellIfLost;
+    private string ChangeErrorId => $"{_baseId}-change-error";
+    private bool SavingDates(string taskId) => _saves.IsSaving(taskId, Dates);
+    private string? ChangeError(string taskId) => _saves.FailureOf(taskId, Dates);
+
+    /// <summary>What a date or progress change is called while it is saved: your own labels, so no new words.</summary>
+    private string ChangeName(GanttTask task, string start, string end, int? percent)
+    {
+        if (percent is not null && percent != task.PercentComplete && start == task.Start && end == task.End)
+            return Labels.PercentLabel ?? "";
+        var names = new[] { Labels.StartLabel ?? Labels.ExportHeaders?.Start, Labels.EndLabel ?? Labels.ExportHeaders?.End };
+        return string.Join(" – ", names.Where(name => !string.IsNullOrEmpty(name)));
+    }
+
     /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
     private bool WaitsForSave()
     {
@@ -733,6 +758,7 @@ public partial class GanttChart : ComponentBase
     {
         var task = TaskById.GetValueOrDefault(ownerId);
         if (task is null) return null;
+        if (fieldId == Dates) return Labels.SavingEdit?.Invoke(ResolveTaskLabel(task), _changeHeader);
         return ResolvedFields.FirstOrDefault(f => f.Id == fieldId) is { } field ? Labels.SavingEdit?.Invoke(ResolveTaskLabel(task), field.Header) : null;
     }
 
@@ -1059,15 +1085,33 @@ public partial class GanttChart : ComponentBase
     // Edit — keyboard (composed DateTimePicker) and pointer (native DnD).
     // -------------------------------------------------------------------
 
-    private async Task ApplyChangeAsync(GanttTask task, string start, string end)
+    /// <summary>
+    /// Saves new dates through <see cref="TaskChangeHandler"/>, then raises the callbacks. Returns false when nothing was changed: the
+    /// save failed, or another is under way.
+    /// </summary>
+    private async Task<bool> ApplyChangeAsync(GanttTask task, string start, string end, int? percent = null)
     {
+        if (WaitsForSave()) return false;
+        var title = ResolveTaskLabel(task);
+        var header = _changeHeader = ChangeName(task, start, end, percent);
+        var handler = TaskChangeHandler;
+        var (saved, reason) = await _saves.RunAsync(task.Id, Dates, handler is null ? null : () => handler((task.Id, start, end, percent)), () => ShowSaving(task.Id, Dates));
+        if (!saved)
+        {
+            var text = reason ?? Labels.SaveFailed?.Invoke(title, header) ?? "";
+            _saves.Failed = (task.Id, Dates, text);
+            Announce(reason is null ? text : Labels.EditRefused?.Invoke(title, header, reason) ?? reason);
+            return false;
+        }
+        if (percent is int value) await OnTaskPercentChange.InvokeAsync((task.Id, value));
         await OnTaskChange.InvokeAsync((task.Id, start, end));
-        Announce(Labels.DateAnnouncement?.Invoke(ResolveTaskLabel(task), start, end));
+        Announce(Labels.DateAnnouncement?.Invoke(title, start, end));
+        return true;
     }
 
     private void OpenEdit(GanttTask task)
     {
-        if (!CanEdit) return;
+        if (!CanEdit || (_saves.Saving?.Field == Dates && WaitsForSave())) return;
         _editingTaskId = task.Id;
         _editStart = task.Start ?? "";
         _editEnd = task.End ?? "";
@@ -1079,25 +1123,30 @@ public partial class GanttChart : ComponentBase
     /// <summary>
     /// A range entered end-first is saved start-first; Save is disabled while
     /// either date is empty. Closing either way returns focus to the grid's
-    /// tab stop, on the edited task's row.
+    /// tab stop, on the edited task's row, unless the person has gone elsewhere
+    /// while a save ran. The region stays open when the save fails, or when
+    /// something else has been typed while it ran.
     /// </summary>
     private async Task SaveEditAsync(GanttTask task)
     {
         if (string.IsNullOrEmpty(_editStart) || string.IsNullOrEmpty(_editEnd)) return;
         var (start, end) = CompareIso(_editStart, _editEnd) <= 0 ? (_editStart, _editEnd) : (_editEnd, _editStart);
+        int? percent = null;
         if (!string.IsNullOrEmpty(Labels.PercentLabel)
             && double.TryParse(_editPercent, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var raw))
-        {
-            var percent = (int)Math.Min(100, Math.Max(0, Math.Round(raw, MidpointRounding.AwayFromZero)));
-            await OnTaskPercentChange.InvokeAsync((task.Id, percent));
-        }
-        await ApplyChangeAsync(task, start, end);
+            percent = (int)Math.Min(100, Math.Max(0, Math.Round(raw, MidpointRounding.AwayFromZero)));
+        var sent = (_editStart, _editEnd, _editPercent);
+        if (!await ApplyChangeAsync(task, start, end, percent)) return;
+        if (_editingTaskId != task.Id || (_editStart, _editEnd, _editPercent) != sent) return;
         _editingTaskId = null;
-        _focusCellPending = true;
+        _focusCellIfLost = true;
     }
 
     private void CancelEdit()
     {
+        // A change on its way to the server cannot be taken back by closing.
+        if (_editingTaskId is { } id && SavingDates(id) && WaitsForSave()) return;
+        if (_saves.Failed?.Field == Dates) _saves.Failed = null;
         _editingTaskId = null;
         _focusCellPending = true;
     }
@@ -1494,6 +1543,25 @@ public partial class GanttChart : ComponentBase
         {
             _focusCellPending = false;
             await FocusActiveCellAsync();
+        }
+        if (_focusCellIfLost && _editingTaskId is null)
+        {
+            _focusCellIfLost = false;
+            await FocusActiveCellIfLostAsync();
+        }
+    }
+
+    /// <summary>The edit region is gone, taking any focus in it: put it back on the grid, but not over somewhere the person went.</summary>
+    private async Task FocusActiveCellIfLostAsync()
+    {
+        var script = $"(function(){{var a=document.activeElement;if(!a||a===document.body)document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})}})()";
+        try
+        {
+            await JS.InvokeVoidAsync("eval", script);
+        }
+        catch
+        {
+            // ignore prerender / interop failure
         }
     }
 
