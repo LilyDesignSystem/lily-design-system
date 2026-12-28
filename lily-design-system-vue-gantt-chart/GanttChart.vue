@@ -192,6 +192,18 @@ export type Props = {
      * give the person your own reason. Setting it makes fields editable, as a `field-edit` listener does.
      */
     fieldEditHandler?: (edit: GanttFieldEdit) => unknown;
+    /**
+     * Called after `task-change` with a task's new dates (and progress), by pointer, keyboard or the edit region. A Vue event
+     * cannot be waited for, so return a promise here when the save can fail: the task is `aria-busy` and the edit region stays
+     * open until it settles, and one that rejects says so, with `labels.savingEdit` and `labels.saveFailed` naming the change
+     * by your Start, End or progress labels. Reject with text to give the person your own reason.
+     */
+    taskChangeHandler?: (
+        taskId: string,
+        start: string,
+        end: string,
+        percentComplete?: number,
+    ) => unknown;
     /** Called before a copy puts text on the clipboard. Return `false` to take over (nothing is copied). The `copy` event fires first. */
     copyHandler?: (copy: { text: string; rowCount: number }) => boolean | void;
     /** Renders only the task rows in view (windowing). The chart gets a scroll area of `height` px; every row is assumed `rowHeight` px tall. */
@@ -354,6 +366,7 @@ const props = withDefaults(defineProps<Props>(), {
     exportScope: "all",
     exportHandler: undefined,
     fieldEditHandler: undefined,
+    taskChangeHandler: undefined,
     virtualize: undefined,
     taskLabel: undefined,
     labels: () => ({}),
@@ -504,22 +517,43 @@ const editingField = ref<{
 /** Accepted field edits, for Ctrl/Cmd+Z. The consumer owns the data, so an undo is reported through `field-edit` like any edit. */
 let history: EditHistory = EMPTY_HISTORY;
 
-/** A field, and what it says when its save failed with no editor open (an undo). */
-type SaveAt = { taskId: string; fieldId: string; error?: string };
+/** A field, or a task's dates (no `fieldId`), and what it says when its save failed with no editor open. */
+type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: string };
 // One save at a time, so its answer always has a field to go back to (P89-T1b).
 const saving = ref<SaveAt | null>(null);
 const saveError = ref<SaveAt | null>(null);
-const isAt = (at: SaveAt | null, taskId: string, fieldId: string): boolean =>
-    at?.taskId === taskId && at.fieldId === fieldId;
+const isAt = (
+    at: { taskId: string; fieldId: string | null } | null,
+    taskId: string,
+    fieldId: string,
+): boolean => at?.taskId === taskId && at.fieldId === fieldId;
+const savingDates = (at: SaveAt | null, taskId: string): boolean =>
+    at?.taskId === taskId && at.fieldId === null;
 
 /** Whether an edit has to wait for the save under way; says which one it waits for. */
 function waitsForSave(): boolean {
     const at = saving.value;
     if (!at) return false;
     const task = taskById.value.get(at.taskId);
-    const f = resolvedFields.value.find((x) => x.id === at.fieldId);
-    if (task && f) announce(props.labels?.savingEdit?.(resolveTaskLabel(task), f.header));
+    if (task) announce(props.labels?.savingEdit?.(resolveTaskLabel(task), at.header));
     return true;
+}
+
+/** Says that a save failed, and keeps the words where the person can read them. */
+function refuse(
+    task: GanttTask,
+    header: string,
+    reason: unknown,
+    keep: (text: string) => void,
+): void {
+    const text = saveErrorText(reason, props.labels?.saveFailed?.(resolveTaskLabel(task), header));
+    keep(text);
+    announce(
+        text === reason
+            ? (props.labels?.editRefused?.(resolveTaskLabel(task), header, text) ?? text)
+            : text,
+    );
+    warnMissingProp("GanttChart", "labels.saveFailed", text, "A save failed and nothing says so.");
 }
 
 /**
@@ -542,33 +576,19 @@ function report(
         return props.fieldEditHandler?.(edit);
     };
     const certain = handOverEdit(save, {
-        busy: (on) => (saving.value = on ? at : null),
+        busy: (on) => (saving.value = on ? { ...at, header: f.header } : null),
         // Cleared first, so the same failure twice is announced twice.
         waiting: () =>
             (statusMessage.value =
                 props.labels?.savingEdit?.(resolveTaskLabel(task), f.header) ?? ""),
         settle: (finish) => settle(".gantt-chart-field-editor", finish, after),
         saved,
-        refused: (reason) => {
-            const text = saveErrorText(
-                reason,
-                props.labels?.saveFailed?.(resolveTaskLabel(task), f.header),
-            );
-            if (editingField.value && isAt(editingField.value, at.taskId, at.fieldId))
-                editingField.value = { ...editingField.value, error: text, invalid: true };
-            else saveError.value = { ...at, error: text };
-            announce(
-                text === reason
-                    ? (props.labels?.editRefused?.(resolveTaskLabel(task), f.header, text) ?? text)
-                    : text,
-            );
-            warnMissingProp(
-                "GanttChart",
-                "labels.saveFailed",
-                text,
-                "A save failed and nothing says so.",
-            );
-        },
+        refused: (reason) =>
+            refuse(task, f.header, reason, (text) => {
+                if (editingField.value && isAt(editingField.value, at.taskId, at.fieldId))
+                    editingField.value = { ...editingField.value, error: text, invalid: true };
+                else saveError.value = { ...at, header: f.header, error: text };
+            }),
     });
     if (certain) after?.();
 }
@@ -1002,14 +1022,65 @@ function varianceDays(task: GanttTask, currentEnd: string): number {
 // Edit — keyboard (composed DateTimePicker) and pointer (native DnD)
 // ---------------------------------------------------------------
 
-function applyChange(task: GanttTask, start: string, end: string, percentComplete?: number): void {
-    if (percentComplete === undefined) emit("task-change", task.id, start, end);
-    else emit("task-change", task.id, start, end, percentComplete);
-    announce(props.labels?.dateAnnouncement?.(resolveTaskLabel(task), start, end));
+/** What a date or progress change is called while it is saved: the consumer's own labels, so no new words. */
+function changeName(task: GanttTask, start: string, end: string, percent?: number): string {
+    if (
+        percent !== undefined &&
+        percent !== task.percentComplete &&
+        start === task.start &&
+        end === task.end
+    )
+        return props.labels?.percentLabel ?? "";
+    return [
+        props.labels?.startLabel ?? props.labels?.exportHeaders?.start,
+        props.labels?.endLabel ?? props.labels?.exportHeaders?.end,
+    ]
+        .filter(Boolean)
+        .join(" – ");
+}
+
+/**
+ * Reports new dates: `task-change`, then `taskChangeHandler`. `done` runs once they are certain. Waits its turn behind a
+ * save under way.
+ */
+function applyChange(
+    task: GanttTask,
+    start: string,
+    end: string,
+    percentComplete?: number,
+    done?: () => void,
+): void {
+    if (waitsForSave()) return;
+    const header = changeName(task, start, end, percentComplete);
+    const at = { taskId: task.id, fieldId: null, header };
+    saveError.value = null;
+    const save = (): unknown => {
+        if (percentComplete === undefined) {
+            emit("task-change", task.id, start, end);
+            return props.taskChangeHandler?.(task.id, start, end);
+        }
+        emit("task-change", task.id, start, end, percentComplete);
+        return props.taskChangeHandler?.(task.id, start, end, percentComplete);
+    };
+    handOverEdit(save, {
+        busy: (on) => (saving.value = on ? at : null),
+        waiting: () =>
+            (statusMessage.value =
+                props.labels?.savingEdit?.(resolveTaskLabel(task), header) ?? ""),
+        settle: (finish) => {
+            if (rootEl.value) finish();
+        },
+        saved: () => {
+            announce(props.labels?.dateAnnouncement?.(resolveTaskLabel(task), start, end));
+            done?.();
+        },
+        refused: (reason) =>
+            refuse(task, header, reason, (text) => (saveError.value = { ...at, error: text })),
+    });
 }
 
 async function openEdit(task: GanttTask): Promise<void> {
-    if (!canEdit.value) return;
+    if (!canEdit.value || (saving.value?.fieldId === null && waitsForSave())) return;
     editingTaskId.value = task.id;
     editStart.value = task.start ?? "";
     editEnd.value = task.end ?? "";
@@ -1029,26 +1100,43 @@ function saveEdit(task: GanttTask): void {
         props.labels?.percentLabel && editPercent.value !== ""
             ? Math.min(100, Math.max(0, Math.round(Number(editPercent.value))))
             : undefined;
+    // A number input's model is a number once something is typed in it, so compare as text.
+    const drafts = () => [editStart.value, editEnd.value, String(editPercent.value)].join("\n");
+    const sent = drafts();
     applyChange(
         task,
         start,
         end,
         percent !== undefined && Number.isFinite(percent) ? percent : undefined,
+        () => {
+            // Left open if something else has been typed, or another task's region opened, while the save ran.
+            if (editingTaskId.value === task.id && drafts() === sent) closeEdit();
+        },
     );
-    closeEdit();
 }
 
-/** Closing either way returns focus to the grid's tab stop, on the edited task's row. */
+/** Closing either way returns focus to the grid's tab stop, unless the person has gone elsewhere while a save ran. */
 function closeEdit(): void {
+    const region = rootEl.value?.querySelector(".gantt-chart-edit-row");
+    const focused = document.activeElement;
+    const away = !!focused && focused !== document.body && !region?.contains(focused);
     editingTaskId.value = null;
-    void focusActiveCell();
+    if (!away) void focusActiveCell();
+}
+
+/** Cancel and Escape: a change on its way to the server cannot be taken back by closing. */
+function cancelEdit(): void {
+    const taskId = editingTaskId.value;
+    if (taskId && savingDates(saving.value, taskId) && waitsForSave()) return;
+    if (saveError.value?.fieldId === null) saveError.value = null;
+    closeEdit();
 }
 
 function onEditKeydown(event: KeyboardEvent): void {
     // Escape cancels, unless a date picker's own dialog used it to close itself.
     if (event.key === "Escape" && !event.defaultPrevented) {
         event.preventDefault();
-        closeEdit();
+        cancelEdit();
     }
 }
 
@@ -1564,6 +1652,9 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                 :data-critical="view.row.task.critical ? '' : undefined"
                                 :data-slack="view.row.task.slack"
                                 :data-task-id="view.row.task.id"
+                                :aria-busy="
+                                    savingDates(saving, view.row.task.id) ? 'true' : undefined
+                                "
                                 :aria-rowindex="virtualize ? view.rowIndex + 2 : undefined"
                                 :data-unscheduled="
                                     !view.row.hasChildren &&
@@ -1617,6 +1708,15 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                     ><template v-else>{{
                                         resolveTaskLabel(view.row.task)
                                     }}</template>
+                                    <span
+                                        v-if="
+                                            saveError?.fieldId === null &&
+                                            saveError.taskId === view.row.task.id &&
+                                            editingTaskId !== view.row.task.id
+                                        "
+                                        class="gantt-chart-field-error"
+                                        >{{ saveError.error }}</span
+                                    >
                                     <span
                                         v-if="view.row.task.critical && labels?.criticalLabel"
                                         class="gantt-chart-critical-label"
@@ -1880,6 +1980,17 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                         type="button"
                                         class="gantt-chart-save-button"
                                         :disabled="!editStart || !editEnd"
+                                        :aria-disabled="
+                                            savingDates(saving, view.row.task.id)
+                                                ? 'true'
+                                                : undefined
+                                        "
+                                        :aria-describedby="
+                                            saveError?.fieldId === null &&
+                                            saveError.taskId === view.row.task.id
+                                                ? `${baseId}-change-error`
+                                                : undefined
+                                        "
                                         @click="saveEdit(view.row.task)"
                                     >
                                         {{ labels?.saveLabel ?? "" }}
@@ -1887,10 +1998,19 @@ const rowViews = computed<(RowView | SpacerView)[]>(() =>
                                     <button
                                         type="button"
                                         class="gantt-chart-cancel-button"
-                                        @click="closeEdit"
+                                        @click="cancelEdit"
                                     >
                                         {{ labels?.cancelLabel ?? "" }}
                                     </button>
+                                    <span
+                                        v-if="
+                                            saveError?.fieldId === null &&
+                                            saveError.taskId === view.row.task.id
+                                        "
+                                        :id="`${baseId}-change-error`"
+                                        class="gantt-chart-field-error"
+                                        >{{ saveError.error }}</span
+                                    >
                                 </td>
                             </tr>
                         </template>

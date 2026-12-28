@@ -148,17 +148,18 @@ canonical, translated to plain TS.
 
 ## 5. Props and events
 
-| Prop        | Type                                         | Required | Default                       |
-| ----------- | -------------------------------------------- | -------- | ----------------------------- |
-| `label`     | `string`                                     | yes      | —                             |
-| `range`     | `{ start: string; end: string }` (ISO dates) | yes      | —                             |
-| `tasks`     | `GanttTask[]`                                | yes      | —                             |
-| `caption`   | `string`                                     | no       | —                             |
-| `timeUnit`  | `"day" \| "week" \| "month"`                 | no       | `"day"`                       |
-| `today`     | `string` (ISO date)                          | no       | — (no marker unless supplied) |
-| `taskLabel` | `(task: GanttTask) => string`                | no       | `task.label`                  |
-| `labels`    | `GanttLabels`                                | no       | `{}`                          |
-| `class`     | `string`                                     | no       | `""`                          |
+| Prop                | Type                                                | Required | Default                       |
+| ------------------- | --------------------------------------------------- | -------- | ----------------------------- |
+| `label`             | `string`                                            | yes      | —                             |
+| `range`             | `{ start: string; end: string }` (ISO dates)        | yes      | —                             |
+| `tasks`             | `GanttTask[]`                                       | yes      | —                             |
+| `caption`           | `string`                                            | no       | —                             |
+| `timeUnit`          | `"day" \| "week" \| "month"`                        | no       | `"day"`                       |
+| `today`             | `string` (ISO date)                                 | no       | — (no marker unless supplied) |
+| `taskLabel`         | `(task: GanttTask) => string`                       | no       | `task.label`                  |
+| `labels`            | `GanttLabels`                                       | no       | `{}`                          |
+| `taskChangeHandler` | `(taskId, start, end, percentComplete?) => unknown` | no       | —                             |
+| `class`             | `string`                                            | no       | `""`                          |
 
 | Event         | Payload                                        | Fires                                                               |
 | ------------- | ---------------------------------------------- | ------------------------------------------------------------------- |
@@ -264,7 +265,9 @@ Same clauses as the Svelte canonical, restated for the Vue surface:
   task's current `start`/`end`, only when `labels.dateTimePickerLabels`
   is supplied; a parent row does not open one.
 - §8.10 Saving the edit region emits `task-change` with the task's id
-  and the edited `start`/`end`, then closes the region.
+  and the edited `start`/`end`, then closes the region. When
+  `taskChangeHandler` returns a promise, the region closes only once that
+  resolves (P89-T1j, `slow-save.test.ts`).
 - §8.11 Cancelling the edit region discards changes without emitting
   `task-change`.
 - §8.12 A pointer drag-resize/reschedule of a task's bar emits
@@ -392,7 +395,7 @@ The matching is the pure `typeahead.ts` (`isTypeaheadKey`, `nextTypeaheadState`,
 - **Field `validate(value, values)`** refuses a value of the right type that is not acceptable (a negative estimate, an end before the start): return the reason. The editor stays open with `aria-invalid="true"` (cleared as soon as the user types again) and `labels.editRefused(task, header, reason)` is announced, falling back to `labels.editInvalid`.
 - **Undo and redo**: every accepted edit is remembered (the latest 100). Ctrl/Cmd+Z puts the earlier value back and Ctrl/Cmd+Shift+Z (or Ctrl+Y) re-applies one, both **through the `field-edit` event** with the restored value and the one it replaced — the consumer owns the data, so an undo is reported like an edit, and an undo is not itself recorded. A new edit ends the redo chain. Inside a field editor the browser's own undo is left alone; nothing happens in a `readonly` component or without the `field-edit` event. `labels.undoAnnouncement(task, header, text)` / `labels.redoAnnouncement(task, header, text)` are announced. The stacks are the pure `edit-history.ts` (`recordEdit`, `undoEdit`, `redoEdit`, `historyKey`).
 - **Never over a later change** (P98-T5): undo applies only while the task still holds what the edit left and the field can still be edited, and redo only while it holds what the undo left. Otherwise the step is dropped, `field-edit` is not called, and `labels.undoSkipped(task, field)` is announced when you give it. Write each edit into your tasks, as the value now is read from them.
-- **A save that can fail** (P89-T1b): a Vue event cannot be waited for, so the `fieldEditHandler` prop is called after `field-edit` and may return a promise. Setting it makes fields editable, as the listener does. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit(task, header)` is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed(task, header)` beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. `task-change` (dates and progress) does not wait yet. Tests: `slow-save.test.ts`.
+- **A save that can fail** (P89-T1b): a Vue event cannot be waited for, so the `fieldEditHandler` prop is called after `field-edit` and may return a promise. Setting it makes fields editable, as the listener does. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit(task, header)` is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed(task, header)` beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. **Dates and progress** (P89-T1j): the `taskChangeHandler` prop is called after `task-change` and may return a promise, whether the change came from the edit region, a drag or a key. Until it settles the task's row is `aria-busy`, and no other change is saved; the edit region stays open with Save `aria-disabled`, and Cancel and Escape wait. The messages name the change by your own `startLabel` and `endLabel` (or your `percentLabel` when only the progress changed). If it rejects, the region stays with your drafts and the failure beside Save, or, for a drag or a key, the task's name cell says it. What is typed while a save runs is not thrown away, and focus that has moved on stays where it is. An `async` listener on `task-change` is not waited for. Tests: `slow-save.test.ts`.
 - **A click while editing** (P89-T1c): pressing another control of the component with a mouse or a finger leaves the editor, but the edit is saved, and the editor closed, only when that click arrives, just before the control acts on it. So nothing moves under the pointer and the click is not lost. A press that ends without a click (a drag, a context menu, a release elsewhere) saves straight after; Tab, or a press elsewhere on the page, saves at once.
 
 ## Weekend, holiday and time-off indicators (0.7.0, 2026-10-17)
