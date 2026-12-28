@@ -4457,6 +4457,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       becoming a matrix. Measured on `2a6ea6be08`: consumer smoke 10 minutes, the slowest Nunjucks part 14. Lint took 22 on a
       slow runner, so its Prettier cache is now kept by `actions/cache` (not split into three jobs). Next longest: the
       SvelteKit smoke (14 to 17 minutes), then Nunjucks Chromium 2 of 2 and svelte-headless, which starts late.)_
+      _(2026-12-28: the SvelteKit smoke runs in two parts, its specs and its axe sweep, not by `--shard`.)_
 - [x] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
       and .NET packages are cached.
       Checked 2026-12-28: a started run on `main` is not cancelled, by decision (P48-T8, ci.yml); spec/testing said otherwise

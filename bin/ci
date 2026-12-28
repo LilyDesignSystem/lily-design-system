@@ -599,9 +599,18 @@ dotnet_helpers() {
 job_dotnet_helper_packages() { step "dotnet-helper-packages" dotnet_helpers; }
 
 example_smoke() {
+    # CI runs the two halves on two runners (tasks.md P85-T29): "specs", or "axe" for the catalog sweep. With none, both.
+    local part="${1:-}"
+    case "$part" in
+        "" | specs | axe) ;;
+        *)
+            echo "example-smoke: unknown part '$part'; use specs or axe" >&2
+            return 2
+            ;;
+    esac
     cd lily-design-system-svelte-sveltekit-examples
     pnpm install --frozen-lockfile
-    pnpm exec playwright test \
+    [ "$part" = axe ] || pnpm exec playwright test \
         e2e/accessibility.spec.ts \
         e2e/responsive.spec.ts \
         e2e/components-index.spec.ts \
@@ -616,10 +625,10 @@ example_smoke() {
         e2e/book-an-appointment.spec.ts
     # Every component page through axe, a second framework beside Nunjucks and Alpine. Chromium only: axe reads the DOM,
     # and three browsers would triple the job for the same findings.
-    pnpm exec playwright test e2e/axe-catalog.spec.ts --project chromium
+    [ "$part" = specs ] || pnpm exec playwright test e2e/axe-catalog.spec.ts --project chromium
 }
 
-job_example_smoke() { step "example-smoke: svelte-sveltekit-examples" example_smoke; }
+job_example_smoke() { step "example-smoke: svelte-sveltekit-examples${1:+ ($1)}" example_smoke "${1:-}"; }
 
 ACCESSIBILITY_APPS=(
     lily-design-system-react-next-examples

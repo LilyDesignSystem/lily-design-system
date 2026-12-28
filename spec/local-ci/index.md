@@ -112,7 +112,9 @@ example app's two Playwright shards (13 and 22 minutes) and `consumer-smoke` (18
 
 The first run after those two changes: `consumer-smoke` took 10 minutes and the slowest Nunjucks part 14. The longest job
 was then lint, at 22 minutes on a slow runner (10 to 13 usually), 4 to 11 of them Prettier, so its cache file is now kept
-between runs (on the maintainer's machine, 157 seconds without it and 30 with it).
+between runs (on the maintainer's machine, 157 seconds without it and 30 with it). With those, the SvelteKit smoke was the
+longest, at about 15 minutes, so its two Playwright commands, the cross-browser specs and axe on every component page, run
+on two runners.
 
 Playwright's browsers are cached in the example-app jobs, and NuGet packages in the two `dotnet test` jobs. The lint,
 coverage-floor and Blazor axe jobs restore NuGet packages uncached; none of them is near the longest.

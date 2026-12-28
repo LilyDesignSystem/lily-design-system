@@ -519,4 +519,22 @@ for project in $projects; do
     fi
 done
 
+# example-smoke's two parts each run their own half, none runs both, and ci.yml asks for both.
+mkdir -p "$repo/lily-design-system-svelte-sveltekit-examples" "$scratch/pnpm"
+printf '#!/bin/sh\necho "$*" >> "$PNPM_CALLS"\n' > "$scratch/pnpm/pnpm"
+chmod +x "$scratch/pnpm/pnpm"
+smoke() {
+    : > "$scratch/pnpm-calls"
+    (cd "$repo" && PATH="$scratch/pnpm:$PATH" PNPM_CALLS="$scratch/pnpm-calls" bin/ci --job example-smoke "$@" >/dev/null 2>&1)
+}
+ran() { grep -c "$1" "$scratch/pnpm-calls" || true; }
+smoke specs || fail "example-smoke specs failed"
+[ "$(ran 'e2e/accessibility.spec.ts') $(ran 'e2e/axe-catalog.spec.ts')" = "1 0" ] || fail "example-smoke specs ran the wrong suite"
+smoke axe || fail "example-smoke axe failed"
+[ "$(ran 'e2e/accessibility.spec.ts') $(ran 'e2e/axe-catalog.spec.ts')" = "0 1" ] || fail "example-smoke axe ran the wrong suite"
+smoke || fail "example-smoke with no part failed"
+[ "$(ran 'e2e/accessibility.spec.ts') $(ran 'e2e/axe-catalog.spec.ts')" = "1 1" ] || fail "example-smoke with no part must run both"
+if smoke everything; then fail "example-smoke accepted an unknown part"; fi
+grep -qF 'part: [specs, axe]' "$top/.github/workflows/ci.yml" || fail "ci.yml must run both parts of example-smoke"
+
 echo "ci.test: OK"
