@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// bin/check-theme-sizes — every theme's size is recorded, and an unexplained rise fails (tasks.md P95-T7).
+//
+// theme-sizes.tsv records each themes/{slug}.css: its bytes, and its bytes gzipped, about what a person's device
+// downloads. A theme whose gzip size is more than GROWTH larger than its record (and at least SLACK bytes larger) is over
+// its budget and fails, as does a theme with no row or a row with no theme: run with --update and say why in the commit.
+//
+// Usage: bin/check-theme-sizes [--update]
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const zlib = require("node:zlib");
+
+const top = path.resolve(__dirname, "..");
+const TSV = path.join(top, "theme-sizes.tsv");
+const HEADER = "theme\tbytes\tgzip bytes";
+const GROWTH = 0.05;
+const SLACK = 1024;
+
+const sizes = new Map(
+    fs
+        .readdirSync(path.join(top, "themes"))
+        .filter((file) => file.endsWith(".css"))
+        .sort()
+        .map((file) => {
+            const css = fs.readFileSync(path.join(top, "themes", file));
+            return [file.slice(0, -4), { bytes: css.length, gzip: zlib.gzipSync(css, { level: 9 }).length }];
+        }),
+);
+
+if (process.argv.includes("--update")) {
+    const rows = [...sizes].map(([slug, size]) => `${slug}\t${size.bytes}\t${size.gzip}`);
+    fs.writeFileSync(TSV, [HEADER, ...rows, ""].join("\n"));
+    console.log(`check-theme-sizes: ${sizes.size} themes recorded`);
+    process.exit(0);
+}
+
+const errors = [];
+const recorded = new Map();
+if (!fs.existsSync(TSV)) errors.push("theme-sizes.tsv is missing");
+else {
+    const lines = fs.readFileSync(TSV, "utf8").trimEnd().split(/\r?\n/);
+    if (lines[0] !== HEADER) errors.push("theme-sizes.tsv line 1 is not the header");
+    lines.slice(1).forEach((line, index) => {
+        const [slug, bytes, gzip, ...rest] = line.split("\t");
+        if (!/^\d+$/.test(bytes) || !/^\d+$/.test(gzip) || rest.length || recorded.has(slug))
+            errors.push(`theme-sizes.tsv line ${index + 2} is not a theme, its bytes and its gzip bytes, once`);
+        else recorded.set(slug, Number(gzip));
+    });
+}
+
+if (!errors.length) {
+    for (const [slug, size] of sizes) {
+        const was = recorded.get(slug);
+        if (was === undefined) errors.push(`${slug}: no row in theme-sizes.tsv`);
+        else if (size.gzip - was >= SLACK && size.gzip > was * (1 + GROWTH))
+            errors.push(`${slug}: gzip size grew from ${was} to ${size.gzip} bytes`);
+    }
+    for (const slug of recorded.keys())
+        if (!sizes.has(slug)) errors.push(`${slug}: recorded, but themes/${slug}.css does not exist`);
+}
+
+if (errors.length) {
+    for (const error of errors) console.error("check-theme-sizes: " + error);
+    console.error("check-theme-sizes: if a rise is meant, run bin/check-theme-sizes --update and say why in the commit");
+    process.exit(1);
+}
+console.log(`check-theme-sizes: ${sizes.size} themes within budget`);

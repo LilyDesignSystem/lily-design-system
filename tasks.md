@@ -5126,7 +5126,9 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       suppression notes, after Canada's Guidelines for health data and dashboards.
       Done: `recipes/bar-chart/about-the-data.html` (source, period, last updated, methods link and a suppression note; a
       suppressed value is a word in the table, with no bar).
-- [ ] P95-T7 Record each theme's transferred size with a budget, in the style of `bin/check-package-sizes`.
+- [x] P95-T7 Record each theme's transferred size with a budget, in the style of `bin/check-package-sizes`.
+      Done 2026-12-28: `theme-sizes.tsv` (bytes and gzip bytes of each of the 74 themes) and `bin/check-theme-sizes` in
+      `bin/test`, which fails a 5% and 1 KB gzip rise, a theme with no row and a row with no theme; five tests.
 - [ ] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
       needs for 4.5:1, never colour-only meaning.
 - [ ] P95-T9 Native-speaker review of the six official UN languages' label packs (`ar-001`, `zh-001`, `fr-001`,

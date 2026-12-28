@@ -677,3 +677,6 @@ keyboard;`. The entries keep the full theme's cascade whatever subset loads, in 
   engines) checks that every entry parses with no rule dropped, that `tokens` plus `controls` draws a search field and its
   focus ring as the full theme does, that the entries loaded in order or backwards style a page as the full theme does, and the
   narrow DHCW form at 320px in Welsh.
+- **Budget.** `theme-sizes.tsv` records each full `themes/{slug}.css` in bytes and gzip bytes (about 62 kB gzip for most,
+  82 kB the largest); `bin/check-theme-sizes` (in `bin/test`) fails a theme whose gzip size rises 5% or more, and by at
+  least 1 KB, until the rise is recorded with `--update` (tasks.md P95-T7).
