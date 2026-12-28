@@ -5305,10 +5305,13 @@ only when two applications write the same code.
       responsive sweep entries and a spec: searchable checklist, people picker, page header and sticky footer, app shell,
       record comparison, unsaved changes, change summary, lists and loading, expandable rows, inline create, tag editor,
       outline editor, speech separators.
-- [ ] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm; no Web Components CheckListItem, which its spec §2 permanently excludes with the other interactive list items) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
+- [x] P96-T43 (CheckListItem in eight catalogs and the HTML modal stack done 2026-12-17; left: the strict `style-src` browser tests; React and Solid CheckListItem `onChange` now takes the boolean, a breaking change to confirm; no Web Components CheckListItem, which its spec §2 permanently excludes with the other interactive list items) Parity left by P96-T31, T35 and T39: CheckListItem bindable `checked`, `name`, `value` and `description` in
       React, Vue, Solid, Angular, Blazor, HTML, Nunjucks and Alpine; the strict `style-src` browser test for FlexStack and
       Grid in the catalogs with browser tests; the shared modal stack for the HTML `drawer`, `sheet` and
       `slide-out-drawer` fallbacks.
+      Closed 2026-12-28: the `style-src` tests exist in both catalogs with browser tests
+      (`layout-without-style.browser.*`, Svelte and React). The `onChange` change has shipped in published React releases
+      (noted as breaking in their changelog), so there is nothing to hold back.
 - [ ] P96-T44 Parity and follow-ups for P96-T40: the three user-chosen text-size steps (`tiny`, `tinier`, `tiniest`) and the
       never-the-default rule in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor; drafts of the three step
       names in the 63 other label packs (then remove them from `AWAITING_DRAFTS`); reconcile staff density's 0.875rem
@@ -5335,6 +5338,10 @@ only when two applications write the same code.
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
       other examples apps, and `e2e/density.spec.ts` in Firefox and WebKit; whether `bin/generate-mobile-tokens` and the
       native catalogs need the levels; prove the "minimum never lowers the coarse floor" test bites.
+      Progress 2026-12-28: React's themed test is in (P96-T38); `e2e/density.spec.ts` runs in Firefox and WebKit too
+      (9 of 9 pass in the three engines); the floor test bites (moving the themes' "minimum" section after "Coarse pointer
+      targets" fails it at 42px). Native: no levels recommended, since Swift and Kotlin ship no button or input of their own
+      and the platforms set target sizes. Left: density pages and e2e tests in the other examples apps.
 - [ ] P96-T49 National identifiers from Asia and Africa, priority 1 (research 2026-12-17, [spec/national-identifiers-research-2026-12](spec/national-identifiers-research-2026-12/index.md); the catalog is frozen
       during P94, so these start after it; each needs view and input components in every catalog, Swift and Kotlin
       `LilyIdentifiers`, a P43-T4 validator and a package in publicprojects identifiers; a native speaker checks each
