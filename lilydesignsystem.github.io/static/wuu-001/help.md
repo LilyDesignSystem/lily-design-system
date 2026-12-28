@@ -152,7 +152,7 @@ Lily 默认个调色板（用于示例应用）是：
 
 ## 现成主题
 
-勿想从零开始写 CSS？Lily 附带 **63 个独立个参考主题**，位于 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目录中。每一个侪是针对 Lily 类钩子个一份样式表——链接伊，样式就生效了：
+勿想从零开始写 CSS？Lily 附带 **74 个独立个参考主题**，位于 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目录中。每一个侪是针对 Lily 类钩子个一份样式表——链接伊，样式就生效了：
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Svelte 目录是规范参考；React、Vue、Angular、HTML、Nunjucks、Web Com
 
 组件能渲染，但看起来呒没样式
 
-这是 headless 在按预期工作——组件勿附带任何 CSS。要么针对组件个 kebab-case 类编写 CSS（每个[目录页面](https://lilydesignsystem.com/components/)上侪有显示），要么链接 [63 个现成主题](#themes)之一。
+这是 headless 在按预期工作——组件勿附带任何 CSS。要么针对组件个 kebab-case 类编写 CSS（每个[目录页面](https://lilydesignsystem.com/components/)上侪有显示），要么链接 [74 个现成主题](#themes)之一。
 
 我个 CSS 似乎没能覆盖主题
 
@@ -240,7 +240,7 @@ Svelte 目录是规范参考；React、Vue、Angular、HTML、Nunjucks、Web Com
 
 pnpm install 因对等依赖或版本错误而失败
 
-使用较新个 pnpm（v10+）搭 Node 22+。每个子项目侪在 `package.json` 中固定了其框架版本；如果侬个全局工具链较旧，`pnpm env use --global lts` 是最快个解决办法。
+使用较新个 pnpm（v10+）搭 Node 26+。每个子项目侪在 `package.json` 中固定了其框架版本；如果侬个全局工具链较旧，`pnpm env use --global lts` 是最快个解决办法。
 
 屏幕阅读器为某个控件朗读了错误个名称
 
@@ -278,7 +278,7 @@ Lily 还老年轻，欢迎协作。目前最有用个贡献是：
 
 为啥用 headless 而不是自带样式？
 
-预设样式个组件老方便——直到伊拉搭侬个品牌勿匹配。headless 组件前期多一眼工作，但让侬完全掌控视觉设计。示例应用搭 63 个主题展示了设置样式个方法；侬可以直接采用，也可以完全替换。更完整个论述见[为啥选择 Lily](https://lilydesignsystem.com/wuu-001/why/)。
+预设样式个组件老方便——直到伊拉搭侬个品牌勿匹配。headless 组件前期多一眼工作，但让侬完全掌控视觉设计。示例应用搭 74 个主题展示了设置样式个方法；侬可以直接采用，也可以完全替换。更完整个论述见[为啥选择 Lily](https://lilydesignsystem.com/wuu-001/why/)。
 
 为啥有这么多组件？
 

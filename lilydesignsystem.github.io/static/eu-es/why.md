@@ -19,7 +19,7 @@ Osagai bakoitzak klase-gako egonkorra eta egitura garbia duenez, zure estiloa ga
 - **Irisgarria lehenespenez.** WCAG 2.2 AAA da osagai bakoitzaren helburua. Patroiek WAI-ARIA Authoring Practices jarraitzen dituzte; osagai interaktibo guztiak teklatuarekin erabil daitezke kontratu dokumentatu batekin; adibide-aplikazioek axe-core oinarri-lerro garbia mantentzen dute.
 - **Nazioartekotu daiteke eraikuntzaz.** Erabiltzaileak ikusten duen kate guztia — etiketa, errore eta jakinarazpen bakoitza — framework-etan izen egonkorrak dituen propa da, eta itzulpena modu naturalean doa. RTL eta bi noranzkoko testua zure `dir`-tik heredatzen dira. Locale-a ezagutzen duten osagaiek locale-a propa gisa hartzen dute, beti esplizituki.
 - **Katalogo bat, zortzi framework.** 674 osagai berak (639 Web Components natibo gisa) klase-gako eta propa-hitzarmen berdinekin HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks eta Web Components-en. Zure CSSa eta zure taldearen ezagutza stack batetik bestera pasatzen dira.
-- **CSS estrategiarekiko neutrala.** Kebab-case klase egonkor bat osagai-erro bakoitzeko. CSS semantikoa, Tailwind utilitateak, CSS-in-JS edo prest dauden 63 gaietako bat — Lilyk guztiak ongi hartzen ditu eta dotore kentzen da bidetik.
+- **CSS estrategiarekiko neutrala.** Kebab-case klase egonkor bat osagai-erro bakoitzeko. CSS semantikoa, Tailwind utilitateak, CSS-in-JS edo prest dauden 74 gaietako bat — Lilyk guztiak ongi hartzen ditu eta dotore kentzen da bidetik.
 - **Doakoa, betiko, zure baldintzetan.** Kode irekia zure aukerako lizentziapean: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 edo GPL-3.0. Pro mailarik ez, eserleku-lizentziarik ez, telemetriarik ez.
 
 ## Sakontasuna axola duen tokian
@@ -27,13 +27,13 @@ Osagai bakoitzak klase-gako egonkorra eta egitura garbia duenez, zure estiloa ga
 Botoi eta elkarrizketa-koadro ohikoetatik harago, katalogoak gehienek baino urrutiago iristen da:
 
 - **Sektore publikoko patroiak** NHS UK, GOV.UK, USWDS eta ONS diseinu-sistemetan ikertuak — errore-laburpenak, ohar-koadroak, laburpen-zerrendak, fase-bannerrak, saltoko estekak.
-- **140 nortasun-identifikatzaile nazionaleko osagai** 50 herrialde baino gehiagotako osasun, nortasun-agiri, zerga eta pasaporte identifikatzaileak biltzen dituztenak, bakoitzak bere formatua eta baliozkotze-algoritmoa dokumentatuta.
+- **188 nortasun-identifikatzaile nazionaleko osagai** 50 herrialde baino gehiagotako osasun, nortasun-agiri, zerga eta pasaporte identifikatzaileak biltzen dituztenak, bakoitzak bere formatua eta baliozkotze-algoritmoa dokumentatuta.
 - **Edizio- eta scrollytelling-primitiboak** Reuters Graphics-etik egokituak — artikulu-diseinuak, scroll-gailuak, denbora-lerroak, lauza-mapak.
 - **Hautatzaile-laguntzaileak** — elkarrekintza bat hasieratik amaierara bere gain hartzen duten pakete txikiak: gai-aldaketa (exekuzio-garaiko estilo-orrien karga barne), hizkuntza, testu-tamaina, mugimendu murriztua, bilaketa, orri-estekak, partekatzea eta data-ordu sarrera. Bakoitza popup bat irekitzen duen ikono-botoi buru gabea da — ez natiboa `<select>` — iraunkortasun eta SSR segurtasun integratuarekin.
 
 ## Sektore publikorako gaiak, kutxatik atera berri
 
-Lilyk 63 erreferentzia-gai independente ditu, bere klase-gakoak zuzenean helburu dituztenak: NHS England, NHS Scotland eta NHS Wales (bakoitza pazienteentzako eta profesionalentzako aldaeretan), GOV.UK, USWDS, Adobe Spectrum eta Mozilla Protocol-ek inspiratutako paletak, eta gai argi eta ilun orokorren multzo bat. Lotu estilo-orri bat eta gobernu-mailako itxura martxan dago; `theme-picker` laguntzaileak exekuzio-garaian aldatzen ditu.
+Lilyk 74 erreferentzia-gai independente ditu, bere klase-gakoak zuzenean helburu dituztenak: NHS England, NHS Scotland eta NHS Wales (bakoitza pazienteentzako eta profesionalentzako aldaeretan), GOV.UK, USWDS, Adobe Spectrum eta Mozilla Protocol-ek inspiratutako paletak, eta gai argi eta ilun orokorren multzo bat. Lotu estilo-orri bat eta gobernu-mailako itxura martxan dago; `theme-picker` laguntzaileak exekuzio-garaian aldatzen ditu.
 
 ## Nola konparatzen den Lily
 

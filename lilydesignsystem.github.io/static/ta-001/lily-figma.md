@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: பராமரிக்கப்படும் Lily Figma நூலகமோ செருகுநிரலோ இல்லை. 63 குறிப்புத் தீம்களின் வடிவமைப்பு டோக்கன்கள் DTCG வடிவத்தில் வெளியிடப்பட்டுள்ளன, இன்று இருக்கும் சமூகச் செருகுநிரலால் Figma வில் இறக்குமதி செய்யலாம்.
+Description: பராமரிக்கப்படும் Lily Figma நூலகமோ செருகுநிரலோ இல்லை. 74 குறிப்புத் தீம்களின் வடிவமைப்பு டோக்கன்கள் DTCG வடிவத்தில் வெளியிடப்பட்டுள்ளன, இன்று இருக்கும் சமூகச் செருகுநிரலால் Figma வில் இறக்குமதி செய்யலாம்.
 
 # பராமரிக்கப்படும் Figma நூலகம் இல்லை — அதற்குப் பதிலாக இருப்பது
 
@@ -14,7 +14,7 @@ Figma வில் அதிகாரப்பூர்வ Lily கூறு ந
 
 ## இன்று இருப்பது
 
-63 குறிப்புத் தீம்களில் ஒவ்வொன்றுக்கும் அதன் வடிவமைப்பு-டோக்கன் அடிப்படைகள் உள்ளன — நிறம், ஆரம், அளவு, எல்லை — இதில் வெளியிடப்பட்டுள்ளன [DTCG 2025.10 வடிவம்](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) இங்கே [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). அந்த வடிவமே நவீன டோக்கன் கருவிகள் படிப்பது. இந்தத் திட்டத்தின் எந்தச் செருகுநிரலும் இல்லாமல், இப்போதே நீங்களே Lily தீமின் வண்ணத்தட்டை Figma வில் இழுக்கலாம்:
+74 குறிப்புத் தீம்களில் ஒவ்வொன்றுக்கும் அதன் வடிவமைப்பு-டோக்கன் அடிப்படைகள் உள்ளன — நிறம், ஆரம், அளவு, எல்லை — இதில் வெளியிடப்பட்டுள்ளன [DTCG 2025.10 வடிவம்](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) இங்கே [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). அந்த வடிவமே நவீன டோக்கன் கருவிகள் படிப்பது. இந்தத் திட்டத்தின் எந்தச் செருகுநிரலும் இல்லாமல், இப்போதே நீங்களே Lily தீமின் வண்ணத்தட்டை Figma வில் இழுக்கலாம்:
 
 1. சமூகத்தின் [Tokens Studio for Figma](https://tokens.studio/) செருகுநிரலை நிறுவுங்கள் (அல்லது உங்கள் திட்டம் DTCG இறக்குமதியை ஆதரித்தால் Figma வின் சொந்த Variables இறக்குமதி).
 2. இறக்குமதி செய்யுங்கள் `themes/tokens/{theme-slug}.json` நீங்கள் விரும்பும் தீமுக்கு — எடுத்துக்காட்டாக `united-kingdom-national-health-service-england-for-patients.json`.

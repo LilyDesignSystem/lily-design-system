@@ -152,7 +152,7 @@ Nämä ovat ehdotuksia, eivät vaatimuksia. Korvaa ne oman brändisi paletilla, 
 
 ## Valmiit teemat
 
-Etkö halua kirjoittaa CSS:ää alusta alkaen? Lily toimittaa **63 itsenäistä viiteteemaa** hakemistossa [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Jokainen on yksi tyylitiedosto, joka kohdistuu Lilyn luokkakoukkuihin – linkitä se, ja olet tyylitelty:
+Etkö halua kirjoittaa CSS:ää alusta alkaen? Lily toimittaa **74 itsenäistä viiteteemaa** hakemistossa [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Jokainen on yksi tyylitiedosto, joka kohdistuu Lilyn luokkakoukkuihin – linkitä se, ja olet tyylitelty:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanoninen monorepo toimittaa lisäksi kaksi [Claude Skills](https://code.claude.
 
 Komponentti renderöityy mutta näyttää tyylittelemättömältä
 
-Päätön toimii tarkoitetulla tavalla – komponentin mukana ei tule CSS:ää. Kirjoita CSS komponentin kebab-case-luokalle (näkyy jokaisella [luettelosivulla](https://lilydesignsystem.com/components/)) tai linkitä yksi [63 valmiista teemasta](#themes).
+Päätön toimii tarkoitetulla tavalla – komponentin mukana ei tule CSS:ää. Kirjoita CSS komponentin kebab-case-luokalle (näkyy jokaisella [luettelosivulla](https://lilydesignsystem.com/components/)) tai linkitä yksi [74 valmiista teemasta](#themes).
 
 CSS:äni ei näytä vaikuttavan teeman päällä
 
@@ -240,7 +240,7 @@ Sen pitäisi – teemavalitsimet on kääritty `:where(...)`:iin, jolla on nolla
 
 pnpm install epäonnistuu peer- tai versiovirheeseen
 
-Käytä ajantasaista pnpm:ää (v10+) ja Node 22+:aa. Jokainen aliprojekti kiinnittää kehysversionsa omaan `package.json`-tiedostoonsa; jos globaali työkaluketjusi on vanhempi, `pnpm env use --global lts` on nopein korjaus.
+Käytä ajantasaista pnpm:ää (v10+) ja Node 26+:aa. Jokainen aliprojekti kiinnittää kehysversionsa omaan `package.json`-tiedostoonsa; jos globaali työkaluketjusi on vanhempi, `pnpm env use --global lts` on nopein korjaus.
 
 Näytönlukija ilmoittaa ohjaimelle väärän nimen
 
@@ -278,7 +278,7 @@ Avaa issuet ja PR:t osoitteessa [github.com/LilyDesignSystem/lily-design-system]
 
 Miksi päätön eikä tyylitelty?
 
-Valmiiksi tyylitellyt komponentit ovat käteviä – kunnes ne eivät sovi brändiisi. Päättömät komponentit vaativat hieman enemmän työtä alussa, mutta antavat täyden hallinnan visuaaliseen suunnitteluun. Esimerkkisovellukset ja 63 teemaa näyttävät tapoja tyylitellä ne; voit ottaa ne käyttöösi tai korvata ne kokonaan. Pidempi perustelu on sivulla [Miksi Lily](https://lilydesignsystem.com/fi-fi/why/).
+Valmiiksi tyylitellyt komponentit ovat käteviä – kunnes ne eivät sovi brändiisi. Päättömät komponentit vaativat hieman enemmän työtä alussa, mutta antavat täyden hallinnan visuaaliseen suunnitteluun. Esimerkkisovellukset ja 74 teemaa näyttävät tapoja tyylitellä ne; voit ottaa ne käyttöösi tai korvata ne kokonaan. Pidempi perustelu on sivulla [Miksi Lily](https://lilydesignsystem.com/fi-fi/why/).
 
 Miksi niin monta komponenttia?
 

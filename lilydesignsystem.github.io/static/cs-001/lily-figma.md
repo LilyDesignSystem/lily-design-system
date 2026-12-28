@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Neexistuje udržovaná knihovna ani plugin Lily pro Figmu. Designové tokeny 63 referenčních témat jsou publikovány ve formátu DTCG a lze je dnes importovat do Figmy stávajícím pluginem komunity.
+Description: Neexistuje udržovaná knihovna ani plugin Lily pro Figmu. Designové tokeny 74 referenčních témat jsou publikovány ve formátu DTCG a lze je dnes importovat do Figmy stávajícím pluginem komunity.
 
 # Žádná udržovaná knihovna Figmy — tady je, co existuje místo ní
 
@@ -14,7 +14,7 @@ Neexistuje oficiální knihovna komponent Lily ve Figmě ani udržovaný plugin 
 
 ## Co existuje dnes
 
-Každé z 63 referenčních témat má své primitivní designové tokeny — barvu, poloměr, velikost, ohraničení — publikované ve [formátu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tento formát je přesně to, co moderní nástroje pro tokeny čtou. Paletu tématu Lily si můžete do Figmy stáhnout sami, hned teď, bez pluginu z tohoto projektu:
+Každé z 74 referenčních témat má své primitivní designové tokeny — barvu, poloměr, velikost, ohraničení — publikované ve [formátu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tento formát je přesně to, co moderní nástroje pro tokeny čtou. Paletu tématu Lily si můžete do Figmy stáhnout sami, hned teď, bez pluginu z tohoto projektu:
 
 1. Nainstalujte plugin komunity [Tokens Studio for Figma](https://tokens.studio/) (nebo vlastní import Variables ve Figmě, pokud váš tarif podporuje import DTCG).
 2. Importujte `themes/tokens/{theme-slug}.json` pro téma, které chcete — například `united-kingdom-national-health-service-england-for-patients.json`.

@@ -37,7 +37,7 @@ A two-field form that, when submitted with mistakes, says what is wrong, beside 
 
 ## Step 2 — Check on submit, not while someone types
 
-Telling someone their email is wrong after one letter is noise. Check when they submit. The 63 themes already style a field as invalid only after it has been edited and left (`:user-invalid`), or when you set `aria-invalid="true"`, so nothing turns red on page load.
+Telling someone their email is wrong after one letter is noise. Check when they submit. The 74 themes already style a field as invalid only after it has been edited and left (`:user-invalid`), or when you set `aria-invalid="true"`, so nothing turns red on page load.
 
 Never disable the submit button until the form is valid: a disabled button cannot say why.
 

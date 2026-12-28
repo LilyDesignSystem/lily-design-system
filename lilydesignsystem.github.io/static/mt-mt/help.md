@@ -152,7 +152,7 @@ Dawn huma suġġerimenti, mhux rekwiżiti. Ibdilhom bil-paletta tal-marka tiegħ
 
 ## Temi lesti
 
-Ma tridx tikteb CSS mill-bidu? Lily tibgħat **63 tema ta’ referenza awtonoma** fid-direttorju [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kull waħda hija stylesheet wieħed li jimmira lejn il-ganċijiet tal-klassi ta’ Lily — qabbdu u int stilizzat:
+Ma tridx tikteb CSS mill-bidu? Lily tibgħat **74 tema ta’ referenza awtonoma** fid-direttorju [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kull waħda hija stylesheet wieħed li jimmira lejn il-ganċijiet tal-klassi ta’ Lily — qabbdu u int stilizzat:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Il-monorepo kanoniku jibgħat ukoll tnejn [Claude Skills](https://code.claude.co
 
 Komponent jiġi renderjat imma jidher mhux stilizzat
 
-Dak huwa headless jaħdem kif intenzjonat — l-ebda CSS ma jiġi mal-komponent. Jew ikteb CSS għall-klassi f’kebab-case tal-komponent (murija fuq kull [paġna tal-katalgu](https://lilydesignsystem.com/components/)) jew qabbad waħda mit- [63 tema lesta](#themes).
+Dak huwa headless jaħdem kif intenzjonat — l-ebda CSS ma jiġi mal-komponent. Jew ikteb CSS għall-klassi f’kebab-case tal-komponent (murija fuq kull [paġna tal-katalgu](https://lilydesignsystem.com/components/)) jew qabbad waħda mit- [74 tema lesta](#themes).
 
 Is-CSS tiegħi ma jidhirx li japplika fuq tema
 
@@ -240,7 +240,7 @@ Għandu — is-selectors tat-temi huma mgeżwra f’ `:where(...)`, li għandu s
 
 pnpm install jonqos b’żball ta’ peer jew ta’ verżjoni
 
-Uża pnpm kurrenti (v10+) u Node 22+. Kull sottoproġett jibbloka l-verżjonijiet tal-framework tiegħu fil- `package.json`tiegħu stess; jekk it-toolchain globali tiegħek huwa eqdem, `pnpm env use --global lts` huwa l-eqreb soluzzjoni.
+Uża pnpm kurrenti (v10+) u Node 26+. Kull sottoproġett jibbloka l-verżjonijiet tal-framework tiegħu fil- `package.json`tiegħu stess; jekk it-toolchain globali tiegħek huwa eqdem, `pnpm env use --global lts` huwa l-eqreb soluzzjoni.
 
 Il-qarrej tal-iskrin iħabbar isem ħażin għal kontroll
 
@@ -278,7 +278,7 @@ Iftaħ issues u PRs fuq [github.com/LilyDesignSystem/lily-design-system](https:/
 
 Għaliex headless minflok stilizzat?
 
-Il-komponenti pre-stilizzati huma komdi — sakemm ma jaqblux mal-marka tiegħek. Il-komponenti headless jeħtieġu ftit aktar xogħol fil-bidu imma jagħtuk kontroll sħiħ tad-disinn viżwali. L-applikazzjonijiet ta’ eżempju u t-63 tema juru modi kif tistilizzahom; tista’ tieħodhom jew tissostitwihom kompletament. L-argument itwal jinsab fuq [Għaliex Lily](https://lilydesignsystem.com/mt-mt/why/).
+Il-komponenti pre-stilizzati huma komdi — sakemm ma jaqblux mal-marka tiegħek. Il-komponenti headless jeħtieġu ftit aktar xogħol fil-bidu imma jagħtuk kontroll sħiħ tad-disinn viżwali. L-applikazzjonijiet ta’ eżempju u t-74 tema juru modi kif tistilizzahom; tista’ tieħodhom jew tissostitwihom kompletament. L-argument itwal jinsab fuq [Għaliex Lily](https://lilydesignsystem.com/mt-mt/why/).
 
 Għaliex tant komponenti?
 

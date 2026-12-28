@@ -152,7 +152,7 @@ Sono suggerimenti, non requisiti. Sostituiscili con la palette del tuo brand e L
 
 ## Temi pronti
 
-Non vuoi scrivere il CSS da zero? Lily include **63 temi di riferimento autonomi** nella directory [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Ciascuno è un foglio di stile che punta agli hook di classe di Lily: collegalo e hai gli stili:
+Non vuoi scrivere il CSS da zero? Lily include **74 temi di riferimento autonomi** nella directory [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Ciascuno è un foglio di stile che punta agli hook di classe di Lily: collegalo e hai gli stili:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Il monorepo canonico include inoltre due [Claude Skills](https://code.claude.com
 
 Un componente viene renderizzato ma sembra senza stili
 
-È l'headless che funziona come previsto – con il componente non viene fornito alcun CSS. Scrivi il CSS per la classe in kebab-case del componente (mostrata in ogni [pagina del catalogo](https://lilydesignsystem.com/components/)) oppure collega uno dei [63 temi pronti](#themes).
+È l'headless che funziona come previsto – con il componente non viene fornito alcun CSS. Scrivi il CSS per la classe in kebab-case del componente (mostrata in ogni [pagina del catalogo](https://lilydesignsystem.com/components/)) oppure collega uno dei [74 temi pronti](#themes).
 
 Il mio CSS non sembra applicarsi sopra un tema
 
@@ -240,7 +240,7 @@ Dovrebbe – i selettori dei temi sono racchiusi in `:where(...)`, che ha specif
 
 pnpm install fallisce con un errore di peer o di versione
 
-Usa un pnpm aggiornato (v10+) e Node 22+. Ogni sottoprogetto fissa le versioni dei propri framework nel proprio `package.json`; se la tua toolchain globale è più vecchia, `pnpm env use --global lts` è la soluzione più rapida.
+Usa un pnpm aggiornato (v10+) e Node 26+. Ogni sottoprogetto fissa le versioni dei propri framework nel proprio `package.json`; se la tua toolchain globale è più vecchia, `pnpm env use --global lts` è la soluzione più rapida.
 
 Lo screen reader annuncia il nome sbagliato per un controllo
 
@@ -278,7 +278,7 @@ Apri issue e PR su [github.com/LilyDesignSystem/lily-design-system](https://gith
 
 Perché headless invece che con stili?
 
-I componenti con stili preconfezionati sono comodi – finché non si adattano al tuo brand. I componenti headless richiedono un po' più di lavoro all'inizio ma ti danno il controllo totale sul design visivo. Le app di esempio e i 63 temi mostrano modi per applicare gli stili; puoi usarli o sostituirli del tutto. L'argomentazione più estesa è su [Perché Lily](https://lilydesignsystem.com/it-001/why/).
+I componenti con stili preconfezionati sono comodi – finché non si adattano al tuo brand. I componenti headless richiedono un po' più di lavoro all'inizio ma ti danno il controllo totale sul design visivo. Le app di esempio e i 74 temi mostrano modi per applicare gli stili; puoi usarli o sostituirli del tutto. L'argomentazione più estesa è su [Perché Lily](https://lilydesignsystem.com/it-001/why/).
 
 Perché così tanti componenti?
 

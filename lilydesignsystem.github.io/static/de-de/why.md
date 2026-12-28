@@ -19,7 +19,7 @@ Weil jede Komponente einen stabilen Klassen-Hook und reine Struktur mitbringt, b
 - **Standardmäßig barrierefrei.** WCAG 2.2 AAA ist das Ziel für jede Komponente. Die Muster folgen den WAI-ARIA Authoring Practices, jede interaktive Komponente ist mit einem dokumentierten Vertrag per Tastatur bedienbar, und die Beispiel-Apps halten eine saubere axe-core-Baseline.
 - **Von Grund auf internationalisierbar.** Jede für Nutzer sichtbare Zeichenkette – jede Beschriftung, jeder Fehler, jede Ansage – ist ein Prop mit über alle Frameworks stabilen Namen, sodass Übersetzung ganz natürlich fließt. RTL und bidirektionaler Text erben von Ihrem `dir`. Sprachabhängige Komponenten erhalten die Sprache als Prop, immer ausdrücklich.
 - **Ein Katalog, acht Frameworks.** Dieselben 674 Komponenten (639 als native Web Components) mit denselben Klassen-Hooks und Prop-Konventionen in HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks und Web Components. Ihr CSS und das Wissen Ihres Teams lassen sich über Stacks hinweg übertragen.
-- **Unabhängig von der CSS-Strategie.** Eine stabile Kebab-Case-Klasse pro Komponentenwurzel. Semantisches CSS, Tailwind-Utilities, CSS-in-JS oder eines der 63 fertigen Themes – Lily heißt sie alle willkommen und hält sich elegant im Hintergrund.
+- **Unabhängig von der CSS-Strategie.** Eine stabile Kebab-Case-Klasse pro Komponentenwurzel. Semantisches CSS, Tailwind-Utilities, CSS-in-JS oder eines der 74 fertigen Themes – Lily heißt sie alle willkommen und hält sich elegant im Hintergrund.
 - **Kostenlos, für immer, zu Ihren Bedingungen.** Open Source unter einer Lizenz Ihrer Wahl: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 oder GPL-3.0. Keine Pro-Stufe, keine Benutzerlizenzen, keine Telemetrie.
 
 ## Tiefe, wo sie zählt
@@ -27,13 +27,13 @@ Weil jede Komponente einen stabilen Klassen-Hook und reine Struktur mitbringt, b
 Über die üblichen Schaltflächen und Dialoge hinaus reicht der Katalog weiter als die meisten:
 
 - **Muster für den öffentlichen Sektor** recherchiert aus den Designsystemen von NHS UK, GOV.UK, USWDS und ONS – Fehlerzusammenfassungen, Warnhinweise, Zusammenfassungslisten, Phasenbanner, Sprunglinks.
-- **140 Komponenten für nationale Personenkennzeichen** für Kennungen aus Gesundheitswesen, nationalen Ausweisen, Steuer und Reisepässen in über 50 Ländern, jeweils mit dokumentiertem Format und Validierungsalgorithmus.
+- **188 Komponenten für nationale Personenkennzeichen** für Kennungen aus Gesundheitswesen, nationalen Ausweisen, Steuer und Reisepässen in über 50 Ländern, jeweils mit dokumentiertem Format und Validierungsalgorithmus.
 - **Bausteine für Redaktion und Scrollytelling** übernommen von Reuters Graphics – Artikellayouts, Scroller, Zeitleisten, Kachelkarten.
 - **Picker-Helfer** – kleine Pakete, die je eine Interaktion von Anfang bis Ende verantworten: Theme-Wechsel (mit Laden von Stylesheets zur Laufzeit), Sprache, Textgröße, reduzierte Bewegung, Suche, Seitenlinks, Teilen und Eingabe von Datum und Uhrzeit. Jeder ist eine Headless-Icon-Schaltfläche, die ein Popup öffnet – kein natives `<select>` – mit eingebauter Persistenz und SSR-Sicherheit.
 
 ## Themes für den öffentlichen Sektor, sofort einsatzbereit
 
-Lily liefert 63 eigenständige Referenz-Themes, die direkt auf seine Klassen-Hooks zielen: NHS England, NHS Scotland und NHS Wales (jeweils in Varianten für Patienten und für Fachkräfte), GOV.UK, USWDS, von Adobe Spectrum und Mozilla Protocol inspirierte Paletten sowie eine Reihe allgemeiner heller und dunkler Themes. Binden Sie ein Stylesheet ein, und ein behördentaugliches Aussehen ist aktiv; der Helfer `theme-picker` wechselt sie zur Laufzeit.
+Lily liefert 74 eigenständige Referenz-Themes, die direkt auf seine Klassen-Hooks zielen: NHS England, NHS Scotland und NHS Wales (jeweils in Varianten für Patienten und für Fachkräfte), GOV.UK, USWDS, von Adobe Spectrum und Mozilla Protocol inspirierte Paletten sowie eine Reihe allgemeiner heller und dunkler Themes. Binden Sie ein Stylesheet ein, und ein behördentaugliches Aussehen ist aktiv; der Helfer `theme-picker` wechselt sie zur Laufzeit.
 
 ## Wie Lily im Vergleich abschneidet
 

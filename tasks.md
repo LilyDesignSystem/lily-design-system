@@ -6018,15 +6018,14 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       corrected in every language and the English page's facts; 63 translations still say "eight frameworks", that Alpine.js
       has no helpers or example app, and name no .NET MAUI, Swift, Kotlin or task skills. A list of those skills needs new
       markup, so it has to be translated at the same time, because `bin/check-site-page-translations` compares structure.)_
-- [ ] **P103-T10 Finish the stale counts on the docs site and package docs.** _(Added 2026-12-28.)_ Themes are 74, identifier
-      components 188, and the SvelteKit app has 674 demo pages. Most pages and translations are corrected. Still old,
-      because these files carry a contact address and the tooling refused a rewrite, so they need editing by hand:
-      the `accessibility`, `help`, `lily-figma`, `tutorials/forms`, `why` and
-      `compare/lily-design-system-and-dhcw-design-system` routes (their `en.html` extracts and translations wait on
-      them); `index.md` of the html, svelte, vue and web-components theme pickers and of nunjucks-gantt-chart;
-      `lily-design-system-themes/CITATION.cff`, with the matching line in `bin/sync-special-files` and the package's
-      `INSTALL.md`. After the routes: run `bin/extract-site-pages`, correct the translations, add the number rule to
-      `bin/check-site-page-translations`, and add the English pages to the files `bin/check-counts` reads.
+- [ ] **P103-T10 Finish the last stale theme counts.** _(Added 2026-12-28.)_ Themes are 74. The site pages, their
+      translations and most docs are corrected, and `bin/check-counts` now reads the English pages while
+      `bin/check-site-page-translations` holds each translation to its English numbers. Still old, because these files
+      carry a contact address and the tooling refused a rewrite, so they need editing by hand:
+      `INSTALL.md` (the root one); the `compare/lily-design-system-and-dhcw-design-system` route ("against 583", now
+      674; then `bin/extract-site-pages`); `index.md` of the html, svelte, vue and web-components theme pickers and of
+      nunjucks-gantt-chart; `lily-design-system-themes/CITATION.cff`, with the matching line in
+      `bin/sync-special-files` and the package's `INSTALL.md`.
 - [ ] **P103-T11 Translations of the Figma page lag the English.** _(Added 2026-12-28.)_ All 63 translations of
       `lily-figma` lack the English sentences that say neither import path has been tested, and what was checked
       (Terrazzo and Style Dictionary load the token files). Translate them.

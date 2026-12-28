@@ -152,7 +152,7 @@ Sjálfgefið Lily-litaspjald (notað í dæmaforritunum) er:
 
 ## Tilbúin þemu
 
-Viltu ekki skrifa CSS frá grunni? Lily inniheldur **63 sjálfstæð viðmiðunarþemu** í möppunni [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Hvert er eitt stílblað sem miðar á Lily-klasakrókana — tengdu það og þú ert stíluð(ur):
+Viltu ekki skrifa CSS frá grunni? Lily inniheldur **74 sjálfstæð viðmiðunarþemu** í möppunni [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Hvert er eitt stílblað sem miðar á Lily-klasakrókana — tengdu það og þú ert stíluð(ur):
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Hið kanóníska einrepó sendir að auki tvö [Claude-skill](https://code.claud
 
 Íhlutur birtist en lítur óstílaður út
 
-Það er höfuðleysið að virka eins og til er ætlast — ekkert CSS fylgir íhlutnum. Skrifaðu annaðhvort CSS gegn kebab-case klasa íhlutarins (sýndur á hverri [safnsíðu](https://lilydesignsystem.com/components/)) eða tengdu eitt af [63 tilbúnu þemunum](#themes).
+Það er höfuðleysið að virka eins og til er ætlast — ekkert CSS fylgir íhlutnum. Skrifaðu annaðhvort CSS gegn kebab-case klasa íhlutarins (sýndur á hverri [safnsíðu](https://lilydesignsystem.com/components/)) eða tengdu eitt af [74 tilbúnu þemunum](#themes).
 
 CSS-ið mitt virðist ekki gilda yfir þema
 
@@ -240,7 +240,7 @@ CSS-ið mitt virðist ekki gilda yfir þema
 
 pnpm install mistekst með jafningja- eða útgáfuvillu
 
-Notaðu núverandi pnpm (v10+) og Node 22+. Hvert undirverkefni festir rammaútgáfur sínar í eigin `package.json`; ef alþjóðlegt verkfærasett þitt er eldra, `pnpm env use --global lts` er fljótlegasta lausnin.
+Notaðu núverandi pnpm (v10+) og Node 26+. Hvert undirverkefni festir rammaútgáfur sínar í eigin `package.json`; ef alþjóðlegt verkfærasett þitt er eldra, `pnpm env use --global lts` er fljótlegasta lausnin.
 
 Skjálesari tilkynnir rangt heiti fyrir stýringu
 
@@ -278,7 +278,7 @@ Opnaðu vandamál og sameiningarbeiðnir á [github.com/LilyDesignSystem/lily-de
 
 Af hverju höfuðlaust frekar en stílað?
 
-Forstíluð íhlutasöfn eru þægileg — þar til þau passa ekki við vörumerkið þitt. Höfuðlausir íhlutir kosta örlítið meiri vinnu í upphafi en veita þér fulla stjórn á sjónrænni hönnun. Dæmaforritin og 63 þemun sýna leiðir til að stíla þá; þú getur tekið þær eða skipt þeim alveg út. Lengri rökin eru á [Af hverju Lily](https://lilydesignsystem.com/is-001/why/).
+Forstíluð íhlutasöfn eru þægileg — þar til þau passa ekki við vörumerkið þitt. Höfuðlausir íhlutir kosta örlítið meiri vinnu í upphafi en veita þér fulla stjórn á sjónrænni hönnun. Dæmaforritin og 74 þemun sýna leiðir til að stíla þá; þú getur tekið þær eða skipt þeim alveg út. Lengri rökin eru á [Af hverju Lily](https://lilydesignsystem.com/is-001/why/).
 
 Af hverju svona margir íhlutir?
 

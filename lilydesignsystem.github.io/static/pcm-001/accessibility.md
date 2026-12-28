@@ -11,9 +11,9 @@ Di word *targets* na on purpose. Dis page talk exactly wetin dem verify, with we
 ## Verified, continuously
 
 - Every component canonical semantic element, ARIA attributes, and class hooks — dem assert am with per-framework unit suites (15,000+ cases across seven frameworks).
-- Every one of di 608 component demo pages for di SvelteKit example app dey axe-clean (WCAG 2.0/2.1 A+AA and 2.2 AA rule sets) — di full-catalog sweep, first baselined 2026-08-27 and run again 2026-10-06 — plus per-app baselines for home, catalog, and composed routes for all seven example apps.
+- Every one of di 674 component demo pages for di SvelteKit example app dey axe-clean (WCAG 2.0/2.1 A+AA and 2.2 AA rule sets) — di full-catalog sweep, first baselined 2026-08-27 and run again 2026-12-28 — plus per-app baselines for home, catalog, and composed routes for all seven example apps.
 - Keyboard contracts for every interactive component, wey dem document for each component canonical metadata and wey di suites dey test; di helper packages still dey run real-browser Playwright specs too.
-- WCAG 2.2 target-size floors and overflow guards for all 63 themes; skip-link, landmarks, and no horizontal overflow for four viewports per app; `lang`/`dir` application and di RTL flip.
+- WCAG 2.2 target-size floors and overflow guards for all 74 themes; skip-link, landmarks, and no horizontal overflow for four viewports per app; `lang`/`dir` application and di RTL flip.
 
 ## Nothing verify am
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nid oes llyfrgell na ategyn Lily Figma a gynhelir. Mae tocynnau dylunio'r 63 thema gyfeirio wedi'u cyhoeddi mewn fformat DTCG a gellir eu mewnforio i Figma heddiw gydag ategyn cymunedol sy'n bodoli eisoes.
+Description: Nid oes llyfrgell na ategyn Lily Figma a gynhelir. Mae tocynnau dylunio'r 74 thema gyfeirio wedi'u cyhoeddi mewn fformat DTCG a gellir eu mewnforio i Figma heddiw gydag ategyn cymunedol sy'n bodoli eisoes.
 
 # Dim llyfrgell Figma a gynhelir — dyma'r hyn sy'n bodoli yn ei le
 
@@ -14,7 +14,7 @@ Nid oes llyfrgell gydrannau Lily swyddogol yn Figma, ac nid oes ategyn Figma a g
 
 ## Yr hyn sy'n bodoli heddiw
 
-Mae gan bob un o'r 63 thema gyfeirio ei gyntefigion tocynnau dylunio — lliw, radiws, maint, border — wedi'u cyhoeddi yn [fformat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) yn [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Y fformat hwnnw yw'r union beth y mae offer tocynnau modern yn ei ddarllen. Gallwch dynnu palet thema Lily i Figma eich hun, nawr, heb unrhyw ategyn gan y prosiect hwn:
+Mae gan bob un o'r 74 thema gyfeirio ei gyntefigion tocynnau dylunio — lliw, radiws, maint, border — wedi'u cyhoeddi yn [fformat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) yn [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Y fformat hwnnw yw'r union beth y mae offer tocynnau modern yn ei ddarllen. Gallwch dynnu palet thema Lily i Figma eich hun, nawr, heb unrhyw ategyn gan y prosiect hwn:
 
 1. Gosodwch yr ategyn cymunedol [Tokens Studio for Figma](https://tokens.studio/) (neu fewnforio Variables Figma ei hun, lle mae eich cynllun yn cefnogi mewnforio DTCG).
 2. Mewnforiwch `themes/tokens/{theme-slug}.json` ar gyfer pa bynnag thema a fynnwch — er enghraifft `united-kingdom-national-health-service-england-for-patients.json`.

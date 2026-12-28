@@ -152,7 +152,7 @@ Awgrymiadau yw'r rhain, nid gofynion. Amnewidiwch nhw gyda phalet eich brand eic
 
 ## Themâu parod
 
-Ddim eisiau ysgrifennu CSS o'r dechrau? Mae Lily yn cludo **63 thema gyfeirio annibynnol** yn y cyfeiriadur [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Mae pob un yn un daflen arddull sy'n targedu bachau dosbarth Lily — cysylltwch â hi ac rydych wedi'ch arddullio:
+Ddim eisiau ysgrifennu CSS o'r dechrau? Mae Lily yn cludo **74 thema gyfeirio annibynnol** yn y cyfeiriadur [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Mae pob un yn un daflen arddull sy'n targedu bachau dosbarth Lily — cysylltwch â hi ac rydych wedi'ch arddullio:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Mae'r monorepo canonaidd hefyd yn cludo dau [Sgil Claude](https://code.claude.co
 
 Mae cydran yn rendro ond yn edrych heb ei harddullio
 
-Dyna headless yn gweithio fel y bwriadwyd — nid oes CSS yn dod gyda'r gydran. Naill ai ysgrifennwch CSS yn erbyn dosbarth kebab-case y gydran (a ddangosir ar bob [tudalen catalog](https://lilydesignsystem.com/components/)) neu cysylltwch ag un o'r [63 thema barod](#themes).
+Dyna headless yn gweithio fel y bwriadwyd — nid oes CSS yn dod gyda'r gydran. Naill ai ysgrifennwch CSS yn erbyn dosbarth kebab-case y gydran (a ddangosir ar bob [tudalen catalog](https://lilydesignsystem.com/components/)) neu cysylltwch ag un o'r [74 thema barod](#themes).
 
 Nid yw fy CSS i'n ymddangos yn berthnasol dros thema
 
@@ -240,7 +240,7 @@ Dylai fod — mae dewiswyr themâu wedi'u lapio mewn `:where(...)`, sydd â phen
 
 Mae pnpm install yn methu gyda gwall cymar neu fersiwn
 
-Defnyddiwch pnpm cyfredol (v10+) a Node 22+. Mae pob is-brosiect yn pinio ei fersiynau fframwaith yn `package.json`; os yw eich cadwyn offer fyd-eang yn hŷn, `pnpm env use --global lts` yw'r ateb cyflymaf.
+Defnyddiwch pnpm cyfredol (v10+) a Node 26+. Mae pob is-brosiect yn pinio ei fersiynau fframwaith yn `package.json`; os yw eich cadwyn offer fyd-eang yn hŷn, `pnpm env use --global lts` yw'r ateb cyflymaf.
 
 Mae darllenydd sgrin yn cyhoeddi'r enw anghywir ar gyfer rheolydd
 
@@ -278,7 +278,7 @@ Agorwch issues a PRs yn [github.com/LilyDesignSystem/lily-design-system](https:/
 
 Pam headless yn lle wedi'i arddullio?
 
-Mae cydrannau wedi'u harddullio ymlaen llaw yn gyfleus — nes nad ydyn nhw'n cyfateb i'ch brand. Mae cydrannau headless ychydig yn fwy o waith ymlaen llaw ond yn rhoi rheolaeth lwyr i chi dros y dyluniad gweledol. Mae'r apiau enghreifftiol a'r 63 thema yn dangos ffyrdd o'u harddullio; gallwch gymryd y rheini neu eu hamnewid yn llwyr. Mae'r ddadl hirach ar [Pam Lily](https://lilydesignsystem.com/cy-ar/why/).
+Mae cydrannau wedi'u harddullio ymlaen llaw yn gyfleus — nes nad ydyn nhw'n cyfateb i'ch brand. Mae cydrannau headless ychydig yn fwy o waith ymlaen llaw ond yn rhoi rheolaeth lwyr i chi dros y dyluniad gweledol. Mae'r apiau enghreifftiol a'r 74 thema yn dangos ffyrdd o'u harddullio; gallwch gymryd y rheini neu eu hamnewid yn llwyr. Mae'r ddadl hirach ar [Pam Lily](https://lilydesignsystem.com/cy-ar/why/).
 
 Pam cymaint o gydrannau?
 

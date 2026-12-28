@@ -11,9 +11,9 @@ Sõna *taotleb* on valitud tahtlikult. See leht ütleb täpselt, mida kontrollit
 ## Pidevalt kontrollitud
 
 - Iga komponendi kanooniline semantiline element, ARIA atribuudid ja klassihaagid – kinnitatud raamistikupõhiste ühikutestide komplektidega (üle 15 000 juhtumi seitsmes raamistikus).
-- Kõik 608 komponendi demolehte SvelteKit'i näiterakenduses on axe-puhtad (WCAG 2.0/2.1 A+AA ja 2.2 AA reeglistikud) – kogu kataloogi läbivaatus, esmakordselt baasjoonena mõõdetud 2026-08-27 ja uuesti käivitatud 2026-10-06 – pluss rakenduse põhised baasjooned avalehe, kataloogi ja komponeeritud marsruutide jaoks kõigis seitsmes näiterakenduses.
+- Kõik 674 komponendi demolehte SvelteKit'i näiterakenduses on axe-puhtad (WCAG 2.0/2.1 A+AA ja 2.2 AA reeglistikud) – kogu kataloogi läbivaatus, esmakordselt baasjoonena mõõdetud 2026-08-27 ja uuesti käivitatud 2026-12-28 – pluss rakenduse põhised baasjooned avalehe, kataloogi ja komponeeritud marsruutide jaoks kõigis seitsmes näiterakenduses.
 - Klaviatuurilepingud interaktiivse komponendi kohta, dokumenteeritud iga komponendi kanoonilises metaandmestikus ja testikomplektidega läbi proovitud; abipaketid käivitavad lisaks päris-brauseri Playwrighti spetsifikatsioone.
-- WCAG 2.2 sihtmärgi suuruse alampiirid ja ülevoolukaitsed kõigis 63 teemas; vahelejätmislink, maamärgid ja horisontaalse ülevooluta neljas vaateaknas rakenduse kohta; `lang`/`dir` rakendamine, sealhulgas RTL-i ümberpööramine.
+- WCAG 2.2 sihtmärgi suuruse alampiirid ja ülevoolukaitsed kõigis 74 teemas; vahelejätmislink, maamärgid ja horisontaalse ülevooluta neljas vaateaknas rakenduse kohta; `lang`/`dir` rakendamine, sealhulgas RTL-i ümberpööramine.
 
 ## Mitte millegagi kontrollitud
 

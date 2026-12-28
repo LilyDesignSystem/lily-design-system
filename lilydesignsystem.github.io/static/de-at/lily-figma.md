@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Es gibt keine gepflegte Lily-Figma-Bibliothek und kein gepflegtes Plugin. Die Design-Tokens der 63 Referenz-Themes sind im DTCG-Format veröffentlicht und lassen sich heute mit einem bestehenden Community-Plugin in Figma importieren.
+Description: Es gibt keine gepflegte Lily-Figma-Bibliothek und kein gepflegtes Plugin. Die Design-Tokens der 74 Referenz-Themes sind im DTCG-Format veröffentlicht und lassen sich heute mit einem bestehenden Community-Plugin in Figma importieren.
 
 # Keine gepflegte Figma-Bibliothek — das gibt es stattdessen
 
@@ -14,7 +14,7 @@ Es gibt keine offizielle Lily-Komponentenbibliothek in Figma und kein gepflegtes
 
 ## Was es heute gibt
 
-Jedes der 63 Referenz-Themes hat seine Design-Token-Primitive — Farbe, Radius, Größe, Rahmen — veröffentlicht im [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) unter [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dieses Format ist genau das, was moderne Token-Werkzeuge lesen. Du kannst die Palette eines Lily-Themes selbst, sofort und ohne Plugin aus diesem Projekt in Figma holen:
+Jedes der 74 Referenz-Themes hat seine Design-Token-Primitive — Farbe, Radius, Größe, Rahmen — veröffentlicht im [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) unter [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dieses Format ist genau das, was moderne Token-Werkzeuge lesen. Du kannst die Palette eines Lily-Themes selbst, sofort und ohne Plugin aus diesem Projekt in Figma holen:
 
 1. Installiere das Community-Plugin [Tokens Studio for Figma](https://tokens.studio/) (oder Figmas eigenen Variables-Import, wo dein Tarif den DTCG-Import unterstützt).
 2. Importiere `themes/tokens/{theme-slug}.json` für das gewünschte Theme — zum Beispiel `united-kingdom-national-health-service-england-for-patients.json`.

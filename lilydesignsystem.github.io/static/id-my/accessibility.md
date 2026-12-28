@@ -11,9 +11,9 @@ Kata *menargetkan* dipilih dengan sengaja. Halaman ini menyatakan dengan tepat a
 ## Diverifikasi secara berkelanjutan
 
 - Elemen semantik kanonis, atribut ARIA, dan kelas pengait setiap komponen — ditegaskan oleh rangkaian pengujian unit per framework (lebih dari 15.000 kasus di tujuh framework).
-- Setiap dari 608 halaman demo komponen di aplikasi contoh SvelteKit bebas galat axe (rangkaian aturan WCAG 2.0/2.1 A+AA dan 2.2 AA) — penyisiran seluruh katalog, pertama kali dijadikan garis dasar pada 2026-08-27 dan dijalankan ulang pada 2026-10-06 — ditambah garis dasar per aplikasi pada rute beranda, katalog, dan rute gabungan di ketujuh aplikasi contoh.
+- Setiap dari 674 halaman demo komponen di aplikasi contoh SvelteKit bebas galat axe (rangkaian aturan WCAG 2.0/2.1 A+AA dan 2.2 AA) — penyisiran seluruh katalog, pertama kali dijadikan garis dasar pada 2026-08-27 dan dijalankan ulang pada 2026-12-28 — ditambah garis dasar per aplikasi pada rute beranda, katalog, dan rute gabungan di ketujuh aplikasi contoh.
 - Kontrak papan ketik untuk setiap komponen interaktif, didokumentasikan dalam metadata kanonis komponen dan diuji oleh rangkaian pengujian; paket asisten juga menjalankan spesifikasi Playwright di peramban sungguhan.
-- Batas bawah ukuran target dan pengaman luapan WCAG 2.2 di seluruh 63 tema; tautan lompat, landmark, dan tidak ada luapan horizontal pada empat ukuran jendela per aplikasi; penerapan `lang`/`dir` termasuk pembalikan untuk tulisan kanan-ke-kiri.
+- Batas bawah ukuran target dan pengaman luapan WCAG 2.2 di seluruh 74 tema; tautan lompat, landmark, dan tidak ada luapan horizontal pada empat ukuran jendela per aplikasi; penerapan `lang`/`dir` termasuk pembalikan untuk tulisan kanan-ke-kiri.
 
 ## Tidak diverifikasi oleh apa pun
 

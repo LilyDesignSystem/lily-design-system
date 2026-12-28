@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ບໍ່ມີໄລບຣາຣີ ຫຼືປລັກອິນ Lily Figma ທີ່ຖືກບຳລຸງຮັກສາ. ໂທເຄັນການອອກແບບຂອງ 63 ຮູບແບບສີສັນອ້າງອີງຖືກເຜີຍແຜ່ໃນຮູບແບບ DTCG ແລະນຳເຂົ້າ Figma ໄດ້ມື້ນີ້ດ້ວຍປລັກອິນຊຸມຊົນທີ່ມີຢູ່.
+Description: ບໍ່ມີໄລບຣາຣີ ຫຼືປລັກອິນ Lily Figma ທີ່ຖືກບຳລຸງຮັກສາ. ໂທເຄັນການອອກແບບຂອງ 74 ຮູບແບບສີສັນອ້າງອີງຖືກເຜີຍແຜ່ໃນຮູບແບບ DTCG ແລະນຳເຂົ້າ Figma ໄດ້ມື້ນີ້ດ້ວຍປລັກອິນຊຸມຊົນທີ່ມີຢູ່.
 
 # ບໍ່ມີໄລບຣາຣີ Figma ທີ່ຖືກບຳລຸງຮັກສາ — ນີ້ແມ່ນສິ່ງທີ່ມີແທນ
 
@@ -14,7 +14,7 @@ Description: ບໍ່ມີໄລບຣາຣີ ຫຼືປລັກອິນ
 
 ## ສິ່ງທີ່ມີມື້ນີ້
 
-ແຕ່ລະຮູບແບບສີສັນອ້າງອີງທັງ 63 ມີ primitive ໂທເຄັນການອອກແບບຂອງຕົນເອງ — ສີ, ລັດສະໝີ, ຂະໜາດ, ຂອບ — ເຜີຍແຜ່ໃນ [ຮູບແບບ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ທີ່ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ຮູບແບບນັ້ນແມ່ນສິ່ງທີ່ເຄື່ອງມືໂທເຄັນທັນສະໄໝອ່ານ. ທ່ານສາມາດດຶງຊຸດສີຂອງຮູບແບບສີສັນ Lily ເຂົ້າ Figma ເອງ, ດຽວນີ້, ໂດຍບໍ່ມີປລັກອິນຈາກໂຄງການນີ້:
+ແຕ່ລະຮູບແບບສີສັນອ້າງອີງທັງ 74 ມີ primitive ໂທເຄັນການອອກແບບຂອງຕົນເອງ — ສີ, ລັດສະໝີ, ຂະໜາດ, ຂອບ — ເຜີຍແຜ່ໃນ [ຮູບແບບ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ທີ່ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ຮູບແບບນັ້ນແມ່ນສິ່ງທີ່ເຄື່ອງມືໂທເຄັນທັນສະໄໝອ່ານ. ທ່ານສາມາດດຶງຊຸດສີຂອງຮູບແບບສີສັນ Lily ເຂົ້າ Figma ເອງ, ດຽວນີ້, ໂດຍບໍ່ມີປລັກອິນຈາກໂຄງການນີ້:
 
 1. ຕິດຕັ້ງ [Tokens Studio for Figma](https://tokens.studio/) ປລັກອິນຊຸມຊົນ (ຫຼືການນຳເຂົ້າ Variables ຂອງ Figma ເອງ, ບ່ອນທີ່ແຜນຂອງທ່ານຮອງຮັບການນຳເຂົ້າ DTCG).
 2. ນຳເຂົ້າ `themes/tokens/{theme-slug}.json` ສຳລັບຮູບແບບສີສັນໃດທີ່ທ່ານຕ້ອງການ — ຕົວຢ່າງ `united-kingdom-national-health-service-england-for-patients.json`.

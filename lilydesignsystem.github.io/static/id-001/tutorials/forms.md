@@ -37,7 +37,7 @@ Formulir dua isian yang, bila dikirim dengan kesalahan, mengatakan apa yang sala
 
 ## Langkah 2 — Periksa saat dikirim, bukan saat orang mengetik
 
-Memberi tahu seseorang bahwa surelnya salah setelah satu huruf hanyalah gangguan. Periksa saat dikirim. Ke-63 tema sudah menandai isian tidak valid hanya setelah diubah dan ditinggalkan (`:user-invalid`), atau saat Anda menetapkan `aria-invalid="true"`, sehingga tidak ada yang memerah saat halaman dimuat.
+Memberi tahu seseorang bahwa surelnya salah setelah satu huruf hanyalah gangguan. Periksa saat dikirim. Ke-74 tema sudah menandai isian tidak valid hanya setelah diubah dan ditinggalkan (`:user-invalid`), atau saat Anda menetapkan `aria-invalid="true"`, sehingga tidak ada yang memerah saat halaman dimuat.
 
 Jangan pernah menonaktifkan tombol kirim sampai formulir valid: tombol nonaktif tidak bisa menjelaskan alasannya.
 

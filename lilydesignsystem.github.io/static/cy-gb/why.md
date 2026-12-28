@@ -19,7 +19,7 @@ Gan fod pob cydran yn cario bachyn dosbarth sefydlog a strwythur pur, mae eich a
 - **Hygyrch yn ddiofyn.** WCAG 2.2 AAA yw'r nod ar gyfer pob cydran. Mae'r patrymau'n dilyn Arferion Awduro WAI-ARIA; gellir gweithredu pob cydran ryngweithiol â'r bysellfwrdd gyda chontract wedi'i ddogfennu; mae'r apiau enghreifftiol yn cadw llinell sylfaen axe-core lân.
 - **Rhyngwladoladwy drwy ddylunio.** Mae pob llinyn sy'n wynebu'r defnyddiwr — pob label, gwall, a hysbysiad — yn brop gydag enwau sefydlog ar draws fframweithiau, felly mae cyfieithu'n llifo'n naturiol. Mae testun de-i-chwith a deugyfeiriadol yn etifeddu o'ch `dir`. Mae cydrannau sy'n ymwybodol o'r locale yn cymryd y locale fel prop, bob amser yn benodol.
 - **Un catalog, wyth fframwaith.** Yr un 674 cydran (639 fel Web Components brodorol) gyda'r un bachau dosbarth a chonfensiynau propiau yn HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, a Web Components. Mae eich CSS a gwybodaeth eich tîm yn trosglwyddo ar draws pentyrrau.
-- **Yn niwtral o ran strategaeth CSS.** Un dosbarth kebab-case sefydlog i bob gwraidd cydran. CSS semantig, cyfleustodau Tailwind, CSS-in-JS, neu un o'r 63 thema barod — mae Lily yn croesawu pob un ac yn cadw'n gymwynasgar o'r ffordd.
+- **Yn niwtral o ran strategaeth CSS.** Un dosbarth kebab-case sefydlog i bob gwraidd cydran. CSS semantig, cyfleustodau Tailwind, CSS-in-JS, neu un o'r 74 thema barod — mae Lily yn croesawu pob un ac yn cadw'n gymwynasgar o'r ffordd.
 - **Am ddim, am byth, ar eich telerau chi.** Cod agored o dan eich dewis o BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, neu GPL-3.0. Dim haen pro, dim trwyddedau fesul sedd, dim telemetreg.
 
 ## Dyfnder lle mae'n bwysig
@@ -27,13 +27,13 @@ Gan fod pob cydran yn cario bachyn dosbarth sefydlog a strwythur pur, mae eich a
 Y tu hwnt i'r botymau a'r deialogau arferol, mae'r catalog yn ymestyn yn bellach na'r rhan fwyaf:
 
 - **Patrymau'r sector cyhoeddus** a ymchwiliwyd o systemau dylunio NHS UK, GOV.UK, USWDS, ac ONS — crynodebau gwallau, galwadau rhybudd, rhestrau crynodeb, baneri cyfnod, dolenni neidio.
-- **140 o gydrannau dynodwyr personol cenedlaethol** sy'n cwmpasu dynodwyr gofal iechyd, cardiau adnabod cenedlaethol, treth, a phasbort mewn mwy na 50 o wledydd, pob un yn dogfennu ei fformat a'i algorithm dilysu.
+- **188 o gydrannau dynodwyr personol cenedlaethol** sy'n cwmpasu dynodwyr gofal iechyd, cardiau adnabod cenedlaethol, treth, a phasbort mewn mwy na 50 o wledydd, pob un yn dogfennu ei fformat a'i algorithm dilysu.
 - **Elfennau sylfaenol golygyddol a sgrolio-straeon** wedi'u haddasu o Reuters Graphics — cynlluniau erthyglau, sgrolwyr, llinellau amser, mapiau teils.
 - **Cynorthwywyr dewis** — pecynnau bach sy'n berchen ar un rhyngweithiad o'r dechrau i'r diwedd: newid thema (gyda llwytho dalen arddull ar amser rhedeg), iaith, maint testun, symudiad llai, chwilio, dolenni tudalennau, rhannu, a mewnbynnu dyddiad ac amser. Mae pob un yn fotwm eicon headless sy'n agor ffenestr naid — nid `<select>` brodorol — gyda dyfalbarhad a diogelwch SSR wedi'u hymgorffori.
 
 ## Themâu ar gyfer y sector cyhoeddus, yn syth o'r bocs
 
-Mae Lily yn cludo 63 thema gyfeirio annibynnol sy'n targedu ei bachau dosbarth yn uniongyrchol: GIG Lloegr, GIG yr Alban, a GIG Cymru (pob un mewn amrywiadau ar gyfer cleifion ac ar gyfer ymarferwyr), GOV.UK, USWDS, palet wedi'u hysbrydoli gan Adobe Spectrum a Mozilla Protocol, a set o themâu golau a thywyll pwrpas cyffredinol. Cysylltwch un ddalen arddull ac mae golwg gradd-llywodraeth ymlaen; mae'r cynorthwyydd `theme-picker` yn eu cyfnewid ar amser rhedeg.
+Mae Lily yn cludo 74 thema gyfeirio annibynnol sy'n targedu ei bachau dosbarth yn uniongyrchol: GIG Lloegr, GIG yr Alban, a GIG Cymru (pob un mewn amrywiadau ar gyfer cleifion ac ar gyfer ymarferwyr), GOV.UK, USWDS, palet wedi'u hysbrydoli gan Adobe Spectrum a Mozilla Protocol, a set o themâu golau a thywyll pwrpas cyffredinol. Cysylltwch un ddalen arddull ac mae golwg gradd-llywodraeth ymlaen; mae'r cynorthwyydd `theme-picker` yn eu cyfnewid ar amser rhedeg.
 
 ## Sut mae Lily yn cymharu
 

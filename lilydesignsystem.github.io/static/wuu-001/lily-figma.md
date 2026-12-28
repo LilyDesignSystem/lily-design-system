@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: 目前呒没维护中个 Lily Figma 组件库或插件。63 套参考主题个设计令牌以 DTCG 格式发布，现在就可以通过现有个社区插件导入 Figma。
+Description: 目前呒没维护中个 Lily Figma 组件库或插件。74 套参考主题个设计令牌以 DTCG 格式发布，现在就可以通过现有个社区插件导入 Figma。
 
 # 呒没维护中个 Figma 组件库——现有个替代方案如下
 
@@ -14,7 +14,7 @@ Figma 中呒没官方个 Lily 组件库，也呒没维护中个 Figma 插件。�
 
 ## 现在有啥
 
-63 套参考主题中个每一套，侪把伊个设计令牌基础项——颜色、圆角、尺寸、边框——以 [DTCG 2025.10 格式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 发布在 [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。这种格式正是现代令牌工具所读取个格式。侬现在就可以自己把某个 Lily 主题个调色板导入 Figma，无需本项目提供任何插件：
+74 套参考主题中个每一套，侪把伊个设计令牌基础项——颜色、圆角、尺寸、边框——以 [DTCG 2025.10 格式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 发布在 [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。这种格式正是现代令牌工具所读取个格式。侬现在就可以自己把某个 Lily 主题个调色板导入 Figma，无需本项目提供任何插件：
 
 1. 安装社区插件 [Tokens Studio for Figma](https://tokens.studio/) （或者在侬个套餐支持 DTCG 导入时，使用 Figma 自带个变量导入）。
 2. 为侬想要个主题导入 `themes/tokens/{theme-slug}.json`——例如 `united-kingdom-national-health-service-england-for-patients.json`。

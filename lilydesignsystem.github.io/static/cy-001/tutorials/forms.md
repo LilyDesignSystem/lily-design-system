@@ -37,7 +37,7 @@ Ffurflen dau faes sydd, o'i chyflwyno gyda chamgymeriadau, yn dweud beth sydd o'
 
 ## Cam 2 — Gwirio wrth gyflwyno, nid tra bo rhywun yn teipio
 
-Sŵn yw dweud wrth rywun fod eu cyfeiriad e-bost yn anghywir ar ôl un llythyren. Gwiriwch pan fyddan nhw'n cyflwyno. Mae'r 63 thema eisoes yn dangos maes yn annilys dim ond ar ôl iddo gael ei olygu a'i adael (`:user-invalid`), neu pan fyddwch chi'n gosod `aria-invalid="true"`, felly does dim byd yn troi'n goch wrth lwytho'r dudalen.
+Sŵn yw dweud wrth rywun fod eu cyfeiriad e-bost yn anghywir ar ôl un llythyren. Gwiriwch pan fyddan nhw'n cyflwyno. Mae'r 74 thema eisoes yn dangos maes yn annilys dim ond ar ôl iddo gael ei olygu a'i adael (`:user-invalid`), neu pan fyddwch chi'n gosod `aria-invalid="true"`, felly does dim byd yn troi'n goch wrth lwytho'r dudalen.
 
 Peidiwch byth ag analluogi'r botwm cyflwyno nes bod y ffurflen yn ddilys: ni all botwm wedi'i analluogi ddweud pam.
 

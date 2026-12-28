@@ -152,7 +152,7 @@ pnpm run dev
 
 ## 現成主題
 
-唔想由零開始寫 CSS?Lily 附帶 **63 個獨立參考主題** 喺 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目錄入面。每個都係針對 Lily 類別掛鉤嘅一份樣式表 — 連結佢就有樣式:
+唔想由零開始寫 CSS?Lily 附帶 **74 個獨立參考主題** 喺 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目錄入面。每個都係針對 Lily 類別掛鉤嘅一份樣式表 — 連結佢就有樣式:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Svelte 目錄係標準參考;React、Vue、Angular、HTML、Nunjucks、Web Compo
 
 元件有渲染但睇落冇樣式
 
-呢個就係無頭按預期運作 — 元件唔會附帶 CSS。你可以針對元件嘅 kebab-case 類別寫 CSS(每個 [目錄頁面](https://lilydesignsystem.com/components/)都有顯示),或者連結其中一個 [63 個現成主題](#themes).
+呢個就係無頭按預期運作 — 元件唔會附帶 CSS。你可以針對元件嘅 kebab-case 類別寫 CSS(每個 [目錄頁面](https://lilydesignsystem.com/components/)都有顯示),或者連結其中一個 [74 個現成主題](#themes).
 
 我嘅 CSS 好似冇套用喺主題之上
 
@@ -240,7 +240,7 @@ Svelte 目錄係標準參考;React、Vue、Angular、HTML、Nunjucks、Web Compo
 
 pnpm install 因 peer 或版本錯誤而失敗
 
-用現時嘅 pnpm(v10+)同 Node 22+。每個子項目喺佢自己嘅 `package.json`入面釘住框架版本;如果你嘅全域工具鏈較舊, `pnpm env use --global lts` 係最快嘅解決方法。
+用現時嘅 pnpm(v10+)同 Node 26+。每個子項目喺佢自己嘅 `package.json`入面釘住框架版本;如果你嘅全域工具鏈較舊, `pnpm env use --global lts` 係最快嘅解決方法。
 
 螢幕閱讀器讀出控制項嘅名稱錯誤
 
@@ -278,7 +278,7 @@ Lily 仲年輕,歡迎協作。而家最有用嘅貢獻係:
 
 點解要無頭而唔係有樣式?
 
-預先加咗樣式嘅元件好方便 — 直到佢哋同你嘅品牌唔配。無頭元件一開始要多做少少,但畀你完全控制視覺設計。範例應用程式同 63 個主題展示咗加樣式嘅方法;你可以採用或者完全取代。更詳細嘅論點喺 [點解揀 Lily](https://lilydesignsystem.com/yue-001/why/).
+預先加咗樣式嘅元件好方便 — 直到佢哋同你嘅品牌唔配。無頭元件一開始要多做少少,但畀你完全控制視覺設計。範例應用程式同 74 個主題展示咗加樣式嘅方法;你可以採用或者完全取代。更詳細嘅論點喺 [點解揀 Lily](https://lilydesignsystem.com/yue-001/why/).
 
 點解有咁多元件?
 

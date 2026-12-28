@@ -152,7 +152,7 @@ Lily의 기본 색상 팔레트(예제 앱에서 사용)는 다음과 같습니�
 
 ## 기성 테마
 
-CSS를 처음부터 쓰고 싶지 않으신가요? Lily에는 **63가지 독립 참조 테마**가 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 디렉터리에 포함되어 있습니다. 각각은 Lily 클래스 훅을 겨냥한 스타일시트 하나이며, 연결하기만 하면 스타일이 적용됩니다.
+CSS를 처음부터 쓰고 싶지 않으신가요? Lily에는 **74가지 독립 참조 테마**가 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 디렉터리에 포함되어 있습니다. 각각은 Lily 클래스 훅을 겨냥한 스타일시트 하나이며, 연결하기만 하면 스타일이 적용됩니다.
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Svelte 카탈로그가 기준입니다. React, Vue, Angular, HTML, Nunjucks, Web
 
 컴포넌트는 렌더링되는데 스타일이 없어 보입니다
 
-헤드리스가 의도대로 동작하는 것입니다. 컴포넌트에는 CSS가 포함되지 않습니다. 컴포넌트의 케밥 케이스 클래스([카탈로그의 모든 페이지](https://lilydesignsystem.com/components/)에 표시됩니다)에 맞춰 CSS를 작성하거나 [63가지 기성 테마](#themes) 중 하나를 연결하세요.
+헤드리스가 의도대로 동작하는 것입니다. 컴포넌트에는 CSS가 포함되지 않습니다. 컴포넌트의 케밥 케이스 클래스([카탈로그의 모든 페이지](https://lilydesignsystem.com/components/)에 표시됩니다)에 맞춰 CSS를 작성하거나 [74가지 기성 테마](#themes) 중 하나를 연결하세요.
 
 테마 위에서 내 CSS가 적용되지 않는 것 같습니다
 
@@ -240,7 +240,7 @@ Svelte 카탈로그가 기준입니다. React, Vue, Angular, HTML, Nunjucks, Web
 
 pnpm install이 피어 또는 버전 오류로 실패합니다
 
-최신 pnpm(v10 이상)과 Node 22 이상을 사용하세요. 각 하위 프로젝트는 자체 `package.json`에 프레임워크 버전을 고정합니다. 전역 도구 체인이 오래되었다면 `pnpm env use --global lts`가 가장 빠른 해결책입니다.
+최신 pnpm(v10 이상)과 Node 26 이상을 사용하세요. 각 하위 프로젝트는 자체 `package.json`에 프레임워크 버전을 고정합니다. 전역 도구 체인이 오래되었다면 `pnpm env use --global lts`가 가장 빠른 해결책입니다.
 
 스크린 리더가 컨트롤의 이름을 잘못 읽습니다
 
@@ -278,7 +278,7 @@ Lily는 젊은 프로젝트이며 협업을 환영합니다. 지금 가장 유�
 
 왜 스타일이 적용된 것이 아니라 헤드리스인가요?
 
-미리 스타일이 적용된 컴포넌트는 편리하지만, 브랜드와 맞지 않게 되는 순간까지만입니다. 헤드리스 컴포넌트는 처음에 조금 더 일이 들지만 시각 디자인을 완전히 통제할 수 있게 해 줍니다. 예제 앱과 63가지 테마가 스타일을 입히는 방법을 보여 주며, 그것을 가져다 써도 되고 완전히 바꿔도 됩니다. 더 긴 논의는 [Lily를 선택하는 이유](https://lilydesignsystem.com/ko-001/why/)에 있습니다.
+미리 스타일이 적용된 컴포넌트는 편리하지만, 브랜드와 맞지 않게 되는 순간까지만입니다. 헤드리스 컴포넌트는 처음에 조금 더 일이 들지만 시각 디자인을 완전히 통제할 수 있게 해 줍니다. 예제 앱과 74가지 테마가 스타일을 입히는 방법을 보여 주며, 그것을 가져다 써도 되고 완전히 바꿔도 됩니다. 더 긴 논의는 [Lily를 선택하는 이유](https://lilydesignsystem.com/ko-001/why/)에 있습니다.
 
 왜 컴포넌트가 이렇게 많나요?
 

@@ -19,7 +19,7 @@ Eftersom varje komponent har en stabil klasskrok och ren struktur förblir din f
 - **Tillgängligt som standard.** WCAG 2.2 AAA är målet för varje komponent. Mönstren följer WAI-ARIA Authoring Practices, varje interaktiv komponent går att styra med tangentbord enligt ett dokumenterat kontrakt, och exempelapparna håller en ren axe-core-baslinje.
 - **Internationaliserbart genom konstruktion.** Varje användarvänd sträng – varje etikett, fel och avisering – är en egenskap med stabila namn i alla ramverk, så att översättning flyter naturligt. RTL och dubbelriktad text ärver från ditt `dir`. Språkmedvetna komponenter tar språket som en egenskap, alltid uttryckligen.
 - **En katalog, åtta ramverk.** Samma 674 komponenter (639 som inbyggda Web Components) med samma klasskrokar och egenskapskonventioner i HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks och Web Components. Din CSS och ditt teams kunskap följer med mellan teknikstackar.
-- **Oberoende av CSS-strategi.** En stabil klass i kebab-case per komponentrot. Semantisk CSS, Tailwind-verktygsklasser, CSS-in-JS eller något av de 63 färdiga temana – Lily välkomnar dem alla och håller sig elegant i bakgrunden.
+- **Oberoende av CSS-strategi.** En stabil klass i kebab-case per komponentrot. Semantisk CSS, Tailwind-verktygsklasser, CSS-in-JS eller något av de 74 färdiga temana – Lily välkomnar dem alla och håller sig elegant i bakgrunden.
 - **Gratis, för alltid, på dina villkor.** Öppen källkod under ditt val av BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 eller GPL-3.0. Ingen proversion, inga användarlicenser, ingen telemetri.
 
 ## Djup där det spelar roll
@@ -27,13 +27,13 @@ Eftersom varje komponent har en stabil klasskrok och ren struktur förblir din f
 Utöver de vanliga knapparna och dialogerna når katalogen längre än de flesta:
 
 - **Mönster för offentlig sektor** som har utretts från designsystemen hos NHS UK, GOV.UK, USWDS och ONS – felsammanfattningar, varningsrutor, sammanfattningslistor, fasbanderoller och hoppa-över-länkar.
-- **140 komponenter för nationella personidentifierare** som täcker identifierare för hälso- och sjukvård, nationella id-handlingar, skatt och pass i över 50 länder, var och en med dokumenterat format och valideringsalgoritm.
+- **188 komponenter för nationella personidentifierare** som täcker identifierare för hälso- och sjukvård, nationella id-handlingar, skatt och pass i över 50 länder, var och en med dokumenterat format och valideringsalgoritm.
 - **Byggstenar för redaktionellt innehåll och scrollytelling** anpassade från Reuters Graphics – artikellayouter, scrollare, tidslinjer och kartplattor.
 - **Väljarhjälpare** – små paket som äger en interaktion från början till slut: temabyte (med inläsning av formatmall vid körning), språk, textstorlek, minskad rörelse, sökning, sidlänkar, delning och inmatning av datum och tid. Var och en är en huvudlös ikonknapp som öppnar en popup – inte en inbyggd `<select>` – med beständighet och SSR-säkerhet inbyggt.
 
 ## Teman för offentlig sektor, direkt ur lådan
 
-Lily levereras med 63 fristående referensteman som riktar sig direkt mot dess klasskrokar: NHS England, NHS Scotland och NHS Wales (var och en i patientvända och yrkesvända varianter), GOV.UK, USWDS, paletter inspirerade av Adobe Spectrum och Mozilla Protocol, samt en uppsättning allmänna ljusa och mörka teman. Länka en formatmall så är ett utseende i myndighetsklass på; hjälparen `theme-picker` byter dem vid körning.
+Lily levereras med 74 fristående referensteman som riktar sig direkt mot dess klasskrokar: NHS England, NHS Scotland och NHS Wales (var och en i patientvända och yrkesvända varianter), GOV.UK, USWDS, paletter inspirerade av Adobe Spectrum och Mozilla Protocol, samt en uppsättning allmänna ljusa och mörka teman. Länka en formatmall så är ett utseende i myndighetsklass på; hjälparen `theme-picker` byter dem vid körning.
 
 ## Hur Lily står sig
 

@@ -11,9 +11,9 @@ Beseda *cilja* je izbrana namerno. Ta stran natančno pove, kaj se preverja, s �
 ## Preverjeno sproti
 
 - Kanonični semantični element, atributi ARIA in kavlji razredov vsake komponente — potrjeni s skupki enotnih testov za posamezno ogrodje (več kot 15.000 primerov v sedmih ogrodjih).
-- Vsaka od 608 predstavitvenih strani komponent v vzorčni aplikaciji SvelteKit je čista po axe (nabori pravil WCAG 2.0/2.1 A+AA in 2.2 AA) — pregled celotnega kataloga, prvič določen kot izhodišče 2026-08-27 in ponovno zagnan 2026-10-06 — poleg tega izhodišča po aplikaciji za domačo stran, katalog in sestavljene poti v vseh sedmih vzorčnih aplikacijah.
+- Vsaka od 674 predstavitvenih strani komponent v vzorčni aplikaciji SvelteKit je čista po axe (nabori pravil WCAG 2.0/2.1 A+AA in 2.2 AA) — pregled celotnega kataloga, prvič določen kot izhodišče 2026-08-27 in ponovno zagnan 2026-12-28 — poleg tega izhodišča po aplikaciji za domačo stran, katalog in sestavljene poti v vseh sedmih vzorčnih aplikacijah.
 - Pogodbe s tipkovnico za vsako interaktivno komponento, dokumentirane v kanoničnih metapodatkih vsake komponente in preizkušene s skupki; paketi pomočnikov dodatno poganjajo specifikacije Playwright v pravih brskalnikih.
-- Spodnje meje velikosti tarče po WCAG 2.2 in zaščite pred prelivanjem v vseh 63 temah; povezava za preskok, mejniki in brez vodoravnega prelivanja pri štirih okenskih pogledih na aplikacijo; `lang`/`dir` uporaba, vključno z obratom RTL.
+- Spodnje meje velikosti tarče po WCAG 2.2 in zaščite pred prelivanjem v vseh 74 temah; povezava za preskok, mejniki in brez vodoravnega prelivanja pri štirih okenskih pogledih na aplikacijo; `lang`/`dir` uporaba, vključno z obratom RTL.
 
 ## Ne preverja nič
 

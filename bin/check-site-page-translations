@@ -8,6 +8,8 @@
 //                  like aria-label may differ);
 //   * code       — every <pre> block byte-identical (code samples are not translated);
 //   * metadata   — a title and a description comment;
+//   * numbers    — a translation states no number of 20 or more that the English page does not, whatever script its
+//                  digits are in (a stale theme or component count);
 //   * not-English — most of a page's longer text nodes must differ from the English (a copied file is
 //                  not a translation), except pages that are mostly names (compare);
 //   * coverage   — every language that has any page has all eight, and every language is one the
@@ -63,6 +65,24 @@ function longTexts(html) {
     .filter((t) => t.length >= 25);
 }
 
+// The numbers of 20 or more that a page states, in any script's digits. Smaller ones are spelled out too often to compare.
+// A digit is one of ten in a run that starts at its zero, so its value is its distance from the run's first character.
+function numbers(html) {
+  const text = html
+    .replace(/<pre[\s\S]*?<\/pre>/g, " ")
+    .replace(/<!--|-->|<[^>]*>|&#?\w+;/g, " ")
+    .replace(/[A-Za-z]+\d+[A-Za-z]*/g, " ")
+    .replace(/\p{Nd}/gu, (d) => {
+      let zero = d.codePointAt(0);
+      while (/\p{Nd}/u.test(String.fromCodePoint(zero - 1))) zero--;
+      return String((d.codePointAt(0) - zero) % 10);
+    })
+    // Thousands separators (comma, period, spaces, U+066C) out; a decimal comma or U+066B becomes a period.
+    .replace(/(\d)[,.\s\u{66C}](?=\d{3}(?!\d))/gu, "$1")
+    .replace(/(\d)[,\u{66B}](?=\d)/gu, "$1.");
+  return new Set((text.match(/\d+(?:\.\d+)*/g) || []).filter((n) => parseFloat(n) >= 20));
+}
+
 const langs = new Set();
 for (const slug of SLUGS) {
   for (const f of fs.readdirSync(path.join(pagesDir, slug))) if (f.endsWith(".html") && f !== "en.html") langs.add(f.slice(0, -5));
@@ -103,6 +123,9 @@ for (const lang of [...langs].sort()) {
     const pa = pres(en);
     const pb = pres(tr);
     if (pa.length !== pb.length || pa.some((p, i) => p !== pb[i])) err(`${label}: <pre> code blocks must be byte-identical to en.html`);
+    const enNumbers = numbers(en);
+    const unknown = [...numbers(tr)].filter((n) => !enNumbers.has(n));
+    if (unknown.length) err(`${label}: states ${unknown.join(", ")}, which en.html does not (a stale count?)`);
     if (!MOSTLY_NAMES.has(slug)) {
       const ea = longTexts(en);
       const eb = new Set(ea);

@@ -152,7 +152,7 @@ To so predlogi, ne zahteve. Zamenjajte jih s paleto lastne blagovne znamke in Li
 
 ## Pripravljene teme
 
-Ne želite pisati CSS od začetka? Lily dobavlja **63 samostojnih referenčnih tem** v mapi [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Vsaka je ena slogovna datoteka, ki cilja na kavlje razredov Lily — povežite jo in ste stilizirani:
+Ne želite pisati CSS od začetka? Lily dobavlja **74 samostojnih referenčnih tem** v mapi [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Vsaka je ena slogovna datoteka, ki cilja na kavlje razredov Lily — povežite jo in ste stilizirani:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanonični monorepozitorij dodatno dobavlja dve [Claude Skills](https://code.cla
 
 Komponenta se upodobi, a izgleda nestilizirano
 
-To je brezglavost, ki deluje, kot je predvideno — s komponento ne pride noben CSS. Ali napišite CSS za razred komponente v kebab-case (prikazan na vsaki [strani kataloga](https://lilydesignsystem.com/components/)) ali povežite eno od [63 pripravljenih tem](#themes).
+To je brezglavost, ki deluje, kot je predvideno — s komponento ne pride noben CSS. Ali napišite CSS za razred komponente v kebab-case (prikazan na vsaki [strani kataloga](https://lilydesignsystem.com/components/)) ali povežite eno od [74 pripravljenih tem](#themes).
 
 Moj CSS se zdi, da se ne uveljavi nad temo
 
@@ -240,7 +240,7 @@ Moral bi — izbirniki tem so oviti v `:where(...)`, ki ima ničelno specifično
 
 pnpm install ne uspe z napako peer ali različice
 
-Uporabite aktualen pnpm (v10+) in Node 22+. Vsak podprojekt pripne različice svojega ogrodja v svoji `package.json`; če je vaša globalna veriga orodij starejša, `pnpm env use --global lts` je najhitrejši popravek.
+Uporabite aktualen pnpm (v10+) in Node 26+. Vsak podprojekt pripne različice svojega ogrodja v svoji `package.json`; če je vaša globalna veriga orodij starejša, `pnpm env use --global lts` je najhitrejši popravek.
 
 Bralnik zaslona napove napačno ime kontrolnika
 
@@ -278,7 +278,7 @@ Odpirajte issue in PR na [github.com/LilyDesignSystem/lily-design-system](https:
 
 Zakaj brezglavo namesto stilizirano?
 
-Vnaprej stilizirane komponente so priročne — dokler ne ustrezajo vaši znamki. Brezglave komponente zahtevajo na začetku nekoliko več dela, a vam dajo popoln nadzor nad vizualnim oblikovanjem. Vzorčne aplikacije in 63 tem kažejo načine za stiliziranje; lahko jih prevzamete ali v celoti zamenjate. Daljši argument je na [Zakaj Lily](https://lilydesignsystem.com/sl-001/why/).
+Vnaprej stilizirane komponente so priročne — dokler ne ustrezajo vaši znamki. Brezglave komponente zahtevajo na začetku nekoliko več dela, a vam dajo popoln nadzor nad vizualnim oblikovanjem. Vzorčne aplikacije in 74 tem kažejo načine za stiliziranje; lahko jih prevzamete ali v celoti zamenjate. Daljši argument je na [Zakaj Lily](https://lilydesignsystem.com/sl-001/why/).
 
 Zakaj toliko komponent?
 

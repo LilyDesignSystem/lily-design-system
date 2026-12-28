@@ -11,9 +11,9 @@ Slovo *mieri* je zvolené zámerne. Táto stránka presne hovorí, čo sa overuj
 ## Overované priebežne
 
 - Kanonický sémantický prvok, atribúty ARIA a háčiky tried každého komponentu — potvrdzované sadami jednotkových testov pre každý framework (viac než 15 000 prípadov v siedmich frameworkoch).
-- Každá z 608 ukážkových stránok komponentov v ukážkovej aplikácii SvelteKit je čistá podľa axe (sady pravidiel WCAG 2.0/2.1 A+AA a 2.2 AA) — prechod celým katalógom, prvýkrát zavedený ako základ 2026-08-27 a znovu spustený 2026-10-06 — plus základy pre každú aplikáciu pre domovskú stránku, katalóg a zložené trasy vo všetkých siedmich ukážkových aplikáciách.
+- Každá z 674 ukážkových stránok komponentov v ukážkovej aplikácii SvelteKit je čistá podľa axe (sady pravidiel WCAG 2.0/2.1 A+AA a 2.2 AA) — prechod celým katalógom, prvýkrát zavedený ako základ 2026-08-27 a znovu spustený 2026-12-28 — plus základy pre každú aplikáciu pre domovskú stránku, katalóg a zložené trasy vo všetkých siedmich ukážkových aplikáciách.
 - Zmluvy s klávesnicou pre každý interaktívny komponent, zdokumentované v kanonických metadátach každého komponentu a overované sadami; balíčky pomocníkov navyše spúšťajú špecifikácie Playwright v skutočných prehliadačoch.
-- Spodné hranice veľkosti cieľa podľa WCAG 2.2 a ochrany proti pretečeniu vo všetkých 63 témach; odkaz na preskočenie, orientačné body a žiadne vodorovné pretečenie v štyroch viewportoch na aplikáciu; `lang`/`dir` použitie vrátane prevrátenia RTL.
+- Spodné hranice veľkosti cieľa podľa WCAG 2.2 a ochrany proti pretečeniu vo všetkých 74 témach; odkaz na preskočenie, orientačné body a žiadne vodorovné pretečenie v štyroch viewportoch na aplikáciu; `lang`/`dir` použitie vrátane prevrátenia RTL.
 
 ## Neoverené ničím
 

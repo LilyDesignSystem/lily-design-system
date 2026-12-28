@@ -19,7 +19,7 @@ Kuna igal komponendil on stabiilne klassihaak ja puhas struktuur, jääb sinu ku
 - **Vaikimisi juurdepääsetav.** WCAG 2.2 AAA on iga komponendi eesmärk. Mustrid järgivad WAI-ARIA Authoring Practices'it, iga interaktiivset komponenti saab klaviatuuriga kasutada dokumenteeritud lepingu järgi ning näiterakendused hoiavad puhast axe-core'i baasjoont.
 - **Ehituselt rahvusvahelistatav.** Iga kasutajale nähtav string – iga silt, viga ja teadaanne – on atribuut, millel on raamistikuüleselt stabiilsed nimed, nii et tõlkimine toimub loomulikult. RTL ja kahesuunaline tekst pärivad sinu `dir`. Keelepõhised komponendid võtavad keele atribuudina, alati selgesõnaliselt.
 - **Üks kataloog, kaheksa raamistikku.** Samad 674 komponenti (639 natiivsete Web Components'ina) samade klassihaakide ja atribuudikokkulepetega HTML-is, Svelte'is, Reactis, Vue's, Angularis, Blazoris, Nunjucksis ja Web Components'is. Sinu CSS ja meeskonna teadmised kanduvad üle tehnoloogiapakettide vahel.
-- **CSS-strateegiast sõltumatu.** Üks stabiilne kebab-case klass komponendi juure kohta. Semantiline CSS, Tailwindi utiliidid, CSS-in-JS või üks 63 valmisteemast – Lily võtab kõik vastu ja hoiab graatsiliselt eemale.
+- **CSS-strateegiast sõltumatu.** Üks stabiilne kebab-case klass komponendi juure kohta. Semantiline CSS, Tailwindi utiliidid, CSS-in-JS või üks 74 valmisteemast – Lily võtab kõik vastu ja hoiab graatsiliselt eemale.
 - **Tasuta, igavesti, sinu tingimustel.** Avatud lähtekood sinu valitud litsentsi all: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 või GPL-3.0. Ei mingit pro-taset, ei kasutajalitsentse, ei telemeetriat.
 
 ## Sügavus seal, kus see loeb
@@ -27,13 +27,13 @@ Kuna igal komponendil on stabiilne klassihaak ja puhas struktuur, jääb sinu ku
 Lisaks tavalistele nuppudele ja dialoogidele ulatub kataloog kaugemale kui enamik:
 
 - **Avaliku sektori mustrid** uuritud NHS UK, GOV.UK, USWDS-i ja ONS-i disainisüsteemidest – veakokkuvõtted, hoiatusplokid, kokkuvõtteloendid, faasibännerid, vahelejätmislingid.
-- **140 riiklikku isikutunnuse komponenti** mis katavad tervishoiu-, riikliku ID, maksu- ja passitunnuseid enam kui 50 riigis, igaühel dokumenteeritud vorming ja valideerimisalgoritm.
+- **188 riiklikku isikutunnuse komponenti** mis katavad tervishoiu-, riikliku ID, maksu- ja passitunnuseid enam kui 50 riigis, igaühel dokumenteeritud vorming ja valideerimisalgoritm.
 - **Toimetuse- ja scrollytelling'u ehitusplokid** kohandatud Reuters Graphicsilt – artiklipaigutused, kerijad, ajajooned, kihtkaardid.
 - **Valijaabilised** – väikesed paketid, mis haldavad ühte interaktsiooni algusest lõpuni: teemavahetus (koos laadimisaegse stiilifaili laadimisega), keel, teksti suurus, vähendatud liikumine, otsing, lehelingid, jagamine ning kuupäeva ja kellaaja sisestus. Iga neist on päisteta ikoonnupp, mis avab hüpikakna – mitte natiivne `<select>` – sisseehitatud püsivuse ja SSR-turvalisusega.
 
 ## Avaliku sektori teemad, karbist välja võttes valmis
 
-Lily tarnib 63 iseseisvat viiteteemat, mis sihivad otse selle klassihaake: NHS England, NHS Scotland ja NHS Wales (igaüks patsiendi- ja praktiseerija-variandis), GOV.UK, USWDS, Adobe Spectrumist ja Mozilla Protocolist inspireeritud paletid ning hulk üldotstarbelisi heledaid ja tumedaid teemasid. Lingi üks stiilifail ja valitsustasemel välimus on sees; abiline `theme-picker` vahetab neid töö ajal.
+Lily tarnib 74 iseseisvat viiteteemat, mis sihivad otse selle klassihaake: NHS England, NHS Scotland ja NHS Wales (igaüks patsiendi- ja praktiseerija-variandis), GOV.UK, USWDS, Adobe Spectrumist ja Mozilla Protocolist inspireeritud paletid ning hulk üldotstarbelisi heledaid ja tumedaid teemasid. Lingi üks stiilifail ja valitsustasemel välimus on sees; abiline `theme-picker` vahetab neid töö ajal.
 
 ## Kuidas Lily võrdlusest välja tuleb
 

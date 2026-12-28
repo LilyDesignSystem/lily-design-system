@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Hooldatavat Lily Figma teeki ega pistikprogrammi pole. 63 viiteteema disainitokenid avaldatakse DTCG vormingus ja need saab täna olemasoleva kogukonna pistikprogrammiga Figmasse importida.
+Description: Hooldatavat Lily Figma teeki ega pistikprogrammi pole. 74 viiteteema disainitokenid avaldatakse DTCG vormingus ja need saab täna olemasoleva kogukonna pistikprogrammiga Figmasse importida.
 
 # Hooldatavat Figma teeki pole — siin on, mis selle asemel on
 
@@ -14,7 +14,7 @@ Figmas pole ametlikku Lily komponenditeeki ega hooldatavat Figma pistikprogrammi
 
 ## Mis on täna
 
-Igal 63 viiteteemal on oma disainitokeni algelemendid — värv, raadius, suurus, ääris — avaldatud [DTCG 2025.10 vormingus](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aadressil [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). See vorming on täpselt see, mida kaasaegsed tokenitööriistad loevad. Sa saad Lily teema paleti ise Figmasse tuua, kohe praegu, ilma selle projekti pistikprogrammita:
+Igal 74 viiteteemal on oma disainitokeni algelemendid — värv, raadius, suurus, ääris — avaldatud [DTCG 2025.10 vormingus](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aadressil [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). See vorming on täpselt see, mida kaasaegsed tokenitööriistad loevad. Sa saad Lily teema paleti ise Figmasse tuua, kohe praegu, ilma selle projekti pistikprogrammita:
 
 1. Paigalda kogukonna [Tokens Studio for Figma](https://tokens.studio/) pistikprogramm (või Figma enda Variables'i import, kui su pakett toetab DTCG importi).
 2. Impordi `themes/tokens/{theme-slug}.json` soovitud teema jaoks — näiteks `united-kingdom-national-health-service-england-for-patients.json`.

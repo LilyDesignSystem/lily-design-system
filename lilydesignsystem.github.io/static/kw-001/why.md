@@ -19,7 +19,7 @@ Drefen pub darn dhe dhon kroghen klass stabel ha strewyans pur, dha stil a eth y
 - **Hedhesys dre ragosodhys.** WCAG 2.2 AAA yw an hwithrans rag pub darn. Patromow a sew WAI-ARIA Authoring Practices; pub darn kesgomm yw gweythadow gans klavyer herwydh kevambos displetys; an appys ensampel a with linenn-selys axe-core glan.
 - **Yn-ranngeneledhek dre dhrehevyans.** Pub linenn a wel an devnydhyer — pub lavell, gwall, ha displetyans — yw perthynas gans hanow stabel dres framwyth, may tefydh an dhrehedhans yn naturel. RTL ha tekst diwo-tu a ertheg dhiworth dha `dir`. Darnow ow perthi yeth a gemmer an yeth avel perthynas, pub prys yn splann.
 - **Unn rolyans, eth framwyth.** An keth 674 darn (639 avel Web Components genesow) gans an keth crokennow klass ha usadow perthynas yn HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, ha Web Components. Dha CSS ha skians dha bagas a dreylyas dres stakkow.
-- **Heb tuedh strateji CSS.** Unn klass kebab-case stabel yn pub gwreydh darn. CSS a dhiswelyans, toulys Tailwind, CSS-in-JS, po onan a'n 63 tebel parys — Lily a dhynnergh anedha oll hag a re fordh yn teg.
+- **Heb tuedh strateji CSS.** Unn klass kebab-case stabel yn pub gwreydh darn. CSS a dhiswelyans, toulys Tailwind, CSS-in-JS, po onan a'n 74 tebel parys — Lily a dhynnergh anedha oll hag a re fordh yn teg.
 - **Rydh, bys vyken, war dha dermyn dha honan.** Ygor-fenten dre dha dhewis a BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, po GPL-3.0. Heb derivas pro, heb kummyasow esedhek, heb telemetri.
 
 ## Downder le may hevel
@@ -27,13 +27,13 @@ Drefen pub darn dhe dhon kroghen klass stabel ha strewyans pur, dha stil a eth y
 Dres an bottonow ha'n kowtyow usys, an rolyans a ymsettya pella es an moyha:
 
 - **Patromow an sektour poblek** hwithrys dhiworth systemow dyllans NHS UK, GOV.UK, USWDS, hag ONS — resyansow gwall, kowtyow gwarnyans, rollow resyans, baneryow fas, kevrennow lemmel.
-- **140 darn aswonnyoryon personek kenedhlek** ow kuntell aswonnyoryon yeghes, kerdh-aswonn kenedhlek, tollow, ha pasporth dres 50+ pow, pub onan ow displetya y furv hag algorithm gwiriyans.
+- **188 darn aswonnyoryon personek kenedhlek** ow kuntell aswonnyoryon yeghes, kerdh-aswonn kenedhlek, tollow, ha pasporth dres 50+ pow, pub onan ow displetya y furv hag algorithm gwiriyans.
 - **Elvennow dyllans-skrifer ha hwedhlow-skrollya** keflyghys dhiworth Reuters Graphics — dyllans erthyglow, skrollyoryon, linennow-termyn, mappow-leckys.
 - **Gweresoryon dewisyer** — pakkyow byghan a berth unn ynterweyth a dhalleth dhe worfenn: chanj tebel (gans kargans folen-stil y'n termyn-dyrghas), yeth, myns an skrif, kerdh lehes, whelas, kevrennow folen, rannans, ha entra deiziadow-termyn. Pub onan yw botton-ikon heb pen a idzhek popup — nyns yw genesek `<select>` — gans pesyans ha diogeledh SSR gwrys ino.
 
 ## Tebelyow rag an sektour poblek, yn-mes a'n bos
 
-Lily a dheu gans 63 tebel dre-honan a hweles aga klassys-krok yn tevri: NHS England, NHS Scotland, ha NHS Wales (pub onan yn versyonow rag klavyoryon ha gwithyoryon), GOV.UK, USWDS, paletys enspyrys gans Adobe Spectrum ha Mozilla Protocol, ha set a debelyow golowek ha tewl kenedhlek. Kevrewgh unn folen-stil ha semlant gradh-gwarnans a dhalleth; an gweresor `theme-picker` a gevyskans anedha y'n termyn-dyrghas.
+Lily a dheu gans 74 tebel dre-honan a hweles aga klassys-krok yn tevri: NHS England, NHS Scotland, ha NHS Wales (pub onan yn versyonow rag klavyoryon ha gwithyoryon), GOV.UK, USWDS, paletys enspyrys gans Adobe Spectrum ha Mozilla Protocol, ha set a debelyow golowek ha tewl kenedhlek. Kevrewgh unn folen-stil ha semlant gradh-gwarnans a dhalleth; an gweresor `theme-picker` a gevyskans anedha y'n termyn-dyrghas.
 
 ## Fatell gevenn Lily
 

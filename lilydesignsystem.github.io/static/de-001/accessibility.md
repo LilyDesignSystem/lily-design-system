@@ -11,9 +11,9 @@ Das Wort *zielt* ist bewusst gewählt. Diese Seite sagt genau, was verifiziert w
 ## Laufend verifiziert
 
 - Das kanonische semantische Element, die ARIA-Attribute und die Klassen-Hooks jeder Komponente – abgesichert durch Unit-Test-Suiten je Framework (über 15.000 Fälle in sieben Frameworks).
-- Jede der 608 Komponenten-Demoseiten in der SvelteKit-Beispiel-App ist axe-sauber (Regelsätze WCAG 2.0/2.1 A+AA und 2.2 AA) – der Durchlauf über den gesamten Katalog, erstmals am 2026-08-27 als Baseline erfasst und am 2026-10-06 erneut ausgeführt – plus Baselines je App für Startseite, Katalog und zusammengesetzte Routen in allen sieben Beispiel-Apps.
+- Jede der 674 Komponenten-Demoseiten in der SvelteKit-Beispiel-App ist axe-sauber (Regelsätze WCAG 2.0/2.1 A+AA und 2.2 AA) – der Durchlauf über den gesamten Katalog, erstmals am 2026-08-27 als Baseline erfasst und am 2026-12-28 erneut ausgeführt – plus Baselines je App für Startseite, Katalog und zusammengesetzte Routen in allen sieben Beispiel-Apps.
 - Tastaturverträge je interaktiver Komponente, dokumentiert in den kanonischen Metadaten jeder Komponente und von den Suiten geprüft; die Helferpakete führen zusätzlich Playwright-Specs in echten Browsern aus.
-- Untergrenzen für Zielgrößen nach WCAG 2.2 und Überlaufschutz in allen 63 Themes; Sprunglink, Landmarken und kein horizontaler Überlauf bei vier Viewports je App; `lang`/`dir` -Anwendung einschließlich der RTL-Umkehrung.
+- Untergrenzen für Zielgrößen nach WCAG 2.2 und Überlaufschutz in allen 74 Themes; Sprunglink, Landmarken und kein horizontaler Überlauf bei vier Viewports je App; `lang`/`dir` -Anwendung einschließlich der RTL-Umkehrung.
 
 ## Von nichts verifiziert
 

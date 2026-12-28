@@ -11,9 +11,9 @@ Riječ *cilja* odabrana je namjerno. Ova stranica točno kaže što se provjerav
 ## Provjereno kontinuirano
 
 - Kanonski semantički element, ARIA atributi i kuke klasa svake komponente — potvrđeni skupovima jediničnih testova po frameworku (više od 15.000 slučajeva u sedam frameworka).
-- Svaka od 608 demo stranice komponenti u SvelteKit primjeru aplikacije čista je po axeu (skupovi pravila WCAG 2.0/2.1 A+AA i 2.2 AA) — pregled cijelog kataloga, prvi put postavljen kao osnovica 2026-08-27 i ponovno pokrenut 2026-10-06 — plus osnovice po aplikaciji za početnu stranicu, katalog i složene rute u svih sedam primjera aplikacija.
+- Svaka od 674 demo stranice komponenti u SvelteKit primjeru aplikacije čista je po axeu (skupovi pravila WCAG 2.0/2.1 A+AA i 2.2 AA) — pregled cijelog kataloga, prvi put postavljen kao osnovica 2026-08-27 i ponovno pokrenut 2026-12-28 — plus osnovice po aplikaciji za početnu stranicu, katalog i složene rute u svih sedam primjera aplikacija.
 - Ugovori o tipkovnici po interaktivnoj komponenti, dokumentirani u kanonskim metapodacima svake komponente i provjeravani skupovima; paketi pomoćnika dodatno pokreću Playwright specifikacije u stvarnim preglednicima.
-- Donje granice veličine cilja prema WCAG 2.2 i zaštite od preljeva u svih 63 tema; poveznica za preskakanje, orijentiri i bez vodoravnog preljeva u četiri viewporta po aplikaciji; `lang`/`dir` primjena, uključujući RTL preokret.
+- Donje granice veličine cilja prema WCAG 2.2 i zaštite od preljeva u svih 74 tema; poveznica za preskakanje, orijentiri i bez vodoravnog preljeva u četiri viewporta po aplikaciji; `lang`/`dir` primjena, uključujući RTL preokret.
 
 ## Ne provjerava ništa
 

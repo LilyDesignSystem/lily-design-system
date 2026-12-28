@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Tiada pustaka atau pemalam Figma Lily yang diselenggara. Token reka bentuk bagi 63 tema rujukan diterbitkan dalam format DTCG dan boleh diimport ke Figma hari ini dengan pemalam komuniti sedia ada.
+Description: Tiada pustaka atau pemalam Figma Lily yang diselenggara. Token reka bentuk bagi 74 tema rujukan diterbitkan dalam format DTCG dan boleh diimport ke Figma hari ini dengan pemalam komuniti sedia ada.
 
 # Tiada pustaka Figma yang diselenggara — inilah yang wujud sebagai gantinya
 
@@ -14,7 +14,7 @@ Tiada pustaka komponen Lily rasmi di Figma, dan tiada pemalam Figma yang diselen
 
 ## Apa yang wujud hari ini
 
-Setiap satu daripada 63 tema rujukan mempunyai primitif token reka bentuknya sendiri — warna, jejari, saiz, sempadan — diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format itulah yang dibaca alat token moden. Anda boleh menarik palet tema Lily ke Figma sendiri, sekarang juga, tanpa pemalam daripada projek ini:
+Setiap satu daripada 74 tema rujukan mempunyai primitif token reka bentuknya sendiri — warna, jejari, saiz, sempadan — diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format itulah yang dibaca alat token moden. Anda boleh menarik palet tema Lily ke Figma sendiri, sekarang juga, tanpa pemalam daripada projek ini:
 
 1. Pasang pemalam komuniti [Tokens Studio for Figma](https://tokens.studio/) (atau import Variables Figma sendiri, di mana pelan anda menyokong import DTCG).
 2. Import `themes/tokens/{theme-slug}.json` untuk tema mana pun yang anda mahu — contohnya `united-kingdom-national-health-service-england-for-patients.json`.

@@ -152,7 +152,7 @@ Ini cadangan, bukan keperluan. Gantikannya dengan palet jenama anda sendiri dan 
 
 ## Tema siap pakai
 
-Tidak mahu menulis CSS dari kosong? Lily disertakan dengan **63 tema rujukan kendiri** dalam direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Setiap satu ialah satu helaian gaya yang menyasarkan cangkuk kelas Lily — pautkan dan anda sudah digayakan:
+Tidak mahu menulis CSS dari kosong? Lily disertakan dengan **74 tema rujukan kendiri** dalam direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Setiap satu ialah satu helaian gaya yang menyasarkan cangkuk kelas Lily — pautkan dan anda sudah digayakan:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo kanonik turut menghantar dua [Claude Skills](https://code.claude.com/do
 
 Komponen dipaparkan tetapi kelihatan tidak bergaya
 
-Itulah tanpa kepala berfungsi seperti yang dimaksudkan — tiada CSS disertakan dengan komponen. Sama ada tulis CSS terhadap kelas kebab-case komponen (ditunjukkan pada setiap [halaman katalog](https://lilydesignsystem.com/components/)) atau pautkan salah satu daripada [63 tema siap pakai](#themes).
+Itulah tanpa kepala berfungsi seperti yang dimaksudkan — tiada CSS disertakan dengan komponen. Sama ada tulis CSS terhadap kelas kebab-case komponen (ditunjukkan pada setiap [halaman katalog](https://lilydesignsystem.com/components/)) atau pautkan salah satu daripada [74 tema siap pakai](#themes).
 
 CSS saya nampaknya tidak digunakan di atas tema
 
@@ -240,7 +240,7 @@ Ia sepatutnya — pemilih tema dibalut dalam `:where(...)`, yang mempunyai kekhu
 
 pnpm install gagal dengan ralat peer atau versi
 
-Gunakan pnpm semasa (v10+) dan Node 22+. Setiap subprojek mengepin versi rangka kerjanya dalam `package.json`sendiri; jika rantai alat global anda lebih lama, `pnpm env use --global lts` ialah penyelesaian terpantas.
+Gunakan pnpm semasa (v10+) dan Node 26+. Setiap subprojek mengepin versi rangka kerjanya dalam `package.json`sendiri; jika rantai alat global anda lebih lama, `pnpm env use --global lts` ialah penyelesaian terpantas.
 
 Pembaca skrin mengumumkan nama yang salah untuk kawalan
 
@@ -278,7 +278,7 @@ Buka isu dan PR di [github.com/LilyDesignSystem/lily-design-system](https://gith
 
 Mengapa tanpa kepala dan bukan bergaya?
 
-Komponen pra-gaya memang mudah — sehingga ia tidak sepadan dengan jenama anda. Komponen tanpa kepala memerlukan sedikit lebih kerja di awal tetapi memberi anda kawalan penuh ke atas reka bentuk visual. Aplikasi contoh dan 63 tema menunjukkan cara menggayakannya; anda boleh mengambilnya atau menggantikannya sepenuhnya. Hujah yang lebih panjang terdapat di [Mengapa Lily](https://lilydesignsystem.com/ms-001/why/).
+Komponen pra-gaya memang mudah — sehingga ia tidak sepadan dengan jenama anda. Komponen tanpa kepala memerlukan sedikit lebih kerja di awal tetapi memberi anda kawalan penuh ke atas reka bentuk visual. Aplikasi contoh dan 74 tema menunjukkan cara menggayakannya; anda boleh mengambilnya atau menggantikannya sepenuhnya. Hujah yang lebih panjang terdapat di [Mengapa Lily](https://lilydesignsystem.com/ms-001/why/).
 
 Mengapa begitu banyak komponen?
 

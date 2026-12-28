@@ -152,7 +152,7 @@ Hemma yw arghyow, nyns yw othomow. Chanjewgh anedha gans dha balet marghek dha h
 
 ## Tebelyow parys
 
-Na vynnewgh skrifa CSS dhiworth nagonan? Lily a dheu gans **63 tebel dre-honan kehevelys** y'n kuntelleth [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Pub onan yw unn folen-stil a hwel krogow klass Lily — kevrewgh hi ha ty yw stylys:
+Na vynnewgh skrifa CSS dhiworth nagonan? Lily a dheu gans **74 tebel dre-honan kehevelys** y'n kuntelleth [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Pub onan yw unn folen-stil a hwel krogow klass Lily — kevrewgh hi ha ty yw stylys:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ An monorepo kenedhlek a dhanvon ynwedh dew [Claude Skills](https://code.claude.c
 
 Darn a vydh dyskwedhys mes a hevel heb stil
 
-Hemma yw an heb pen ow ’ober herwydh an bryntyans — nyns eus CSS gans an darn. Skrifewgh CSS orth klass kebab-case an darn (dyskwedhys war pub [folen rolyans](https://lilydesignsystem.com/components/)) po kevrewgh onan a'n [63 tebel parys](#themes).
+Hemma yw an heb pen ow ’ober herwydh an bryntyans — nyns eus CSS gans an darn. Skrifewgh CSS orth klass kebab-case an darn (dyskwedhys war pub [folen rolyans](https://lilydesignsystem.com/components/)) po kevrewgh onan a'n [74 tebel parys](#themes).
 
 Ny hevel dha CSS bos gweythys a-ugh tebel
 
@@ -240,7 +240,7 @@ Y tal — dewisyoryon tebel yw lappys yn `:where(...)`, a'n jeves arbennigrwydh 
 
 pnpm install a fyll gans gwall peer po versyon
 
-Devnydhyewgh pnpm ownek (v10+) ha Node 22+. Pub isravel a dhegh y versyonow framwyth y'y `package.json`dha honan; mar pe dha doul-chayn kenedhlek hen, `pnpm env use --global lts` yw an fordh-wella skaffa.
+Devnydhyewgh pnpm ownek (v10+) ha Node 26+. Pub isravel a dhegh y versyonow framwyth y'y `package.json`dha honan; mar pe dha doul-chayn kenedhlek hen, `pnpm env use --global lts` yw an fordh-wella skaffa.
 
 Skrin-redyer a lever hanow kamm rag kontroll
 
@@ -278,7 +278,7 @@ Igorewgh materow ha PRs orth [github.com/LilyDesignSystem/lily-design-system](ht
 
 Prag heb pen yn le stylys?
 
-Darnow rag-stylys yw hegar — bys pan na gessenvons gans dha vark. Darnow heb pen yw nebes moy a ober orth an kynsa mes a re dhis governans tien war an dyllans hewelus. An appys ensampel ha'n 63 tebel a dhiskwedh fordhow dhe aga stylya; ty a yll aga kemeres po aga chanjya yn tien. An kaws hirrah yw orth [Prag Lily](https://lilydesignsystem.com/kw-001/why/).
+Darnow rag-stylys yw hegar — bys pan na gessenvons gans dha vark. Darnow heb pen yw nebes moy a ober orth an kynsa mes a re dhis governans tien war an dyllans hewelus. An appys ensampel ha'n 74 tebel a dhiskwedh fordhow dhe aga stylya; ty a yll aga kemeres po aga chanjya yn tien. An kaws hirrah yw orth [Prag Lily](https://lilydesignsystem.com/kw-001/why/).
 
 Prag kemmys darnow?
 

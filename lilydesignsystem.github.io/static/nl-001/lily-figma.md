@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Er is geen onderhouden Lily-Figma-bibliotheek of -plugin. De designtokens van de 63 referentiethema's worden gepubliceerd in DTCG-formaat en kunnen vandaag met een bestaande community-plugin in Figma worden geïmporteerd.
+Description: Er is geen onderhouden Lily-Figma-bibliotheek of -plugin. De designtokens van de 74 referentiethema's worden gepubliceerd in DTCG-formaat en kunnen vandaag met een bestaande community-plugin in Figma worden geïmporteerd.
 
 # Geen onderhouden Figma-bibliotheek — dit bestaat er in plaats daarvan
 
@@ -14,7 +14,7 @@ Er is geen officiële Lily-componentenbibliotheek in Figma en geen onderhouden F
 
 ## Wat er vandaag bestaat
 
-Elk van de 63 referentiethema's heeft zijn designtoken-primitieven — kleur, straal, grootte, rand — gepubliceerd in [DTCG 2025.10-formaat](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat formaat is precies wat moderne tokentools lezen. Je kunt het palet van een Lily-thema zelf in Figma halen, nu meteen, zonder plugin van dit project:
+Elk van de 74 referentiethema's heeft zijn designtoken-primitieven — kleur, straal, grootte, rand — gepubliceerd in [DTCG 2025.10-formaat](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat formaat is precies wat moderne tokentools lezen. Je kunt het palet van een Lily-thema zelf in Figma halen, nu meteen, zonder plugin van dit project:
 
 1. Installeer de community-plugin [Tokens Studio for Figma](https://tokens.studio/) (of Figma's eigen Variables-import, waar je abonnement DTCG-import ondersteunt).
 2. Importeer `themes/tokens/{theme-slug}.json` voor het thema dat je wilt — bijvoorbeeld `united-kingdom-national-health-service-england-for-patients.json`.

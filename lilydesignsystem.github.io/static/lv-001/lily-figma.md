@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nav uzturētas Lily Figma bibliotēkas vai spraudņa. 63 atsauces motīvu dizaina tokeni ir publicēti DTCG formātā, un tos var importēt Figma jau šodien ar esošu kopienas spraudni.
+Description: Nav uzturētas Lily Figma bibliotēkas vai spraudņa. 74 atsauces motīvu dizaina tokeni ir publicēti DTCG formātā, un tos var importēt Figma jau šodien ar esošu kopienas spraudni.
 
 # Nav uzturētas Figma bibliotēkas — lūk, kas pastāv tās vietā
 
@@ -14,7 +14,7 @@ Nav oficiālas Lily komponenšu bibliotēkas Figma un nav uzturēta Figma spraud
 
 ## Kas ir šodien
 
-Katram no 63 atsauces motīviem ir savi dizaina tokenu pamatelementi — krāsa, rādiuss, izmērs, apmale — publicēti [DTCG 2025.10 formātā](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) vietnē [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Šis formāts ir tieši tas, ko lasa mūsdienu tokenu rīki. Lily motīva paleti varat ievilkt Figma pats, tūlīt, bez šī projekta spraudņa:
+Katram no 74 atsauces motīviem ir savi dizaina tokenu pamatelementi — krāsa, rādiuss, izmērs, apmale — publicēti [DTCG 2025.10 formātā](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) vietnē [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Šis formāts ir tieši tas, ko lasa mūsdienu tokenu rīki. Lily motīva paleti varat ievilkt Figma pats, tūlīt, bez šī projekta spraudņa:
 
 1. Instalējiet kopienas [Tokens Studio for Figma](https://tokens.studio/) spraudni (vai paša Figma Variables importu, ja jūsu plāns atbalsta DTCG importu).
 2. Importējiet `themes/tokens/{theme-slug}.json` vēlamajam motīvam — piemēram, `united-kingdom-national-health-service-england-for-patients.json`.

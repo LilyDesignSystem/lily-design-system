@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Δεν υπάρχει συντηρούμενη βιβλιοθήκη ή πρόσθετο Figma για τη Lily. Τα design tokens των 63 θεμάτων αναφοράς δημοσιεύονται σε μορφή DTCG και μπορούν να εισαχθούν στο Figma σήμερα με ένα υπάρχον πρόσθετο της κοινότητας.
+Description: Δεν υπάρχει συντηρούμενη βιβλιοθήκη ή πρόσθετο Figma για τη Lily. Τα design tokens των 74 θεμάτων αναφοράς δημοσιεύονται σε μορφή DTCG και μπορούν να εισαχθούν στο Figma σήμερα με ένα υπάρχον πρόσθετο της κοινότητας.
 
 # Καμία συντηρούμενη βιβλιοθήκη Figma — δείτε τι υπάρχει αντί γι' αυτήν
 
@@ -14,7 +14,7 @@ Description: Δεν υπάρχει συντηρούμενη βιβλιοθήκη
 
 ## Τι υπάρχει σήμερα
 
-Καθένα από τα 63 θέματα αναφοράς έχει τα βασικά design tokens του — χρώμα, ακτίνα, μέγεθος, περίγραμμα — δημοσιευμένα σε [μορφή DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) στο [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Αυτή η μορφή είναι ακριβώς αυτό που διαβάζουν τα σύγχρονα εργαλεία tokens. Μπορείτε να φέρετε μόνοι σας την παλέτα ενός θέματος Lily στο Figma, αυτή τη στιγμή, χωρίς πρόσθετο από αυτό το έργο:
+Καθένα από τα 74 θέματα αναφοράς έχει τα βασικά design tokens του — χρώμα, ακτίνα, μέγεθος, περίγραμμα — δημοσιευμένα σε [μορφή DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) στο [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Αυτή η μορφή είναι ακριβώς αυτό που διαβάζουν τα σύγχρονα εργαλεία tokens. Μπορείτε να φέρετε μόνοι σας την παλέτα ενός θέματος Lily στο Figma, αυτή τη στιγμή, χωρίς πρόσθετο από αυτό το έργο:
 
 1. Εγκαταστήστε το πρόσθετο της κοινότητας [Tokens Studio for Figma](https://tokens.studio/) (ή τη δική του εισαγωγή Variables του Figma, όπου το πλάνο σας υποστηρίζει εισαγωγή DTCG).
 2. Εισαγάγετε το `themes/tokens/{theme-slug}.json` για όποιο θέμα θέλετε — για παράδειγμα `united-kingdom-national-health-service-england-for-patients.json`.

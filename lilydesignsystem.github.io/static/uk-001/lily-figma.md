@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Підтримуваної бібліотеки чи плагіна Lily для Figma не існує. Дизайн-токени 63 еталонних тем опубліковано у форматі DTCG, і їх можна імпортувати у Figma вже сьогодні за допомогою наявного плагіна спільноти.
+Description: Підтримуваної бібліотеки чи плагіна Lily для Figma не існує. Дизайн-токени 74 еталонних тем опубліковано у форматі DTCG, і їх можна імпортувати у Figma вже сьогодні за допомогою наявного плагіна спільноти.
 
 # Підтримуваної бібліотеки Figma немає — ось що є натомість
 
@@ -14,7 +14,7 @@ Description: Підтримуваної бібліотеки чи плагіна
 
 ## Що є сьогодні
 
-Кожна з 63 еталонних тем має власні примітиви дизайн-токенів — колір, радіус, розмір, межа — опубліковані у [форматі DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) за адресою [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Саме цей формат читають сучасні інструменти токенів. Ви можете завантажити палітру теми Lily у Figma самостійно, просто зараз, без плагіна від цього проєкту:
+Кожна з 74 еталонних тем має власні примітиви дизайн-токенів — колір, радіус, розмір, межа — опубліковані у [форматі DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) за адресою [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Саме цей формат читають сучасні інструменти токенів. Ви можете завантажити палітру теми Lily у Figma самостійно, просто зараз, без плагіна від цього проєкту:
 
 1. Встановіть плагін спільноти [Tokens Studio for Figma](https://tokens.studio/) (або власний імпорт Variables у Figma, якщо ваш план підтримує імпорт DTCG).
 2. Імпортуйте `themes/tokens/{theme-slug}.json` для будь-якої обраної теми — наприклад `united-kingdom-national-health-service-england-for-patients.json`.

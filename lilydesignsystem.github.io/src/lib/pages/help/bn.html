@@ -135,7 +135,7 @@ pnpm run dev</code></pre>
 
 <section class="section prose" id="themes" style="margin: 0 auto;">
   <h2>তৈরি থিম</h2>
-  <p>গোড়া থেকে CSS লিখতে চান না? Lily <strong>৪৫টি স্বতন্ত্র রেফারেন্স থিম</strong> নিয়ে আসে, যা <a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes">themes/</a> ডিরেক্টরিতে আছে। প্রতিটি Lily-র ক্লাস হুক লক্ষ্য করা একটি স্টাইলশিট — সেটি যুক্ত করুন আর স্টাইল হয়ে যাবে:</p>
+  <p>গোড়া থেকে CSS লিখতে চান না? Lily <strong>৭৪টি স্বতন্ত্র রেফারেন্স থিম</strong> নিয়ে আসে, যা <a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes">themes/</a> ডিরেক্টরিতে আছে। প্রতিটি Lily-র ক্লাস হুক লক্ষ্য করা একটি স্টাইলশিট — সেটি যুক্ত করুন আর স্টাইল হয়ে যাবে:</p>
   
   <pre tabindex="0"><code>&lt;link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" /&gt;</code></pre>
   <p>এই সংগ্রহে আছে:</p>
@@ -214,7 +214,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker</code></pre>
 
   <details class="faq-item">
     <summary>একটি কম্পোনেন্ট রেন্ডার হয় কিন্তু স্টাইলহীন দেখায়</summary>
-    <p>এটি headless-এর প্রত্যাশামতো কাজ করা — কম্পোনেন্টের সঙ্গে কোনো CSS আসে না। হয় কম্পোনেন্টের kebab-case ক্লাসের জন্য CSS লিখুন (প্রতিটি <a href="/components/">ক্যাটালগ পৃষ্ঠায়</a> দেখানো আছে) অথবা <a href="#themes">৪৫টি তৈরি থিমের</a> একটি যুক্ত করুন।</p>
+    <p>এটি headless-এর প্রত্যাশামতো কাজ করা — কম্পোনেন্টের সঙ্গে কোনো CSS আসে না। হয় কম্পোনেন্টের kebab-case ক্লাসের জন্য CSS লিখুন (প্রতিটি <a href="/components/">ক্যাটালগ পৃষ্ঠায়</a> দেখানো আছে) অথবা <a href="#themes">৭৪টি তৈরি থিমের</a> একটি যুক্ত করুন।</p>
   </details>
 
   <details class="faq-item">
@@ -224,7 +224,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker</code></pre>
 
   <details class="faq-item">
     <summary>pnpm install পিয়ার বা সংস্করণ ত্রুটিসহ ব্যর্থ হয়</summary>
-    <p>বর্তমান pnpm (v10+) ও Node 22+ ব্যবহার করুন। প্রতিটি সাবপ্রজেক্ট তার ফ্রেমওয়ার্কের সংস্করণ <code>package.json</code>-এ ঠিক করে; আপনার বৈশ্বিক টুলচেইন পুরোনো হলে <code>pnpm env use --global lts</code> সবচেয়ে দ্রুত সমাধান।</p>
+    <p>বর্তমান pnpm (v10+) ও Node 26+ ব্যবহার করুন। প্রতিটি সাবপ্রজেক্ট তার ফ্রেমওয়ার্কের সংস্করণ <code>package.json</code>-এ ঠিক করে; আপনার বৈশ্বিক টুলচেইন পুরোনো হলে <code>pnpm env use --global lts</code> সবচেয়ে দ্রুত সমাধান।</p>
   </details>
 
   <details class="faq-item">
@@ -272,7 +272,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker</code></pre>
 
   <details class="faq-item">
     <summary>স্টাইল করার বদলে headless কেন?</summary>
-    <p>আগে থেকে স্টাইল করা কম্পোনেন্ট সুবিধাজনক — যতক্ষণ না সেগুলো আপনার ব্র্যান্ডের সঙ্গে মেলে। headless কম্পোনেন্টে শুরুতে একটু বেশি কাজ কিন্তু তা দৃশ্যমান নকশার ওপর পূর্ণ নিয়ন্ত্রণ দেয়। উদাহরণ অ্যাপ ও ৪৫টি থিম সেগুলো স্টাইল করার পথ দেখায়; আপনি সেগুলো নিতে পারেন বা সম্পূর্ণ বদলে দিতে পারেন। বিস্তারিত যুক্তি <a href="/why/">কেন Lily</a>-তে আছে।</p>
+    <p>আগে থেকে স্টাইল করা কম্পোনেন্ট সুবিধাজনক — যতক্ষণ না সেগুলো আপনার ব্র্যান্ডের সঙ্গে মেলে। headless কম্পোনেন্টে শুরুতে একটু বেশি কাজ কিন্তু তা দৃশ্যমান নকশার ওপর পূর্ণ নিয়ন্ত্রণ দেয়। উদাহরণ অ্যাপ ও ৭৪টি থিম সেগুলো স্টাইল করার পথ দেখায়; আপনি সেগুলো নিতে পারেন বা সম্পূর্ণ বদলে দিতে পারেন। বিস্তারিত যুক্তি <a href="/why/">কেন Lily</a>-তে আছে।</p>
   </details>
 
   <details class="faq-item">

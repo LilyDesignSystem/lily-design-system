@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: నిర్వహించబడే Lily Figma లైబ్రరీ లేదా ప్లగిన్ లేదు. 63 సూచన థీమ్‌ల డిజైన్ టోకెన్లు DTCG ఫార్మాట్‌లో ప్రచురించబడ్డాయి మరియు ఇప్పటికే ఉన్న కమ్యూనిటీ ప్లగిన్‌తో ఈ రోజే Figma లోకి దిగుమతి చేసుకోవచ్చు.
+Description: నిర్వహించబడే Lily Figma లైబ్రరీ లేదా ప్లగిన్ లేదు. 74 సూచన థీమ్‌ల డిజైన్ టోకెన్లు DTCG ఫార్మాట్‌లో ప్రచురించబడ్డాయి మరియు ఇప్పటికే ఉన్న కమ్యూనిటీ ప్లగిన్‌తో ఈ రోజే Figma లోకి దిగుమతి చేసుకోవచ్చు.
 
 # నిర్వహించబడే Figma లైబ్రరీ లేదు — బదులుగా ఉన్నది ఇదే
 
@@ -14,7 +14,7 @@ Figma లో అధికారిక Lily కాంపోనెంట్ లై
 
 ## ఈ రోజు ఉన్నది ఏమిటి
 
-63 సూచన థీమ్‌లలో ప్రతిదానికి దాని డిజైన్-టోకెన్ మూలాంశాలు ఉన్నాయి — రంగు, వ్యాసార్థం, పరిమాణం, అంచు — ఇందులో ప్రచురించబడ్డాయి [DTCG 2025.10 ఫార్మాట్](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ఇక్కడ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ఆ ఫార్మాట్ ఆధునిక టోకెన్ సాధనాలు చదివేదే. మీరు Lily థీమ్ పాలెట్‌ను మీరే, ఇప్పుడే, ఈ ప్రాజెక్ట్ నుండి ఏ ప్లగిన్ లేకుండా Figma లోకి లాగవచ్చు:
+74 సూచన థీమ్‌లలో ప్రతిదానికి దాని డిజైన్-టోకెన్ మూలాంశాలు ఉన్నాయి — రంగు, వ్యాసార్థం, పరిమాణం, అంచు — ఇందులో ప్రచురించబడ్డాయి [DTCG 2025.10 ఫార్మాట్](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ఇక్కడ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ఆ ఫార్మాట్ ఆధునిక టోకెన్ సాధనాలు చదివేదే. మీరు Lily థీమ్ పాలెట్‌ను మీరే, ఇప్పుడే, ఈ ప్రాజెక్ట్ నుండి ఏ ప్లగిన్ లేకుండా Figma లోకి లాగవచ్చు:
 
 1. కమ్యూనిటీ [Tokens Studio for Figma](https://tokens.studio/) ప్లగిన్‌ను ఇన్‌స్టాల్ చేయండి (లేదా Figma యొక్క స్వంత Variables దిగుమతి, మీ ప్లాన్ DTCG దిగుమతికి మద్దతిస్తే).
 2. దిగుమతి చేయండి `themes/tokens/{theme-slug}.json` మీకు కావలసిన థీమ్ కోసం — ఉదాహరణకు `united-kingdom-national-health-service-england-for-patients.json`.

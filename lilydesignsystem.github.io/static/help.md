@@ -152,7 +152,7 @@ These are suggestions, not requirements. Replace them with your own brand palett
 
 ## Ready-made themes
 
-Don't want to write CSS from scratch? Lily ships **63 standalone reference themes** in the [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Each is one stylesheet targeting the Lily class hooks — link it and you're styled:
+Don't want to write CSS from scratch? Lily ships **74 standalone reference themes** in the [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Each is one stylesheet targeting the Lily class hooks — link it and you're styled:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ The canonical monorepo additionally ships two [Claude Skills](https://code.claud
 
 A component renders but looks unstyled
 
-That's headless working as intended — no CSS ships with the component. Either write CSS against the component's kebab-case class (shown on every [catalog page](https://lilydesignsystem.com/components/)) or link one of the [63 ready-made themes](#themes).
+That's headless working as intended — no CSS ships with the component. Either write CSS against the component's kebab-case class (shown on every [catalog page](https://lilydesignsystem.com/components/)) or link one of the [74 ready-made themes](#themes).
 
 My CSS doesn't seem to apply over a theme
 
@@ -278,7 +278,7 @@ Open issues and PRs at [github.com/LilyDesignSystem/lily-design-system](https://
 
 Why headless instead of styled?
 
-Pre-styled components are convenient — until they don't match your brand. Headless components are slightly more work up front but give you total control over the visual design. The example apps and the 63 themes show ways to style them; you can take those or replace them entirely. The longer argument is on [Why Lily](https://lilydesignsystem.com/why/).
+Pre-styled components are convenient — until they don't match your brand. Headless components are slightly more work up front but give you total control over the visual design. The example apps and the 74 themes show ways to style them; you can take those or replace them entirely. The longer argument is on [Why Lily](https://lilydesignsystem.com/why/).
 
 Why so many components?
 

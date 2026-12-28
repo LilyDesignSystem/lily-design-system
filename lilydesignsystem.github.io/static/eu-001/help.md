@@ -152,7 +152,7 @@ Hauek iradokizunak dira, ez eskakizunak. Ordezkatu zure marka-paletarekin eta Li
 
 ## Prest dauden gaiak
 
-CSSa hutsetik idatzi nahi ez? Lilyk **63 erreferentzia-gai independente** ditu [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorioan. Bakoitza Lily klase-gakoak helburu dituen estilo-orri bakarra da — lotu eta estilatuta zaude:
+CSSa hutsetik idatzi nahi ez? Lilyk **74 erreferentzia-gai independente** ditu [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorioan. Bakoitza Lily klase-gakoak helburu dituen estilo-orri bakarra da — lotu eta estilatuta zaude:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo kanonikoak gainera bi bidaltzen ditu [Claude Skills](https://code.claud
 
 Osagai bat errendatzen da baina estilorik gabe ageri da
 
-Hori da buru gabekoa nahi bezala funtzionatzen — osagaiarekin ez da CSSrik datorren. Idatzi CSSa osagaiaren kebab-case klasearen kontra (ageri da [katalogo-orri](https://lilydesignsystem.com/components/)bakoitzean) edo lotu [prest dauden 63 gaietako bat](#themes).
+Hori da buru gabekoa nahi bezala funtzionatzen — osagaiarekin ez da CSSrik datorren. Idatzi CSSa osagaiaren kebab-case klasearen kontra (ageri da [katalogo-orri](https://lilydesignsystem.com/components/)bakoitzean) edo lotu [prest dauden 74 gaietako bat](#themes).
 
 Nire CSSak ez dirudi gai baten gainean aplikatzen denik
 
@@ -240,7 +240,7 @@ Aplikatu beharko luke — gai-hautatzaileak hemen biltzen dira `:where(...)`, es
 
 pnpm install huts egiten du peer edo bertsio errorearekin
 
-Erabili pnpm egungo bat (v10+) eta Node 22+. Azpiproiektu bakoitzak bere framework bertsioak finkatzen ditu bere `package.json`-n; zure tresna-kate globala zaharragoa bada, `pnpm env use --global lts` da konponbiderik azkarrena.
+Erabili pnpm egungo bat (v10+) eta Node 26+. Azpiproiektu bakoitzak bere framework bertsioak finkatzen ditu bere `package.json`-n; zure tresna-kate globala zaharragoa bada, `pnpm env use --global lts` da konponbiderik azkarrena.
 
 Pantaila-irakurgailuak kontrol baten izen okerra iragartzen du
 
@@ -278,7 +278,7 @@ Ireki issue-ak eta PR-ak hemen: [github.com/LilyDesignSystem/lily-design-system]
 
 Zergatik buru gabea estilatuaren ordez?
 
-Aldez aurretik estilatutako osagaiak erosoak dira — zure markarekin bat egiten ez duten arte. Osagai buru gabeek lan apur bat gehiago eskatzen dute hasieran baina diseinu bisualaren gaineko kontrol osoa ematen dizute. Adibide-aplikazioek eta 63 gaiek estilatzeko moduak erakusten dituzte; haiek hartu ditzakezu edo erabat ordezkatu. Argudio luzeagoa hemen dago: [Zergatik Lily](https://lilydesignsystem.com/eu-001/why/).
+Aldez aurretik estilatutako osagaiak erosoak dira — zure markarekin bat egiten ez duten arte. Osagai buru gabeek lan apur bat gehiago eskatzen dute hasieran baina diseinu bisualaren gaineko kontrol osoa ematen dizute. Adibide-aplikazioek eta 74 gaiek estilatzeko moduak erakusten dituzte; haiek hartu ditzakezu edo erabat ordezkatu. Argudio luzeagoa hemen dago: [Zergatik Lily](https://lilydesignsystem.com/eu-001/why/).
 
 Zergatik hainbeste osagai?
 

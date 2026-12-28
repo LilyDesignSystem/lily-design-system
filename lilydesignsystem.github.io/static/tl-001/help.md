@@ -152,7 +152,7 @@ Mga mungkahi ang mga ito, hindi mga kinakailangan. Palitan ang mga ito ng sarili
 
 ## Mga handa nang tema
 
-Ayaw mong magsulat ng CSS mula sa simula? May kasamang **63 standalone na reference na tema** ang Lily sa direktoryong [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Bawat isa ay isang stylesheet na tumututok sa mga class hook ng Lily — i-link ito at may istilo ka na:
+Ayaw mong magsulat ng CSS mula sa simula? May kasamang **74 standalone na reference na tema** ang Lily sa direktoryong [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Bawat isa ay isang stylesheet na tumututok sa mga class hook ng Lily — i-link ito at may istilo ka na:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Nagpapadala rin ang canonical na monorepo ng dalawang [Claude Skills](https://co
 
 Nagre-render ang isang component pero mukhang walang istilo
 
-Iyan ang headless na gumagana ayon sa nilalayon — walang CSS na kasama ng component. Magsulat ng CSS laban sa kebab-case na klase ng component (ipinapakita sa bawat [pahina ng catalog](https://lilydesignsystem.com/components/)) o mag-link ng isa sa [63 handa nang tema](#themes).
+Iyan ang headless na gumagana ayon sa nilalayon — walang CSS na kasama ng component. Magsulat ng CSS laban sa kebab-case na klase ng component (ipinapakita sa bawat [pahina ng catalog](https://lilydesignsystem.com/components/)) o mag-link ng isa sa [74 handa nang tema](#themes).
 
 Hindi mukhang naa-apply ang CSS ko sa ibabaw ng tema
 
@@ -240,7 +240,7 @@ Dapat — nakabalot ang mga selector ng tema sa `:where(...)`, na may zero na sp
 
 Nabibigo ang pnpm install na may peer o version error
 
-Gumamit ng kasalukuyang pnpm (v10+) at Node 22+. Pino-pin ng bawat subproject ang mga bersyon ng framework nito sa sarili nitong `package.json`; kung mas luma ang global toolchain mo, `pnpm env use --global lts` ang pinakamabilis na solusyon.
+Gumamit ng kasalukuyang pnpm (v10+) at Node 26+. Pino-pin ng bawat subproject ang mga bersyon ng framework nito sa sarili nitong `package.json`; kung mas luma ang global toolchain mo, `pnpm env use --global lts` ang pinakamabilis na solusyon.
 
 Maling pangalan ang binabalita ng screen reader para sa isang kontrol
 
@@ -278,7 +278,7 @@ Magbukas ng mga issue at PR sa [github.com/LilyDesignSystem/lily-design-system](
 
 Bakit headless sa halip na may istilo?
 
-Maginhawa ang mga naunang istilong component — hanggang hindi na tumugma sa brand mo. Medyo mas maraming trabaho sa simula ang mga headless na component pero binibigyan ka ng kumpletong kontrol sa visual na disenyo. Ipinapakita ng mga halimbawang app at ng 63 tema ang mga paraan para bigyan sila ng istilo; maaari mong kunin ang mga iyon o palitan nang buo. Ang mas mahabang argumento ay nasa [Bakit Lily](https://lilydesignsystem.com/tl-001/why/).
+Maginhawa ang mga naunang istilong component — hanggang hindi na tumugma sa brand mo. Medyo mas maraming trabaho sa simula ang mga headless na component pero binibigyan ka ng kumpletong kontrol sa visual na disenyo. Ipinapakita ng mga halimbawang app at ng 74 tema ang mga paraan para bigyan sila ng istilo; maaari mong kunin ang mga iyon o palitan nang buo. Ang mas mahabang argumento ay nasa [Bakit Lily](https://lilydesignsystem.com/tl-001/why/).
 
 Bakit ang daming component?
 

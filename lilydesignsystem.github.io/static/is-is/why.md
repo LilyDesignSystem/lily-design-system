@@ -19,7 +19,7 @@ Teymið þitt veit nú þegar hvernig varan á að líta út. Lily byrjar nákv�
 - **Aðgengilegt sjálfgefið.** WCAG 2.2 AAA er markmiðið fyrir hvern íhlut. Mynstur fylgja WAI-ARIA Authoring Practices; sérhver gagnvirkur íhlutur er nothæfur með lyklaborði samkvæmt skjalfestum samningi; dæmaforritin halda hreinum axe-core grunnlínum.
 - **Alþjóðavæðanlegt frá grunni.** Sérhver texti sem notandinn sér — hver merkimiði, villa og tilkynning — er eiginleiki með stöðug heiti milli ramma, svo þýðing flæðir eðlilega. RTL og tvíátta texti erfist frá `dir`þínu. Íhlutir sem þekkja staðfærslu taka staðfærsluna sem eiginleika, alltaf berum orðum.
 - **Eitt safn, átta rammar.** Sömu 674 íhlutirnir (639 sem innbyggðir Web Components) með sömu klasakrókum og eiginleikavenjum í HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks og Web Components. CSS-ið þitt og þekking teymisins flytjast milli tækniumhverfa.
-- **Óháð CSS-aðferð.** Einn stöðugur kebab-case klasi á hverja íhlutarrót. Merkingarfræðilegt CSS, Tailwind-tól, CSS-in-JS eða eitt af 63 tilbúnum þemum — Lily tekur þeim öllum vel og heldur sér þokkafullt til hlés.
+- **Óháð CSS-aðferð.** Einn stöðugur kebab-case klasi á hverja íhlutarrót. Merkingarfræðilegt CSS, Tailwind-tól, CSS-in-JS eða eitt af 74 tilbúnum þemum — Lily tekur þeim öllum vel og heldur sér þokkafullt til hlés.
 - **Ókeypis, að eilífu, á þínum forsendum.** Opinn hugbúnaður með leyfi að eigin vali: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 eða GPL-3.0. Engin atvinnuútgáfa, engin sætaleyfi, engin fjarmæling.
 
 ## Dýpt þar sem hún skiptir máli
@@ -27,13 +27,13 @@ Teymið þitt veit nú þegar hvernig varan á að líta út. Lily byrjar nákv�
 Umfram hefðbundna hnappa og glugga nær safnið lengra en flest:
 
 - **Mynstur fyrir opinbera geirann** rannsökuð í hönnunarkerfum NHS UK, GOV.UK, USWDS og ONS — villuyfirlit, viðvörunarreitir, samantektarlistar, áfangaborðar, stökktenglar.
-- **140 íhlutir fyrir landsbundin persónuauðkenni** sem ná yfir heilbrigðis-, landsauðkenni, skatta- og vegabréfsauðkenni í yfir 50 löndum, hver með lýsingu á sniði sínu og sannprófunaralgrími.
+- **188 íhlutir fyrir landsbundin persónuauðkenni** sem ná yfir heilbrigðis-, landsauðkenni, skatta- og vegabréfsauðkenni í yfir 50 löndum, hver með lýsingu á sniði sínu og sannprófunaralgrími.
 - **Frumeiningar fyrir ritstjórn og skrunsögur** aðlagaðar frá Reuters Graphics — greinaútlit, skrunarar, tímalínur, flísakort.
 - **Veljarahjálpartæki** — litlir pakkar sem eiga eina víxlverkun frá upphafi til enda: þemaskipti (með hleðslu stílblaða á keyrslutíma), tungumál, textastærð, minni hreyfing, leit, síðutenglar, deiling og dagsetninga-/tímainnsláttur. Hvert er höfuðlaus táknhnappur sem opnar sprettglugga — ekki innbyggt `<select>` — með þrautseigju og SSR-öryggi innbyggt.
 
 ## Þemu fyrir opinbera geirann, tilbúin til notkunar
 
-Lily inniheldur 63 sjálfstæð viðmiðunarþemu sem miða beint á klasakróka þess: NHS England, NHS Scotland og NHS Wales (hvert í útgáfum fyrir sjúklinga og fagfólk), GOV.UK, USWDS, litaspjöld innblásin af Adobe Spectrum og Mozilla Protocol, og safn almennra ljósra og dökkra þema. Tengdu eitt stílblað og útlit á ríkisstofnunarstigi er komið; hjálpartækið `theme-picker` skiptir þeim á keyrslutíma.
+Lily inniheldur 74 sjálfstæð viðmiðunarþemu sem miða beint á klasakróka þess: NHS England, NHS Scotland og NHS Wales (hvert í útgáfum fyrir sjúklinga og fagfólk), GOV.UK, USWDS, litaspjöld innblásin af Adobe Spectrum og Mozilla Protocol, og safn almennra ljósra og dökkra þema. Tengdu eitt stílblað og útlit á ríkisstofnunarstigi er komið; hjálpartækið `theme-picker` skiptir þeim á keyrslutíma.
 
 ## Hvernig Lily ber sig saman
 

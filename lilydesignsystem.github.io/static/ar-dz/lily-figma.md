@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: لا توجد مكتبة أو إضافة Lily لـ Figma قيد الصيانة. رموز التصميم لسمات المرجع الـ 63 منشورة بصيغة DTCG ويمكن استيرادها إلى Figma اليوم بإضافة مجتمعية موجودة.
+Description: لا توجد مكتبة أو إضافة Lily لـ Figma قيد الصيانة. رموز التصميم لسمات المرجع الـ 74 منشورة بصيغة DTCG ويمكن استيرادها إلى Figma اليوم بإضافة مجتمعية موجودة.
 
 # لا توجد مكتبة Figma قيد الصيانة — وهذا ما يوجد بدلًا منها
 
@@ -14,7 +14,7 @@ Description: لا توجد مكتبة أو إضافة Lily لـ Figma قيد ا�
 
 ## ما يوجد اليوم
 
-لكل من سمات المرجع الـ 63 عناصره الأولية من رموز التصميم — اللون ونصف القطر والحجم والحدّ — منشورة بـ [صيغة DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) في [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). وهذه الصيغة هي ما تقرؤه أدوات الرموز الحديثة بالضبط. يمكنك سحب لوحة ألوان سمة Lily إلى Figma بنفسك، الآن، دون أي إضافة من هذا المشروع:
+لكل من سمات المرجع الـ 74 عناصره الأولية من رموز التصميم — اللون ونصف القطر والحجم والحدّ — منشورة بـ [صيغة DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) في [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). وهذه الصيغة هي ما تقرؤه أدوات الرموز الحديثة بالضبط. يمكنك سحب لوحة ألوان سمة Lily إلى Figma بنفسك، الآن، دون أي إضافة من هذا المشروع:
 
 1. ثبّت إضافة المجتمع [Tokens Studio for Figma](https://tokens.studio/) (أو استيراد Variables في Figma نفسه، حيث تدعم خطتك استيراد DTCG).
 2. استورد `themes/tokens/{theme-slug}.json` للسمة التي تريدها — مثلًا `united-kingdom-national-health-service-england-for-patients.json`.

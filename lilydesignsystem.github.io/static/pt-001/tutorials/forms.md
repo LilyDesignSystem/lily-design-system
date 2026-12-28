@@ -37,7 +37,7 @@ Um formulário de dois campos que, enviado com erros, diz o que está errado, ju
 
 ## Passo 2 — Verificar ao enviar, não enquanto se digita
 
-Dizer a alguém que o e-mail está errado depois de uma letra é ruído. Verifique ao enviar. Os 63 temas já mostram um campo como inválido só depois de ele ser editado e deixado (`:user-invalid`), ou quando você define `aria-invalid="true"`, então nada fica vermelho ao carregar a página.
+Dizer a alguém que o e-mail está errado depois de uma letra é ruído. Verifique ao enviar. Os 74 temas já mostram um campo como inválido só depois de ele ser editado e deixado (`:user-invalid`), ou quando você define `aria-invalid="true"`, então nada fica vermelho ao carregar a página.
 
 Nunca desative o botão de envio até o formulário ser válido: um botão desativado não consegue dizer porquê.
 

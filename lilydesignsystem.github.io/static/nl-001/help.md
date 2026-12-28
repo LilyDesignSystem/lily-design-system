@@ -152,7 +152,7 @@ Dit zijn suggesties, geen vereisten. Vervang ze door je eigen merkpalet en Lily 
 
 ## Kant-en-klare thema's
 
-Wil je CSS niet vanaf nul schrijven? Lily levert **63 zelfstandige referentiethema's** in de map [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Elk is één stylesheet die de klassenhaken van Lily target – koppel het en je bent opgemaakt:
+Wil je CSS niet vanaf nul schrijven? Lily levert **74 zelfstandige referentiethema's** in de map [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Elk is één stylesheet die de klassenhaken van Lily target – koppel het en je bent opgemaakt:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ De canonieke monorepo levert daarnaast twee [Claude Skills](https://code.claude.
 
 Een component rendert maar ziet er niet opgemaakt uit
 
-Dat is headless zoals bedoeld – er wordt geen CSS met de component meegeleverd. Schrijf CSS voor de kebab-case klasse van de component (te zien op elke [cataloguspagina](https://lilydesignsystem.com/components/)) of koppel een van de [63 kant-en-klare thema's](#themes).
+Dat is headless zoals bedoeld – er wordt geen CSS met de component meegeleverd. Schrijf CSS voor de kebab-case klasse van de component (te zien op elke [cataloguspagina](https://lilydesignsystem.com/components/)) of koppel een van de [74 kant-en-klare thema's](#themes).
 
 Mijn CSS lijkt niet te gelden boven een thema
 
@@ -240,7 +240,7 @@ Dat zou wel moeten – themaselectors zijn verpakt in `:where(...)`, dat nul spe
 
 pnpm install mislukt met een peer- of versiefout
 
-Gebruik een actuele pnpm (v10+) en Node 22+. Elk subproject pint zijn frameworkversies vast in zijn eigen `package.json`; als je globale toolchain ouder is, is `pnpm env use --global lts` de snelste oplossing.
+Gebruik een actuele pnpm (v10+) en Node 26+. Elk subproject pint zijn frameworkversies vast in zijn eigen `package.json`; als je globale toolchain ouder is, is `pnpm env use --global lts` de snelste oplossing.
 
 Een schermlezer kondigt de verkeerde naam aan voor een besturingselement
 
@@ -278,7 +278,7 @@ Open issues en PR's op [github.com/LilyDesignSystem/lily-design-system](https://
 
 Waarom headless in plaats van opgemaakt?
 
-Vooraf opgemaakte componenten zijn handig – totdat ze niet bij je merk passen. Headless componenten vragen vooraf iets meer werk, maar geven je totale controle over het visuele ontwerp. De voorbeeldapps en de 63 thema's laten manieren zien om ze op te maken; je kunt die overnemen of helemaal vervangen. Het langere betoog staat op [Waarom Lily](https://lilydesignsystem.com/nl-001/why/).
+Vooraf opgemaakte componenten zijn handig – totdat ze niet bij je merk passen. Headless componenten vragen vooraf iets meer werk, maar geven je totale controle over het visuele ontwerp. De voorbeeldapps en de 74 thema's laten manieren zien om ze op te maken; je kunt die overnemen of helemaal vervangen. Het langere betoog staat op [Waarom Lily](https://lilydesignsystem.com/nl-001/why/).
 
 Waarom zoveel componenten?
 

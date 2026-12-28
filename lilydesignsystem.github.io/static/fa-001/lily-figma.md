@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: هیچ کتابخانه یا افزونه Figma نگهداری‌شده‌ای برای Lily وجود ندارد. توکن‌های طراحی ۵۷ تم مرجع با قالب DTCG منتشر شده‌اند و امروز با یک افزونه موجود جامعه می‌توان آن‌ها را در Figma وارد کرد.
+Description: هیچ کتابخانه یا افزونه Figma نگهداری‌شده‌ای برای Lily وجود ندارد. توکن‌های طراحی ۷۴ تم مرجع با قالب DTCG منتشر شده‌اند و امروز با یک افزونه موجود جامعه می‌توان آن‌ها را در Figma وارد کرد.
 
 # هیچ کتابخانه Figma نگهداری‌شده‌ای نیست — این است آنچه به‌جایش وجود دارد
 
@@ -14,7 +14,7 @@ Description: هیچ کتابخانه یا افزونه Figma نگهداری‌ش
 
 ## آنچه امروز وجود دارد
 
-هر یک از ۵۷ تم مرجع اولیه‌های توکن طراحی خودش را دارد — رنگ، شعاع، اندازه، حاشیه — منتشرشده به [قالب DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) در [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). آن قالب دقیقاً همان است که ابزارهای نوین توکن می‌خوانند. می‌توانید پالت یک تم Lily را خودتان، همین حالا، بدون هیچ افزونه‌ای از این پروژه به Figma بکشید:
+هر یک از ۷۴ تم مرجع اولیه‌های توکن طراحی خودش را دارد — رنگ، شعاع، اندازه، حاشیه — منتشرشده به [قالب DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) در [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). آن قالب دقیقاً همان است که ابزارهای نوین توکن می‌خوانند. می‌توانید پالت یک تم Lily را خودتان، همین حالا، بدون هیچ افزونه‌ای از این پروژه به Figma بکشید:
 
 1. افزونه جامعه [Tokens Studio for Figma](https://tokens.studio/) را نصب کنید (یا واردکردن Variables خود Figma، جایی که طرح شما واردکردن DTCG را پشتیبانی کند).
 2. وارد کنید `themes/tokens/{theme-slug}.json` برای تمی که می‌خواهید — برای نمونه `united-kingdom-national-health-service-england-for-patients.json`.

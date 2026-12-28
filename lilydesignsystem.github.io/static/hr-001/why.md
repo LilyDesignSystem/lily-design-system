@@ -19,7 +19,7 @@ Budući da svaka komponenta nosi stabilnu kuku klase i čistu strukturu, vaše s
 - **Pristupačno prema zadanim postavkama.** WCAG 2.2 AAA cilj je za svaku komponentu. Obrasci slijede WAI-ARIA Authoring Practices; svaka interaktivna komponenta upravljiva je tipkovnicom prema dokumentiranom ugovoru; primjeri aplikacija održavaju čistu axe-core osnovicu.
 - **Internacionalizabilno po konstrukciji.** Svaki niz vidljiv korisniku — svaka oznaka, pogreška i obavijest — svojstvo je sa stabilnim nazivima kroz frameworke, pa prevođenje teče prirodno. RTL i dvosmjerni tekst nasljeđuju vaš `dir`. Komponente svjesne lokala primaju lokal kao svojstvo, uvijek izričito.
 - **Jedan katalog, osam frameworka.** Istih 674 komponenta (639 kao nativni Web Components) s istim kukama klasa i konvencijama svojstava u HTML-u, Svelteu, Reactu, Vueu, Angularu, Blazoru, Nunjucksu i Web Componentsu. Vaš CSS i znanje vašeg tima prenose se između stackova.
-- **Neovisno o CSS strategiji.** Jedna stabilna klasa u kebab-caseu po korijenu komponente. Semantički CSS, Tailwind uslužne klase, CSS-in-JS ili jedna od 63 gotovih tema — Lily ih sve pozdravlja i graciozno se povlači s puta.
+- **Neovisno o CSS strategiji.** Jedna stabilna klasa u kebab-caseu po korijenu komponente. Semantički CSS, Tailwind uslužne klase, CSS-in-JS ili jedna od 74 gotovih tema — Lily ih sve pozdravlja i graciozno se povlači s puta.
 - **Besplatno, zauvijek, pod vašim uvjetima.** Otvoreni kod pod licencom po vašem izboru: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 ili GPL-3.0. Bez pro razine, bez licenci po mjestu, bez telemetrije.
 
 ## Dubina ondje gdje je važna
@@ -27,13 +27,13 @@ Budući da svaka komponenta nosi stabilnu kuku klase i čistu strukturu, vaše s
 Osim uobičajenih gumba i dijaloga, katalog seže dalje od većine:
 
 - **Obrasci za javni sektor** istraženi iz dizajnerskih sustava NHS UK, GOV.UK, USWDS i ONS — sažeci pogrešaka, upozoravajući okviri, sažeti popisi, banneri faze, poveznice za preskakanje.
-- **140 komponenti za nacionalne osobne identifikatore** koje pokrivaju zdravstvene, osobne iskaznice, porezne i putovnice identifikatore u više od 50 zemalja, svaka s dokumentiranim formatom i algoritmom provjere.
+- **188 komponenti za nacionalne osobne identifikatore** koje pokrivaju zdravstvene, osobne iskaznice, porezne i putovnice identifikatore u više od 50 zemalja, svaka s dokumentiranim formatom i algoritmom provjere.
 - **Temeljni elementi za uredničke sadržaje i scrollytelling** prilagođeni iz Reuters Graphics — rasporedi članaka, scrolleri, vremenske crte, pločaste karte.
 - **Pomoćnici birača** — mali paketi koji posjeduju jednu interakciju od početka do kraja: promjena teme (s učitavanjem stilskog lista tijekom izvođenja), jezik, veličina teksta, smanjeno kretanje, pretraživanje, poveznice stranica, dijeljenje te unos datuma i vremena. Svaki je bezglavi gumb s ikonom koji otvara skočni prozor — ne nativni `<select>` — s ugrađenom trajnošću i SSR sigurnošću.
 
 ## Teme za javni sektor, odmah spremne
 
-Lily isporučuje 63 samostalnih referentnih tema koje ciljaju izravno na njegove kuke klasa: NHS England, NHS Scotland i NHS Wales (svaka u varijantama za pacijente i za praktičare), GOV.UK, USWDS, palete nadahnute Adobe Spectrumom i Mozilla Protocolom te skup općenamjenskih svijetlih i tamnih tema. Povežite jedan stilski list i izgled na razini vlade je uključen; pomoćnik `theme-picker` mijenja ih tijekom izvođenja.
+Lily isporučuje 74 samostalnih referentnih tema koje ciljaju izravno na njegove kuke klasa: NHS England, NHS Scotland i NHS Wales (svaka u varijantama za pacijente i za praktičare), GOV.UK, USWDS, palete nadahnute Adobe Spectrumom i Mozilla Protocolom te skup općenamjenskih svijetlih i tamnih tema. Povežite jedan stilski list i izgled na razini vlade je uključen; pomoćnik `theme-picker` mijenja ih tijekom izvođenja.
 
 ## Kako se Lily uspoređuje
 

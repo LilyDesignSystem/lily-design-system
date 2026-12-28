@@ -152,7 +152,7 @@ Need on soovitused, mitte nõuded. Asenda need oma brändipaletiga ja Lily kaasn
 
 ## Valmisteemad
 
-Ei taha CSS-i nullist kirjutada? Lily tarnib **63 iseseisvat viiteteemat** kataloogis [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Igaüks on üks stiilifail, mis sihib Lily klassihaake – lingi see ja oledki kujundatud:
+Ei taha CSS-i nullist kirjutada? Lily tarnib **74 iseseisvat viiteteemat** kataloogis [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Igaüks on üks stiilifail, mis sihib Lily klassihaake – lingi see ja oledki kujundatud:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanooniline monorepo tarnib lisaks kaks [Claude Skills](https://code.claude.com/
 
 Komponent renderdub, kuid näeb välja kujundamata
 
-See on päisteta nii, nagu ette nähtud – komponendiga ei kaasne CSS-i. Kirjuta CSS komponendi kebab-case klassi vastu (näidatud igal [kataloogilehel](https://lilydesignsystem.com/components/)) või lingi üks [63 valmisteemast](#themes).
+See on päisteta nii, nagu ette nähtud – komponendiga ei kaasne CSS-i. Kirjuta CSS komponendi kebab-case klassi vastu (näidatud igal [kataloogilehel](https://lilydesignsystem.com/components/)) või lingi üks [74 valmisteemast](#themes).
 
 Mu CSS ei tundu teema peal kehtivat
 
@@ -240,7 +240,7 @@ Peaks küll – teemaselektorid on mähitud `:where(...)`-sse, millel on null sp
 
 pnpm install ebaõnnestub peer- või versioonitõrkega
 
-Kasuta praegust pnpm-i (v10+) ja Node 22+. Iga alamprojekt kinnitab oma raamistikuversioonid oma `package.json`-is; kui sinu globaalne tööriistaahel on vanem, on `pnpm env use --global lts` kiireim lahendus.
+Kasuta praegust pnpm-i (v10+) ja Node 26+. Iga alamprojekt kinnitab oma raamistikuversioonid oma `package.json`-is; kui sinu globaalne tööriistaahel on vanem, on `pnpm env use --global lts` kiireim lahendus.
 
 Ekraanilugeja teatab juhtelemendi vale nime
 
@@ -278,7 +278,7 @@ Ava teemad ja PR-id aadressil [github.com/LilyDesignSystem/lily-design-system](h
 
 Miks päisteta, mitte kujundatud?
 
-Eelkujundatud komponendid on mugavad – kuni need ei sobi sinu brändiga. Päisteta komponendid nõuavad alguses veidi rohkem tööd, kuid annavad sulle täieliku kontrolli visuaalse disaini üle. Näiterakendused ja 63 teemat näitavad kujundamise viise; võid need üle võtta või täielikult asendada. Pikem argument on lehel [Miks Lily](https://lilydesignsystem.com/et-ee/why/).
+Eelkujundatud komponendid on mugavad – kuni need ei sobi sinu brändiga. Päisteta komponendid nõuavad alguses veidi rohkem tööd, kuid annavad sulle täieliku kontrolli visuaalse disaini üle. Näiterakendused ja 74 teemat näitavad kujundamise viise; võid need üle võtta või täielikult asendada. Pikem argument on lehel [Miks Lily](https://lilydesignsystem.com/et-ee/why/).
 
 Miks nii palju komponente?
 

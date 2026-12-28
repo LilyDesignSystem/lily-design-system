@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Non esiste una libreria o un plugin Figma di Lily mantenuti. I design token dei 63 temi di riferimento sono pubblicati in formato DTCG e possono essere importati in Figma oggi con un plugin della community esistente.
+Description: Non esiste una libreria o un plugin Figma di Lily mantenuti. I design token dei 74 temi di riferimento sono pubblicati in formato DTCG e possono essere importati in Figma oggi con un plugin della community esistente.
 
 # Nessuna libreria Figma mantenuta — ecco cosa esiste invece
 
@@ -14,7 +14,7 @@ Non esiste una libreria ufficiale di componenti Lily in Figma né un plugin Figm
 
 ## Cosa esiste oggi
 
-Ciascuno dei 63 temi di riferimento ha le proprie primitive di design token — colore, raggio, dimensione, bordo — pubblicate in [formato DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) in [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Quel formato è esattamente ciò che gli strumenti moderni per i token leggono. Puoi portare tu stesso la palette di un tema Lily in Figma, adesso, senza alcun plugin di questo progetto:
+Ciascuno dei 74 temi di riferimento ha le proprie primitive di design token — colore, raggio, dimensione, bordo — pubblicate in [formato DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) in [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Quel formato è esattamente ciò che gli strumenti moderni per i token leggono. Puoi portare tu stesso la palette di un tema Lily in Figma, adesso, senza alcun plugin di questo progetto:
 
 1. Installa il plugin della community [Tokens Studio for Figma](https://tokens.studio/) (o l'importazione Variables di Figma, dove il tuo piano supporta l'importazione DTCG).
 2. Importa `themes/tokens/{theme-slug}.json` per il tema che vuoi — ad esempio `united-kingdom-national-health-service-england-for-patients.json`.

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: M'hemmx librerija jew plugin Figma ta' Lily miżmum. It-tokens tad-disinn tas-63 tema ta' referenza huma ppubblikati fil-format DTCG u jistgħu jiġu importati f'Figma llum b'plugin eżistenti tal-komunità.
+Description: M'hemmx librerija jew plugin Figma ta' Lily miżmum. It-tokens tad-disinn tas-74 tema ta' referenza huma ppubblikati fil-format DTCG u jistgħu jiġu importati f'Figma llum b'plugin eżistenti tal-komunità.
 
 # L-ebda librerija Figma miżmuma — hawn dak li jeżisti minflok
 
@@ -14,7 +14,7 @@ M'hemmx librerija uffiċjali ta' komponenti ta' Lily f'Figma, u l-ebda plugin Fi
 
 ## X'jeżisti llum
 
-Kull waħda mis-63 tema ta' referenza għandha l-primittivi tat-tokens tad-disinn tagħha — kulur, raġġ, daqs, bordura — ippubblikati fil- [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) f' [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dak il-format huwa eżattament dak li jaqraw l-għodod moderni tat-tokens. Tista' ġġib il-palett ta' tema ta' Lily f'Figma int stess, issa, mingħajr plugin minn dan il-proġett:
+Kull waħda mis-74 tema ta' referenza għandha l-primittivi tat-tokens tad-disinn tagħha — kulur, raġġ, daqs, bordura — ippubblikati fil- [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) f' [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dak il-format huwa eżattament dak li jaqraw l-għodod moderni tat-tokens. Tista' ġġib il-palett ta' tema ta' Lily f'Figma int stess, issa, mingħajr plugin minn dan il-proġett:
 
 1. Installa l-plugin tal-komunità [Tokens Studio for Figma](https://tokens.studio/) (jew l-importazzjoni Variables ta' Figma stess, fejn il-pjan tiegħek jappoġġja l-importazzjoni DTCG).
 2. Importa `themes/tokens/{theme-slug}.json` għat-tema li trid — pereżempju `united-kingdom-national-health-service-england-for-patients.json`.

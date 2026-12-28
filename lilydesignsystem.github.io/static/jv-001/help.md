@@ -152,7 +152,7 @@ Iki saran, dudu syarat. Ganti nganggo palet mérek sampéyan dhéwé lan Lily me
 
 ## Tema siap
 
-Ora péngin nulis CSS saka nol? Lily nyedhiyakaké **63 tema rujukan mandiri** ing direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Saben siji iku siji stylesheet sing nargetaké pancingan kelas Lily — sambungna lan sampéyan wis digayani:
+Ora péngin nulis CSS saka nol? Lily nyedhiyakaké **74 tema rujukan mandiri** ing direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Saben siji iku siji stylesheet sing nargetaké pancingan kelas Lily — sambungna lan sampéyan wis digayani:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo kanonik uga ngirim loro [Claude Skills](https://code.claude.com/docs/en
 
 Komponèn dirender nanging katon ora digayani
 
-Kuwi tanpa sirah sing makarya kaya sing dikarepaké — ora ana CSS sing teka karo komponèn. Tulisen CSS kanggo kelas kebab-case komponèn (dituduhaké ing saben [kaca katalog](https://lilydesignsystem.com/components/)) utawa sambungna salah siji saka [63 tema siap](#themes).
+Kuwi tanpa sirah sing makarya kaya sing dikarepaké — ora ana CSS sing teka karo komponèn. Tulisen CSS kanggo kelas kebab-case komponèn (dituduhaké ing saben [kaca katalog](https://lilydesignsystem.com/components/)) utawa sambungna salah siji saka [74 tema siap](#themes).
 
 CSS-ku ora katon ditrapaké ing ndhuwur tema
 
@@ -240,7 +240,7 @@ Mestiné ditrapaké — selektor tema dibungkus ing `:where(...)`, sing duwé sp
 
 pnpm install gagal kanthi kesalahan peer utawa versi
 
-Gunakna pnpm saiki (v10+) lan Node 22+. Saben subproyèk nancepaké versi frameworké ing `package.json`dhéwé; yèn rantai piranti global sampéyan luwih lawas, `pnpm env use --global lts` iku pangapura paling cepet.
+Gunakna pnpm saiki (v10+) lan Node 26+. Saben subproyèk nancepaké versi frameworké ing `package.json`dhéwé; yèn rantai piranti global sampéyan luwih lawas, `pnpm env use --global lts` iku pangapura paling cepet.
 
 Pembaca layar ngumumaké jeneng sing salah kanggo kontrol
 
@@ -278,7 +278,7 @@ Bukak issue lan PR ing [github.com/LilyDesignSystem/lily-design-system](https://
 
 Kenging punapa tanpa sirah tinimbang digayani?
 
-Komponèn sing wis digayani iku kepénak — nganti ora cocog karo mérek sampéyan. Komponèn tanpa sirah mbutuhaké tenaga rada luwih ing wiwitan nanging menehi kontrol kabèh ing desain visual. Aplikasi conto lan 63 tema nuduhaké cara menehi gaya; sampéyan bisa njupuk kuwi utawa ngganti kabèh. Argumen sing luwih dawa ana ing [Kenging punapa Lily](https://lilydesignsystem.com/jv-001/why/).
+Komponèn sing wis digayani iku kepénak — nganti ora cocog karo mérek sampéyan. Komponèn tanpa sirah mbutuhaké tenaga rada luwih ing wiwitan nanging menehi kontrol kabèh ing desain visual. Aplikasi conto lan 74 tema nuduhaké cara menehi gaya; sampéyan bisa njupuk kuwi utawa ngganti kabèh. Argumen sing luwih dawa ana ing [Kenging punapa Lily](https://lilydesignsystem.com/jv-001/why/).
 
 Kenging punapa komponèné akèh banget?
 

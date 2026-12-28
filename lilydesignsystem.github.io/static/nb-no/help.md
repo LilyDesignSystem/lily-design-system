@@ -152,7 +152,7 @@ Dette er forslag, ikke krav. Bytt dem ut med din egen merkevarepalett, så følg
 
 ## Ferdige temaer
 
-Vil du ikke skrive CSS fra bunnen av? Lily leveres med **63 frittstående referansetemaer** i katalogen [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Hvert er ett stilark som retter seg mot Lilys klassekroker — lenk til det, så er du stilet:
+Vil du ikke skrive CSS fra bunnen av? Lily leveres med **74 frittstående referansetemaer** i katalogen [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Hvert er ett stilark som retter seg mot Lilys klassekroker — lenk til det, så er du stilet:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Det kanoniske monorepoet leverer i tillegg to [Claude Skills](https://code.claud
 
 En komponent gjengis, men ser ustilet ut
 
-Det er hodeløs som fungerer som tiltenkt — ingen CSS følger med komponenten. Skriv enten CSS mot komponentens kebab-case-klasse (vist på hver [katalogside](https://lilydesignsystem.com/components/)) eller lenk til ett av de [63 ferdige temaene](#themes).
+Det er hodeløs som fungerer som tiltenkt — ingen CSS følger med komponenten. Skriv enten CSS mot komponentens kebab-case-klasse (vist på hver [katalogside](https://lilydesignsystem.com/components/)) eller lenk til ett av de [74 ferdige temaene](#themes).
 
 CSS-en min ser ikke ut til å gjelde over et tema
 
@@ -240,7 +240,7 @@ Den skal — temavelgere er pakket inn i `:where(...)`, som har null spesifisite
 
 pnpm install feiler med en peer- eller versjonsfeil
 
-Bruk en nåværende pnpm (v10+) og Node 22+. Hvert delprosjekt fester rammeverksversjonene sine i sin egen `package.json`; hvis det globale verktøysettet ditt er eldre, `pnpm env use --global lts` er den raskeste løsningen.
+Bruk en nåværende pnpm (v10+) og Node 26+. Hvert delprosjekt fester rammeverksversjonene sine i sin egen `package.json`; hvis det globale verktøysettet ditt er eldre, `pnpm env use --global lts` er den raskeste løsningen.
 
 Skjermleseren kunngjør feil navn på en kontroll
 
@@ -278,7 +278,7 @@ Lily er ung og ønsker samarbeid velkommen. De mest nyttige bidragene akkurat n�
 
 Hvorfor hodeløs i stedet for stilet?
 
-Ferdig stilede komponenter er praktiske — helt til de ikke passer merkevaren din. Hodeløse komponenter er litt mer jobb i starten, men gir deg full kontroll over det visuelle designet. Eksempelappene og de 63 temaene viser måter å style dem på; du kan ta dem eller bytte dem ut helt. Det lengre argumentet står på [Hvorfor Lily](https://lilydesignsystem.com/nb-no/why/).
+Ferdig stilede komponenter er praktiske — helt til de ikke passer merkevaren din. Hodeløse komponenter er litt mer jobb i starten, men gir deg full kontroll over det visuelle designet. Eksempelappene og de 74 temaene viser måter å style dem på; du kan ta dem eller bytte dem ut helt. Det lengre argumentet står på [Hvorfor Lily](https://lilydesignsystem.com/nb-no/why/).
 
 Hvorfor så mange komponenter?
 

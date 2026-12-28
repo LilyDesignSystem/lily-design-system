@@ -19,7 +19,7 @@ Dahil bawat component ay may matatag na class hook at purong istruktura, nananat
 - **Accessible bilang default.** Ang WCAG 2.2 AAA ang target para sa bawat component. Sumusunod ang mga pattern sa WAI-ARIA Authoring Practices; ang bawat interactive na component ay magagamit gamit ang keyboard na may dokumentadong kontrata; pinapanatili ng mga halimbawang app ang malinis na axe-core baseline.
 - **Maaaring i-internationalize sa disenyo.** Ang bawat string na nakikita ng user — bawat label, error, at anunsyo — ay prop na may matatag na pangalan sa lahat ng framework, kaya natural na dumadaloy ang pagsasalin. Namamana ang RTL at bidirectional na teksto mula sa iyong `dir`. Tinatanggap ng mga component na nakakaalam ng locale ang locale bilang prop, palaging tahasan.
 - **Isang catalog, walong framework.** Ang parehong 674 component (639 bilang native na Web Components) na may parehong class hook at kombensyon ng prop sa HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, at Web Components. Nalilipat ang iyong CSS at kaalaman ng koponan sa iba't ibang stack.
-- **Walang pinapanigan na estratehiya sa CSS.** Isang matatag na kebab-case na klase sa bawat ugat ng component. Semantic CSS, mga utility ng Tailwind, CSS-in-JS, o isa sa 63 handa nang tema — tinatanggap sila lahat ng Lily at maayos na umiiwas sa daan.
+- **Walang pinapanigan na estratehiya sa CSS.** Isang matatag na kebab-case na klase sa bawat ugat ng component. Semantic CSS, mga utility ng Tailwind, CSS-in-JS, o isa sa 74 handa nang tema — tinatanggap sila lahat ng Lily at maayos na umiiwas sa daan.
 - **Libre, magpakailanman, sa iyong mga tuntunin.** Open source sa ilalim ng pinili mong BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, o GPL-3.0. Walang pro tier, walang seat license, walang telemetry.
 
 ## Lalim kung saan mahalaga
@@ -27,13 +27,13 @@ Dahil bawat component ay may matatag na class hook at purong istruktura, nananat
 Higit sa karaniwang mga button at dialog, mas malayo ang abot ng catalog kaysa sa karamihan:
 
 - **Mga pattern ng pampublikong sektor** na sinaliksik mula sa mga design system ng NHS UK, GOV.UK, USWDS, at ONS — mga buod ng error, babalang callout, buod na listahan, phase banner, skip link.
-- **140 component ng pambansang personal na identifier** na sumasaklaw sa mga identifier para sa kalusugan, pambansang ID, buwis, at pasaporte sa mahigit 50 bansa, na bawat isa ay nagdodokumento ng format at algorithm ng pagpapatunay nito.
+- **188 component ng pambansang personal na identifier** na sumasaklaw sa mga identifier para sa kalusugan, pambansang ID, buwis, at pasaporte sa mahigit 50 bansa, na bawat isa ay nagdodokumento ng format at algorithm ng pagpapatunay nito.
 - **Mga editorial at scrollytelling na primitive** na hinango mula sa Reuters Graphics — mga layout ng artikulo, scroller, timeline, tile map.
 - **Mga picker helper** — maliliit na package na may-ari ng isang interaksyon mula simula hanggang wakas: pagpapalit ng tema (na may runtime na paglo-load ng stylesheet), wika, laki ng teksto, nabawasang galaw, paghahanap, mga link ng pahina, pagbabahagi, at pagpasok ng petsa-oras. Bawat isa ay headless na icon button na nagbubukas ng popup — hindi native na `<select>` — na may built-in na persistence at kaligtasan sa SSR.
 
 ## Mga tema para sa pampublikong sektor, handa na agad
 
-May kasamang 63 standalone na reference na tema ang Lily na direktang tumututok sa mga class hook nito: NHS England, NHS Scotland, at NHS Wales (bawat isa sa mga variant para sa pasyente at practitioner), GOV.UK, USWDS, mga palette na inspirasyon ng Adobe Spectrum at Mozilla Protocol, at isang hanay ng pangkalahatang liwanag at madilim na tema. Mag-link ng isang stylesheet at gumagana na ang hitsurang pang-gobyerno; ang `theme-picker` helper ang magpapalit sa mga ito sa runtime.
+May kasamang 74 standalone na reference na tema ang Lily na direktang tumututok sa mga class hook nito: NHS England, NHS Scotland, at NHS Wales (bawat isa sa mga variant para sa pasyente at practitioner), GOV.UK, USWDS, mga palette na inspirasyon ng Adobe Spectrum at Mozilla Protocol, at isang hanay ng pangkalahatang liwanag at madilim na tema. Mag-link ng isang stylesheet at gumagana na ang hitsurang pang-gobyerno; ang `theme-picker` helper ang magpapalit sa mga ito sa runtime.
 
 ## Paano naghahambing ang Lily
 

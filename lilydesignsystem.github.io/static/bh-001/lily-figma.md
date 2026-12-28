@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: कवनो अनुरक्षित Lily Figma लाइब्रेरी भा प्लगइन नइखे। 63 संदर्भ थीम के डिजाइन टोकन DTCG प्रारूप में प्रकाशित बाड़ें आ आज मौजूद समुदाय प्लगइन से Figma में आयात हो सकेलें।
+Description: कवनो अनुरक्षित Lily Figma लाइब्रेरी भा प्लगइन नइखे। 74 संदर्भ थीम के डिजाइन टोकन DTCG प्रारूप में प्रकाशित बाड़ें आ आज मौजूद समुदाय प्लगइन से Figma में आयात हो सकेलें।
 
 # कवनो अनुरक्षित Figma लाइब्रेरी नइखे — एकरा बदले जवन बा
 
@@ -14,7 +14,7 @@ Figma में कवनो आधिकारिक Lily घटक लाइ�
 
 ## जवन आज बा
 
-63 संदर्भ थीम में से हर एक के आपन डिजाइन-टोकन आधार तत्व बाड़ें — रंग, त्रिज्या, आकार, किनारा — एहमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) इहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। उ प्रारूप ठीक उहे ह जवन आधुनिक टोकन उपकरण पढ़ेलें। रउआ Lily थीम के पैलेट खुद, अबहिएं, एह परियोजना के कवनो प्लगइन के बिना Figma में खींच सकीले:
+74 संदर्भ थीम में से हर एक के आपन डिजाइन-टोकन आधार तत्व बाड़ें — रंग, त्रिज्या, आकार, किनारा — एहमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) इहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। उ प्रारूप ठीक उहे ह जवन आधुनिक टोकन उपकरण पढ़ेलें। रउआ Lily थीम के पैलेट खुद, अबहिएं, एह परियोजना के कवनो प्लगइन के बिना Figma में खींच सकीले:
 
 1. समुदाय के [Tokens Studio for Figma](https://tokens.studio/) प्लगइन स्थापित करीं (भा Figma के आपन Variables आयात, जहाँ रउआ के योजना DTCG आयात के समर्थन करेला)।
 2. आयात करीं `themes/tokens/{theme-slug}.json` जवन थीम चाहीं ओकरा खातिर — उदाहरण खातिर `united-kingdom-national-health-service-england-for-patients.json`.

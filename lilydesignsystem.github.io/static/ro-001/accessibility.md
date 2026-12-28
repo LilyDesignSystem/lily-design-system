@@ -11,9 +11,9 @@ Cuvântul *țintește* este ales deliberat. Această pagină spune exact ce este
 ## Verificat continuu
 
 - Elementul semantic canonic, atributele ARIA și cârligele de clasă ale fiecărei componente — confirmate de suite de teste unitare pentru fiecare framework (peste 15.000 de cazuri în șapte framework-uri).
-- Fiecare dintre cele 608 de pagini demo de componente din aplicația-exemplu SvelteKit este curată conform axe (seturile de reguli WCAG 2.0/2.1 A+AA și 2.2 AA) — parcurgerea întregului catalog, stabilită prima dată ca linie de bază la 2026-08-27 și rulată din nou la 2026-10-06 — plus linii de bază pe aplicație pentru pagina principală, catalog și rutele compuse din toate cele șapte aplicații-exemplu.
+- Fiecare dintre cele 674 de pagini demo de componente din aplicația-exemplu SvelteKit este curată conform axe (seturile de reguli WCAG 2.0/2.1 A+AA și 2.2 AA) — parcurgerea întregului catalog, stabilită prima dată ca linie de bază la 2026-08-27 și rulată din nou la 2026-12-28 — plus linii de bază pe aplicație pentru pagina principală, catalog și rutele compuse din toate cele șapte aplicații-exemplu.
 - Contracte de tastatură pentru fiecare componentă interactivă, documentate în metadatele canonice ale fiecărei componente și exersate de suite; pachetele de ajutor rulează în plus specificații Playwright în browsere reale.
-- Praguri minime pentru dimensiunea țintei conform WCAG 2.2 și protecții împotriva depășirii în toate cele 63 de teme; link de salt, repere și fără depășire orizontală la patru viewport-uri pe aplicație; `lang`/`dir` aplicarea, inclusiv inversarea RTL.
+- Praguri minime pentru dimensiunea țintei conform WCAG 2.2 și protecții împotriva depășirii în toate cele 74 de teme; link de salt, repere și fără depășire orizontală la patru viewport-uri pe aplicație; `lang`/`dir` aplicarea, inclusiv inversarea RTL.
 
 ## Neverificat de nimic
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ਕੋਈ ਸਾਂਭੀ ਹੋਈ Lily Figma ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਪਲੱਗਇਨ ਨਹੀਂ ਹੈ। 63 ਹਵਾਲਾ ਥੀਮਾਂ ਦੇ ਡਿਜ਼ਾਈਨ ਟੋਕਨ DTCG ਫਾਰਮੈਟ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਹਨ ਅਤੇ ਅੱਜ ਮੌਜੂਦਾ ਕਮਿਊਨਿਟੀ ਪਲੱਗਇਨ ਨਾਲ Figma ਵਿੱਚ ਆਯਾਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+Description: ਕੋਈ ਸਾਂਭੀ ਹੋਈ Lily Figma ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਪਲੱਗਇਨ ਨਹੀਂ ਹੈ। 74 ਹਵਾਲਾ ਥੀਮਾਂ ਦੇ ਡਿਜ਼ਾਈਨ ਟੋਕਨ DTCG ਫਾਰਮੈਟ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਹਨ ਅਤੇ ਅੱਜ ਮੌਜੂਦਾ ਕਮਿਊਨਿਟੀ ਪਲੱਗਇਨ ਨਾਲ Figma ਵਿੱਚ ਆਯਾਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
 
 # ਕੋਈ ਸਾਂਭੀ ਹੋਈ Figma ਲਾਇਬ੍ਰੇਰੀ ਨਹੀਂ — ਇਸਦੀ ਥਾਂ ਕੀ ਮੌਜੂਦ ਹੈ
 
@@ -14,7 +14,7 @@ Figma ਵਿੱਚ ਕੋਈ ਅਧਿਕਾਰਤ Lily ਕੰਪੋਨੈਂਟ
 
 ## ਅੱਜ ਕੀ ਮੌਜੂਦ ਹੈ
 
-63 ਹਵਾਲਾ ਥੀਮਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਦੇ ਆਪਣੇ ਡਿਜ਼ਾਈਨ-ਟੋਕਨ ਮੂਲ ਤੱਤ ਹਨ — ਰੰਗ, ਅਰਧ-ਵਿਆਸ, ਆਕਾਰ, ਬਾਰਡਰ — ਇਸ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ [DTCG 2025.10 ਫਾਰਮੈਟ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ਇੱਥੇ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। ਉਹ ਫਾਰਮੈਟ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਆਧੁਨਿਕ ਟੋਕਨ ਟੂਲ ਪੜ੍ਹਦੇ ਹਨ। ਤੁਸੀਂ Lily ਥੀਮ ਦਾ ਪੈਲੇਟ ਆਪ ਹੀ, ਹੁਣੇ, ਇਸ ਪ੍ਰੋਜੈਕਟ ਦੇ ਕਿਸੇ ਪਲੱਗਇਨ ਤੋਂ ਬਿਨਾਂ Figma ਵਿੱਚ ਖਿੱਚ ਸਕਦੇ ਹੋ:
+74 ਹਵਾਲਾ ਥੀਮਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਦੇ ਆਪਣੇ ਡਿਜ਼ਾਈਨ-ਟੋਕਨ ਮੂਲ ਤੱਤ ਹਨ — ਰੰਗ, ਅਰਧ-ਵਿਆਸ, ਆਕਾਰ, ਬਾਰਡਰ — ਇਸ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ [DTCG 2025.10 ਫਾਰਮੈਟ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ਇੱਥੇ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। ਉਹ ਫਾਰਮੈਟ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਆਧੁਨਿਕ ਟੋਕਨ ਟੂਲ ਪੜ੍ਹਦੇ ਹਨ। ਤੁਸੀਂ Lily ਥੀਮ ਦਾ ਪੈਲੇਟ ਆਪ ਹੀ, ਹੁਣੇ, ਇਸ ਪ੍ਰੋਜੈਕਟ ਦੇ ਕਿਸੇ ਪਲੱਗਇਨ ਤੋਂ ਬਿਨਾਂ Figma ਵਿੱਚ ਖਿੱਚ ਸਕਦੇ ਹੋ:
 
 1. ਕਮਿਊਨਿਟੀ [Tokens Studio for Figma](https://tokens.studio/) ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਕਰੋ (ਜਾਂ Figma ਦਾ ਆਪਣਾ Variables ਆਯਾਤ, ਜਿੱਥੇ ਤੁਹਾਡੀ ਯੋਜਨਾ DTCG ਆਯਾਤ ਨੂੰ ਸਹਾਰਾ ਦਿੰਦੀ ਹੈ)।
 2. ਆਯਾਤ ਕਰੋ `themes/tokens/{theme-slug}.json` ਜਿਹੜੇ ਥੀਮ ਲਈ ਚਾਹੋ — ਉਦਾਹਰਨ ਲਈ `united-kingdom-national-health-service-england-for-patients.json`.

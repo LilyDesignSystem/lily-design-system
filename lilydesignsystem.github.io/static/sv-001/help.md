@@ -152,7 +152,7 @@ Det här är förslag, inte krav. Ersätt dem med din egen varumärkespalett så
 
 ## Färdiga teman
 
-Vill du inte skriva CSS från grunden? Lily levereras med **63 fristående referensteman** i katalogen [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Varje tema är en formatmall som riktar sig mot Lilys klasskrokar – länka den så är du formgiven:
+Vill du inte skriva CSS från grunden? Lily levereras med **74 fristående referensteman** i katalogen [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Varje tema är en formatmall som riktar sig mot Lilys klasskrokar – länka den så är du formgiven:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Det kanoniska monorepot levererar dessutom två [Claude Skills](https://code.cla
 
 En komponent renderas men ser oformgiven ut
 
-Det är huvudlöst som det är tänkt – ingen CSS följer med komponenten. Skriv antingen CSS mot komponentens klass i kebab-case (visas på varje [katalogsida](https://lilydesignsystem.com/components/)) eller länka ett av de [63 färdiga temana](#themes).
+Det är huvudlöst som det är tänkt – ingen CSS följer med komponenten. Skriv antingen CSS mot komponentens klass i kebab-case (visas på varje [katalogsida](https://lilydesignsystem.com/components/)) eller länka ett av de [74 färdiga temana](#themes).
 
 Min CSS verkar inte gälla över ett tema
 
@@ -240,7 +240,7 @@ Den bör göra det – temaväljare är inslagna i `:where(...)`, som har noll s
 
 pnpm install misslyckas med ett fel om peer eller version
 
-Använd en aktuell pnpm (v10+) och Node 22+. Varje delprojekt fäster sina ramverksversioner i sin egen `package.json`; om din globala verktygskedja är äldre är `pnpm env use --global lts` den snabbaste lösningen.
+Använd en aktuell pnpm (v10+) och Node 26+. Varje delprojekt fäster sina ramverksversioner i sin egen `package.json`; om din globala verktygskedja är äldre är `pnpm env use --global lts` den snabbaste lösningen.
 
 Skärmläsaren läser upp fel namn för en kontroll
 
@@ -278,7 +278,7 @@ Lily är ungt och välkomnar samarbete. De mest användbara bidragen just nu är
 
 Varför huvudlöst i stället för formgivet?
 
-Färdigformgivna komponenter är bekväma – tills de inte matchar ditt varumärke. Huvudlösa komponenter kräver lite mer arbete i början men ger dig full kontroll över den visuella designen. Exempelapparna och de 63 temana visar sätt att formge dem; du kan ta dem eller ersätta dem helt. Det längre resonemanget finns på [Varför Lily](https://lilydesignsystem.com/sv-001/why/).
+Färdigformgivna komponenter är bekväma – tills de inte matchar ditt varumärke. Huvudlösa komponenter kräver lite mer arbete i början men ger dig full kontroll över den visuella designen. Exempelapparna och de 74 temana visar sätt att formge dem; du kan ta dem eller ersätta dem helt. Det längre resonemanget finns på [Varför Lily](https://lilydesignsystem.com/sv-001/why/).
 
 Varför så många komponenter?
 

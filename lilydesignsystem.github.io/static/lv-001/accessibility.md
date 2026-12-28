@@ -11,9 +11,9 @@ Vārds *mērķē* ir izvēlēts apzināti. Šī lapa precīzi norāda, kas tiek 
 ## Pārbaudīts nepārtraukti
 
 - Katras komponentes kanoniskais semantiskais elements, ARIA atribūti un klases āķi — apstiprināti ar vienību testu komplektiem katram ietvaram (vairāk nekā 15 000 gadījumu septiņos ietvaros).
-- Katra no 608 komponentes demonstrācijas lapām SvelteKit paraugu lietotnē ir tīra pēc axe (WCAG 2.0/2.1 A+AA un 2.2 AA noteikumu kopas) — visa kataloga pārskats, pirmoreiz fiksēts kā bāzes līnija 2026-08-27 un atkārtoti palaists 2026-10-06 — plus bāzes līnijas katrai lietotnei sākumlapai, katalogam un saliktajiem maršrutiem visās septiņās paraugu lietotnēs.
+- Katra no 674 komponentes demonstrācijas lapām SvelteKit paraugu lietotnē ir tīra pēc axe (WCAG 2.0/2.1 A+AA un 2.2 AA noteikumu kopas) — visa kataloga pārskats, pirmoreiz fiksēts kā bāzes līnija 2026-08-27 un atkārtoti palaists 2026-12-28 — plus bāzes līnijas katrai lietotnei sākumlapai, katalogam un saliktajiem maršrutiem visās septiņās paraugu lietotnēs.
 - Tastatūras līgumi katrai interaktīvajai komponentei, dokumentēti katras komponentes kanoniskajos metadatos un pārbaudīti ar komplektiem; palīgu pakotnes papildus palaiž Playwright specifikācijas īstās pārlūkprogrammās.
-- WCAG 2.2 mērķa izmēra apakšējās robežas un pārplūdes aizsardzība visās 63 tēmās; izlaišanas saite, orientieri un nekādas horizontālās pārplūdes četros skatlogos uz lietotni; `lang`/`dir` piemērošana, ieskaitot RTL apgriešanu.
+- WCAG 2.2 mērķa izmēra apakšējās robežas un pārplūdes aizsardzība visās 74 tēmās; izlaišanas saite, orientieri un nekādas horizontālās pārplūdes četros skatlogos uz lietotni; `lang`/`dir` piemērošana, ieskaitot RTL apgriešanu.
 
 ## Nekas nepārbauda
 

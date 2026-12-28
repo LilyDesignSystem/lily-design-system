@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Không có thư viện hay plugin Figma nào của Lily được duy trì. Các design token của 63 chủ đề tham chiếu được công bố theo định dạng DTCG và có thể nhập vào Figma ngay hôm nay bằng một plugin cộng đồng có sẵn.
+Description: Không có thư viện hay plugin Figma nào của Lily được duy trì. Các design token của 74 chủ đề tham chiếu được công bố theo định dạng DTCG và có thể nhập vào Figma ngay hôm nay bằng một plugin cộng đồng có sẵn.
 
 # Không có thư viện Figma được duy trì — đây là những gì hiện có
 
@@ -14,7 +14,7 @@ Không có thư viện thành phần Lily chính thức trong Figma, cũng khôn
 
 ## Những gì có hôm nay
 
-Mỗi chủ đề trong 63 chủ đề tham chiếu có các token thiết kế cơ bản — màu, bán kính, kích thước, đường viền — được công bố theo [định dạng DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) tại [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Định dạng đó chính là thứ các công cụ token hiện đại đọc được. Bạn có thể tự kéo bảng màu của một chủ đề Lily vào Figma ngay bây giờ, không cần plugin nào từ dự án này:
+Mỗi chủ đề trong 74 chủ đề tham chiếu có các token thiết kế cơ bản — màu, bán kính, kích thước, đường viền — được công bố theo [định dạng DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) tại [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Định dạng đó chính là thứ các công cụ token hiện đại đọc được. Bạn có thể tự kéo bảng màu của một chủ đề Lily vào Figma ngay bây giờ, không cần plugin nào từ dự án này:
 
 1. Cài plugin cộng đồng [Tokens Studio for Figma](https://tokens.studio/) (hoặc tính năng nhập Variables của chính Figma, nếu gói của bạn hỗ trợ nhập DTCG).
 2. Nhập `themes/tokens/{theme-slug}.json` cho chủ đề bạn muốn — ví dụ `united-kingdom-national-health-service-england-for-patients.json`.

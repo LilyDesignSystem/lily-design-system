@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ora ana pustaka utawa plugin Figma Lily sing dijaga. Token desain 63 tema rujukan diterbitaké ing format DTCG lan bisa diimpor menyang Figma saiki nganggo plugin komunitas sing wis ana.
+Description: Ora ana pustaka utawa plugin Figma Lily sing dijaga. Token desain 74 tema rujukan diterbitaké ing format DTCG lan bisa diimpor menyang Figma saiki nganggo plugin komunitas sing wis ana.
 
 # Ora ana pustaka Figma sing dijaga — iki sing ana minangka gantiné
 
@@ -14,7 +14,7 @@ Ora ana pustaka komponen Lily resmi ing Figma, lan ora ana plugin Figma sing dij
 
 ## Sing ana saiki
 
-Saben saka 63 tema rujukan nduwé primitif token desain-é — warna, radius, ukuran, wates — diterbitaké ing [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ing [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format kuwi persis sing diwaca piranti token modern. Sampeyan bisa narik palet tema Lily menyang Figma dhéwé, saiki, tanpa plugin saka proyek iki:
+Saben saka 74 tema rujukan nduwé primitif token desain-é — warna, radius, ukuran, wates — diterbitaké ing [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ing [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format kuwi persis sing diwaca piranti token modern. Sampeyan bisa narik palet tema Lily menyang Figma dhéwé, saiki, tanpa plugin saka proyek iki:
 
 1. Instal plugin komunitas [Tokens Studio for Figma](https://tokens.studio/) (utawa impor Variables Figma dhéwé, yèn paket sampeyan ndhukung impor DTCG).
 2. Impor `themes/tokens/{theme-slug}.json` kanggo tema sing dikarepaké — contoné `united-kingdom-national-health-service-england-for-patients.json`.

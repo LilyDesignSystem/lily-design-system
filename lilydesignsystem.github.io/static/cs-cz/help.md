@@ -152,7 +152,7 @@ Jsou to návrhy, ne požadavky. Nahraďte je paletou vlastní značky a Lily se 
 
 ## Hotové motivy
 
-Nechcete psát CSS od nuly? Lily dodává **63 samostatných referenčních motivů** v adresáři [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Každý je jeden stylopis cílící na háčky tříd Lily — odkažte ho a jste nastylováni:
+Nechcete psát CSS od nuly? Lily dodává **74 samostatných referenčních motivů** v adresáři [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Každý je jeden stylopis cílící na háčky tříd Lily — odkažte ho a jste nastylováni:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanonický monorepozitář navíc dodává dvě [Claude Skills](https://code.cla
 
 Komponenta se vykreslí, ale vypadá nenastylovaně
 
-To je bezhlavost fungující tak, jak má — s komponentou nepřichází žádné CSS. Buď napište CSS pro třídu komponenty v kebab-case (zobrazenou na každé [stránce katalogu](https://lilydesignsystem.com/components/)) nebo odkažte jeden z [63 hotových motivů](#themes).
+To je bezhlavost fungující tak, jak má — s komponentou nepřichází žádné CSS. Buď napište CSS pro třídu komponenty v kebab-case (zobrazenou na každé [stránce katalogu](https://lilydesignsystem.com/components/)) nebo odkažte jeden z [74 hotových motivů](#themes).
 
 Moje CSS se na motivu zřejmě neuplatňuje
 
@@ -240,7 +240,7 @@ Mělo by — selektory motivů jsou obaleny v `:where(...)`, které má nulovou 
 
 pnpm install selhává s chybou peer nebo verze
 
-Použijte aktuální pnpm (v10+) a Node 22+. Každý podprojekt připíná verze svého frameworku ve vlastním `package.json`; pokud je váš globální nástrojový řetězec starší, `pnpm env use --global lts` je nejrychlejší oprava.
+Použijte aktuální pnpm (v10+) a Node 26+. Každý podprojekt připíná verze svého frameworku ve vlastním `package.json`; pokud je váš globální nástrojový řetězec starší, `pnpm env use --global lts` je nejrychlejší oprava.
 
 Čtečka obrazovky oznamuje špatný název ovládacího prvku
 
@@ -278,7 +278,7 @@ Otevírejte issue a PR na [github.com/LilyDesignSystem/lily-design-system](https
 
 Proč bezhlavé, a ne nastylované?
 
-Předstylované komponenty jsou pohodlné — dokud nesedí k vaší značce. Bezhlavé komponenty vyžadují zpočátku trochu víc práce, ale dávají vám plnou kontrolu nad vizuálním návrhem. Ukázkové aplikace a 63 motivů ukazují způsoby, jak je stylovat; můžete je převzít, nebo úplně nahradit. Delší argument je na [Proč Lily](https://lilydesignsystem.com/cs-cz/why/).
+Předstylované komponenty jsou pohodlné — dokud nesedí k vaší značce. Bezhlavé komponenty vyžadují zpočátku trochu víc práce, ale dávají vám plnou kontrolu nad vizuálním návrhem. Ukázkové aplikace a 74 motivů ukazují způsoby, jak je stylovat; můžete je převzít, nebo úplně nahradit. Delší argument je na [Proč Lily](https://lilydesignsystem.com/cs-cz/why/).
 
 Proč tolik komponent?
 

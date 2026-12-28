@@ -152,7 +152,7 @@ Ini hanya saran, bukan keharusan. Ganti dengan palet merek Anda sendiri dan Lily
 
 ## Tema siap pakai
 
-Tidak ingin menulis CSS dari awal? Lily menyertakan **63 tema acuan mandiri** di direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes). Masing-masing adalah satu stylesheet yang menargetkan kelas pengait Lily — tautkan dan tampilan Anda langsung tertata:
+Tidak ingin menulis CSS dari awal? Lily menyertakan **74 tema acuan mandiri** di direktori [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes). Masing-masing adalah satu stylesheet yang menargetkan kelas pengait Lily — tautkan dan tampilan Anda langsung tertata:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo kanonis juga menyertakan dua [Skill Claude](https://code.claude.com/doc
 
 Komponen dirender tetapi tampak tanpa penataan
 
-Itu headless yang bekerja sebagaimana dirancang — tidak ada CSS yang disertakan bersama komponen. Tulis CSS untuk kelas kebab-case komponen (ditampilkan di setiap [halaman katalog](https://lilydesignsystem.com/components/)) atau tautkan salah satu dari [63 tema siap pakai](#themes).
+Itu headless yang bekerja sebagaimana dirancang — tidak ada CSS yang disertakan bersama komponen. Tulis CSS untuk kelas kebab-case komponen (ditampilkan di setiap [halaman katalog](https://lilydesignsystem.com/components/)) atau tautkan salah satu dari [74 tema siap pakai](#themes).
 
 CSS saya sepertinya tidak berlaku di atas tema
 
@@ -240,7 +240,7 @@ Seharusnya berlaku — selektor tema dibungkus dalam `:where(...)`, yang berspes
 
 pnpm install gagal dengan galat peer atau versi
 
-Gunakan pnpm terbaru (v10+) dan Node 22+. Setiap subproyek mengunci versi framework-nya di `package.json`; jika perangkat global Anda lebih lama, `pnpm env use --global lts` adalah perbaikan tercepat.
+Gunakan pnpm terbaru (v10+) dan Node 26+. Setiap subproyek mengunci versi framework-nya di `package.json`; jika perangkat global Anda lebih lama, `pnpm env use --global lts` adalah perbaikan tercepat.
 
 Pembaca layar mengumumkan nama yang salah untuk sebuah kontrol
 
@@ -278,7 +278,7 @@ Buka isu dan pull request di [github.com/LilyDesignSystem/lily-design-system](ht
 
 Mengapa headless dan bukan bertema bawaan?
 
-Komponen yang sudah tertata memang praktis — sampai tidak cocok dengan merek Anda. Komponen headless sedikit lebih banyak pekerjaan di awal tetapi memberi Anda kendali penuh atas desain visual. Aplikasi contoh dan 63 tema menunjukkan cara menatanya; Anda bisa memakainya atau menggantinya sepenuhnya. Argumen yang lebih panjang ada di [Mengapa Lily](https://lilydesignsystem.com/id-my/why/).
+Komponen yang sudah tertata memang praktis — sampai tidak cocok dengan merek Anda. Komponen headless sedikit lebih banyak pekerjaan di awal tetapi memberi Anda kendali penuh atas desain visual. Aplikasi contoh dan 74 tema menunjukkan cara menatanya; Anda bisa memakainya atau menggantinya sepenuhnya. Argumen yang lebih panjang ada di [Mengapa Lily](https://lilydesignsystem.com/id-my/why/).
 
 Mengapa begitu banyak komponen?
 

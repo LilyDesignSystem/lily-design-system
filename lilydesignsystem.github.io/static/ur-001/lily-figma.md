@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: کوئی برقرار رکھی جانے والی Lily Figma لائبریری یا پلگ ان نہیں ہے۔ 63 حوالہ تھیموں کے ڈیزائن ٹوکن DTCG فارمیٹ میں شائع ہیں اور آج موجودہ کمیونٹی پلگ ان سے Figma میں درآمد کیے جا سکتے ہیں۔
+Description: کوئی برقرار رکھی جانے والی Lily Figma لائبریری یا پلگ ان نہیں ہے۔ 74 حوالہ تھیموں کے ڈیزائن ٹوکن DTCG فارمیٹ میں شائع ہیں اور آج موجودہ کمیونٹی پلگ ان سے Figma میں درآمد کیے جا سکتے ہیں۔
 
 # کوئی برقرار رکھی جانے والی Figma لائبریری نہیں — اس کی جگہ جو ہے
 
@@ -14,7 +14,7 @@ Figma میں کوئی سرکاری Lily جزو لائبریری نہیں ہے، 
 
 ## جو آج موجود ہے
 
-63 حوالہ تھیموں میں سے ہر ایک کے اپنے ڈیزائن ٹوکن بنیادی عناصر ہیں — رنگ، رداس، سائز، کنارہ — اس میں شائع [DTCG 2025.10 فارمیٹ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) یہاں [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)۔ وہ فارمیٹ بالکل وہی ہے جو جدید ٹوکن ٹولز پڑھتے ہیں۔ آپ Lily تھیم کا پیلیٹ خود، ابھی، اس منصوبے کے کسی پلگ ان کے بغیر Figma میں کھینچ سکتے ہیں:
+74 حوالہ تھیموں میں سے ہر ایک کے اپنے ڈیزائن ٹوکن بنیادی عناصر ہیں — رنگ، رداس، سائز، کنارہ — اس میں شائع [DTCG 2025.10 فارمیٹ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) یہاں [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)۔ وہ فارمیٹ بالکل وہی ہے جو جدید ٹوکن ٹولز پڑھتے ہیں۔ آپ Lily تھیم کا پیلیٹ خود، ابھی، اس منصوبے کے کسی پلگ ان کے بغیر Figma میں کھینچ سکتے ہیں:
 
 1. کمیونٹی [Tokens Studio for Figma](https://tokens.studio/) پلگ ان انسٹال کریں (یا Figma کی اپنی Variables درآمد، جہاں آپ کا پلان DTCG درآمد کو سپورٹ کرتا ہو)۔
 2. درآمد کریں `themes/tokens/{theme-slug}.json` اپنی پسند کی تھیم کے لیے — مثلاً `united-kingdom-national-health-service-england-for-patients.json`.

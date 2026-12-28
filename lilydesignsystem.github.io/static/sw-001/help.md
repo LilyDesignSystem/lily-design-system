@@ -152,7 +152,7 @@ Haya ni mapendekezo, si masharti. Yabadilishe na paleti ya chapa yako mwenyewe n
 
 ## Mandhari yaliyo tayari
 
-Hutaki kuandika CSS tangu mwanzo? Lily inakuja na **mandhari 63 huru ya marejeo** kwenye saraka ya [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kila moja ni karatasi moja ya mitindo inayolenga vishikio vya darasa vya Lily — iunganishe na umepambwa:
+Hutaki kuandika CSS tangu mwanzo? Lily inakuja na **mandhari 74 huru ya marejeo** kwenye saraka ya [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kila moja ni karatasi moja ya mitindo inayolenga vishikio vya darasa vya Lily — iunganishe na umepambwa:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Hifadhi kuu rasmi pia ina [Claude Skills](https://code.claude.com/docs/en/skills
 
 Kipengele kinaonyeshwa lakini kinaonekana kisicho na mapambo
 
-Hivyo ndivyo bila mwonekano inavyofanya kazi kama ilivyokusudiwa — hakuna CSS inayokuja na kipengele. Andika CSS kwa darasa la kipengele (linaloonyeshwa kwenye kila [ukurasa wa orodha](https://lilydesignsystem.com/components/)) au unganisha mojawapo ya [mandhari 63 yaliyo tayari](#themes).
+Hivyo ndivyo bila mwonekano inavyofanya kazi kama ilivyokusudiwa — hakuna CSS inayokuja na kipengele. Andika CSS kwa darasa la kipengele (linaloonyeshwa kwenye kila [ukurasa wa orodha](https://lilydesignsystem.com/components/)) au unganisha mojawapo ya [mandhari 74 yaliyo tayari](#themes).
 
 CSS yangu haionekani kutumika juu ya mandhari
 
@@ -240,7 +240,7 @@ Inapaswa kutumika — vichaguzi vya mandhari vimefungwa kwa `:where(...)`, ambay
 
 pnpm install inashindwa kwa kosa la utegemezi au toleo
 
-Tumia pnpm ya sasa (v10+) na Node 22+. Kila mradi mdogo hubandika matoleo ya mfumo wake wa kazi kwenye `package.json`yake; kama zana zako za kimataifa ni za zamani, `pnpm env use --global lts` ndiyo suluhisho la haraka zaidi.
+Tumia pnpm ya sasa (v10+) na Node 26+. Kila mradi mdogo hubandika matoleo ya mfumo wake wa kazi kwenye `package.json`yake; kama zana zako za kimataifa ni za zamani, `pnpm env use --global lts` ndiyo suluhisho la haraka zaidi.
 
 Kisomaji skrini kinatangaza jina lisilo sahihi kwa kidhibiti
 
@@ -278,7 +278,7 @@ Fungua masuala na maombi ya kuvuta kwenye [github.com/LilyDesignSystem/lily-desi
 
 Kwa nini bila mwonekano badala ya kuwa na mapambo?
 
-Vipengele vilivyopambwa tayari ni vya kufaa — hadi vinaposhindwa kuendana na chapa yako. Vipengele visivyo na mwonekano vinahitaji kazi kidogo zaidi mwanzoni lakini vinakupa udhibiti kamili wa usanifu wa kuona. Programu za mifano na mandhari 63 zinaonyesha njia za kuvipamba; unaweza kuchukua hizo au kuzibadilisha kabisa. Hoja ndefu zaidi iko kwenye [Kwa nini Lily](https://lilydesignsystem.com/sw-001/why/).
+Vipengele vilivyopambwa tayari ni vya kufaa — hadi vinaposhindwa kuendana na chapa yako. Vipengele visivyo na mwonekano vinahitaji kazi kidogo zaidi mwanzoni lakini vinakupa udhibiti kamili wa usanifu wa kuona. Programu za mifano na mandhari 74 zinaonyesha njia za kuvipamba; unaweza kuchukua hizo au kuzibadilisha kabisa. Hoja ndefu zaidi iko kwenye [Kwa nini Lily](https://lilydesignsystem.com/sw-001/why/).
 
 Kwa nini vipengele vingi hivi?
 

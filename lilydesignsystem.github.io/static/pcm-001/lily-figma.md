@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: No Lily Figma library or plugin dey wey dem dey maintain. Di design tokens of di 63 reference themes dem publish for DTCG format and you fit import dem enter Figma today with existing community plugin.
+Description: No Lily Figma library or plugin dey wey dem dey maintain. Di design tokens of di 74 reference themes dem publish for DTCG format and you fit import dem enter Figma today with existing community plugin.
 
 # No maintained Figma library — here na wetin dey instead
 
@@ -14,7 +14,7 @@ No official Lily component library dey for Figma, and no maintained Figma plugin
 
 ## Wetin dey exist today
 
-Each of di 63 reference themes get im own design-token primitives — colour, radius, size, border — wey dem publish for [DTCG 2025.10 format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) for [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat format na exactly wetin modern token tooling dey read. You fit pull Lily theme palette enter Figma yourself, right now, without any plugin from dis project:
+Each of di 74 reference themes get im own design-token primitives — colour, radius, size, border — wey dem publish for [DTCG 2025.10 format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) for [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat format na exactly wetin modern token tooling dey read. You fit pull Lily theme palette enter Figma yourself, right now, without any plugin from dis project:
 
 1. Install di community [Tokens Studio for Figma](https://tokens.studio/) plugin (or Figma own Variables import, where your plan support DTCG import).
 2. Import `themes/tokens/{theme-slug}.json` for whichever theme you want — for example `united-kingdom-national-health-service-england-for-patients.json`.

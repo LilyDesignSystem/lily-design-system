@@ -19,7 +19,7 @@ Because ilka component cairries a stable class hook an pure structure, yer styli
 - **Accessible bi defauld.** WCAG 2.2 AAA is the target for ilka component. Patterns follae the WAI-ARIA Authoring Practices; ilka interactive component is keyboard-operable wi a documentit contract; the example apps haud a clean axe-core baseline.
 - **Internationalizable bi construction.** Ilka uiser-facin string — ilka label, error, an announcement — is a prop wi stable names athort frameworks, sae translation flows naturally. RTL an bidirectional text inherit frae yer `dir`. Locale-awaur components tak the locale as a prop, aye explicitly.
 - **Ae catalog, aicht frameworks.** The same 674 components (639 as native Web Components) wi the same class hooks an prop conventions in HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, an Web Components. Yer CSS an yer team's knowledge transfer athort stacks.
-- **CSS-strategy agnostic.** Ae stable kebab-case class per component root. Semantic CSS, Tailwind utilities, CSS-in-JS, or ane o the 63 ready-made themes — Lily walcomes them aw an gits oot the road gracefully.
+- **CSS-strategy agnostic.** Ae stable kebab-case class per component root. Semantic CSS, Tailwind utilities, CSS-in-JS, or ane o the 74 ready-made themes — Lily walcomes them aw an gits oot the road gracefully.
 - **Free, forever, on yer ain terms.** Open source unner yer choice o BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, or GPL-3.0. Nae pro tier, nae seat licences, nae telemetry.
 
 ## Depth whaur it maitters
@@ -27,13 +27,13 @@ Because ilka component cairries a stable class hook an pure structure, yer styli
 Ayont the usual buttons an dialogs, the catalog reaches further than maist:
 
 - **Public-sector patterns** researched frae the NHS UK, GOV.UK, USWDS, an ONS design systems — error summaries, warnin callouts, summary lists, phase banners, skip links.
-- **164 national personal identifier components** coverin healthcare, national-ID, tax, an passport identifiers athort 50+ kintras, ilkane documentin its format an validation algorithm.
+- **188 national personal identifier components** coverin healthcare, national-ID, tax, an passport identifiers athort 50+ kintras, ilkane documentin its format an validation algorithm.
 - **Editorial an scrollytelling primitives** adaptit frae Reuters Graphics — article layoots, scrollers, timelines, tile maps.
 - **Picker helpers** — wee packages that ain ae interaction frae stairt tae feenish: theme switchin (wi runtime stylesheet loadin), leid, text size, reduced motion, seek, page links, sharin, an date-time entry. Ilkane is a headless icon button that opens a popup — no a native `<select>` — wi persistence an SSR safety biggit in.
 
 ## Themes for the public sector, oot the box
 
-Lily ships wi 63 standalane reference themes that target its class hooks directly: NHS England, NHS Scotland, an NHS Wales (ilkane in patient-facin an practitioner-facin variants), GOV.UK, USWDS, Adobe Spectrum an Mozilla Protocol inspired palettes, an a set o general-purpose licht an daurk themes. Link ae stylesheet an a govrenment-grade look is on; the `theme-picker` helper swaps them at runtime.
+Lily ships wi 74 standalane reference themes that target its class hooks directly: NHS England, NHS Scotland, an NHS Wales (ilkane in patient-facin an practitioner-facin variants), GOV.UK, USWDS, Adobe Spectrum an Mozilla Protocol inspired palettes, an a set o general-purpose licht an daurk themes. Link ae stylesheet an a govrenment-grade look is on; the `theme-picker` helper swaps them at runtime.
 
 ## Hoo Lily compares
 

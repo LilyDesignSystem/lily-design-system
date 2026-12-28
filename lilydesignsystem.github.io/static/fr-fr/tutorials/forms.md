@@ -37,7 +37,7 @@ Un formulaire à deux champs qui, envoyé avec des erreurs, dit ce qui ne va pas
 
 ## Étape 2 — Vérifier à l'envoi, pas pendant la saisie
 
-Dire à quelqu'un que son adresse e-mail est fausse après une seule lettre n'est que du bruit. Vérifiez à l'envoi. Les 63 thèmes ne présentent déjà un champ comme invalide qu'après qu'il a été modifié puis quitté (`:user-invalid`), ou lorsque vous définissez `aria-invalid="true"`, si bien que rien ne devient rouge au chargement de la page.
+Dire à quelqu'un que son adresse e-mail est fausse après une seule lettre n'est que du bruit. Vérifiez à l'envoi. Les 74 thèmes ne présentent déjà un champ comme invalide qu'après qu'il a été modifié puis quitté (`:user-invalid`), ou lorsque vous définissez `aria-invalid="true"`, si bien que rien ne devient rouge au chargement de la page.
 
 Ne désactivez jamais le bouton d'envoi tant que le formulaire n'est pas valide : un bouton désactivé ne peut pas dire pourquoi.
 

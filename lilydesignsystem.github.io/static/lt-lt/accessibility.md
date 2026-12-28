@@ -11,9 +11,9 @@ Description: Lily prieinamumo deklaracija: ką čia reiškia taikytis į WCAG 2.
 ## Tikrinama nuolat
 
 - Kiekvieno komponento kanoninis semantinis elementas, ARIA atributai ir klasės kabliukai — patvirtinami vienetų testų rinkiniais kiekvienam karkasui (daugiau nei 15 000 atvejų septyniuose karkasuose).
-- Kiekvienas iš 608 komponento demonstracinių puslapių SvelteKit pavyzdinėje programoje yra švarus pagal axe (WCAG 2.0/2.1 A+AA ir 2.2 AA taisyklių rinkiniai) — viso katalogo peržiūra, pirmą kartą nustatyta kaip bazinė linija 2026-08-27 ir paleista iš naujo 2026-10-06 — taip pat bazinės linijos kiekvienai programai pagrindiniam puslapiui, katalogui ir sudėtiniams maršrutams visose septyniose pavyzdinėse programose.
+- Kiekvienas iš 674 komponento demonstracinių puslapių SvelteKit pavyzdinėje programoje yra švarus pagal axe (WCAG 2.0/2.1 A+AA ir 2.2 AA taisyklių rinkiniai) — viso katalogo peržiūra, pirmą kartą nustatyta kaip bazinė linija 2026-08-27 ir paleista iš naujo 2026-12-28 — taip pat bazinės linijos kiekvienai programai pagrindiniam puslapiui, katalogui ir sudėtiniams maršrutams visose septyniose pavyzdinėse programose.
 - Klaviatūros sutartys kiekvienam interaktyviam komponentui, dokumentuotos kiekvieno komponento kanoniniuose metaduomenyse ir išbandomos rinkiniais; pagalbinių paketų papildomai paleidžiamos Playwright specifikacijos tikrose naršyklėse.
-- WCAG 2.2 tikslo dydžio apatinės ribos ir perpildymo apsaugos visose 63 temose; praleidimo nuoroda, orientyrai ir jokio horizontalaus perpildymo keturiuose peržiūros languose kiekvienai programai; `lang`/`dir` taikymas, įskaitant RTL apvertimą.
+- WCAG 2.2 tikslo dydžio apatinės ribos ir perpildymo apsaugos visose 74 temose; praleidimo nuoroda, orientyrai ir jokio horizontalaus perpildymo keturiuose peržiūros languose kiekvienai programai; `lang`/`dir` taikymas, įskaitant RTL apvertimą.
 
 ## Netikrina niekas
 

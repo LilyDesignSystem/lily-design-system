@@ -19,7 +19,7 @@ Karena setiap komponen membawa kelas pengait yang stabil dan struktur murni, pen
 - **Aksesibel secara bawaan.** WCAG 2.2 AAA adalah target untuk setiap komponen. Polanya mengikuti Praktik Penyusunan WAI-ARIA; setiap komponen interaktif dapat dioperasikan dengan papan ketik berdasarkan kontrak yang terdokumentasi; aplikasi contoh mempertahankan garis dasar axe-core yang bersih.
 - **Dapat diinternasionalisasi sejak dirancang.** Setiap teks yang tampil bagi pengguna — setiap label, galat, dan pengumuman — adalah properti dengan nama yang stabil di semua framework, sehingga penerjemahan mengalir dengan alami. Teks kanan-ke-kiri dan dua arah mewarisi dari `dir` Anda. Komponen yang peka lokal menerima lokal sebagai properti, selalu secara eksplisit.
 - **Satu katalog, delapan framework.** 674 komponen yang sama (639 sebagai Web Components native) dengan kelas pengait dan konvensi properti yang sama di HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, dan Web Components. CSS dan pengetahuan tim Anda berpindah dengan mulus antartumpukan teknologi.
-- **Tidak terikat strategi CSS.** Satu kelas kebab-case yang stabil untuk setiap akar komponen. CSS semantik, utilitas Tailwind, CSS-in-JS, atau salah satu dari 63 tema siap pakai — Lily menyambut semuanya dan dengan sopan tidak menghalangi.
+- **Tidak terikat strategi CSS.** Satu kelas kebab-case yang stabil untuk setiap akar komponen. CSS semantik, utilitas Tailwind, CSS-in-JS, atau salah satu dari 74 tema siap pakai — Lily menyambut semuanya dan dengan sopan tidak menghalangi.
 - **Gratis, selamanya, dengan syarat dari Anda.** Sumber terbuka dengan lisensi pilihan Anda: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, atau GPL-3.0. Tanpa tingkat berbayar, tanpa lisensi per pengguna, tanpa telemetri.
 
 ## Kedalaman di tempat yang penting
@@ -27,13 +27,13 @@ Karena setiap komponen membawa kelas pengait yang stabil dan struktur murni, pen
 Selain tombol dan dialog yang biasa, katalog ini menjangkau lebih jauh daripada kebanyakan:
 
 - **Pola sektor publik** yang diteliti dari sistem desain NHS UK, GOV.UK, USWDS, dan ONS — ringkasan galat, kotak peringatan, daftar ringkasan, spanduk fase, tautan lompat.
-- **140 komponen pengenal pribadi nasional** yang mencakup pengenal layanan kesehatan, kartu identitas nasional, pajak, dan paspor di lebih dari 50 negara, masing-masing mendokumentasikan format dan algoritme validasinya.
+- **188 komponen pengenal pribadi nasional** yang mencakup pengenal layanan kesehatan, kartu identitas nasional, pajak, dan paspor di lebih dari 50 negara, masing-masing mendokumentasikan format dan algoritme validasinya.
 - **Elemen dasar editorial dan scrollytelling** yang diadaptasi dari Reuters Graphics — tata letak artikel, penggulir, lini masa, peta ubin.
 - **Asisten pemilih** — paket kecil yang memegang satu interaksi dari awal hingga akhir: pergantian tema (dengan pemuatan stylesheet saat runtime), bahasa, ukuran teks, pengurangan gerak, pencarian, tautan halaman, berbagi, dan input tanggal-waktu. Masing-masing adalah tombol ikon headless yang membuka popup — bukan `<select>` native — dengan persistensi dan keamanan SSR bawaan.
 
 ## Tema untuk sektor publik, siap pakai
 
-Lily menyertakan 63 tema acuan mandiri yang menargetkan langsung kelas pengaitnya: NHS England, NHS Scotland, dan NHS Wales (masing-masing dalam varian untuk pasien dan untuk praktisi), GOV.UK, USWDS, palet yang terinspirasi Adobe Spectrum dan Mozilla Protocol, serta sekumpulan tema terang dan gelap serbaguna. Tautkan satu stylesheet dan tampilan setingkat pemerintah langsung aktif; asisten `theme-picker` menggantinya saat runtime.
+Lily menyertakan 74 tema acuan mandiri yang menargetkan langsung kelas pengaitnya: NHS England, NHS Scotland, dan NHS Wales (masing-masing dalam varian untuk pasien dan untuk praktisi), GOV.UK, USWDS, palet yang terinspirasi Adobe Spectrum dan Mozilla Protocol, serta sekumpulan tema terang dan gelap serbaguna. Tautkan satu stylesheet dan tampilan setingkat pemerintah langsung aktif; asisten `theme-picker` menggantinya saat runtime.
 
 ## Perbandingan Lily
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Det finnes ikke noe vedlikeholdt Lily Figma-bibliotek eller -tillegg. Designtokenene til de 63 referansetemaene er publisert i DTCG-format og kan importeres til Figma i dag med et eksisterende fellesskapstillegg.
+Description: Det finnes ikke noe vedlikeholdt Lily Figma-bibliotek eller -tillegg. Designtokenene til de 74 referansetemaene er publisert i DTCG-format og kan importeres til Figma i dag med et eksisterende fellesskapstillegg.
 
 # Intet vedlikeholdt Figma-bibliotek — dette finnes i stedet
 
@@ -14,7 +14,7 @@ Det finnes ikke noe offisielt Lily-komponentbibliotek i Figma, og ikke noe vedli
 
 ## Hva som finnes i dag
 
-Hvert av de 63 referansetemaene har sine egne designtokenprimitiver — farge, radius, størrelse, kantlinje — publisert i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Det formatet er nøyaktig det moderne tokenverktøy leser. Du kan trekke et Lily-temas palett inn i Figma selv, akkurat nå, uten noe tillegg fra dette prosjektet:
+Hvert av de 74 referansetemaene har sine egne designtokenprimitiver — farge, radius, størrelse, kantlinje — publisert i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Det formatet er nøyaktig det moderne tokenverktøy leser. Du kan trekke et Lily-temas palett inn i Figma selv, akkurat nå, uten noe tillegg fra dette prosjektet:
 
 1. Installer fellesskapets [Tokens Studio for Figma](https://tokens.studio/) -tillegg (eller Figmas egen Variables-import, der abonnementet ditt støtter DTCG-import).
 2. Importer `themes/tokens/{theme-slug}.json` for hvilket tema du vil — for eksempel `united-kingdom-national-health-service-england-for-patients.json`.

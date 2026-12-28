@@ -19,7 +19,7 @@ Mivel minden komponens stabil osztályhorgot és tiszta szerkezetet hordoz, a st
 - **Alapértelmezetten hozzáférhető.** A WCAG 2.2 AAA minden komponens célja. A minták a WAI-ARIA Authoring Practices-t követik; minden interaktív komponens billentyűzettel kezelhető dokumentált szerződés szerint; a példaalkalmazások tiszta axe-core alapvonalat tartanak.
 - **Felépítésénél fogva nemzetköziesíthető.** Minden, a felhasználónak látható karakterlánc – minden címke, hiba és közlemény – a keretrendszerek között stabil nevű tulajdonság, így a fordítás természetesen áramlik. Az RTL és a kétirányú szöveg a te `dir` értékedből öröklődik. A nyelvérzékeny komponensek a nyelvet tulajdonságként kapják, mindig kifejezetten.
 - **Egy katalógus, nyolc keretrendszer.** Ugyanaz az 674 komponens (639 natív Web Components-ként) ugyanazokkal az osztályhorgokkal és tulajdonság-konvenciókkal HTML-ben, Svelte-ben, Reactben, Vue-ban, Angularban, Blazorban, Nunjucksban és Web Componentsben. A CSS-ed és a csapatod tudása átvihető a technológiai veremek között.
-- **CSS-stratégiától független.** Komponensgyökerenként egy stabil kebab-case osztály. Szemantikus CSS, Tailwind-segédosztályok, CSS-in-JS vagy az 63 kész téma egyike – a Lily mindet szívesen fogadja, és kecsesen félreáll.
+- **CSS-stratégiától független.** Komponensgyökerenként egy stabil kebab-case osztály. Szemantikus CSS, Tailwind-segédosztályok, CSS-in-JS vagy az 74 kész téma egyike – a Lily mindet szívesen fogadja, és kecsesen félreáll.
 - **Ingyen, örökre, a te feltételeiddel.** Nyílt forráskód a választott licenc alatt: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 vagy GPL-3.0. Nincs pro szint, nincs helyenkénti licenc, nincs telemetria.
 
 ## Mélység, ahol számít
@@ -27,13 +27,13 @@ Mivel minden komponens stabil osztályhorgot és tiszta szerkezetet hordoz, a st
 A szokásos gombokon és párbeszédpaneleken túl a katalógus messzebbre ér, mint a legtöbb:
 
 - **Közszféra-minták** az NHS UK, a GOV.UK, az USWDS és az ONS tervezési rendszereiből kutatva – hibaösszefoglalók, figyelmeztető dobozok, összefoglaló listák, fázisszalagok, ugrólinkek.
-- **140 nemzeti személyi azonosító komponens** amelyek több mint 50 ország egészségügyi, személyi igazolványi, adó- és útlevél-azonosítóit fedik le, mindegyik dokumentálja a formátumát és az érvényesítési algoritmusát.
+- **188 nemzeti személyi azonosító komponens** amelyek több mint 50 ország egészségügyi, személyi igazolványi, adó- és útlevél-azonosítóit fedik le, mindegyik dokumentálja a formátumát és az érvényesítési algoritmusát.
 - **Szerkesztői és scrollytelling építőelemek** a Reuters Graphicsból átvéve – cikkelrendezések, görgetők, idővonalak, csempetérképek.
 - **Választósegédek** – kis csomagok, amelyek egy-egy interakciót kezdettől végig birtokolnak: témaváltás (futásidejű stíluslap-betöltéssel), nyelv, szövegméret, csökkentett mozgás, keresés, oldallinkek, megosztás, valamint dátum és idő megadása. Mindegyik egy fej nélküli ikongomb, amely előugró ablakot nyit – nem natív `<select>` – beépített tartóssággal és SSR-biztonsággal.
 
 ## Közszféra-témák, azonnal használhatóan
 
-A Lily 63 önálló referenciatémát szállít, amelyek közvetlenül az osztályhorgait célozzák: NHS England, NHS Scotland és NHS Wales (mindegyik betegeknek és szakembereknek szóló változatban), GOV.UK, USWDS, az Adobe Spectrum és a Mozilla Protocol által ihletett paletták, valamint általános világos és sötét témák sora. Linkelj be egy stíluslapot, és már él a kormányzati szintű megjelenés; a segéd `theme-picker` futásidőben váltogatja őket.
+A Lily 74 önálló referenciatémát szállít, amelyek közvetlenül az osztályhorgait célozzák: NHS England, NHS Scotland és NHS Wales (mindegyik betegeknek és szakembereknek szóló változatban), GOV.UK, USWDS, az Adobe Spectrum és a Mozilla Protocol által ihletett paletták, valamint általános világos és sötét témák sora. Linkelj be egy stíluslapot, és már él a kormányzati szintű megjelenés; a segéd `theme-picker` futásidőben váltogatja őket.
 
 ## Hogyan teljesít a Lily az összehasonlításban
 

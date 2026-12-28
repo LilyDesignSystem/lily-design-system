@@ -152,7 +152,7 @@ Tie ir ieteikumi, nevis prasības. Nomainiet tos pret sava zīmola paleti, un Li
 
 ## Gatavās tēmas
 
-Nevēlaties rakstīt CSS no nulles? Lily piegādā **63 patstāvīgas atsauces tēmas** direktorijā [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Katra ir viena stilu lapa, kas mērķē uz Lily klases āķiem — saistiet to, un esat stilizēts:
+Nevēlaties rakstīt CSS no nulles? Lily piegādā **74 patstāvīgas atsauces tēmas** direktorijā [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Katra ir viena stilu lapa, kas mērķē uz Lily klases āķiem — saistiet to, un esat stilizēts:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanoniskais monorepo papildus piegādā divas [Claude Skills](https://code.claud
 
 Komponente renderējas, bet izskatās nestilizēta
 
-Tā ir bezgalvas darbība, kā paredzēts — līdz komponentei nenāk neviens CSS. Vai nu uzrakstiet CSS komponentes kebab-case klasei (parādīta katrā [kataloga lapā](https://lilydesignsystem.com/components/)) vai saistiet vienu no [63 gatavajām tēmām](#themes).
+Tā ir bezgalvas darbība, kā paredzēts — līdz komponentei nenāk neviens CSS. Vai nu uzrakstiet CSS komponentes kebab-case klasei (parādīta katrā [kataloga lapā](https://lilydesignsystem.com/components/)) vai saistiet vienu no [74 gatavajām tēmām](#themes).
 
 Šķiet, mans CSS neattiecas uz tēmu
 
@@ -240,7 +240,7 @@ Tam vajadzētu — tēmu selektori ir ietīti `:where(...)`, kam ir nulles speci
 
 pnpm install neizdodas ar peer vai versijas kļūdu
 
-Izmantojiet aktuālu pnpm (v10+) un Node 22+. Katrs apakšprojekts piesprauž sava ietvara versijas savā `package.json`; ja jūsu globālā rīku ķēde ir vecāka, `pnpm env use --global lts` ir ātrākais risinājums.
+Izmantojiet aktuālu pnpm (v10+) un Node 26+. Katrs apakšprojekts piesprauž sava ietvara versijas savā `package.json`; ja jūsu globālā rīku ķēde ir vecāka, `pnpm env use --global lts` ir ātrākais risinājums.
 
 Ekrāna lasītājs paziņo nepareizu vadīklas nosaukumu
 
@@ -278,7 +278,7 @@ Atveriet issue un PR vietnē [github.com/LilyDesignSystem/lily-design-system](ht
 
 Kāpēc bezgalvas, nevis stilizēts?
 
-Iepriekš stilizētas komponentes ir ērtas — kamēr tās neatbilst jūsu zīmolam. Bezgalvas komponentes sākumā prasa nedaudz vairāk darba, bet dod pilnīgu kontroli pār vizuālo dizainu. Paraugu lietotnes un 63 tēmas rāda veidus, kā tās stilizēt; varat tās paņemt vai pilnībā aizstāt. Garāks arguments ir uz [Kāpēc Lily](https://lilydesignsystem.com/lv-lv/why/).
+Iepriekš stilizētas komponentes ir ērtas — kamēr tās neatbilst jūsu zīmolam. Bezgalvas komponentes sākumā prasa nedaudz vairāk darba, bet dod pilnīgu kontroli pār vizuālo dizainu. Paraugu lietotnes un 74 tēmas rāda veidus, kā tās stilizēt; varat tās paņemt vai pilnībā aizstāt. Garāks arguments ir uz [Kāpēc Lily](https://lilydesignsystem.com/lv-lv/why/).
 
 Kāpēc tik daudz komponenšu?
 

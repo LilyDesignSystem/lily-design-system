@@ -19,7 +19,7 @@ Toisc go bhfuil crúca aicme seasmhach agus struchtúr glan ag gach comhpháirt,
 - **Inrochtana de réir réamhshocraithe.** Is é WCAG 2.2 AAA an sprioc do gach comhpháirt. Leanann na patrúin Cleachtais Údarúcháin WAI-ARIA; is féidir gach comhpháirt idirghníomhach a oibriú leis an méarchlár de réir conartha doiciméadaithe; coinníonn na haipeanna samplacha bunlíne ghlan axe-core.
 - **Idirnáisiúnaithe trí dhearadh.** Is airí é gach teaghrán a fheiceann an t-úsáideoir — gach lipéad, earráid agus fógra — le hainmneacha seasmhacha thar na creataí, mar sin sreabhann an t-aistriúchán go nádúrtha. Faigheann RTL agus téacs déthreorach le hoidhreacht ó do `dir`. Glacann comhpháirteanna a bhfuil aithne acu ar an logchaighdeán leis an logchaighdeán mar airí, go sainráite i gcónaí.
 - **Catalóg amháin, ocht gcreat.** An 674 comhpháirt chéanna (639 mar Web Components dúchasacha) leis na crúcaí aicme chéanna agus coinbhinsiúin airíonna sna HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks agus Web Components. Aistrítear do CSS agus eolas d’fhoirne thar chruacha.
-- **Neamhspleách ar straitéis CSS.** Aicme sheasmhach amháin i kebab-case in aghaidh gach fréimhe comhpháirte. CSS séimeantach, fóntais Tailwind, CSS-in-JS, nó ceann de na 63 téama réamhdhéanta — fáiltíonn Lily rompu ar fad agus bogann sé as an mbealach le gràs.
+- **Neamhspleách ar straitéis CSS.** Aicme sheasmhach amháin i kebab-case in aghaidh gach fréimhe comhpháirte. CSS séimeantach, fóntais Tailwind, CSS-in-JS, nó ceann de na 74 téama réamhdhéanta — fáiltíonn Lily rompu ar fad agus bogann sé as an mbealach le gràs.
 - **Saor in aisce, go deo, ar do théarmaí féin.** Foinse oscailte faoi do rogha de BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, nó GPL-3.0. Gan leibhéal pro, gan ceadúnais suíocháin, gan telemetry.
 
 ## Doimhneacht san áit a bhfuil tábhacht leis
@@ -27,13 +27,13 @@ Toisc go bhfuil crúca aicme seasmhach agus struchtúr glan ag gach comhpháirt,
 Thar na cnaipí agus na dialóga is gnách, sroicheann an chatalóg níos faide ná mórchuid:
 
 - **Patrúin na hearnála poiblí** a taighdeadh ó chórais dearaidh NHS UK, GOV.UK, USWDS agus ONS — achoimrí earráidí, bosca rabhaidh, liostaí achoimre, meirgí céime, naisc scipeála.
-- **140 comhpháirt d’aitheantóirí pearsanta náisiúnta** a chlúdaíonn aitheantóirí sláinte, cárta aitheantais náisiúnta, cánach agus pas i níos mó ná 50 tír, gach ceann ag doiciméadú a fhormáide agus a algartam bailíochtaithe.
+- **188 comhpháirt d’aitheantóirí pearsanta náisiúnta** a chlúdaíonn aitheantóirí sláinte, cárta aitheantais náisiúnta, cánach agus pas i níos mó ná 50 tír, gach ceann ag doiciméadú a fhormáide agus a algartam bailíochtaithe.
 - **Bunghnéithe eagarthóireachta agus scrollytelling** curtha in oiriúint ó Reuters Graphics — leaganacha amach alt, scrollairí, amlínte, mapaí tíleanna.
 - **Cúntóirí roghnóra** — pacáistí beaga a bhfuil seilbh acu ar idirghníomhú amháin ó thús go deireadh: athrú téama (le luchtú bileog stíle ag am rite), teanga, méid téacs, gluaiseacht laghdaithe, cuardach, naisc leathanaigh, comhroinnt, agus iontráil dáta agus ama. Is cnaipe deilbhín gan cheann gach ceann a osclaíonn preabfhuinneog — ní `<select>` dúchasach — le marthanacht agus sábháilteacht SSR ionsuite.
 
 ## Téamaí don earnáil phoiblí, réidh as an mbosca
 
-Seolann Lily 63 téama tagartha neamhspleácha a dhíríonn go díreach ar a chrúcaí aicme: NHS England, NHS Scotland agus NHS Wales (gach ceann i leaganacha d’othair agus do chleachtóirí), GOV.UK, USWDS, pailéid spreagtha ag Adobe Spectrum agus Mozilla Protocol, agus sraith téamaí ginearálta éadroma agus dorcha. Nasc bileog stíle amháin agus tá cuma ar leibhéal rialtais air; athraíonn an cúntóir `theme-picker` iad ag am rite.
+Seolann Lily 74 téama tagartha neamhspleácha a dhíríonn go díreach ar a chrúcaí aicme: NHS England, NHS Scotland agus NHS Wales (gach ceann i leaganacha d’othair agus do chleachtóirí), GOV.UK, USWDS, pailéid spreagtha ag Adobe Spectrum agus Mozilla Protocol, agus sraith téamaí ginearálta éadroma agus dorcha. Nasc bileog stíle amháin agus tá cuma ar leibhéal rialtais air; athraíonn an cúntóir `theme-picker` iad ag am rite.
 
 ## Conas a chomparáidh Lily
 

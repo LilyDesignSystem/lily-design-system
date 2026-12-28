@@ -152,7 +152,7 @@ Lily の既定のカラーパレット（サンプルアプリで使用）は次
 
 ## すぐに使えるテーマ
 
-CSS をゼロから書きたくありませんか？Lily には、**63 種類の独立したリファレンステーマ**が [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ディレクトリに付属します。それぞれが Lily のクラスフックを対象とする 1 つのスタイルシートで、 リンクするだけでスタイルが付きます。
+CSS をゼロから書きたくありませんか？Lily には、**74 種類の独立したリファレンステーマ**が [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ディレクトリに付属します。それぞれが Lily のクラスフックを対象とする 1 つのスタイルシートで、 リンクするだけでスタイルが付きます。
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -162,7 +162,7 @@ CSS をゼロから書きたくありませんか？Lily には、**63 種類の
 
 - **公共部門** — NHS England、NHS Scotland、NHS Wales （それぞれ患者向けと実務者向けの種類）、GOV.UK GDS、U.S. Web Design System。
 - **ベンダーに着想を得たもの** — Adobe Spectrum、Mozilla Protocol。
-- **汎用** — light、dark、nord、dracula、wireframe など、さらに 30 種類あまり。
+- **汎用** — light、dark、nord、dracula、wireframe など、さらに三十種類あまり。
 
 テーマのセレクターには `:where(...)` を使っているため、詳細度ではあなた自身の CSS が常に優先されます。実行時の切り替えには、下の `theme-picker` ヘルパーと組み合わせるか、 [テーマ設定のチュートリアル](https://lilydesignsystem.com/ja-jp/tutorials/theming/)に従ってください。
 
@@ -232,7 +232,7 @@ Svelte のカタログが正本です。React、Vue、Angular、HTML、Nunjucks�
 
 コンポーネントは表示されるが、スタイルが付いていないように見える
 
-それはヘッドレスの意図どおりの動作です。コンポーネントに CSS は付属しません。 コンポーネントのケバブケースのクラス（[カタログの各ページ](https://lilydesignsystem.com/components/)に表示されています）に対して CSS を書くか、 [すぐに使える 63 種類のテーマ](#themes)のどれかをリンクしてください。
+それはヘッドレスの意図どおりの動作です。コンポーネントに CSS は付属しません。 コンポーネントのケバブケースのクラス（[カタログの各ページ](https://lilydesignsystem.com/components/)に表示されています）に対して CSS を書くか、 [すぐに使える 74 種類のテーマ](#themes)のどれかをリンクしてください。
 
 テーマの上から自分の CSS が効いていないようだ
 
@@ -240,7 +240,7 @@ Svelte のカタログが正本です。React、Vue、Angular、HTML、Nunjucks�
 
 pnpm install がピア依存やバージョンのエラーで失敗する
 
-最新の pnpm（v10 以降）と Node 22 以降を使ってください。各サブプロジェクトは、自身の `package.json` にフレームワークのバージョンを固定しています。グローバルのツールチェーンが古い場合は、 `pnpm env use --global lts` が最も手早い解決策です。
+最新の pnpm（v10 以降）と Node 26 以降を使ってください。各サブプロジェクトは、自身の `package.json` にフレームワークのバージョンを固定しています。グローバルのツールチェーンが古い場合は、 `pnpm env use --global lts` が最も手早い解決策です。
 
 スクリーンリーダーがコントロールの名前を誤って読み上げる
 
@@ -278,7 +278,7 @@ issue とプルリクエストは [github.com/LilyDesignSystem/lily-design-syste
 
 なぜスタイル付きではなくヘッドレスなのですか？
 
-スタイル付きのコンポーネントは便利ですが、ブランドに合わなくなるまでの話です。 ヘッドレスコンポーネントは最初の手間がやや増えますが、見た目を完全に自分で決められます。サンプルアプリと 63 種類のテーマがスタイルの付け方を示していますので、 それを使っても、まったく置き換えても構いません。 詳しい議論は[Lily を選ぶ理由](https://lilydesignsystem.com/ja-jp/why/)にあります。
+スタイル付きのコンポーネントは便利ですが、ブランドに合わなくなるまでの話です。 ヘッドレスコンポーネントは最初の手間がやや増えますが、見た目を完全に自分で決められます。サンプルアプリと 74 種類のテーマがスタイルの付け方を示していますので、 それを使っても、まったく置き換えても構いません。 詳しい議論は[Lily を選ぶ理由](https://lilydesignsystem.com/ja-jp/why/)にあります。
 
 なぜこんなに多くのコンポーネントがあるのですか？
 

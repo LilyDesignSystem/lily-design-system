@@ -11,9 +11,9 @@ Hitza *helburu* nahita aukeratua da. Orri honek zehazki esaten du zer egiaztatze
 ## Egiaztatua, etengabe
 
 - Osagai bakoitzaren elementu semantiko kanonikoa, ARIA atributuak eta klase-gakoak — framework bakoitzeko unitate-test multzoek baieztatuta (15.000 kasu baino gehiago zazpi frameworketan).
-- SvelteKit adibide-aplikazioko 608 osagai-demo orrietako bakoitza axe-garbia da (WCAG 2.0/2.1 A+AA eta 2.2 AA arau-multzoak) — katalogo osoaren miaketa, lehen aldiz 2026-08-27an oinarritua eta 2026-10-06an berriz exekutatua — gainera, zazpi adibide-aplikazioetan hasiera, katalogo eta ibilbide konposatuen aplikazio bakoitzeko oinarri-lerroak.
+- SvelteKit adibide-aplikazioko 674 osagai-demo orrietako bakoitza axe-garbia da (WCAG 2.0/2.1 A+AA eta 2.2 AA arau-multzoak) — katalogo osoaren miaketa, lehen aldiz 2026-08-27an oinarritua eta 2026-12-28an berriz exekutatua — gainera, zazpi adibide-aplikazioetan hasiera, katalogo eta ibilbide konposatuen aplikazio bakoitzeko oinarri-lerroak.
 - Osagai interaktibo bakoitzaren teklatu-kontratuak, osagai bakoitzaren metadatu kanonikoetan dokumentatuak eta test multzoek erabiliak; laguntzaile-paketeek, gainera, benetako nabigatzaileko Playwright espezifikazioak exekutatzen dituzte.
-- WCAG 2.2 helburu-tamainaren mugak eta gainezkatzearen aurkako babesak 63 gaietan; saltoko esteka, mugarriak eta gainezkatze horizontalik eza lau ikuspegitan aplikazio bakoitzeko; `lang`/`dir` aplikazioa eta RTL iraulketa.
+- WCAG 2.2 helburu-tamainaren mugak eta gainezkatzearen aurkako babesak 74 gaietan; saltoko esteka, mugarriak eta gainezkatze horizontalik eza lau ikuspegitan aplikazio bakoitzeko; `lang`/`dir` aplikazioa eta RTL iraulketa.
 
 ## Ezerk egiaztatzen ez duena
 

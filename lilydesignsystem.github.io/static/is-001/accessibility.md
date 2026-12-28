@@ -11,9 +11,9 @@ Orðið *miðar* er valið af ásettu ráði. Þessi síða segir nákvæmlega h
 ## Sannprófað, stöðugt
 
 - Kjarnamerkingarþáttur hvers íhlutar, ARIA-eigindi og klasakrókar — staðfest með einingaprófum fyrir hvern ramma (yfir 15.000 tilvik í sjö römmum).
-- Hver og ein af 608 sýnisíðu íhluta í SvelteKit-dæmaforritinu er laus við axe-athugasemdir (regluflokkar WCAG 2.0/2.1 A+AA og 2.2 AA) — úttekt á öllu safninu, fyrst grunnlínumæld 2026-08-27 og endurkeyrð 2026-10-06 — auk grunnlína fyrir hvert forrit á heimasíðu, safni og samsettum leiðum í öllum sjö dæmaforritunum.
+- Hver og ein af 674 sýnisíðu íhluta í SvelteKit-dæmaforritinu er laus við axe-athugasemdir (regluflokkar WCAG 2.0/2.1 A+AA og 2.2 AA) — úttekt á öllu safninu, fyrst grunnlínumæld 2026-08-27 og endurkeyrð 2026-12-28 — auk grunnlína fyrir hvert forrit á heimasíðu, safni og samsettum leiðum í öllum sjö dæmaforritunum.
 - Lyklaborðssamningar fyrir hvern gagnvirkan íhlut, skjalfestir í kjarnagögnum hvers íhlutar og prófaðir með prófasöfnunum; hjálparpakkarnir keyra að auki Playwright-prófanir í raunverulegum vöfrum.
-- Lágmörk markstærðar samkvæmt WCAG 2.2 og yfirflæðisvarnir í öllum 63 þemunum; stökktengill, kennileiti og ekkert lárétt yfirflæði í fjórum sjónarhornum fyrir hvert forrit; `lang`/`dir` notkun og RTL-snúningurinn.
+- Lágmörk markstærðar samkvæmt WCAG 2.2 og yfirflæðisvarnir í öllum 74 þemunum; stökktengill, kennileiti og ekkert lárétt yfirflæði í fjórum sjónarhornum fyrir hvert forrit; `lang`/`dir` notkun og RTL-snúningurinn.
 
 ## Ekki sannprófað af neinu
 

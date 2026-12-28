@@ -19,7 +19,7 @@ Leis gu bheil crochadh clas seasmhach agus structar glan aig gach co-phàirt, fa
 - **So-ruigsinneach a ghnàth.** ’S e WCAG 2.2 AAA an targaid airson gach co-phàirt. Leanaidh pàtranan Cleachdaidhean Ùghdarrachaidh WAI-ARIA; faodar gach co-phàirt eadar-ghnìomhach obrachadh leis a’ chlàr-iuchrach fo chùmhnant sgrìobhte; cumaidh na tagraidhean eisimpleir bun-loidhne axe-core glan.
 - **Eadar-nàiseantach le dealbhadh.** Tha gach sreang a chì cleachdaiche — gach leubail, mearachd agus fios — na prop le ainmean seasmhach thar fhrèamaichean, agus mar sin sruthaidh eadar-theangachadh gu nàdarra. Gabhaidh RTL agus teacsa dà-chlaon seilbh bhon `dir`agad. Gabhaidh co-phàirtean a tha mothachail air an locale an locale mar prop, an-còmhnaidh gu follaiseach.
 - **Aon chatalog, ochd frèamaichean.** An aon 674 co-phàirt (639 mar Web Components dùthchasach) leis na h-aon chrochaidhean clas agus gnàthasan prop ann an HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks agus Web Components. Gluaisidh do CSS agus eòlas an sgioba agad thar stac.
-- **Neo-eisimeileach air ro-innleachd CSS.** Aon chlas kebab-case seasmhach airson gach freumh co-phàirt. CSS seamantach, goireasan Tailwind, CSS-in-JS, no fear dhe na 63 ùrlaran deiseil — fàilteachaidh Lily iad uile agus fanaidh i gu grinn a-mach às an rathad.
+- **Neo-eisimeileach air ro-innleachd CSS.** Aon chlas kebab-case seasmhach airson gach freumh co-phàirt. CSS seamantach, goireasan Tailwind, CSS-in-JS, no fear dhe na 74 ùrlaran deiseil — fàilteachaidh Lily iad uile agus fanaidh i gu grinn a-mach às an rathad.
 - **An-asgaidh, gu bràth, air na teirmean agadsa.** Tùs fosgailte fo do roghainn de BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 no GPL-3.0. Gun ìre pro, gun chead-suidheachain, gun telemetry.
 
 ## Doimhneachd far a bheil e cudromach
@@ -27,13 +27,13 @@ Leis gu bheil crochadh clas seasmhach agus structar glan aig gach co-phàirt, fa
 Seachad air na putanan is còmhraidhean àbhaisteach, ruigidh an catalog nas fhaide na a’ mhòr-chuid:
 
 - **Pàtranan na roinn poblaich** rannsaichte bho shiostaman dealbhaidh NHS UK, GOV.UK, USWDS agus ONS — geàrr-chunntasan mhearachdan, cuirmean rabhaidh, liostaichean geàrr-chunntais, bratan ìre, ceanglaichean leum.
-- **140 co-phàirt aithnichearan pearsanta nàiseanta** a’ còmhdach aithnichearan slàinte, ID nàiseanta, cìse agus cead-siubhail thar 50+ dùthaich, gach fear a’ clàradh a chruth agus an algairim dearbhaidh aige.
+- **188 co-phàirt aithnichearan pearsanta nàiseanta** a’ còmhdach aithnichearan slàinte, ID nàiseanta, cìse agus cead-siubhail thar 50+ dùthaich, gach fear a’ clàradh a chruth agus an algairim dearbhaidh aige.
 - **Prìomh-bhlocaichean deasachaidh is scrollytelling** air an atharrachadh bho Reuters Graphics — cruthan-dhealbh artaigil, scrollers, loidhnichean-ama, mapaichean-leacan.
 - **Cuideachaidhean roghnaiche** — pasganan beaga a tha a’ gabhail seilbh air aon eadar-ghnìomh bho thoiseach gu deireadh: atharrachadh ùrlair (le luchdadh stoidhle-duilleig aig àm ruith), cànan, meud teacsa, gluasad lùghdaichte, lorg, ceanglaichean duilleige, co-roinn, agus cur-a-steach cinn-latha is ama. Tha gach fear na phutan ìomhaigh gun cheann a dh’fhosglas priob-uinneag — chan e `<select>` dùthchasach — le seasmhachd agus sàbhailteachd SSR togte a-staigh.
 
 ## Ùrlaran airson na roinn poblaich, deiseil dhut
 
-Tha Lily a’ solarachadh 63 ùrlar-tùsais neo-eisimeileach a tha a’ targaideachadh a crochadh-chlas gu dìreach: NHS England, NHS Scotland, agus NHS Wales (gach fear ann an caochlaidhean ris an taobh a-muigh airson euslaintich agus luchd-cleachdaidh), GOV.UK, USWDS, pailetean air am brosnachadh le Adobe Spectrum agus Mozilla Protocol, agus sreath de ùrlaran solais is dorcha coitcheann. Ceangail aon bhileag-stoidhle agus tha coltas aig ìre riaghaltais air; bidh an cuideachadh `theme-picker` gan atharrachadh aig àm ruith.
+Tha Lily a’ solarachadh 74 ùrlar-tùsais neo-eisimeileach a tha a’ targaideachadh a crochadh-chlas gu dìreach: NHS England, NHS Scotland, agus NHS Wales (gach fear ann an caochlaidhean ris an taobh a-muigh airson euslaintich agus luchd-cleachdaidh), GOV.UK, USWDS, pailetean air am brosnachadh le Adobe Spectrum agus Mozilla Protocol, agus sreath de ùrlaran solais is dorcha coitcheann. Ceangail aon bhileag-stoidhle agus tha coltas aig ìre riaghaltais air; bidh an cuideachadh `theme-picker` gan atharrachadh aig àm ruith.
 
 ## Mar a choimeasar Lily
 

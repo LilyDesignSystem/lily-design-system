@@ -11,9 +11,9 @@ An ger *hweles* yw dewisys yn arbennik. An folen ma a lever yn tevri pyth yw gwi
 ## Gwiriys, yn pes
 
 - Elven dhiswelyans kenedhlek pub darn, aberthow ARIA, ha krogow klass — dhestyryes gans rollow previow unnek dre framwyth (moy es 15,000 kas dres seyth framwyth).
-- Pub onan a'n 608 folen dhisplettya darn y'n app ensampel SvelteKit yw glan dhiworth axe (setyow reyn WCAG 2.0/2.1 A+AA ha 2.2 AA) — an skubyans kowl a'n rolyans, kynsa linenn-selys 2026-08-27 ha kerdhys arta 2026-10-06 — ha linennow-selys dre app war tre, rolyans, ha fordhow kesstrewys yn oll an seyth app ensampel.
+- Pub onan a'n 674 folen dhisplettya darn y'n app ensampel SvelteKit yw glan dhiworth axe (setyow reyn WCAG 2.0/2.1 A+AA ha 2.2 AA) — an skubyans kowl a'n rolyans, kynsa linenn-selys 2026-08-27 ha kerdhys arta 2026-12-28 — ha linennow-selys dre app war tre, rolyans, ha fordhow kesstrewys yn oll an seyth app ensampel.
 - Kevambosow klavyer dre bub darn kesgomm, displetys yn metadata kenedhlek pub darn ha previys gans an rollow; pakkyow gweresoryon a wra ynwedh kerdhes specyfegyansow Playwright yn peurver gwir.
-- Leryow myns-gwari WCAG 2.2 ha gwithyoryon-lenwel yn oll an 63 tebel; kevren-lemmel, merkyow-tir, ha heb lenwel gorwedhek orth peswar viewport dre app; `lang`/`dir` devnydh ha an treylyans RTL.
+- Leryow myns-gwari WCAG 2.2 ha gwithyoryon-lenwel yn oll an 74 tebel; kevren-lemmel, merkyow-tir, ha heb lenwel gorwedhek orth peswar viewport dre app; `lang`/`dir` devnydh ha an treylyans RTL.
 
 ## Nyns yw gwiriys gans nahen
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ekkert viðhaldið Lily Figma-safn eða viðbót er til. Hönnunargildi 63 viðmiðunarþema eru gefin út á DTCG-sniði og hægt er að flytja þau inn í Figma í dag með fyrirliggjandi samfélagsviðbót.
+Description: Ekkert viðhaldið Lily Figma-safn eða viðbót er til. Hönnunargildi 74 viðmiðunarþema eru gefin út á DTCG-sniði og hægt er að flytja þau inn í Figma í dag með fyrirliggjandi samfélagsviðbót.
 
 # Ekkert viðhaldið Figma-safn — hér er það sem er til í staðinn
 
@@ -14,7 +14,7 @@ Ekkert opinbert Lily íhlutasafn er til í Figma og engin viðhaldin Figma-viðb
 
 ## Það sem er til í dag
 
-Hvert þeirra 63 viðmiðunarþema hefur sín eigin hönnunargildi — litur, radíus, stærð, rammi — gefin út á [DTCG 2025.10 sniði](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) á [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Það snið er nákvæmlega það sem nútíma gildatól lesa. Þú getur dregið litaspjald Lily-þema inn í Figma sjálf(ur), núna strax, án viðbótar frá þessu verkefni:
+Hvert þeirra 74 viðmiðunarþema hefur sín eigin hönnunargildi — litur, radíus, stærð, rammi — gefin út á [DTCG 2025.10 sniði](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) á [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Það snið er nákvæmlega það sem nútíma gildatól lesa. Þú getur dregið litaspjald Lily-þema inn í Figma sjálf(ur), núna strax, án viðbótar frá þessu verkefni:
 
 1. Settu upp samfélagsviðbótina [Tokens Studio for Figma](https://tokens.studio/) (eða Variables-innflutning Figma sjálfs, þar sem áskriftin þín styður DTCG-innflutning).
 2. Fluttu inn `themes/tokens/{theme-slug}.json` fyrir hvaða þema sem þú vilt — til dæmis `united-kingdom-national-health-service-england-for-patients.json`.

@@ -152,7 +152,7 @@ Tai pasiūlymai, o ne reikalavimai. Pakeiskite juos savo prekės ženklo paletė
 
 ## Paruoštos temos
 
-Nenorite rašyti CSS nuo nulio? Lily tiekia **63 savarankiškas pavyzdines temas** kataloge [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kiekviena yra vienas stilių lapas, taikantis Lily klasės kabliukus — susiekite jį ir esate stilizuoti:
+Nenorite rašyti CSS nuo nulio? Lily tiekia **74 savarankiškas pavyzdines temas** kataloge [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kiekviena yra vienas stilių lapas, taikantis Lily klasės kabliukus — susiekite jį ir esate stilizuoti:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanoninis monorepo papildomai tiekia du [Claude Skills](https://code.claude.com/
 
 Komponentas atvaizduojamas, bet atrodo nestilizuotas
 
-Tai bevaigiškumas, veikiantis kaip numatyta — su komponentu nėra tiekiamas jokis CSS. Arba parašykite CSS komponento kebab-case klasei (rodomai kiekviename [katalogo puslapyje](https://lilydesignsystem.com/components/)) arba susiekite vieną iš [63 paruoštų temų](#themes).
+Tai bevaigiškumas, veikiantis kaip numatyta — su komponentu nėra tiekiamas jokis CSS. Arba parašykite CSS komponento kebab-case klasei (rodomai kiekviename [katalogo puslapyje](https://lilydesignsystem.com/components/)) arba susiekite vieną iš [74 paruoštų temų](#themes).
 
 Atrodo, mano CSS netaikomas virš temos
 
@@ -240,7 +240,7 @@ Turėtų — temų selektoriai apgaubti `:where(...)`, kuris turi nulinį specif
 
 pnpm install nepavyksta su peer arba versijos klaida
 
-Naudokite dabartinį pnpm (v10+) ir Node 22+. Kiekvienas paprojektis savo karkaso versijas fiksuoja savo `package.json`; jei jūsų visuotinė įrankių grandinė senesnė, `pnpm env use --global lts` yra greičiausias sprendimas.
+Naudokite dabartinį pnpm (v10+) ir Node 26+. Kiekvienas paprojektis savo karkaso versijas fiksuoja savo `package.json`; jei jūsų visuotinė įrankių grandinė senesnė, `pnpm env use --global lts` yra greičiausias sprendimas.
 
 Ekrano skaitytuvas praneša neteisingą valdiklio pavadinimą
 
@@ -278,7 +278,7 @@ Atidarykite issue ir PR adresu [github.com/LilyDesignSystem/lily-design-system](
 
 Kodėl bevaigis, o ne stilizuotas?
 
-Iš anksto stilizuoti komponentai yra patogūs — kol neatitinka jūsų prekės ženklo. Bevaigiai komponentai pradžioje reikalauja šiek tiek daugiau darbo, bet suteikia visišką vizualinio dizaino kontrolę. Pavyzdinės programos ir 63 temos rodo stilizavimo būdus; galite juos pasiimti arba visiškai pakeisti. Ilgesnis argumentas yra [Kodėl Lily](https://lilydesignsystem.com/lt-001/why/).
+Iš anksto stilizuoti komponentai yra patogūs — kol neatitinka jūsų prekės ženklo. Bevaigiai komponentai pradžioje reikalauja šiek tiek daugiau darbo, bet suteikia visišką vizualinio dizaino kontrolę. Pavyzdinės programos ir 74 temos rodo stilizavimo būdus; galite juos pasiimti arba visiškai pakeisti. Ilgesnis argumentas yra [Kodėl Lily](https://lilydesignsystem.com/lt-001/why/).
 
 Kodėl tiek daug komponentų?
 

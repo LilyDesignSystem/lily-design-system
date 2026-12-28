@@ -19,7 +19,7 @@ Como cada componente traz uma classe de gancho estável e estrutura pura, a sua 
 - **Acessível por padrão.** A WCAG 2.2 AAA é a meta de cada componente. Os padrões seguem as Práticas de Criação WAI-ARIA; todo componente interativo é operável por teclado com um contrato documentado; os aplicativos de exemplo mantêm uma linha de base limpa no axe-core.
 - **Internacionalizável por construção.** Cada texto visível ao usuário — cada rótulo, erro e anúncio — é uma propriedade com nomes estáveis entre os frameworks, de modo que a tradução flui naturalmente. Texto da direita para a esquerda e bidirecional herdam do seu `dir`. Componentes sensíveis ao idioma recebem a localidade como propriedade, sempre de forma explícita.
 - **Um catálogo, oito frameworks.** Os mesmos 674 componentes (639 como Web Components nativos) com as mesmas classes de gancho e convenções de propriedades em HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks e Web Components. Seu CSS e o conhecimento da sua equipe se transferem entre tecnologias.
-- **Indiferente à estratégia de CSS.** Uma classe estável em kebab-case por raiz de componente. CSS semântico, utilitários do Tailwind, CSS-in-JS ou um dos 63 temas prontos: a Lily recebe todos e fica discretamente fora do caminho.
+- **Indiferente à estratégia de CSS.** Uma classe estável em kebab-case por raiz de componente. CSS semântico, utilitários do Tailwind, CSS-in-JS ou um dos 74 temas prontos: a Lily recebe todos e fica discretamente fora do caminho.
 - **Grátis, para sempre, nos seus termos.** Código aberto com a licença de sua escolha entre BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 ou GPL-3.0. Sem plano pago, sem licenças por usuário, sem telemetria.
 
 ## Profundidade onde importa
@@ -27,13 +27,13 @@ Como cada componente traz uma classe de gancho estável e estrutura pura, a sua 
 Além dos botões e diálogos de sempre, o catálogo vai mais longe do que a maioria:
 
 - **Padrões do setor público** pesquisados nos sistemas de design da NHS UK, GOV.UK, USWDS e ONS — resumos de erros, avisos de alerta, listas de resumo, faixas de fase, links de salto.
-- **140 componentes de identificadores pessoais nacionais** que abrangem identificadores de saúde, documento nacional, fiscais e de passaporte em mais de 50 países, cada um documentando seu formato e seu algoritmo de validação.
+- **188 componentes de identificadores pessoais nacionais** que abrangem identificadores de saúde, documento nacional, fiscais e de passaporte em mais de 50 países, cada um documentando seu formato e seu algoritmo de validação.
 - **Primitivas editoriais e de scrollytelling** adaptadas da Reuters Graphics — layouts de artigo, roladores, linhas do tempo, mapas de blocos.
 - **Assistentes de seleção** — pequenos pacotes que cuidam de uma interação de ponta a ponta: troca de tema (com carregamento de folha de estilo em tempo de execução), idioma, tamanho do texto, redução de movimento, busca, links de páginas, compartilhamento e entrada de data e hora. Cada um é um botão de ícone headless que abre um popup — não um `<select>` nativo — com persistência e segurança para SSR embutidas.
 
 ## Temas para o setor público, prontos para usar
 
-A Lily traz 63 temas de referência independentes que miram diretamente suas classes de gancho: NHS England, NHS Scotland e NHS Wales (cada um em variantes para pacientes e para profissionais), GOV.UK, USWDS, paletas inspiradas no Adobe Spectrum e no Mozilla Protocol, e um conjunto de temas claros e escuros de uso geral. Vincule uma folha de estilo e uma aparência de nível governamental está pronta; o assistente `theme-picker` troca de tema em tempo de execução.
+A Lily traz 74 temas de referência independentes que miram diretamente suas classes de gancho: NHS England, NHS Scotland e NHS Wales (cada um em variantes para pacientes e para profissionais), GOV.UK, USWDS, paletas inspiradas no Adobe Spectrum e no Mozilla Protocol, e um conjunto de temas claros e escuros de uso geral. Vincule uma folha de estilo e uma aparência de nível governamental está pronta; o assistente `theme-picker` troca de tema em tempo de execução.
 
 ## Como a Lily se compara
 

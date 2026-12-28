@@ -19,7 +19,7 @@ Omdat elke component een stabiele klassenhaak en pure structuur heeft, blijft je
 - **Standaard toegankelijk.** WCAG 2.2 AAA is het doel voor elke component. De patronen volgen de WAI-ARIA Authoring Practices, elke interactieve component is met het toetsenbord te bedienen volgens een gedocumenteerd contract, en de voorbeeldapps houden een schone axe-core-basislijn aan.
 - **Per ontwerp te internationaliseren.** Elke voor de gebruiker zichtbare tekenreeks – elk label, elke fout en elke aankondiging – is een prop met stabiele namen in alle frameworks, zodat vertalen vanzelf gaat. RTL en bidirectionele tekst erven van je `dir`. Locatiebewuste componenten nemen de taal als prop, altijd expliciet.
 - **Eén catalogus, acht frameworks.** Dezelfde 674 componenten (639 als native Web Components) met dezelfde klassenhaken en prop-conventies in HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks en Web Components. Je CSS en de kennis van je team zijn over te dragen tussen stacks.
-- **Onafhankelijk van je CSS-strategie.** Eén stabiele kebab-case klasse per componentroot. Semantische CSS, Tailwind-utilities, CSS-in-JS of een van de 63 kant-en-klare thema's – Lily verwelkomt ze allemaal en blijft elegant uit de weg.
+- **Onafhankelijk van je CSS-strategie.** Eén stabiele kebab-case klasse per componentroot. Semantische CSS, Tailwind-utilities, CSS-in-JS of een van de 74 kant-en-klare thema's – Lily verwelkomt ze allemaal en blijft elegant uit de weg.
 - **Gratis, voor altijd, op jouw voorwaarden.** Opensource onder een licentie naar keuze: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 of GPL-3.0. Geen pro-variant, geen gebruikerslicenties, geen telemetrie.
 
 ## Diepgang waar het ertoe doet
@@ -27,13 +27,13 @@ Omdat elke component een stabiele klassenhaak en pure structuur heeft, blijft je
 Naast de gebruikelijke knoppen en dialogen reikt de catalogus verder dan de meeste:
 
 - **Patronen voor de publieke sector** onderzocht bij de designsystemen van NHS UK, GOV.UK, USWDS en ONS – foutsamenvattingen, waarschuwingsblokken, samenvattingslijsten, fasebanners en skip-links.
-- **140 componenten voor nationale persoonsidentificatie** voor identificatiemiddelen uit de gezondheidszorg, nationale identiteit, belasting en paspoorten in meer dan 50 landen, elk met gedocumenteerd formaat en validatiealgoritme.
+- **188 componenten voor nationale persoonsidentificatie** voor identificatiemiddelen uit de gezondheidszorg, nationale identiteit, belasting en paspoorten in meer dan 50 landen, elk met gedocumenteerd formaat en validatiealgoritme.
 - **Bouwstenen voor redactioneel werk en scrollytelling** overgenomen van Reuters Graphics – artikellay-outs, scrollers, tijdlijnen, tegelkaarten.
 - **Kiezerhelpers** – kleine pakketten die één interactie van begin tot eind beheren: themawissel (met het laden van stylesheets tijdens runtime), taal, tekstgrootte, verminderde beweging, zoeken, paginalinks, delen en invoer van datum en tijd. Elk is een headless pictogramknop die een pop-up opent – geen native `<select>` – met persistentie en SSR-veiligheid ingebouwd.
 
 ## Thema's voor de publieke sector, kant-en-klaar
 
-Lily levert 63 zelfstandige referentiethema's die rechtstreeks op de klassenhaken mikken: NHS England, NHS Scotland en NHS Wales (elk in varianten voor patiënten en voor professionals), GOV.UK, USWDS, kleurenpaletten geïnspireerd op Adobe Spectrum en Mozilla Protocol, en een set algemene lichte en donkere thema's. Koppel één stylesheet en een uitstraling op overheidsniveau staat aan; de helper `theme-picker` wisselt ze tijdens runtime.
+Lily levert 74 zelfstandige referentiethema's die rechtstreeks op de klassenhaken mikken: NHS England, NHS Scotland en NHS Wales (elk in varianten voor patiënten en voor professionals), GOV.UK, USWDS, kleurenpaletten geïnspireerd op Adobe Spectrum en Mozilla Protocol, en een set algemene lichte en donkere thema's. Koppel één stylesheet en een uitstraling op overheidsniveau staat aan; de helper `theme-picker` wisselt ze tijdens runtime.
 
 ## Hoe Lily zich verhoudt
 

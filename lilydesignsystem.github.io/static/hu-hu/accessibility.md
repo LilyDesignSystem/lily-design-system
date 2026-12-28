@@ -11,9 +11,9 @@ A *célzás* szó tudatosan van választva. Ez az oldal pontosan elmondja, mit e
 ## Folyamatosan ellenőrzött
 
 - Minden komponens kanonikus szemantikus eleme, ARIA-attribútumai és osztályhorgai – keretrendszerenkénti egységteszt-csomagokkal ellenőrizve (több mint 15 000 eset hét keretrendszerben).
-- A SvelteKit példaalkalmazás mind az 608 komponens-demóoldala axe-tiszta (WCAG 2.0/2.1 A+AA és 2.2 AA szabályhalmazok) – a teljes katalógus átvizsgálása, első alkalommal 2026-08-27-én rögzítve alapvonalként, és 2026-10-06-án újra lefuttatva – plusz alkalmazásonkénti alapvonalak a főoldalra, a katalógusra és az összetett útvonalakra mind a hét példaalkalmazásban.
+- A SvelteKit példaalkalmazás mind az 674 komponens-demóoldala axe-tiszta (WCAG 2.0/2.1 A+AA és 2.2 AA szabályhalmazok) – a teljes katalógus átvizsgálása, első alkalommal 2026-08-27-én rögzítve alapvonalként, és 2026-12-28-án újra lefuttatva – plusz alkalmazásonkénti alapvonalak a főoldalra, a katalógusra és az összetett útvonalakra mind a hét példaalkalmazásban.
 - Interaktív komponensenkénti billentyűzetszerződések, amelyeket minden komponens kanonikus metaadatai dokumentálnak, és a csomagok gyakorolnak; a segédcsomagok ezenfelül valódi böngészős Playwright-specifikációkat is futtatnak.
-- WCAG 2.2 célméret-alsó határok és túlcsordulás-védelmek mind az 63 témában; ugrólink, tájékozódási pontok és nincs vízszintes túlcsordulás alkalmazásonként négy nézetablakban; `lang`/`dir` alkalmazása, az RTL-megfordítással együtt.
+- WCAG 2.2 célméret-alsó határok és túlcsordulás-védelmek mind az 74 témában; ugrólink, tájékozódási pontok és nincs vízszintes túlcsordulás alkalmazásonként négy nézetablakban; `lang`/`dir` alkalmazása, az RTL-megfordítással együtt.
 
 ## Semmi által nem ellenőrzött
 

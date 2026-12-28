@@ -152,7 +152,7 @@ Bunlar öneridir, zorunluluk değil. Kendi marka paletinizle değiştirin, Lily 
 
 ## Hazır temalar
 
-CSS'i sıfırdan yazmak istemiyor musunuz? Lily, **63 bağımsız başvuru temasını** [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) dizininde sunar. Her biri Lily sınıf kancalarını hedefleyen tek bir stil sayfasıdır — bağlayın, biçimlendirilmiş olursunuz:
+CSS'i sıfırdan yazmak istemiyor musunuz? Lily, **74 bağımsız başvuru temasını** [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) dizininde sunar. Her biri Lily sınıf kancalarını hedefleyen tek bir stil sayfasıdır — bağlayın, biçimlendirilmiş olursunuz:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ izleyen her araç için en önemli sayfalarının derlenmiş bir haritası. Kano
 
 Bir bileşen oluşturuluyor ama biçimlendirilmemiş görünüyor
 
-Bu, başsızın amaçlandığı gibi çalışmasıdır — bileşenle birlikte CSS gelmez. Ya bileşenin kebab-case sınıfı için CSS yazın (her [katalog sayfasında](https://lilydesignsystem.com/components/)gösterilir) ya da [hazır 63 temadan](#themes).
+Bu, başsızın amaçlandığı gibi çalışmasıdır — bileşenle birlikte CSS gelmez. Ya bileşenin kebab-case sınıfı için CSS yazın (her [katalog sayfasında](https://lilydesignsystem.com/components/)gösterilir) ya da [hazır 74 temadan](#themes).
 
 CSS'im bir temanın üzerinde uygulanmıyor gibi
 
@@ -240,7 +240,7 @@ Uygulanmalı — tema seçicileri özgüllüğü sıfır olan `:where(...)`için
 
 pnpm install bir eş bağımlılık veya sürüm hatasıyla başarısız oluyor
 
-Güncel bir pnpm (v10+) ve Node 22+ kullanın. Her alt proje çerçeve sürümlerini kendi `package.json`dosyasında sabitler; küresel araç zinciriniz daha eskiyse `pnpm env use --global lts` en hızlı çözümdür.
+Güncel bir pnpm (v10+) ve Node 26+ kullanın. Her alt proje çerçeve sürümlerini kendi `package.json`dosyasında sabitler; küresel araç zinciriniz daha eskiyse `pnpm env use --global lts` en hızlı çözümdür.
 
 Ekran okuyucu bir denetim için yanlış adı okuyor
 
@@ -278,7 +278,7 @@ Issue ve PR'ları şurada açın: [github.com/LilyDesignSystem/lily-design-syste
 
 Neden biçimlendirilmiş değil de başsız?
 
-Önceden biçimlendirilmiş bileşenler kullanışlıdır — markanıza uymayana kadar. Başsız bileşenler baştan biraz daha fazla iş gerektirir ama görsel tasarım üzerinde tam denetim verir. Örnek uygulamalar ve 63 tema bunları biçimlendirmenin yollarını gösterir; bunları alabilir ya da tamamen değiştirebilirsiniz. Daha uzun gerekçe şurada: [Neden Lily](https://lilydesignsystem.com/tr-001/why/).
+Önceden biçimlendirilmiş bileşenler kullanışlıdır — markanıza uymayana kadar. Başsız bileşenler baştan biraz daha fazla iş gerektirir ama görsel tasarım üzerinde tam denetim verir. Örnek uygulamalar ve 74 tema bunları biçimlendirmenin yollarını gösterir; bunları alabilir ya da tamamen değiştirebilirsiniz. Daha uzun gerekçe şurada: [Neden Lily](https://lilydesignsystem.com/tr-001/why/).
 
 Neden bu kadar çok bileşen?
 

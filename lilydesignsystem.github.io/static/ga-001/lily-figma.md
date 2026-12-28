@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Níl aon leabharlann ná breiseán Figma Lily á chothabháil. Foilsítear comharthaí dearaidh na 63 téama tagartha i bhformáid DTCG agus is féidir iad a iompórtáil isteach i Figma inniu le breiseán pobail atá ann cheana.
+Description: Níl aon leabharlann ná breiseán Figma Lily á chothabháil. Foilsítear comharthaí dearaidh na 74 téama tagartha i bhformáid DTCG agus is féidir iad a iompórtáil isteach i Figma inniu le breiseán pobail atá ann cheana.
 
 # Níl aon leabharlann Figma á cothabháil — seo an méid atá ann ina háit
 
@@ -14,7 +14,7 @@ Níl aon leabharlann oifigiúil comhpháirteanna Lily i Figma ann, ná breiseán
 
 ## An méid atá ann inniu
 
-Tá primitíveacha comharthaí dearaidh ag gach ceann de na 63 téama tagartha — dath, ga, méid, teorainn — foilsithe i [bhformáid DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ag [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Is é an fhormáid sin go díreach an rud a léann uirlisí comharthaí nua-aimseartha. Is féidir leat pailéad téama Lily a tharraingt isteach i Figma tú féin, anois díreach, gan breiseán ón tionscadal seo:
+Tá primitíveacha comharthaí dearaidh ag gach ceann de na 74 téama tagartha — dath, ga, méid, teorainn — foilsithe i [bhformáid DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ag [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Is é an fhormáid sin go díreach an rud a léann uirlisí comharthaí nua-aimseartha. Is féidir leat pailéad téama Lily a tharraingt isteach i Figma tú féin, anois díreach, gan breiseán ón tionscadal seo:
 
 1. Suiteáil an breiseán pobail [Tokens Studio for Figma](https://tokens.studio/) (nó iompórtáil Variables Figma féin, nuair a thacaíonn do phlean le hiompórtáil DTCG).
 2. Iompórtáil `themes/tokens/{theme-slug}.json` don téama atá uait — mar shampla `united-kingdom-national-health-service-england-for-patients.json`.

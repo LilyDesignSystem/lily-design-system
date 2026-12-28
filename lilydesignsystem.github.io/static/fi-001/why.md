@@ -19,7 +19,7 @@ Koska jokaisessa komponentissa on vakaa luokkakoukku ja puhdas rakenne, tyylitte
 - **Saavutettava oletuksena.** WCAG 2.2 AAA on jokaisen komponentin tavoite. Mallit noudattavat WAI-ARIA Authoring Practices -ohjeita, jokainen vuorovaikutteinen komponentti on käytettävissä näppäimistöllä dokumentoidun sopimuksen mukaan, ja esimerkkisovellukset pitävät puhtaan axe-core-perustason.
 - **Kansainvälistettävä rakenteeltaan.** Jokainen käyttäjälle näkyvä merkkijono – jokainen nimiö, virhe ja ilmoitus – on ominaisuus, jonka nimet ovat vakaita kaikissa kehyksissä, joten kääntäminen sujuu luontevasti. RTL ja kaksisuuntainen teksti perivät `dir`-attribuuttisi. Kielitietoiset komponentit saavat kielen ominaisuutena, aina nimenomaisesti.
 - **Yksi luettelo, kahdeksan kehystä.** Samat 674 komponenttia (639 natiivina Web Components -komponentteina) samoilla luokkakoukuilla ja ominaisuuskäytännöillä HTML:ssä, Sveltessä, Reactissa, Vuessa, Angularissa, Blazorissa, Nunjucksissa ja Web Componentsissa. CSS:äsi ja tiimisi osaaminen siirtyvät teknologiapinojen välillä.
-- **CSS-strategiasta riippumaton.** Yksi vakaa kebab-case-luokka komponentin juurta kohti. Semanttinen CSS, Tailwind-apuluokat, CSS-in-JS tai yksi 63 valmiista teemasta – Lily toivottaa kaikki tervetulleiksi ja pysyy sulavasti poissa tieltä.
+- **CSS-strategiasta riippumaton.** Yksi vakaa kebab-case-luokka komponentin juurta kohti. Semanttinen CSS, Tailwind-apuluokat, CSS-in-JS tai yksi 74 valmiista teemasta – Lily toivottaa kaikki tervetulleiksi ja pysyy sulavasti poissa tieltä.
 - **Ilmainen, ikuisesti, sinun ehdoillasi.** Avointa lähdekoodia valitsemallasi lisenssillä: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 tai GPL-3.0. Ei pro-tasoa, ei käyttäjäkohtaisia lisenssejä, ei telemetriaa.
 
 ## Syvyyttä siellä, missä sillä on väliä
@@ -27,13 +27,13 @@ Koska jokaisessa komponentissa on vakaa luokkakoukku ja puhdas rakenne, tyylitte
 Tavallisten painikkeiden ja valintaikkunoiden lisäksi luettelo ulottuu pidemmälle kuin useimmat:
 
 - **Julkisen sektorin mallit** tutkittu NHS UK:n, GOV.UK:n, USWDS:n ja ONS:n suunnittelujärjestelmistä – virheyhteenvedot, varoituskorostukset, yhteenvetoluettelot, vaihebannerit ja ohituslinkit.
-- **140 kansallisen henkilötunnisteen komponenttia** jotka kattavat terveydenhuollon, kansalliset henkilöllisyys-, vero- ja passitunnisteet yli 50 maassa, kukin dokumentoituine muotoineen ja validointialgoritmeineen.
+- **188 kansallisen henkilötunnisteen komponenttia** jotka kattavat terveydenhuollon, kansalliset henkilöllisyys-, vero- ja passitunnisteet yli 50 maassa, kukin dokumentoituine muotoineen ja validointialgoritmeineen.
 - **Toimituksellisen sisällön ja scrollytellingin perusosat** mukautettu Reuters Graphicsilta – artikkeliasettelut, vierittäjät, aikajanat, laattakartat.
 - **Valitsinapurit** – pienet paketit, jotka omistavat yhden vuorovaikutuksen alusta loppuun: teeman vaihto (ajonaikaisella tyylitiedoston latauksella), kieli, tekstikoko, vähennetty liike, haku, sivulinkit, jakaminen sekä päivämäärän ja ajan syöttö. Jokainen on päätön kuvakepainike, joka avaa ponnahdusikkunan – ei natiivi `<select>` – pysyvyys ja SSR-turvallisuus sisäänrakennettuina.
 
 ## Julkisen sektorin teemat valmiina
 
-Lily toimittaa 63 itsenäistä viiteteemaa, jotka kohdistuvat suoraan sen luokkakoukkuihin: NHS England, NHS Scotland ja NHS Wales (kukin potilas- ja ammattilaisversiona), GOV.UK, USWDS, Adobe Spectrumista ja Mozilla Protocolista innoituksensa saaneet paletit sekä joukko yleiskäyttöisiä vaaleita ja tummia teemoja. Linkitä yksi tyylitiedosto, ja viranomaistason ulkoasu on käytössä; apuri `theme-picker` vaihtaa niitä ajon aikana.
+Lily toimittaa 74 itsenäistä viiteteemaa, jotka kohdistuvat suoraan sen luokkakoukkuihin: NHS England, NHS Scotland ja NHS Wales (kukin potilas- ja ammattilaisversiona), GOV.UK, USWDS, Adobe Spectrumista ja Mozilla Protocolista innoituksensa saaneet paletit sekä joukko yleiskäyttöisiä vaaleita ja tummia teemoja. Linkitä yksi tyylitiedosto, ja viranomaistason ulkoasu on käytössä; apuri `theme-picker` vaihtaa niitä ajon aikana.
 
 ## Miten Lily pärjää vertailussa
 

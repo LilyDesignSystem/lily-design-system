@@ -11,9 +11,9 @@ The wird *targets* is deliberate. This page says precisely whit is verified, bi 
 ## Verified, continuously
 
 - Ilka component's canonical semantic element, ARIA attributes, an class hooks — asserted bi per-framework unit suites (15,000+ cases athort seiven frameworks).
-- Ilka ane o the 608 component demo pages in the SvelteKit example app is axe-clean (WCAG 2.0/2.1 A+AA an 2.2 AA rule sets) — the full-catalog sweep, first baselined 2026-08-27 an re-run 2026-10-06 — plus per-app baselines on hame, catalog, an composed routes in aw seiven example apps.
+- Ilka ane o the 674 component demo pages in the SvelteKit example app is axe-clean (WCAG 2.0/2.1 A+AA an 2.2 AA rule sets) — the full-catalog sweep, first baselined 2026-08-27 an re-run 2026-12-28 — plus per-app baselines on hame, catalog, an composed routes in aw seiven example apps.
 - Keyboard contracts per interactive component, documentit in ilka component's canonical metadata an exercised bi the suites; the helper packages additionally rin real-browser Playwright specs.
-- WCAG 2.2 target-size flairs an overflow guairds in aw 63 themes; skip-link, landmarks, an nae horizontal overflow at fower viewports per app; `lang`/`dir` application an the RTL flip.
+- WCAG 2.2 target-size flairs an overflow guairds in aw 74 themes; skip-link, landmarks, an nae horizontal overflow at fower viewports per app; `lang`/`dir` application an the RTL flip.
 
 ## No verified bi onything
 

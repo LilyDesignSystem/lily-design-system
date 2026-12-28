@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nincs karbantartott Lily Figma-könyvtár vagy -bővítmény. A 63 referenciatéma tervezési tokenjei DTCG formátumban vannak közzétéve, és ma egy meglévő közösségi bővítménnyel importálhatók a Figmába.
+Description: Nincs karbantartott Lily Figma-könyvtár vagy -bővítmény. A 74 referenciatéma tervezési tokenjei DTCG formátumban vannak közzétéve, és ma egy meglévő közösségi bővítménnyel importálhatók a Figmába.
 
 # Nincs karbantartott Figma-könyvtár — ez van helyette
 
@@ -14,7 +14,7 @@ Nincs hivatalos Lily komponenskönyvtár a Figmában, és nincs karbantartott Fi
 
 ## Ami ma van
 
-Az 63 referenciatéma mindegyikének megvannak a tervezési token-alapelemei — szín, sugár, méret, szegély — közzétéve [DTCG 2025.10 formátumban](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) itt: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ez a formátum pontosan az, amit a modern tokeneszközök olvasnak. Egy Lily-téma palettáját magad is behúzhatod a Figmába, most azonnal, ettől a projekttől származó bővítmény nélkül:
+Az 74 referenciatéma mindegyikének megvannak a tervezési token-alapelemei — szín, sugár, méret, szegély — közzétéve [DTCG 2025.10 formátumban](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) itt: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ez a formátum pontosan az, amit a modern tokeneszközök olvasnak. Egy Lily-téma palettáját magad is behúzhatod a Figmába, most azonnal, ettől a projekttől származó bővítmény nélkül:
 
 1. Telepítsd a közösségi [Tokens Studio for Figma](https://tokens.studio/) bővítményt (vagy a Figma saját Variables-importját, ha a csomagod támogatja a DTCG-importot).
 2. Importáld a `themes/tokens/{theme-slug}.json` fájlt a kívánt témához — például `united-kingdom-national-health-service-england-for-patients.json`.

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Tidak ada pustaka atau plugin Figma Lily yang dipelihara. Token desain dari 63 tema rujukan diterbitkan dalam format DTCG dan dapat diimpor ke Figma hari ini dengan plugin komunitas yang sudah ada.
+Description: Tidak ada pustaka atau plugin Figma Lily yang dipelihara. Token desain dari 74 tema rujukan diterbitkan dalam format DTCG dan dapat diimpor ke Figma hari ini dengan plugin komunitas yang sudah ada.
 
 # Tidak ada pustaka Figma yang dipelihara — inilah yang ada sebagai gantinya
 
@@ -14,7 +14,7 @@ Tidak ada pustaka komponen Lily resmi di Figma, dan tidak ada plugin Figma yang 
 
 ## Apa yang ada hari ini
 
-Masing-masing dari 63 tema rujukan memiliki primitif token desainnya — warna, radius, ukuran, batas — yang diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format itu persis apa yang dibaca alat token modern. Anda dapat menarik palet tema Lily ke Figma sendiri, sekarang juga, tanpa plugin dari proyek ini:
+Masing-masing dari 74 tema rujukan memiliki primitif token desainnya — warna, radius, ukuran, batas — yang diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format itu persis apa yang dibaca alat token modern. Anda dapat menarik palet tema Lily ke Figma sendiri, sekarang juga, tanpa plugin dari proyek ini:
 
 1. Pasang plugin komunitas [Tokens Studio for Figma](https://tokens.studio/) (atau impor Variables milik Figma sendiri, jika paket Anda mendukung impor DTCG).
 2. Impor `themes/tokens/{theme-slug}.json` untuk tema yang Anda inginkan — misalnya `united-kingdom-national-health-service-england-for-patients.json`.

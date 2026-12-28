@@ -11,9 +11,9 @@ Neno *kulenga* limechaguliwa kimakusudi. Ukurasa huu unaeleza kwa usahihi nini k
 ## Kinachothibitishwa, kila wakati
 
 - Kipengele cha kisemantiki cha kila kipengele, sifa za ARIA, na vishikio vya darasa — vinathibitishwa na seti za majaribio ya kitengo kwa kila mfumo wa kazi (visa zaidi ya 15,000 katika mifumo saba ya kazi).
-- Kila moja ya kurasa 608 za maonyesho ya vipengele kwenye programu ya mifano ya SvelteKit ni safi kwa axe (seti za sheria za WCAG 2.0/2.1 A+AA na 2.2 AA) — ukaguzi wa orodha nzima, uliopimwa kwanza 2026-08-27 na kurudiwa 2026-10-06 — pamoja na misingi ya kila programu kwenye ukurasa wa mwanzo, orodha, na njia zilizounganishwa katika programu zote saba za mifano.
+- Kila moja ya kurasa 674 za maonyesho ya vipengele kwenye programu ya mifano ya SvelteKit ni safi kwa axe (seti za sheria za WCAG 2.0/2.1 A+AA na 2.2 AA) — ukaguzi wa orodha nzima, uliopimwa kwanza 2026-08-27 na kurudiwa 2026-12-28 — pamoja na misingi ya kila programu kwenye ukurasa wa mwanzo, orodha, na njia zilizounganishwa katika programu zote saba za mifano.
 - Mikataba ya kibodi kwa kila kipengele shirikishi, iliyoandikwa katika metadata ya msingi ya kila kipengele na kujaribiwa na seti za majaribio; vifurushi vya visaidizi pia huendesha majaribio ya Playwright kwenye vivinjari halisi.
-- Viwango vya chini vya ukubwa wa shabaha vya WCAG 2.2 na kinga za kufurika katika mandhari yote 63; kiungo cha kuruka, alama za mpangilio, na bila kufurika kwa mlalo katika mionekano minne kwa kila programu; matumizi ya `lang`/`dir` pamoja na kugeuza RTL.
+- Viwango vya chini vya ukubwa wa shabaha vya WCAG 2.2 na kinga za kufurika katika mandhari yote 74; kiungo cha kuruka, alama za mpangilio, na bila kufurika kwa mlalo katika mionekano minne kwa kila programu; matumizi ya `lang`/`dir` pamoja na kugeuza RTL.
 
 ## Kisichothibitishwa na chochote
 

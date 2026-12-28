@@ -11,9 +11,9 @@ Kalmar *yana nufin* an zaɓe ta da gangan. Wannan shafi yana faɗin daidai abin 
 ## An tabbatar akai-akai
 
 - Abin ma’ana na ƙa’ida, halayen ARIA da ƙugiyoyin aji na kowane ɓangare — an tabbatar da su ta hanyar gwaje-gwajen raka’a na kowane tsarin aiki (sama da yanayi 15,000 a tsarin aiki bakwai).
-- Kowanne daga cikin shafukan nuni 608 na abubuwa a aikace-aikacen misali na SvelteKit yana da tsabta ta axe (saitin dokokin WCAG 2.0/2.1 A+AA da 2.2 AA) — duba dukkan jeri, an fara kafa tushe a 2026-08-27 kuma aka sake gudanarwa a 2026-10-06 — da tushen kowane aikace-aikace don shafin gida, jeri da hanyoyin haɗaka a dukkan aikace-aikacen misali bakwai.
+- Kowanne daga cikin shafukan nuni 674 na abubuwa a aikace-aikacen misali na SvelteKit yana da tsabta ta axe (saitin dokokin WCAG 2.0/2.1 A+AA da 2.2 AA) — duba dukkan jeri, an fara kafa tushe a 2026-08-27 kuma aka sake gudanarwa a 2026-12-28 — da tushen kowane aikace-aikace don shafin gida, jeri da hanyoyin haɗaka a dukkan aikace-aikacen misali bakwai.
 - Yarjejeniyoyin madannai ga kowane ɓangare mai hulɗa, da aka rubuta a cikin bayanan ƙa’ida na kowane ɓangare kuma aka yi amfani da su ta gwaje-gwajen; fakitin masu taimako suna gudanar da ƙayyadaddun Playwright a ainihin masu bincike ƙari.
-- Mafi ƙarancin girman manufa na WCAG 2.2 da kariyar zubewa a dukkan jigogi 63; hanyar tsallakewa, alamomin wuri, kuma babu zubewa a kwance a wuraren duba huɗu ga kowane aikace-aikace; `lang`/`dir` amfani, har da juyawar RTL.
+- Mafi ƙarancin girman manufa na WCAG 2.2 da kariyar zubewa a dukkan jigogi 74; hanyar tsallakewa, alamomin wuri, kuma babu zubewa a kwance a wuraren duba huɗu ga kowane aikace-aikace; `lang`/`dir` amfani, har da juyawar RTL.
 
 ## Babu abin da ya tabbatar
 

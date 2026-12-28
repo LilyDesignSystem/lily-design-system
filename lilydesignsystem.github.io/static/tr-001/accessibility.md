@@ -11,9 +11,9 @@ Description: Lily'nin erişilebilirlik beyanı: burada WCAG 2.2 AAA'yı hedeflem
 ## Sürekli doğrulananlar
 
 - Her bileşenin kanonik anlamsal öğesi, ARIA öznitelikleri ve sınıf kancaları — çerçeve başına birim test takımlarıyla doğrulanır (yedi çerçevede 15.000'den fazla durum).
-- SvelteKit örnek uygulamasındaki 608 bileşen demo sayfasının her biri axe açısından temizdir (WCAG 2.0/2.1 A+AA ve 2.2 AA kural kümeleri) — tüm kataloğu kapsayan tarama, ilk kez 2026-08-27'de temel çizgiye alındı ve 2026-10-06'da yeniden çalıştırıldı — ayrıca yedi örnek uygulamanın tamamında ana sayfa, katalog ve birleşik rotalar için uygulama başına temel çizgiler.
+- SvelteKit örnek uygulamasındaki 674 bileşen demo sayfasının her biri axe açısından temizdir (WCAG 2.0/2.1 A+AA ve 2.2 AA kural kümeleri) — tüm kataloğu kapsayan tarama, ilk kez 2026-08-27'de temel çizgiye alındı ve 2026-12-28'da yeniden çalıştırıldı — ayrıca yedi örnek uygulamanın tamamında ana sayfa, katalog ve birleşik rotalar için uygulama başına temel çizgiler.
 - Etkileşimli bileşen başına klavye sözleşmeleri; her bileşenin kanonik meta verisinde belgelenir ve takımlarca sınanır; yardımcı paketler ayrıca gerçek tarayıcıda Playwright belirtimleri çalıştırır.
-- Tüm 63 temada WCAG 2.2 hedef boyutu alt sınırları ve taşma korumaları; atlama bağlantısı, ana hatlar ve uygulama başına dört görünüm alanında yatay taşma olmaması; `lang`/`dir` uygulaması, RTL çevirmesi dahil.
+- Tüm 74 temada WCAG 2.2 hedef boyutu alt sınırları ve taşma korumaları; atlama bağlantısı, ana hatlar ve uygulama başına dört görünüm alanında yatay taşma olmaması; `lang`/`dir` uygulaması, RTL çevirmesi dahil.
 
 ## Hiçbir şeyle doğrulanmayanlar
 

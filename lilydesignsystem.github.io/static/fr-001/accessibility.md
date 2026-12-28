@@ -11,9 +11,9 @@ Le mot *vise* est délibéré. Cette page dit précisément ce qui est vérifié
 ## Vérifié en continu
 
 - L'élément sémantique canonique, les attributs ARIA et les classes d'accroche de chaque composant — contrôlés par des suites de tests unitaires propres à chaque framework (plus de 15 000 cas sur sept frameworks).
-- Chacune des 608 pages de démonstration de composants de l'application d'exemple SvelteKit est exempte d'erreurs axe (jeux de règles WCAG 2.0/2.1 A+AA et 2.2 AA) — le balayage de tout le catalogue, établi pour la première fois le 2026-08-27 et refait le 2026-10-06 — ainsi que des bases par application sur les routes d'accueil, de catalogue et composées des sept applications d'exemple.
+- Chacune des 674 pages de démonstration de composants de l'application d'exemple SvelteKit est exempte d'erreurs axe (jeux de règles WCAG 2.0/2.1 A+AA et 2.2 AA) — le balayage de tout le catalogue, établi pour la première fois le 2026-08-27 et refait le 2026-12-28 — ainsi que des bases par application sur les routes d'accueil, de catalogue et composées des sept applications d'exemple.
 - Des contrats clavier pour chaque composant interactif, documentés dans les métadonnées canoniques du composant et éprouvés par les suites de tests ; les paquets d'assistants exécutent en plus des spécifications Playwright dans de vrais navigateurs.
-- Des seuils de taille de cible et des garde-fous contre le débordement conformes à WCAG 2.2 dans les 63 thèmes ; lien d'évitement, repères de page et absence de défilement horizontal pour quatre tailles de fenêtre par application ; application de `lang`/`dir`, y compris l'inversion pour l'écriture de droite à gauche.
+- Des seuils de taille de cible et des garde-fous contre le débordement conformes à WCAG 2.2 dans les 74 thèmes ; lien d'évitement, repères de page et absence de défilement horizontal pour quatre tailles de fenêtre par application ; application de `lang`/`dir`, y compris l'inversion pour l'écriture de droite à gauche.
 
 ## Non vérifié par quoi que ce soit
 

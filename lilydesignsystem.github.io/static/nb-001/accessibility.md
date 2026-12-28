@@ -11,9 +11,9 @@ Ordet *sikter* er valgt med vilje. Denne siden sier nøyaktig hva som er verifis
 ## Verifisert, kontinuerlig
 
 - Hver komponents kanoniske semantiske element, ARIA-attributter og klassekroker — bekreftet av enhetstestsuiter per rammeverk (over 15 000 tilfeller på tvers av syv rammeverk).
-- Hver av de 608 komponentdemosidene i SvelteKit-eksempelappen er axe-ren (regelsettene WCAG 2.0/2.1 A+AA og 2.2 AA) — fullkatalogsveipet, først baselinet 2026-08-27 og kjørt på nytt 2026-10-06 — pluss baselines per app på hjem, katalog og sammensatte ruter i alle syv eksempelapper.
+- Hver av de 674 komponentdemosidene i SvelteKit-eksempelappen er axe-ren (regelsettene WCAG 2.0/2.1 A+AA og 2.2 AA) — fullkatalogsveipet, først baselinet 2026-08-27 og kjørt på nytt 2026-12-28 — pluss baselines per app på hjem, katalog og sammensatte ruter i alle syv eksempelapper.
 - Tastaturkontrakter per interaktiv komponent, dokumentert i hver komponents kanoniske metadata og kjørt av suitene; hjelperpakkene kjører i tillegg Playwright-spesifikasjoner i ekte nettleser.
-- WCAG 2.2-gulv for målstørrelse og overflytsvern i alle 63 temaer; hopp-lenke, landemerker og ingen horisontal overflyt ved fire visningsporter per app; `lang`/`dir` anvendelse og RTL-flippen.
+- WCAG 2.2-gulv for målstørrelse og overflytsvern i alle 74 temaer; hopp-lenke, landemerker og ingen horisontal overflyt ved fire visningsporter per app; `lang`/`dir` anvendelse og RTL-flippen.
 
 ## Ikke verifisert av noe
 

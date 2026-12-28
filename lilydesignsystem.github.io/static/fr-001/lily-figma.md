@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Il n'existe aucune bibliothèque ni aucun plugin Figma Lily maintenu. Les design tokens des 63 thèmes de référence sont publiés au format DTCG et peuvent être importés dans Figma dès aujourd'hui avec un plugin communautaire existant.
+Description: Il n'existe aucune bibliothèque ni aucun plugin Figma Lily maintenu. Les design tokens des 74 thèmes de référence sont publiés au format DTCG et peuvent être importés dans Figma dès aujourd'hui avec un plugin communautaire existant.
 
 # Aucune bibliothèque Figma maintenue — voici ce qui existe à la place
 
@@ -14,7 +14,7 @@ Il n'existe pas de bibliothèque officielle de composants Lily dans Figma, ni de
 
 ## Ce qui existe aujourd'hui
 
-Chacun des 63 thèmes de référence a ses primitives de design tokens — couleur, rayon, taille, bordure — publiées au [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) à [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ce format est exactement ce que lisent les outils de tokens modernes. Vous pouvez faire entrer vous-même la palette d'un thème Lily dans Figma, tout de suite, sans aucun plugin de ce projet :
+Chacun des 74 thèmes de référence a ses primitives de design tokens — couleur, rayon, taille, bordure — publiées au [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) à [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ce format est exactement ce que lisent les outils de tokens modernes. Vous pouvez faire entrer vous-même la palette d'un thème Lily dans Figma, tout de suite, sans aucun plugin de ce projet :
 
 1. Installez le plugin communautaire [Tokens Studio for Figma](https://tokens.studio/) (ou l'import Variables propre à Figma, là où votre formule prend en charge l'import DTCG).
 2. Importez `themes/tokens/{theme-slug}.json` pour le thème de votre choix — par exemple `united-kingdom-national-health-service-england-for-patients.json`.

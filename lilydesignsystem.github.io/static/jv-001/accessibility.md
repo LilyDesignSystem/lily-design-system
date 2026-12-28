@@ -11,9 +11,9 @@ Tembung *ngarah* iku dipilih kanthi sengaja. Kaca iki ngandhakaké persis apa si
 ## Diverifikasi terus-terusan
 
 - Elemèn semantik kanonik, atribut ARIA, lan pancingan kelas saben komponèn — dikonfirmasi dening suite tés unit saben framework (luwih saka 15.000 kasus ing pitu framework).
-- Saben saka 608 kaca demo komponèn ing aplikasi conto SvelteKit resik miturut axe (set aturan WCAG 2.0/2.1 A+AA lan 2.2 AA) — sapuan katalog kabèh, pisanan didasaraké ing 2026-08-27 lan dijalanaké manèh ing 2026-10-06 — ditambah dasar saben aplikasi kanggo beranda, katalog, lan rute gabungan ing kabèh pitu aplikasi conto.
+- Saben saka 674 kaca demo komponèn ing aplikasi conto SvelteKit resik miturut axe (set aturan WCAG 2.0/2.1 A+AA lan 2.2 AA) — sapuan katalog kabèh, pisanan didasaraké ing 2026-08-27 lan dijalanaké manèh ing 2026-12-28 — ditambah dasar saben aplikasi kanggo beranda, katalog, lan rute gabungan ing kabèh pitu aplikasi conto.
 - Kontrak keyboard saben komponèn interaktif, didokumentasi ing metadata kanonik saben komponèn lan dilatih dening suite; paket pembantu uga njalanaké spesifikasi Playwright ing browser nyata.
-- Wates ngisor ukuran target WCAG 2.2 lan pangreksa luber ing kabèh 63 tema; tautan nglangkahi, tetenger, lan ora ana luber horizontal ing papat viewport saben aplikasi; `lang`/`dir` panrapan, kalebu pambalikan RTL.
+- Wates ngisor ukuran target WCAG 2.2 lan pangreksa luber ing kabèh 74 tema; tautan nglangkahi, tetenger, lan ora ana luber horizontal ing papat viewport saben aplikasi; `lang`/`dir` panrapan, kalebu pambalikan RTL.
 
 ## Ora diverifikasi dening apa waé
 

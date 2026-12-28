@@ -19,7 +19,7 @@ Vì mỗi thành phần đều có một móc lớp ổn định và cấu trúc
 - **Dễ tiếp cận theo mặc định.** WCAG 2.2 AAA là mục tiêu cho mọi thành phần. Các mẫu tuân theo WAI-ARIA Authoring Practices; mọi thành phần tương tác đều thao tác được bằng bàn phím theo một hợp đồng có tài liệu; các ứng dụng ví dụ giữ đường cơ sở axe-core sạch.
 - **Có thể quốc tế hóa ngay từ thiết kế.** Mọi chuỗi hiển thị cho người dùng — mỗi nhãn, lỗi và thông báo — là một prop có tên ổn định giữa các framework, nên việc dịch diễn ra tự nhiên. RTL và văn bản hai chiều kế thừa từ `dir`của bạn. Các thành phần nhận biết ngôn ngữ nhận ngôn ngữ làm prop, luôn một cách tường minh.
 - **Một danh mục, tám framework.** Cùng 674 thành phần (639 là Web Components gốc) với cùng móc lớp và quy ước prop trong HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks và Web Components. CSS của bạn và kiến thức của đội chuyển được giữa các ngăn xếp công nghệ.
-- **Không phụ thuộc chiến lược CSS.** Một lớp kebab-case ổn định cho mỗi gốc thành phần. CSS ngữ nghĩa, tiện ích Tailwind, CSS-in-JS, hoặc một trong 63 giao diện làm sẵn — Lily đón nhận tất cả và nhẹ nhàng tránh đường.
+- **Không phụ thuộc chiến lược CSS.** Một lớp kebab-case ổn định cho mỗi gốc thành phần. CSS ngữ nghĩa, tiện ích Tailwind, CSS-in-JS, hoặc một trong 74 giao diện làm sẵn — Lily đón nhận tất cả và nhẹ nhàng tránh đường.
 - **Miễn phí, mãi mãi, theo điều kiện của bạn.** Mã nguồn mở theo giấy phép bạn chọn: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 hoặc GPL-3.0. Không có bậc pro, không có giấy phép theo chỗ ngồi, không có telemetry.
 
 ## Chiều sâu ở nơi quan trọng
@@ -27,13 +27,13 @@ Vì mỗi thành phần đều có một móc lớp ổn định và cấu trúc
 Ngoài các nút và hộp thoại thông thường, danh mục này đi xa hơn hầu hết:
 
 - **Mẫu cho khu vực công** được nghiên cứu từ các hệ thống thiết kế của NHS UK, GOV.UK, USWDS và ONS — tóm tắt lỗi, hộp cảnh báo, danh sách tóm tắt, biểu ngữ giai đoạn, liên kết bỏ qua.
-- **140 thành phần định danh cá nhân quốc gia** bao gồm định danh y tế, căn cước quốc gia, thuế và hộ chiếu ở hơn 50 quốc gia, mỗi thành phần có tài liệu về định dạng và thuật toán xác thực.
+- **188 thành phần định danh cá nhân quốc gia** bao gồm định danh y tế, căn cước quốc gia, thuế và hộ chiếu ở hơn 50 quốc gia, mỗi thành phần có tài liệu về định dạng và thuật toán xác thực.
 - **Thành phần cơ bản cho biên tập và scrollytelling** được điều chỉnh từ Reuters Graphics — bố cục bài viết, trình cuộn, dòng thời gian, bản đồ ô.
 - **Trợ thủ bộ chọn** — các gói nhỏ sở hữu một tương tác từ đầu đến cuối: chuyển giao diện (kèm tải stylesheet lúc chạy), ngôn ngữ, cỡ chữ, giảm chuyển động, tìm kiếm, liên kết trang, chia sẻ và nhập ngày giờ. Mỗi cái là một nút biểu tượng headless mở ra một cửa sổ bật lên — không phải `<select>` gốc — với tính lưu trữ bền và an toàn SSR tích hợp sẵn.
 
 ## Giao diện cho khu vực công, dùng ngay
 
-Lily cung cấp 63 giao diện tham chiếu độc lập nhắm trực tiếp vào các móc lớp của nó: NHS England, NHS Scotland và NHS Wales (mỗi nơi có bản dành cho bệnh nhân và bản dành cho người hành nghề), GOV.UK, USWDS, bảng màu lấy cảm hứng từ Adobe Spectrum và Mozilla Protocol, và một bộ giao diện sáng và tối đa dụng. Liên kết một stylesheet là có ngay diện mạo cấp chính phủ; trợ thủ `theme-picker` đổi chúng lúc chạy.
+Lily cung cấp 74 giao diện tham chiếu độc lập nhắm trực tiếp vào các móc lớp của nó: NHS England, NHS Scotland và NHS Wales (mỗi nơi có bản dành cho bệnh nhân và bản dành cho người hành nghề), GOV.UK, USWDS, bảng màu lấy cảm hứng từ Adobe Spectrum và Mozilla Protocol, và một bộ giao diện sáng và tối đa dụng. Liên kết một stylesheet là có ngay diện mạo cấp chính phủ; trợ thủ `theme-picker` đổi chúng lúc chạy.
 
 ## Lily so sánh thế nào
 

@@ -152,7 +152,7 @@ Thir are suggestions, no requirements. Replace them wi yer ain brand palette an 
 
 ## Ready-made themes
 
-Dinnae want tae write CSS frae scart? Lily ships **63 standalane reference themes** in the [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Ilkane is ae stylesheet targetin the Lily class hooks — link it an ye're styled:
+Dinnae want tae write CSS frae scart? Lily ships **74 standalane reference themes** in the [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Ilkane is ae stylesheet targetin the Lily class hooks — link it an ye're styled:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ The canonical monorepo additionally ships twa [Claude Skills](https://code.claud
 
 A component renders but looks unstyled
 
-That's headless wirkin as intendit — nae CSS ships wi the component. Either write CSS against the component's kebab-case class (shawn on ilka [catalog page](https://lilydesignsystem.com/components/)) or link ane o the [63 ready-made themes](#themes).
+That's headless wirkin as intendit — nae CSS ships wi the component. Either write CSS against the component's kebab-case class (shawn on ilka [catalog page](https://lilydesignsystem.com/components/)) or link ane o the [74 ready-made themes](#themes).
 
 My CSS disnae seem tae apply ower a theme
 
@@ -240,7 +240,7 @@ It shuid — theme selectors are wrapped in `:where(...)`, which haes zero speci
 
 pnpm install fails wi a peer or version error
 
-Uise a current pnpm (v10+) an Node 22+. Ilka subproject pins its framework versions in its ain `package.json`; if yer global toolchain is aulder, `pnpm env use --global lts` is the quickest fix.
+Uise a current pnpm (v10+) an Node 26+. Ilka subproject pins its framework versions in its ain `package.json`; if yer global toolchain is aulder, `pnpm env use --global lts` is the quickest fix.
 
 Screen reader announces the wrang name for a control
 
@@ -278,7 +278,7 @@ Open issues an PRs at [github.com/LilyDesignSystem/lily-design-system](https://g
 
 Why headless insteid o styled?
 
-Pre-styled components are convenient — until they dinnae match yer brand. Headless components are slightly mair wirk up front but gie ye total control o the visual design. The example apps an the 63 themes shaw weys tae style them; ye can tak thae or replace them entirely. The langer argument is on [Why Lily](https://lilydesignsystem.com/sco-gb/why/).
+Pre-styled components are convenient — until they dinnae match yer brand. Headless components are slightly mair wirk up front but gie ye total control o the visual design. The example apps an the 74 themes shaw weys tae style them; ye can tak thae or replace them entirely. The langer argument is on [Why Lily](https://lilydesignsystem.com/sco-gb/why/).
 
 Why sae mony components?
 

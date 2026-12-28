@@ -19,7 +19,7 @@ Peress li kull komponent għandu ganċ tal-klassi stabbli u struttura nadifa, l-
 - **Aċċessibbli awtomatikament.** WCAG 2.2 AAA huwa l-mira għal kull komponent. Ix-xejriet isegwu l-WAI-ARIA Authoring Practices; kull komponent interattiv jista’ jiġi operat bit-tastiera b’kuntratt iddokumentat; l-applikazzjonijiet ta’ eżempju jżommu linja bażi axe-core nadifa.
 - **Internazzjonalizzabbli mid-disinn.** Kull sekwenza viżibbli għall-utent — kull tikketta, żball u anunċju — hija proprjetà b’ismijiet stabbli fil-framework kollha, għalhekk it-traduzzjoni tgħaddi b’mod naturali. L-RTL u t-test bidirezzjonali jirtu mid- `dir` tiegħek. Il-komponenti li jafu l-lokal jirċievu l-lokal bħala proprjetà, dejjem b’mod espliċitu.
 - **Katalgu wieħed, tmien framework.** L-istess 674 komponent (639 bħala Web Components nattivi) bl-istess ganċijiet tal-klassi u konvenzjonijiet tal-proprjetajiet f’HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks u Web Components. Is-CSS tiegħek u l-għarfien tat-tim tiegħek jinbidlu bejn stacks.
-- **Indipendenti mill-istrateġija CSS.** Klassi stabbli waħda f’kebab-case għal kull għerq ta’ komponent. CSS semantiku, utilitajiet Tailwind, CSS-in-JS jew waħda mit-63 tema lesta — Lily tilqa’ lil kollha u titbiegħed bil-grazzja.
+- **Indipendenti mill-istrateġija CSS.** Klassi stabbli waħda f’kebab-case għal kull għerq ta’ komponent. CSS semantiku, utilitajiet Tailwind, CSS-in-JS jew waħda mit-74 tema lesta — Lily tilqa’ lil kollha u titbiegħed bil-grazzja.
 - **B’xejn, għal dejjem, bit-termini tiegħek.** Sors miftuħ taħt l-għażla tiegħek ta’ BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 jew GPL-3.0. L-ebda livell pro, l-ebda liċenzji għal kull siġġu, l-ebda telemetrija.
 
 ## Fond fejn jgħodd
@@ -27,13 +27,13 @@ Peress li kull komponent għandu ganċ tal-klassi stabbli u struttura nadifa, l-
 Lil hinn mill-buttuni u d-dialogi tas-soltu, il-katalgu jaqbeż ħafna aktar minn ħafna oħrajn:
 
 - **Xejriet tas-settur pubbliku** riċerkati mis-sistemi tad-disinn tal-NHS UK, GOV.UK, USWDS u ONS — sommarji tal-iżbalji, kaxxi ta’ twissija, listi sommarji, banners tal-fażi, links biex taqbeż.
-- **140 komponent tal-identifikaturi personali nazzjonali** li jkopru identifikaturi tas-saħħa, tal-ID nazzjonali, tat-taxxa u tal-passaport f’aktar minn 50 pajjiż, kull wieħed jiddokumenta l-format u l-algoritmu tal-validazzjoni tiegħu.
+- **188 komponent tal-identifikaturi personali nazzjonali** li jkopru identifikaturi tas-saħħa, tal-ID nazzjonali, tat-taxxa u tal-passaport f’aktar minn 50 pajjiż, kull wieħed jiddokumenta l-format u l-algoritmu tal-validazzjoni tiegħu.
 - **Elementi bażiċi editorjali u ta’ scrollytelling** adattati minn Reuters Graphics — dispożizzjonijiet ta’ artikli, scrollers, timelines, mapep tat-tiles.
 - **Għajnuniet tal-għażla** — pakketti żgħar li huma sidien ta’ interazzjoni waħda mill-bidu sat-tmiem: tibdil tat-tema (b’tagħbija tal-istylesheet waqt it-tħaddim), lingwa, daqs tat-test, moviment imnaqqas, tfittxija, links tal-paġni, qsim u daħla tad-data u l-ħin. Kull wieħed huwa buttuna headless b’ikona li tiftaħ popup — mhux `<select>` nattiv — bi persistenza u sigurtà SSR integrati.
 
 ## Temi għas-settur pubbliku, lesti mill-kaxxa
 
-Lily tibgħat 63 tema ta’ referenza awtonoma li jimmiraw direttament lejn il-ganċijiet tal-klassi tagħha: NHS England, NHS Scotland u NHS Wales (kull waħda f’varjanti għall-pazjenti u għall-prattikanti), GOV.UK, USWDS, paletti ispirati minn Adobe Spectrum u Mozilla Protocol, u sett ta’ temi ġenerali ċari u skuri. Qabbad stylesheet wieħed u dehra ta’ livell governattiv hija mixgħula; l-għajnuna `theme-picker` tbiddilhom waqt it-tħaddim.
+Lily tibgħat 74 tema ta’ referenza awtonoma li jimmiraw direttament lejn il-ganċijiet tal-klassi tagħha: NHS England, NHS Scotland u NHS Wales (kull waħda f’varjanti għall-pazjenti u għall-prattikanti), GOV.UK, USWDS, paletti ispirati minn Adobe Spectrum u Mozilla Protocol, u sett ta’ temi ġenerali ċari u skuri. Qabbad stylesheet wieħed u dehra ta’ livell governattiv hija mixgħula; l-għajnuna `theme-picker` tbiddilhom waqt it-tħaddim.
 
 ## Kif Lily tqabbel
 

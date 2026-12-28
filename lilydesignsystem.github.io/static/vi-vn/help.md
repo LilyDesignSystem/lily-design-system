@@ -152,7 +152,7 @@ Bảng màu mặc định của Lily (dùng trong các ứng dụng ví dụ) l�
 
 ## Giao diện làm sẵn
 
-Không muốn viết CSS từ đầu? Lily cung cấp **63 giao diện tham chiếu độc lập** trong thư mục [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Mỗi giao diện là một stylesheet nhắm vào các móc lớp của Lily — liên kết nó và bạn đã có kiểu:
+Không muốn viết CSS từ đầu? Lily cung cấp **74 giao diện tham chiếu độc lập** trong thư mục [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Mỗi giao diện là một stylesheet nhắm vào các móc lớp của Lily — liên kết nó và bạn đã có kiểu:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo chuẩn còn cung cấp thêm hai [Claude Skills](https://code.claude.c
 
 Một thành phần hiển thị nhưng trông không có kiểu
 
-Đó là headless hoạt động đúng như dự định — không có CSS đi kèm thành phần. Hãy viết CSS cho lớp kebab-case của thành phần (hiển thị trên mọi [trang danh mục](https://lilydesignsystem.com/components/)) hoặc liên kết một trong [63 giao diện làm sẵn](#themes).
+Đó là headless hoạt động đúng như dự định — không có CSS đi kèm thành phần. Hãy viết CSS cho lớp kebab-case của thành phần (hiển thị trên mọi [trang danh mục](https://lilydesignsystem.com/components/)) hoặc liên kết một trong [74 giao diện làm sẵn](#themes).
 
 CSS của tôi dường như không có hiệu lực trên giao diện
 
@@ -240,7 +240,7 @@ Lẽ ra phải có — bộ chọn của giao diện được bọc trong `:wher
 
 pnpm install thất bại với lỗi peer hoặc phiên bản
 
-Hãy dùng pnpm hiện hành (v10+) và Node 22+. Mỗi dự án con ghim phiên bản framework của nó trong `package.json`riêng; nếu bộ công cụ toàn cục của bạn cũ hơn, `pnpm env use --global lts` là cách khắc phục nhanh nhất.
+Hãy dùng pnpm hiện hành (v10+) và Node 26+. Mỗi dự án con ghim phiên bản framework của nó trong `package.json`riêng; nếu bộ công cụ toàn cục của bạn cũ hơn, `pnpm env use --global lts` là cách khắc phục nhanh nhất.
 
 Trình đọc màn hình đọc sai tên của một điều khiển
 
@@ -278,7 +278,7 @@ Mở issue và PR tại [github.com/LilyDesignSystem/lily-design-system](https:/
 
 Vì sao headless chứ không phải có kiểu sẵn?
 
-Thành phần có kiểu sẵn thì tiện — cho đến khi chúng không hợp với thương hiệu của bạn. Thành phần headless đòi hỏi thêm chút công sức ban đầu nhưng trao cho bạn toàn quyền kiểm soát thiết kế hình ảnh. Các ứng dụng ví dụ và 63 giao diện cho thấy cách tạo kiểu cho chúng; bạn có thể dùng chúng hoặc thay hoàn toàn. Lập luận đầy đủ hơn nằm ở [Vì sao chọn Lily](https://lilydesignsystem.com/vi-vn/why/).
+Thành phần có kiểu sẵn thì tiện — cho đến khi chúng không hợp với thương hiệu của bạn. Thành phần headless đòi hỏi thêm chút công sức ban đầu nhưng trao cho bạn toàn quyền kiểm soát thiết kế hình ảnh. Các ứng dụng ví dụ và 74 giao diện cho thấy cách tạo kiểu cho chúng; bạn có thể dùng chúng hoặc thay hoàn toàn. Lập luận đầy đủ hơn nằm ở [Vì sao chọn Lily](https://lilydesignsystem.com/vi-vn/why/).
 
 Vì sao có nhiều thành phần như vậy?
 

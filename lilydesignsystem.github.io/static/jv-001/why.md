@@ -19,7 +19,7 @@ Amarga saben komponèn nggawa pancingan kelas sing stabil lan struktur murni, ga
 - **Bisa diaksès kanthi baku.** WCAG 2.2 AAA iku target kanggo saben komponèn. Pola-pola nututi WAI-ARIA Authoring Practices; saben komponèn interaktif bisa dioperasikaké nganggo keyboard kanthi kontrak sing didokumentasi; aplikasi conto njaga dasar axe-core sing resik.
 - **Bisa diinternasionalisasi saka dhasaré.** Saben string sing katon pangguna — saben labèl, kesalahan, lan woro-woro — iku properti kanthi jeneng stabil ing kabèh framework, dadi terjemahan mili kanthi alami. RTL lan tèks rong arah nurunaké saka `dir` sampéyan. Komponèn sing ngerti lokal nampa lokal minangka properti, tansah kanthi jelas.
 - **Siji katalog, wolung framework.** 674 komponèn sing padha (639 minangka Web Components asli) kanthi pancingan kelas lan konvènsi properti sing padha ing HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, lan Web Components. CSS sampéyan lan kawruh tim bisa dipindhah antar tumpukan.
-- **Ora gumantung strategi CSS.** Siji kelas kebab-case sing stabil saben oyod komponèn. CSS semantik, utilitas Tailwind, CSS-in-JS, utawa salah siji saka 63 tema sing wis siap — Lily nampa kabèh lan minggir kanthi alus.
+- **Ora gumantung strategi CSS.** Siji kelas kebab-case sing stabil saben oyod komponèn. CSS semantik, utilitas Tailwind, CSS-in-JS, utawa salah siji saka 74 tema sing wis siap — Lily nampa kabèh lan minggir kanthi alus.
 - **Gratis, salawasé, miturut sarat sampéyan.** Sumber terbuka miturut pilihan sampéyan antara BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, utawa GPL-3.0. Ora ana tingkat pro, ora ana lisènsi kursi, ora ana telemetri.
 
 ## Ambane ing panggonan sing penting
@@ -27,13 +27,13 @@ Amarga saben komponèn nggawa pancingan kelas sing stabil lan struktur murni, ga
 Ngluwihi tombol lan dialog biasa, katalog tekan luwih adoh tinimbang umumé:
 
 - **Pola sektor umum** sing ditliti saka sistem desain NHS UK, GOV.UK, USWDS, lan ONS — ringkesan kesalahan, kothak pènget, dhaptar ringkesan, spanduk fase, tautan nglangkahi.
-- **140 komponèn pangenal pribadi nasional** sing nyakup pangenal kesehatan, KTP nasional, pajak, lan paspor ing luwih saka 50 negara, saben siji ndokumentasiaké format lan algoritma validasiné.
+- **188 komponèn pangenal pribadi nasional** sing nyakup pangenal kesehatan, KTP nasional, pajak, lan paspor ing luwih saka 50 negara, saben siji ndokumentasiaké format lan algoritma validasiné.
 - **Unsur dhasar editorial lan scrollytelling** disesuaikan saka Reuters Graphics — tata letak artikel, scroller, lini wektu, peta ubin.
 - **Pembantu pamilih** — paket cilik sing nduwèni siji interaksi saka wiwitan nganti pungkasan: ganti tema (kanthi muat stylesheet nalika mlaku), basa, ukuran tèks, gerakan dikurangi, panelusuran, tautan kaca, nuduhaké, lan input tanggal lan wektu. Saben siji iku tombol ikon tanpa sirah sing mbukak popup — dudu `<select>` asli — kanthi persistensi lan keamanan SSR sing wis ana.
 
 ## Tema kanggo sektor umum, langsung siap
 
-Lily nyedhiyakaké 63 tema rujukan mandiri sing langsung nargetaké pancingan kelasé: NHS England, NHS Scotland, lan NHS Wales (saben siji ing varian kanggo pasien lan praktisi), GOV.UK, USWDS, palet sing kainspirasi Adobe Spectrum lan Mozilla Protocol, lan sakumpulan tema umum padhang lan peteng. Sambungna siji stylesheet lan tampilan tingkat pamaréntah urip; pembantu `theme-picker` ngganti kuwi nalika mlaku.
+Lily nyedhiyakaké 74 tema rujukan mandiri sing langsung nargetaké pancingan kelasé: NHS England, NHS Scotland, lan NHS Wales (saben siji ing varian kanggo pasien lan praktisi), GOV.UK, USWDS, palet sing kainspirasi Adobe Spectrum lan Mozilla Protocol, lan sakumpulan tema umum padhang lan peteng. Sambungna siji stylesheet lan tampilan tingkat pamaréntah urip; pembantu `theme-picker` ngganti kuwi nalika mlaku.
 
 ## Kepriyé Lily dibandhingaké
 

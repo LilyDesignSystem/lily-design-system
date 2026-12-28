@@ -19,7 +19,7 @@ Protože každá komponenta nese stabilní háček třídy a čistou strukturu, 
 - **Přístupné ve výchozím stavu.** WCAG 2.2 AAA je cílem každé komponenty. Vzory se řídí WAI-ARIA Authoring Practices; každá interaktivní komponenta je ovladatelná klávesnicí podle zdokumentované smlouvy; ukázkové aplikace udržují čistý základ axe-core.
 - **Internacionalizovatelné už konstrukcí.** Každý řetězec viditelný uživateli — každý štítek, chyba i oznámení — je vlastnost se stabilními názvy napříč frameworky, takže překlad plyne přirozeně. RTL a obousměrný text dědí z vašeho `dir`. Komponenty citlivé na jazyk přijímají jazyk jako vlastnost, vždy výslovně.
 - **Jeden katalog, osm frameworků.** Stejných 674 komponent (639 jako nativní Web Components) se stejnými háčky tříd a konvencemi vlastností v HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks a Web Components. Vaše CSS i znalosti týmu se přenášejí mezi technologickými stacky.
-- **Nezávislé na strategii CSS.** Jedna stabilní třída v kebab-case na kořen komponenty. Sémantické CSS, utility Tailwindu, CSS-in-JS nebo jedno z 63 hotových témat — Lily vítá všechny a elegantně ustupuje z cesty.
+- **Nezávislé na strategii CSS.** Jedna stabilní třída v kebab-case na kořen komponenty. Sémantické CSS, utility Tailwindu, CSS-in-JS nebo jedno z 74 hotových témat — Lily vítá všechny a elegantně ustupuje z cesty.
 - **Zdarma, navždy, za vašich podmínek.** Otevřený kód pod licencí dle vaší volby: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 nebo GPL-3.0. Žádná pro verze, žádné licence na místa, žádná telemetrie.
 
 ## Hloubka tam, kde na ní záleží
@@ -27,13 +27,13 @@ Protože každá komponenta nese stabilní háček třídy a čistou strukturu, 
 Kromě obvyklých tlačítek a dialogů katalog sahá dál než většina:
 
 - **Vzory pro veřejný sektor** prozkoumané z návrhových systémů NHS UK, GOV.UK, USWDS a ONS — souhrny chyb, varovné rámečky, souhrnné seznamy, bannery fáze, odkazy pro přeskočení.
-- **140 komponent pro národní osobní identifikátory** pokrývajících zdravotnické, občanské, daňové a pasové identifikátory ve více než 50 zemích, každý s dokumentovaným formátem a validačním algoritmem.
+- **188 komponent pro národní osobní identifikátory** pokrývajících zdravotnické, občanské, daňové a pasové identifikátory ve více než 50 zemích, každý s dokumentovaným formátem a validačním algoritmem.
 - **Základní prvky pro redakční obsah a scrollytelling** převzaté z Reuters Graphics — rozvržení článků, posuvníky, časové osy, dlaždicové mapy.
 - **Pomocníci výběrů** — malé balíčky, které vlastní jednu interakci od začátku do konce: přepínání motivů (s načítáním stylopisů za běhu), jazyk, velikost textu, omezený pohyb, hledání, odkazy na stránky, sdílení a zadávání data a času. Každý je bezhlavé tlačítko s ikonou, které otevírá vyskakovací okno — ne nativní `<select>` — s vestavěnou perzistencí a bezpečností SSR.
 
 ## Motivy pro veřejný sektor, hned po vybalení
 
-Lily dodává 63 samostatných referenčních motivů, které míří přímo na jeho háčky tříd: NHS England, NHS Scotland a NHS Wales (každý ve variantách pro pacienty a pro odborníky), GOV.UK, USWDS, palety inspirované Adobe Spectrum a Mozilla Protocol a sadu obecných světlých a tmavých motivů. Odkažte jeden stylopis a vzhled na úrovni vlády je zapnutý; pomocník `theme-picker` je přepíná za běhu.
+Lily dodává 74 samostatných referenčních motivů, které míří přímo na jeho háčky tříd: NHS England, NHS Scotland a NHS Wales (každý ve variantách pro pacienty a pro odborníky), GOV.UK, USWDS, palety inspirované Adobe Spectrum a Mozilla Protocol a sadu obecných světlých a tmavých motivů. Odkažte jeden stylopis a vzhled na úrovni vlády je zapnutý; pomocník `theme-picker` je přepíná za běhu.
 
 ## Jak si Lily stojí v porovnání
 

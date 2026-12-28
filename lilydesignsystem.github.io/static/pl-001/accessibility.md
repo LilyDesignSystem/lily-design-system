@@ -11,9 +11,9 @@ Słowo *dąży* jest wybrane celowo. Ta strona mówi dokładnie, co jest weryfik
 ## Weryfikowane w sposób ciągły
 
 - Kanoniczny element semantyczny, atrybuty ARIA i haki klas każdego komponentu — potwierdzane przez zestawy testów jednostkowych dla każdego frameworka (ponad 15 000 przypadków w siedmiu frameworkach).
-- Każda z 608 stron demonstracyjnych komponentów w aplikacji przykładowej SvelteKit jest czysta według axe (zestawy reguł WCAG 2.0/2.1 A+AA oraz 2.2 AA) — przegląd całego katalogu, po raz pierwszy ustalony jako baza 2026-08-27 i uruchomiony ponownie 2026-10-06 — plus bazy dla każdej aplikacji dla strony głównej, katalogu i tras złożonych we wszystkich siedmiu aplikacjach przykładowych.
+- Każda z 674 stron demonstracyjnych komponentów w aplikacji przykładowej SvelteKit jest czysta według axe (zestawy reguł WCAG 2.0/2.1 A+AA oraz 2.2 AA) — przegląd całego katalogu, po raz pierwszy ustalony jako baza 2026-08-27 i uruchomiony ponownie 2026-12-28 — plus bazy dla każdej aplikacji dla strony głównej, katalogu i tras złożonych we wszystkich siedmiu aplikacjach przykładowych.
 - Kontrakty klawiatury dla każdego interaktywnego komponentu, udokumentowane w kanonicznych metadanych każdego komponentu i sprawdzane przez zestawy testów; pakiety pomocnicze dodatkowo uruchamiają specyfikacje Playwright w prawdziwych przeglądarkach.
-- Dolne granice rozmiaru celu według WCAG 2.2 i zabezpieczenia przed przepełnieniem we wszystkich 63 motywach; link pomijający, punkty orientacyjne i brak przepełnienia poziomego w czterech widokach na aplikację; `lang`/`dir` stosowanie, w tym odwrócenie RTL.
+- Dolne granice rozmiaru celu według WCAG 2.2 i zabezpieczenia przed przepełnieniem we wszystkich 74 motywach; link pomijający, punkty orientacyjne i brak przepełnienia poziomego w czterech widokach na aplikację; `lang`/`dir` stosowanie, w tym odwrócenie RTL.
 
 ## Niezweryfikowane przez nic
 

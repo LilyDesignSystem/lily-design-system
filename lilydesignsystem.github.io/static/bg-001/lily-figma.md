@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Няма поддържана библиотека или плъгин на Lily за Figma. Дизайн токените на 63-те референтни теми се публикуват във формат DTCG и могат да се импортират във Figma днес със съществуващ плъгин на общността.
+Description: Няма поддържана библиотека или плъгин на Lily за Figma. Дизайн токените на 74-те референтни теми се публикуват във формат DTCG и могат да се импортират във Figma днес със съществуващ плъгин на общността.
 
 # Няма поддържана библиотека за Figma — ето какво съществува вместо нея
 
@@ -14,7 +14,7 @@ Description: Няма поддържана библиотека или плъг�
 
 ## Какво съществува днес
 
-Всяка от 63-те референтни теми има свои примитиви на дизайн токени — цвят, радиус, размер, рамка — публикувани във [формат DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) на [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Този формат е точно това, което четат съвременните инструменти за токени. Можете сами да изтеглите палитрата на тема на Lily във Figma, още сега, без плъгин от този проект:
+Всяка от 74-те референтни теми има свои примитиви на дизайн токени — цвят, радиус, размер, рамка — публикувани във [формат DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) на [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Този формат е точно това, което четат съвременните инструменти за токени. Можете сами да изтеглите палитрата на тема на Lily във Figma, още сега, без плъгин от този проект:
 
 1. Инсталирайте плъгина на общността [Tokens Studio for Figma](https://tokens.studio/) (или собствения импорт на Variables във Figma, където вашият план поддържа импорт на DTCG).
 2. Импортирайте `themes/tokens/{theme-slug}.json` за темата, която искате — например `united-kingdom-national-health-service-england-for-patients.json`.

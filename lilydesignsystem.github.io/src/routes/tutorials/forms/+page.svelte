@@ -54,7 +54,7 @@
   <h2>Step 2 — Check on submit, not while someone types</h2>
   <p>
     Telling someone their email is wrong after one letter is noise. Check when
-    they submit. The 63 themes already style a field as invalid only after it
+    they submit. The 74 themes already style a field as invalid only after it
     has been edited and left (<code>:user-invalid</code>), or when you set
     <code>aria-invalid="true"</code>, so nothing turns red on page load.
   </p>

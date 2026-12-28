@@ -11,9 +11,9 @@ A palavra *mira* é deliberada. Esta página diz com precisão o que é verifica
 ## Verificado continuamente
 
 - O elemento semântico canônico, os atributos ARIA e as classes de gancho de cada componente — verificados por conjuntos de testes unitários de cada framework (mais de 15.000 casos em sete frameworks).
-- Cada uma das 608 páginas de demonstração de componentes no aplicativo de exemplo SvelteKit está livre de erros do axe (conjuntos de regras WCAG 2.0/2.1 A+AA e 2.2 AA) — a varredura de todo o catálogo, com linha de base inicial em 2026-08-27 e repetida em 2026-10-06 — além das linhas de base por aplicativo nas rotas inicial, de catálogo e compostas dos sete aplicativos de exemplo.
+- Cada uma das 674 páginas de demonstração de componentes no aplicativo de exemplo SvelteKit está livre de erros do axe (conjuntos de regras WCAG 2.0/2.1 A+AA e 2.2 AA) — a varredura de todo o catálogo, com linha de base inicial em 2026-08-27 e repetida em 2026-12-28 — além das linhas de base por aplicativo nas rotas inicial, de catálogo e compostas dos sete aplicativos de exemplo.
 - Contratos de teclado por componente interativo, documentados nos metadados canônicos de cada componente e exercitados pelos conjuntos de testes; os pacotes de assistentes executam ainda especificações Playwright em navegadores reais.
-- Pisos de tamanho de alvo e proteções contra estouro da WCAG 2.2 nos 63 temas; link de salto, marcos de página e ausência de rolagem horizontal em quatro tamanhos de janela por aplicativo; aplicação de `lang`/`dir`, incluindo a inversão para escrita da direita para a esquerda.
+- Pisos de tamanho de alvo e proteções contra estouro da WCAG 2.2 nos 74 temas; link de salto, marcos de página e ausência de rolagem horizontal em quatro tamanhos de janela por aplicativo; aplicação de `lang`/`dir`, incluindo a inversão para escrita da direita para a esquerda.
 
 ## Não verificado por nada
 

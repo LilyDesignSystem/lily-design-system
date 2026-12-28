@@ -152,7 +152,7 @@ Dat sinn Virschléi, keng Viraussetzungen. Ersetzt se duerch Är eege Markepalet
 
 ## Fäerdeg Themen
 
-Wëllt Dir CSS net vun Null un schreiwen? Lily liwwert **63 eegestänneg Referenzthemen** am Verzeechnes [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . All ass e Stylesheet, dat op d’Klassenhake vu Lily zielt — verlénkt et an Dir sidd gestylt:
+Wëllt Dir CSS net vun Null un schreiwen? Lily liwwert **74 eegestänneg Referenzthemen** am Verzeechnes [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . All ass e Stylesheet, dat op d’Klassenhake vu Lily zielt — verlénkt et an Dir sidd gestylt:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ follegt. Déi kanonesch Monorepo liwwert zousätzlech zwou [Claude Skills](https
 
 Eng Komponent gëtt gerendert, gesäit awer net gestylt aus
 
-Dat ass Headless, wéi geduecht — mat der Komponent kënnt kee CSS. Entweder schreift CSS géint d’Kebab-Case-Klass vun der Komponent (op all [Katalogsäit](https://lilydesignsystem.com/components/)ugewisen) oder verlénkt ee vun de [63 fäerdegen Themen](#themes).
+Dat ass Headless, wéi geduecht — mat der Komponent kënnt kee CSS. Entweder schreift CSS géint d’Kebab-Case-Klass vun der Komponent (op all [Katalogsäit](https://lilydesignsystem.com/components/)ugewisen) oder verlénkt ee vun de [74 fäerdegen Themen](#themes).
 
 Mäi CSS schéngt net iwwer engem Thema ze gëllen
 
@@ -240,7 +240,7 @@ Et sollt — Thema-Selektore sinn a `:where(...)`gepak, wat null Spezifizitéit 
 
 pnpm install schléit mat engem Peer- oder Versiounsfeeler fehl
 
-Benotzt e rezente pnpm (v10+) a Node 22+. All Ënnerprojet fixéiert seng Framework-Versiounen a sengem eegene `package.json`; wann Är global Toolchain méi al ass, ass `pnpm env use --global lts` de schnellste Fix.
+Benotzt e rezente pnpm (v10+) a Node 26+. All Ënnerprojet fixéiert seng Framework-Versiounen a sengem eegene `package.json`; wann Är global Toolchain méi al ass, ass `pnpm env use --global lts` de schnellste Fix.
 
 Den Écran-Lieser kënnegt de falschen Numm fir e Steierelement un
 
@@ -278,7 +278,7 @@ Maacht Issues a PRs op [github.com/LilyDesignSystem/lily-design-system](https://
 
 Firwat headless amplaz gestylt?
 
-Virgestylte Komponente sinn praktesch — bis se net méi bei Är Mark passen. Headless-Komponente brauche am Ufank e bëssen méi Aarbecht, ginn Iech awer total Kontroll iwwer dat visuellt Design. D’Beispillapplikatioun an déi 63 Themen weisen Weeër, se ze stylen; Dir kënnt se iwwerhuelen oder komplett ersetzen. Dat méi laangt Argument ass op [Firwat Lily](https://lilydesignsystem.com/lb-lu/why/).
+Virgestylte Komponente sinn praktesch — bis se net méi bei Är Mark passen. Headless-Komponente brauche am Ufank e bëssen méi Aarbecht, ginn Iech awer total Kontroll iwwer dat visuellt Design. D’Beispillapplikatioun an déi 74 Themen weisen Weeër, se ze stylen; Dir kënnt se iwwerhuelen oder komplett ersetzen. Dat méi laangt Argument ass op [Firwat Lily](https://lilydesignsystem.com/lb-lu/why/).
 
 Firwat sou vill Komponenten?
 

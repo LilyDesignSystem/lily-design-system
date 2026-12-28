@@ -19,7 +19,7 @@ Saboda kowane ɓangare yana da ƙugiyar aji tabbatacciya da tsari tsantsa, ado n
 - **Mai sauƙin shiga ta tsohuwa.** WCAG 2.2 AAA ne manufa ga kowane ɓangare. Tsare-tsaren suna bin WAI-ARIA Authoring Practices; kowane ɓangare mai hulɗa ana iya sarrafa shi da madannai bisa yarjejeniyar da aka rubuta; aikace-aikacen misali suna riƙe tsabtataccen tushen axe-core.
 - **Mai iya daidaita ƙasashen duniya ta tsari.** Kowane rubutun da mai amfani ke gani — kowace lakabi, kuskure da sanarwa — kadara ce mai sunaye tabbatattu a duk tsarin aiki, don haka fassara tana gudana a hankali. RTL da rubutu mai alƙibla biyu suna gado daga `dir` ɗinka. Abubuwan da suka san yare suna karɓar yaren a matsayin kadara, kullum a bayyane.
 - **Jeri ɗaya, tsarin aiki takwas.** Abubuwa 674 iri ɗaya (639 a matsayin Web Components na asali) masu ƙugiyoyin aji da al’adun kadara iri ɗaya a HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks da Web Components. CSS ɗinka da ilimin ƙungiyarka suna canjawa tsakanin tarin fasaha.
-- **Ba ya dogara da dabarar CSS.** Aji ɗaya tabbatacce na kebab-case ga kowane tushen ɓangare. CSS mai ma’ana, kayan aikin Tailwind, CSS-in-JS, ko ɗaya daga cikin jigogi 63 da aka shirya — Lily tana maraba da su duka kuma tana ba da hanya cikin ladabi.
+- **Ba ya dogara da dabarar CSS.** Aji ɗaya tabbatacce na kebab-case ga kowane tushen ɓangare. CSS mai ma’ana, kayan aikin Tailwind, CSS-in-JS, ko ɗaya daga cikin jigogi 74 da aka shirya — Lily tana maraba da su duka kuma tana ba da hanya cikin ladabi.
 - **Kyauta, har abada, bisa sharuɗɗanka.** Buɗaɗɗen tushe a ƙarƙashin zaɓinka na BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0, ko GPL-3.0. Babu matakin pro, babu lasisin kujeru, babu telemetry.
 
 ## Zurfi a inda yake da muhimmanci
@@ -27,13 +27,13 @@ Saboda kowane ɓangare yana da ƙugiyar aji tabbatacciya da tsari tsantsa, ado n
 Fiye da maɓallai da akwatunan tattaunawa na yau da kullum, jerin ya kai nesa fiye da mafi yawa:
 
 - **Tsare-tsaren fannin gwamnati** da aka bincika daga tsarin zane na NHS UK, GOV.UK, USWDS da ONS — taƙaitaccen kurakurai, akwatunan gargaɗi, jerin taƙaitawa, tutocin mataki, hanyoyin tsallakewa.
-- **Abubuwa 140 na masu gano mutum na ƙasa** waɗanda ke rufe masu gano lafiya, katin shaida na ƙasa, haraji da fasfo a ƙasashe sama da 50, kowanne yana rubuta tsarinsa da algorithm ɗin tabbatarwa.
+- **Abubuwa 188 na masu gano mutum na ƙasa** waɗanda ke rufe masu gano lafiya, katin shaida na ƙasa, haraji da fasfo a ƙasashe sama da 50, kowanne yana rubuta tsarinsa da algorithm ɗin tabbatarwa.
 - **Tushen abubuwan edita da scrollytelling** da aka ɗauko daga Reuters Graphics — shimfiɗar labarai, masu zamiya, jerin lokaci, taswirorin tayal.
 - **Masu taimakon zaɓe** — ƙananan fakiti da ke mallakar hulɗa ɗaya daga farko zuwa ƙarshe: sauya jigo (tare da ɗora takardar salo lokacin gudu), harshe, girman rubutu, rage motsi, bincike, hanyoyin shafuka, rabawa, da shigar da kwanan wata da lokaci. Kowanne maɓallin gunki ne marar kai da ke buɗe tagar fitowa — ba na asali ba `<select>` — tare da dagewa da amincin SSR a ciki.
 
 ## Jigogi don fannin gwamnati, a shirye daga akwatin
 
-Lily tana kawo jigogi 63 na tunani masu zaman kansu waɗanda ke nufin ƙugiyoyin ajinta kai tsaye: NHS England, NHS Scotland da NHS Wales (kowanne a salo na marasa lafiya da na ma’aikata), GOV.UK, USWDS, launuka da Adobe Spectrum da Mozilla Protocol suka ƙarfafa, da jerin jigogin haske da duhu na gama-gari. Haɗa takardar salo ɗaya kuma kamannin matakin gwamnati ya kunna; mai taimako `theme-picker` yana canza su lokacin gudu.
+Lily tana kawo jigogi 74 na tunani masu zaman kansu waɗanda ke nufin ƙugiyoyin ajinta kai tsaye: NHS England, NHS Scotland da NHS Wales (kowanne a salo na marasa lafiya da na ma’aikata), GOV.UK, USWDS, launuka da Adobe Spectrum da Mozilla Protocol suka ƙarfafa, da jerin jigogin haske da duhu na gama-gari. Haɗa takardar salo ɗaya kuma kamannin matakin gwamnati ya kunna; mai taimako `theme-picker` yana canza su lokacin gudu.
 
 ## Yadda Lily ke kwatantuwa
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: No hay una biblioteca ni un complemento de Lily para Figma que se mantengan. Los tokens de diseño de los 63 temas de referencia se publican en formato DTCG y pueden importarse a Figma hoy mismo con un complemento comunitario existente.
+Description: No hay una biblioteca ni un complemento de Lily para Figma que se mantengan. Los tokens de diseño de los 74 temas de referencia se publican en formato DTCG y pueden importarse a Figma hoy mismo con un complemento comunitario existente.
 
 # No hay una biblioteca de Figma mantenida: esto es lo que existe en su lugar
 
@@ -14,7 +14,7 @@ No hay una biblioteca oficial de componentes de Lily en Figma ni un complemento 
 
 ## Lo que existe hoy
 
-Cada uno de los 63 temas de referencia tiene sus primitivas de tokens de diseño (color, radio, tamaño, borde) publicadas en [formato DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) en [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ese formato es exactamente lo que leen las herramientas modernas de tokens. Puedes traer tú mismo la paleta de un tema de Lily a Figma, ahora mismo, sin ningún complemento de este proyecto:
+Cada uno de los 74 temas de referencia tiene sus primitivas de tokens de diseño (color, radio, tamaño, borde) publicadas en [formato DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) en [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ese formato es exactamente lo que leen las herramientas modernas de tokens. Puedes traer tú mismo la paleta de un tema de Lily a Figma, ahora mismo, sin ningún complemento de este proyecto:
 
 1. Instala el complemento comunitario [Tokens Studio for Figma](https://tokens.studio/) (o la propia importación de Variables de Figma, donde tu plan admita la importación DTCG).
 2. Importa `themes/tokens/{theme-slug}.json` del tema que quieras; por ejemplo `united-kingdom-national-health-service-england-for-patients.json`.

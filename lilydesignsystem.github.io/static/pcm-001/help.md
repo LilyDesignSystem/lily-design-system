@@ -152,7 +152,7 @@ Dem be suggestions, no be requirements. Replace dem with your own brand palette 
 
 ## Ready-made themes
 
-You no wan write CSS from scratch? Lily ship **63 standalone reference themes** for di [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Each one na one stylesheet wey target di Lily class hooks — link am and you don dey styled:
+You no wan write CSS from scratch? Lily ship **74 standalone reference themes** for di [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory. Each one na one stylesheet wey target di Lily class hooks — link am and you don dey styled:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Di canonical monorepo also ship two [Claude Skills](https://code.claude.com/docs
 
 Component render but e look unstyled
 
-Na headless dey work as e suppose — no CSS ship with di component. Either write CSS against di component kebab-case class (wey show for every [catalog page](https://lilydesignsystem.com/components/)) or link one of di [63 ready-made themes](#themes).
+Na headless dey work as e suppose — no CSS ship with di component. Either write CSS against di component kebab-case class (wey show for every [catalog page](https://lilydesignsystem.com/components/)) or link one of di [74 ready-made themes](#themes).
 
 My CSS no seem to apply over theme
 
@@ -240,7 +240,7 @@ E suppose — theme selectors dey wrapped in `:where(...)`, wey get zero specifi
 
 pnpm install fail with peer or version error
 
-Use current pnpm (v10+) and Node 22+. Each subproject dey pin im framework versions for im own `package.json`; if your global toolchain old pass, `pnpm env use --global lts` na di quickest fix.
+Use current pnpm (v10+) and Node 26+. Each subproject dey pin im framework versions for im own `package.json`; if your global toolchain old pass, `pnpm env use --global lts` na di quickest fix.
 
 Screen reader announce wrong name for control
 
@@ -278,7 +278,7 @@ Open issues and PRs for [github.com/LilyDesignSystem/lily-design-system](https:/
 
 Why headless instead of styled?
 
-Pre-styled components dey convenient — until dem no match your brand. Headless components na small extra work at first but dem give you total control of di visual design. Di example apps and di 63 themes show ways to style dem; you fit take those or replace dem completely. Di longer argument dey for [Why Lily](https://lilydesignsystem.com/pcm-001/why/).
+Pre-styled components dey convenient — until dem no match your brand. Headless components na small extra work at first but dem give you total control of di visual design. Di example apps and di 74 themes show ways to style dem; you fit take those or replace dem completely. Di longer argument dey for [Why Lily](https://lilydesignsystem.com/pcm-001/why/).
 
 Why so many components?
 

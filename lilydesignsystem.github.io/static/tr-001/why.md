@@ -19,7 +19,7 @@ Her bileşen kararlı bir sınıf kancası ve saf bir yapı taşıdığı için,
 - **Varsayılan olarak erişilebilir.** WCAG 2.2 AAA her bileşenin hedefidir. Desenler WAI-ARIA Authoring Practices'i izler; her etkileşimli bileşen belgelenmiş bir sözleşmeyle klavyeyle kullanılabilir; örnek uygulamalar temiz bir axe-core temel çizgisini korur.
 - **Yapısı gereği uluslararasılaştırılabilir.** Kullanıcıya dönük her dize — her etiket, hata ve duyuru — çerçeveler arasında kararlı adlara sahip bir prop'tur; bu yüzden çeviri doğal biçimde akar. RTL ve çift yönlü metin, sizin `dir` değerinizden devralınır. Yerel ayara duyarlı bileşenler yerel ayarı prop olarak alır, her zaman açıkça.
 - **Tek katalog, sekiz çerçeve.** Aynı 674 bileşen (639'sı yerel Web Components olarak), HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks ve Web Components'te aynı sınıf kancaları ve prop kurallarıyla. CSS'iniz ve ekibinizin bilgisi yığınlar arasında aktarılır.
-- **CSS stratejisinden bağımsız.** Bileşen kökü başına tek bir kararlı kebab-case sınıf. Anlamsal CSS, Tailwind yardımcıları, CSS-in-JS veya hazır 63 temadan biri — Lily hepsini ağırlar ve zarifçe yolunuzdan çekilir.
+- **CSS stratejisinden bağımsız.** Bileşen kökü başına tek bir kararlı kebab-case sınıf. Anlamsal CSS, Tailwind yardımcıları, CSS-in-JS veya hazır 74 temadan biri — Lily hepsini ağırlar ve zarifçe yolunuzdan çekilir.
 - **Ücretsiz, sonsuza dek, sizin şartlarınızla.** BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 veya GPL-3.0 arasından seçeceğiniz lisansla açık kaynak. Pro katman yok, koltuk lisansı yok, telemetri yok.
 
 ## Önemli olan yerde derinlik
@@ -27,13 +27,13 @@ Her bileşen kararlı bir sınıf kancası ve saf bir yapı taşıdığı için,
 Alışıldık düğmelerin ve iletişim kutularının ötesinde, katalog çoğundan daha ileri gider:
 
 - **Kamu sektörü desenleri** NHS UK, GOV.UK, USWDS ve ONS tasarım sistemlerinden araştırılmış — hata özetleri, uyarı kutuları, özet listeleri, aşama afişleri, atlama bağlantıları.
-- **140 ulusal kişisel tanımlayıcı bileşeni** 50'den fazla ülkede sağlık, ulusal kimlik, vergi ve pasaport tanımlayıcılarını kapsar; her biri biçimini ve doğrulama algoritmasını belgeler.
+- **188 ulusal kişisel tanımlayıcı bileşeni** 50'den fazla ülkede sağlık, ulusal kimlik, vergi ve pasaport tanımlayıcılarını kapsar; her biri biçimini ve doğrulama algoritmasını belgeler.
 - **Editoryal ve scrollytelling yapı taşları** Reuters Graphics'ten uyarlanmıştır — makale düzenleri, kaydırıcılar, zaman çizelgeleri, karo haritalar.
 - **Seçici yardımcıları** — tek bir etkileşimi baştan sona sahiplenen küçük paketler: tema değiştirme (çalışma zamanında stil sayfası yükleme ile), dil, metin boyutu, azaltılmış hareket, arama, sayfa bağlantıları, paylaşım ve tarih-saat girişi. Her biri bir açılır pencere açan başsız bir simge düğmesidir — yerel bir `<select>` değil — kalıcılık ve SSR güvenliği yerleşiktir.
 
 ## Kamu sektörü için temalar, kutudan çıktığı gibi
 
-Lily, doğrudan sınıf kancalarını hedefleyen 63 bağımsız başvuru teması sunar: NHS England, NHS Scotland ve NHS Wales (her biri hasta ve uygulayıcı sürümleriyle), GOV.UK, USWDS, Adobe Spectrum ve Mozilla Protocol'den esinlenen paletler ve genel amaçlı açık ve koyu temalar. Tek bir stil sayfası bağlayın, devlet düzeyinde bir görünüm açılır; `theme-picker` yardımcısı bunları çalışma zamanında değiştirir.
+Lily, doğrudan sınıf kancalarını hedefleyen 74 bağımsız başvuru teması sunar: NHS England, NHS Scotland ve NHS Wales (her biri hasta ve uygulayıcı sürümleriyle), GOV.UK, USWDS, Adobe Spectrum ve Mozilla Protocol'den esinlenen paletler ve genel amaçlı açık ve koyu temalar. Tek bir stil sayfası bağlayın, devlet düzeyinde bir görünüm açılır; `theme-picker` yardımcısı bunları çalışma zamanında değiştirir.
 
 ## Lily nasıl karşılaştırılır
 

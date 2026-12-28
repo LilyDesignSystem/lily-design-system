@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: គ្មានបណ្ណាល័យ ឬ plugin Lily Figma ដែលត្រូវបានថែទាំទេ។ តូខឹនរចនានៃស្បែកយោងទាំង ៥៧ ត្រូវបានបោះពុម្ពក្នុងទ្រង់ទ្រាយ DTCG ហើយអាចនាំចូល Figma បានថ្ងៃនេះជាមួយ plugin សហគមន៍ដែលមានស្រាប់។
+Description: គ្មានបណ្ណាល័យ ឬ plugin Lily Figma ដែលត្រូវបានថែទាំទេ។ តូខឹនរចនានៃស្បែកយោងទាំង ៧៤ ត្រូវបានបោះពុម្ពក្នុងទ្រង់ទ្រាយ DTCG ហើយអាចនាំចូល Figma បានថ្ងៃនេះជាមួយ plugin សហគមន៍ដែលមានស្រាប់។
 
 # គ្មានបណ្ណាល័យ Figma ដែលថែទាំ — នេះជាអ្វីដែលមានជំនួស
 
@@ -14,7 +14,7 @@ Description: គ្មានបណ្ណាល័យ ឬ plugin Lily Figma ដ�
 
 ## អ្វីដែលមានថ្ងៃនេះ
 
-ស្បែកយោងទាំង ៥៧ នីមួយៗមានធាតុដើមតូខឹនរចនារបស់ខ្លួន — ពណ៌ កាំ ទំហំ ស៊ុម — បោះពុម្ពក្នុង [ទ្រង់ទ្រាយ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) នៅ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)។ ទ្រង់ទ្រាយនោះគឺជាអ្វីដែលឧបករណ៍តូខឹនទំនើបអាន។ អ្នកអាចទាញក្បាលពណ៌ស្បែក Lily ចូល Figma ដោយខ្លួនឯង ឥឡូវនេះ ដោយគ្មាន plugin ពីគម្រោងនេះ៖
+ស្បែកយោងទាំង ៧៤ នីមួយៗមានធាតុដើមតូខឹនរចនារបស់ខ្លួន — ពណ៌ កាំ ទំហំ ស៊ុម — បោះពុម្ពក្នុង [ទ្រង់ទ្រាយ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) នៅ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)។ ទ្រង់ទ្រាយនោះគឺជាអ្វីដែលឧបករណ៍តូខឹនទំនើបអាន។ អ្នកអាចទាញក្បាលពណ៌ស្បែក Lily ចូល Figma ដោយខ្លួនឯង ឥឡូវនេះ ដោយគ្មាន plugin ពីគម្រោងនេះ៖
 
 1. ដំឡើង [Tokens Studio for Figma](https://tokens.studio/) plugin សហគមន៍ (ឬការនាំចូល Variables របស់ Figma ផ្ទាល់ កន្លែងដែលផែនការរបស់អ្នកគាំទ្រការនាំចូល DTCG)។
 2. នាំចូល `themes/tokens/{theme-slug}.json` សម្រាប់ស្បែកណាដែលអ្នកចង់បាន — ឧទាហរណ៍ `united-kingdom-national-health-service-england-for-patients.json`.

@@ -152,7 +152,7 @@ Moltaí iad seo, ní riachtanais. Cuir pailéad do bhranda féin ina n-ionad agu
 
 ## Téamaí réamhdhéanta
 
-Nach bhfuil tú ag iarraidh CSS a scríobh ón tús? Seolann Lily **63 téama tagartha neamhspleách** sa chomhadlann [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Is bileog stíle amháin gach ceann a dhíríonn ar chrúcaí aicme Lily — nasc í agus tá tú stílithe:
+Nach bhfuil tú ag iarraidh CSS a scríobh ón tús? Seolann Lily **74 téama tagartha neamhspleách** sa chomhadlann [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Is bileog stíle amháin gach ceann a dhíríonn ar chrúcaí aicme Lily — nasc í agus tá tú stílithe:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Seolann an monorepo canónach dhá [Claude Skills](https://code.claude.com/docs/
 
 Rindreáiltear comhpháirt ach tá cuma gan stíliú uirthi
 
-Sin gan cheann ag obair mar a bhí beartaithe — ní thagann aon CSS leis an gcomhpháirt. Scríobh CSS in aghaidh aicme kebab-case na comhpháirte (le feiceáil ar gach [leathanach catalóige](https://lilydesignsystem.com/components/)) nó nasc ceann de na [63 téama réamhdhéanta](#themes).
+Sin gan cheann ag obair mar a bhí beartaithe — ní thagann aon CSS leis an gcomhpháirt. Scríobh CSS in aghaidh aicme kebab-case na comhpháirte (le feiceáil ar gach [leathanach catalóige](https://lilydesignsystem.com/components/)) nó nasc ceann de na [74 téama réamhdhéanta](#themes).
 
 Is cosúil nach bhfuil mo CSS ag feidhmiú thar théama
 
@@ -240,7 +240,7 @@ Ba chóir dó — tá roghnóirí téama fillte i `:where(...)`, a bhfuil nialas
 
 Teipeann ar pnpm install le hearráid piaraí nó leagain
 
-Úsáid pnpm reatha (v10+) agus Node 22+. Greamaíonn gach fophroiséad leaganacha a chreata ina `package.json`féin; má tá do chuasbhóthar uirlisí domhanda níos sine, `pnpm env use --global lts` is é an réiteach is tapúla.
+Úsáid pnpm reatha (v10+) agus Node 26+. Greamaíonn gach fophroiséad leaganacha a chreata ina `package.json`féin; má tá do chuasbhóthar uirlisí domhanda níos sine, `pnpm env use --global lts` is é an réiteach is tapúla.
 
 Fógraíonn an léitheoir scáileáin ainm mícheart ar rialú
 
@@ -278,7 +278,7 @@ Oscail issues agus PRs ar [github.com/LilyDesignSystem/lily-design-system](https
 
 Cén fáth gan cheann seachas stílithe?
 
-Tá comhpháirteanna réamhstílithe áisiúil — go dtí nach n-oirfidh siad do do bhranda. Éilíonn comhpháirteanna gan cheann beagán níos mó oibre ar dtús ach tugann siad rialú iomlán duit ar an dearadh amhairc. Taispeánann na haipeanna samplacha agus na 63 téama bealaí chun iad a stíliú; is féidir leat iad sin a ghlacadh nó iad a chur ina n-ionad go hiomlán. Tá an argóint is faide ar [Cén fáth Lily](https://lilydesignsystem.com/ga-ie/why/).
+Tá comhpháirteanna réamhstílithe áisiúil — go dtí nach n-oirfidh siad do do bhranda. Éilíonn comhpháirteanna gan cheann beagán níos mó oibre ar dtús ach tugann siad rialú iomlán duit ar an dearadh amhairc. Taispeánann na haipeanna samplacha agus na 74 téama bealaí chun iad a stíliú; is féidir leat iad sin a ghlacadh nó iad a chur ina n-ionad go hiomlán. Tá an argóint is faide ar [Cén fáth Lily](https://lilydesignsystem.com/ga-ie/why/).
 
 Cén fáth an oiread sin comhpháirteanna?
 

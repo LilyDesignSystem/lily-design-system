@@ -11,9 +11,9 @@ Ordet *sikta på* är medvetet valt. Den här sidan anger exakt vad som verifier
 ## Verifierat, löpande
 
 - Varje komponents kanoniska semantiska element, ARIA-attribut och klasskrokar – kontrollerade av enhetstestsviter per ramverk (över 15 000 fall i sju ramverk).
-- Var och en av de 608 demosidorna för komponenter i SvelteKit-exempelappen är axe-rena (regeluppsättningarna WCAG 2.0/2.1 A+AA och 2.2 AA) – svepet över hela katalogen, första gången baslinjemätt 2026-08-27 och körd igen 2026-10-06 – plus baslinjer per app för startsida, katalog och sammansatta rutter i alla sju exempelappar.
+- Var och en av de 674 demosidorna för komponenter i SvelteKit-exempelappen är axe-rena (regeluppsättningarna WCAG 2.0/2.1 A+AA och 2.2 AA) – svepet över hela katalogen, första gången baslinjemätt 2026-08-27 och körd igen 2026-12-28 – plus baslinjer per app för startsida, katalog och sammansatta rutter i alla sju exempelappar.
 - Tangentbordskontrakt per interaktiv komponent, dokumenterade i varje komponents kanoniska metadata och prövade av testsviterna; hjälparpaketen kör dessutom Playwright-specifikationer i riktiga webbläsare.
-- Golv för målstorlek enligt WCAG 2.2 och skydd mot överflöd i alla 63 teman; hoppa-över-länk, landmärken och inget horisontellt överflöd i fyra visningsytor per app; `lang`/`dir` -tillämpning inklusive RTL-växlingen.
+- Golv för målstorlek enligt WCAG 2.2 och skydd mot överflöd i alla 74 teman; hoppa-över-länk, landmärken och inget horisontellt överflöd i fyra visningsytor per app; `lang`/`dir` -tillämpning inklusive RTL-växlingen.
 
 ## Inte verifierat av något
 

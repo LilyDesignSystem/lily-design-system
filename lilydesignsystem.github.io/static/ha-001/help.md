@@ -152,7 +152,7 @@ Waɗannan shawarwari ne, ba buƙatu ba. Maye gurbinsu da launukan alamar kasuwan
 
 ## Jigogi da aka shirya
 
-Ba ka son rubuta CSS daga farko? Lily tana kawo **jigogi 63 na tunani masu zaman kansu** a kundin [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kowanne takardar salo ɗaya ce da ke nufin ƙugiyoyin aji na Lily — haɗa ta kuma an yi maka ado:
+Ba ka son rubuta CSS daga farko? Lily tana kawo **jigogi 74 na tunani masu zaman kansu** a kundin [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Kowanne takardar salo ɗaya ce da ke nufin ƙugiyoyin aji na Lily — haɗa ta kuma an yi maka ado:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo na ƙa’ida kuma yana kawo [Claude Skills](https://code.claude.com/doc
 
 Ɓangare yana nunawa amma yana kama marar ado
 
-Wannan marar kai ne yana aiki kamar yadda aka nufa — babu CSS da ke zuwa da ɓangaren. Ko dai rubuta CSS don ajin kebab-case na ɓangaren (da ake nunawa a kowane [shafin jeri](https://lilydesignsystem.com/components/)) ko haɗa ɗaya daga cikin [jigogi 63 da aka shirya](#themes).
+Wannan marar kai ne yana aiki kamar yadda aka nufa — babu CSS da ke zuwa da ɓangaren. Ko dai rubuta CSS don ajin kebab-case na ɓangaren (da ake nunawa a kowane [shafin jeri](https://lilydesignsystem.com/components/)) ko haɗa ɗaya daga cikin [jigogi 74 da aka shirya](#themes).
 
 CSS ɗina bai bayyana yana aiki a kan jigo ba
 
@@ -240,7 +240,7 @@ Ya kamata — masu zaɓen jigo an naɗe su a `:where(...)`, wanda ke da takamaim
 
 pnpm install yana kasawa da kuskuren peer ko sigar
 
-Yi amfani da pnpm na yanzu (v10+) da Node 22+. Kowane ƙaramin aiki yana ƙulla sigogin tsarin aikinsa a `package.json`nasa; idan sarkar kayan aikinka ta duniya ta fi tsufa, `pnpm env use --global lts` shi ne gyara mafi sauri.
+Yi amfani da pnpm na yanzu (v10+) da Node 26+. Kowane ƙaramin aiki yana ƙulla sigogin tsarin aikinsa a `package.json`nasa; idan sarkar kayan aikinka ta duniya ta fi tsufa, `pnpm env use --global lts` shi ne gyara mafi sauri.
 
 Mai karanta allo yana sanar da sunan da bai dace ba ga abin sarrafawa
 
@@ -278,7 +278,7 @@ Buɗe issues da PRs a [github.com/LilyDesignSystem/lily-design-system](https://g
 
 Me ya sa marar kai maimakon mai ado?
 
-Abubuwan da aka riga aka yi wa ado suna da sauƙi — har sai sun ƙi dacewa da alamar kasuwancinka. Abubuwa marasa kai suna buƙatar ɗan ƙarin aiki a farko amma suna ba ka cikakken iko kan zanen gani. Aikace-aikacen misali da jigogi 63 suna nuna hanyoyin yi musu ado; za ka iya ɗaukar su ko ka maye gurbinsu gaba ɗaya. Dogon hujjar tana a [Dalilin Lily](https://lilydesignsystem.com/ha-001/why/).
+Abubuwan da aka riga aka yi wa ado suna da sauƙi — har sai sun ƙi dacewa da alamar kasuwancinka. Abubuwa marasa kai suna buƙatar ɗan ƙarin aiki a farko amma suna ba ka cikakken iko kan zanen gani. Aikace-aikacen misali da jigogi 74 suna nuna hanyoyin yi musu ado; za ka iya ɗaukar su ko ka maye gurbinsu gaba ɗaya. Dogon hujjar tana a [Dalilin Lily](https://lilydesignsystem.com/ha-001/why/).
 
 Me ya sa abubuwa da yawa haka?
 

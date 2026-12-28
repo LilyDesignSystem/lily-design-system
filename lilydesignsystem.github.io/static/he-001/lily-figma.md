@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: אין ספריית Figma או תוסף של Lily שמתוחזקים. אסימוני העיצוב של 63 ערכות הייחוס מפורסמים בפורמט DTCG וניתן לייבא אותם ל-Figma כבר היום עם תוסף קהילתי קיים.
+Description: אין ספריית Figma או תוסף של Lily שמתוחזקים. אסימוני העיצוב של 74 ערכות הייחוס מפורסמים בפורמט DTCG וניתן לייבא אותם ל-Figma כבר היום עם תוסף קהילתי קיים.
 
 # אין ספריית Figma מתוחזקת — הנה מה שקיים במקומה
 
@@ -14,7 +14,7 @@ Description: אין ספריית Figma או תוסף של Lily שמתוחזקי�
 
 ## מה שקיים היום
 
-לכל אחת מ-63 ערכות הייחוס יש פרימיטיבים משלה של אסימוני עיצוב — צבע, רדיוס, גודל, מסגרת — שמפורסמים ב [פורמט DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ב- [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). זה בדיוק הפורמט שכלי אסימונים מודרניים קוראים. אפשר למשוך את פלטת ערכת הנושא של Lily אל Figma בעצמכם, ממש עכשיו, ללא תוסף מהפרויקט הזה:
+לכל אחת מ-74 ערכות הייחוס יש פרימיטיבים משלה של אסימוני עיצוב — צבע, רדיוס, גודל, מסגרת — שמפורסמים ב [פורמט DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ב- [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). זה בדיוק הפורמט שכלי אסימונים מודרניים קוראים. אפשר למשוך את פלטת ערכת הנושא של Lily אל Figma בעצמכם, ממש עכשיו, ללא תוסף מהפרויקט הזה:
 
 1. התקינו את תוסף הקהילה [Tokens Studio for Figma](https://tokens.studio/) (או את ייבוא ה-Variables של Figma עצמה, היכן שהתוכנית שלכם תומכת בייבוא DTCG).
 2. ייבאו את `themes/tokens/{theme-slug}.json` עבור ערכת הנושא שתרצו — לדוגמה `united-kingdom-national-health-service-england-for-patients.json`.

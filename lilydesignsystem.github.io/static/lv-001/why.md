@@ -19,7 +19,7 @@ Tā kā katrai komponentei ir stabils klases āķis un tīra struktūra, jūsu s
 - **Pieejams pēc noklusējuma.** WCAG 2.2 AAA ir katras komponentes mērķis. Paraugi seko WAI-ARIA Authoring Practices; katra interaktīvā komponente ir lietojama ar tastatūru pēc dokumentēta līguma; paraugu lietotnes uztur tīru axe-core bāzes līniju.
 - **Internacionalizējams pēc konstrukcijas.** Katra lietotājam redzama virkne — katra etiķete, kļūda un paziņojums — ir īpašība ar stabiliem nosaukumiem visos ietvaros, tāpēc tulkošana plūst dabiski. RTL un divvirzienu teksts manto no jūsu `dir`. Lokalizācijas apzinošās komponentes saņem lokāli kā īpašību, vienmēr skaidri.
 - **Viens katalogs, astoņi ietvari.** Tās pašas 674 komponentes (639 kā dabiskie Web Components) ar tiem pašiem klases āķiem un īpašību konvencijām HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks un Web Components. Jūsu CSS un komandas zināšanas pārnesas starp tehnoloģiju kaudzēm.
-- **Neatkarīgs no CSS stratēģijas.** Viena stabila kebab-case klase uz komponentes sakni. Semantisks CSS, Tailwind palīgklases, CSS-in-JS vai viena no 63 gatavajām tēmām — Lily sveic tās visas un graciozi atkāpjas.
+- **Neatkarīgs no CSS stratēģijas.** Viena stabila kebab-case klase uz komponentes sakni. Semantisks CSS, Tailwind palīgklases, CSS-in-JS vai viena no 74 gatavajām tēmām — Lily sveic tās visas un graciozi atkāpjas.
 - **Bez maksas, uz visiem laikiem, uz jūsu noteikumiem.** Atvērtais kods ar jūsu izvēlētu licenci: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 vai GPL-3.0. Nav pro līmeņa, nav licenču uz vietu, nav telemetrijas.
 
 ## Dziļums tur, kur tas ir svarīgi
@@ -27,13 +27,13 @@ Tā kā katrai komponentei ir stabils klases āķis un tīra struktūra, jūsu s
 Ārpus parastajām pogām un dialoglodziņiem katalogs sniedzas tālāk nekā vairums:
 
 - **Publiskā sektora paraugi** izpētīti no NHS UK, GOV.UK, USWDS un ONS dizaina sistēmām — kļūdu kopsavilkumi, brīdinājuma lodziņi, kopsavilkuma saraksti, posmu baneri, izlaišanas saites.
-- **140 nacionālo personas identifikatoru komponentes** kas aptver veselības, nacionālo personu apliecinošu dokumentu, nodokļu un pasu identifikatorus vairāk nekā 50 valstīs, katra ar dokumentētu formātu un validācijas algoritmu.
+- **188 nacionālo personas identifikatoru komponentes** kas aptver veselības, nacionālo personu apliecinošu dokumentu, nodokļu un pasu identifikatorus vairāk nekā 50 valstīs, katra ar dokumentētu formātu un validācijas algoritmu.
 - **Redakcionālā satura un scrollytelling pamatelementi** pielāgoti no Reuters Graphics — rakstu izkārtojumi, ritinātāji, laika joslas, flīžu kartes.
 - **Atlasītāju palīgi** — mazas pakotnes, kas īpašumā ņem vienu mijiedarbību no sākuma līdz beigām: tēmas pārslēgšana (ar stilu lapas ielādi izpildes laikā), valoda, teksta izmērs, samazināta kustība, meklēšana, lapu saites, kopīgošana un datuma un laika ievade. Katrs ir bezgalvas ikonas poga, kas atver uznirstošo logu — nevis dabiskais `<select>` — ar iebūvētu noturību un SSR drošību.
 
 ## Publiskā sektora tēmas, uzreiz gatavas
 
-Lily piegādā 63 patstāvīgas atsauces tēmas, kas mērķē tieši uz tās klases āķiem: NHS England, NHS Scotland un NHS Wales (katra pacientu un praktiķu variantos), GOV.UK, USWDS, paletes, kas iedvesmotas no Adobe Spectrum un Mozilla Protocol, un vispārējas gaišo un tumšo tēmu kopa. Saistiet vienu stilu lapu, un valdības līmeņa izskats ir ieslēgts; palīgs `theme-picker` tās pārslēdz izpildes laikā.
+Lily piegādā 74 patstāvīgas atsauces tēmas, kas mērķē tieši uz tās klases āķiem: NHS England, NHS Scotland un NHS Wales (katra pacientu un praktiķu variantos), GOV.UK, USWDS, paletes, kas iedvesmotas no Adobe Spectrum un Mozilla Protocol, un vispārējas gaišo un tumšo tēmu kopa. Saistiet vienu stilu lapu, un valdības līmeņa izskats ir ieslēgts; palīgs `theme-picker` tās pārslēdz izpildes laikā.
 
 ## Kā Lily salīdzinās
 

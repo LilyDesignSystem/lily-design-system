@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Der findes intet vedligeholdt Lily-Figma-bibliotek eller -plugin. De 63 referencetemaers designtokens udgives i DTCG-format og kan importeres til Figma i dag med et eksisterende community-plugin.
+Description: Der findes intet vedligeholdt Lily-Figma-bibliotek eller -plugin. De 74 referencetemaers designtokens udgives i DTCG-format og kan importeres til Figma i dag med et eksisterende community-plugin.
 
 # Intet vedligeholdt Figma-bibliotek — det findes i stedet
 
@@ -14,7 +14,7 @@ Der findes intet officielt Lily-komponentbibliotek i Figma og intet vedligeholdt
 
 ## Det, der findes i dag
 
-Hvert af de 63 referencetemaer har sine designtoken-primitiver — farve, radius, størrelse, kant — udgivet i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Det format er præcis det, moderne tokenværktøjer læser. Du kan selv trække et Lily-temas palet ind i Figma lige nu, uden noget plugin fra dette projekt:
+Hvert af de 74 referencetemaer har sine designtoken-primitiver — farve, radius, størrelse, kant — udgivet i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Det format er præcis det, moderne tokenværktøjer læser. Du kan selv trække et Lily-temas palet ind i Figma lige nu, uden noget plugin fra dette projekt:
 
 1. Installér community-pluginet [Tokens Studio for Figma](https://tokens.studio/) (eller Figmas egen Variables-import, hvor dit abonnement understøtter DTCG-import).
 2. Importér `themes/tokens/{theme-slug}.json` for det tema, du vil have — for eksempel `united-kingdom-national-health-service-england-for-patients.json`.

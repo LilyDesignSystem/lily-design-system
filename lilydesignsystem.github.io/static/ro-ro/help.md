@@ -152,7 +152,7 @@ Acestea sunt sugestii, nu cerințe. Înlocuiește-le cu paleta propriului brand 
 
 ## Teme gata făcute
 
-Nu vrei să scrii CSS de la zero? Lily include **63 de teme de referință independente** în directorul [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Fiecare este o foaie de stil care țintește cârligele de clasă Lily — leag-o și ești stilizat:
+Nu vrei să scrii CSS de la zero? Lily include **74 de teme de referință independente** în directorul [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Fiecare este o foaie de stil care țintește cârligele de clasă Lily — leag-o și ești stilizat:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Monorepo-ul canonic livrează în plus două [Claude Skills](https://code.claude
 
 O componentă se randează, dar arată nestilizată
 
-Asta e headless funcționând conform intenției — niciun CSS nu vine cu componenta. Fie scrii CSS pentru clasa în kebab-case a componentei (afișată pe fiecare [pagină de catalog](https://lilydesignsystem.com/components/)) fie legi una dintre cele [63 de teme gata făcute](#themes).
+Asta e headless funcționând conform intenției — niciun CSS nu vine cu componenta. Fie scrii CSS pentru clasa în kebab-case a componentei (afișată pe fiecare [pagină de catalog](https://lilydesignsystem.com/components/)) fie legi una dintre cele [74 de teme gata făcute](#themes).
 
 CSS-ul meu nu pare să se aplice peste o temă
 
@@ -240,7 +240,7 @@ Ar trebui — selectorii temelor sunt înfășurați în `:where(...)`, care are
 
 pnpm install eșuează cu o eroare de peer sau de versiune
 
-Folosește un pnpm actual (v10+) și Node 22+. Fiecare subproiect își fixează versiunile framework-ului în propriul `package.json`; dacă lanțul tău global de instrumente este mai vechi, `pnpm env use --global lts` este remedierea cea mai rapidă.
+Folosește un pnpm actual (v10+) și Node 26+. Fiecare subproiect își fixează versiunile framework-ului în propriul `package.json`; dacă lanțul tău global de instrumente este mai vechi, `pnpm env use --global lts` este remedierea cea mai rapidă.
 
 Cititorul de ecran anunță un nume greșit pentru un control
 
@@ -278,7 +278,7 @@ Deschide issue-uri și PR-uri la [github.com/LilyDesignSystem/lily-design-system
 
 De ce headless în loc de stilizat?
 
-Componentele pre-stilizate sunt comode — până când nu se potrivesc brandului tău. Componentele headless cer puțin mai multă muncă la început, dar îți dau control total asupra designului vizual. Aplicațiile-exemplu și cele 63 de teme arată moduri de a le stiliza; le poți prelua sau le poți înlocui complet. Argumentul mai lung este la [De ce Lily](https://lilydesignsystem.com/ro-ro/why/).
+Componentele pre-stilizate sunt comode — până când nu se potrivesc brandului tău. Componentele headless cer puțin mai multă muncă la început, dar îți dau control total asupra designului vizual. Aplicațiile-exemplu și cele 74 de teme arată moduri de a le stiliza; le poți prelua sau le poți înlocui complet. Argumentul mai lung este la [De ce Lily](https://lilydesignsystem.com/ro-ro/why/).
 
 De ce atât de multe componente?
 

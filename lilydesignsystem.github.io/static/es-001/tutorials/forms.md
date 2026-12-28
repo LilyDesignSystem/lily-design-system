@@ -37,7 +37,7 @@ Un formulario de dos campos que, al enviarse con errores, dice qué está mal, j
 
 ## Paso 2 — Comprobar al enviar, no mientras se escribe
 
-Decirle a alguien que su correo es incorrecto tras la primera letra es ruido. Comprueba al enviar. Los 63 temas ya marcan un campo como no válido solo después de editarlo y salir de él (`:user-invalid`), o cuando estableces `aria-invalid="true"`, así que nada se vuelve rojo al cargar la página.
+Decirle a alguien que su correo es incorrecto tras la primera letra es ruido. Comprueba al enviar. Los 74 temas ya marcan un campo como no válido solo después de editarlo y salir de él (`:user-invalid`), o cuando estableces `aria-invalid="true"`, así que nada se vuelve rojo al cargar la página.
 
 Nunca desactives el botón de envío hasta que el formulario sea válido: un botón desactivado no puede explicar por qué.
 

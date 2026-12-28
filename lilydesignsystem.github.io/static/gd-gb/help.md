@@ -152,7 +152,7 @@ Bidh gach co-phàirt air a reandaradh le aon chlas kebab-case air an fhreumh-eil
 
 ## Ùrlaran deiseil
 
-Nach eil thu airson CSS a sgrìobhadh bhon neoni? Bidh Lily a’ solarachadh **63 ùrlar-tùsais neo-eisimeileach** anns an eòlaire [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . ’S e aon bhileag-stoidhle a th’ anns gach fear a tha a’ targaideachadh nan crochaidhean clas Lily — ceangail e agus tha thu air do stoidhleadh:
+Nach eil thu airson CSS a sgrìobhadh bhon neoni? Bidh Lily a’ solarachadh **74 ùrlar-tùsais neo-eisimeileach** anns an eòlaire [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . ’S e aon bhileag-stoidhle a th’ anns gach fear a tha a’ targaideachadh nan crochaidhean clas Lily — ceangail e agus tha thu air do stoidhleadh:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Bidh am monorepo canonta cuideachd a’ lìbhrigeadh dà [Sgilean Claude](https:
 
 Tha co-phàirt a’ reandaradh ach a’ coimhead gun stoidhle
 
-’S e sin an dòigh-obrach gun cheann mar a bha dùil — chan eil CSS sam bith a’ tighinn leis a’ cho-phàirt. An dàrna cuid sgrìobh CSS airson clas kebab-case a’ cho-phàirt (air a shealltainn air gach [duilleag catalog](https://lilydesignsystem.com/components/)) no ceangail fear dhe na [63 ùrlar deiseil](#themes).
+’S e sin an dòigh-obrach gun cheann mar a bha dùil — chan eil CSS sam bith a’ tighinn leis a’ cho-phàirt. An dàrna cuid sgrìobh CSS airson clas kebab-case a’ cho-phàirt (air a shealltainn air gach [duilleag catalog](https://lilydesignsystem.com/components/)) no ceangail fear dhe na [74 ùrlar deiseil](#themes).
 
 Chan eil mo CSS coltach ri bhith a’ buntainn thairis air ùrlar
 
@@ -240,7 +240,7 @@ Bu chòir dha — tha roghnaichean ùrlair air an cuartachadh ann an `:where(...
 
 Fàiligidh pnpm install le mearachd co-aoisean no dreach
 
-Cleachd pnpm làithreach (v10+) agus Node 22+. Bidh gach fo-phròiseact a’ prìneadh dhreachan nam frèamaichean aige san `package.json`fhèin; ma tha an t-slabhraidh-uidheamachd cruinneil agad nas sine, `pnpm env use --global lts` an dòigh as luaithe air a chur ceart.
+Cleachd pnpm làithreach (v10+) agus Node 26+. Bidh gach fo-phròiseact a’ prìneadh dhreachan nam frèamaichean aige san `package.json`fhèin; ma tha an t-slabhraidh-uidheamachd cruinneil agad nas sine, `pnpm env use --global lts` an dòigh as luaithe air a chur ceart.
 
 Tha leughadair-sgrìn ag ainmeachadh ainm ceàrr airson smachd
 
@@ -278,7 +278,7 @@ Fosgail cùisean is iarrtasan tarraing aig [github.com/LilyDesignSystem/lily-des
 
 Carson gun cheann seach stoidhle?
 
-Tha co-phàirtean ro-stoidhlichte goireasach — gus nach freagair iad ris a’ bhrannd agad. Tha co-phàirtean gun cheann beagan a bharrachd obrach an toiseach ach bheir iad làn smachd dhut air an dealbhadh lèirsinneach. Seallaidh na tagraidhean eisimpleir agus na 63 ùrlaran dòighean air stoidhle a dhèanamh orra; faodaidh tu iad a ghabhail no an cur an àite gu tur. Tha an argamaid as fhaide air [Carson Lily](https://lilydesignsystem.com/gd-gb/why/).
+Tha co-phàirtean ro-stoidhlichte goireasach — gus nach freagair iad ris a’ bhrannd agad. Tha co-phàirtean gun cheann beagan a bharrachd obrach an toiseach ach bheir iad làn smachd dhut air an dealbhadh lèirsinneach. Seallaidh na tagraidhean eisimpleir agus na 74 ùrlaran dòighean air stoidhle a dhèanamh orra; faodaidh tu iad a ghabhail no an cur an àite gu tur. Tha an argamaid as fhaide air [Carson Lily](https://lilydesignsystem.com/gd-gb/why/).
 
 Carson uimhir de cho-phàirtean?
 

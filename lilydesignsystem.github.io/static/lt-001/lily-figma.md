@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nėra prižiūrimos „Lily“ „Figma“ bibliotekos ar įskiepio. 63 etalonų temų dizaino žetonai paskelbti DTCG formatu ir šiandien gali būti importuoti į „Figma“ esamu bendruomenės įskiepiu.
+Description: Nėra prižiūrimos „Lily“ „Figma“ bibliotekos ar įskiepio. 74 etalonų temų dizaino žetonai paskelbti DTCG formatu ir šiandien gali būti importuoti į „Figma“ esamu bendruomenės įskiepiu.
 
 # Nėra prižiūrimos „Figma“ bibliotekos — štai kas yra vietoj jos
 
@@ -14,7 +14,7 @@ Nėra oficialios „Lily“ komponentų bibliotekos „Figma“ ir nėra priži�
 
 ## Kas yra šiandien
 
-Kiekviena iš 63 etalonų temų turi savo dizaino žetonų pagrindus — spalvą, spindulį, dydį, rėmelį — paskelbtus [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) adresu [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tas formatas yra būtent tai, ką skaito šiuolaikiniai žetonų įrankiai. „Lily“ temos paletę į „Figma“ galite įtraukti patys, dabar pat, be jokio šio projekto įskiepio:
+Kiekviena iš 74 etalonų temų turi savo dizaino žetonų pagrindus — spalvą, spindulį, dydį, rėmelį — paskelbtus [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) adresu [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tas formatas yra būtent tai, ką skaito šiuolaikiniai žetonų įrankiai. „Lily“ temos paletę į „Figma“ galite įtraukti patys, dabar pat, be jokio šio projekto įskiepio:
 
 1. Įdiekite bendruomenės [Tokens Studio for Figma](https://tokens.studio/) įskiepį (arba pačios „Figma“ Variables importą, jei jūsų planas palaiko DTCG importą).
 2. Importuokite `themes/tokens/{theme-slug}.json` norimai temai — pavyzdžiui `united-kingdom-national-health-service-england-for-patients.json`.

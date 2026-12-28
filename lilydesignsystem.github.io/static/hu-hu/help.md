@@ -152,7 +152,7 @@ Ezek javaslatok, nem követelmények. Cseréld le őket a saját márkapalettád
 
 ## Kész témák
 
-Nem akarsz CSS-t írni a nulláról? A Lily **63 önálló referenciatémát** szállít a [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) könyvtárban. Mindegyik egy-egy stíluslap, amely a Lily osztályhorgait célozza – linkeld be, és már stílusozott vagy:
+Nem akarsz CSS-t írni a nulláról? A Lily **74 önálló referenciatémát** szállít a [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) könyvtárban. Mindegyik egy-egy stíluslap, amely a Lily osztályhorgait célozza – linkeld be, és már stílusozott vagy:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ A kanonikus monorepo ezenfelül két [Claude Skills](https://code.claude.com/doc
 
 Egy komponens megjelenik, de stílustalannak tűnik
 
-Ez a fej nélküli működés a tervezett módon – a komponenshez nem tartozik CSS. Vagy írj CSS-t a komponens kebab-case osztályára (minden [katalógusoldalon látható](https://lilydesignsystem.com/components/)), vagy linkeld be az [63 kész téma](#themes).
+Ez a fej nélküli működés a tervezett módon – a komponenshez nem tartozik CSS. Vagy írj CSS-t a komponens kebab-case osztályára (minden [katalógusoldalon látható](https://lilydesignsystem.com/components/)), vagy linkeld be az [74 kész téma](#themes).
 
 A CSS-em nem tűnik érvényesnek egy téma fölött
 
@@ -240,7 +240,7 @@ A CSS-em nem tűnik érvényesnek egy téma fölött
 
 A pnpm install peer- vagy verziós hibával meghiúsul
 
-Használj aktuális pnpm-et (v10+) és Node 22+-t. Minden alprojekt a keretrendszer-verzióit a saját `package.json`fájljában rögzíti; ha a globális eszközláncod régebbi, a `pnpm env use --global lts` a leggyorsabb megoldás.
+Használj aktuális pnpm-et (v10+) és Node 26+-t. Minden alprojekt a keretrendszer-verzióit a saját `package.json`fájljában rögzíti; ha a globális eszközláncod régebbi, a `pnpm env use --global lts` a leggyorsabb megoldás.
 
 A képernyőolvasó rossz nevet jelent be egy vezérlőhöz
 
@@ -278,7 +278,7 @@ Nyiss issue-kat és PR-eket itt: [github.com/LilyDesignSystem/lily-design-system
 
 Miért fej nélküli a stílusozott helyett?
 
-Az előre stílusozott komponensek kényelmesek – amíg nem illenek a márkádhoz. A fej nélküli komponensek eleinte kicsit több munkát igényelnek, de teljes kontrollt adnak a vizuális tervezés fölött. A példaalkalmazások és az 63 téma megmutatja a stílusozás módjait; átveheted őket, vagy teljesen lecserélheted. A hosszabb érvelés itt található: [Miért a Lily](https://lilydesignsystem.com/hu-hu/why/).
+Az előre stílusozott komponensek kényelmesek – amíg nem illenek a márkádhoz. A fej nélküli komponensek eleinte kicsit több munkát igényelnek, de teljes kontrollt adnak a vizuális tervezés fölött. A példaalkalmazások és az 74 téma megmutatja a stílusozás módjait; átveheted őket, vagy teljesen lecserélheted. A hosszabb érvelés itt található: [Miért a Lily](https://lilydesignsystem.com/hu-hu/why/).
 
 Miért van ennyi komponens?
 

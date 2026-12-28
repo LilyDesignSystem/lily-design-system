@@ -19,7 +19,7 @@ Well all Komponent e stabilen Klassenhaken a pur Struktur mathëlt, bleift Är S
 - **Standardméisseg zougänglech.** WCAG 2.2 AAA ass d’Zil fir all Komponent. D’Muster follegen d’WAI-ARIA Authoring Practices; all interaktiv Komponent ass mat der Tastatur bedienbar no engem dokumentéierten Kontrakt; d’Beispillapplikatioune halen eng propper axe-core-Basislinn.
 - **Vun der Konstruktioun hier internationaliséierbar.** All Zeechefolleg, déi de Benotzer gesäit — all Etikett, Feeler an Ukënnegung — ass eng Eegenschaft mat stabilen Nimm iwwer d’Frameworke ewech, sou datt d’Iwwersetzung natierlech fléisst. RTL an zweesäitegen Text erwe vun Ärem `dir`. Sproochbewosst Komponente kréien d’Sprooch als Eegenschaft, ëmmer explizit.
 - **Ee Katalog, aacht Frameworken.** Déiselwecht 674 Komponenten (639 als native Web Components) mat denselwechte Klassenhaken an Eegenschaftskonventiounen a HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks a Web Components. Äre CSS an d’Wëssen vun Ärer Equipe loossen sech tëscht Stacken iwwerdroen.
-- **Onofhängeg vun der CSS-Strategie.** Eng stabil Kebab-Case-Klass pro Komponentewuerzel. Semantescht CSS, Tailwind-Utilities, CSS-in-JS oder ee vun de 63 fäerdegen Themen — Lily begréisst se all a geet graziéis aus dem Wee.
+- **Onofhängeg vun der CSS-Strategie.** Eng stabil Kebab-Case-Klass pro Komponentewuerzel. Semantescht CSS, Tailwind-Utilities, CSS-in-JS oder ee vun de 74 fäerdegen Themen — Lily begréisst se all a geet graziéis aus dem Wee.
 - **Gratis, fir ëmmer, op Är Konditiounen.** Open Source ënner Ärer Wiel vu BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 oder GPL-3.0. Keng Pro-Stuf, keng Plazlizenzen, keng Telemetrie.
 
 ## Déift, wou se zielt
@@ -27,13 +27,13 @@ Well all Komponent e stabilen Klassenhaken a pur Struktur mathëlt, bleift Är S
 Iwwer déi üblech Knäpp an Dialogen eraus geet de Katalog méi wäit wéi déi meescht:
 
 - **Muster fir den ëffentleche Secteur** recherchéiert aus den Designsystemer vun NHS UK, GOV.UK, USWDS an ONS — Feelerzesummefaassungen, Warnkëschten, Zesummefaassungslëschten, Phasebanneren, Sprangléngen.
-- **140 Komponente fir national perséinlech Identifikateuren** déi Gesondheets-, nationalt ID-, Steier- a Passidentifikateuren a méi wéi 50 Länner ofdecken, jiddereen dokumentéiert säi Format a säin Validéierungsalgorithmus.
+- **188 Komponente fir national perséinlech Identifikateuren** déi Gesondheets-, nationalt ID-, Steier- a Passidentifikateuren a méi wéi 50 Länner ofdecken, jiddereen dokumentéiert säi Format a säin Validéierungsalgorithmus.
 - **Redaktionell a Scrollytelling-Bausteng** vu Reuters Graphics ugepasst — Artikellayouten, Scroller, Zäitlinnen, Kachelkaarten.
 - **Wieler-Helfer** — kleng Pakéiten, déi eng Interaktioun vun Ufank bis Enn besëtzen: Themewiessel (mat Stylesheet-Luede während der Lafzäit), Sprooch, Textgréisst, reduzéiert Bewegung, Sich, Säitelénken, Deelen an Datum- an Zäiteingab. All ass en Headless-Ikonknäppchen, dat e Popup opmécht — net e native `<select>` — mat agebauter Persistenz an SSR-Sécherheet.
 
 ## Themen fir den ëffentleche Secteur, direkt prett
 
-Lily liwwert 63 eegestänneg Referenzthemen, déi direkt op seng Klassenhaken zielen: NHS England, NHS Scotland an NHS Wales (all a Patienten- a Fachpersounevarianten), GOV.UK, USWDS, Palette vun Adobe Spectrum a Mozilla Protocol inspiréiert, an eng Rei allgemeng hell an donkel Themen. Verlénkt ee Stylesheet an e Regierungsniveau-Ausgesinn ass un; den Helfer `theme-picker` wiesselt se während der Lafzäit.
+Lily liwwert 74 eegestänneg Referenzthemen, déi direkt op seng Klassenhaken zielen: NHS England, NHS Scotland an NHS Wales (all a Patienten- a Fachpersounevarianten), GOV.UK, USWDS, Palette vun Adobe Spectrum a Mozilla Protocol inspiréiert, an eng Rei allgemeng hell an donkel Themen. Verlénkt ee Stylesheet an e Regierungsniveau-Ausgesinn ass un; den Helfer `theme-picker` wiesselt se während der Lafzäit.
 
 ## Wéi Lily sech vergläicht
 

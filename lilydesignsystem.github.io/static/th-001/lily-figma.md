@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ไม่มีไลบรารีหรือปลั๊กอิน Figma ของ Lily ที่มีผู้ดูแลอยู่ โทเค็นการออกแบบของธีมอ้างอิง 63 ธีมเผยแพร่ในรูปแบบ DTCG และนำเข้า Figma ได้ทันทีด้วยปลั๊กอินของชุมชนที่มีอยู่
+Description: ไม่มีไลบรารีหรือปลั๊กอิน Figma ของ Lily ที่มีผู้ดูแลอยู่ โทเค็นการออกแบบของธีมอ้างอิง 74 ธีมเผยแพร่ในรูปแบบ DTCG และนำเข้า Figma ได้ทันทีด้วยปลั๊กอินของชุมชนที่มีอยู่
 
 # ไม่มีไลบรารี Figma ที่มีผู้ดูแล — นี่คือสิ่งที่มีแทน
 
@@ -14,7 +14,7 @@ Description: ไม่มีไลบรารีหรือปลั๊กอ�
 
 ## สิ่งที่มีในวันนี้
 
-ธีมอ้างอิงทั้ง 63 ธีมมีโทเค็นพื้นฐานการออกแบบของตัวเอง — สี รัศมีมุม ขนาด เส้นขอบ — เผยแพร่ใน [รูปแบบ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ที่ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)รูปแบบนั้นคือสิ่งที่เครื่องมือโทเค็นสมัยใหม่อ่านได้พอดี คุณดึงจานสีของธีม Lily เข้า Figma ได้เองตอนนี้เลย โดยไม่ต้องใช้ปลั๊กอินจากโครงการนี้:
+ธีมอ้างอิงทั้ง 74 ธีมมีโทเค็นพื้นฐานการออกแบบของตัวเอง — สี รัศมีมุม ขนาด เส้นขอบ — เผยแพร่ใน [รูปแบบ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ที่ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)รูปแบบนั้นคือสิ่งที่เครื่องมือโทเค็นสมัยใหม่อ่านได้พอดี คุณดึงจานสีของธีม Lily เข้า Figma ได้เองตอนนี้เลย โดยไม่ต้องใช้ปลั๊กอินจากโครงการนี้:
 
 1. ติดตั้งปลั๊กอินของชุมชน [Tokens Studio for Figma](https://tokens.studio/) (หรือการนำเข้า Variables ของ Figma เอง หากแผนของคุณรองรับการนำเข้า DTCG)
 2. นำเข้า `themes/tokens/{theme-slug}.json` สำหรับธีมที่คุณต้องการ — ตัวอย่างเช่น `united-kingdom-national-health-service-england-for-patients.json`.

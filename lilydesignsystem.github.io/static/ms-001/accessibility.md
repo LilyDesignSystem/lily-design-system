@@ -11,9 +11,9 @@ Perkataan *menyasarkan* dipilih dengan sengaja. Halaman ini menyatakan dengan te
 ## Disahkan, secara berterusan
 
 - Elemen semantik kanonik setiap komponen, atribut ARIA dan cangkuk kelas — disahkan oleh suite ujian unit bagi setiap rangka kerja (lebih 15,000 kes merentas tujuh rangka kerja).
-- Setiap satu daripada 608 halaman demo komponen dalam aplikasi contoh SvelteKit bersih axe (set peraturan WCAG 2.0/2.1 A+AA dan 2.2 AA) — sapuan katalog penuh, mula-mula digaris dasar 2026-08-27 dan dijalankan semula 2026-10-06 — serta garis dasar setiap aplikasi pada laman utama, katalog dan laluan gubahan dalam ketujuh-tujuh aplikasi contoh.
+- Setiap satu daripada 674 halaman demo komponen dalam aplikasi contoh SvelteKit bersih axe (set peraturan WCAG 2.0/2.1 A+AA dan 2.2 AA) — sapuan katalog penuh, mula-mula digaris dasar 2026-08-27 dan dijalankan semula 2026-12-28 — serta garis dasar setiap aplikasi pada laman utama, katalog dan laluan gubahan dalam ketujuh-tujuh aplikasi contoh.
 - Kontrak papan kekunci bagi setiap komponen interaktif, didokumenkan dalam metadata kanonik setiap komponen dan diuji oleh suite; pakej pembantu turut menjalankan spesifikasi Playwright pelayar sebenar.
-- Lantai saiz sasaran WCAG 2.2 dan pengawal limpahan dalam kesemua 63 tema; pautan langkau, mercu tanda dan tiada limpahan mendatar pada empat viewport bagi setiap aplikasi; `lang`/`dir` penggunaan dan balikan RTL.
+- Lantai saiz sasaran WCAG 2.2 dan pengawal limpahan dalam kesemua 74 tema; pautan langkau, mercu tanda dan tiada limpahan mendatar pada empat viewport bagi setiap aplikasi; `lang`/`dir` penggunaan dan balikan RTL.
 
 ## Tidak disahkan oleh apa-apa
 

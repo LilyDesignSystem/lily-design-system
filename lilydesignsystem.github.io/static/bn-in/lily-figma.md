@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: রক্ষণাবেক্ষণ করা কোনো Lily Figma লাইব্রেরি বা প্লাগইন নেই। ৫৭টি রেফারেন্স থিমের ডিজাইন টোকেন DTCG ফরম্যাটে প্রকাশিত এবং আজই বিদ্যমান কমিউনিটি প্লাগইন দিয়ে Figma-তে আমদানি করা যায়।
+Description: রক্ষণাবেক্ষণ করা কোনো Lily Figma লাইব্রেরি বা প্লাগইন নেই। ৭৪টি রেফারেন্স থিমের ডিজাইন টোকেন DTCG ফরম্যাটে প্রকাশিত এবং আজই বিদ্যমান কমিউনিটি প্লাগইন দিয়ে Figma-তে আমদানি করা যায়।
 
 # রক্ষণাবেক্ষণ করা কোনো Figma লাইব্রেরি নেই — এর বদলে যা আছে
 
@@ -14,7 +14,7 @@ Figma-তে কোনো অফিসিয়াল Lily কম্পোনে
 
 ## আজ যা আছে
 
-৫৭টি রেফারেন্স থিমের প্রতিটির নিজস্ব ডিজাইন-টোকেন আদিম উপাদান আছে — রং, ব্যাসার্ধ, আকার, সীমানা — প্রকাশিত [DTCG 2025.10 ফরম্যাটে](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) এখানে [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। সেই ফরম্যাটই আধুনিক টোকেন টুল ঠিক যা পড়ে। আপনি এই প্রকল্পের কোনো প্লাগইন ছাড়াই নিজে, এখনই, একটি Lily থিমের প্যালেট Figma-তে টেনে আনতে পারেন:
+৭৪টি রেফারেন্স থিমের প্রতিটির নিজস্ব ডিজাইন-টোকেন আদিম উপাদান আছে — রং, ব্যাসার্ধ, আকার, সীমানা — প্রকাশিত [DTCG 2025.10 ফরম্যাটে](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) এখানে [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। সেই ফরম্যাটই আধুনিক টোকেন টুল ঠিক যা পড়ে। আপনি এই প্রকল্পের কোনো প্লাগইন ছাড়াই নিজে, এখনই, একটি Lily থিমের প্যালেট Figma-তে টেনে আনতে পারেন:
 
 1. কমিউনিটি [Tokens Studio for Figma](https://tokens.studio/) প্লাগইন ইনস্টল করুন (অথবা Figma-র নিজস্ব Variables আমদানি, যেখানে আপনার প্ল্যান DTCG আমদানি সমর্থন করে)।
 2. আমদানি করুন `themes/tokens/{theme-slug}.json` আপনার পছন্দের থিমের জন্য — যেমন `united-kingdom-national-health-service-england-for-patients.json`.

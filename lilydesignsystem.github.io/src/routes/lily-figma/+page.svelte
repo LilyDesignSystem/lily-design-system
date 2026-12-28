@@ -2,7 +2,7 @@
   <title>Lily + Figma — Lily Design System</title>
   <meta
     name="description"
-    content="There is no maintained Lily Figma library or plugin. The 63 reference themes' design tokens are published in DTCG format and can be imported into Figma today with an existing community plugin."
+    content="There is no maintained Lily Figma library or plugin. The 74 reference themes' design tokens are published in DTCG format and can be imported into Figma today with an existing community plugin."
   />
 </svelte:head>
 
@@ -27,7 +27,7 @@
 
   <h2>What exists today</h2>
   <p>
-    Each of the 63 reference themes has its design-token primitives —
+    Each of the 74 reference themes has its design-token primitives —
     colour, radius, size, border, fluid spacing — published as strict
     <a href="https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/"
       >DTCG 2025.10 format</a
@@ -38,7 +38,7 @@
       ><code>themes/tokens/*.json</code></a
     >, using only the standard colour, dimension and number types (checked by
     bin/check-dtcg-tokens on every test run), plus a resolver
-    document that lists all 63 themes as the contexts of one theme modifier.
+    document that lists all 74 themes as the contexts of one theme modifier.
     What Lily needs beyond the standard sits under the
     com.lilydesignsystem extensions key, which other tools
     ignore: the two fluid spacing tokens are plain rem dimensions holding
@@ -69,7 +69,7 @@
     Figma through Tokens Studio or into Penpot and checked the result, so
     treat the steps above as untested. What was checked, on 2026-10-29, is
     that two token tools load the files with no errors or warnings: Terrazzo
-    reads all 63 and the resolver, and Style Dictionary 5 reads all 63. Even when the import works,
+    reads all 74 and the resolver, and Style Dictionary 5 reads all 74. Even when the import works,
     it gets you Lily's colours and shape tokens, not Lily's actual components
     as Figma components — nobody has built that, and this page will not
     pretend otherwise.

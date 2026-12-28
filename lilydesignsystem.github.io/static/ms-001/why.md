@@ -19,7 +19,7 @@ Kerana setiap komponen membawa cangkuk kelas yang stabil dan struktur tulen, gay
 - **Mudah diakses secara lalai.** WCAG 2.2 AAA ialah sasaran bagi setiap komponen. Corak mengikuti WAI-ARIA Authoring Practices; setiap komponen interaktif boleh dikendalikan dengan papan kekunci mengikut kontrak yang didokumenkan; aplikasi contoh mengekalkan garis dasar axe-core yang bersih.
 - **Boleh diantarabangsakan mengikut reka bentuk.** Setiap rentetan yang dilihat pengguna — setiap label, ralat dan pengumuman — ialah prop dengan nama stabil merentas rangka kerja, jadi terjemahan mengalir secara semula jadi. RTL dan teks dwiarah diwarisi daripada `dir`anda. Komponen yang peka lokal menerima lokal sebagai prop, sentiasa secara eksplisit.
 - **Satu katalog, lapan rangka kerja.** 674 komponen yang sama (639 sebagai Web Components natif) dengan cangkuk kelas dan konvensyen prop yang sama dalam HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks dan Web Components. CSS anda dan pengetahuan pasukan anda berpindah merentas tindanan.
-- **Tidak terikat strategi CSS.** Satu kelas kebab-case yang stabil bagi setiap akar komponen. CSS semantik, utiliti Tailwind, CSS-in-JS, atau salah satu daripada 63 tema siap pakai — Lily menyambut kesemuanya dan mengelak daripada menghalang dengan anggun.
+- **Tidak terikat strategi CSS.** Satu kelas kebab-case yang stabil bagi setiap akar komponen. CSS semantik, utiliti Tailwind, CSS-in-JS, atau salah satu daripada 74 tema siap pakai — Lily menyambut kesemuanya dan mengelak daripada menghalang dengan anggun.
 - **Percuma, selama-lamanya, mengikut syarat anda.** Sumber terbuka di bawah pilihan lesen anda: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 atau GPL-3.0. Tiada peringkat pro, tiada lesen kerusi, tiada telemetri.
 
 ## Kedalaman di tempat yang penting
@@ -27,13 +27,13 @@ Kerana setiap komponen membawa cangkuk kelas yang stabil dan struktur tulen, gay
 Selain butang dan dialog biasa, katalog ini menjangkau lebih jauh daripada kebanyakan:
 
 - **Corak sektor awam** dikaji daripada sistem reka bentuk NHS UK, GOV.UK, USWDS dan ONS — ringkasan ralat, kotak amaran, senarai ringkasan, sepanduk fasa, pautan langkau.
-- **140 komponen pengecam peribadi kebangsaan** meliputi pengecam kesihatan, kad pengenalan kebangsaan, cukai dan pasport di lebih 50 negara, masing-masing mendokumenkan format dan algoritma pengesahannya.
+- **188 komponen pengecam peribadi kebangsaan** meliputi pengecam kesihatan, kad pengenalan kebangsaan, cukai dan pasport di lebih 50 negara, masing-masing mendokumenkan format dan algoritma pengesahannya.
 - **Primitif editorial dan scrollytelling** disesuaikan daripada Reuters Graphics — susun atur artikel, penatal, garis masa, peta jubin.
 - **Pembantu pemilih** — pakej kecil yang memiliki satu interaksi dari awal hingga akhir: penukaran tema (dengan pemuatan helaian gaya semasa runtime), bahasa, saiz teks, gerakan dikurangkan, carian, pautan halaman, perkongsian dan kemasukan tarikh-masa. Setiap satu ialah butang ikon tanpa kepala yang membuka popup — bukan natif `<select>` — dengan kegigihan dan keselamatan SSR terbina dalam.
 
 ## Tema untuk sektor awam, terus siap pakai
 
-Lily disertakan dengan 63 tema rujukan kendiri yang menyasarkan cangkuk kelasnya secara langsung: NHS England, NHS Scotland dan NHS Wales (masing-masing dalam varian untuk pesakit dan pengamal), GOV.UK, USWDS, palet yang diilhamkan Adobe Spectrum dan Mozilla Protocol, serta satu set tema cerah dan gelap serba guna. Pautkan satu helaian gaya dan rupa bertaraf kerajaan terpasang; pembantu `theme-picker` menukarnya semasa runtime.
+Lily disertakan dengan 74 tema rujukan kendiri yang menyasarkan cangkuk kelasnya secara langsung: NHS England, NHS Scotland dan NHS Wales (masing-masing dalam varian untuk pesakit dan pengamal), GOV.UK, USWDS, palet yang diilhamkan Adobe Spectrum dan Mozilla Protocol, serta satu set tema cerah dan gelap serba guna. Pautkan satu helaian gaya dan rupa bertaraf kerajaan terpasang; pembantu `theme-picker` menukarnya semasa runtime.
 
 ## Bagaimana Lily berbanding
 

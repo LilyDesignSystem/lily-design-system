@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Поддерживаемой библиотеки или плагина Lily для Figma нет. Дизайн-токены 63 эталонных тем опубликованы в формате DTCG и уже сегодня могут быть импортированы в Figma с помощью существующего плагина сообщества.
+Description: Поддерживаемой библиотеки или плагина Lily для Figma нет. Дизайн-токены 74 эталонных тем опубликованы в формате DTCG и уже сегодня могут быть импортированы в Figma с помощью существующего плагина сообщества.
 
 # Нет поддерживаемой библиотеки Figma — вот что есть вместо неё
 
@@ -14,7 +14,7 @@ Description: Поддерживаемой библиотеки или плаги
 
 ## Что есть сегодня
 
-У каждой из 63 эталонных тем есть свои примитивы дизайн-токенов — цвет, радиус, размер, граница — опубликованные в [формате DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) по адресу [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Этот формат — именно то, что читают современные инструменты токенов. Вы можете сами, прямо сейчас, перенести палитру темы Lily в Figma без всякого плагина из этого проекта:
+У каждой из 74 эталонных тем есть свои примитивы дизайн-токенов — цвет, радиус, размер, граница — опубликованные в [формате DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) по адресу [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Этот формат — именно то, что читают современные инструменты токенов. Вы можете сами, прямо сейчас, перенести палитру темы Lily в Figma без всякого плагина из этого проекта:
 
 1. Установите плагин сообщества [Tokens Studio for Figma](https://tokens.studio/) (или собственный импорт Variables в Figma, если ваш тариф поддерживает импорт DTCG).
 2. Импортируйте `themes/tokens/{theme-slug}.json` для нужной вам темы — например `united-kingdom-national-health-service-england-for-patients.json`.

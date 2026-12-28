@@ -152,7 +152,7 @@ To sugestie, nie wymagania. Zastąp je paletą własnej marki, a Lily chętnie z
 
 ## Gotowe motywy
 
-Nie chcesz pisać CSS od zera? Lily dostarcza **63 samodzielnych motywów referencyjnych** w katalogu [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Każdy to jeden arkusz stylów celujący w haki klas Lily — podlinkuj go, a masz stylizację:
+Nie chcesz pisać CSS od zera? Lily dostarcza **74 samodzielnych motywów referencyjnych** w katalogu [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) . Każdy to jeden arkusz stylów celujący w haki klas Lily — podlinkuj go, a masz stylizację:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Kanoniczne monorepozytorium dodatkowo dostarcza dwie [Claude Skills](https://cod
 
 Komponent się renderuje, ale wygląda na nieostylowany
 
-To bezgłowość działająca zgodnie z założeniem — z komponentem nie jest dostarczany żaden CSS. Napisz CSS dla klasy komponentu w kebab-case (pokazanej na każdej [stronie katalogu](https://lilydesignsystem.com/components/)) albo podlinkuj jeden z [63 gotowych motywów](#themes).
+To bezgłowość działająca zgodnie z założeniem — z komponentem nie jest dostarczany żaden CSS. Napisz CSS dla klasy komponentu w kebab-case (pokazanej na każdej [stronie katalogu](https://lilydesignsystem.com/components/)) albo podlinkuj jeden z [74 gotowych motywów](#themes).
 
 Mój CSS nie wydaje się działać na motywie
 
@@ -240,7 +240,7 @@ Powinien — selektory motywów są owinięte w `:where(...)`, co daje zerową s
 
 pnpm install kończy się błędem peer lub wersji
 
-Użyj aktualnego pnpm (v10+) i Node 22+. Każdy podprojekt przypina wersje swojego frameworka w własnym `package.json`; jeśli twój globalny zestaw narzędzi jest starszy, `pnpm env use --global lts` to najszybsze rozwiązanie.
+Użyj aktualnego pnpm (v10+) i Node 26+. Każdy podprojekt przypina wersje swojego frameworka w własnym `package.json`; jeśli twój globalny zestaw narzędzi jest starszy, `pnpm env use --global lts` to najszybsze rozwiązanie.
 
 Czytnik ekranu ogłasza złą nazwę kontrolki
 
@@ -278,7 +278,7 @@ Otwieraj zgłoszenia i PR-y na [github.com/LilyDesignSystem/lily-design-system](
 
 Dlaczego bezgłowe, a nie ostylowane?
 
-Wstępnie ostylowane komponenty są wygodne — dopóki nie pasują do twojej marki. Komponenty bezgłowe wymagają na początku nieco więcej pracy, ale dają pełną kontrolę nad projektem wizualnym. Aplikacje przykładowe i 63 motywów pokazują sposoby ich stylizacji; możesz z nich skorzystać albo zastąpić je całkowicie. Dłuższy argument znajdziesz na stronie [Dlaczego Lily](https://lilydesignsystem.com/pl-001/why/).
+Wstępnie ostylowane komponenty są wygodne — dopóki nie pasują do twojej marki. Komponenty bezgłowe wymagają na początku nieco więcej pracy, ale dają pełną kontrolę nad projektem wizualnym. Aplikacje przykładowe i 74 motywów pokazują sposoby ich stylizacji; możesz z nich skorzystać albo zastąpić je całkowicie. Dłuższy argument znajdziesz na stronie [Dlaczego Lily](https://lilydesignsystem.com/pl-001/why/).
 
 Dlaczego tak wiele komponentów?
 

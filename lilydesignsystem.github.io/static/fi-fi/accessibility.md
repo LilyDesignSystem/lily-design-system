@@ -11,9 +11,9 @@ Sana *tavoittelee* on valittu tarkoituksella. Tämä sivu kertoo täsmälleen, m
 ## Varmennettu jatkuvasti
 
 - Jokaisen komponentin kanoninen semanttinen elementti, ARIA-attribuutit ja luokkakoukut – varmistettu kehyskohtaisilla yksikkötestisarjoilla (yli 15 000 tapausta seitsemässä kehyksessä).
-- Kaikki 608 komponenttien demosivua SvelteKit-esimerkkisovelluksessa ovat axe-puhtaita (WCAG 2.0/2.1 A+AA ja 2.2 AA -sääntöjoukot) – koko luettelon läpikäynti, ensimmäisen kerran perustasoksi mitattu 2026-08-27 ja ajettu uudelleen 2026-10-06 – sekä sovelluskohtaiset perustasot etusivulle, luettelolle ja koostetuille reiteille kaikissa seitsemässä esimerkkisovelluksessa.
+- Kaikki 674 komponenttien demosivua SvelteKit-esimerkkisovelluksessa ovat axe-puhtaita (WCAG 2.0/2.1 A+AA ja 2.2 AA -sääntöjoukot) – koko luettelon läpikäynti, ensimmäisen kerran perustasoksi mitattu 2026-08-27 ja ajettu uudelleen 2026-12-28 – sekä sovelluskohtaiset perustasot etusivulle, luettelolle ja koostetuille reiteille kaikissa seitsemässä esimerkkisovelluksessa.
 - Näppäimistösopimukset vuorovaikutteista komponenttia kohden, dokumentoituna kunkin komponentin kanonisessa metadatassa ja testisarjojen koettelemina; apupaketit ajavat lisäksi oikean selaimen Playwright-määrittelyjä.
-- WCAG 2.2 -kohdekoon alarajat ja ylivuotosuojat kaikissa 63 teemassa; ohituslinkki, maamerkit ja ei vaakasuuntaista ylivuotoa neljällä näkymäalueella sovellusta kohden; `lang`/`dir` -soveltaminen mukaan lukien RTL-käännös.
+- WCAG 2.2 -kohdekoon alarajat ja ylivuotosuojat kaikissa 74 teemassa; ohituslinkki, maamerkit ja ei vaakasuuntaista ylivuotoa neljällä näkymäalueella sovellusta kohden; `lang`/`dir` -soveltaminen mukaan lukien RTL-käännös.
 
 ## Ei minkään varmentama
 

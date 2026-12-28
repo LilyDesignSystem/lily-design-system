@@ -11,9 +11,9 @@ Từ *hướng tới* được chọn có chủ ý. Trang này nói chính xác 
 ## Được xác minh liên tục
 
 - Phần tử ngữ nghĩa chuẩn, thuộc tính ARIA và móc lớp của mọi thành phần — được khẳng định bởi các bộ kiểm thử đơn vị theo từng framework (hơn 15.000 trường hợp trên bảy framework).
-- Mỗi trang demo trong số 608 trang thành phần ở ứng dụng ví dụ SvelteKit đều sạch theo axe (các bộ quy tắc WCAG 2.0/2.1 A+AA và 2.2 AA) — đợt quét toàn danh mục, lần đầu lập đường cơ sở 2026-08-27 và chạy lại 2026-10-06 — cộng với đường cơ sở theo từng ứng dụng cho trang chủ, danh mục và các tuyến ghép trong cả bảy ứng dụng ví dụ.
+- Mỗi trang demo trong số 674 trang thành phần ở ứng dụng ví dụ SvelteKit đều sạch theo axe (các bộ quy tắc WCAG 2.0/2.1 A+AA và 2.2 AA) — đợt quét toàn danh mục, lần đầu lập đường cơ sở 2026-08-27 và chạy lại 2026-12-28 — cộng với đường cơ sở theo từng ứng dụng cho trang chủ, danh mục và các tuyến ghép trong cả bảy ứng dụng ví dụ.
 - Hợp đồng bàn phím cho từng thành phần tương tác, được ghi lại trong siêu dữ liệu chuẩn của mỗi thành phần và được các bộ kiểm thử thực thi; các gói trợ thủ còn chạy thêm đặc tả Playwright trên trình duyệt thật.
-- Ngưỡng tối thiểu về kích thước mục tiêu theo WCAG 2.2 và biện pháp chống tràn trong cả 63 giao diện; liên kết bỏ qua, mốc điều hướng và không tràn ngang ở bốn khung nhìn cho mỗi ứng dụng; `lang`/`dir` việc áp dụng, bao gồm cả lật RTL.
+- Ngưỡng tối thiểu về kích thước mục tiêu theo WCAG 2.2 và biện pháp chống tràn trong cả 74 giao diện; liên kết bỏ qua, mốc điều hướng và không tràn ngang ở bốn khung nhìn cho mỗi ứng dụng; `lang`/`dir` việc áp dụng, bao gồm cả lật RTL.
 
 ## Không được xác minh bởi bất cứ thứ gì
 

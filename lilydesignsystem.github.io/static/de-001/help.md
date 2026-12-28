@@ -152,7 +152,7 @@ Das sind Vorschläge, keine Vorgaben. Ersetzen Sie sie durch Ihre eigene Markenp
 
 ## Fertige Themes
 
-Sie möchten CSS nicht von Grund auf schreiben? Lily liefert **63 eigenständige Referenz-Themes** im Verzeichnis [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) aus. Jedes ist ein Stylesheet, das auf die Klassen-Hooks von Lily zielt – binden Sie es ein, und Sie sind gestaltet:
+Sie möchten CSS nicht von Grund auf schreiben? Lily liefert **74 eigenständige Referenz-Themes** im Verzeichnis [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) aus. Jedes ist ein Stylesheet, das auf die Klassen-Hooks von Lily zielt – binden Sie es ein, und Sie sind gestaltet:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-government-digital-service.css" />
@@ -232,7 +232,7 @@ Das kanonische Monorepo liefert zusätzlich zwei [Claude Skills](https://code.cl
 
 Eine Komponente wird gerendert, sieht aber ungestaltet aus
 
-Das ist Headless wie vorgesehen – mit der Komponente wird kein CSS ausgeliefert. Schreiben Sie entweder CSS gegen die Kebab-Case-Klasse der Komponente (auf jeder [Katalogseite](https://lilydesignsystem.com/components/)angezeigt) oder binden Sie eines der [63 fertigen Themes](#themes).
+Das ist Headless wie vorgesehen – mit der Komponente wird kein CSS ausgeliefert. Schreiben Sie entweder CSS gegen die Kebab-Case-Klasse der Komponente (auf jeder [Katalogseite](https://lilydesignsystem.com/components/)angezeigt) oder binden Sie eines der [74 fertigen Themes](#themes).
 
 Mein CSS scheint über einem Theme nicht zu greifen
 
@@ -240,7 +240,7 @@ Das sollte es – Theme-Selektoren sind in `:where(...)`verpackt, was keine Spez
 
 pnpm install schlägt mit einem Peer- oder Versionsfehler fehl
 
-Verwenden Sie ein aktuelles pnpm (v10+) und Node 22+. Jedes Teilprojekt fixiert seine Framework-Versionen in seiner eigenen `package.json`; ist Ihre globale Toolchain älter, ist `pnpm env use --global lts` die schnellste Lösung.
+Verwenden Sie ein aktuelles pnpm (v10+) und Node 26+. Jedes Teilprojekt fixiert seine Framework-Versionen in seiner eigenen `package.json`; ist Ihre globale Toolchain älter, ist `pnpm env use --global lts` die schnellste Lösung.
 
 Der Screenreader sagt einen falschen Namen für ein Steuerelement an
 
@@ -278,7 +278,7 @@ Eröffnen Sie Issues und PRs auf [github.com/LilyDesignSystem/lily-design-system
 
 Warum headless statt gestaltet?
 
-Vorgestaltete Komponenten sind bequem – bis sie nicht zu Ihrer Marke passen. Headless-Komponenten erfordern anfangs etwas mehr Arbeit, geben Ihnen aber die volle Kontrolle über das visuelle Design. Die Beispiel-Apps und die 63 Themes zeigen Wege, sie zu gestalten; Sie können sie übernehmen oder ganz ersetzen. Die ausführlichere Argumentation steht unter [Warum Lily](https://lilydesignsystem.com/de-001/why/).
+Vorgestaltete Komponenten sind bequem – bis sie nicht zu Ihrer Marke passen. Headless-Komponenten erfordern anfangs etwas mehr Arbeit, geben Ihnen aber die volle Kontrolle über das visuelle Design. Die Beispiel-Apps und die 74 Themes zeigen Wege, sie zu gestalten; Sie können sie übernehmen oder ganz ersetzen. Die ausführlichere Argumentation steht unter [Warum Lily](https://lilydesignsystem.com/de-001/why/).
 
 Warum so viele Komponenten?
 

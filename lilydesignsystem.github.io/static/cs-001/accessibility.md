@@ -11,9 +11,9 @@ Slovo *míří* je zvoleno záměrně. Tato stránka přesně říká, co je ov�
 ## Ověřováno průběžně
 
 - Kanonický sémantický prvek, atributy ARIA a háčky tříd každé komponenty — potvrzované sadami jednotkových testů pro každý framework (přes 15 000 případů v sedmi frameworcích).
-- Každá z 608 ukázkových stránek komponent v ukázkové aplikaci SvelteKit je čistá podle axe (sady pravidel WCAG 2.0/2.1 A+AA a 2.2 AA) — průchod celým katalogem, poprvé zaveden jako základ 2026-08-27 a znovu spuštěn 2026-10-06 — plus základy pro každou aplikaci pro domovskou stránku, katalog a složené trasy ve všech sedmi ukázkových aplikacích.
+- Každá z 674 ukázkových stránek komponent v ukázkové aplikaci SvelteKit je čistá podle axe (sady pravidel WCAG 2.0/2.1 A+AA a 2.2 AA) — průchod celým katalogem, poprvé zaveden jako základ 2026-08-27 a znovu spuštěn 2026-12-28 — plus základy pro každou aplikaci pro domovskou stránku, katalog a složené trasy ve všech sedmi ukázkových aplikacích.
 - Smlouvy s klávesnicí pro každou interaktivní komponentu, zdokumentované v kanonických metadatech každé komponenty a ověřované sadami; balíčky pomocníků navíc spouštějí specifikace Playwright ve skutečných prohlížečích.
-- Spodní meze velikosti cíle dle WCAG 2.2 a ochrany proti přetečení ve všech 63 motivech; odkaz pro přeskočení, orientační body a žádné vodorovné přetečení ve čtyřech viewportech na aplikaci; `lang`/`dir` použití včetně převrácení RTL.
+- Spodní meze velikosti cíle dle WCAG 2.2 a ochrany proti přetečení ve všech 74 motivech; odkaz pro přeskočení, orientační body a žádné vodorovné přetečení ve čtyřech viewportech na aplikaci; `lang`/`dir` použití včetně převrácení RTL.
 
 ## Neověřeno ničím
 

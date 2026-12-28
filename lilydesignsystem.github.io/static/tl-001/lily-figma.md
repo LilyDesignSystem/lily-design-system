@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Walang pinapanatiling Lily Figma library o plugin. Nailathala ang mga design token ng 63 reference na tema sa DTCG format at maaaring i-import sa Figma ngayon gamit ang umiiral na community plugin.
+Description: Walang pinapanatiling Lily Figma library o plugin. Nailathala ang mga design token ng 74 reference na tema sa DTCG format at maaaring i-import sa Figma ngayon gamit ang umiiral na community plugin.
 
 # Walang pinapanatiling Figma library — narito ang mayroon sa halip
 
@@ -14,7 +14,7 @@ Walang opisyal na library ng component ng Lily sa Figma, at walang pinapanatilin
 
 ## Ang mayroon ngayon
 
-Bawat isa sa 63 reference na tema ay may sariling mga primitive ng design token — kulay, radius, laki, border — na nailathala sa [DTCG 2025.10 na format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) sa [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Iyon mismo ang binabasa ng mga modernong token tooling. Maaari mong hilahin ang palette ng isang Lily na tema sa Figma mismo, ngayon na, nang walang plugin mula sa proyektong ito:
+Bawat isa sa 74 reference na tema ay may sariling mga primitive ng design token — kulay, radius, laki, border — na nailathala sa [DTCG 2025.10 na format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) sa [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Iyon mismo ang binabasa ng mga modernong token tooling. Maaari mong hilahin ang palette ng isang Lily na tema sa Figma mismo, ngayon na, nang walang plugin mula sa proyektong ito:
 
 1. I-install ang community [Tokens Studio for Figma](https://tokens.studio/) plugin (o ang sariling Variables import ng Figma, kung saan sinusuportahan ng plano mo ang DTCG import).
 2. I-import ang `themes/tokens/{theme-slug}.json` para sa anumang temang gusto mo — halimbawa `united-kingdom-national-health-service-england-for-patients.json`.

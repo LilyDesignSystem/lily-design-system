@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Babu ɗakin karatu ko plugin na Lily Figma da ake kulawa da shi. Alamomin ƙira na jigogin tunani 63 an wallafa su a tsarin DTCG kuma ana iya shigo da su Figma a yau da plugin na al'umma da ke akwai.
+Description: Babu ɗakin karatu ko plugin na Lily Figma da ake kulawa da shi. Alamomin ƙira na jigogin tunani 74 an wallafa su a tsarin DTCG kuma ana iya shigo da su Figma a yau da plugin na al'umma da ke akwai.
 
 # Babu ɗakin karatu na Figma da ake kulawa da shi — ga abin da ke akwai maimakon haka
 
@@ -14,7 +14,7 @@ Babu ɗakin karatun abubuwan Lily na hukuma a Figma, kuma babu plugin na Figma d
 
 ## Abin da ke akwai a yau
 
-Kowanne daga cikin jigogin tunani 63 yana da tushen alamomin ƙira — launi, radius, girma, iyaka — da aka wallafa a [tsarin DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) a [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Wannan tsarin shi ne ainihin abin da kayan aikin alamomi na zamani ke karantawa. Za ka iya jan palette na jigon Lily zuwa Figma da kanka, yanzu, ba tare da plugin daga wannan aikin ba:
+Kowanne daga cikin jigogin tunani 74 yana da tushen alamomin ƙira — launi, radius, girma, iyaka — da aka wallafa a [tsarin DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) a [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Wannan tsarin shi ne ainihin abin da kayan aikin alamomi na zamani ke karantawa. Za ka iya jan palette na jigon Lily zuwa Figma da kanka, yanzu, ba tare da plugin daga wannan aikin ba:
 
 1. Shigar da plugin na al'umma [Tokens Studio for Figma](https://tokens.studio/) (ko shigowa ta Variables ta Figma da kanta, inda tsarinka ke goyon bayan shigo da DTCG).
 2. Shigo da `themes/tokens/{theme-slug}.json` ga jigon da kake so — misali `united-kingdom-national-health-service-england-for-patients.json`.

@@ -19,7 +19,7 @@ Poiché ogni componente porta con sé un hook di classe stabile e una struttura 
 - **Accessibile per impostazione predefinita.** WCAG 2.2 AAA è l'obiettivo di ogni componente. I pattern seguono le WAI-ARIA Authoring Practices; ogni componente interattivo è utilizzabile da tastiera con un contratto documentato; le app di esempio mantengono una baseline axe-core pulita.
 - **Internazionalizzabile per costruzione.** Ogni stringa visibile all'utente – ogni etichetta, errore e annuncio – è una prop con nomi stabili tra i framework, così la traduzione scorre in modo naturale. RTL e testo bidirezionale ereditano dal tuo `dir`. I componenti sensibili alla lingua ricevono la lingua come prop, sempre in modo esplicito.
 - **Un catalogo, otto framework.** Gli stessi 674 componenti (639 come Web Components nativi) con gli stessi hook di classe e le stesse convenzioni per le prop in HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks e Web Components. Il tuo CSS e le competenze del tuo team si trasferiscono da uno stack all'altro.
-- **Indipendente dalla strategia CSS.** Una classe stabile in kebab-case per ogni radice di componente. CSS semantico, utility di Tailwind, CSS-in-JS o uno dei 63 temi pronti: Lily li accoglie tutti e si fa da parte con eleganza.
+- **Indipendente dalla strategia CSS.** Una classe stabile in kebab-case per ogni radice di componente. CSS semantico, utility di Tailwind, CSS-in-JS o uno dei 74 temi pronti: Lily li accoglie tutti e si fa da parte con eleganza.
 - **Gratuito, per sempre, alle tue condizioni.** Open source con la licenza che preferisci tra BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 o GPL-3.0. Nessun livello pro, nessuna licenza per postazione, nessuna telemetria.
 
 ## Profondità dove conta
@@ -27,13 +27,13 @@ Poiché ogni componente porta con sé un hook di classe stabile e una struttura 
 Oltre ai soliti pulsanti e finestre di dialogo, il catalogo si spinge più in là della maggior parte degli altri:
 
 - **Pattern per il settore pubblico** studiati dai design system di NHS UK, GOV.UK, USWDS e ONS: riepiloghi degli errori, riquadri di avviso, elenchi di riepilogo, banner di fase, link per saltare.
-- **140 componenti per identificativi personali nazionali** che coprono identificativi sanitari, di documenti nazionali, fiscali e di passaporto in oltre 50 paesi, ciascuno con formato e algoritmo di validazione documentati.
+- **188 componenti per identificativi personali nazionali** che coprono identificativi sanitari, di documenti nazionali, fiscali e di passaporto in oltre 50 paesi, ciascuno con formato e algoritmo di validazione documentati.
 - **Elementi base editoriali e di scrollytelling** adattati da Reuters Graphics: layout di articoli, scroller, timeline, mappe a tessere.
 - **Helper per i selettori** – piccoli pacchetti che gestiscono un'interazione dall'inizio alla fine: cambio di tema (con caricamento del foglio di stile a runtime), lingua, dimensione del testo, movimento ridotto, ricerca, link alle pagine, condivisione e inserimento di data e ora. Ciascuno è un pulsante a icona headless che apre un popup – non un `<select>` nativo – con persistenza e sicurezza SSR integrate.
 
 ## Temi per il settore pubblico, pronti all'uso
 
-Lily include 63 temi di riferimento autonomi che puntano direttamente ai suoi hook di classe: NHS England, NHS Scotland e NHS Wales (ciascuno nelle varianti per pazienti e per operatori), GOV.UK, USWDS, palette ispirate a Adobe Spectrum e Mozilla Protocol, e una serie di temi chiari e scuri generici. Collega un foglio di stile e un aspetto da pubblica amministrazione è attivo; l'helper `theme-picker` li cambia a runtime.
+Lily include 74 temi di riferimento autonomi che puntano direttamente ai suoi hook di classe: NHS England, NHS Scotland e NHS Wales (ciascuno nelle varianti per pazienti e per operatori), GOV.UK, USWDS, palette ispirate a Adobe Spectrum e Mozilla Protocol, e una serie di temi chiari e scuri generici. Collega un foglio di stile e un aspetto da pubblica amministrazione è attivo; l'helper `theme-picker` li cambia a runtime.
 
 ## Come si confronta Lily
 

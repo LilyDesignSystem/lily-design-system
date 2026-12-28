@@ -11,9 +11,9 @@ Roghnaíodh an focal *díríonn* d’aon ghnó. Insíonn an leathanach seo go be
 ## Fíoraithe go leanúnach
 
 - Eilimint chanónach shéimeantach, tréithe ARIA agus crúcaí aicme gach comhpháirte — dearbhaithe ag sraitheanna tástála aonaid in aghaidh an chreata (os cionn 15,000 cás thar seacht gcreat).
-- Tá gach ceann de na 608 leathanach taispeána comhpháirte san aip shamplach SvelteKit glan de réir axe (tacair rialacha WCAG 2.0/2.1 A+AA agus 2.2 AA) — scuabadh na catalóige iomláine, bunlíne a socraíodh den chéad uair ar 2026-08-27 agus a athrith ar 2026-10-06 — móide bunlínte in aghaidh na haipe don leathanach baile, don chatalóg agus do na bealaí comhdhéanta sna seacht n-aip shamplach go léir.
+- Tá gach ceann de na 674 leathanach taispeána comhpháirte san aip shamplach SvelteKit glan de réir axe (tacair rialacha WCAG 2.0/2.1 A+AA agus 2.2 AA) — scuabadh na catalóige iomláine, bunlíne a socraíodh den chéad uair ar 2026-08-27 agus a athrith ar 2026-12-28 — móide bunlínte in aghaidh na haipe don leathanach baile, don chatalóg agus do na bealaí comhdhéanta sna seacht n-aip shamplach go léir.
 - Conarthaí méarchláir in aghaidh gach comhpháirte idirghníomhaí, doiciméadaithe i meiteashonraí canónacha gach comhpháirte agus cleachtaithe ag na sraitheanna; ritheann na pacáistí cúntóra sonraíochtaí Playwright i mbrabhsálaithe fíor freisin.
-- Íosteorainneacha méide sprice WCAG 2.2 agus cosaintí thar maoil sna 63 téama go léir; nasc scipeála, tírdhreacha agus gan aon tharmligean cothrománach ag ceithre fhuinneog amhairc in aghaidh na haipe; `lang`/`dir` a chur i bhfeidhm lena n-áirítear an t-iompú RTL.
+- Íosteorainneacha méide sprice WCAG 2.2 agus cosaintí thar maoil sna 74 téama go léir; nasc scipeála, tírdhreacha agus gan aon tharmligean cothrománach ag ceithre fhuinneog amhairc in aghaidh na haipe; `lang`/`dir` a chur i bhfeidhm lena n-áirítear an t-iompú RTL.
 
 ## Gan aon rud á fhíorú
 

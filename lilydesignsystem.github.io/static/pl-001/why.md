@@ -19,7 +19,7 @@ Ponieważ każdy komponent ma stabilny hak klasy i czystą strukturę, twoja sty
 - **Dostępny domyślnie.** WCAG 2.2 AAA to cel dla każdego komponentu. Wzorce są zgodne z WAI-ARIA Authoring Practices; każdy interaktywny komponent obsługuje się klawiaturą według udokumentowanego kontraktu; aplikacje przykładowe utrzymują czystą bazę axe-core.
 - **Przystosowany do internacjonalizacji z założenia.** Każdy ciąg widoczny dla użytkownika — każda etykieta, błąd i komunikat — to właściwość o stabilnych nazwach we wszystkich frameworkach, więc tłumaczenie przebiega naturalnie. RTL i tekst dwukierunkowy dziedziczą z twojego `dir`. Komponenty uwzględniające ustawienia regionalne przyjmują język jako właściwość, zawsze jawnie.
 - **Jeden katalog, osiem frameworków.** Te same 674 komponentów (639 jako natywne Web Components) z tymi samymi hakami klas i konwencjami właściwości w HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks i Web Components. Twój CSS i wiedza zespołu przenoszą się między stosami technologicznymi.
-- **Niezależny od strategii CSS.** Jedna stabilna klasa w kebab-case na korzeń komponentu. Semantyczny CSS, narzędziowe klasy Tailwind, CSS-in-JS lub jeden z 63 gotowych motywów — Lily wita je wszystkie i taktownie schodzi z drogi.
+- **Niezależny od strategii CSS.** Jedna stabilna klasa w kebab-case na korzeń komponentu. Semantyczny CSS, narzędziowe klasy Tailwind, CSS-in-JS lub jeden z 74 gotowych motywów — Lily wita je wszystkie i taktownie schodzi z drogi.
 - **Za darmo, na zawsze, na twoich warunkach.** Otwarty kod na licencji do wyboru: BSD, MIT, Apache-2.0, OGL-UK-3.0, CC-BY-SA-4.0, GPL-2.0 lub GPL-3.0. Bez wersji pro, bez licencji na stanowisko, bez telemetrii.
 
 ## Głębia tam, gdzie ma znaczenie
@@ -27,13 +27,13 @@ Ponieważ każdy komponent ma stabilny hak klasy i czystą strukturę, twoja sty
 Poza zwykłymi przyciskami i oknami dialogowymi katalog sięga dalej niż większość:
 
 - **Wzorce dla sektora publicznego** zbadane na podstawie systemów projektowych NHS UK, GOV.UK, USWDS i ONS — podsumowania błędów, ramki ostrzeżeń, listy podsumowań, banery faz, linki pomijające.
-- **140 komponentów krajowych identyfikatorów osobistych** obejmujących identyfikatory medyczne, dowodów osobistych, podatkowe i paszportowe w ponad 50 krajach, każdy z udokumentowanym formatem i algorytmem walidacji.
+- **188 komponentów krajowych identyfikatorów osobistych** obejmujących identyfikatory medyczne, dowodów osobistych, podatkowe i paszportowe w ponad 50 krajach, każdy z udokumentowanym formatem i algorytmem walidacji.
 - **Elementy podstawowe dla treści redakcyjnych i scrollytellingu** zaadaptowane z Reuters Graphics — układy artykułów, przewijacze, osie czasu, mapy kafelkowe.
 - **Pomocnicy selektorów** — małe pakiety, które odpowiadają za jedną interakcję od początku do końca: przełączanie motywów (z ładowaniem arkuszy stylów w czasie działania), język, rozmiar tekstu, ograniczony ruch, wyszukiwanie, linki do stron, udostępnianie oraz wprowadzanie daty i godziny. Każdy to bezgłowy przycisk z ikoną otwierający okienko — nie natywny `<select>` — z wbudowaną trwałością i bezpieczeństwem SSR.
 
 ## Motywy dla sektora publicznego, od ręki
 
-Lily dostarcza 63 samodzielnych motywów referencyjnych, które celują bezpośrednio w jego haki klas: NHS England, NHS Scotland i NHS Wales (każdy w wariancie dla pacjentów i dla praktyków), GOV.UK, USWDS, palety inspirowane Adobe Spectrum i Mozilla Protocol oraz zestaw ogólnych motywów jasnych i ciemnych. Podlinkuj jeden arkusz stylów, a wygląd na poziomie administracji rządowej jest włączony; pomocnik `theme-picker` zmienia je w czasie działania.
+Lily dostarcza 74 samodzielnych motywów referencyjnych, które celują bezpośrednio w jego haki klas: NHS England, NHS Scotland i NHS Wales (każdy w wariancie dla pacjentów i dla praktyków), GOV.UK, USWDS, palety inspirowane Adobe Spectrum i Mozilla Protocol oraz zestaw ogólnych motywów jasnych i ciemnych. Podlinkuj jeden arkusz stylów, a wygląd na poziomie administracji rządowej jest włączony; pomocnik `theme-picker` zmienia je w czasie działania.
 
 ## Jak Lily wypada w porównaniu
 

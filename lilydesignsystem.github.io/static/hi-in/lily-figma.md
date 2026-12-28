@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: कोई अनुरक्षित Lily Figma लाइब्रेरी या प्लगइन नहीं है। 63 संदर्भ थीम के डिज़ाइन टोकन DTCG प्रारूप में प्रकाशित हैं और आज मौजूदा सामुदायिक प्लगइन से Figma में आयात किए जा सकते हैं।
+Description: कोई अनुरक्षित Lily Figma लाइब्रेरी या प्लगइन नहीं है। 74 संदर्भ थीम के डिज़ाइन टोकन DTCG प्रारूप में प्रकाशित हैं और आज मौजूदा सामुदायिक प्लगइन से Figma में आयात किए जा सकते हैं।
 
 # कोई अनुरक्षित Figma लाइब्रेरी नहीं है — इसकी जगह जो है
 
@@ -14,7 +14,7 @@ Figma में कोई आधिकारिक Lily घटक लाइब�
 
 ## जो आज मौजूद है
 
-63 संदर्भ थीम में से हर एक के अपने डिज़ाइन-टोकन आदिम तत्व हैं — रंग, त्रिज्या, आकार, किनारा — इसमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) यहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। वह प्रारूप ठीक वही है जो आधुनिक टोकन टूल पढ़ते हैं। आप Lily थीम का पैलेट ख़ुद, अभी, इस परियोजना के किसी प्लगइन के बिना Figma में खींच सकते हैं:
+74 संदर्भ थीम में से हर एक के अपने डिज़ाइन-टोकन आदिम तत्व हैं — रंग, त्रिज्या, आकार, किनारा — इसमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) यहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। वह प्रारूप ठीक वही है जो आधुनिक टोकन टूल पढ़ते हैं। आप Lily थीम का पैलेट ख़ुद, अभी, इस परियोजना के किसी प्लगइन के बिना Figma में खींच सकते हैं:
 
 1. सामुदायिक [Tokens Studio for Figma](https://tokens.studio/) प्लगइन इंस्टॉल करें (या Figma का अपना Variables आयात, जहाँ आपकी योजना DTCG आयात का समर्थन करे)।
 2. आयात करें `themes/tokens/{theme-slug}.json` अपनी पसंद की थीम के लिए — उदाहरण के लिए `united-kingdom-national-health-service-england-for-patients.json`.

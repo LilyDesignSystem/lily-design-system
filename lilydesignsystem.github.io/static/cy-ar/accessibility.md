@@ -11,9 +11,9 @@ Mae'r gair *anelu* yn fwriadol. Mae'r dudalen hon yn dweud yn union beth sy'n ca
 ## Wedi'i wirio, yn barhaus
 
 - Elfen semantig ganonaidd pob cydran, priodoleddau ARIA, a bachau dosbarth — a honnir gan gyfresi unedau fesul fframwaith (dros 15,000 o achosion ar draws saith fframwaith).
-- Mae pob un o'r 608 tudalen arddangos cydran yn yr ap enghreifftiol SvelteKit yn rhydd o broblemau axe (setiau rheolau WCAG 2.0/2.1 A+AA a 2.2 AA) — y ysgubiad catalog llawn, a seiliwyd gyntaf ar 2026-08-27 ac a ail-redwyd ar 2026-10-06 — ynghyd â llinellau sylfaen fesul ap ar y llwybrau hafan, catalog, a chyfansawdd ym mhob un o'r saith ap enghreifftiol.
+- Mae pob un o'r 674 tudalen arddangos cydran yn yr ap enghreifftiol SvelteKit yn rhydd o broblemau axe (setiau rheolau WCAG 2.0/2.1 A+AA a 2.2 AA) — y ysgubiad catalog llawn, a seiliwyd gyntaf ar 2026-08-27 ac a ail-redwyd ar 2026-12-28 — ynghyd â llinellau sylfaen fesul ap ar y llwybrau hafan, catalog, a chyfansawdd ym mhob un o'r saith ap enghreifftiol.
 - Contractau bysellfwrdd fesul cydran ryngweithiol, wedi'u dogfennu ym metadata canonaidd pob cydran a'u harfer gan y cyfresi; mae'r pecynnau cynorthwyol hefyd yn rhedeg manylebau Playwright mewn porwr go iawn.
-- Lloriau maint targed a gwarchodwyr gorlif WCAG 2.2 ym mhob un o'r 63 thema; dolen neidio, tirnodau, a dim gorlif llorweddol ar bedwar man gwylio fesul ap; cymhwyso `lang`/`dir` gan gynnwys y troad de-i-chwith.
+- Lloriau maint targed a gwarchodwyr gorlif WCAG 2.2 ym mhob un o'r 74 thema; dolen neidio, tirnodau, a dim gorlif llorweddol ar bedwar man gwylio fesul ap; cymhwyso `lang`/`dir` gan gynnwys y troad de-i-chwith.
 
 ## Heb ei wirio gan ddim
 

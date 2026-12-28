@@ -11,9 +11,9 @@ La palabra *apunta* es deliberada. Esta página dice con precisión qué se veri
 ## Verificado de forma continua
 
 - El elemento semántico canónico, los atributos ARIA y las clases de enlace de cada componente, comprobados por conjuntos de pruebas unitarias de cada framework (más de 15 000 casos en siete frameworks).
-- Cada una de las 608 páginas de demostración de componentes de la aplicación de ejemplo de SvelteKit no tiene errores de axe (conjuntos de reglas WCAG 2.0/2.1 A+AA y 2.2 AA): el barrido de todo el catálogo, con base inicial el 2026-08-27 y repetido el 2026-10-06, además de las bases por aplicación en las rutas de inicio, de catálogo y compuestas de las siete aplicaciones de ejemplo.
+- Cada una de las 674 páginas de demostración de componentes de la aplicación de ejemplo de SvelteKit no tiene errores de axe (conjuntos de reglas WCAG 2.0/2.1 A+AA y 2.2 AA): el barrido de todo el catálogo, con base inicial el 2026-08-27 y repetido el 2026-12-28, además de las bases por aplicación en las rutas de inicio, de catálogo y compuestas de las siete aplicaciones de ejemplo.
 - Contratos de teclado para cada componente interactivo, documentados en los metadatos canónicos de cada componente y ejercitados por los conjuntos de pruebas; los paquetes de asistentes ejecutan además especificaciones de Playwright en navegadores reales.
-- Mínimos de tamaño de objetivo y protecciones contra desbordamiento de WCAG 2.2 en los 63 temas; enlace de salto, regiones de referencia y ausencia de desbordamiento horizontal en cuatro tamaños de ventana por aplicación; aplicación de `lang`/`dir`, incluida la inversión para escritura de derecha a izquierda.
+- Mínimos de tamaño de objetivo y protecciones contra desbordamiento de WCAG 2.2 en los 74 temas; enlace de salto, regiones de referencia y ausencia de desbordamiento horizontal en cuatro tamaños de ventana por aplicación; aplicación de `lang`/`dir`, incluida la inversión para escritura de derecha a izquierda.
 
 ## No verificado por nada
 

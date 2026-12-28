@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Chan eil leabharlann no plugan Figma Lily gan cumail suas. Tha tòcain dealbhaidh nan 63 ùrlar-tùsais air am foillseachadh ann am fòrmat DTCG agus faodar an toirt a-steach dha Figma an-diugh le plugan coimhearsnachd a tha ann mu thràth.
+Description: Chan eil leabharlann no plugan Figma Lily gan cumail suas. Tha tòcain dealbhaidh nan 74 ùrlar-tùsais air am foillseachadh ann am fòrmat DTCG agus faodar an toirt a-steach dha Figma an-diugh le plugan coimhearsnachd a tha ann mu thràth.
 
 # Chan eil leabharlann Figma ga cumail suas — seo na tha ann na àite
 
@@ -14,7 +14,7 @@ Chan eil leabharlann cho-phàirtean Lily oifigeil ann am Figma, agus chan eil pl
 
 ## Na tha ann an-diugh
 
-Tha bun-chlachan tòcain dealbhaidh aig gach ùrlar dhe na 63 ùrlar-tùsais — dath, radius, meud, iomall — air am foillseachadh ann am [fòrmat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aig [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ’S e sin an fhòrmat a leughas innealan tòcan ùr-nodha. Faodaidh tu pailet ùrlair Lily a tharraing a-steach dha Figma thu fhèin, an-dràsta fhèin, gun phlugan sam bith on phròiseact seo:
+Tha bun-chlachan tòcain dealbhaidh aig gach ùrlar dhe na 74 ùrlar-tùsais — dath, radius, meud, iomall — air am foillseachadh ann am [fòrmat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aig [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ’S e sin an fhòrmat a leughas innealan tòcan ùr-nodha. Faodaidh tu pailet ùrlair Lily a tharraing a-steach dha Figma thu fhèin, an-dràsta fhèin, gun phlugan sam bith on phròiseact seo:
 
 1. Stàlaich am plugan coimhearsnachd [Tokens Studio for Figma](https://tokens.studio/) (no ion-phortadh Variables Figma fhèin, far a bheil do phlana a’ cur taic ri ion-phortadh DTCG).
 2. Ion-phortaich `themes/tokens/{theme-slug}.json` airson ge bith dè an ùrlar a tha thu ag iarraidh — mar eisimpleir `united-kingdom-national-health-service-england-for-patients.json`.

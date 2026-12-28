@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Et gëtt keng ënnerhale Lily-Figma-Bibliothéik oder -Plugin. D'Design-Tokens vun de 63 Referenzthemen ginn am DTCG-Format verëffentlecht a kënnen haut mat engem bestehende Communautéits-Plugin a Figma importéiert ginn.
+Description: Et gëtt keng ënnerhale Lily-Figma-Bibliothéik oder -Plugin. D'Design-Tokens vun de 74 Referenzthemen ginn am DTCG-Format verëffentlecht a kënnen haut mat engem bestehende Communautéits-Plugin a Figma importéiert ginn.
 
 # Keng ënnerhale Figma-Bibliothéik — dat gëtt et amplaz
 
@@ -14,7 +14,7 @@ Et gëtt keng offiziell Lily-Komponentebibliothéik a Figma a kee ënnerhale Fig
 
 ## Wat et haut gëtt
 
-All vun de 63 Referenzthemen huet seng Design-Token-Primitiven — Faarf, Radius, Gréisst, Rand — verëffentlecht am [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat Format ass genee dat, wat modern Token-Tools liesen. Dir kënnt d'Palette vun engem Lily-Thema selwer, direkt elo, a Figma zéien, ouni Plugin vun dësem Projet:
+All vun de 74 Referenzthemen huet seng Design-Token-Primitiven — Faarf, Radius, Gréisst, Rand — verëffentlecht am [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat Format ass genee dat, wat modern Token-Tools liesen. Dir kënnt d'Palette vun engem Lily-Thema selwer, direkt elo, a Figma zéien, ouni Plugin vun dësem Projet:
 
 1. Installéiert de Communautéits- [Tokens Studio for Figma](https://tokens.studio/) -Plugin (oder dem Figma säin eegenen Variables-Import, wou Äre Plang den DTCG-Import ënnerstëtzt).
 2. Importéiert `themes/tokens/{theme-slug}.json` fir dat Thema, dat Dir wëllt — zum Beispill `united-kingdom-national-health-service-england-for-patients.json`.

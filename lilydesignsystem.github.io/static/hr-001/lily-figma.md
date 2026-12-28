@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ne postoji održavana Lily biblioteka ni dodatak za Figmu. Dizajnerski tokeni 63 referentnih tema objavljeni su u DTCG formatu i danas se mogu uvesti u Figmu postojećim dodatkom zajednice.
+Description: Ne postoji održavana Lily biblioteka ni dodatak za Figmu. Dizajnerski tokeni 74 referentnih tema objavljeni su u DTCG formatu i danas se mogu uvesti u Figmu postojećim dodatkom zajednice.
 
 # Nema održavane biblioteke za Figmu — evo što postoji umjesto nje
 
@@ -14,7 +14,7 @@ Ne postoji službena biblioteka Lily komponenti u Figmi niti održavani dodatak 
 
 ## Što postoji danas
 
-Svaka od 63 referentnih tema ima svoje primitive dizajnerskih tokena — boja, polumjer, veličina, obrub — objavljene u [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Taj je format točno ono što suvremeni alati za tokene čitaju. Paletu Lily teme možete sami uvesti u Figmu, odmah, bez ikakvog dodatka iz ovog projekta:
+Svaka od 74 referentnih tema ima svoje primitive dizajnerskih tokena — boja, polumjer, veličina, obrub — objavljene u [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Taj je format točno ono što suvremeni alati za tokene čitaju. Paletu Lily teme možete sami uvesti u Figmu, odmah, bez ikakvog dodatka iz ovog projekta:
 
 1. Instalirajte dodatak zajednice [Tokens Studio for Figma](https://tokens.studio/) (ili Figmin vlastiti uvoz Variables, ako vaš plan podržava uvoz DTCG-a).
 2. Uvezite `themes/tokens/{theme-slug}.json` za temu koju želite — na primjer `united-kingdom-national-health-service-england-for-patients.json`.

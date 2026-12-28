@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Bakımı yapılan bir Lily Figma kitaplığı veya eklentisi yok. 63 referans temanın tasarım belirteçleri DTCG biçiminde yayımlanır ve mevcut bir topluluk eklentisiyle bugün Figma'ya aktarılabilir.
+Description: Bakımı yapılan bir Lily Figma kitaplığı veya eklentisi yok. 74 referans temanın tasarım belirteçleri DTCG biçiminde yayımlanır ve mevcut bir topluluk eklentisiyle bugün Figma'ya aktarılabilir.
 
 # Bakımı yapılan bir Figma kitaplığı yok — onun yerine olanlar
 
@@ -14,7 +14,7 @@ Figma'da resmi bir Lily bileşen kitaplığı ve bakımı yapılan bir Figma ekl
 
 ## Bugün olanlar
 
-63 referans temanın her birinin tasarım belirteci temelleri — renk, yarıçap, boyut, kenarlık — şu biçimde yayımlanır: [DTCG 2025.10 biçimi](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) şurada: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Bu biçim, modern belirteç araçlarının tam olarak okuduğu biçimdir. Bu projeden hiçbir eklenti olmadan, şimdi, bir Lily temasının paletini kendiniz Figma'ya çekebilirsiniz:
+74 referans temanın her birinin tasarım belirteci temelleri — renk, yarıçap, boyut, kenarlık — şu biçimde yayımlanır: [DTCG 2025.10 biçimi](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) şurada: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Bu biçim, modern belirteç araçlarının tam olarak okuduğu biçimdir. Bu projeden hiçbir eklenti olmadan, şimdi, bir Lily temasının paletini kendiniz Figma'ya çekebilirsiniz:
 
 1. Topluluk eklentisini kurun: [Tokens Studio for Figma](https://tokens.studio/) (ya da planınız DTCG içe aktarmayı destekliyorsa Figma'nın kendi Variables içe aktarması).
 2. İçe aktarın: `themes/tokens/{theme-slug}.json` istediğiniz tema için — örneğin `united-kingdom-national-health-service-england-for-patients.json`.

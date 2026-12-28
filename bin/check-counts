@@ -39,6 +39,8 @@ const RULES = [
     // components.tsv's own size, "(674 rows" or "holds exactly 674 rows", and a whole-catalog fraction, "674/674 as markup".
     { name: "components.tsv rows", want: components, re: /components\.tsv[^\n]{0,40}?\b(\d+) rows|\b\d+\/(\d+) (?:components|as markup)/g },
     { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) (?:root )?`themes\/`/g },
+    // The site pages' other wordings for themes.
+    { name: "themes", want: themes, only: /src\/lib\/pages\//, re: /(\d+) (?:ready-made|plain) (?:themes\b|stylesheets)/g },
     { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
     { name: "helper packages", want: helpers, re: /(\d+) (?:top-level )?helper packages/g },
 ];
@@ -60,6 +62,12 @@ const files = [
     "lily-design-system-skill/SKILL.md",
     "lily-design-system-maintainer-skill/SKILL.md",
     ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
+    // The docs site's English text pages; the compare pages count other systems' components and themes too. A translation
+    // is held to its English page's numbers by bin/check-site-page-translations.
+    ...fs
+        .readdirSync(path.join(top, "lilydesignsystem.github.io/src/lib/pages"))
+        .filter((slug) => !slug.startsWith("compare"))
+        .map((slug) => `lilydesignsystem.github.io/src/lib/pages/${slug}/en.html`),
 ];
 const DATED = /\b20\d\d-\d\d-\d\d\b|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s–-]+20\d\d\b/i;
 /** The window ends in a dated record: it holds a date, and no ")" between the last date and the count closes an aside. */
@@ -75,6 +83,7 @@ for (const file of files) {
         .split("\n")
         .forEach((line, i) => {
             for (const rule of RULES) {
+                if (rule.only && !rule.only.test(file)) continue;
                 for (const m of line.matchAll(rule.re)) {
                     const n = Number(m.slice(1).find((g) => g !== undefined));
                     if (n === rule.want) continue;
@@ -82,10 +91,14 @@ for (const file of files) {
                     // closed before the count ("(added 2026-10-21) and 674 ..."): that count is present tense.
                     if (datedRecord(line.slice(Math.max(0, m.index - 90), m.index))) continue;
                     if (rule.name === "components" && n < 100) continue;
+                    // "188 components for 94 identifier types" counts a part of the catalog.
+                    if (rule.name === "components" && /^ components for \d/.test(line.slice(m.index + String(n).length))) continue;
                     const before = line.slice(Math.max(0, m.index - 12), m.index);
                     if (/\b\d+\s*(?:of|\/)\s*$/.test(before)) continue;
                     // A range ("100–200 components") is a size in general, not this catalog.
                     if (/\d\s*[–-]\s*$/.test(before)) continue;
+                    // So is the last of a list ("10, 50, and 200 components").
+                    if (/\d,? (?:and|or) $/.test(before)) continue;
                     if (rule.name === "components" && /(?:core|national|identifier)\s*$/.test(before)) continue;
                     if (rule.name === "components" && /^ (?:core|national)/.test(line.slice(m.index + String(n).length))) continue;
                     failures.push(`${file}:${i + 1}: "${m[0]}" says ${n} ${rule.name}; the repository has ${rule.want}`);

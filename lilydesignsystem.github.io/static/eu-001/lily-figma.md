@@ -2,7 +2,7 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ez dago mantentzen den Lily Figma liburutegirik edo plugin-ik. 63 erreferentzia-gaien diseinu-tokenak DTCG formatuan argitaratuta daude eta gaur egun Figma-ra inporta daitezke dagoen komunitate-plugin batekin.
+Description: Ez dago mantentzen den Lily Figma liburutegirik edo plugin-ik. 74 erreferentzia-gaien diseinu-tokenak DTCG formatuan argitaratuta daude eta gaur egun Figma-ra inporta daitezke dagoen komunitate-plugin batekin.
 
 # Ez dago mantentzen den Figma liburutegirik — hau da horren ordez dagoena
 
@@ -14,7 +14,7 @@ Ez dago Lily osagai-liburutegi ofizialik Figma-n, eta ez dago mantentzen den Fig
 
 ## Zer dagoen gaur
 
-63 erreferentzia-gaietako bakoitzak bere diseinu-token primitiboak ditu — kolorea, erradioa, tamaina, ertza — honetan argitaratuta: [DTCG 2025.10 formatua](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) hemen: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Formatu hori da token-tresna modernoek irakurtzen dutena. Lily gai baten paleta Figma-ra eraman dezakezu zuk zeuk, orain bertan, proiektu honen plugin-ik gabe:
+74 erreferentzia-gaietako bakoitzak bere diseinu-token primitiboak ditu — kolorea, erradioa, tamaina, ertza — honetan argitaratuta: [DTCG 2025.10 formatua](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) hemen: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Formatu hori da token-tresna modernoek irakurtzen dutena. Lily gai baten paleta Figma-ra eraman dezakezu zuk zeuk, orain bertan, proiektu honen plugin-ik gabe:
 
 1. Instalatu komunitateko [Tokens Studio for Figma](https://tokens.studio/) plugin-a (edo Figma-ren Variables inportazioa propioa, zure planak DTCG inportazioa onartzen duen tokian).
 2. Inportatu `themes/tokens/{theme-slug}.json` nahi duzun gairako — adibidez `united-kingdom-national-health-service-england-for-patients.json`.

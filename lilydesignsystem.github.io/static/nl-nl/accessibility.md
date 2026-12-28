@@ -11,9 +11,9 @@ Het woord *streven naar* is bewust gekozen. Deze pagina zegt precies wat er word
 ## Doorlopend geverifieerd
 
 - Het canonieke semantische element, de ARIA-attributen en de klassenhaken van elke component – vastgesteld door unittestsuites per framework (meer dan 15.000 gevallen in zeven frameworks).
-- Elk van de 608 democomponentpagina's in de SvelteKit-voorbeeldapp is axe-schoon (de regelsets WCAG 2.0/2.1 A+AA en 2.2 AA) – de sweep over de hele catalogus, voor het eerst gemeten op 2026-08-27 en opnieuw uitgevoerd op 2026-10-06 – plus basislijnen per app voor home, catalogus en samengestelde routes in alle zeven voorbeeldapps.
+- Elk van de 674 democomponentpagina's in de SvelteKit-voorbeeldapp is axe-schoon (de regelsets WCAG 2.0/2.1 A+AA en 2.2 AA) – de sweep over de hele catalogus, voor het eerst gemeten op 2026-08-27 en opnieuw uitgevoerd op 2026-12-28 – plus basislijnen per app voor home, catalogus en samengestelde routes in alle zeven voorbeeldapps.
 - Toetsenbordcontracten per interactieve component, vastgelegd in de canonieke metadata van elke component en beproefd door de suites; de helperpakketten draaien daarnaast Playwright-specs in echte browsers.
-- Ondergrenzen voor doelgrootte volgens WCAG 2.2 en overflowbeveiligingen in alle 63 thema's; skip-link, landmarks en geen horizontale overflow bij vier viewports per app; `lang`/`dir` -toepassing inclusief de RTL-omkering.
+- Ondergrenzen voor doelgrootte volgens WCAG 2.2 en overflowbeveiligingen in alle 74 thema's; skip-link, landmarks en geen horizontale overflow bij vier viewports per app; `lang`/`dir` -toepassing inclusief de RTL-omkering.
 
 ## Door niets geverifieerd
 
