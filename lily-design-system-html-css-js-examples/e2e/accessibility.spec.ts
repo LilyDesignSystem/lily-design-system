@@ -60,7 +60,11 @@ async function expectNoViolations(page: import("@playwright/test").Page, label: 
         .analyze();
     if (results.violations.length > 0) {
         const summary = results.violations
-            .map((v) => `  - ${v.id} (${v.impact}): ${v.help} [${v.nodes.length} node(s)]`)
+            .map(
+                (v) =>
+                    `  - ${v.id} (${v.impact}): ${v.help}\n` +
+                    v.nodes.map((n) => `    ${n.target}: ${n.failureSummary}`).join("\n"),
+            )
             .join("\n");
         throw new Error(
             `axe found ${results.violations.length} WCAG violations on ${label}:\n${summary}`,

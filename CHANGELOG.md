@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed** in Blazor headless: nest navigation with a bound `Path` keeps its level and focus on a slow connection.
 - **Fixed** in Web Components headless: `lily-file-upload` with `drop-zone` has `data-drop-zone` on its root.
 - **Fixed** in React, Vue, Solid, Angular, Web Components and Blazor: a `go-to-top` or `section-link` with no `href` links to
   `#top`, so it stays a real, focusable link.

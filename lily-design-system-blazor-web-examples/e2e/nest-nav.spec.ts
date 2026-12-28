@@ -48,6 +48,32 @@ test("levels open and close with the keyboard inside a drawer", async ({ page })
     await expect(nav.getByRole("link")).toHaveText(["All appointments"]);
 });
 
+test("a press made before the server has answered the last one keeps its level", async ({
+    page,
+}) => {
+    // Once the drawer is ready, Blazor's messages to the browser arrive late, as on a slow connection.
+    let delay = 0;
+    await page.routeWebSocket(/_blazor/, (socket) => {
+        const server = socket.connectToServer();
+        server.onMessage((message) => setTimeout(() => socket.send(message), delay));
+    });
+    const { nav } = await openDrawer(page);
+    // The script has loaded: only the top level's link shows.
+    await expect(nav.getByRole("link")).toHaveText(["Urgent care"]);
+    delay = 1000;
+    await nav.getByRole("button", { name: "Appointments", exact: true }).press("Enter");
+    // Blazor sends a path back once the browser has confirmed the render, so between 1s and 2s after the press the first
+    // answer is on its way. The next press is made then.
+    await page.waitForTimeout(1500);
+    await nav.getByRole("button", { name: "Clinics" }).press("Enter");
+    const back = nav.getByRole("button", { name: "Back to appointments" });
+    await expect(back).toBeFocused();
+    // Long enough for both answers to have arrived.
+    await page.waitForTimeout(3000);
+    await expect(nav.getByRole("link")).toHaveText(["Physiotherapy", "Dietetics"]);
+    await expect(back).toBeFocused();
+});
+
 test("the theme draws the rows and slides a new level in", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     const { nav } = await openDrawer(page);

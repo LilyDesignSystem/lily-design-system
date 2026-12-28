@@ -1,5 +1,6 @@
 using Bunit;
 using LilyBlazorHeadless.Components;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
 using Xunit;
@@ -75,5 +76,80 @@ public class NestNavTests : TestContext
 
         await cut.Instance.DisposeAsync();
         Assert.Contains(_handle.Invocations, i => i.Identifier == "dispose");
+    }
+
+    /// <summary>A page whose PathChanged handler sets Path to what <paramref name="answer"/> makes of the press.</summary>
+    private IRenderedComponent<NestNav> Bound(Func<IReadOnlyList<string>, Task<IReadOnlyList<string>>> answer)
+    {
+        IRenderedComponent<NestNav>? cut = null;
+        var changed = EventCallback.Factory.Create<IReadOnlyList<string>>(this, async path =>
+        {
+            var next = await answer(path);
+            cut!.SetParametersAndRender(p => p.Add(x => x.Path, next));
+        });
+        cut = RenderComponent<NestNav>(p => p.Add(x => x.Label, "Services").Add(x => x.PathChanged, changed));
+        return cut;
+    }
+
+    private IEnumerable<string[]> Updates() =>
+        _handle.Invocations.Where(i => i.Identifier == "update").Select(i => (string[])i.Arguments[0]!);
+
+    [Fact]
+    public async Task A_press_the_page_accepts_is_not_sent_back_to_the_script()
+    {
+        // The script already shows it, and on a server the answer can arrive after a later press and close that level.
+        var cut = Bound(Task.FromResult);
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a", "b" }));
+        Assert.Empty(Updates());
+
+        // The page's own changes are still sent, also back to a path once pressed.
+        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
+    }
+
+    [Fact]
+    public async Task A_late_answer_to_an_earlier_press_is_not_sent()
+    {
+        var first = new TaskCompletionSource();
+        var cut = Bound(async path =>
+        {
+            if (path.Count == 1) await first.Task;
+            return path;
+        });
+        var earlier = cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a", "b" }));
+        first.SetResult();
+        await earlier;
+        Assert.Empty(Updates());
+    }
+
+    [Fact]
+    public async Task A_page_that_answers_with_another_path_has_it_sent()
+    {
+        var cut = Bound(_ => Task.FromResult<IReadOnlyList<string>>(new[] { "other" }));
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
+        Assert.Equal(new[] { "other" }, Assert.Single(Updates()));
+    }
+
+    [Fact]
+    public async Task A_press_nobody_listens_for_changes_nothing()
+    {
+        var cut = RenderComponent<NestNav>(p => p.Add(x => x.Label, "Services"));
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
+        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
+    }
+
+    [Fact]
+    public async Task A_page_that_only_listens_keeps_its_later_changes()
+    {
+        var cut = RenderComponent<NestNav>(p => p
+            .Add(x => x.Label, "Services")
+            .Add(x => x.PathChanged, (IReadOnlyList<string> _) => { }));
+        await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
+        Assert.Empty(Updates());
+        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
     }
 }

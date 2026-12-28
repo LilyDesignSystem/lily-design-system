@@ -29,8 +29,23 @@
     private DotNetObjectReference<NestNav>? _self;
     private IJSObjectReference? _module;
     private IJSObjectReference? _handle;
-    // The Path parameter last sent to the script: a parent that re-renders with the same one must not undo a press.
-    private string[] _sent = Array.Empty<string>();
+    // The last Path the page gave: a parent that re-renders with the same one must not undo a press.
+    private string[] _given = Array.Empty<string>();
+    // A Path still to be sent to the script.
+    private string[]? _toSend;
+    // Presses the page has not yet answered. The script already shows them, so the answer is not sent back: on a server it
+    // can arrive after a later press, and would close the level that one opened.
+    private readonly List<string[]> _pressed = new();
+
+    protected override void OnParametersSet()
+    {
+        if (_given.SequenceEqual(Path)) return;
+        _given = Path.ToArray();
+        var answered = _pressed.FindIndex(press => press.SequenceEqual(_given));
+        if (answered >= 0) _pressed.RemoveAt(answered);
+        else _pressed.Clear();
+        _toSend = answered >= 0 ? null : _given;
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -40,14 +55,23 @@
             _module = await JS.ImportAsync(ModulePath);
             _handle = await _module.CallAsync<IJSObjectReference>("attach", _root, _self);
         }
-        if (_handle is null || _sent.SequenceEqual(Path)) return;
-        _sent = Path.ToArray();
-        await _handle.CallVoidAsync("update", (object)_sent);
+        if (_handle is null || _toSend is not { } path) return;
+        _toSend = null;
+        await _handle.CallVoidAsync("update", (object)path);
     }
 
     /// <summary>Called by the script after a press.</summary>
     [JSInvokable]
-    public Task OnPathChange(string[] path) => PathChanged.InvokeAsync(path);
+    public async Task OnPathChange(string[] path)
+    {
+        if (!PathChanged.HasDelegate) return;
+        var before = Path;
+        var press = path.ToArray();
+        _pressed.Add(press);
+        await PathChanged.InvokeAsync(path);
+        // A page that only listens leaves Path alone: no answer is coming.
+        if (Path.SequenceEqual(before)) _pressed.Remove(press);
+    }
 
     public async ValueTask DisposeAsync()
     {

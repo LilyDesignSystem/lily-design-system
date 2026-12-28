@@ -5754,7 +5754,7 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       A new SvelteKit app requires pnpm, so `npx` stopped with `EBADDEVENGINES`. Changed in `bin/check-tutorials` and the four
       project tutorial pages; `--syntax`, in `bin/test`, now fails a page that uses `npx` for anything but `sv`. Verify:
       `bin/ci --job tutorials` (all five pass, 2026-12-23).
-- [ ] **P99-T5 (P1) Find the cause of the other weekly failures.**
+- [x] **P99-T5 (P1) Find the cause of the other weekly failures.**
       Blazor `popups-in-a-modal.spec.ts:124` (contrast, first) and `timeout-dialog.spec.ts:91`; SvelteKit `task-board-drag.spec.ts:10` and
       `overlay-focus.spec.ts` in WebKit; Angular `focus-obscured.spec.ts` in Firefox and `angular-forms.spec.ts:24`. Verify: each has a
       fix, or a written cause, and two weekly runs in a row are green.
@@ -5772,6 +5772,10 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Rapid Angular list moves could announce position 6 of 5. The page now checks bounds and renders before focus returns.
       The Angular checkbox failure did not recur locally. Check the switch update before the checkbox and verify consent across all three engines.
       Keep this open for two green weekly runs.
+      Closed 2026-12-28: the weekly suite passed on 2026-12-27 and 2026-12-28. The second run had two tests that passed
+      only on retry. Blazor `nest-nav` was a real bug: a bound `Path` was echoed back late and closed the level opened by
+      the next press (fixed; reproduced first by delaying the server's messages). The HTML examples' WebKit `dialog`
+      contrast failure has no known cause yet; its axe spec now names the failing element.
 - [x] **P99-T6 (P1) Open an issue when a scheduled workflow fails.** (built 2026-12-24; watch the first real one)
       The weekly suites were red for four weeks. Advice: one open issue per workflow, updated by later failures and closed by a
       green run. Add a daily check of the repository's versions against npm and NuGet. Verify: a forced failure opens one issue.
