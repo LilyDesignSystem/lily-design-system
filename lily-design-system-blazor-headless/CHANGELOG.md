@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-28
+
 - **Fixed:** `NestNav` with a bound `Path` no longer closes a level, and drops focus, when a button is pressed again before the server has answered the last press (tasks.md P99-T5).
 - **Fixed:** `GoToTop` and `SectionLink` link to `#top` when no `Href` is given, as the other catalogs do; before, `href=""` pointed at the page itself (tasks.md P96-T76).
 - **Fixed:** `SortableListItem` lays the moved row out as soon as it restores focus, so Firefox does not send the next key to `<body>` (tasks.md P77-T1).

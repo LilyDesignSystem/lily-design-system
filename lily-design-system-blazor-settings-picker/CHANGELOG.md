@@ -5,6 +5,10 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-28
+
+- **Fixed:** a dropped server circuit is no longer an unhandled script error (tasks.md P99-T12).
+
 ## 0.2.0 — 2026-12-16
 
 - Released to NuGet with the changes made in `lily-design-system-blazor-settings-picker/` since 0.1.1; see the monorepo history for this directory.

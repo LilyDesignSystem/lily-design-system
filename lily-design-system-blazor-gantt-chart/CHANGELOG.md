@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-28
+
 - **Added:** a date or progress change that can fail. With a `TaskChangeHandler`, the task is `aria-busy` and the edit region stays open until its task settles; `OnTaskPercentChange` and `OnTaskChange` are raised once it succeeds, and a failure keeps the drafts and says so (`Labels.SavingEdit`, `Labels.SaveFailed`; tasks.md P89-T1j). No new label is needed.
 
 ## 0.9.0 — 2026-12-27

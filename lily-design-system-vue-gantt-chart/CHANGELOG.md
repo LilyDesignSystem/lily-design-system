@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.10.0 — 2026-12-28
+
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).
 - **Added:** a date or progress change that can fail. The `taskChangeHandler` prop is called after `task-change` and may return a promise; the task is `aria-busy` and the edit region stays open until it settles, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
 

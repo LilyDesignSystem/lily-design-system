@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased
 
+## 0.12.0 — 2026-12-28
+
+- **Added** to every Gantt chart that edits dates: a date or progress change can fail. `onTaskChange` may return a promise; the task is `aria-busy` until it settles.
+- **Fixed** .xlsx export in the data grid, calendar, Gantt chart and kanban board: a sheet that would be named `History` is named `Sheet1`.
+- **Fixed** in the Blazor menu and settings pickers: a dropped server circuit is no longer an unhandled script error.
 - **Fixed** in Blazor headless: nest navigation with a bound `Path` keeps its level and focus on a slow connection.
 - **Fixed** in Web Components headless: `lily-file-upload` with `drop-zone` has `data-drop-zone` on its root.
 - **Fixed** in React, Vue, Solid, Angular, Web Components and Blazor: a `go-to-top` or `section-link` with no `href` links to

@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.19.0 — 2026-12-28
+
 - **Added:** `current` on the `sectionListItem` macro (`data-current`) (tasks.md P96-T76).
 - **Fixed:** a `.field` has `data-invalid` while its error is shown, as the component catalogs set it, so `.field[data-invalid]` styles work (tasks.md P96-T76).
 - **Added:** a splitter's `data-unit-size` writes `--splitter-position` in pixels, and a tag input root's `parse` property adds several tags from Enter or a paste, keeping rejected ones in the field (tasks.md P85-T9).

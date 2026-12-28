@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.27.0 — 2026-12-28
+
 - **Fixed:** a `SortableListItem` moved up and pressed again at once no longer loses the key in Firefox, which lays the moved row out late (tasks.md P77-T1).
 - **Added:** `name` and `form` on `PinInputDiv` and `Editable`. A form now submits the code, or the value shown, and a reset restores it; before, what was typed was left out (tasks.md P103-T8). Importing `Editable` now costs 2.5 kB gzip (was 2.2), mostly the reset following; `PinInputDiv` 2.6 kB (was 2.4).
 

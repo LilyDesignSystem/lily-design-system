@@ -5,6 +5,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-28
+
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).
 - **Added:** a date or progress change that can fail. `onTaskChange` may return a promise; the task is `aria-busy` and the edit region stays open, redraws included, until it settles, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
 - **Changed:** an `onTaskChange` that is already `async` is now waited for, and announced with `labels.dateAnnouncement` only once it resolves. The edit region closes after the change, not before it.

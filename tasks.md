@@ -6079,3 +6079,25 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [x] **P103-T8 Name the two composite inputs still without `name`.** Done 2026-12-27: `PinInputDiv` and `Editable`
       submit their value in every web catalog and follow a form reset (Blazor follows no reset; Nunjucks
       `PinInputDiv` already named each box).
+
+## Phase 104 — Handoff on 28 December 2026
+
+Done before the handoff: `node-forge` 1.5.0 and current sibling package floors (`fbbb35dab4`), and the 0.12.0 version bumps
+and changelogs (48 packages). The maintainer asked to hand off without further testing or publishing.
+
+- [ ] **P104-T1 (P1) Verify the 0.12.0 release commit.** The full `bin/test` did not finish on it. The first run failed only
+      on a stale `spec/healthcare-ui/transitions.md`, which was regenerated; the rerun was stopped. Check the GitHub CI run
+      on `main` and fix anything red.
+- [ ] **P104-T2 (P1) Tag and publish 0.12.0.** After CI is green: tag `v0.12.0`, then run `publish.yml` from `main` with
+      `dist_tag` `next` and have the maintainer approve the `production` run (npm and NuGet; the changed versions are those
+      in the release commit). Verify with `bin/check-registry-versions --days 0`. Promotion to `latest` is P103-T2.
+- [ ] **P104-T3 (P2) Deploy the docs site.** A `git commit-tree` "deploy:" commit on `github-pages/main`, never a force push.
+- [ ] **P104-T4 (P2) Release Swift 0.3.1.** `make publish-swift TAG=0.3.1` with green CI for `HEAD` (P103-T5); it fixes the
+      `LilyUIExamples` compiler crash in 0.3.0.
+- [ ] **P104-T5 (P3) Confirm Dependabot is clear.** Pull requests 632 and 633 and alerts 2116 and 2117 should close by
+      themselves now that `main` has `node-forge` 1.5.0.
+- [ ] **P104-T6 (P3) HTML examples dialog contrast, once in WebKit.** `e2e/accessibility.spec.ts` on
+      `component.html?slug=dialog` passed only on retry in the 28 December weekly run. No cause known; the failure message
+      now names the element.
+- [ ] **P104-T7 (P3) Decide `description-list`'s `label`.** Every catalog but Svelte renders it as `aria-label`; Svelte
+      accepts it and renders nothing.
