@@ -75,9 +75,12 @@ public struct LabelPack: Sendable {
 
     /// The locales with a bundled pack, sorted.
     public static var locales: [String] {
-        // The packs are in the package's resources: without them the build is broken, not empty.
-        Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: "LabelPacks")!
-            .map { $0.deletingPathExtension().lastPathComponent }
+        // The packs are in the package's resources: without them the build is broken, not empty. The folder is listed
+        // directly because Linux's Foundation does not have Bundle's urls(forResourcesWithExtension:subdirectory:).
+        let folder = Bundle.module.resourceURL!.appendingPathComponent("LabelPacks")
+        return try! FileManager.default.contentsOfDirectory(atPath: folder.path)
+            .filter { $0.hasSuffix(".json") }
+            .map { String($0.dropLast(".json".count)) }
             .sorted()
     }
 }

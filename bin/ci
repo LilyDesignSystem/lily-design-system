@@ -41,7 +41,7 @@ JOBS=(verify lint helper-packages headless html-headless dotnet-tests dotnet-hel
 WEEKLY_JOBS=(example-browser-suites tutorials lighthouse site-browser-suite)
 # Run by .github/workflows/mobile.yml when the Swift or Kotlin packages change (tasks.md P44-T7): not by --full, since they
 # need Xcode, or a JDK and the Android SDK. bin/ci needs bash 4 or later (on macOS: Homebrew's, not /bin/bash 3.2).
-MOBILE_JOBS=(swift kotlin)
+MOBILE_JOBS=(swift swift-linux kotlin)
 HELPER_FRAMEWORKS=(svelte react vue angular html web-components nunjucks alpine solid)
 HEADLESS_CATALOGS=(lily-design-system-svelte-headless lily-design-system-svelte-headless-identifiers lily-design-system-react-headless lily-design-system-react-headless-identifiers lily-design-system-vue-headless lily-design-system-vue-headless-identifiers
     lily-design-system-angular-headless lily-design-system-angular-headless-identifiers lily-design-system-nunjucks-headless lily-design-system-nunjucks-headless-identifiers lily-design-system-web-components-headless lily-design-system-web-components-headless-identifiers
@@ -556,6 +556,15 @@ swift_package() {
 }
 
 job_swift() { step "swift: lily-design-system-swift" swift_package; }
+
+swift_linux() {
+    cd lily-design-system-swift
+    swift --version
+    # LilyCore alone: the manifest leaves out the SwiftUI products on Linux. Run on macOS, this tests everything instead.
+    swift test
+}
+
+job_swift_linux() { step "swift-linux: LilyCore on Linux" swift_linux; }
 
 kotlin_build() {
     cd lily-design-system-kotlin

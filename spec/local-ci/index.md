@@ -262,8 +262,8 @@ Local verification now uses four tiers, leaving full uncached cross-framework an
 `.github/workflows/mobile.yml` runs `bin/ci --job swift` (on macOS: every product's tests, and `LilyCore` at 100% of lines and
 regions) and `bin/ci --job kotlin` (on Linux: `./gradlew build koverVerify`, 100% of lines). It is a workflow of its own,
 filtered by path, so that a web change starts no macOS runner. Neither job is in `bin/ci --full`: they need Xcode, or a JDK and
-the Android SDK. `bin/ci` needs bash 4 or later, so the macOS job installs Homebrew's. `LilyCore` on Linux is not yet run
-(tasks.md P44-T2).
+the Android SDK. `bin/ci` needs bash 4 or later, so the macOS job installs Homebrew's. A third job, `swift-linux`, tests
+`LilyCore` in the official Swift container; on Linux the package's manifest leaves out the SwiftUI products.
 
 ## What is not adopted
 

@@ -2276,6 +2276,9 @@ T3, then T4 and T5 together, then T6 to T8.
       Verify: `swift test` passes on macOS and Linux; every vector file is read.
       _(2026-11-22, progress: `search-text`, `middle-truncation` and the locale-independent `clinical-format` functions pass all
       88 vectors on macOS; breaking `foldText` makes 12 cases fail. Linux not run yet. The rest follow P43-T3 and T4.)_
+      _(2026-12-28: Linux run and now in CI (`bin/ci --job swift-linux`): all 52 `LilyCore` tests, every vector file read,
+      pass on Swift 6.3.3. `LabelPack.locales` did not compile there and now lists the resource folder itself; the manifest
+      offers only `LilyCore` on Linux, the other products being SwiftUI.)_
 - [ ] **P44-T3 Style protocol pattern and a first slice.** Define the `{Name}Style` / configuration / `.plain` / `.lily`
       pattern and ship it for a first slice of `lily` components: `field` (label, hint, error message), `error-summary`
       (takes VoiceOver focus and lists links to fields), `summary-list`, `alert`, `warning-text`, `badge`, `tag`, `card`,
