@@ -28,7 +28,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/html-date-time-picker": "^0.2.0"
+    "@lilydesignsystem/html-date-time-picker": "^0.2.3"
   },
   "devDependencies": {
     "jsdom": "^31.3.0",

@@ -12,8 +12,8 @@ importers:
         specifier: 0.24.0
         version: 0.24.0(svelte@5.63.0)
       '@lilydesignsystem/svelte-kanban-board':
-        specifier: 0.9.1
-        version: 0.9.1(@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0))(svelte@5.63.0)
+        specifier: 0.9.2
+        version: 0.9.2(@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0))(svelte@5.63.0)
       '@lilydesignsystem/svelte-locale-picker':
         specifier: 0.5.0
         version: 0.5.0(@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0))(svelte@5.63.0)
@@ -118,8 +118,8 @@ packages:
     peerDependencies:
       svelte: ^5.29.0
 
-  '@lilydesignsystem/svelte-kanban-board@0.9.1':
-    resolution: {integrity: sha512-jk8ik6x0bzD5FsLXbx8zjMaM7RHILau7O7bcUJ0Ru+NTkg49dEIrUuyIlDgKSiYr3D2MnKt9sLtUniW4oY2bTA==}
+  '@lilydesignsystem/svelte-kanban-board@0.9.2':
+    resolution: {integrity: sha512-IcoKOWB1MuPPieWR1DjhyqQtAa1TV/9uJjiDs8WPyqF61bHlf6N1ibJio42GFXIn4B+TUk004ri1H4ygqEhI2Q==}
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/svelte-headless': '>=0.4.0 <1.0.0'
@@ -906,7 +906,7 @@ snapshots:
     dependencies:
       svelte: 5.63.0
 
-  '@lilydesignsystem/svelte-kanban-board@0.9.1(@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0))(svelte@5.63.0)':
+  '@lilydesignsystem/svelte-kanban-board@0.9.2(@lilydesignsystem/svelte-headless@0.24.0(svelte@5.63.0))(svelte@5.63.0)':
     dependencies:
       '@lilydesignsystem/svelte-headless': 0.24.0(svelte@5.63.0)
       svelte: 5.63.0

@@ -52,7 +52,7 @@
   },
   "homepage": "https://lilydesignsystem.com/",
   "dependencies": {
-    "@lilydesignsystem/solid-date-time-picker": "^0.1.0"
+    "@lilydesignsystem/solid-date-time-picker": "^0.1.3"
   },
   "peerDependencies": {
     "@lilydesignsystem/solid-headless": ">=0.1.0 <1.0.0",

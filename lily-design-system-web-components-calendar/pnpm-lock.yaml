@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/web-components-date-time-picker':
-        specifier: ^0.2.3
-        version: 0.2.4(@lilydesignsystem/web-components-headless@0.19.0)
+        specifier: ^0.2.6
+        version: 0.2.6(@lilydesignsystem/web-components-headless@0.19.0)
     devDependencies:
       jsdom:
         specifier: ^31.3.0
@@ -217,8 +217,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lilydesignsystem/web-components-date-time-picker@0.2.4':
-    resolution: {integrity: sha512-qgiY20zxDuNRNlwciE6z4B4Aiic0b/XmJD33u5IeejDPE7y84wtFe6yhlifsgtieLbc5jJLR5BV3m6zJ8I2wsA==}
+  '@lilydesignsystem/web-components-date-time-picker@0.2.6':
+    resolution: {integrity: sha512-PEOHCErPid23ePidSPJLRXU3vnkacJN8QkSS0cOg8gQnJi84UyXDhIlZKZfJ+pVCE6ScXj4SEqUv6VvQD/7LXw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/web-components-headless': '>=0.9.0 <1.0.0'
@@ -1144,7 +1144,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@lilydesignsystem/web-components-date-time-picker@0.2.4(@lilydesignsystem/web-components-headless@0.19.0)':
+  '@lilydesignsystem/web-components-date-time-picker@0.2.6(@lilydesignsystem/web-components-headless@0.19.0)':
     dependencies:
       '@lilydesignsystem/web-components-headless': 0.19.0
 

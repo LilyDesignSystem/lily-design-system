@@ -29,7 +29,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@lilydesignsystem/nunjucks-date-time-picker": "^0.2.1"
+    "@lilydesignsystem/nunjucks-date-time-picker": "^0.2.4"
   },
   "devDependencies": {
     "@lilydesignsystem/nunjucks-headless": "^0.16.0",
