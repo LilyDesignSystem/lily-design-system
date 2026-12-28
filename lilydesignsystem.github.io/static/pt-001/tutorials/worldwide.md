@@ -89,6 +89,6 @@ A grelha de dados, o quadro kanban, o calendário, o gráfico de Gantt e o filtr
 ## Próximos passos
 
 - [Formação](https://lilydesignsystem.com/pt-001/training/) — oito módulos, cada um com um exercício e uma autoavaliação.
-- [Identificadores nacionais](https://lilydesignsystem.com/components/): 164 componentes para 82 tipos de identificador em mais de 50 países, cada um com um `-input` e um `-view`.
+- [Identificadores nacionais](https://lilydesignsystem.com/components/): 188 componentes para 94 tipos de identificador em mais de 50 países, cada um com um `-input` e um `-view`.
 - [Ajudantes de preferências](https://lilydesignsystem.com/pt-001/tutorials/helpers/): idioma, tamanho do texto, movimento e fuso horário.
 - [Idiomas](https://lilydesignsystem.com/pt-001/locales/): os idiomas que o site e os pacotes de rótulos cobrem.

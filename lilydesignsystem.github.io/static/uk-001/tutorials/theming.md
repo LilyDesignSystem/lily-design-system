@@ -2,7 +2,7 @@
 
 Title: Посібник із тем — Lily Design System
 
-Description: Оформлюйте Lily темою трьома способами: підключіть одну з 63 готових тем, перевизначте її своїм CSS і додайте перемикання теми під час виконання за допомогою theme-picker.
+Description: Оформлюйте Lily темою трьома способами: підключіть одну з 74 готових тем, перевизначте її своїм CSS і додайте перемикання теми під час виконання за допомогою theme-picker.
 
 # Теми
 
@@ -18,7 +18,7 @@ Description: Оформлюйте Lily темою трьома способам�
 
 ## Крок 1 — Підключіть готову тему
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) каталог містить 63 автономних таблиць стилів. Скопіюйте їх у статичні ресурси свого застосунку й підключіть одну:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) каталог містить 74 автономних таблиць стилів. Скопіюйте їх у статичні ресурси свого застосунку й підключіть одну:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

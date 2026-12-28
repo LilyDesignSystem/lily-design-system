@@ -22,7 +22,7 @@ New tae headless components? Ye're in the richt place — ilka tutorial explains
 
 1. **Yer first component** (~5 minutes) — pick yer framework ablow, git the code, an render a Button.
 2. **Compose an style** (~5 minutes) — big a labelled form an style it against the kebab-case class hooks (pairt o ilka framework tutorial).
-3. **Theme it** (~15 minutes) — swap yer haund-written CSS for ane o the 63 ready-made themes, then let uisers switch at runtime: [theming tutorial](https://lilydesignsystem.com/sco-gb/tutorials/theming/).
+3. **Theme it** (~15 minutes) — swap yer haund-written CSS for ane o the 74 ready-made themes, then let uisers switch at runtime: [theming tutorial](https://lilydesignsystem.com/sco-gb/tutorials/theming/).
 4. **Respect preferences** (~15 minutes) — add leid an text-size selection wi the preference helpers: [helpers tutorial](https://lilydesignsystem.com/sco-gb/tutorials/helpers/).
 
 ## Pick yer framework
@@ -109,7 +109,7 @@ Torn atween them? Stairt wi [HTML](https://lilydesignsystem.com/sco-gb/tutorials
 
 ### Theming
 
-Link ane o 63 ready-made themes — NHS, GOV.UK, USWDS, licht, daurk, an mair — owerride it wi yer ain CSS, an add runtime theme switchin wi the theme-picker helper.
+Link ane o 74 ready-made themes — NHS, GOV.UK, USWDS, licht, daurk, an mair — owerride it wi yer ain CSS, an add runtime theme switchin wi the theme-picker helper.
 
 ~15 minutes
 

@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## ধাপ ৪ — স্টাইল দিন
 
-৬৩টি তৈরি থিমের একটি লিঙ্ক করুন, যেগুলো একই ক্লাস হুক লক্ষ্য করে:
+৭৪টি তৈরি থিমের একটি লিঙ্ক করুন, যেগুলো একই ক্লাস হুক লক্ষ্য করে:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

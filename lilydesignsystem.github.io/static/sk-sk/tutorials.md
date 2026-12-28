@@ -22,7 +22,7 @@ Ste v bezhlavých komponentoch noví? Ste na správnom mieste — každý návod
 
 1. **Váš prvý komponent** (~5 minút) — vyberte nižšie svoj framework, získajte kód a vykreslite Button.
 2. **Skladanie a štýlovanie** (~5 minút) — postavte formulár so štítkami a naštýlujte ho pomocou háčikov tried v kebab-case (súčasť každého návodu k frameworku).
-3. **Dajte mu tému** (~15 minút) — vymeňte ručne písané CSS za jednu z 63 hotových tém a potom nechajte používateľov prepínať za behu: [návod k témam](https://lilydesignsystem.com/sk-sk/tutorials/theming/).
+3. **Dajte mu tému** (~15 minút) — vymeňte ručne písané CSS za jednu z 74 hotových tém a potom nechajte používateľov prepínať za behu: [návod k témam](https://lilydesignsystem.com/sk-sk/tutorials/theming/).
 4. **Rešpektujte predvoľby** (~15 minút) — pridajte výber jazyka a veľkosti textu pomocou pomocníkov pre predvoľby: [návod k pomocníkom](https://lilydesignsystem.com/sk-sk/tutorials/helpers/).
 
 ## Vyberte svoj framework
@@ -109,7 +109,7 @@ Neviete sa rozhodnúť? Začnite s [HTML](https://lilydesignsystem.com/sk-sk/tut
 
 ### Témy
 
-Prepojte jednu z 63 hotových tém — NHS, GOV.UK, USWDS, svetlú, tmavú a ďalšie — prepíšte ju vlastným CSS a pridajte prepínanie tém za behu pomocníkom theme-picker.
+Prepojte jednu z 74 hotových tém — NHS, GOV.UK, USWDS, svetlú, tmavú a ďalšie — prepíšte ju vlastným CSS a pridajte prepínanie tém za behu pomocníkom theme-picker.
 
 ~15 minút
 

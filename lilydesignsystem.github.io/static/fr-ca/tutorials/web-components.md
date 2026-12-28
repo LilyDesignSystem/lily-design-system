@@ -14,7 +14,7 @@ Un petit formulaire de contact avec des champs étiquetés et un bouton d'envoi,
 
 ## Avant de commencer
 
-Il vous faut Node.js et un bundler ou toute configuration qui résout les imports de modules nus. Le catalogue couvre 626 des 661 composants ; les sous-éléments de tableau et quelques familles d'éléments de liste sont laissés de côté, car un élément personnalisé autonome ne peut pas remplacer un `<tr>` ou un `<li>`.
+Il vous faut Node.js et un bundler ou toute configuration qui résout les imports de modules nus. Le catalogue couvre 639 des 674 composants ; les sous-éléments de tableau et quelques familles d'éléments de liste sont laissés de côté, car un élément personnalisé autonome ne peut pas remplacer un `<tr>` ou un `<li>`.
 
 ## Étape 1 — Installer et enregistrer
 
@@ -66,7 +66,7 @@ L'élément produit un vrai `<button class="button">` à l'intérieur de lui-mê
 
 ## Étape 4 — Le styliser
 
-Les classes se trouvent sur les éléments internes : les 63 thèmes et votre propre CSS les ciblent comme sur du HTML simple :
+Les classes se trouvent sur les éléments internes : les 74 thèmes et votre propre CSS les ciblent comme sur du HTML simple :
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

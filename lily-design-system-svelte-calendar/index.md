@@ -145,7 +145,7 @@ The shown period is announced (`messages.periodAnnouncement`) whenever it change
 
 - **Marked ranges** (`ranges`: `{ start, end, kind?, label? }`, already there for holidays, closures and terms) now carry their `label` as real text: shown beside the day number (and the agenda date) when there is no `day` snippet, and read as the cell's description (`aria-describedby` a hidden span, several labels joined with ", "), so a screen reader hears why a day is marked and the day is never colour-only. A range without a label marks the day and adds no text. A `day` snippet still receives `ranges` and renders its own.
 - **Weekends**: the weekday header cells now carry `data-weekend` like the day cells (`weekendDays`, never defaulted).
-- **Shading** is CSS and ships in the 63 reference themes: weekend cells are tinted; a day inside a range is tinted and striped.
+- **Shading** is CSS and ships in the 74 reference themes: weekend cells are tinted; a day inside a range is tinted and striped.
 
 ## Narrow screens, agenda dates, today and direction (0.6.0)
 

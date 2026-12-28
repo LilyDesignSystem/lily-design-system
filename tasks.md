@@ -4449,7 +4449,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
       `bin/release` already reads) and the other jobs skip. `bin/check-ci-green` accepts a job skipped as unaffected, or a
       release commit always gets the full run, so a publish still rests on full CI for what it ships.
-- [ ] P85-T29 Faster CI, 3 of 4: shorten the critical path. Consumer smoke (22m) as a matrix per framework; the SvelteKit
+- [x] P85-T29 Faster CI, 3 of 4: shorten the critical path. Consumer smoke (22m) as a matrix per framework; the SvelteKit
       Playwright smoke (18m) sharded; Nunjucks in three shards (16-17m each with two); the lint job (11m) split into
       eslint, prettier (339s) and dotnet format, with `--cache` kept by `actions/cache`. Target: a full run in 10-12 minutes.
       _(2026-12-28, progress: Nunjucks runs in four parts split by browser (three shards would have left 351 Firefox and
@@ -4458,6 +4458,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       slow runner, so its Prettier cache is now kept by `actions/cache` (not split into three jobs). Next longest: the
       SvelteKit smoke (14 to 17 minutes), then Nunjucks Chromium 2 of 2 and svelte-headless, which starts late.)_
       _(2026-12-28: the SvelteKit smoke runs in two parts, its specs and its axe sweep, not by `--shard`.)_
+      _(Done 2026-12-28, measured on `6e620c99fd`: 16.5 minutes from first job to last, the longest job 12, Prettier 77
+      seconds with its cache. The target is not reachable as things are: 14,757 job-seconds on 20 runners is 12.3 minutes
+      even perfectly packed, so going further means fewer or shorter jobs, not more splits.)_
 - [x] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
       and .NET packages are cached.
       Checked 2026-12-28: a started run on `main` is not cancelled, by decision (P48-T8, ci.yml); spec/testing said otherwise
@@ -6015,6 +6018,18 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       corrected in every language and the English page's facts; 63 translations still say "eight frameworks", that Alpine.js
       has no helpers or example app, and name no .NET MAUI, Swift, Kotlin or task skills. A list of those skills needs new
       markup, so it has to be translated at the same time, because `bin/check-site-page-translations` compares structure.)_
+- [ ] **P103-T10 Finish the stale counts on the docs site and package docs.** _(Added 2026-12-28.)_ Themes are 74, identifier
+      components 188, and the SvelteKit app has 674 demo pages. Most pages and translations are corrected. Still old,
+      because these files carry a contact address and the tooling refused a rewrite, so they need editing by hand:
+      the `accessibility`, `help`, `lily-figma`, `tutorials/forms`, `why` and
+      `compare/lily-design-system-and-dhcw-design-system` routes (their `en.html` extracts and translations wait on
+      them); `index.md` of the html, svelte, vue and web-components theme pickers and of nunjucks-gantt-chart;
+      `lily-design-system-themes/CITATION.cff`, with the matching line in `bin/sync-special-files` and the package's
+      `INSTALL.md`. After the routes: run `bin/extract-site-pages`, correct the translations, add the number rule to
+      `bin/check-site-page-translations`, and add the English pages to the files `bin/check-counts` reads.
+- [ ] **P103-T11 Translations of the Figma page lag the English.** _(Added 2026-12-28.)_ All 63 translations of
+      `lily-figma` lack the English sentences that say neither import path has been tested, and what was checked
+      (Terrazzo and Style Dictionary load the token files). Translate them.
 - [ ] **P103-T6 Dependencies held back.** The Web Components Solid recipe is on `jsdom` 31 and `vitest` 5.
       `@testing-library/jest-dom` stays on 7 until `vite-plugin-solid` accepts 8. `npm audit` there reports high
       severity findings in the `parse5` under `babel-plugin-jsx-dom-expressions` (a test-time dependency); the

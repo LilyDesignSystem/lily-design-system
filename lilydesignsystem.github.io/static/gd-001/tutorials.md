@@ -22,7 +22,7 @@ Chan eil feum agad air mòran:
 
 1. **A’ chiad cho-phàirt agad** (~5 mionaidean) — tagh am frèam agad gu h-ìosal, faigh an còd agus tèarainn Putan.
 2. **Cuir ri chèile is stoidhle** (~5 mionaidean) — tog foirm le leubailean agus dèan stoidhle oirre an aghaidh nan crochaidhean clas kebab-case (cuid de gach oideachadh frèam).
-3. **Dèan ùrlar dheth** (~15 mionaidean) — cuir ùrlar dhe na 63 deiseil an àite do CSS làmh-sgrìobhte, agus leig le cleachdaichean atharrachadh aig àm ruith: [oideachadh ùrlaran](https://lilydesignsystem.com/gd-001/tutorials/theming/).
+3. **Dèan ùrlar dheth** (~15 mionaidean) — cuir ùrlar dhe na 74 deiseil an àite do CSS làmh-sgrìobhte, agus leig le cleachdaichean atharrachadh aig àm ruith: [oideachadh ùrlaran](https://lilydesignsystem.com/gd-001/tutorials/theming/).
 4. **Thoir urram do roghainnean** (~15 mionaidean) — cuir roghainn cànain is meud teacsa ris leis na cuideachaidhean roghainnean: [oideachadh chuideachaidhean](https://lilydesignsystem.com/gd-001/tutorials/helpers/).
 
 ## Tagh am frèam agad
@@ -109,7 +109,7 @@ Nad dhà bheachd? Tòisich le [HTML](https://lilydesignsystem.com/gd-001/tutoria
 
 ### Ùrlaran
 
-Ceangail fear dhe na 63 ùrlar deiseil — NHS, GOV.UK, USWDS, solas, dorcha, agus barrachd — tar-sgrìobh e le do CSS fhèin, agus cuir atharrachadh ùrlair aig àm ruith ris leis a’ chuideachadh theme-picker.
+Ceangail fear dhe na 74 ùrlar deiseil — NHS, GOV.UK, USWDS, solas, dorcha, agus barrachd — tar-sgrìobh e le do CSS fhèin, agus cuir atharrachadh ùrlair aig àm ruith ris leis a’ chuideachadh theme-picker.
 
 ~15 mionaidean
 

@@ -22,7 +22,7 @@ Başsız bileşenlere yeni misiniz? Doğru yerdesiniz — her öğretici ilerled
 
 1. **İlk bileşeniniz** (~5 dakika) — aşağıdan çerçevenizi seçin, kodu alın ve bir Button oluşturun.
 2. **Birleştirin ve biçimlendirin** (~5 dakika) — etiketli bir form oluşturun ve kebab-case sınıf kancalarına göre biçimlendirin (her çerçeve öğreticisinin bir parçası).
-3. **Tema uygulayın** (~15 dakika) — elle yazdığınız CSS'i hazır 63 temadan biriyle değiştirin, sonra kullanıcıların çalışma zamanında geçiş yapmasına izin verin: [tema öğreticisi](https://lilydesignsystem.com/tr-tr/tutorials/theming/).
+3. **Tema uygulayın** (~15 dakika) — elle yazdığınız CSS'i hazır 74 temadan biriyle değiştirin, sonra kullanıcıların çalışma zamanında geçiş yapmasına izin verin: [tema öğreticisi](https://lilydesignsystem.com/tr-tr/tutorials/theming/).
 4. **Tercihlere saygı gösterin** (~15 dakika) — tercih yardımcılarıyla dil ve metin boyutu seçimi ekleyin: [yardımcılar öğreticisi](https://lilydesignsystem.com/tr-tr/tutorials/helpers/).
 
 ## Çerçevenizi seçin
@@ -109,7 +109,7 @@ Kararsız mısınız? [HTML](https://lilydesignsystem.com/tr-tr/tutorials/html/)
 
 ### Tema oluşturma
 
-Hazır 63 temadan birini bağlayın — NHS, GOV.UK, USWDS, açık, koyu ve daha fazlası — kendi CSS'inizle geçersiz kılın ve theme-picker yardımcısıyla çalışma zamanında tema değiştirmeyi ekleyin.
+Hazır 74 temadan birini bağlayın — NHS, GOV.UK, USWDS, açık, koyu ve daha fazlası — kendi CSS'inizle geçersiz kılın ve theme-picker yardımcısıyla çalışma zamanında tema değiştirmeyi ekleyin.
 
 ~15 dakika
 

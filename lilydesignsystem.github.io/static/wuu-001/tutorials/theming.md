@@ -2,7 +2,7 @@
 
 Title: 主题教程 — Lily Design System
 
-Description: 用三种方式为 Lily 设置主题：链接 63 套现成主题之一，用侬自己个 CSS 覆盖伊，并通过 theme-picker 辅助包添加运行时主题切换。
+Description: 用三种方式为 Lily 设置主题：链接 74 套现成主题之一，用侬自己个 CSS 覆盖伊，并通过 theme-picker 辅助包添加运行时主题切换。
 
 # 主题
 
@@ -18,7 +18,7 @@ Lily 组件带有稳定个类名钩子搭零 CSS——所以主题只是一份�
 
 ## 第 1 步——链接一套现成个主题
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目录提供 63 份独立个样式表。把伊拉复制到侬应用个静态资源中，并链接其中一份：
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目录提供 74 份独立个样式表。把伊拉复制到侬应用个静态资源中，并链接其中一份：
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

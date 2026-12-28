@@ -2,7 +2,7 @@
 
 Title: Tema eğitimi — Lily Design System
 
-Description: Lily'yi üç yolla temalandırın: hazır 63 temadan birini bağlayın, kendi CSS'inizle geçersiz kılın ve theme-picker yardımcısıyla çalışma anında tema geçişi ekleyin.
+Description: Lily'yi üç yolla temalandırın: hazır 74 temadan birini bağlayın, kendi CSS'inizle geçersiz kılın ve theme-picker yardımcısıyla çalışma anında tema geçişi ekleyin.
 
 # Temalar
 
@@ -18,7 +18,7 @@ Tüm görünümünü kullanıcının değiştirebildiği bir uygulama — tek bi
 
 ## Adım 1 — Hazır bir tema bağlayın
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) dizini 63 bağımsız stil sayfası içerir. Bunları uygulamanızın statik varlıklarına kopyalayın ve birini bağlayın:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) dizini 74 bağımsız stil sayfası içerir. Bunları uygulamanızın statik varlıklarına kopyalayın ve birini bağlayın:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

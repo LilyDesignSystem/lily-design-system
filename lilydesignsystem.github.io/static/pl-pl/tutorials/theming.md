@@ -2,7 +2,7 @@
 
 Title: Samouczek motywów — Lily Design System
 
-Description: Nadaj Lily motyw na trzy sposoby: podlinkuj jeden z 63 gotowych motywów, nadpisz go własnym CSS i dodaj przełączanie motywu w czasie działania pomocnikiem theme-picker.
+Description: Nadaj Lily motyw na trzy sposoby: podlinkuj jeden z 74 gotowych motywów, nadpisz go własnym CSS i dodaj przełączanie motywu w czasie działania pomocnikiem theme-picker.
 
 # Motywy
 
@@ -18,7 +18,7 @@ Najpierw ukończ [samouczek frameworka](https://lilydesignsystem.com/pl-pl/tutor
 
 ## Krok 1 — Podlinkuj gotowy motyw
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) katalog zawiera 63 samodzielnych arkuszy stylów. Skopiuj je do statycznych zasobów aplikacji i podlinkuj jeden:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) katalog zawiera 74 samodzielnych arkuszy stylów. Skopiuj je do statycznych zasobów aplikacji i podlinkuj jeden:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

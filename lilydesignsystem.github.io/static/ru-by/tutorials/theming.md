@@ -2,7 +2,7 @@
 
 Title: Руководство по темам — Lily Design System
 
-Description: Примените тему к Lily тремя способами: подключите одну из 63 готовых тем, переопределите её своим CSS и добавьте переключение темы во время выполнения с помощником theme-picker.
+Description: Примените тему к Lily тремя способами: подключите одну из 74 готовых тем, переопределите её своим CSS и добавьте переключение темы во время выполнения с помощником theme-picker.
 
 # Темы
 
@@ -18,7 +18,7 @@ Description: Примените тему к Lily тремя способами: 
 
 ## Шаг 1 — Подключите готовую тему
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) каталог содержит 63 автономных таблиц стилей. Скопируйте их в статические ресурсы приложения и подключите одну:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) каталог содержит 74 автономных таблиц стилей. Скопируйте их в статические ресурсы приложения и подключите одну:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

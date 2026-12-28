@@ -22,7 +22,7 @@ Mới làm quen với thành phần headless? Bạn đến đúng chỗ rồi �
 
 1. **Thành phần đầu tiên của bạn** (~5 phút) — chọn framework của bạn bên dưới, lấy mã và hiển thị một Button.
 2. **Ghép và tạo kiểu** (~5 phút) — xây một biểu mẫu có nhãn và tạo kiểu cho nó dựa trên các móc lớp kebab-case (một phần của mỗi hướng dẫn framework).
-3. **Áp dụng giao diện** (~15 phút) — thay CSS tự viết của bạn bằng một trong 63 giao diện làm sẵn, rồi để người dùng chuyển đổi lúc chạy: [hướng dẫn giao diện](https://lilydesignsystem.com/vi-001/tutorials/theming/).
+3. **Áp dụng giao diện** (~15 phút) — thay CSS tự viết của bạn bằng một trong 74 giao diện làm sẵn, rồi để người dùng chuyển đổi lúc chạy: [hướng dẫn giao diện](https://lilydesignsystem.com/vi-001/tutorials/theming/).
 4. **Tôn trọng tùy chọn** (~15 phút) — thêm lựa chọn ngôn ngữ và cỡ chữ bằng các trợ thủ tùy chọn: [hướng dẫn trợ thủ](https://lilydesignsystem.com/vi-001/tutorials/helpers/).
 
 ## Chọn framework của bạn
@@ -109,7 +109,7 @@ Phân vân? Hãy bắt đầu với [HTML](https://lilydesignsystem.com/vi-001/t
 
 ### Giao diện
 
-Liên kết một trong 63 giao diện làm sẵn — NHS, GOV.UK, USWDS, sáng, tối và nhiều hơn nữa — ghi đè bằng CSS của riêng bạn, và thêm việc chuyển giao diện lúc chạy bằng trợ thủ theme-picker.
+Liên kết một trong 74 giao diện làm sẵn — NHS, GOV.UK, USWDS, sáng, tối và nhiều hơn nữa — ghi đè bằng CSS của riêng bạn, và thêm việc chuyển giao diện lúc chạy bằng trợ thủ theme-picker.
 
 ~15 phút
 

@@ -78,7 +78,7 @@ Kirjoita CSS koukkuja vasten:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Tai ohita CSS:n käsin kirjoittaminen kokonaan — linkitä yksi 63 valmiista teemasta, ja sama merkintä syttyy:
+Tai ohita CSS:n käsin kirjoittaminen kokonaan — linkitä yksi 74 valmiista teemasta, ja sama merkintä syttyy:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

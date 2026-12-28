@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-ਜਾਂ ਹੱਥ ਨਾਲ CSS ਲਿਖਣਾ ਬਿਲਕੁਲ ਛੱਡ ਦਿਓ — 63 ਤਿਆਰ ਥੀਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਿੰਕ ਕਰੋ ਅਤੇ ਉਹੀ ਮਾਰਕਅੱਪ ਜਗਮਗਾ ਉੱਠਦੀ ਹੈ:
+ਜਾਂ ਹੱਥ ਨਾਲ CSS ਲਿਖਣਾ ਬਿਲਕੁਲ ਛੱਡ ਦਿਓ — 74 ਤਿਆਰ ਥੀਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਿੰਕ ਕਰੋ ਅਤੇ ਉਹੀ ਮਾਰਕਅੱਪ ਜਗਮਗਾ ਉੱਠਦੀ ਹੈ:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

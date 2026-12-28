@@ -278,8 +278,8 @@ dotnet add package LilyDesignSystem.Blazor.Headless
 ## Next steps
 
 - [Tutorials](https://lilydesignsystem.com/tutorials): compose a fuller form, style it against the class hooks, and add the preference pickers.
-- [Theming](https://lilydesignsystem.com/tutorials/theming): the 63 themes, switching them at runtime, and writing your own.
+- [Theming](https://lilydesignsystem.com/tutorials/theming): the 74 themes, switching them at runtime, and writing your own.
 - [Optimize](https://lilydesignsystem.com/optimize/): import only what you use, load one theme, and measure the production bundle.
 - [Framework comparison](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/framework-comparison.md): what each of the ten libraries covers, side by side.
-- [Components](https://lilydesignsystem.com/components): all 661, each with a live demo, its markup and its keyboard contract.
+- [Components](https://lilydesignsystem.com/components): all 674, each with a live demo, its markup and its keyboard contract.
 - National identifiers (health, tax and identity numbers from 77 countries) are a separate package per framework, such as `@lilydesignsystem/react-headless-identifiers`.

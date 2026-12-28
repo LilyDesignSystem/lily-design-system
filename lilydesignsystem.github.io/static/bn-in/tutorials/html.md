@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-অথবা হাতে CSS লেখা পুরোপুরি বাদ দিন — ৫৭টি তৈরি থিমের একটি লিংক করুন আর একই মার্কআপ জ্বলে ওঠে:
+অথবা হাতে CSS লেখা পুরোপুরি বাদ দিন — ৭৪টি তৈরি থিমের একটি লিংক করুন আর একই মার্কআপ জ্বলে ওঠে:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />
@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - রিপোর পরীক্ষা প্রকৃত ব্রাউজারে চলে: `pnpm install && pnpm test` (WebDriverIO)।
 - প্রতিটি কম্পোনেন্টের জন্য Storybook: `pnpm run storybook`.
-- [HTML+CSS+JS উদাহরণ অ্যাপ](https://lilydesignsystem.com/bn-in/examples/) সব ৫৭১টি কম্পোনেন্ট স্টাইল করা, অনুসন্ধানযোগ্য ও প্রদর্শনসহ দেখায়।
+- [HTML+CSS+JS উদাহরণ অ্যাপ](https://lilydesignsystem.com/bn-in/examples/) সব ৬৭৪টি কম্পোনেন্ট স্টাইল করা, অনুসন্ধানযোগ্য ও প্রদর্শনসহ দেখায়।
 
 ## পরবর্তী ধাপ
 

@@ -22,7 +22,7 @@ Ny med huvudlösa komponenter? Då är du på rätt plats – varje handledning 
 
 1. **Din första komponent** (ca 5 minuter) – välj ramverk nedan, hämta koden och rendera en Button.
 2. **Sätt ihop och formge** (ca 5 minuter) – bygg ett formulär med etiketter och formge det mot klasskrokarna i kebab-case (en del av varje ramverkshandledning).
-3. **Ge det ett tema** (ca 15 minuter) – byt ut din handskrivna CSS mot något av de 63 färdiga temana och låt sedan användare växla vid körning: [temahandledningen](https://lilydesignsystem.com/sv-se/tutorials/theming/).
+3. **Ge det ett tema** (ca 15 minuter) – byt ut din handskrivna CSS mot något av de 74 färdiga temana och låt sedan användare växla vid körning: [temahandledningen](https://lilydesignsystem.com/sv-se/tutorials/theming/).
 4. **Respektera inställningar** (ca 15 minuter) – lägg till språk- och textstorleksval med inställningshjälparna: [hjälparhandledningen](https://lilydesignsystem.com/sv-se/tutorials/helpers/).
 
 ## Välj ramverk
@@ -109,7 +109,7 @@ Kan du inte välja? Börja med [HTML](https://lilydesignsystem.com/sv-se/tutoria
 
 ### Teman
 
-Länka ett av 63 färdiga teman – NHS, GOV.UK, USWDS, ljust, mörkt och fler – åsidosätt det med din egen CSS och lägg till temabyte vid körning med hjälparen theme-picker.
+Länka ett av 74 färdiga teman – NHS, GOV.UK, USWDS, ljust, mörkt och fler – åsidosätt det med din egen CSS och lägg till temabyte vid körning med hjälparen theme-picker.
 
 ca 15 minuter
 

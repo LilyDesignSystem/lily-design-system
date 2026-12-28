@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-或者完全唔使手寫 CSS — 連結 63 個現成主題之一,同樣嘅標記即刻亮起:
+或者完全唔使手寫 CSS — 連結 74 個現成主題之一,同樣嘅標記即刻亮起:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

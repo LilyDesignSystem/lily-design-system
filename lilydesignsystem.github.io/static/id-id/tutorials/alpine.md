@@ -85,7 +85,7 @@ Perilaku itu memberinya `role="switch"` dan menjaga `aria-checked` tetap sesuai 
 
 ## Langkah 4 — Beri gaya
 
-Tautkan salah satu dari 63 tema siap pakai, yang menyasar kelas yang sama:
+Tautkan salah satu dari 74 tema siap pakai, yang menyasar kelas yang sama:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

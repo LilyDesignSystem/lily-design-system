@@ -2,7 +2,7 @@
 
 Title: 테마 적용 튜토리얼 — Lily Design System
 
-Description: Lily를 세 가지 방법으로 테마 적용합니다: 준비된 63개 테마 중 하나를 링크하고, 자신의 CSS로 재정의하고, theme-picker 헬퍼로 런타임 테마 전환을 추가합니다.
+Description: Lily를 세 가지 방법으로 테마 적용합니다: 준비된 74개 테마 중 하나를 링크하고, 자신의 CSS로 재정의하고, theme-picker 헬퍼로 런타임 테마 전환을 추가합니다.
 
 # 테마 적용
 
@@ -18,7 +18,7 @@ Lily 컴포넌트는 안정적인 클래스 훅을 가지며 CSS가 전혀 없�
 
 ## 1단계 — 준비된 테마 링크하기
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 디렉터리에는 독립된 스타일시트 63개가 들어 있습니다. 앱의 정적 자산으로 복사한 뒤 하나를 링크하세요:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 디렉터리에는 독립된 스타일시트 74개가 들어 있습니다. 앱의 정적 자산으로 복사한 뒤 하나를 링크하세요:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

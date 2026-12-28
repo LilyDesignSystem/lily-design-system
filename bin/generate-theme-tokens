@@ -22,7 +22,7 @@ bridge (plan P3-T6):
               (wired into bin/test).
 
 It also writes themes/tokens/lily.resolver.json, a DTCG 2025.10 Resolver
-document: one `theme` modifier whose contexts are the 63 theme files
+document: one `theme` modifier whose contexts are the 74 theme files
 (each file is a complete token set, so the themes are alternatives, not
 layers), with the families (patient / practitioner pairs) and the light /
 dark colour schemes recorded under the modifier's $extensions.

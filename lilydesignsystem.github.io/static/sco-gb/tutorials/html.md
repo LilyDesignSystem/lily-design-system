@@ -78,7 +78,7 @@ Write CSS against the hooks:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Or skip scrievin CSS bi haund entirely — link ane o the 63 ready-made themes an the same markup lichts up:
+Or skip scrievin CSS bi haund entirely — link ane o the 74 ready-made themes an the same markup lichts up:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

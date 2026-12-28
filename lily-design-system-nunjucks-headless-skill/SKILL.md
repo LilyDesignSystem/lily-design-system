@@ -109,7 +109,7 @@ place.
 
 Class hooks work exactly as in every other Lily catalog: the root element
 always carries the kebab-case base class, `params.classes` appends the
-consumer's own class, and consumer CSS (or one of the 63 reference
+consumer's own class, and consumer CSS (or one of the 74 reference
 `themes/*.css` stylesheets) targets the class hook. The macro itself
 ships zero CSS — see `AGENTS/theme.md` for the token shape and the
 forbidden-literal list that applies here exactly as it does to the other

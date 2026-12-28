@@ -2,7 +2,7 @@
 
 Title: Temahandledning — Lily Design System
 
-Description: Ge Lily ett tema på tre sätt: länka ett av 63 färdiga teman, åsidosätt det med din CSS och lägg till temabyte under körning med hjälparen theme-picker.
+Description: Ge Lily ett tema på tre sätt: länka ett av 74 färdiga teman, åsidosätt det med din CSS och lägg till temabyte under körning med hjälparen theme-picker.
 
 # Teman
 
@@ -18,7 +18,7 @@ Gör klart [ramverkshandledningen](https://lilydesignsystem.com/sv-se/tutorials/
 
 ## Steg 1 — Länka ett färdigt tema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) katalogen innehåller 63 fristående stilmallar. Kopiera dem till appens statiska tillgångar och länka en:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) katalogen innehåller 74 fristående stilmallar. Kopiera dem till appens statiska tillgångar och länka en:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

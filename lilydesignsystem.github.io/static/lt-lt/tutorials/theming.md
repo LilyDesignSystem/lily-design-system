@@ -2,7 +2,7 @@
 
 Title: Temų vadovas — Lily Design System
 
-Description: Pritaikykite „Lily“ temą trimis būdais: susiekite vieną iš 63 paruoštų temų, pakeiskite ją savo CSS ir pridėkite temos perjungimą vykdymo metu su pagalbininku theme-picker.
+Description: Pritaikykite „Lily“ temą trimis būdais: susiekite vieną iš 74 paruoštų temų, pakeiskite ją savo CSS ir pridėkite temos perjungimą vykdymo metu su pagalbininku theme-picker.
 
 # Temos
 
@@ -18,7 +18,7 @@ Pirmiausia užbaikite [sistemos vadovą](https://lilydesignsystem.com/lt-lt/tuto
 
 ## 1 žingsnis — Susiekite paruoštą temą
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kataloge yra 63 savarankiškos stilių lentelės. Nukopijuokite jas į savo programos statinius išteklius ir susiekite vieną:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kataloge yra 74 savarankiškos stilių lentelės. Nukopijuokite jas į savo programos statinius išteklius ir susiekite vieną:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

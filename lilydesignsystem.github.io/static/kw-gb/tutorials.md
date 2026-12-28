@@ -22,7 +22,7 @@ Nowydh dhe dharnow heb pen? Y'th eus y'n le ewn — pub dyskans a displetya an p
 
 1. **Dha dharn kynsa** (~5 mynysenn) — dewisewgh dha framwyth a-woeles, kevewgh an koodh, ha dyskwedhewgh Button.
 2. **Kesstrewewgh ha stylyewgh** (~5 mynysenn) — drehevewgh furv gans lavellow ha stylyewgh orth krogow klass kebab-case (rann a bub dyskans framwyth).
-3. **Rewgh tebel dhodho** (~15 mynysenn) — chanjewgh dha CSS skrifys dre leuv gans onan a'n 63 tebel parys, ena gadewgh an devnydhyoryon dhe chanjya y'n termyn-dyrghas: [dyskans tebelyow](https://lilydesignsystem.com/kw-gb/tutorials/theming/).
+3. **Rewgh tebel dhodho** (~15 mynysenn) — chanjewgh dha CSS skrifys dre leuv gans onan a'n 74 tebel parys, ena gadewgh an devnydhyoryon dhe chanjya y'n termyn-dyrghas: [dyskans tebelyow](https://lilydesignsystem.com/kw-gb/tutorials/theming/).
 4. **Gwithewgh dewisyow** (~15 mynysenn) — keworrewgh dewis yeth ha myns an skrif gans an gweresoryon dewisyow: [dyskans gweresoryon](https://lilydesignsystem.com/kw-gb/tutorials/helpers/).
 
 ## Dewisewgh dha framwyth
@@ -109,7 +109,7 @@ Dhe-vlans? Dallethewgh gans [HTML](https://lilydesignsystem.com/kw-gb/tutorials/
 
 ### Tebelyow
 
-Kevrewgh onan a'n 63 tebel parys — NHS, GOV.UK, USWDS, golowek, tewl, ha moy — gorholewgh anodho gans dha CSS dha honan, ha keworrewgh chanj tebel y'n termyn-dyrghas gans an gweresor theme-picker.
+Kevrewgh onan a'n 74 tebel parys — NHS, GOV.UK, USWDS, golowek, tewl, ha moy — gorholewgh anodho gans dha CSS dha honan, ha keworrewgh chanj tebel y'n termyn-dyrghas gans an gweresor theme-picker.
 
 ~15 mynysenn
 

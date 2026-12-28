@@ -22,7 +22,7 @@ Ny med hovedløse komponenter? Så er du det rette sted – hver vejledning fork
 
 1. **Din første komponent** (ca. 5 minutter) – vælg dit framework nedenfor, hent koden og gengiv en Button.
 2. **Sammensæt og stil** (ca. 5 minutter) – byg en formular med etiketter og stil den med klassekrogene i kebab-case (en del af hver framework-vejledning).
-3. **Giv det et tema** (ca. 15 minutter) – byt din håndskrevne CSS ud med et af de 63 færdige temaer, og lad derefter brugere skifte under kørsel: [temavejledningen](https://lilydesignsystem.com/da-001/tutorials/theming/).
+3. **Giv det et tema** (ca. 15 minutter) – byt din håndskrevne CSS ud med et af de 74 færdige temaer, og lad derefter brugere skifte under kørsel: [temavejledningen](https://lilydesignsystem.com/da-001/tutorials/theming/).
 4. **Respektér præferencer** (ca. 15 minutter) – tilføj valg af sprog og tekststørrelse med præferencehjælperne: [hjælpervejledningen](https://lilydesignsystem.com/da-001/tutorials/helpers/).
 
 ## Vælg dit framework
@@ -109,7 +109,7 @@ Kan du ikke vælge? Start med [HTML](https://lilydesignsystem.com/da-001/tutoria
 
 ### Temaer
 
-Link et af 63 færdige temaer – NHS, GOV.UK, USWDS, lyst, mørkt og flere – tilsidesæt det med din egen CSS, og tilføj temaskift under kørsel med theme-picker-hjælperen.
+Link et af 74 færdige temaer – NHS, GOV.UK, USWDS, lyst, mørkt og flere – tilsidesæt det med din egen CSS, og tilføj temaskift under kørsel med theme-picker-hjælperen.
 
 ca. 15 minutter
 

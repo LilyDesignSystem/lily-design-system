@@ -78,7 +78,7 @@ Kancalara karşı CSS yazın:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ya da CSS'i elle yazmayı tamamen atlayın — hazır 63 temadan birini bağlayın, aynı işaretleme canlanır:
+Ya da CSS'i elle yazmayı tamamen atlayın — hazır 74 temadan birini bağlayın, aynı işaretleme canlanır:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

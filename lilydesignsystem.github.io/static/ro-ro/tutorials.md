@@ -22,7 +22,7 @@ Ești nou în componentele headless? Ești în locul potrivit — fiecare tutori
 
 1. **Prima ta componentă** (~5 minute) — alege mai jos framework-ul tău, obține codul și afișează un Button.
 2. **Compune și stilizează** (~5 minute) — construiește un formular cu etichete și stilizează-l pe baza cârligelor de clasă în kebab-case (parte din fiecare tutorial de framework).
-3. **Aplică o temă** (~15 minute) — înlocuiește CSS-ul scris de mână cu una dintre cele 63 de teme gata făcute, apoi lasă utilizatorii să schimbe la rulare: [tutorialul despre teme](https://lilydesignsystem.com/ro-ro/tutorials/theming/).
+3. **Aplică o temă** (~15 minute) — înlocuiește CSS-ul scris de mână cu una dintre cele 74 de teme gata făcute, apoi lasă utilizatorii să schimbe la rulare: [tutorialul despre teme](https://lilydesignsystem.com/ro-ro/tutorials/theming/).
 4. **Respectă preferințele** (~15 minute) — adaugă selecția limbii și a dimensiunii textului cu ajutoarele pentru preferințe: [tutorialul despre ajutoare](https://lilydesignsystem.com/ro-ro/tutorials/helpers/).
 
 ## Alege-ți framework-ul
@@ -109,7 +109,7 @@ Ești indecis? Începe cu [HTML](https://lilydesignsystem.com/ro-ro/tutorials/ht
 
 ### Teme
 
-Leagă una dintre cele 63 de teme gata făcute — NHS, GOV.UK, USWDS, luminos, întunecat și altele — suprascrie-o cu propriul CSS și adaugă schimbarea temei la rulare cu ajutorul theme-picker.
+Leagă una dintre cele 74 de teme gata făcute — NHS, GOV.UK, USWDS, luminos, întunecat și altele — suprascrie-o cu propriul CSS și adaugă schimbarea temei la rulare cu ajutorul theme-picker.
 
 ~15 minute
 

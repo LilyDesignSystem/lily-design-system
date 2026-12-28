@@ -89,6 +89,6 @@ Kisi data, papan kanban, kalender, bagan Gantt, dan filter membawa banyak label 
 ## Langkah berikutnya
 
 - [Pelatihan](https://lilydesignsystem.com/id-my/training/) — delapan modul, masing-masing dengan latihan dan uji mandiri.
-- [Identitas nasional](https://lilydesignsystem.com/components/): 164 komponen untuk 82 jenis identitas di lebih dari 50 negara, masing-masing berupa `-input` dan `-view`.
+- [Identitas nasional](https://lilydesignsystem.com/components/): 188 komponen untuk 94 jenis identitas di lebih dari 50 negara, masing-masing berupa `-input` dan `-view`.
 - [Pembantu preferensi](https://lilydesignsystem.com/id-my/tutorials/helpers/): bahasa, ukuran teks, gerak, dan zona waktu.
 - [Lokal](https://lilydesignsystem.com/id-my/locales/): bahasa yang dicakup situs dan paket label.

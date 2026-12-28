@@ -78,7 +78,7 @@ Kirjuta CSS konksude vastu:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Või jäta CSS-i käsitsi kirjutamine üldse vahele — lingi üks 63 valmis teemast ja sama märgistus süttib:
+Või jäta CSS-i käsitsi kirjutamine üldse vahele — lingi üks 74 valmis teemast ja sama märgistus süttib:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -78,7 +78,7 @@ Napisz CSS względem haczyków:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Albo w ogóle pomiń ręczne pisanie CSS — podlinkuj jeden z 63 gotowych motywów, a ten sam znacznik się rozjaśni:
+Albo w ogóle pomiń ręczne pisanie CSS — podlinkuj jeden z 74 gotowych motywów, a ten sam znacznik się rozjaśni:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Або взагалі не пишіть CSS вручну — підключіть одну з 63 готових тем, і та сама розмітка оживе:
+Або взагалі не пишіть CSS вручну — підключіть одну з 74 готових тем, і та сама розмітка оживе:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

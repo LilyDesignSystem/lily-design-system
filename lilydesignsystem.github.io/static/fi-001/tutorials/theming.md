@@ -2,7 +2,7 @@
 
 Title: Teemaopas — Lily Design System
 
-Description: Teemoita Lily kolmella tavalla: linkitä yksi 63 valmiista teemasta, ohita se omalla CSS:lläsi ja lisää teeman vaihto ajon aikana theme-picker-apuvälineellä.
+Description: Teemoita Lily kolmella tavalla: linkitä yksi 74 valmiista teemasta, ohita se omalla CSS:lläsi ja lisää teeman vaihto ajon aikana theme-picker-apuvälineellä.
 
 # Teemat
 
@@ -18,7 +18,7 @@ Suorita ensin [kehysopas](https://lilydesignsystem.com/fi-001/tutorials/) ensin 
 
 ## Vaihe 1 — Linkitä valmis teema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) hakemisto sisältää 63 itsenäistä tyylitiedostoa. Kopioi ne sovelluksesi staattisiin resursseihin ja linkitä yksi:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) hakemisto sisältää 74 itsenäistä tyylitiedostoa. Kopioi ne sovelluksesi staattisiin resursseihin ja linkitä yksi:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

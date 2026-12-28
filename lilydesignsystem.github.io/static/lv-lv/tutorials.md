@@ -22,7 +22,7 @@ Jauni bezgalvas komponentēs? Esat īstajā vietā — katra apmācība skaidro,
 
 1. **Jūsu pirmā komponente** (~5 minūtes) — izvēlieties savu ietvaru zemāk, iegūstiet kodu un attēlojiet Button.
 2. **Salieciet un stilizējiet** (~5 minūtes) — izveidojiet veidlapu ar etiķetēm un stilizējiet to pēc kebab-case klases āķiem (katras ietvara apmācības daļa).
-3. **Piešķiriet tai tēmu** (~15 minūtes) — nomainiet ar roku rakstīto CSS pret vienu no 63 gatavajām tēmām, tad ļaujiet lietotājiem pārslēgt izpildes laikā: [tēmu apmācība](https://lilydesignsystem.com/lv-lv/tutorials/theming/).
+3. **Piešķiriet tai tēmu** (~15 minūtes) — nomainiet ar roku rakstīto CSS pret vienu no 74 gatavajām tēmām, tad ļaujiet lietotājiem pārslēgt izpildes laikā: [tēmu apmācība](https://lilydesignsystem.com/lv-lv/tutorials/theming/).
 4. **Cieniet iestatījumus** (~15 minūtes) — pievienojiet valodas un teksta izmēra izvēli ar iestatījumu palīgiem: [palīgu apmācība](https://lilydesignsystem.com/lv-lv/tutorials/helpers/).
 
 ## Izvēlieties savu ietvaru
@@ -109,7 +109,7 @@ Nevarat izlemt? Sāciet ar [HTML](https://lilydesignsystem.com/lv-lv/tutorials/h
 
 ### Tēmas
 
-Saistiet vienu no 63 gatavajām tēmām — NHS, GOV.UK, USWDS, gaišu, tumšu un citas — pārrakstiet to ar savu CSS un pievienojiet tēmu pārslēgšanu izpildes laikā ar theme-picker palīgu.
+Saistiet vienu no 74 gatavajām tēmām — NHS, GOV.UK, USWDS, gaišu, tumšu un citas — pārrakstiet to ar savu CSS un pievienojiet tēmu pārslēgšanu izpildes laikā ar theme-picker palīgu.
 
 ~15 minūtes
 

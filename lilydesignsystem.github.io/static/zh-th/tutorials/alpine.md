@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## 第 4 步 — 添加样式
 
-链接 63 个现成主题之一，它们针对同样的类名：
+链接 74 个现成主题之一，它们针对同样的类名：
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

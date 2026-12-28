@@ -22,7 +22,7 @@ Wewe ni mgeni kwa vipengele visivyo na mwonekano? Uko mahali sahihi — kila som
 
 1. **Kipengele chako cha kwanza** (~dakika 5) — chagua mfumo wako wa kazi hapa chini, pata msimbo, na uonyeshe Button.
 2. **Unganisha na pamba** (~dakika 5) — jenga fomu yenye lebo na uipambe kwa kutumia vishikio vya darasa vya herufi ndogo zilizotenganishwa kwa kistari (sehemu ya kila somo la mfumo wa kazi).
-3. **Ipe mandhari** (~dakika 15) — badilisha CSS uliyoandika mwenyewe kwa mojawapo ya mandhari 63 yaliyo tayari, kisha waruhusu watumiaji kubadili wakati wa utekelezaji: [somo la mandhari](https://lilydesignsystem.com/sw-tz/tutorials/theming/)
+3. **Ipe mandhari** (~dakika 15) — badilisha CSS uliyoandika mwenyewe kwa mojawapo ya mandhari 74 yaliyo tayari, kisha waruhusu watumiaji kubadili wakati wa utekelezaji: [somo la mandhari](https://lilydesignsystem.com/sw-tz/tutorials/theming/)
 4. **Heshimu mapendeleo** (~dakika 15) — ongeza uchaguzi wa lugha na ukubwa wa maandishi kwa visaidizi vya mapendeleo: [somo la visaidizi](https://lilydesignsystem.com/sw-tz/tutorials/helpers/)
 
 ## Chagua mfumo wako wa kazi
@@ -109,7 +109,7 @@ Umeshindwa kuchagua? Anza na [HTML](https://lilydesignsystem.com/sw-tz/tutorials
 
 ### Mandhari
 
-Unganisha mojawapo ya mandhari 63 yaliyo tayari — NHS, GOV.UK, USWDS, mwanga, giza, na mengine — ibatilishe kwa CSS yako mwenyewe, na uongeze ubadilishaji wa mandhari wakati wa utekelezaji kwa kisaidizi cha theme-picker.
+Unganisha mojawapo ya mandhari 74 yaliyo tayari — NHS, GOV.UK, USWDS, mwanga, giza, na mengine — ibatilishe kwa CSS yako mwenyewe, na uongeze ubadilishaji wa mandhari wakati wa utekelezaji kwa kisaidizi cha theme-picker.
 
 ~dakika 15
 

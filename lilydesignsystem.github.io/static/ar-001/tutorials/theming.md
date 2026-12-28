@@ -2,7 +2,7 @@
 
 Title: دليل السمات — Lily Design System
 
-Description: أضف سمة إلى Lily بثلاث طرق: اربط إحدى السمات الجاهزة الـ 63، وتجاوزها بـ CSS لديك، وأضف تبديل السمة أثناء التشغيل بمساعد theme-picker.
+Description: أضف سمة إلى Lily بثلاث طرق: اربط إحدى السمات الجاهزة الـ 74، وتجاوزها بـ CSS لديك، وأضف تبديل السمة أثناء التشغيل بمساعد theme-picker.
 
 # السمات
 
@@ -18,7 +18,7 @@ Description: أضف سمة إلى Lily بثلاث طرق: اربط إحدى ال
 
 ## الخطوة 1 — اربط سمة جاهزة
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) يضم المجلد 63 ورقة أنماط مستقلة. انسخها إلى الأصول الساكنة لتطبيقك واربط واحدة:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) يضم المجلد 74 ورقة أنماط مستقلة. انسخها إلى الأصول الساكنة لتطبيقك واربط واحدة:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

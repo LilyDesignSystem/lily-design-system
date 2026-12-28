@@ -2,7 +2,7 @@
 
 Title: थीम ट्यूटोरियल — Lily Design System
 
-Description: Lily को तीन तरीक़ों से थीम दें: 63 तैयार थीम में से एक लिंक करें, अपने CSS से अधिलेखित करें, और theme-picker सहायक से चलते समय थीम बदलाव जोड़ें।
+Description: Lily को तीन तरीक़ों से थीम दें: 74 तैयार थीम में से एक लिंक करें, अपने CSS से अधिलेखित करें, और theme-picker सहायक से चलते समय थीम बदलाव जोड़ें।
 
 # थीम
 
@@ -18,7 +18,7 @@ Lily घटकों में स्थिर क्लास हुक और 
 
 ## चरण 1 — तैयार थीम लिंक करें
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) डायरेक्टरी में 63 स्वतंत्र स्टाइलशीट हैं। उन्हें अपने ऐप की स्थैतिक संपत्तियों में कॉपी करें और एक लिंक करें:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) डायरेक्टरी में 74 स्वतंत्र स्टाइलशीट हैं। उन्हें अपने ऐप की स्थैतिक संपत्तियों में कॉपी करें और एक लिंक करें:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

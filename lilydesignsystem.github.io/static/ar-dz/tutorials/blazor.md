@@ -14,7 +14,7 @@ Description: ابنِ نموذجًا سهل الوصول ومنسَّقًا بم
 
 ## قبل أن تبدأ
 
-تحتاج إلى git وSDK لـ .NET 8 أو أحدث. يصلح أي مشروع Blazor — Blazor Web App أو Server أو WebAssembly.
+تحتاج إلى git وSDK لـ .NET 11 أو أحدث. يصلح أي مشروع Blazor — Blazor Web App أو Server أو WebAssembly.
 
 ## الخطوة 1 — احصل على الشيفرة
 

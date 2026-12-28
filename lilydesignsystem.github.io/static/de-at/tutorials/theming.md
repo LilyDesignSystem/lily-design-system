@@ -2,7 +2,7 @@
 
 Title: Theming-Tutorial — Lily Design System
 
-Description: Gestalte Lily auf drei Wegen: binde eines von 63 fertigen Themes ein, überschreibe es mit deinem CSS und füge Theme-Umschaltung zur Laufzeit mit dem Helper theme-picker hinzu.
+Description: Gestalte Lily auf drei Wegen: binde eines von 74 fertigen Themes ein, überschreibe es mit deinem CSS und füge Theme-Umschaltung zur Laufzeit mit dem Helper theme-picker hinzu.
 
 # Theming
 
@@ -18,7 +18,7 @@ Schließe zuerst das [Framework-Tutorial](https://lilydesignsystem.com/de-at/tut
 
 ## Schritt 1 — Ein fertiges Theme einbinden
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Verzeichnis enthält 63 eigenständige Stylesheets. Kopiere sie in die statischen Assets deiner App und binde eines ein:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Verzeichnis enthält 74 eigenständige Stylesheets. Kopiere sie in die statischen Assets deiner App und binde eines ein:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

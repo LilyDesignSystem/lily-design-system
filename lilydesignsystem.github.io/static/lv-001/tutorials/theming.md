@@ -2,7 +2,7 @@
 
 Title: Motīvu apmācība — Lily Design System
 
-Description: Pievienojiet Lily motīvu trīs veidos: saistiet vienu no 63 gatavajiem motīviem, pārrakstiet to ar savu CSS un pievienojiet motīva pārslēgšanu izpildes laikā ar palīgu theme-picker.
+Description: Pievienojiet Lily motīvu trīs veidos: saistiet vienu no 74 gatavajiem motīviem, pārrakstiet to ar savu CSS un pievienojiet motīva pārslēgšanu izpildes laikā ar palīgu theme-picker.
 
 # Motīvi
 
@@ -18,7 +18,7 @@ Vispirms pabeidziet [ietvara apmācību](https://lilydesignsystem.com/lv-001/tut
 
 ## 1. solis — Saistiet gatavu motīvu
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorija satur 63 patstāvīgas stilu lapas. Nokopējiet tās savas lietotnes statiskajos resursos un saistiet vienu:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorija satur 74 patstāvīgas stilu lapas. Nokopējiet tās savas lietotnes statiskajos resursos un saistiet vienu:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

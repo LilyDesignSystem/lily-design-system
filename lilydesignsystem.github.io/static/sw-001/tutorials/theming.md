@@ -2,7 +2,7 @@
 
 Title: Mafunzo ya mandhari — Lily Design System
 
-Description: Weka mandhari ya Lily kwa njia tatu: unganisha mojawapo ya mandhari 63 yaliyo tayari, ibatilishe kwa CSS yako, na ongeza kubadili mandhari wakati wa utekelezaji kwa kisaidizi cha theme-picker.
+Description: Weka mandhari ya Lily kwa njia tatu: unganisha mojawapo ya mandhari 74 yaliyo tayari, ibatilishe kwa CSS yako, na ongeza kubadili mandhari wakati wa utekelezaji kwa kisaidizi cha theme-picker.
 
 # Mandhari
 
@@ -18,7 +18,7 @@ Maliza [mafunzo ya mfumo wa kazi](https://lilydesignsystem.com/sw-001/tutorials/
 
 ## Hatua ya 1 — Unganisha mandhari yaliyo tayari
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) saraka ina karatasi 63 huru za mitindo. Zinakili kwenye mali tuli za programu yako na uunganishe moja:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) saraka ina karatasi 74 huru za mitindo. Zinakili kwenye mali tuli za programu yako na uunganishe moja:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -126,7 +126,7 @@
   <ul>
     <li><a href="/training/">Training</a> — eight modules, each with an exercise and a self-check.</li>
     <li>
-      <a href="/components/">National identifiers</a>: 164 components for 82
+      <a href="/components/">National identifiers</a>: 188 components for 94
       identifier types across more than 50 countries, each an <code>-input</code>
       and a <code>-view</code>.
     </li>

@@ -78,7 +78,7 @@ Figyeld meg a mintát: minden vezérlő összeköti a saját `<label for>`elemé
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Vagy hagyd ki teljesen a CSS kézzel írását — hivatkozz a 63 kész téma egyikére, és ugyanaz a jelölés kivilágosodik:
+Vagy hagyd ki teljesen a CSS kézzel írását — hivatkozz a 74 kész téma egyikére, és ugyanaz a jelölés kivilágosodik:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

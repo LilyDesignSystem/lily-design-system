@@ -81,7 +81,7 @@ import Alert from "lily-design-system-react-headless/components/Alert";
 Exactly the same contract as every other Lily catalog: the root element's
 kebab-case class (e.g. `.button`, `.breadcrumb-nav`) is the one stable
 styling contract. No component ships a stylesheet, inline `style`, font,
-icon, or image. See `AGENTS/theme.md` for the token shape and the 63
+icon, or image. See `AGENTS/theme.md` for the token shape and the 74
 reference theme stylesheets under `themes/` if you want a working example
 of CSS targeting these classes rather than writing your own from scratch.
 

@@ -78,7 +78,7 @@ Napišite CSS proti kavljem:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ali pa ročno pisanje CSS povsem preskočite — povežite eno od 63 pripravljenih tem in isto označevanje zasveti:
+Ali pa ročno pisanje CSS povsem preskočite — povežite eno od 74 pripravljenih tem in isto označevanje zasveti:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -102,7 +102,7 @@
     <p>
         Load one stylesheet from <code>@lilydesignsystem/themes</code>. The theme picker swaps the
         <code>href</code> of one managed link, so changing theme fetches one replacement stylesheet rather
-        than loading all 63. If you own the visual design, a stylesheet containing only the hooks you
+        than loading all 74. If you own the visual design, a stylesheet containing only the hooks you
         use can be smaller still; Lily's planned CSS slicer is not shipped.
     </p>
 

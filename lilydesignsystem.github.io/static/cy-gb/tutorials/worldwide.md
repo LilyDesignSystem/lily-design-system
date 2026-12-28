@@ -89,6 +89,6 @@ Mae'r grid data, y bwrdd kanban, y calendr, y siart Gantt a'r hidlydd yn cario l
 ## Camau nesaf
 
 - [Hyfforddiant](https://lilydesignsystem.com/cy-gb/training/) — wyth modiwl, pob un gydag ymarfer a hunanwiriad.
-- [Dynodwyr cenedlaethol](https://lilydesignsystem.com/components/): 164 cydran ar gyfer 82 math o ddynodwr mewn mwy na 50 gwlad, pob un yn `-input` a `-view`.
+- [Dynodwyr cenedlaethol](https://lilydesignsystem.com/components/): 188 cydran ar gyfer 94 math o ddynodwr mewn mwy na 50 gwlad, pob un yn `-input` a `-view`.
 - [Cynorthwywyr dewisiadau](https://lilydesignsystem.com/cy-gb/tutorials/helpers/): iaith, maint testun, symud a chylchfa amser.
 - [Locales](https://lilydesignsystem.com/cy-gb/locales/): yr ieithoedd y mae'r wefan a'r pecynnau labeli yn eu cwmpasu.

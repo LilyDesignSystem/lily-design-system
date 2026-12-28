@@ -78,7 +78,7 @@ Remarquez le motif : chaque contrôle lie son propre `<label for>`, utilise le t
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ou sautez entièrement l'écriture du CSS à la main — liez l'un des 63 thèmes prêts à l'emploi et le même balisage s'illumine :
+Ou sautez entièrement l'écriture du CSS à la main — liez l'un des 74 thèmes prêts à l'emploi et le même balisage s'illumine :
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

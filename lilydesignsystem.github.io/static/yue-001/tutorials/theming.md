@@ -2,7 +2,7 @@
 
 Title: 主題教學 — Lily Design System
 
-Description: 用三種方法為 Lily 加主題:連結 63 個現成主題之一、用你嘅 CSS 覆蓋佢,並用 theme-picker 輔助工具加入執行時主題切換。
+Description: 用三種方法為 Lily 加主題:連結 74 個現成主題之一、用你嘅 CSS 覆蓋佢,並用 theme-picker 輔助工具加入執行時主題切換。
 
 # 主題
 
@@ -18,7 +18,7 @@ Lily 元件帶有穩定嘅類別掛鉤同零 CSS — 所以主題只係一份樣
 
 ## 步驟 1 — 連結現成主題
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目錄附帶 63 份獨立樣式表。將佢哋複製入你應用程式嘅靜態資產,並連結其中一個:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) 目錄附帶 74 份獨立樣式表。將佢哋複製入你應用程式嘅靜態資產,並連結其中一個:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

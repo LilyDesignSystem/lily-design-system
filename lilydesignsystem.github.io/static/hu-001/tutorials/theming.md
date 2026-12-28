@@ -2,7 +2,7 @@
 
 Title: Témázási oktatóanyag — Lily Design System
 
-Description: Témázd a Lilyt három módon: hivatkozz a 63 kész téma egyikére, írd felül a saját CSS-eddel, és adj hozzá futásidejű témaváltást a theme-picker segéddel.
+Description: Témázd a Lilyt három módon: hivatkozz a 74 kész téma egyikére, írd felül a saját CSS-eddel, és adj hozzá futásidejű témaváltást a theme-picker segéddel.
 
 # Témák
 
@@ -18,7 +18,7 @@ Előbb fejezd be a [keretrendszer-oktatóanyagot](https://lilydesignsystem.com/h
 
 ## 1. lépés — Hivatkozz egy kész témára
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) könyvtár 63 önálló stíluslapot tartalmaz. Másold őket az alkalmazásod statikus erőforrásai közé, és hivatkozz egyre:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) könyvtár 74 önálló stíluslapot tartalmaz. Másold őket az alkalmazásod statikus erőforrásai közé, és hivatkozz egyre:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

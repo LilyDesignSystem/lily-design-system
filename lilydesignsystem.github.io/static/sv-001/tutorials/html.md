@@ -78,7 +78,7 @@ Skriv CSS mot krokarna:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Eller hoppa över att skriva CSS för hand helt — länka ett av de 63 färdiga temana så lyser samma markup upp:
+Eller hoppa över att skriva CSS för hand helt — länka ett av de 74 färdiga temana så lyser samma markup upp:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

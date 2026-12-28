@@ -22,7 +22,7 @@ Nei bei Headless-Komponenten? Dir sidd um richtege Plaz — all Tutorial erkläe
 
 1. **Är éischt Komponent** (~5 Minutten) — wielt ënnen Äre Framework, hëlt de Code a rendert e Button.
 2. **Kompoyéieren a stylen** (~5 Minutten) — baut e Formulaire mat Etiketten a stylt en no de Klassenhaken a Kebab-Case (Deel vun all Framework-Tutorial).
-3. **Gitt him en Thema** (~15 Minutten) — ersetzt Äre handgeschriwwene CSS duerch ee vun de 63 fäerdegen Themen, dann loosst Benotzer während der Lafzäit wiesselen: [Themen-Tutorial](https://lilydesignsystem.com/lb-lu/tutorials/theming/).
+3. **Gitt him en Thema** (~15 Minutten) — ersetzt Äre handgeschriwwene CSS duerch ee vun de 74 fäerdegen Themen, dann loosst Benotzer während der Lafzäit wiesselen: [Themen-Tutorial](https://lilydesignsystem.com/lb-lu/tutorials/theming/).
 4. **Respektéiert Astellungen** (~15 Minutten) — füügt mat den Astellungshelfer d’Wiel vu Sprooch an Textgréisst derbäi: [Helfer-Tutorial](https://lilydesignsystem.com/lb-lu/tutorials/helpers/).
 
 ## Wielt Äre Framework
@@ -109,7 +109,7 @@ Zerräissen tëscht hinnen? Fänkt mat [HTML](https://lilydesignsystem.com/lb-lu
 
 ### Themen
 
-Verlénkt ee vun de 63 fäerdegen Themen — NHS, GOV.UK, USWDS, hell, donkel a méi — iwwerschreift en mat Ärem eegene CSS a füügt Themewiessel während der Lafzäit mam theme-picker-Helfer derbäi.
+Verlénkt ee vun de 74 fäerdegen Themen — NHS, GOV.UK, USWDS, hell, donkel a méi — iwwerschreift en mat Ärem eegene CSS a füügt Themewiessel während der Lafzäit mam theme-picker-Helfer derbäi.
 
 ~15 Minutten
 

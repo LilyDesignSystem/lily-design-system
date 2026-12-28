@@ -78,7 +78,7 @@ Tulis CSS nglawan pancingan:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Utawa lompati nulis CSS kanthi tangan babar pisan — sambungna siji saka 63 tema sing wis siap lan markup sing padha urub:
+Utawa lompati nulis CSS kanthi tangan babar pisan — sambungna siji saka 74 tema sing wis siap lan markup sing padha urub:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

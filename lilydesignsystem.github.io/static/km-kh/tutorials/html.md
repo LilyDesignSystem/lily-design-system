@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-ឬរំលងការសរសេរ CSS ដោយដៃទាំងស្រុង — ភ្ជាប់ស្បែករួចជាស្រេចមួយក្នុងចំណោម ៥៧ ហើយម៉ាកអាប់ដដែលនឹងភ្លឺឡើង៖
+ឬរំលងការសរសេរ CSS ដោយដៃទាំងស្រុង — ភ្ជាប់ស្បែករួចជាស្រេចមួយក្នុងចំណោម ៧៤ ហើយម៉ាកអាប់ដដែលនឹងភ្លឺឡើង៖
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />
@@ -88,7 +88,7 @@ cd lily-design-system/lily-design-system-html-headless
 
 - តេស្តរបស់ឃ្លាំងដំណើរការក្នុងកម្មវិធីរុករកពិតប្រាកដ៖ `pnpm install && pnpm test` (WebDriverIO)។
 - Storybook សម្រាប់សមាសភាគនីមួយៗ៖ `pnpm run storybook`.
-- [កម្មវិធីគំរូ HTML+CSS+JS](https://lilydesignsystem.com/km-kh/examples/) បង្ហាញសមាសភាគទាំង ៥៧១ ដែលមានរចនាប័ទ្ម អាចស្វែងរកបាន និងបង្ហាញ។
+- [កម្មវិធីគំរូ HTML+CSS+JS](https://lilydesignsystem.com/km-kh/examples/) បង្ហាញសមាសភាគទាំង ៦៧៤ ដែលមានរចនាប័ទ្ម អាចស្វែងរកបាន និងបង្ហាញ។
 
 ## ជំហានបន្ទាប់
 

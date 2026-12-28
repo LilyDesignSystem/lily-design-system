@@ -78,7 +78,7 @@ Scrivi CSS sugli hook:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Oppure salta del tutto la scrittura a mano del CSS — collega uno dei 63 temi pronti e lo stesso markup si accende:
+Oppure salta del tutto la scrittura a mano del CSS — collega uno dei 74 temi pronti e lo stesso markup si accende:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

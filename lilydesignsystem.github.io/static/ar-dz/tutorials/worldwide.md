@@ -89,6 +89,6 @@ Description: الأسماء والعناوين والتواريخ والمال �
 ## الخطوات التالية
 
 - [التدريب](https://lilydesignsystem.com/ar-dz/training/) — ثماني وحدات، لكل منها تمرين واختبار ذاتي.
-- [المعرّفات الوطنية](https://lilydesignsystem.com/components/): 164 مكوّنًا لـ82 نوعًا من المعرّفات في أكثر من 50 بلدًا، لكل منها `-input` و `-view`.
+- [المعرّفات الوطنية](https://lilydesignsystem.com/components/): 188 مكوّنًا لـ94 نوعًا من المعرّفات في أكثر من 50 بلدًا، لكل منها `-input` و `-view`.
 - [أدوات التفضيلات](https://lilydesignsystem.com/ar-dz/tutorials/helpers/): اللغة وحجم النص والحركة والمنطقة الزمنية.
 - [اللغات المحلية](https://lilydesignsystem.com/ar-dz/locales/): اللغات التي يغطيها الموقع وحزم التسميات.

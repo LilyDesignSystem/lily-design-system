@@ -22,7 +22,7 @@ Għandek bżonn sorprendentement ftit:
 
 1. **L-ewwel komponent tiegħek** (~5 minuti) — agħżel il-framework tiegħek hawn taħt, ikseb il-kodiċi u renderja Button.
 2. **Ikkomponi u stilizza** (~5 minuti) — ibni formola bi tikketti u stilizzaha skont il-ganċijiet tal-klassi f’kebab-case (parti minn kull tutorja tal-framework).
-3. **Agħtih tema** (~15-il minuta) — ibdel is-CSS miktub b’idejk b’waħda mit-63 tema lesta, imbagħad ħalli l-utenti jibdlu waqt it-tħaddim: [tutorja tat-temi](https://lilydesignsystem.com/mt-001/tutorials/theming/).
+3. **Agħtih tema** (~15-il minuta) — ibdel is-CSS miktub b’idejk b’waħda mit-74 tema lesta, imbagħad ħalli l-utenti jibdlu waqt it-tħaddim: [tutorja tat-temi](https://lilydesignsystem.com/mt-001/tutorials/theming/).
 4. **Irrispetta l-preferenzi** (~15-il minuta) — żid l-għażla tal-lingwa u tad-daqs tat-test bl-għajnuniet tal-preferenzi: [tutorja tal-għajnuniet](https://lilydesignsystem.com/mt-001/tutorials/helpers/).
 
 ## Agħżel il-framework tiegħek
@@ -109,7 +109,7 @@ Imdejjaq bejniethom? Ibda b’ [HTML](https://lilydesignsystem.com/mt-001/tutori
 
 ### Temi
 
-Qabbad waħda mit-63 tema lesta — NHS, GOV.UK, USWDS, ċara, skura u aktar — issostitwiha bis-CSS tiegħek stess, u żid it-tibdil tat-tema waqt it-tħaddim bl-għajnuna theme-picker.
+Qabbad waħda mit-74 tema lesta — NHS, GOV.UK, USWDS, ċara, skura u aktar — issostitwiha bis-CSS tiegħek stess, u żid it-tibdil tat-tema waqt it-tħaddim bl-għajnuna theme-picker.
 
 ~15-il minuta
 

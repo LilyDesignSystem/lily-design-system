@@ -2,7 +2,7 @@
 
 Title: Tutorial tema — Lily Design System
 
-Description: Temakan Lily dalam tiga cara: pautkan salah satu daripada 63 tema siap pakai, atasinya dengan CSS anda, dan tambah penukaran tema runtime dengan pembantu theme-picker.
+Description: Temakan Lily dalam tiga cara: pautkan salah satu daripada 74 tema siap pakai, atasinya dengan CSS anda, dan tambah penukaran tema runtime dengan pembantu theme-picker.
 
 # Tema
 
@@ -18,7 +18,7 @@ Selesaikan [tutorial rangka kerja](https://lilydesignsystem.com/ms-001/tutorials
 
 ## Langkah 1 — Pautkan tema siap pakai
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktori mengandungi 63 helaian gaya kendiri. Salin ke aset statik aplikasi anda dan pautkan satu:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktori mengandungi 74 helaian gaya kendiri. Salin ke aset statik aplikasi anda dan pautkan satu:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

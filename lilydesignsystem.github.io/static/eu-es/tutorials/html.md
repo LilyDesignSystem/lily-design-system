@@ -78,7 +78,7 @@ Idatzi CSSa gakoen kontra:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Edo saltatu CSSa eskuz idaztea osorik — lotu prest dauden 63 gaietako bat eta markaketa bera argitzen da:
+Edo saltatu CSSa eskuz idaztea osorik — lotu prest dauden 74 gaietako bat eta markaketa bera argitzen da:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

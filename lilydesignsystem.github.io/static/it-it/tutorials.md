@@ -22,7 +22,7 @@ Sei nuovo ai componenti headless? Sei nel posto giusto – ogni tutorial spiega 
 
 1. **Il tuo primo componente** (~5 minuti) – scegli il tuo framework qui sotto, ottieni il codice e visualizza un Button.
 2. **Componi e applica gli stili** (~5 minuti) – costruisci un modulo con etichette e applica gli stili tramite gli hook di classe in kebab-case (parte di ogni tutorial di framework).
-3. **Applica un tema** (~15 minuti) – sostituisci il tuo CSS scritto a mano con uno dei 63 temi pronti, poi lascia che gli utenti cambino a runtime: [tutorial sui temi](https://lilydesignsystem.com/it-it/tutorials/theming/).
+3. **Applica un tema** (~15 minuti) – sostituisci il tuo CSS scritto a mano con uno dei 74 temi pronti, poi lascia che gli utenti cambino a runtime: [tutorial sui temi](https://lilydesignsystem.com/it-it/tutorials/theming/).
 4. **Rispetta le preferenze** (~15 minuti) – aggiungi la scelta di lingua e dimensione del testo con gli helper per le preferenze: [tutorial sugli helper](https://lilydesignsystem.com/it-it/tutorials/helpers/).
 
 ## Scegli il tuo framework
@@ -109,7 +109,7 @@ Indeciso? Inizia con [HTML](https://lilydesignsystem.com/it-it/tutorials/html/) 
 
 ### Temi
 
-Collega uno dei 63 temi pronti – NHS, GOV.UK, USWDS, chiaro, scuro e altri – sovrascrivilo con il tuo CSS e aggiungi il cambio di tema a runtime con l'helper theme-picker.
+Collega uno dei 74 temi pronti – NHS, GOV.UK, USWDS, chiaro, scuro e altri – sovrascrivilo con il tuo CSS e aggiungi il cambio di tema a runtime con l'helper theme-picker.
 
 ~15 minuti
 

@@ -22,7 +22,7 @@ Nauji bevaigiuose komponentuose? Esate tinkamoje vietoje — kiekvienas mokymas 
 
 1. **Jūsų pirmasis komponentas** (~5 minučių) — pasirinkite savo karkasą žemiau, gaukite kodą ir atvaizduokite Button.
 2. **Sudėkite ir stilizuokite** (~5 minučių) — sukurkite formą su etiketėmis ir stilizuokite ją pagal kebab-case klasės kabliukus (kiekvieno karkaso mokymo dalis).
-3. **Suteikite jam temą** (~15 minučių) — pakeiskite ranka rašytą CSS viena iš 63 paruoštų temų, tada leiskite vartotojams perjungti vykdymo metu: [temų mokymas](https://lilydesignsystem.com/lt-lt/tutorials/theming/).
+3. **Suteikite jam temą** (~15 minučių) — pakeiskite ranka rašytą CSS viena iš 74 paruoštų temų, tada leiskite vartotojams perjungti vykdymo metu: [temų mokymas](https://lilydesignsystem.com/lt-lt/tutorials/theming/).
 4. **Gerbkite nuostatas** (~15 minučių) — pridėkite kalbos ir teksto dydžio pasirinkimą su nuostatų pagalbininkais: [pagalbininkų mokymas](https://lilydesignsystem.com/lt-lt/tutorials/helpers/).
 
 ## Pasirinkite savo karkasą
@@ -109,7 +109,7 @@ Nesate tikri? Pradėkite nuo [HTML](https://lilydesignsystem.com/lt-lt/tutorials
 
 ### Temos
 
-Susiekite vieną iš 63 paruoštų temų — NHS, GOV.UK, USWDS, šviesią, tamsią ir daugiau — pakeiskite ją savo CSS ir pridėkite temų perjungimą vykdymo metu su theme-picker pagalbininku.
+Susiekite vieną iš 74 paruoštų temų — NHS, GOV.UK, USWDS, šviesią, tamsią ir daugiau — pakeiskite ją savo CSS ir pridėkite temų perjungimą vykdymo metu su theme-picker pagalbininku.
 
 ~15 minučių
 

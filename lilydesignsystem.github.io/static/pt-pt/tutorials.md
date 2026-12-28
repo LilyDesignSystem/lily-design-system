@@ -14,7 +14,7 @@ Você precisa de surpreendentemente pouco:
 
 - **Para o tutorial de HTML** — apenas um navegador e um editor de texto. Esse é todo o kit de ferramentas.
 - **Para Svelte, React, Vue, Angular ou Nunjucks** — [git](https://git-scm.com/), Node 26 e pnpm 10 ou posterior.
-- **Para Blazor** — git e o [SDK do .NET](https://dotnet.microsoft.com/) 8 ou posterior.
+- **Para Blazor** — git e o [SDK do .NET](https://dotnet.microsoft.com/) 11 ou posterior.
 
 Novo nos componentes headless? Você está no lugar certo — cada tutorial explica o que está acontecendo ao longo do caminho, e cada passo mostra o código exato para copiar.
 
@@ -22,7 +22,7 @@ Novo nos componentes headless? Você está no lugar certo — cada tutorial expl
 
 1. **Seu primeiro componente** (~5 minutos) — escolha seu framework abaixo, obtenha o código e renderize um botão.
 2. **Componha e estilize** (~5 minutos) — construa um formulário com rótulos e estilize-o com as classes de gancho em kebab-case (parte de cada tutorial de framework).
-3. **Aplique um tema** (~15 minutos) — troque o CSS escrito à mão por um dos 63 temas prontos e depois deixe os usuários alternarem em tempo de execução: [tutorial de temas](https://lilydesignsystem.com/pt-pt/tutorials/theming/).
+3. **Aplique um tema** (~15 minutos) — troque o CSS escrito à mão por um dos 74 temas prontos e depois deixe os usuários alternarem em tempo de execução: [tutorial de temas](https://lilydesignsystem.com/pt-pt/tutorials/theming/).
 4. **Respeite as preferências** (~15 minutos) — adicione a seleção de idioma e de tamanho do texto com os assistentes de preferências: [tutorial de assistentes](https://lilydesignsystem.com/pt-pt/tutorials/helpers/).
 
 ## Escolha seu framework
@@ -109,7 +109,7 @@ Em dúvida entre eles? Comece pelo [HTML](https://lilydesignsystem.com/pt-pt/tut
 
 ### Temas
 
-Vincule um dos 63 temas prontos — NHS, GOV.UK, USWDS, claro, escuro e mais —, sobrescreva-o com seu próprio CSS e adicione a troca de tema em tempo de execução com o assistente theme-picker.
+Vincule um dos 74 temas prontos — NHS, GOV.UK, USWDS, claro, escuro e mais —, sobrescreva-o com seu próprio CSS e adicione a troca de tema em tempo de execução com o assistente theme-picker.
 
 ~15 minutos
 

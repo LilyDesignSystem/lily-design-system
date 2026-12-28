@@ -63,7 +63,7 @@ Lily's value is not its markup; it is the contracts around the markup. Most of t
 | RTL inherited from `dir`                                                   | `layoutDirection` from the locale; leading/trailing, never left/right; mirrored symbols where meaning is directional.                                                                                                                                                               |
 | Identifier inputs: `autocomplete="off"`, `spellcheck="false"`              | `.textContentType(nil)` or the right content type, `.autocorrectionDisabled()`, `.textInputAutocapitalization(.never)`, a fitting `keyboardType`, and no privacy-unsafe defaults.                                                                                                   |
 
-What does **not** carry over: the suffix-to-element table (there are no elements), the CSS template, the 63 themes as
+What does **not** carry over: the suffix-to-element table (there are no elements), the CSS template, the 74 themes as
 stylesheets, landmark and skip-link components, page layout shells (`grail-layout`, `container-with-*`), and HTML table
 families on iPhone (SwiftUI `Table` collapses to one column in compact width).
 

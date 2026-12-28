@@ -2,7 +2,7 @@
 
 Title: Theming tutorial — Lily Design System
 
-Description: Theme Lily in three weys: link ane o 63 ready-made themes, owerride it wi yer CSS, an add runtime theme switchin wi the theme-picker helper.
+Description: Theme Lily in three weys: link ane o 74 ready-made themes, owerride it wi yer CSS, an add runtime theme switchin wi the theme-picker helper.
 
 # Theming
 
@@ -18,7 +18,7 @@ Feenish the [framework tutorial](https://lilydesignsystem.com/sco-gb/tutorials/)
 
 ## Step 1 — Link a ready-made theme
 
-The [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory ships 63 standalane stylesheets. Copy them intae yer app's static assets an link ane:
+The [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory ships 74 standalane stylesheets. Copy them intae yer app's static assets an link ane:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

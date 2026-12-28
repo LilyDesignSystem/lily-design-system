@@ -2,7 +2,7 @@
 
 Title: Tutorial despre teme — Lily Design System
 
-Description: Aplică o temă pe Lily în trei moduri: leagă una dintre cele 63 de teme gata făcute, suprascrie-o cu CSS-ul tău și adaugă comutarea temei în timpul rulării cu ajutorul theme-picker.
+Description: Aplică o temă pe Lily în trei moduri: leagă una dintre cele 74 de teme gata făcute, suprascrie-o cu CSS-ul tău și adaugă comutarea temei în timpul rulării cu ajutorul theme-picker.
 
 # Teme
 
@@ -18,7 +18,7 @@ Termină mai întâi [tutorialul frameworkului](https://lilydesignsystem.com/ro-
 
 ## Pasul 1 — Leagă o temă gata făcută
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directorul conține 63 de foi de stil independente. Copiază-le în resursele statice ale aplicației și leagă una:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directorul conține 74 de foi de stil independente. Copiază-le în resursele statice ale aplicației și leagă una:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -4,7 +4,7 @@
 
 Eight proposals, plus items not adopted, from a review on 2026-11-01 of how design systems and brand guidelines treat
 **visual identity**: the system of logo, colour, type, imagery, icons and layout that makes a product recognisably itself.
-Lily is headless and ships no identity of its own, but its 63 `themes/` are each a visual identity expressed as tokens, and
+Lily is headless and ships no identity of its own, but its 74 `themes/` are each a visual identity expressed as tokens, and
 its adopters carry an identity of their own. What Lily lacks is **a written identity policy** (what a theme may copy, what it
 must not), **a documented way to apply an adopter's brand on top of a base theme**, and **a split between brand colour and
 accessible content colour**. Nothing here is built yet: each item is an open acceptance criterion with a task in

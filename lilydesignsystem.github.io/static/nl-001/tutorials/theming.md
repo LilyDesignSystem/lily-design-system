@@ -2,7 +2,7 @@
 
 Title: Thema-handleiding — Lily Design System
 
-Description: Geef Lily op drie manieren een thema: koppel een van de 63 kant-en-klare thema's, overschrijf het met je CSS en voeg thema wisselen tijdens het draaien toe met de helper theme-picker.
+Description: Geef Lily op drie manieren een thema: koppel een van de 74 kant-en-klare thema's, overschrijf het met je CSS en voeg thema wisselen tijdens het draaien toe met de helper theme-picker.
 
 # Thema's
 
@@ -18,7 +18,7 @@ Rond eerst de [framework-handleiding](https://lilydesignsystem.com/nl-001/tutori
 
 ## Stap 1 — Koppel een kant-en-klaar thema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) map bevat 63 losse stylesheets. Kopieer ze naar de statische assets van je app en koppel er één:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) map bevat 74 losse stylesheets. Kopieer ze naar de statische assets van je app en koppel er één:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

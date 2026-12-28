@@ -78,7 +78,7 @@ CSS را بر قلاب‌ها بنویسید:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-یا نوشتن CSS با دست را یکسره کنار بگذارید — یکی از ۵۷ تم آماده را پیوند دهید و همان نشانه‌گذاری روشن می‌شود:
+یا نوشتن CSS با دست را یکسره کنار بگذارید — یکی از ۷۴ تم آماده را پیوند دهید و همان نشانه‌گذاری روشن می‌شود:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />
@@ -88,7 +88,7 @@ CSS را بر قلاب‌ها بنویسید:
 
 - آزمون‌های مخزن در مرورگرهای واقعی اجرا می‌شوند: `pnpm install && pnpm test` (WebDriverIO).
 - Storybook برای هر مؤلفه: `pnpm run storybook`.
-- [برنامه نمونه HTML+CSS+JS](https://lilydesignsystem.com/fa-001/examples/) هر ۵۷۱ مؤلفه را استایل‌دار، جست‌وجوپذیر و نمایش‌داده نشان می‌دهد.
+- [برنامه نمونه HTML+CSS+JS](https://lilydesignsystem.com/fa-001/examples/) هر ۶۷۴ مؤلفه را استایل‌دار، جست‌وجوپذیر و نمایش‌داده نشان می‌دهد.
 
 ## گام‌های بعدی
 

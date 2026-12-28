@@ -89,6 +89,6 @@ Lily 面向所有国家，而非某一个。它不附带英文，也不预设任
 ## 下一步
 
 - [培训](https://lilydesignsystem.com/zh-cn/training/) — 八个单元，每个都有练习和自测。
-- [国家身份标识](https://lilydesignsystem.com/components/)：164 个组件，覆盖 50 多个国家的 82 种标识类型，每种都有 `-input` 和 `-view`。
+- [国家身份标识](https://lilydesignsystem.com/components/)：188 个组件，覆盖 50 多个国家的 94 种标识类型，每种都有 `-input` 和 `-view`。
 - [偏好辅助组件](https://lilydesignsystem.com/zh-cn/tutorials/helpers/)：语言、文字大小、动效和时区。
 - [语言区域](https://lilydesignsystem.com/zh-cn/locales/)：网站和标签包覆盖的语言。

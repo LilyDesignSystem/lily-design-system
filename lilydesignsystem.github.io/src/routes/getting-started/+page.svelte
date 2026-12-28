@@ -340,7 +340,7 @@ Alpine.start();`}</code
             hooks, and add the preference pickers.
         </li>
         <li>
-            <a href="/tutorials/theming">Theming</a>: the 63 themes, switching them at runtime, and
+            <a href="/tutorials/theming">Theming</a>: the 74 themes, switching them at runtime, and
             writing your own.
         </li>
         <li>
@@ -354,7 +354,7 @@ Alpine.start();`}</code
             >: what each of the ten libraries covers, side by side.
         </li>
         <li>
-            <a href="/components">Components</a>: all 661, each with a live demo, its markup and its
+            <a href="/components">Components</a>: all 674, each with a live demo, its markup and its
             keyboard contract.
         </li>
         <li>

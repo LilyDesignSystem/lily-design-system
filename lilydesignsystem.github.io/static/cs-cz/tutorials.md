@@ -22,7 +22,7 @@ Jste v bezhlavých komponentách noví? Jste na správném místě — každý n
 
 1. **Vaše první komponenta** (~5 minut) — vyberte níže svůj framework, získejte kód a vykreslete Button.
 2. **Skládání a stylování** (~5 minut) — postavte formulář se štítky a nastylujte ho pomocí háčků tříd v kebab-case (součást každého návodu k frameworku).
-3. **Dejte mu motiv** (~15 minut) — vyměňte ručně psané CSS za jeden z 63 hotových motivů a pak nechte uživatele přepínat za běhu: [návod k motivům](https://lilydesignsystem.com/cs-cz/tutorials/theming/).
+3. **Dejte mu motiv** (~15 minut) — vyměňte ručně psané CSS za jeden z 74 hotových motivů a pak nechte uživatele přepínat za běhu: [návod k motivům](https://lilydesignsystem.com/cs-cz/tutorials/theming/).
 4. **Respektujte předvolby** (~15 minut) — přidejte výběr jazyka a velikosti textu pomocí pomocníků pro předvolby: [návod k pomocníkům](https://lilydesignsystem.com/cs-cz/tutorials/helpers/).
 
 ## Vyberte svůj framework
@@ -109,7 +109,7 @@ Nemůžete se rozhodnout? Začněte s [HTML](https://lilydesignsystem.com/cs-cz/
 
 ### Motivy
 
-Odkažte jeden z 63 hotových motivů — NHS, GOV.UK, USWDS, světlý, tmavý a další — přepište jej vlastním CSS a přidejte přepínání motivů za běhu pomocníkem theme-picker.
+Odkažte jeden z 74 hotových motivů — NHS, GOV.UK, USWDS, světlý, tmavý a další — přepište jej vlastním CSS a přidejte přepínání motivů za běhu pomocníkem theme-picker.
 
 ~15 minut
 

@@ -2,7 +2,7 @@
 
 Title: Hướng dẫn chủ đề — Lily Design System
 
-Description: Tạo chủ đề cho Lily theo ba cách: liên kết một trong 63 chủ đề dựng sẵn, ghi đè bằng CSS của bạn và thêm chuyển đổi chủ đề khi chạy bằng trợ giúp theme-picker.
+Description: Tạo chủ đề cho Lily theo ba cách: liên kết một trong 74 chủ đề dựng sẵn, ghi đè bằng CSS của bạn và thêm chuyển đổi chủ đề khi chạy bằng trợ giúp theme-picker.
 
 # Chủ đề
 
@@ -18,7 +18,7 @@ Hãy hoàn thành [hướng dẫn framework](https://lilydesignsystem.com/vi-vn/
 
 ## Bước 1 — Liên kết một chủ đề dựng sẵn
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) thư mục chứa 63 bảng kiểu độc lập. Sao chép chúng vào tài nguyên tĩnh của ứng dụng và liên kết một cái:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) thư mục chứa 74 bảng kiểu độc lập. Sao chép chúng vào tài nguyên tĩnh của ứng dụng và liên kết một cái:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

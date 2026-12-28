@@ -2,7 +2,7 @@
 
 Title: थीम ट्यूटोरियल — Lily Design System
 
-Description: Lily के तीन तरीका से थीम दीं: 63 तैयार थीम में से एगो लिंक करीं, आपन CSS से सारीं, आ theme-picker सहायक से चलत समय थीम बदलाव जोड़ीं।
+Description: Lily के तीन तरीका से थीम दीं: 74 तैयार थीम में से एगो लिंक करीं, आपन CSS से सारीं, आ theme-picker सहायक से चलत समय थीम बदलाव जोड़ीं।
 
 # थीम
 
@@ -18,7 +18,7 @@ Lily घटक में स्थिर क्लास हुक आ शून
 
 ## कदम 1 — तैयार थीम लिंक करीं
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) निर्देशिका में 63 स्वतंत्र स्टाइलशीट बाड़ी। उनकरा के आपन ऐप के स्थिर संपत्ति में कॉपी करीं आ एगो लिंक करीं:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) निर्देशिका में 74 स्वतंत्र स्टाइलशीट बाड़ी। उनकरा के आपन ऐप के स्थिर संपत्ति में कॉपी करीं आ एगो लिंक करीं:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

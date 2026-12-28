@@ -44,7 +44,7 @@
         label="Install Solid packages"
     />
     <p>
-        One package holds the 473 core components, each a named export. The national identifiers
+        One package holds the 486 core components, each a named export. The national identifiers
         (health, tax and identity numbers) are an add-on, <code
             >@lilydesignsystem/solid-headless-identifiers</code
         >.

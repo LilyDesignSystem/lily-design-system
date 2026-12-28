@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-లేదా చేతితో CSS రాయడాన్ని పూర్తిగా వదిలేయండి — 63 సిద్ధమైన థీమ్‌లలో ఒకదాన్ని లింక్ చేయండి, అదే మార్కప్ వెలుగుతుంది:
+లేదా చేతితో CSS రాయడాన్ని పూర్తిగా వదిలేయండి — 74 సిద్ధమైన థీమ్‌లలో ఒకదాన్ని లింక్ చేయండి, అదే మార్కప్ వెలుగుతుంది:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

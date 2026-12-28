@@ -2,7 +2,7 @@
 
 Title: థీమ్‌ల ట్యుటోరియల్ — Lily Design System
 
-Description: Lily కి మూడు విధాలుగా థీమ్ ఇవ్వండి: 63 సిద్ధమైన థీమ్‌లలో ఒకదాన్ని లింక్ చేయండి, మీ CSS తో ఓవర్‌రైడ్ చేయండి, మరియు theme-picker సహాయకంతో రన్‌టైమ్ థీమ్ మార్పు జోడించండి.
+Description: Lily కి మూడు విధాలుగా థీమ్ ఇవ్వండి: 74 సిద్ధమైన థీమ్‌లలో ఒకదాన్ని లింక్ చేయండి, మీ CSS తో ఓవర్‌రైడ్ చేయండి, మరియు theme-picker సహాయకంతో రన్‌టైమ్ థీమ్ మార్పు జోడించండి.
 
 # థీమ్‌లు
 
@@ -18,7 +18,7 @@ Lily కాంపోనెంట్లకు స్థిరమైన క్ల�
 
 ## దశ 1 — సిద్ధమైన థీమ్‌ను లింక్ చేయండి
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) డైరెక్టరీలో 63 స్వతంత్ర స్టైల్‌షీట్‌లు ఉన్నాయి. వాటిని మీ యాప్ స్థిర ఆస్తుల్లోకి కాపీ చేసి ఒకదాన్ని లింక్ చేయండి:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) డైరెక్టరీలో 74 స్వతంత్ర స్టైల్‌షీట్‌లు ఉన్నాయి. వాటిని మీ యాప్ స్థిర ఆస్తుల్లోకి కాపీ చేసి ఒకదాన్ని లింక్ చేయండి:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

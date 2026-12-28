@@ -2,7 +2,7 @@
 
 Title: Gaien tutoriala — Lily Design System
 
-Description: Eman gaia Lilyri hiru modutan: lotu prest dauden 63 gaietako bat, gainidatzi zure CSSarekin, eta gehitu exekuzio-garaiko gai-aldaketa theme-picker laguntzailearekin.
+Description: Eman gaia Lilyri hiru modutan: lotu prest dauden 74 gaietako bat, gainidatzi zure CSSarekin, eta gehitu exekuzio-garaiko gai-aldaketa theme-picker laguntzailearekin.
 
 # Gaiak
 
@@ -18,7 +18,7 @@ Osatu [framework tutoriala](https://lilydesignsystem.com/eu-001/tutorials/) lehe
 
 ## 1. pausoa — Lotu prest dagoen gai bat
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorioak 63 estilo-orri independente ditu. Kopiatu zure aplikazioaren baliabide estatikoetara eta lotu bat:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorioak 74 estilo-orri independente ditu. Kopiatu zure aplikazioaren baliabide estatikoetara eta lotu bat:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

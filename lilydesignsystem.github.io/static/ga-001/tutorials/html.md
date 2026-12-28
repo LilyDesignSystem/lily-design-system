@@ -78,7 +78,7 @@ Scríobh CSS i gcoinne na gcrúcaí:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Nó scipeáil scríobh CSS de láimh go hiomlán — nasc ceann de na 63 téama réamhdhéanta agus lasann an marcáil chéanna:
+Nó scipeáil scríobh CSS de láimh go hiomlán — nasc ceann de na 74 téama réamhdhéanta agus lasann an marcáil chéanna:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

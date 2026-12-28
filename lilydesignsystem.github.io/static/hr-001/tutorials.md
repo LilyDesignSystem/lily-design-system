@@ -22,7 +22,7 @@ Novi ste u bezglavim komponentama? Na pravom ste mjestu — svaki vodič objašn
 
 1. **Vaša prva komponenta** (~5 minuta) — odaberite dolje svoj framework, dohvatite kod i prikažite Button.
 2. **Složite i stilizirajte** (~5 minuta) — izgradite obrazac s oznakama i stilizirajte ga prema kukama klasa u kebab-caseu (dio svakog vodiča za framework).
-3. **Dajte mu temu** (~15 minuta) — zamijenite ručno pisani CSS jednom od 63 gotovih tema, a zatim korisnicima dopustite prebacivanje tijekom izvođenja: [vodič o temama](https://lilydesignsystem.com/hr-001/tutorials/theming/).
+3. **Dajte mu temu** (~15 minuta) — zamijenite ručno pisani CSS jednom od 74 gotovih tema, a zatim korisnicima dopustite prebacivanje tijekom izvođenja: [vodič o temama](https://lilydesignsystem.com/hr-001/tutorials/theming/).
 4. **Poštujte postavke** (~15 minuta) — dodajte odabir jezika i veličine teksta pomoću pomoćnika za postavke: [vodič o pomoćnicima](https://lilydesignsystem.com/hr-001/tutorials/helpers/).
 
 ## Odaberite svoj framework
@@ -109,7 +109,7 @@ Ne možete se odlučiti? Počnite s [HTML](https://lilydesignsystem.com/hr-001/t
 
 ### Teme
 
-Povežite jednu od 63 gotovih tema — NHS, GOV.UK, USWDS, svijetlu, tamnu i druge — nadjačajte je vlastitim CSS-om i dodajte promjenu teme tijekom izvođenja pomoćnikom theme-picker.
+Povežite jednu od 74 gotovih tema — NHS, GOV.UK, USWDS, svijetlu, tamnu i druge — nadjačajte je vlastitim CSS-om i dodajte promjenu teme tijekom izvođenja pomoćnikom theme-picker.
 
 ~15 minuta
 

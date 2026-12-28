@@ -1,5 +1,5 @@
 /*
-    Example 9 — All 63 Lily reference themes.
+    Example 9 — All 74 Lily reference themes.
 
     This is the full catalog shipped in `../../themes/`. Drop them
     all into `src/assets/themes/` and the select will swap between
@@ -43,6 +43,7 @@ export class LilyThemesExample {
         "cupcake",
         "cyberpunk",
         "dark",
+        "dark-high-contrast",
         "dim",
         "dracula",
         "emerald",
@@ -53,6 +54,7 @@ export class LilyThemesExample {
         "italy-designers-italia",
         "lemonade",
         "light",
+        "light-high-contrast",
         "lofi",
         "luxury",
         "night",

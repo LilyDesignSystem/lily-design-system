@@ -22,7 +22,7 @@ Nua do chomhpháirteanna gan cheann? Tá tú san áit cheart — míníonn gach 
 
 1. **Do chéad chomhpháirt** (~5 nóiméad) — roghnaigh do chreat thíos, faigh an cód agus rindreáil Button.
 2. **Cum agus stíligh** (~5 nóiméad) — tóg foirm le lipéid agus stíligh í in aghaidh na gcrúcaí aicme i kebab-case (cuid de gach teagasc creata).
-3. **Tabhair téama di** (~15 nóiméad) — cuir ceann de na 63 téama réamhdhéanta in ionad do CSS láimhscríofa, ansin lig d’úsáideoirí athrú ag am rite: [teagasc na dtéamaí](https://lilydesignsystem.com/ga-001/tutorials/theming/).
+3. **Tabhair téama di** (~15 nóiméad) — cuir ceann de na 74 téama réamhdhéanta in ionad do CSS láimhscríofa, ansin lig d’úsáideoirí athrú ag am rite: [teagasc na dtéamaí](https://lilydesignsystem.com/ga-001/tutorials/theming/).
 4. **Tabhair meas ar shainroghanna** (~15 nóiméad) — cuir roghnú teanga agus méide téacs leis le cúntóirí sainroghanna: [teagasc na gcúntóirí](https://lilydesignsystem.com/ga-001/tutorials/helpers/).
 
 ## Roghnaigh do chreat
@@ -109,7 +109,7 @@ Idir dhá chomhairle? Tosaigh le [HTML](https://lilydesignsystem.com/ga-001/tuto
 
 ### Téamaí
 
-Nasc ceann de na 63 téama réamhdhéanta — NHS, GOV.UK, USWDS, éadrom, dorcha agus eile — sáraigh é le do CSS féin, agus cuir athrú téama ag am rite leis leis an gcúntóir theme-picker.
+Nasc ceann de na 74 téama réamhdhéanta — NHS, GOV.UK, USWDS, éadrom, dorcha agus eile — sáraigh é le do CSS féin, agus cuir athrú téama ag am rite leis leis an gcúntóir theme-picker.
 
 ~15 nóiméad
 

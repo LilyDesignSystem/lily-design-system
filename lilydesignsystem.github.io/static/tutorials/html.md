@@ -78,7 +78,7 @@ Write CSS against the hooks:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Or skip hand-writing CSS entirely — link one of the 63 ready-made themes and the same markup lights up:
+Or skip hand-writing CSS entirely — link one of the 74 ready-made themes and the same markup lights up:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

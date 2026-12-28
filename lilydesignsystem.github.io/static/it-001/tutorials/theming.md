@@ -2,7 +2,7 @@
 
 Title: Tutorial sui temi — Lily Design System
 
-Description: Applica un tema a Lily in tre modi: collega uno dei 63 temi pronti, sostituiscilo con il tuo CSS e aggiungi il cambio di tema a runtime con l'helper theme-picker.
+Description: Applica un tema a Lily in tre modi: collega uno dei 74 temi pronti, sostituiscilo con il tuo CSS e aggiungi il cambio di tema a runtime con l'helper theme-picker.
 
 # Temi
 
@@ -18,7 +18,7 @@ Completa prima il [tutorial del framework](https://lilydesignsystem.com/it-001/t
 
 ## Passo 1 — Collega un tema pronto
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory contiene 63 fogli di stile autonomi. Copiali negli asset statici della tua app e collegane uno:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory contiene 74 fogli di stile autonomi. Copiali negli asset statici della tua app e collegane uno:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

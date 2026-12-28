@@ -78,7 +78,7 @@ Napište CSS proti háčkům:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Nebo ruční psaní CSS úplně přeskočte — připojte jedno z 63 hotových témat a stejné značky se rozsvítí:
+Nebo ruční psaní CSS úplně přeskočte — připojte jedno z 74 hotových témat a stejné značky se rozsvítí:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

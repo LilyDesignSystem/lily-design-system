@@ -2,7 +2,7 @@
 
 Title: Teemade õpetus — Lily Design System
 
-Description: Anna Lilyle teema kolmel viisil: lingi üks 63 valmis teemast, kirjuta see üle oma CSS-iga ja lisa teema vahetamine töö ajal theme-picker abiga.
+Description: Anna Lilyle teema kolmel viisil: lingi üks 74 valmis teemast, kirjuta see üle oma CSS-iga ja lisa teema vahetamine töö ajal theme-picker abiga.
 
 # Teemad
 
@@ -18,7 +18,7 @@ Lõpeta esmalt [raamistiku õpetus](https://lilydesignsystem.com/et-001/tutorial
 
 ## Samm 1 — Lingi valmis teema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kaust sisaldab 63 eraldiseisvat laadilehte. Kopeeri need oma rakenduse staatilistesse varadesse ja lingi üks:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kaust sisaldab 74 eraldiseisvat laadilehte. Kopeeri need oma rakenduse staatilistesse varadesse ja lingi üks:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

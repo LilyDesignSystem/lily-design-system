@@ -78,7 +78,7 @@ Parašykite CSS pagal kablius:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Arba visai praleiskite CSS rašymą rankomis — susiekite vieną iš 63 paruoštų temų ir tas pats žymėjimas sušvinta:
+Arba visai praleiskite CSS rašymą rankomis — susiekite vieną iš 74 paruoštų temų ir tas pats žymėjimas sušvinta:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

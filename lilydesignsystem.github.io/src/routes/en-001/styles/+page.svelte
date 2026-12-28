@@ -10,7 +10,7 @@
     {
       slug: 'colours',
       title: 'Colours',
-      text: 'Role-based colour tokens that every one of the 63 themes fills in, with a live contrast table for whichever theme you have chosen.'
+      text: 'Role-based colour tokens that every one of the 74 themes fills in, with a live contrast table for whichever theme you have chosen.'
     },
     {
       slug: 'typographies',
@@ -47,7 +47,7 @@
   <h1>Styles</h1>
   <p class="page-intro-tagline">
     Lily ships components with no visual decisions in them. Everything you see on these pages comes from a theme: a
-    set of tokens that any of 63 reference stylesheets, or your own, fills in. Change the theme with the picker in the
+    set of tokens that any of 74 reference stylesheets, or your own, fills in. Change the theme with the picker in the
     header and every specimen below changes with it.
   </p>
 </section>

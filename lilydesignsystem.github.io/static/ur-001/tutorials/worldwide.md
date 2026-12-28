@@ -89,6 +89,6 @@ Lily ہر ملک کو ہدف بناتا ہے، کسی ایک کو نہیں۔ ا�
 ## اگلے اقدامات
 
 - [تربیت](https://lilydesignsystem.com/ur-001/training/) — آٹھ ماڈیول، ہر ایک میں ایک مشق اور خود جانچ۔
-- [قومی شناخت کنندگان](https://lilydesignsystem.com/components/)‏: 50 سے زیادہ ملکوں کی 82 اقسام کے شناخت کنندگان کے لیے 164 اجزاء، ہر ایک کا ایک `-input` اور ایک `-view`۔
+- [قومی شناخت کنندگان](https://lilydesignsystem.com/components/)‏: 50 سے زیادہ ملکوں کی 94 اقسام کے شناخت کنندگان کے لیے 188 اجزاء، ہر ایک کا ایک `-input` اور ایک `-view`۔
 - [ترجیحی معاونین](https://lilydesignsystem.com/ur-001/tutorials/helpers/)‏: زبان، متن کا سائز، حرکت اور ٹائم زون۔
 - [لوکیلز](https://lilydesignsystem.com/ur-001/locales/)‏: وہ زبانیں جن کا احاطہ سائٹ اور لیبل پیک کرتے ہیں۔

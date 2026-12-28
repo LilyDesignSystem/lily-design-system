@@ -2,7 +2,7 @@
 
 Title: テーマ設定チュートリアル — Lily Design System
 
-Description: Lily のテーマを 3 通りで設定します: 63 の既成テーマのどれかをリンクし、自分の CSS で上書きし、theme-picker ヘルパーで実行時のテーマ切り替えを追加します。
+Description: Lily のテーマを 3 通りで設定します: 74 の既成テーマのどれかをリンクし、自分の CSS で上書きし、theme-picker ヘルパーで実行時のテーマ切り替えを追加します。
 
 # テーマ設定
 
@@ -18,7 +18,7 @@ Lily のコンポーネントは安定したクラスフックを持ち、CSS �
 
 ## ステップ 1 — 既成のテーマをリンクする
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ディレクトリには、63 の独立したスタイルシートが入っています。アプリの静的アセットにコピーして、どれか 1 つをリンクします:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ディレクトリには、74 の独立したスタイルシートが入っています。アプリの静的アセットにコピーして、どれか 1 つをリンクします:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

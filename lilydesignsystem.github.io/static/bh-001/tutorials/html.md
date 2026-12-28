@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-भा हाथ से CSS लिखे के पूरा छोड़ दीं — 63 तैयार थीम में से एगो लिंक करीं आ उहे मार्कअप चमक उठेला:
+भा हाथ से CSS लिखे के पूरा छोड़ दीं — 74 तैयार थीम में से एगो लिंक करीं आ उहे मार्कअप चमक उठेला:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

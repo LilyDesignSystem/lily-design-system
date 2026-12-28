@@ -22,7 +22,7 @@ Ste novi pri brezglavih komponentah? Ste na pravem mestu — vsak vodič pojasni
 
 1. **Vaša prva komponenta** (~5 minut) — spodaj izberite svoje ogrodje, pridobite kodo in prikažite Button.
 2. **Sestavite in stilizirajte** (~5 minut) — zgradite obrazec z oznakami in ga stilizirajte glede na kavlje razredov v kebab-case (del vsakega vodiča za ogrodje).
-3. **Dodelite mu temo** (~15 minut) — zamenjajte ročno napisan CSS z eno od 63 pripravljenih tem, nato uporabnikom dovolite preklapljanje med izvajanjem: [vodič o temah](https://lilydesignsystem.com/sl-001/tutorials/theming/).
+3. **Dodelite mu temo** (~15 minut) — zamenjajte ročno napisan CSS z eno od 74 pripravljenih tem, nato uporabnikom dovolite preklapljanje med izvajanjem: [vodič o temah](https://lilydesignsystem.com/sl-001/tutorials/theming/).
 4. **Spoštujte nastavitve** (~15 minut) — dodajte izbiro jezika in velikosti besedila s pomočniki za nastavitve: [vodič o pomočnikih](https://lilydesignsystem.com/sl-001/tutorials/helpers/).
 
 ## Izberite svoje ogrodje
@@ -109,7 +109,7 @@ Ne morete se odločiti? Začnite s [HTML](https://lilydesignsystem.com/sl-001/tu
 
 ### Teme
 
-Povežite eno od 63 pripravljenih tem — NHS, GOV.UK, USWDS, svetlo, temno in druge — prepišite jo z lastnim CSS in dodajte preklapljanje tem med izvajanjem s pomočnikom theme-picker.
+Povežite eno od 74 pripravljenih tem — NHS, GOV.UK, USWDS, svetlo, temno in druge — prepišite jo z lastnim CSS in dodajte preklapljanje tem med izvajanjem s pomočnikom theme-picker.
 
 ~15 minut
 

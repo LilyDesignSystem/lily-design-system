@@ -14,7 +14,7 @@ Formulir kontak kecil dengan isian berlabel dan tombol kirim, dihubungkan dengan
 
 ## Sebelum memulai
 
-Anda memerlukan Node.js dan bundler atau pengaturan apa pun yang menyelesaikan impor modul tanpa jalur. Katalog mencakup 626 dari 661 komponen; subelemen tabel dan beberapa keluarga butir daftar tidak disertakan, karena elemen kustom otonom tidak dapat menggantikan `<tr>` atau `<li>`.
+Anda memerlukan Node.js dan bundler atau pengaturan apa pun yang menyelesaikan impor modul tanpa jalur. Katalog mencakup 639 dari 674 komponen; subelemen tabel dan beberapa keluarga butir daftar tidak disertakan, karena elemen kustom otonom tidak dapat menggantikan `<tr>` atau `<li>`.
 
 ## Langkah 1 — Pasang dan daftarkan
 
@@ -66,7 +66,7 @@ Elemen itu menghasilkan `<button class="button">` sungguhan di dalam dirinya, se
 
 ## Langkah 4 — Beri gaya
 
-Kelasnya ada pada elemen di dalam, sehingga 63 tema dan CSS Anda menyasarnya seperti pada HTML biasa:
+Kelasnya ada pada elemen di dalam, sehingga 74 tema dan CSS Anda menyasarnya seperti pada HTML biasa:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

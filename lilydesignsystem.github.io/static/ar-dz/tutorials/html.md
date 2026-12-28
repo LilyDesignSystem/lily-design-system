@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-أو تجاوز كتابة CSS يدويًا تمامًا — اربط إحدى السمات الجاهزة الـ 63 فيتألق الترميز نفسه:
+أو تجاوز كتابة CSS يدويًا تمامًا — اربط إحدى السمات الجاهزة الـ 74 فيتألق الترميز نفسه:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

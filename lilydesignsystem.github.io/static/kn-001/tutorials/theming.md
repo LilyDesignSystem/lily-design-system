@@ -2,7 +2,7 @@
 
 Title: ಥೀಮಿಂಗ್ ಟ್ಯುಟೋರಿಯಲ್ — Lily Design System
 
-Description: Lily ಗೆ ಮೂರು ವಿಧಗಳಲ್ಲಿ ಥೀಮ್ ಹಾಕಿ: 63 ಸಿದ್ಧ ಥೀಮ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ, ನಿಮ್ಮ CSS ನೊಂದಿಗೆ ಅತಿಕ್ರಮಿಸಿ, ಮತ್ತು theme-picker ಸಹಾಯಕದೊಂದಿಗೆ ರನ್‌ಟೈಮ್ ಥೀಮ್ ಬದಲಾವಣೆ ಸೇರಿಸಿ.
+Description: Lily ಗೆ ಮೂರು ವಿಧಗಳಲ್ಲಿ ಥೀಮ್ ಹಾಕಿ: 74 ಸಿದ್ಧ ಥೀಮ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ, ನಿಮ್ಮ CSS ನೊಂದಿಗೆ ಅತಿಕ್ರಮಿಸಿ, ಮತ್ತು theme-picker ಸಹಾಯಕದೊಂದಿಗೆ ರನ್‌ಟೈಮ್ ಥೀಮ್ ಬದಲಾವಣೆ ಸೇರಿಸಿ.
 
 # ಥೀಮಿಂಗ್
 
@@ -18,7 +18,7 @@ Lily ಘಟಕಗಳು ಸ್ಥಿರ ಕ್ಲಾಸ್ ಹುಕ್‌ಗಳ
 
 ## ಹಂತ 1 — ಸಿದ್ಧ ಥೀಮ್ ಲಿಂಕ್ ಮಾಡಿ
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ಡೈರೆಕ್ಟರಿ 63 ಸ್ವತಂತ್ರ ಸ್ಟೈಲ್‌ಶೀಟ್‌ಗಳನ್ನು ಹೊಂದಿದೆ. ಅವನ್ನು ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್‌ನ ಸ್ಥಿರ ಸ್ವತ್ತುಗಳಿಗೆ ನಕಲಿಸಿ ಮತ್ತು ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ಡೈರೆಕ್ಟರಿ 74 ಸ್ವತಂತ್ರ ಸ್ಟೈಲ್‌ಶೀಟ್‌ಗಳನ್ನು ಹೊಂದಿದೆ. ಅವನ್ನು ನಿಮ್ಮ ಅಪ್ಲಿಕೇಶನ್‌ನ ಸ್ಥಿರ ಸ್ವತ್ತುಗಳಿಗೆ ನಕಲಿಸಿ ಮತ್ತು ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -78,7 +78,7 @@ Tulis CSS terhadap cangkuk:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Atau langkau menulis CSS sepenuhnya — pautkan salah satu daripada 63 tema siap pakai dan markup yang sama menyala:
+Atau langkau menulis CSS sepenuhnya — pautkan salah satu daripada 74 tema siap pakai dan markup yang sama menyala:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

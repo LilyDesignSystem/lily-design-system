@@ -38,7 +38,7 @@ The 0.3.0 packaging work reduced the installed React and Svelte packages by 80% 
 
 ## Load one theme
 
-Load one stylesheet from `@lilydesignsystem/themes`. The theme picker swaps the `href` of one managed link, so changing theme fetches one replacement stylesheet rather than loading all 63. If you own the visual design, a stylesheet containing only the hooks you use can be smaller still; Lily's planned CSS slicer is not shipped.
+Load one stylesheet from `@lilydesignsystem/themes`. The theme picker swaps the `href` of one managed link, so changing theme fetches one replacement stylesheet rather than loading all 74. If you own the visual design, a stylesheet containing only the hooks you use can be smaller still; Lily's planned CSS slicer is not shipped.
 
 ## Measure the production build
 

@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-아니면 CSS를 직접 쓰는 일을 아예 건너뛰고, 준비된 63개 테마 중 하나를 링크하면 같은 마크업이 그대로 꾸며집니다:
+아니면 CSS를 직접 쓰는 일을 아예 건너뛰고, 준비된 74개 테마 중 하나를 링크하면 같은 마크업이 그대로 꾸며집니다:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

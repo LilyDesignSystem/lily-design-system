@@ -2,7 +2,7 @@
 
 Title: थीम ट्युटोरियल — Lily Design System
 
-Description: Lily ला तीन प्रकारे थीम द्या: 63 तयार थीमपैकी एक लिंक करा, तुमच्या CSS ने ओव्हरराइड करा, आणि theme-picker साहाय्यकासह चालू असताना थीम बदल जोडा.
+Description: Lily ला तीन प्रकारे थीम द्या: 74 तयार थीमपैकी एक लिंक करा, तुमच्या CSS ने ओव्हरराइड करा, आणि theme-picker साहाय्यकासह चालू असताना थीम बदल जोडा.
 
 # थीम
 
@@ -18,7 +18,7 @@ Lily घटकांना स्थिर क्लास हुक आहे�
 
 ## पायरी १ — तयार थीम लिंक करा
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) डिरेक्टरीत 63 स्वतंत्र स्टाइलशीट आहेत. त्या तुमच्या अॅपच्या स्थिर मालमत्तेत कॉपी करा आणि एक लिंक करा:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) डिरेक्टरीत 74 स्वतंत्र स्टाइलशीट आहेत. त्या तुमच्या अॅपच्या स्थिर मालमत्तेत कॉपी करा आणि एक लिंक करा:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

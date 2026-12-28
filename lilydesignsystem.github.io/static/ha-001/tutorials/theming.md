@@ -2,7 +2,7 @@
 
 Title: Koyarwar jigogi — Lily Design System
 
-Description: Ba Lily jigo ta hanyoyi uku: haɗa ɗaya daga cikin jigogi 63 da aka shirya, gyara shi da CSS ɗinka, da ƙara sauya jigo lokacin aiki da mai taimakon theme-picker.
+Description: Ba Lily jigo ta hanyoyi uku: haɗa ɗaya daga cikin jigogi 74 da aka shirya, gyara shi da CSS ɗinka, da ƙara sauya jigo lokacin aiki da mai taimakon theme-picker.
 
 # Jigogi
 
@@ -18,7 +18,7 @@ Fara gama [koyarwar tsarin](https://lilydesignsystem.com/ha-001/tutorials/) don 
 
 ## Mataki na 1 — Haɗa jigon da aka shirya
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kundin adireshin yana ɗauke da takardun salo 63 masu cin gashin kansu. Kwafe su zuwa kadarorin tsaye na app ɗinka ka haɗa ɗaya:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) kundin adireshin yana ɗauke da takardun salo 74 masu cin gashin kansu. Kwafe su zuwa kadarorin tsaye na app ɗinka ka haɗa ɗaya:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

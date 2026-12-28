@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ή παραλείψτε εντελώς το γράψιμο CSS με το χέρι — συνδέστε ένα από τα 63 έτοιμα θέματα και η ίδια σήμανση φωτίζεται:
+Ή παραλείψτε εντελώς το γράψιμο CSS με το χέρι — συνδέστε ένα από τα 74 έτοιμα θέματα και η ίδια σήμανση φωτίζεται:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

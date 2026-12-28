@@ -22,7 +22,7 @@ Yn newydd i gydrannau headless? Rydych chi yn y lle iawn — mae pob tiwtorial y
 
 1. **Eich cydran gyntaf** (~5 munud) — dewiswch eich fframwaith isod, cewch y cod, a rendrwch Botwm.
 2. **Cyfansoddi ac arddullio** (~5 munud) — adeiladwch ffurflen gyda labeli ac arddulliwch hi yn erbyn y bachau dosbarth kebab-case (rhan o bob tiwtorial fframwaith).
-3. **Rhowch thema iddo** (~15 munud) — cyfnewidiwch eich CSS llawysgrif am un o'r 63 thema barod, yna gadewch i ddefnyddwyr newid ar amser rhedeg: [tiwtorial themâu](https://lilydesignsystem.com/cy-001/tutorials/theming/).
+3. **Rhowch thema iddo** (~15 munud) — cyfnewidiwch eich CSS llawysgrif am un o'r 74 thema barod, yna gadewch i ddefnyddwyr newid ar amser rhedeg: [tiwtorial themâu](https://lilydesignsystem.com/cy-001/tutorials/theming/).
 4. **Parchwch ddewisiadau** (~15 munud) — ychwanegwch ddewis iaith a maint testun gyda'r cynorthwywyr dewis: [tiwtorial cynorthwywyr](https://lilydesignsystem.com/cy-001/tutorials/helpers/).
 
 ## Dewiswch eich fframwaith
@@ -109,7 +109,7 @@ Methu penderfynu? Dechreuwch gyda [HTML](https://lilydesignsystem.com/cy-001/tut
 
 ### Themâu
 
-Cysylltwch un o 63 thema barod — GIG, GOV.UK, USWDS, golau, tywyll, a mwy — diystyrrwch hi gyda'ch CSS eich hun, ac ychwanegwch newid thema ar amser rhedeg gyda'r cynorthwyydd theme-picker.
+Cysylltwch un o 74 thema barod — GIG, GOV.UK, USWDS, golau, tywyll, a mwy — diystyrrwch hi gyda'ch CSS eich hun, ac ychwanegwch newid thema ar amser rhedeg gyda'r cynorthwyydd theme-picker.
 
 ~15 munud
 

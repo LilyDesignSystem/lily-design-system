@@ -22,7 +22,7 @@ Description: 一步一步嘅 Lily 教學:你第一個元件、樣式、現成主
 
 1. **你第一個元件** (約 5 分鐘)— 喺下面揀你嘅框架,攞到程式碼,然後渲染一個 Button。
 2. **組合同加樣式** (約 5 分鐘)— 搭建一個有標籤嘅表單,並針對 kebab-case 類別掛鉤加樣式(每個框架教學嘅一部分)。
-3. **加主題** (約 15 分鐘)— 用 63 個現成主題之一取代你手寫嘅 CSS,然後讓使用者喺執行時切換: [主題教學](https://lilydesignsystem.com/yue-001/tutorials/theming/).
+3. **加主題** (約 15 分鐘)— 用 74 個現成主題之一取代你手寫嘅 CSS,然後讓使用者喺執行時切換: [主題教學](https://lilydesignsystem.com/yue-001/tutorials/theming/).
 4. **尊重偏好** (約 15 分鐘)— 用偏好輔助工具加入語言同文字大細選擇: [輔助工具教學](https://lilydesignsystem.com/yue-001/tutorials/helpers/).
 
 ## 揀你嘅框架
@@ -109,7 +109,7 @@ Razor 元件,附帶參數、 `ChildContent`,同 bUnit 測試。
 
 ### 主題
 
-連結 63 個現成主題之一 — NHS、GOV.UK、USWDS、淺色、深色等等 — 用你自己嘅 CSS 覆蓋佢,並用 theme-picker 輔助工具加入執行時主題切換。
+連結 74 個現成主題之一 — NHS、GOV.UK、USWDS、淺色、深色等等 — 用你自己嘅 CSS 覆蓋佢,並用 theme-picker 輔助工具加入執行時主題切換。
 
 約 15 分鐘
 

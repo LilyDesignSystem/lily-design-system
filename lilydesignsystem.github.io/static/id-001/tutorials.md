@@ -14,7 +14,7 @@ Yang Anda butuhkan ternyata sedikit sekali:
 
 - **Untuk tutorial HTML** — cukup peramban dan penyunting teks. Itulah seluruh perangkatnya.
 - **Untuk Svelte, React, Vue, Angular, atau Nunjucks** — [git](https://git-scm.com/), Node 26, dan pnpm 10 atau lebih baru.
-- **Untuk Blazor** — git dan [SDK .NET](https://dotnet.microsoft.com/) 8 atau lebih baru.
+- **Untuk Blazor** — git dan [SDK .NET](https://dotnet.microsoft.com/) 11 atau lebih baru.
 
 Baru mengenal komponen headless? Anda berada di tempat yang tepat — setiap tutorial menjelaskan apa yang terjadi selama berjalan, dan setiap langkah menunjukkan kode persis yang perlu disalin.
 
@@ -22,7 +22,7 @@ Baru mengenal komponen headless? Anda berada di tempat yang tepat — setiap tut
 
 1. **Komponen pertama Anda** (~5 menit) — pilih framework Anda di bawah, ambil kodenya, dan render sebuah tombol.
 2. **Susun dan tata** (~5 menit) — bangun formulir berlabel dan tata dengan kelas pengait kebab-case (bagian dari setiap tutorial framework).
-3. **Beri tema** (~15 menit) — ganti CSS tulisan tangan Anda dengan salah satu dari 63 tema siap pakai, lalu biarkan pengguna beralih saat runtime: [tutorial tema](https://lilydesignsystem.com/id-001/tutorials/theming/).
+3. **Beri tema** (~15 menit) — ganti CSS tulisan tangan Anda dengan salah satu dari 74 tema siap pakai, lalu biarkan pengguna beralih saat runtime: [tutorial tema](https://lilydesignsystem.com/id-001/tutorials/theming/).
 4. **Hormati preferensi** (~15 menit) — tambahkan pilihan bahasa dan ukuran teks dengan asisten preferensi: [tutorial asisten](https://lilydesignsystem.com/id-001/tutorials/helpers/).
 
 ## Pilih framework Anda
@@ -109,7 +109,7 @@ Bingung memilih? Mulailah dengan [HTML](https://lilydesignsystem.com/id-001/tuto
 
 ### Tema
 
-Tautkan salah satu dari 63 tema siap pakai — NHS, GOV.UK, USWDS, terang, gelap, dan lainnya — timpa dengan CSS Anda sendiri, dan tambahkan pergantian tema saat runtime dengan asisten theme-picker.
+Tautkan salah satu dari 74 tema siap pakai — NHS, GOV.UK, USWDS, terang, gelap, dan lainnya — timpa dengan CSS Anda sendiri, dan tambahkan pergantian tema saat runtime dengan asisten theme-picker.
 
 ~15 menit
 

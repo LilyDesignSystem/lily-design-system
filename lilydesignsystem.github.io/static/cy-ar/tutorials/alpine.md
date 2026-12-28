@@ -85,7 +85,7 @@ Mae'r ymddygiad yn rhoi `role="switch"` iddi ac yn cadw `aria-checked` yn gyfred
 
 ## Cam 4 — Ei steilio
 
-Cysylltwch un o'r 63 thema barod, sy'n targedu'r un bachau dosbarth:
+Cysylltwch un o'r 74 thema barod, sy'n targedu'r un bachau dosbarth:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

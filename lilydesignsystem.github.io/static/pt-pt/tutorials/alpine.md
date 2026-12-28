@@ -85,7 +85,7 @@ O comportamento dá-lhe `role="switch"` e mantém `aria-checked` atualizado quan
 
 ## Passo 4 — Estilizar
 
-Ligue um dos 63 temas prontos, que visam as mesmas classes:
+Ligue um dos 74 temas prontos, que visam as mesmas classes:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

@@ -89,6 +89,6 @@ La grille de données, le tableau kanban, le calendrier, le diagramme de Gantt e
 ## Étapes suivantes
 
 - [Formation](https://lilydesignsystem.com/fr-001/training/) — huit modules, chacun avec un exercice et une auto-évaluation.
-- [Identifiants nationaux](https://lilydesignsystem.com/components/) : 164 composants pour 82 types d'identifiants dans plus de 50 pays, chacun avec un `-input` et un `-view`.
+- [Identifiants nationaux](https://lilydesignsystem.com/components/) : 188 composants pour 94 types d'identifiants dans plus de 50 pays, chacun avec un `-input` et un `-view`.
 - [Assistants de préférences](https://lilydesignsystem.com/fr-001/tutorials/helpers/) : langue, taille du texte, animations et fuseau horaire.
 - [Langues](https://lilydesignsystem.com/fr-001/locales/) : les langues couvertes par le site et les paquets d'étiquettes.

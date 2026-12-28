@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## مرحلہ 4 — اسٹائل دیں
 
-63 تیار تھیمز میں سے ایک کو لنک کریں، جو انہی کلاس ہکس کو نشانہ بناتی ہیں:
+74 تیار تھیمز میں سے ایک کو لنک کریں، جو انہی کلاس ہکس کو نشانہ بناتی ہیں:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

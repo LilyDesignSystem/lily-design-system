@@ -2,7 +2,7 @@
 
 Title: Tutorial tema — Lily Design System
 
-Description: Beri tema pada Lily dengan tiga cara: tautkan salah satu dari 63 tema siap pakai, timpa dengan CSS Anda, dan tambahkan pengalihan tema saat berjalan dengan pembantu theme-picker.
+Description: Beri tema pada Lily dengan tiga cara: tautkan salah satu dari 74 tema siap pakai, timpa dengan CSS Anda, dan tambahkan pengalihan tema saat berjalan dengan pembantu theme-picker.
 
 # Tema
 
@@ -18,7 +18,7 @@ Selesaikan dulu [tutorial kerangka kerja](https://lilydesignsystem.com/id-id/tut
 
 ## Langkah 1 — Tautkan tema siap pakai
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktori berisi 63 lembar gaya mandiri. Salin ke aset statis aplikasi Anda dan tautkan satu:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktori berisi 74 lembar gaya mandiri. Salin ke aset statis aplikasi Anda dan tautkan satu:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

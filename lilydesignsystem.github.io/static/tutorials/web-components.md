@@ -14,7 +14,7 @@ A small contact form with labelled fields and a submit button, wired with a few 
 
 ## Before you start
 
-You need Node.js and a bundler or any setup that resolves bare module imports. The catalog covers 626 of the 661 components; the table sub-elements and a few list-item families are left out, because an autonomous custom element cannot stand in for a `<tr>` or an `<li>`.
+You need Node.js and a bundler or any setup that resolves bare module imports. The catalog covers 639 of the 674 components; the table sub-elements and a few list-item families are left out, because an autonomous custom element cannot stand in for a `<tr>` or an `<li>`.
 
 ## Step 1 — Install and register
 
@@ -66,7 +66,7 @@ The element renders a real `<button class="button">` inside itself, so Enter, Sp
 
 ## Step 4 — Style it
 
-The class hooks sit on the inner elements, so the 63 themes and your own CSS target them as on plain HTML:
+The class hooks sit on the inner elements, so the 74 themes and your own CSS target them as on plain HTML:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

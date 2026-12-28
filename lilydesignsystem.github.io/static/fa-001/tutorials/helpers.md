@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## گام‌های بعدی
 
-- [فهرست مؤلفه‌ها](https://lilydesignsystem.com/components/) — مرجع کامل ۵۷۱ مؤلفه.
+- [فهرست مؤلفه‌ها](https://lilydesignsystem.com/components/) — مرجع کامل ۶۷۴ مؤلفه.
 - [راهنما](https://lilydesignsystem.com/fa-001/help/) — عیب‌یابی و پرسش‌های متداول.
 - [چرا Lily](https://lilydesignsystem.com/fa-001/why/) — و چگونه از پروژه حمایت کنید.
 

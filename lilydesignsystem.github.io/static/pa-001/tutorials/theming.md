@@ -2,7 +2,7 @@
 
 Title: ਥੀਮ ਟਿਊਟੋਰਿਅਲ — Lily Design System
 
-Description: Lily ਨੂੰ ਤਿੰਨ ਤਰੀਕਿਆਂ ਨਾਲ ਥੀਮ ਕਰੋ: 63 ਤਿਆਰ ਥੀਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਿੰਕ ਕਰੋ, ਆਪਣੀ CSS ਨਾਲ ਓਵਰਰਾਈਡ ਕਰੋ, ਅਤੇ theme-picker ਸਹਾਇਕ ਨਾਲ ਚੱਲਦੇ ਸਮੇਂ ਥੀਮ ਬਦਲਣਾ ਜੋੜੋ।
+Description: Lily ਨੂੰ ਤਿੰਨ ਤਰੀਕਿਆਂ ਨਾਲ ਥੀਮ ਕਰੋ: 74 ਤਿਆਰ ਥੀਮਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਿੰਕ ਕਰੋ, ਆਪਣੀ CSS ਨਾਲ ਓਵਰਰਾਈਡ ਕਰੋ, ਅਤੇ theme-picker ਸਹਾਇਕ ਨਾਲ ਚੱਲਦੇ ਸਮੇਂ ਥੀਮ ਬਦਲਣਾ ਜੋੜੋ।
 
 # ਥੀਮ
 
@@ -18,7 +18,7 @@ Lily ਕੰਪੋਨੈਂਟਾਂ ਦੇ ਸਥਿਰ ਕਲਾਸ ਹੁੱ�
 
 ## ਪੜਾਅ 1 — ਇੱਕ ਤਿਆਰ ਥੀਮ ਲਿੰਕ ਕਰੋ
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ 63 ਆਜ਼ਾਦ ਸਟਾਈਲਸ਼ੀਟਾਂ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣੀ ਐਪ ਦੀਆਂ ਸਥਿਰ ਸੰਪਤੀਆਂ ਵਿੱਚ ਕਾਪੀ ਕਰੋ ਅਤੇ ਇੱਕ ਲਿੰਕ ਕਰੋ:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ 74 ਆਜ਼ਾਦ ਸਟਾਈਲਸ਼ੀਟਾਂ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣੀ ਐਪ ਦੀਆਂ ਸਥਿਰ ਸੰਪਤੀਆਂ ਵਿੱਚ ਕਾਪੀ ਕਰੋ ਅਤੇ ਇੱਕ ਲਿੰਕ ਕਰੋ:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

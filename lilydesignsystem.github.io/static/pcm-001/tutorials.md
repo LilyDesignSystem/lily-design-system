@@ -22,7 +22,7 @@ You new to headless components? You don reach di right place — each tutorial d
 
 1. **Your first component** (~5 minutes) — pick your framework below, get di code, and render Button.
 2. **Compose and style** (~5 minutes) — build labelled form and style am against di kebab-case class hooks (part of each framework tutorial).
-3. **Theme am** (~15 minutes) — swap your hand-written CSS for one of di 63 ready-made themes, then let users switch for runtime: [theming tutorial](https://lilydesignsystem.com/pcm-001/tutorials/theming/).
+3. **Theme am** (~15 minutes) — swap your hand-written CSS for one of di 74 ready-made themes, then let users switch for runtime: [theming tutorial](https://lilydesignsystem.com/pcm-001/tutorials/theming/).
 4. **Respect preferences** (~15 minutes) — add language and text-size selection with di preference helpers: [helpers tutorial](https://lilydesignsystem.com/pcm-001/tutorials/helpers/).
 
 ## Pick your framework
@@ -109,7 +109,7 @@ You dey confuse between dem? Start with [HTML](https://lilydesignsystem.com/pcm-
 
 ### Theming
 
-Link one of 63 ready-made themes — NHS, GOV.UK, USWDS, light, dark, and more — override am with your own CSS, and add runtime theme switching with di theme-picker helper.
+Link one of 74 ready-made themes — NHS, GOV.UK, USWDS, light, dark, and more — override am with your own CSS, and add runtime theme switching with di theme-picker helper.
 
 ~15 minutes
 

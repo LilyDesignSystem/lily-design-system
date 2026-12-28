@@ -2,7 +2,7 @@
 
 Title: Theming tutorial — Lily Design System
 
-Description: Theme Lily for three ways: link one of 63 ready-made themes, override am with your CSS, and add runtime theme switching with di theme-picker helper.
+Description: Theme Lily for three ways: link one of 74 ready-made themes, override am with your CSS, and add runtime theme switching with di theme-picker helper.
 
 # Theming
 
@@ -18,7 +18,7 @@ Finish di [framework tutorial](https://lilydesignsystem.com/pcm-001/tutorials/) 
 
 ## Step 1 — Link ready-made theme
 
-Di [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory ship 63 standalone stylesheets. Copy dem enter your app static assets and link one:
+Di [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) directory ship 74 standalone stylesheets. Copy dem enter your app static assets and link one:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -78,7 +78,7 @@ Rakstiet CSS pret āķiem:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Vai arī pavisam izlaidiet CSS rakstīšanu ar rokām — saistiet vienu no 63 gatavajiem motīviem, un tas pats iezīmējums atdzīvojas:
+Vai arī pavisam izlaidiet CSS rakstīšanu ar rokām — saistiet vienu no 74 gatavajiem motīviem, un tas pats iezīmējums atdzīvojas:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

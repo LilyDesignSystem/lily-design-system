@@ -2,7 +2,7 @@
 
 Title: Tutorja tat-temi — Lily Design System
 
-Description: Agħti tema lil Lily b'tliet modi: evita waħda mill-63 tema lesti, issostitwixxiha bis-CSS tiegħek, u żid bdil tat-tema waqt it-tħaddim bl-għajnuna theme-picker.
+Description: Agħti tema lil Lily b'tliet modi: evita waħda mill-74 tema lesti, issostitwixxiha bis-CSS tiegħek, u żid bdil tat-tema waqt it-tħaddim bl-għajnuna theme-picker.
 
 # Temi
 
@@ -18,7 +18,7 @@ Lesti l-ewwel [it-tutorja tal-framework](https://lilydesignsystem.com/mt-001/tut
 
 ## Pass 1 — Evita tema lesta
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) id-direttorju fih 63 stylesheet indipendenti. Ikkopjahom fl-assi statiċi tal-app tiegħek u evita wieħed:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) id-direttorju fih 74 stylesheet indipendenti. Ikkopjahom fl-assi statiċi tal-app tiegħek u evita wieħed:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

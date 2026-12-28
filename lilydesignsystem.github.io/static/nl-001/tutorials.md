@@ -22,7 +22,7 @@ Nieuw met headless componenten? Dan ben je hier goed – elke handleiding legt u
 
 1. **Je eerste component** (~5 minuten) – kies hieronder je framework, haal de code op en render een Button.
 2. **Samenstellen en opmaken** (~5 minuten) – bouw een formulier met labels en maak het op via de kebab-case klassenhaken (onderdeel van elke frameworkhandleiding).
-3. **Geef het een thema** (~15 minuten) – ruil je zelfgeschreven CSS in voor een van de 63 kant-en-klare thema's en laat gebruikers dan tijdens runtime wisselen: [themahandleiding](https://lilydesignsystem.com/nl-001/tutorials/theming/).
+3. **Geef het een thema** (~15 minuten) – ruil je zelfgeschreven CSS in voor een van de 74 kant-en-klare thema's en laat gebruikers dan tijdens runtime wisselen: [themahandleiding](https://lilydesignsystem.com/nl-001/tutorials/theming/).
 4. **Respecteer voorkeuren** (~15 minuten) – voeg taal- en tekstgrootteselectie toe met de voorkeurshelpers: [helperhandleiding](https://lilydesignsystem.com/nl-001/tutorials/helpers/).
 
 ## Kies je framework
@@ -109,7 +109,7 @@ Twijfel je? Begin met [HTML](https://lilydesignsystem.com/nl-001/tutorials/html/
 
 ### Thema's
 
-Koppel een van de 63 kant-en-klare thema's – NHS, GOV.UK, USWDS, licht, donker en meer – overschrijf het met je eigen CSS en voeg themawissel tijdens runtime toe met de theme-picker-helper.
+Koppel een van de 74 kant-en-klare thema's – NHS, GOV.UK, USWDS, licht, donker en meer – overschrijf het met je eigen CSS en voeg themawissel tijdens runtime toe met de theme-picker-helper.
 
 ~15 minuten
 

@@ -22,7 +22,7 @@ New to headless components? You're in the right place — each tutorial explains
 
 1. **Your first component** (~5 minutes) — pick your framework below, get the code, and render a Button.
 2. **Compose and style** (~5 minutes) — build a labelled form and style it against the kebab-case class hooks (part of each framework tutorial).
-3. **Theme it** (~15 minutes) — swap your hand-written CSS for one of the 63 ready-made themes, then let users switch at runtime: [theming tutorial](https://lilydesignsystem.com/tutorials/theming/).
+3. **Theme it** (~15 minutes) — swap your hand-written CSS for one of the 74 ready-made themes, then let users switch at runtime: [theming tutorial](https://lilydesignsystem.com/tutorials/theming/).
 4. **Respect preferences** (~15 minutes) — add language and text-size selection with the preference helpers: [helpers tutorial](https://lilydesignsystem.com/tutorials/helpers/).
 
 ## Pick your framework
@@ -109,7 +109,7 @@ Torn between them? Start with [HTML](https://lilydesignsystem.com/tutorials/html
 
 ### Theming
 
-Link one of 63 ready-made themes — NHS, GOV.UK, USWDS, light, dark, and more — override it with your own CSS, and add runtime theme switching with the theme-picker helper.
+Link one of 74 ready-made themes — NHS, GOV.UK, USWDS, light, dark, and more — override it with your own CSS, and add runtime theme switching with the theme-picker helper.
 
 ~15 minutes
 

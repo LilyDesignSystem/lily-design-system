@@ -3,7 +3,7 @@
 
   const figures = [
     { n: '661', what: 'components in the catalogue', src: '/components/', label: 'Browse the catalogue' },
-    { n: '63', what: 'reference themes, each a plain CSS file', src: '/en-001/colours/', label: 'See them on the colours page' },
+    { n: '74', what: 'reference themes, each a plain CSS file', src: '/en-001/colours/', label: 'See them on the colours page' },
     { n: '64', what: 'language label packs (63 are unreviewed drafts)', src: '/label-packs/', label: 'Label packs' },
     { n: '99.6%', what: 'line coverage of the shared logic, the Svelte catalogue and the Blazor catalogue (13,344 of 13,397 lines, measured 21 November 2026)', src: `${repo}/docs/coverage.md`, label: 'The coverage report' },
     { n: '10', what: 'frameworks and runtimes: HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid, Web Components and Alpine.js', src: '/getting-started/', label: 'Getting started' }
@@ -24,7 +24,7 @@
     ['Research-backed service patterns for your own services', 'Stronger in an official system, which is built from your organisation’s research.'],
     ['A named team to ask and a support route', 'Stronger in an official system. Lily has one maintainer and no support contract today.'],
     ['Breadth: 661 components, eight and more frameworks', 'Stronger in Lily, which covers forms, charts, grids, calendars, editors and clinical displays.'],
-    ['Choosing a look (63 themes) and re-colouring without a fork', 'Stronger in Lily: themes are plain CSS and a brand overlay is a few lines.'],
+    ['Choosing a look (74 themes) and re-colouring without a fork', 'Stronger in Lily: themes are plain CSS and a brand overlay is a few lines.'],
     ['Worldwide use (any language, direction, calendar, identifier)', 'Stronger in Lily, which has no regional defaults and ships 64 label packs, though most are unreviewed.'],
     ['Published quality evidence (tests, coverage, accessibility sweeps)', 'Lily publishes the figures and says what they do not cover.']
   ];

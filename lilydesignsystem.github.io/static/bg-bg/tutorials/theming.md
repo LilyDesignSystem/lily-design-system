@@ -2,7 +2,7 @@
 
 Title: Ръководство за темите — Lily Design System
 
-Description: Дайте тема на Lily по три начина: свържете една от 63-те готови теми, презапишете я със своя CSS и добавете превключване на тема по време на изпълнение с помощника theme-picker.
+Description: Дайте тема на Lily по три начина: свържете една от 74-те готови теми, презапишете я със своя CSS и добавете превключване на тема по време на изпълнение с помощника theme-picker.
 
 # Теми
 
@@ -18,7 +18,7 @@ Description: Дайте тема на Lily по три начина: свърж�
 
 ## Стъпка 1 — Свържете готова тема
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) директорията съдържа 63 самостоятелни таблици със стилове. Копирайте ги в статичните ресурси на приложението си и свържете една:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) директорията съдържа 74 самостоятелни таблици със стилове. Копирайте ги в статичните ресурси на приложението си и свържете една:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

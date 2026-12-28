@@ -54,7 +54,7 @@ Angular 22 + Analog.js 앱. 파일 기반 라우팅, 시그널, 존리스 변경
 
 ### Blazor Web
 
-Razor 컴포넌트를 쓰는 Blazor Web 앱. 서버와 WebAssembly 모두에 알맞고 .NET 10을 기준으로 합니다.
+Razor 컴포넌트를 쓰는 Blazor Web 앱. 서버와 WebAssembly 모두에 알맞고 .NET 11을 기준으로 합니다.
 
 → GitHub에서 보기
 

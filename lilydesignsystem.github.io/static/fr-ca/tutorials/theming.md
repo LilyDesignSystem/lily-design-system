@@ -2,7 +2,7 @@
 
 Title: Tutoriel des thèmes — Lily Design System
 
-Description: Thématisez Lily de trois façons : liez l'un des 63 thèmes prêts à l'emploi, remplacez-le avec votre CSS et ajoutez le changement de thème à l'exécution avec l'assistant theme-picker.
+Description: Thématisez Lily de trois façons : liez l'un des 74 thèmes prêts à l'emploi, remplacez-le avec votre CSS et ajoutez le changement de thème à l'exécution avec l'assistant theme-picker.
 
 # Thèmes
 
@@ -18,7 +18,7 @@ Terminez d'abord le [tutoriel du framework](https://lilydesignsystem.com/fr-ca/t
 
 ## Étape 1 — Lier un thème prêt à l'emploi
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) le répertoire contient 63 feuilles de style autonomes. Copiez-les dans les ressources statiques de votre application et liez-en une :
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) le répertoire contient 74 feuilles de style autonomes. Copiez-les dans les ressources statiques de votre application et liez-en une :
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -2,7 +2,7 @@
 
 Title: Οδηγός θεμάτων — Lily Design System
 
-Description: Δώστε θέμα στη Lily με τρεις τρόπους: συνδέστε ένα από τα 63 έτοιμα θέματα, παρακάμψτε το με το CSS σας και προσθέστε εναλλαγή θέματος κατά την εκτέλεση με τον βοηθό theme-picker.
+Description: Δώστε θέμα στη Lily με τρεις τρόπους: συνδέστε ένα από τα 74 έτοιμα θέματα, παρακάμψτε το με το CSS σας και προσθέστε εναλλαγή θέματος κατά την εκτέλεση με τον βοηθό theme-picker.
 
 # Θέματα
 
@@ -18,7 +18,7 @@ Description: Δώστε θέμα στη Lily με τρεις τρόπους: σ�
 
 ## Βήμα 1 — Συνδέστε ένα έτοιμο θέμα
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ο κατάλογος περιέχει 63 αυτόνομα φύλλα στυλ. Αντιγράψτε τα στους στατικούς πόρους της εφαρμογής σας και συνδέστε ένα:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ο κατάλογος περιέχει 74 αυτόνομα φύλλα στυλ. Αντιγράψτε τα στους στατικούς πόρους της εφαρμογής σας και συνδέστε ένα:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

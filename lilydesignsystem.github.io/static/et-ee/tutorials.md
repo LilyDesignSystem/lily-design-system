@@ -22,7 +22,7 @@ Päisteta komponendid on sulle uued? Oled õiges kohas – iga õpetus selgitab,
 
 1. **Sinu esimene komponent** (~5 minutit) – vali allpool oma raamistik, hangi kood ja renderda Button.
 2. **Koosta ja kujunda** (~5 minutit) – ehita sildistatud vorm ja kujunda see kebab-case klassihaakide abil (iga raamistikuõpetuse osa).
-3. **Anna sellele teema** (~15 minutit) – vaheta oma käsitsi kirjutatud CSS ühe 63 valmisteema vastu ning lase siis kasutajatel töö ajal vahetada: [teemaõpetus](https://lilydesignsystem.com/et-ee/tutorials/theming/).
+3. **Anna sellele teema** (~15 minutit) – vaheta oma käsitsi kirjutatud CSS ühe 74 valmisteema vastu ning lase siis kasutajatel töö ajal vahetada: [teemaõpetus](https://lilydesignsystem.com/et-ee/tutorials/theming/).
 4. **Austa eelistusi** (~15 minutit) – lisa eelistuste abilistega keele ja teksti suuruse valik: [abiliste õpetus](https://lilydesignsystem.com/et-ee/tutorials/helpers/).
 
 ## Vali oma raamistik
@@ -109,7 +109,7 @@ Ei suuda valida? Alusta [HTML](https://lilydesignsystem.com/et-ee/tutorials/html
 
 ### Teemad
 
-Lingi üks 63 valmisteemast – NHS, GOV.UK, USWDS, hele, tume ja veel – kirjuta see üle oma CSS-iga ja lisa theme-picker abilisega teemavahetus töö ajal.
+Lingi üks 74 valmisteemast – NHS, GOV.UK, USWDS, hele, tume ja veel – kirjuta see üle oma CSS-iga ja lisa theme-picker abilisega teemavahetus töö ajal.
 
 ~15 minutit
 

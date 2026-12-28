@@ -2,7 +2,7 @@
 
 Title: آموزش تم‌ها — Lily Design System
 
-Description: به سه روش به Lily تم بدهید: یکی از ۵۷ تم آماده را پیوند دهید، با CSS خود بازنویسی کنید و با کمکی theme-picker تعویض تم در زمان اجرا بیفزایید.
+Description: به سه روش به Lily تم بدهید: یکی از ۷۴ تم آماده را پیوند دهید، با CSS خود بازنویسی کنید و با کمکی theme-picker تعویض تم در زمان اجرا بیفزایید.
 
 # تم‌ها
 
@@ -18,7 +18,7 @@ Description: به سه روش به Lily تم بدهید: یکی از ۵۷ تم �
 
 ## گام ۱ — یک تم آماده را پیوند دهید
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) پوشه ۵۷ شیوه‌نامه مستقل دارد. آن‌ها را در دارایی‌های ایستای برنامه خود کپی کنید و یکی را پیوند دهید:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) پوشه ۷۴ شیوه‌نامه مستقل دارد. آن‌ها را در دارایی‌های ایستای برنامه خود کپی کنید و یکی را پیوند دهید:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

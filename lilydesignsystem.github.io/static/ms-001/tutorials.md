@@ -22,7 +22,7 @@ Baharu dengan komponen tanpa kepala? Anda di tempat yang betul — setiap tutori
 
 1. **Komponen pertama anda** (~5 minit) — pilih rangka kerja anda di bawah, dapatkan kod, dan paparkan Button.
 2. **Gubah dan gayakan** (~5 minit) — bina borang berlabel dan gayakannya berdasarkan cangkuk kelas kebab-case (sebahagian daripada setiap tutorial rangka kerja).
-3. **Letakkan tema** (~15 minit) — gantikan CSS tulisan tangan anda dengan salah satu daripada 63 tema siap pakai, kemudian biarkan pengguna menukar semasa runtime: [tutorial tema](https://lilydesignsystem.com/ms-001/tutorials/theming/).
+3. **Letakkan tema** (~15 minit) — gantikan CSS tulisan tangan anda dengan salah satu daripada 74 tema siap pakai, kemudian biarkan pengguna menukar semasa runtime: [tutorial tema](https://lilydesignsystem.com/ms-001/tutorials/theming/).
 4. **Hormati keutamaan** (~15 minit) — tambah pemilihan bahasa dan saiz teks dengan pembantu keutamaan: [tutorial pembantu](https://lilydesignsystem.com/ms-001/tutorials/helpers/).
 
 ## Pilih rangka kerja anda
@@ -109,7 +109,7 @@ Sukar memilih? Mulakan dengan [HTML](https://lilydesignsystem.com/ms-001/tutoria
 
 ### Tema
 
-Pautkan salah satu daripada 63 tema siap pakai — NHS, GOV.UK, USWDS, cerah, gelap dan banyak lagi — atasinya dengan CSS anda sendiri, dan tambah penukaran tema runtime dengan pembantu theme-picker.
+Pautkan salah satu daripada 74 tema siap pakai — NHS, GOV.UK, USWDS, cerah, gelap dan banyak lagi — atasinya dengan CSS anda sendiri, dan tambah penukaran tema runtime dengan pembantu theme-picker.
 
 ~15 minit
 

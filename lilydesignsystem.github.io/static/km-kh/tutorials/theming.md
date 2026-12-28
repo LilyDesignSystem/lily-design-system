@@ -2,7 +2,7 @@
 
 Title: មេរៀនស្បែក — Lily Design System
 
-Description: ដាក់ស្បែកឱ្យ Lily តាមបីវិធី៖ ភ្ជាប់ស្បែករួចជាស្រេច ៥៧ មួយ បដិសេធវាដោយ CSS របស់អ្នក និងបន្ថែមការប្តូរស្បែកពេលដំណើរការជាមួយជំនួយការ theme-picker។
+Description: ដាក់ស្បែកឱ្យ Lily តាមបីវិធី៖ ភ្ជាប់ស្បែករួចជាស្រេច ៧៤ មួយ បដិសេធវាដោយ CSS របស់អ្នក និងបន្ថែមការប្តូរស្បែកពេលដំណើរការជាមួយជំនួយការ theme-picker។
 
 # ស្បែក
 
@@ -18,7 +18,7 @@ Description: ដាក់ស្បែកឱ្យ Lily តាមបីវិធ�
 
 ## ជំហាន ១ — ភ្ជាប់ស្បែករួចជាស្រេច
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ថតផ្ទុកសន្លឹករចនាប័ទ្មឯករាជ្យ ៥៧។ ចម្លងវាទៅទ្រព្យឋិតិតរបស់កម្មវិធីអ្នក ហើយភ្ជាប់មួយ៖
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ថតផ្ទុកសន្លឹករចនាប័ទ្មឯករាជ្យ ៧៤។ ចម្លងវាទៅទ្រព្យឋិតិតរបស់កម្មវិធីអ្នក ហើយភ្ជាប់មួយ៖
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

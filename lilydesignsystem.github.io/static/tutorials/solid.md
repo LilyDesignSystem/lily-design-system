@@ -22,7 +22,7 @@ You need Node 22 or later and a Solid 2.0 project built with Vite and `vite-plug
 npm install @lilydesignsystem/solid-headless @lilydesignsystem/themes
 ```
 
-One package holds the 473 core components, each a named export. The national identifiers (health, tax and identity numbers) are an add-on, `@lilydesignsystem/solid-headless-identifiers`.
+One package holds the 486 core components, each a named export. The national identifiers (health, tax and identity numbers) are an add-on, `@lilydesignsystem/solid-headless-identifiers`.
 
 ## Step 2 — Your first component
 

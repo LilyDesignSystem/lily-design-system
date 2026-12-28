@@ -14,7 +14,7 @@ Ffurflen gyswllt fach gyda meysydd wedi'u labelu a botwm cyflwyno, wedi'i chysyl
 
 ## Cyn i chi ddechrau
 
-Mae angen Node.js arnoch a bwndelwr neu unrhyw drefniant sy'n datrys mewnforion modiwl moel. Mae'r catalog yn cwmpasu 626 o'r 661 cydran; mae is-elfennau tabl ac ambell deulu o eitemau rhestr wedi'u gadael allan, oherwydd ni all elfen gyfaddas annibynnol sefyll yn lle `<tr>` neu `<li>`.
+Mae angen Node.js arnoch a bwndelwr neu unrhyw drefniant sy'n datrys mewnforion modiwl moel. Mae'r catalog yn cwmpasu 639 o'r 674 cydran; mae is-elfennau tabl ac ambell deulu o eitemau rhestr wedi'u gadael allan, oherwydd ni all elfen gyfaddas annibynnol sefyll yn lle `<tr>` neu `<li>`.
 
 ## Cam 1 — Gosod a chofrestru
 
@@ -66,7 +66,7 @@ Mae'r elfen yn creu `<button class="button">` go iawn y tu mewn iddi ei hun, fel
 
 ## Cam 4 — Ei steilio
 
-Mae'r bachau dosbarth ar yr elfennau mewnol, felly mae'r 63 thema a'ch CSS eich hun yn eu targedu fel ar HTML plaen:
+Mae'r bachau dosbarth ar yr elfennau mewnol, felly mae'r 74 thema a'ch CSS eich hun yn eu targedu fel ar HTML plaen:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

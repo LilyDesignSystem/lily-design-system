@@ -32,7 +32,7 @@
     <h2>Before you start</h2>
     <p>
         You need Node.js and a bundler or any setup that resolves bare module imports. The catalog
-        covers 626 of the 661 components; the table sub-elements and a few list-item families are
+        covers 639 of the 674 components; the table sub-elements and a few list-item families are
         left out, because an autonomous custom element cannot stand in for a <code>&lt;tr&gt;</code>
         or an <code>&lt;li&gt;</code>.
     </p>
@@ -106,7 +106,7 @@
 
     <h2>Step 4 — Style it</h2>
     <p>
-        The class hooks sit on the inner elements, so the 63 themes and your own CSS target them as
+        The class hooks sit on the inner elements, so the 74 themes and your own CSS target them as
         on plain HTML:
     </p>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->

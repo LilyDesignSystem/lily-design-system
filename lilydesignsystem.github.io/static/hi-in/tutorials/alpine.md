@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## चरण 4 — स्टाइल दें
 
-63 तैयार थीम में से एक लिंक करें, जो उन्हीं क्लास हुक को लक्ष्य करती हैं:
+74 तैयार थीम में से एक लिंक करें, जो उन्हीं क्लास हुक को लक्ष्य करती हैं:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

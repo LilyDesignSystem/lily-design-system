@@ -22,7 +22,7 @@ Ny til hodeløse komponenter? Du er på rett sted — hver veiledning forklarer 
 
 1. **Din første komponent** (~5 minutter) — velg rammeverket ditt nedenfor, hent koden og gjengi en Button.
 2. **Sett sammen og stil** (~5 minutter) — bygg et skjema med etiketter og stil det mot kebab-case-klassekrokene (del av hver rammeverksveiledning).
-3. **Gi det et tema** (~15 minutter) — bytt ut den håndskrevne CSS-en din med ett av de 63 ferdige temaene, og la deretter brukerne bytte ved kjøretid: [temaveiledning](https://lilydesignsystem.com/nb-001/tutorials/theming/).
+3. **Gi det et tema** (~15 minutter) — bytt ut den håndskrevne CSS-en din med ett av de 74 ferdige temaene, og la deretter brukerne bytte ved kjøretid: [temaveiledning](https://lilydesignsystem.com/nb-001/tutorials/theming/).
 4. **Respekter preferanser** (~15 minutter) — legg til valg av språk og tekststørrelse med preferansehjelperne: [hjelperveiledning](https://lilydesignsystem.com/nb-001/tutorials/helpers/).
 
 ## Velg rammeverk
@@ -109,7 +109,7 @@ Usikker? Start med [HTML](https://lilydesignsystem.com/nb-001/tutorials/html/) �
 
 ### Tema
 
-Lenk til ett av 63 ferdige temaer — NHS, GOV.UK, USWDS, lys, mørk og flere — overstyr det med din egen CSS, og legg til temabytte ved kjøretid med theme-picker-hjelperen.
+Lenk til ett av 74 ferdige temaer — NHS, GOV.UK, USWDS, lys, mørk og flere — overstyr det med din egen CSS, og legg til temabytte ved kjøretid med theme-picker-hjelperen.
 
 ~15 minutter
 

@@ -193,7 +193,7 @@ This headless component provides a native `<nav>` element with `aria-label` for 
 
 The consumer provides all CSS styling. The component renders with a `.navigation-menu` class for targeting. No default styles are included — this is a fully headless component.
 
-Overflow mode adds the sub-class hooks `.navigation-menu-list` (the list; give it `flex-wrap: wrap` for the no-script behaviour), `.navigation-menu-more` (the More `<li>`), `.navigation-menu-more-button` and `.navigation-menu-more-list` (the moved links, in normal flow), and the `[data-overflow="true"]` attribute on the root. The 63 reference themes style them in their shared "Overflow navigation" section.
+Overflow mode adds the sub-class hooks `.navigation-menu-list` (the list; give it `flex-wrap: wrap` for the no-script behaviour), `.navigation-menu-more` (the More `<li>`), `.navigation-menu-more-button` and `.navigation-menu-more-list` (the moved links, in normal flow), and the `[data-overflow="true"]` attribute on the root. The 74 reference themes style them in their shared "Overflow navigation" section.
 
 ## Testing
 

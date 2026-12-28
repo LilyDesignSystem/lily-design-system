@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## الخطوة 4 — نسّقه
 
-اربط إحدى السمات الـ63 الجاهزة، فهي تستهدف الأصناف نفسها:
+اربط إحدى السمات الـ74 الجاهزة، فهي تستهدف الأصناف نفسها:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

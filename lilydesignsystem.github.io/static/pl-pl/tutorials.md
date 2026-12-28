@@ -22,7 +22,7 @@ Nowy w komponentach bezgłowych? Jesteś we właściwym miejscu — każdy samou
 
 1. **Twój pierwszy komponent** (~5 minut) — wybierz poniżej swój framework, pobierz kod i wyrenderuj Button.
 2. **Składanie i stylizacja** (~5 minut) — zbuduj formularz z etykietami i ostyluj go za pomocą haków klas w kebab-case (część każdego samouczka frameworka).
-3. **Nadaj motyw** (~15 minut) — zamień ręcznie napisany CSS na jeden z 63 gotowych motywów, a następnie pozwól użytkownikom przełączać się w czasie działania: [samouczek o motywach](https://lilydesignsystem.com/pl-pl/tutorials/theming/).
+3. **Nadaj motyw** (~15 minut) — zamień ręcznie napisany CSS na jeden z 74 gotowych motywów, a następnie pozwól użytkownikom przełączać się w czasie działania: [samouczek o motywach](https://lilydesignsystem.com/pl-pl/tutorials/theming/).
 4. **Szanuj preferencje** (~15 minut) — dodaj wybór języka i rozmiaru tekstu za pomocą pomocników preferencji: [samouczek o pomocnikach](https://lilydesignsystem.com/pl-pl/tutorials/helpers/).
 
 ## Wybierz swój framework
@@ -109,7 +109,7 @@ Nie możesz się zdecydować? Zacznij od [HTML](https://lilydesignsystem.com/pl-
 
 ### Motywy
 
-Podlinkuj jeden z 63 gotowych motywów — NHS, GOV.UK, USWDS, jasny, ciemny i więcej — nadpisz go własnym CSS i dodaj przełączanie motywów w czasie działania za pomocą pomocnika theme-picker.
+Podlinkuj jeden z 74 gotowych motywów — NHS, GOV.UK, USWDS, jasny, ciemny i więcej — nadpisz go własnym CSS i dodaj przełączanie motywów w czasie działania za pomocą pomocnika theme-picker.
 
 ~15 minut
 

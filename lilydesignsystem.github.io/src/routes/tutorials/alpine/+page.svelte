@@ -119,7 +119,7 @@
     </div>
 
     <h2>Step 4 — Style it</h2>
-    <p>Link one of the 63 ready-made themes, which target the same class hooks:</p>
+    <p>Link one of the 74 ready-made themes, which target the same class hooks:</p>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
     <pre tabindex="0"><code>{`<link rel="stylesheet" href="/themes/light.css" />`}</code></pre>
     <p>Or write your own CSS against the hooks and the state the behaviour sets:</p>

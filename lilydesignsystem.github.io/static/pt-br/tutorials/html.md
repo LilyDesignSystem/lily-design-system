@@ -78,7 +78,7 @@ Escreva CSS contra os ganchos:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ou salte por completo a escrita de CSS à mão — ligue um dos 63 temas prontos e a mesma marcação ilumina-se:
+Ou salte por completo a escrita de CSS à mão — ligue um dos 74 temas prontos e a mesma marcação ilumina-se:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

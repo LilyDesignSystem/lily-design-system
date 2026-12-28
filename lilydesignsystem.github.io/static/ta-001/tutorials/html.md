@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-அல்லது கையால் CSS எழுதுவதை முற்றிலும் தவிர்க்கவும் — 63 தயார் தீம்களில் ஒன்றை இணைக்கவும், அதே மார்க்அப் ஒளிர்கிறது:
+அல்லது கையால் CSS எழுதுவதை முற்றிலும் தவிர்க்கவும் — 74 தயார் தீம்களில் ஒன்றை இணைக்கவும், அதே மார்க்அப் ஒளிர்கிறது:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

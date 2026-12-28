@@ -78,7 +78,7 @@ Scrie CSS pe cârlige:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Sau sari complet peste scrisul CSS-ului de mână — leagă una dintre cele 63 de teme gata făcute și același marcaj se luminează:
+Sau sari complet peste scrisul CSS-ului de mână — leagă una dintre cele 74 de teme gata făcute și același marcaj se luminează:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

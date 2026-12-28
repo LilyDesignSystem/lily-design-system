@@ -14,7 +14,7 @@ Necesitas sorprendentemente poco:
 
 - **Para el tutorial de HTML**: solo un navegador y un editor de texto. Ese es todo el equipo.
 - **Para Svelte, React, Vue, Angular o Nunjucks**: [git](https://git-scm.com/), Node 26 y pnpm 10 o posterior.
-- **Para Blazor**: git y el [SDK de .NET](https://dotnet.microsoft.com/) 8 o posterior.
+- **Para Blazor**: git y el [SDK de .NET](https://dotnet.microsoft.com/) 11 o posterior.
 
 ¿Eres nuevo en los componentes headless? Estás en el lugar adecuado: cada tutorial explica lo que ocurre sobre la marcha, y cada paso muestra el código exacto que debes copiar.
 
@@ -22,7 +22,7 @@ Necesitas sorprendentemente poco:
 
 1. **Tu primer componente** (~5 minutos): elige tu framework más abajo, obtén el código y renderiza un botón.
 2. **Compón y da estilo** (~5 minutos): construye un formulario con etiquetas y dale estilo con las clases de enlace en kebab-case (forma parte de cada tutorial de framework).
-3. **Ponle un tema** (~15 minutos): cambia tu CSS escrito a mano por uno de los 63 temas listos para usar y deja que los usuarios cambien de tema en tiempo de ejecución: [tutorial de temas](https://lilydesignsystem.com/es-001/tutorials/theming/).
+3. **Ponle un tema** (~15 minutos): cambia tu CSS escrito a mano por uno de los 74 temas listos para usar y deja que los usuarios cambien de tema en tiempo de ejecución: [tutorial de temas](https://lilydesignsystem.com/es-001/tutorials/theming/).
 4. **Respeta las preferencias** (~15 minutos): añade la selección de idioma y de tamaño del texto con los asistentes de preferencias: [tutorial de asistentes](https://lilydesignsystem.com/es-001/tutorials/helpers/).
 
 ## Elige tu framework
@@ -109,7 +109,7 @@ Macros renderizadas en el servidor para Eleventy y cualquier flujo de plantillas
 
 ### Temas
 
-Enlaza uno de los 63 temas listos para usar —NHS, GOV.UK, USWDS, claro, oscuro y más—, sobrescríbelo con tu propio CSS y añade el cambio de tema en tiempo de ejecución con el asistente theme-picker.
+Enlaza uno de los 74 temas listos para usar —NHS, GOV.UK, USWDS, claro, oscuro y más—, sobrescríbelo con tu propio CSS y añade el cambio de tema en tiempo de ejecución con el asistente theme-picker.
 
 ~15 minutos
 

@@ -78,7 +78,7 @@ Schrijf CSS tegen de haken:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Of sla het met de hand schrijven van CSS helemaal over — koppel een van de 63 kant-en-klare thema's en dezelfde markup licht op:
+Of sla het met de hand schrijven van CSS helemaal over — koppel een van de 74 kant-en-klare thema's en dezelfde markup licht op:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

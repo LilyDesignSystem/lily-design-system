@@ -2,7 +2,7 @@
 
 Title: Tutorial sa theming — Lily Design System
 
-Description: Lagyan ng tema ang Lily sa tatlong paraan: mag-link ng isa sa 63 handa nang tema, i-override ito gamit ang iyong CSS, at magdagdag ng runtime na pagpapalit ng tema gamit ang theme-picker helper.
+Description: Lagyan ng tema ang Lily sa tatlong paraan: mag-link ng isa sa 74 handa nang tema, i-override ito gamit ang iyong CSS, at magdagdag ng runtime na pagpapalit ng tema gamit ang theme-picker helper.
 
 # Theming
 
@@ -18,7 +18,7 @@ Tapusin muna ang [tutorial ng framework](https://lilydesignsystem.com/tl-001/tut
 
 ## Hakbang 1 — Mag-link ng handa nang tema
 
-Ang [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ang direktoryo ay may 63 standalone na stylesheet. Kopyahin ang mga ito sa mga static asset ng app mo at mag-link ng isa:
+Ang [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ang direktoryo ay may 74 standalone na stylesheet. Kopyahin ang mga ito sa mga static asset ng app mo at mag-link ng isa:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

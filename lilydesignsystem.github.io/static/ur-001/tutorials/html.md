@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-یا ہاتھ سے CSS لکھنا بالکل چھوڑ دیں — 63 تیار تھیموں میں سے ایک لنک کریں اور وہی مارک اپ جگمگا اٹھتا ہے:
+یا ہاتھ سے CSS لکھنا بالکل چھوڑ دیں — 74 تیار تھیموں میں سے ایک لنک کریں اور وہی مارک اپ جگمگا اٹھتا ہے:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

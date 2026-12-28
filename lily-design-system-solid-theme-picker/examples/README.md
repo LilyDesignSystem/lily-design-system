@@ -11,7 +11,7 @@ Every example assumes:
 - A directory of theme CSS files served at `/assets/themes/`
   (typically `public/assets/themes/light.css`,
   `public/assets/themes/dark.css`, …). The Lily themes catalog ships
-  63 ready-to-use themes.
+  74 ready-to-use themes.
 - Each theme CSS file scopes its tokens with
   `:root[data-theme="<slug>"]`.
 - Some CSS positions the dropdown. The control is an icon button that

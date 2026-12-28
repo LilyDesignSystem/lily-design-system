@@ -78,7 +78,7 @@ Skrifaðu CSS gegn krókunum:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Eða slepptu handskrifuðu CSS alveg — tengdu eitt af 63 tilbúnu þemunum og sama markup lifnar við:
+Eða slepptu handskrifuðu CSS alveg — tengdu eitt af 74 tilbúnu þemunum og sama markup lifnar við:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -85,7 +85,7 @@ npm install alpinejs @lilydesignsystem/alpine-headless
 
 ## Шаг 4 — Оформите
 
-Подключите одну из 63 готовых тем, которые используют те же классы:
+Подключите одну из 74 готовых тем, которые используют те же классы:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

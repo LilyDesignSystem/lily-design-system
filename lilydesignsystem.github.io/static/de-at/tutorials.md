@@ -22,7 +22,7 @@ Neu bei Headless-Komponenten? Dann sind Sie hier richtig – jede Anleitung erkl
 
 1. **Ihre erste Komponente** (ca. 5 Minuten) – wählen Sie unten Ihr Framework, holen Sie den Code und rendern Sie einen Button.
 2. **Zusammensetzen und gestalten** (ca. 5 Minuten) – bauen Sie ein beschriftetes Formular und gestalten Sie es über die Klassen-Hooks in Kebab-Case (Teil jeder Framework-Anleitung).
-3. **Mit einem Theme versehen** (ca. 15 Minuten) – tauschen Sie Ihr selbst geschriebenes CSS gegen eines der 63 fertigen Themes und lassen Sie Nutzer dann zur Laufzeit wechseln: [Theming-Anleitung](https://lilydesignsystem.com/de-at/tutorials/theming/).
+3. **Mit einem Theme versehen** (ca. 15 Minuten) – tauschen Sie Ihr selbst geschriebenes CSS gegen eines der 74 fertigen Themes und lassen Sie Nutzer dann zur Laufzeit wechseln: [Theming-Anleitung](https://lilydesignsystem.com/de-at/tutorials/theming/).
 4. **Einstellungen respektieren** (ca. 15 Minuten) – fügen Sie mit den Einstellungshelfern die Auswahl von Sprache und Textgröße hinzu: [Helfer-Anleitung](https://lilydesignsystem.com/de-at/tutorials/helpers/).
 
 ## Wählen Sie Ihr Framework
@@ -109,7 +109,7 @@ Unentschlossen? Beginnen Sie mit [HTML](https://lilydesignsystem.com/de-at/tutor
 
 ### Theming
 
-Binden Sie eines von 63 fertigen Themes ein – NHS, GOV.UK, USWDS, hell, dunkel und mehr –, überschreiben Sie es mit eigenem CSS und fügen Sie mit dem Helfer theme-picker einen Theme-Wechsel zur Laufzeit hinzu.
+Binden Sie eines von 74 fertigen Themes ein – NHS, GOV.UK, USWDS, hell, dunkel und mehr –, überschreiben Sie es mit eigenem CSS und fügen Sie mit dem Helfer theme-picker einen Theme-Wechsel zur Laufzeit hinzu.
 
 ca. 15 Minuten
 

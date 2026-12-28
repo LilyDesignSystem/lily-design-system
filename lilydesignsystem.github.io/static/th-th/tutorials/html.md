@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-หรือข้ามการเขียน CSS เองไปเลย — ลิงก์ธีมสำเร็จรูปหนึ่งใน 63 ธีม แล้วมาร์กอัปเดิมก็จะสว่างขึ้นทันที:
+หรือข้ามการเขียน CSS เองไปเลย — ลิงก์ธีมสำเร็จรูปหนึ่งใน 74 ธีม แล้วมาร์กอัปเดิมก็จะสว่างขึ้นทันที:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -14,7 +14,7 @@ Un petit formulaire de contact — champ avec étiquette, bouton d'envoi, `@bind
 
 ## Avant de commencer
 
-Il vous faut git et le SDK .NET 8 ou plus récent. Tout projet Blazor convient — Blazor Web App, Server ou WebAssembly.
+Il vous faut git et le SDK .NET 11 ou plus récent. Tout projet Blazor convient — Blazor Web App, Server ou WebAssembly.
 
 ## Étape 1 — Récupérer le code
 

@@ -32,7 +32,7 @@ Framework bakoitzak hiru mailako stack bera du. Sakabanatzaile-trebetasunak fram
 | Vue | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [trebetasuna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components bi norabideetan salbuespena da: bere katalogo buru gabea nahita 581etik 546ko irismena da (elementu pertsonalizatu natiboak, framework-exekuziorik gabe; beste 35 osagaiak betiko baztertuta daude), eta oraindik ez dago Web Components adibide-aplikaziorik — bere sakabanatzaile-trebetasunak hala dio, bat badagoela ziurtatu beharrean.
+Web Components bi norabideetan salbuespena da: bere katalogo buru gabea nahita 674etik 639ko irismena da (elementu pertsonalizatu natiboak, framework-exekuziorik gabe; beste 35 osagaiak betiko baztertuta daude), eta oraindik ez dago Web Components adibide-aplikaziorik — bere sakabanatzaile-trebetasunak hala dio, bat badagoela ziurtatu beharrean.
 
 ## Gehitu trebetasun bat
 

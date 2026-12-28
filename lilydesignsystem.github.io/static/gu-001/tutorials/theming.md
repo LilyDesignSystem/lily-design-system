@@ -2,7 +2,7 @@
 
 Title: થીમ ટ્યુટોરિયલ — Lily Design System
 
-Description: Lily ને ત્રણ રીતે થીમ આપો: 63 તૈયાર થીમમાંથી એક લિંક કરો, તમારા CSS થી ઓવરરાઇડ કરો, અને theme-picker સહાયક સાથે ચાલતી વખતે થીમ બદલવું ઉમેરો.
+Description: Lily ને ત્રણ રીતે થીમ આપો: 74 તૈયાર થીમમાંથી એક લિંક કરો, તમારા CSS થી ઓવરરાઇડ કરો, અને theme-picker સહાયક સાથે ચાલતી વખતે થીમ બદલવું ઉમેરો.
 
 # થીમ
 
@@ -18,7 +18,7 @@ Lily ઘટકોમાં સ્થિર ક્લાસ હૂક અને �
 
 ## પગલું 1 — તૈયાર થીમ લિંક કરો
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ડિરેક્ટરીમાં 63 સ્વતંત્ર સ્ટાઇલશીટ છે. તેમને તમારી એપની સ્થિર અસ્કયામતોમાં કૉપી કરો અને એક લિંક કરો:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ડિરેક્ટરીમાં 74 સ્વતંત્ર સ્ટાઇલશીટ છે. તેમને તમારી એપની સ્થિર અસ્કયામતોમાં કૉપી કરો અને એક લિંક કરો:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

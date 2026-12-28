@@ -78,7 +78,7 @@ Write CSS against di hooks:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Or skip to write CSS by hand completely — link one of di 63 ready-made themes and di same markup go light up:
+Or skip to write CSS by hand completely — link one of di 74 ready-made themes and di same markup go light up:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

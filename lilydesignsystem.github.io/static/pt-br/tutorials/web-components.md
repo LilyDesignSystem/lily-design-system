@@ -14,7 +14,7 @@ Um pequeno formulário de contacto com campos rotulados e um botão de envio, li
 
 ## Antes de começar
 
-Precisa de Node.js e de um bundler ou de qualquer configuração que resolva importações de módulos sem caminho. O catálogo cobre 626 dos 661 componentes; os subelementos de tabela e algumas famílias de itens de lista ficam de fora, porque um elemento personalizado autónomo não pode substituir um `<tr>` ou um `<li>`.
+Precisa de Node.js e de um bundler ou de qualquer configuração que resolva importações de módulos sem caminho. O catálogo cobre 639 dos 674 componentes; os subelementos de tabela e algumas famílias de itens de lista ficam de fora, porque um elemento personalizado autónomo não pode substituir um `<tr>` ou um `<li>`.
 
 ## Passo 1 — Instalar e registar
 
@@ -66,7 +66,7 @@ O elemento gera um `<button class="button">` real dentro de si, por isso Enter, 
 
 ## Passo 4 — Estilizar
 
-As classes estão nos elementos internos, por isso os 63 temas e o seu próprio CSS visam-nos como em HTML simples:
+As classes estão nos elementos internos, por isso os 74 temas e o seu próprio CSS visam-nos como em HTML simples:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

@@ -78,7 +78,7 @@ Tulis CSS terhadap kait:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Atau lewati sama sekali penulisan CSS secara manual — tautkan salah satu dari 63 tema siap pakai dan markup yang sama menyala:
+Atau lewati sama sekali penulisan CSS secara manual — tautkan salah satu dari 74 tema siap pakai dan markup yang sama menyala:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

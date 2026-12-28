@@ -22,7 +22,7 @@ Meglepően kevés kell hozzá:
 
 1. **Az első komponensed** (~5 perc) – válaszd ki lent a keretrendszeredet, szerezd meg a kódot, és jeleníts meg egy Buttont.
 2. **Összeállítás és stílusozás** (~5 perc) – építs egy címkézett űrlapot, és stílusozd a kebab-case osztályhorgokra (minden keretrendszer-oktatóanyag része).
-3. **Adj neki témát** (~15 perc) – cseréld le a kézzel írt CSS-edet az 63 kész téma egyikére, majd hagyd, hogy a felhasználók futásidőben váltsanak: [témázási oktatóanyag](https://lilydesignsystem.com/hu-001/tutorials/theming/).
+3. **Adj neki témát** (~15 perc) – cseréld le a kézzel írt CSS-edet az 74 kész téma egyikére, majd hagyd, hogy a felhasználók futásidőben váltsanak: [témázási oktatóanyag](https://lilydesignsystem.com/hu-001/tutorials/theming/).
 4. **Tartsd tiszteletben a beállításokat** (~15 perc) – adj hozzá nyelv- és szövegméret-választást a beállítássegédekkel: [segédek oktatóanyaga](https://lilydesignsystem.com/hu-001/tutorials/helpers/).
 
 ## Válaszd ki a keretrendszeredet
@@ -109,7 +109,7 @@ Nem tudsz dönteni? Kezdd a [HTML](https://lilydesignsystem.com/hu-001/tutorials
 
 ### Témázás
 
-Linkeld be az 63 kész téma egyikét – NHS, GOV.UK, USWDS, világos, sötét és több – írd felül a saját CSS-eddel, és adj hozzá futásidejű témaváltást a theme-picker segéddel.
+Linkeld be az 74 kész téma egyikét – NHS, GOV.UK, USWDS, világos, sötét és több – írd felül a saját CSS-eddel, és adj hozzá futásidejű témaváltást a theme-picker segéddel.
 
 ~15 perc
 

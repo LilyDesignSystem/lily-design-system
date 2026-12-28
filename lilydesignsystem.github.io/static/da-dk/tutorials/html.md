@@ -78,7 +78,7 @@ Skriv CSS mod krogene:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Eller spring håndskrevet CSS helt over — link et af de 63 færdige temaer, og den samme markup lyser op:
+Eller spring håndskrevet CSS helt over — link et af de 74 færdige temaer, og den samme markup lyser op:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

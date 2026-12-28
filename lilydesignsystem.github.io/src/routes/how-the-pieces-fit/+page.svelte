@@ -18,7 +18,7 @@
   <h2>The layers</h2>
   <ul>
     <li>
-      <strong>Catalog</strong> — 583 named components in
+      <strong>Catalog</strong> — 674 named components in
       <code>components.tsv</code>, each with a slug, a root HTML element, ARIA
       and a keyboard contract. It is the shared vocabulary every other layer
       is built from. Reach for it to learn what exists and what it is called.
@@ -38,7 +38,7 @@
       when the interaction is the product, not just a part.
     </li>
     <li>
-      <strong>Themes</strong> — 57 plain stylesheets that dress the class
+      <strong>Themes</strong> — 74 plain stylesheets that dress the class
       hooks. Reach for one to see the components styled, or as the start of
       your own.
     </li>

@@ -78,7 +78,7 @@ Schreibe CSS gegen die Hooks:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Oder spar dir das Handschreiben von CSS ganz — binde eines der 63 fertigen Themes ein, und dasselbe Markup leuchtet auf:
+Oder spar dir das Handschreiben von CSS ganz — binde eines der 74 fertigen Themes ein, und dasselbe Markup leuchtet auf:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

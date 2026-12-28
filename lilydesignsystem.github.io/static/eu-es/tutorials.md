@@ -22,7 +22,7 @@ Osagai buru gabeetan berria? Toki egokian zaude — tutorial bakoitzak azaltzen 
 
 1. **Zure lehen osagaia** (~5 minutu) — aukeratu zure framework-a behean, lortu kodea eta errendatu Button bat.
 2. **Konposatu eta estilatu** (~5 minutu) — eraiki etiketadun formulario bat eta estilatu kebab-case klase-gakoen kontra (framework tutorial bakoitzaren zati).
-3. **Jarri gai bat** (~15 minutu) — ordezkatu eskuz idatzitako CSSa prest dauden 63 gaietako batekin, eta utzi erabiltzaileei exekuzio-garaian aldatzen: [gaien tutoriala](https://lilydesignsystem.com/eu-es/tutorials/theming/).
+3. **Jarri gai bat** (~15 minutu) — ordezkatu eskuz idatzitako CSSa prest dauden 74 gaietako batekin, eta utzi erabiltzaileei exekuzio-garaian aldatzen: [gaien tutoriala](https://lilydesignsystem.com/eu-es/tutorials/theming/).
 4. **Errespetatu lehentasunak** (~15 minutu) — gehitu hizkuntza eta testu-tamaina aukeratzeko aukera lehentasun-laguntzaileekin: [laguntzaileen tutoriala](https://lilydesignsystem.com/eu-es/tutorials/helpers/).
 
 ## Aukeratu zure framework-a
@@ -109,7 +109,7 @@ Zalantzan? Hasi [HTML](https://lilydesignsystem.com/eu-es/tutorials/html/) — r
 
 ### Gaiak
 
-Lotu prest dauden 63 gaietako bat — NHS, GOV.UK, USWDS, argia, iluna eta gehiago — gainidatzi zure CSSarekin, eta gehitu exekuzio-garaiko gai-aldaketa theme-picker laguntzailearekin.
+Lotu prest dauden 74 gaietako bat — NHS, GOV.UK, USWDS, argia, iluna eta gehiago — gainidatzi zure CSSarekin, eta gehitu exekuzio-garaiko gai-aldaketa theme-picker laguntzailearekin.
 
 ~15 minutu
 

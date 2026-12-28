@@ -78,7 +78,7 @@ Ysgrifennwch CSS yn erbyn y bachau:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Neu hepgorwch ysgrifennu CSS â llaw yn gyfan gwbl — cysylltwch un o'r 63 thema barod ac mae'r un marcio yn goleuo:
+Neu hepgorwch ysgrifennu CSS â llaw yn gyfan gwbl — cysylltwch un o'r 74 thema barod ac mae'r un marcio yn goleuo:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

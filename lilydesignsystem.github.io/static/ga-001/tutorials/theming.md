@@ -2,7 +2,7 @@
 
 Title: Teagasc téamaí — Lily Design System
 
-Description: Tabhair téama do Lily ar thrí bhealach: nasc ceann de na 63 téama réamhdhéanta, sáraigh é le do CSS féin agus cuir malartú téama ag am rite leis le theme-picker.
+Description: Tabhair téama do Lily ar thrí bhealach: nasc ceann de na 74 téama réamhdhéanta, sáraigh é le do CSS féin agus cuir malartú téama ag am rite leis le theme-picker.
 
 # Téamaí
 
@@ -18,7 +18,7 @@ Críochnaigh an [teagasc creata](https://lilydesignsystem.com/ga-001/tutorials/)
 
 ## Céim 1 — Nasc téama réamhdhéanta
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) tá 63 bileog stíle neamhspleácha san eolaire. Cóipeáil iad isteach i sócmhainní statacha d'app agus nasc ceann amháin:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) tá 74 bileog stíle neamhspleácha san eolaire. Cóipeáil iad isteach i sócmhainní statacha d'app agus nasc ceann amháin:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

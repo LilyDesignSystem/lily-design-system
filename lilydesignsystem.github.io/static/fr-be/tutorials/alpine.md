@@ -85,7 +85,7 @@ Le comportement lui donne `role="switch"` et maintient `aria-checked` à jour qu
 
 ## Étape 4 — Le styliser
 
-Liez l'un des 63 thèmes prêts à l'emploi, qui ciblent les mêmes classes :
+Liez l'un des 74 thèmes prêts à l'emploi, qui ciblent les mêmes classes :
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

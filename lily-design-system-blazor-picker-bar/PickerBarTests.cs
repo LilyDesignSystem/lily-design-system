@@ -51,7 +51,7 @@ public class PickerBarTests : TestContext
     // =================================================================
 
     [Fact]
-    public void Section_5_1_DefaultThemes_Has_All_63_Slugs()
+    public void Section_5_1_DefaultThemes_Has_Every_Slug()
     {
         Assert.Equal(74, PickerBar.DefaultThemes.Count);
     }

@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-או דלגו לגמרי על כתיבת CSS ביד — קשרו אחת מ-63 ערכות הנושא המוכנות ואותו סימון נדלק:
+או דלגו לגמרי על כתיבת CSS ביד — קשרו אחת מ-74 ערכות הנושא המוכנות ואותו סימון נדלק:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

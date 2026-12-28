@@ -2,7 +2,7 @@
 
 Title: Þemakennsluefni — Lily Design System
 
-Description: Settu þema á Lily á þrjá vegu: tengdu eitt af 63 tilbúnum þemum, hnekktu því með þínu CSS og bættu við þemaskiptum á keyrslutíma með theme-picker hjálpartækinu.
+Description: Settu þema á Lily á þrjá vegu: tengdu eitt af 74 tilbúnum þemum, hnekktu því með þínu CSS og bættu við þemaskiptum á keyrslutíma með theme-picker hjálpartækinu.
 
 # Þemu
 
@@ -18,7 +18,7 @@ Ljúktu við [rammakennsluefnið](https://lilydesignsystem.com/is-001/tutorials/
 
 ## Skref 1 — Tengdu tilbúið þema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) mappan inniheldur 63 sjálfstæð stílblöð. Afritaðu þau í kyrrstæðar eignir forritsins og tengdu eitt:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) mappan inniheldur 74 sjálfstæð stílblöð. Afritaðu þau í kyrrstæðar eignir forritsins og tengdu eitt:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

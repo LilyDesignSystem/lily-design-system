@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Или вовсе пропустите написание CSS вручную — подключите одну из 63 готовых тем, и та же разметка засияет:
+Или вовсе пропустите написание CSS вручную — подключите одну из 74 готовых тем, и та же разметка засияет:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

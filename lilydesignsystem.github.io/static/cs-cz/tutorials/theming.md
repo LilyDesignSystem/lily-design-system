@@ -2,7 +2,7 @@
 
 Title: Návod k tématům — Lily Design System
 
-Description: Dejte Lily téma třemi způsoby: připojte jedno z 63 hotových témat, přepište ho svým CSS a přidejte přepínání tématu za běhu pomocníkem theme-picker.
+Description: Dejte Lily téma třemi způsoby: připojte jedno z 74 hotových témat, přepište ho svým CSS a přidejte přepínání tématu za běhu pomocníkem theme-picker.
 
 # Témata
 
@@ -18,7 +18,7 @@ Nejprve dokončete [návod k frameworku](https://lilydesignsystem.com/cs-cz/tuto
 
 ## Krok 1 — Připojte hotové téma
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) adresář obsahuje 63 samostatných stylopisů. Zkopírujte je do statických zdrojů své aplikace a připojte jeden:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) adresář obsahuje 74 samostatných stylopisů. Zkopírujte je do statických zdrojů své aplikace a připojte jeden:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

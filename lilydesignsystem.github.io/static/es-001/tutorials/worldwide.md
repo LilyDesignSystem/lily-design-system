@@ -89,6 +89,6 @@ La cuadrícula de datos, el tablero kanban, el calendario, el diagrama de Gantt 
 ## Próximos pasos
 
 - [Formación](https://lilydesignsystem.com/es-001/training/) — ocho módulos, cada uno con un ejercicio y una autoevaluación.
-- [Identificadores nacionales](https://lilydesignsystem.com/components/): 164 componentes para 82 tipos de identificador en más de 50 países, cada uno con un `-input` y un `-view`.
+- [Identificadores nacionales](https://lilydesignsystem.com/components/): 188 componentes para 94 tipos de identificador en más de 50 países, cada uno con un `-input` y un `-view`.
 - [Ayudantes de preferencias](https://lilydesignsystem.com/es-001/tutorials/helpers/): idioma, tamaño de texto, movimiento y zona horaria.
 - [Idiomas](https://lilydesignsystem.com/es-001/locales/): los idiomas que cubren el sitio y los paquetes de etiquetas.

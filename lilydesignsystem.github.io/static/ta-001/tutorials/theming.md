@@ -2,7 +2,7 @@
 
 Title: தீம் பயிற்சி — Lily Design System
 
-Description: Lily க்கு மூன்று வழிகளில் தீம் அளியுங்கள்: 63 தயார் தீம்களில் ஒன்றை இணையுங்கள், உங்கள் CSS ஆல் மேலெழுதுங்கள், theme-picker உதவியாளருடன் இயங்கும் போதே தீம் மாற்றத்தைச் சேர்க்கவும்.
+Description: Lily க்கு மூன்று வழிகளில் தீம் அளியுங்கள்: 74 தயார் தீம்களில் ஒன்றை இணையுங்கள், உங்கள் CSS ஆல் மேலெழுதுங்கள், theme-picker உதவியாளருடன் இயங்கும் போதே தீம் மாற்றத்தைச் சேர்க்கவும்.
 
 # தீம்கள்
 
@@ -18,7 +18,7 @@ Lily கூறுகளுக்கு நிலையான வகுப்ப�
 
 ## படி 1 — தயார் தீமை இணையுங்கள்
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) அடைவில் 63 தனித்த நடைத்தாள்கள் உள்ளன. அவற்றை உங்கள் பயன்பாட்டின் நிலையான சொத்துகளில் நகலெடுத்து ஒன்றை இணையுங்கள்:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) அடைவில் 74 தனித்த நடைத்தாள்கள் உள்ளன. அவற்றை உங்கள் பயன்பாட்டின் நிலையான சொத்துகளில் நகலெடுத்து ஒன்றை இணையுங்கள்:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

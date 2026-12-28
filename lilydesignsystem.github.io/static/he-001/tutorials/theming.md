@@ -2,7 +2,7 @@
 
 Title: מדריך ערכות נושא — Lily Design System
 
-Description: תנו ל-Lily ערכת נושא בשלוש דרכים: קשרו אחת מ-63 ערכות הנושא המוכנות, עקפו אותה עם ה-CSS שלכם, והוסיפו החלפת ערכת נושא בזמן ריצה עם העוזר theme-picker.
+Description: תנו ל-Lily ערכת נושא בשלוש דרכים: קשרו אחת מ-74 ערכות הנושא המוכנות, עקפו אותה עם ה-CSS שלכם, והוסיפו החלפת ערכת נושא בזמן ריצה עם העוזר theme-picker.
 
 # ערכות נושא
 
@@ -18,7 +18,7 @@ Description: תנו ל-Lily ערכת נושא בשלוש דרכים: קשרו א
 
 ## שלב 1 — קשרו ערכת נושא מוכנה
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) הספרייה כוללת 63 גיליונות סגנון עצמאיים. העתיקו אותם לנכסים הסטטיים של האפליקציה וקשרו אחד:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) הספרייה כוללת 74 גיליונות סגנון עצמאיים. העתיקו אותם לנכסים הסטטיים של האפליקציה וקשרו אחד:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

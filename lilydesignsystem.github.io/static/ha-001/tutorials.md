@@ -22,7 +22,7 @@ Sabo ne ga abubuwa marasa kai? Kana wurin da ya dace — kowace koyarwa tana bay
 
 1. **Ɓangarenka na farko** (~minti 5) — zaɓi tsarin aikinka a ƙasa, ɗauki lambar, kuma nuna Button.
 2. **Haɗa kuma yi ado** (~minti 5) — gina fom mai lakabi kuma yi masa ado bisa ƙugiyoyin aji na kebab-case (ɓangare na kowace koyarwar tsarin aiki).
-3. **Ba shi jigo** (~minti 15) — maye gurbin CSS ɗinka da aka rubuta da hannu da ɗaya daga cikin jigogi 63 da aka shirya, sannan ka bar masu amfani su canza lokacin gudu: [koyarwar jigo](https://lilydesignsystem.com/ha-001/tutorials/theming/).
+3. **Ba shi jigo** (~minti 15) — maye gurbin CSS ɗinka da aka rubuta da hannu da ɗaya daga cikin jigogi 74 da aka shirya, sannan ka bar masu amfani su canza lokacin gudu: [koyarwar jigo](https://lilydesignsystem.com/ha-001/tutorials/theming/).
 4. **Girmama zaɓuka** (~minti 15) — ƙara zaɓen harshe da girman rubutu tare da masu taimakon zaɓi: [koyarwar masu taimako](https://lilydesignsystem.com/ha-001/tutorials/helpers/).
 
 ## Zaɓi tsarin aikinka
@@ -109,7 +109,7 @@ Ka rasa yadda za ka zaɓa? Fara da [HTML](https://lilydesignsystem.com/ha-001/tu
 
 ### Jigo
 
-Haɗa ɗaya daga cikin jigogi 63 da aka shirya — NHS, GOV.UK, USWDS, haske, duhu, da ƙari — rinjaye shi da CSS ɗinka, kuma ƙara sauya jigo lokacin gudu tare da mai taimakon theme-picker.
+Haɗa ɗaya daga cikin jigogi 74 da aka shirya — NHS, GOV.UK, USWDS, haske, duhu, da ƙari — rinjaye shi da CSS ɗinka, kuma ƙara sauya jigo lokacin gudu tare da mai taimakon theme-picker.
 
 ~minti 15
 

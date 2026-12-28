@@ -78,7 +78,7 @@ Skrifewgh CSS orth an krogow:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Po omholyewgh a skrifa CSS dre leuv yn tien — kevrewgh onan a'n 63 tebel parys ha'n keth markup a wra golowi:
+Po omholyewgh a skrifa CSS dre leuv yn tien — kevrewgh onan a'n 74 tebel parys ha'n keth markup a wra golowi:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

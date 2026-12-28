@@ -101,7 +101,7 @@ This headless component provides a modal `<dialog>` opened with `showModal()` (t
 
 ## Reduced motion
 
-Reduced motion changes how content appears, never whether it does. Apply it in consumer CSS under `@media (prefers-reduced-motion: reduce)` and under the `motion-picker`'s `[data-motion="reduce"]` on the document root (the 63 reference themes already honour both for the preference hooks they style). For a drawer:
+Reduced motion changes how content appears, never whether it does. Apply it in consumer CSS under `@media (prefers-reduced-motion: reduce)` and under the `motion-picker`'s `[data-motion="reduce"]` on the document root (the 74 reference themes already honour both for the preference hooks they style). For a drawer:
 
 - **Suppress:** the slide-in and slide-out, and any backdrop fade longer than about 100 ms. Show and hide the drawer and its backdrop at once.
 - **Keep:** the focus rules exactly as they are: focus moves into the drawer when it opens and returns to the trigger when it closes, Escape closes it, and the backdrop is present immediately. Motion never decides when the drawer is usable.

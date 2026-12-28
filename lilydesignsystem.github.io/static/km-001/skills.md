@@ -32,7 +32,7 @@ Lily ដឹកជញ្ជូនជំនាញដែលផ្តោតអារ
 | Vue | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [ជំនាញ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components ជាករណីលើកលែងតែមួយក្នុងទិសទាំងពីរ៖ កាតាឡុកគ្មានក្បាលរបស់វាមានវិសាលភាពដោយចេតនា ៥៣៦ ក្នុងចំណោម ៥៧១ (ធាតុផ្ទាល់ខ្លួនដើម គ្មានពេលដំណើរការក្របខណ្ឌ; សមាសភាគ ៣៥ ផ្សេងទៀតត្រូវបានដកចេញជាអចិន្ត្រៃយ៍) ហើយមិនទាន់មានកម្មវិធីគំរូ Web Components ទេ — ជំនាញឆត្ររបស់វាបញ្ជាក់ដូច្នេះ ជាជាងបង្កប់ន័យថាមាន។
+Web Components ជាករណីលើកលែងតែមួយក្នុងទិសទាំងពីរ៖ កាតាឡុកគ្មានក្បាលរបស់វាមានវិសាលភាពដោយចេតនា ៦៣៩ ក្នុងចំណោម ៦៧៤ (ធាតុផ្ទាល់ខ្លួនដើម គ្មានពេលដំណើរការក្របខណ្ឌ; សមាសភាគ ៣៥ ផ្សេងទៀតត្រូវបានដកចេញជាអចិន្ត្រៃយ៍) ហើយមិនទាន់មានកម្មវិធីគំរូ Web Components ទេ — ជំនាញឆត្ររបស់វាបញ្ជាក់ដូច្នេះ ជាជាងបង្កប់ន័យថាមាន។
 
 ## បន្ថែមជំនាញមួយ
 

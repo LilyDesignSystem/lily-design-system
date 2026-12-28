@@ -85,7 +85,7 @@ The behaviour gives it `role="switch"` and keeps `aria-checked` in step as Enter
 
 ## Step 4 — Style it
 
-Link one of the 63 ready-made themes, which target the same class hooks:
+Link one of the 74 ready-made themes, which target the same class hooks:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

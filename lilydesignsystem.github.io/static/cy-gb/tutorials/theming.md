@@ -2,7 +2,7 @@
 
 Title: Tiwtorial themâu — Lily Design System
 
-Description: Themeiwch Lily mewn tair ffordd: cysylltwch un o'r 63 thema barod, diystyrwch hi gyda'ch CSS, ac ychwanegwch newid thema yn ystod rhedeg gyda'r cynorthwyydd theme-picker.
+Description: Themeiwch Lily mewn tair ffordd: cysylltwch un o'r 74 thema barod, diystyrwch hi gyda'ch CSS, ac ychwanegwch newid thema yn ystod rhedeg gyda'r cynorthwyydd theme-picker.
 
 # Themâu
 
@@ -18,7 +18,7 @@ Gorffennwch yn gyntaf y [tiwtorial fframwaith](https://lilydesignsystem.com/cy-g
 
 ## Cam 1 — Cysylltu thema barod
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Mae'r cyfeiriadur yn cynnwys 63 taflen arddull annibynnol. Copïwch nhw i asedau statig eich ap a chysylltwch un:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) Mae'r cyfeiriadur yn cynnwys 74 taflen arddull annibynnol. Copïwch nhw i asedau statig eich ap a chysylltwch un:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

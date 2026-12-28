@@ -54,7 +54,7 @@ Description: កម្មវិធីគំរូដែលបានដំណើ�
 
 ### Blazor Web
 
-កម្មវិធី Blazor Web ជាមួយសមាសភាគ Razor។ ងាយស្រួលជាមួយម៉ាស៊ីនមេ និង WebAssembly ជាមួយមូលដ្ឋាន .NET 10។
+កម្មវិធី Blazor Web ជាមួយសមាសភាគ Razor។ ងាយស្រួលជាមួយម៉ាស៊ីនមេ និង WebAssembly ជាមួយមូលដ្ឋាន .NET 11។
 
 → មើលនៅលើ GitHub
 

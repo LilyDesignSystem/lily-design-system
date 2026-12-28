@@ -2,7 +2,7 @@
 
 Title: Dyskans tebelyow — Lily Design System
 
-Description: Rewgh tebel dhe Lily yn tri fordh: kevrewgh onan a'n 63 tebel parys, gorholewgh anodho gans dha CSS, ha keworrewgh chanj tebel y'n termyn-dyrghas gans an gweresor theme-picker.
+Description: Rewgh tebel dhe Lily yn tri fordh: kevrewgh onan a'n 74 tebel parys, gorholewgh anodho gans dha CSS, ha keworrewgh chanj tebel y'n termyn-dyrghas gans an gweresor theme-picker.
 
 # Tebelyow
 
@@ -18,7 +18,7 @@ Gorfennewgh an [dyskans framwyth](https://lilydesignsystem.com/kw-001/tutorials/
 
 ## Kamm 1 — Kevrewgh tebel parys
 
-An [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) a'n jeves 63 folen-stil dre-honan. Kopiewgh anedha dhe asetow stedhek dha app ha kevrewgh onan:
+An [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) a'n jeves 74 folen-stil dre-honan. Kopiewgh anedha dhe asetow stedhek dha app ha kevrewgh onan:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

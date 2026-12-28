@@ -62,7 +62,7 @@ comes entirely from a runtime theme stylesheet — a managed
 `<link data-lily-theme-picker>` that the `theme-picker` helper swaps among
 `/themes/*.css` (NHS England for patients by default) — not from bundled
 component CSS; `src/styles/app-shell.css` holds only the fixed app-shell
-chrome no theme should style. Reading this CSS (or any of the 63 reference
+chrome no theme should style. Reading this CSS (or any of the 74 reference
 theme stylesheets under root `themes/`) is a working answer to "how would I
 style this component."
 

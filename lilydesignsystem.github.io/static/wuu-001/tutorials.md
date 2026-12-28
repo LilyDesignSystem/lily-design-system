@@ -22,7 +22,7 @@ Description: Lily 分步教程：侬个第一个组件、样式设置、现成�
 
 1. **侬个第一个组件**（约 5 分钟）——在下方选择侬个框架，获取代码，渲染一个按钮。
 2. **组合并设置样式**（约 5 分钟）——构建一个带标签个表单，并依据 kebab-case 类钩子为伊设置样式（每个框架教程个一部分）。
-3. **应用主题**（约 15 分钟）——把侬手写个 CSS 换成 63 个现成主题之一，然后让用户在运行时切换：[主题教程](https://lilydesignsystem.com/wuu-001/tutorials/theming/)。
+3. **应用主题**（约 15 分钟）——把侬手写个 CSS 换成 74 个现成主题之一，然后让用户在运行时切换：[主题教程](https://lilydesignsystem.com/wuu-001/tutorials/theming/)。
 4. **尊重偏好**（约 15 分钟）——用偏好辅助组件添加语言搭文字大小选择：[辅助组件教程](https://lilydesignsystem.com/wuu-001/tutorials/helpers/)。
 
 ## 选择侬个框架
@@ -109,7 +109,7 @@ Svelte 5 runes、代码片段搭 `bind:value` 双向绑定。
 
 ### 主题
 
-链接 63 个现成主题之一——NHS、GOV.UK、USWDS、浅色、深色等——用侬自己个 CSS 覆盖伊，并借助 theme-picker 辅助组件添加运行时主题切换。
+链接 74 个现成主题之一——NHS、GOV.UK、USWDS、浅色、深色等——用侬自己个 CSS 覆盖伊，并借助 theme-picker 辅助组件添加运行时主题切换。
 
 约 15 分钟
 

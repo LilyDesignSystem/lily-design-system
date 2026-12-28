@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-或者完全勿用手写 CSS——链接 63 套现成主题之一，同样个标记就会焕然一新：
+或者完全勿用手写 CSS——链接 74 套现成主题之一，同样个标记就会焕然一新：
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

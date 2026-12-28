@@ -1,6 +1,6 @@
 # Lily Design System™ — Themes
 
-`@lilydesignsystem/themes` packages the 63 reference theme stylesheets
+`@lilydesignsystem/themes` packages the 74 reference theme stylesheets
 that live at the canonical monorepo root
 ([`themes/`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes))
 as an installable npm package, so a consumer who wants Lily's default
@@ -9,7 +9,7 @@ look does not have to clone the monorepo or hand-copy CSS files.
 Each stylesheet targets the Lily headless components' kebab-case class
 hooks (see [css-style-sheet-template.css](https://github.com/LilyDesignSystem/lily-design-system/blob/main/css-style-sheet-template.css))
 directly — no build step, no CSS framework, no JavaScript runtime.
-This package is CSS only: 63 files, one per theme, unmodified from the
+This package is CSS only: 74 files, one per theme, unmodified from the
 canonical source.
 
 ## Install
@@ -49,26 +49,36 @@ app uses, via `bin/sync`):
 cp node_modules/@lilydesignsystem/themes/*.css public/themes/
 ```
 
-## The 63 themes
+## The 74 themes
 
 Alphabetical, with the UK/US government themes grouped at the end.
 (`picker-bar` and the theme picker list them in one list sorted by the
-name shown, so "IBM Carbon" is under I.) Each theme has its own page
+name shown, so "IBM Carbon" is under I.) Most themes have their own page
 under [`spec/themes/`](spec/themes/): palette, contrast, shape, upstream
 and notes.
 
-abyss, acid, adobe-spectrum, ant-design, aqua, atlassian, autumn, black,
-bumblebee, business, cappuccino, caramellatte, cmyk, coffee, corporate,
-cupcake, cyberpunk, dark, dim, dracula, emerald, excel, fantasy, fluent,
-forest, garden, github-primer, halloween, ibm-carbon, lemonade, light,
-linear, lofi, luxury, mozilla-protocol, night, nord, notion, pastel,
-retro, salesforce, sap-fiori, silk, sunset, synthwave, valentine,
+abyss, acid, adobe-spectrum, ant-design, aqua, argentina-poncho,
+atlassian, australia-agriculture-design-system,
+australia-health-design-system, australia-new-south-wales-design-system,
+australia-queensland-government-design-system, autumn, black,
+brazil-padrao-digital-de-governo, bumblebee, business,
+canada-government-of-canada-design-system, cappuccino, caramellatte,
+cmyk, coffee, corporate, cupcake, cyberpunk, dark, dark-high-contrast,
+dim, dracula, emerald, european-union-europa-component-library, excel,
+fantasy, fluent, forest, garden, github-primer, halloween, ibm-carbon,
+italy-designers-italia, japan-digital-agency-design-system, lemonade,
+light, light-high-contrast, linear, lofi, luxury, mozilla-protocol,
+night, nord, notion, pastel, retro, salesforce, sap-fiori, silk,
+singapore-government-design-system, sunset, synthwave,
+united-arab-emirates-aegov-design-system, united-nations, valentine,
 vercel, winter, wireframe,
 united-kingdom-government-digital-service,
 united-kingdom-national-health-service-england-for-patients,
 united-kingdom-national-health-service-england-for-practitioners,
 united-kingdom-national-health-service-scotland-for-patients,
 united-kingdom-national-health-service-scotland-for-practitioners,
+united-kingdom-national-health-service-wales-dhcw-design-system,
+united-kingdom-national-health-service-wales-dhcw-design-system-dark,
 united-kingdom-national-health-service-wales-for-patients,
 united-kingdom-national-health-service-wales-for-practitioners,
 united-states-web-design-system.

@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-ಅಥವಾ ಕೈಯಿಂದ CSS ಬರೆಯುವುದನ್ನೇ ಬಿಟ್ಟುಬಿಡಿ — 63 ಸಿದ್ಧ ಥೀಮ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ ಮತ್ತು ಅದೇ ಮಾರ್ಕ್‌ಅಪ್ ಬೆಳಗುತ್ತದೆ:
+ಅಥವಾ ಕೈಯಿಂದ CSS ಬರೆಯುವುದನ್ನೇ ಬಿಟ್ಟುಬಿಡಿ — 74 ಸಿದ್ಧ ಥೀಮ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಲಿಂಕ್ ಮಾಡಿ ಮತ್ತು ಅದೇ ಮಾರ್ಕ್‌ಅಪ್ ಬೆಳಗುತ್ತದೆ:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

@@ -208,7 +208,7 @@ every consumer to suit one rule. Instead, a risky release is published under the
 settled, so `latest` only ever moves to a version that has already been out for a while.
 
 - **Goes to `next` first:** a breaking release (a removed or renamed component or prop, a package split such as 0.11.0's identifiers
-  move), and a release that changes many components at once (a theme rule shared by all 63 themes, a change to a shared module copied
+  move), and a release that changes many components at once (a theme rule shared by all 74 themes, a change to a shared module copied
   into every catalog).
 - **Goes straight to `latest`:** a fix a consumer is waiting for, a patch, and an additive release (a new component or prop that
   changes nothing that exists).

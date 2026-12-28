@@ -2,7 +2,7 @@
 
 Title: Temavejledning — Lily Design System
 
-Description: Giv Lily tema på tre måder: link et af de 63 færdige temaer, tilsidesæt det med din CSS, og tilføj temaskift under kørsel med hjælperen theme-picker.
+Description: Giv Lily tema på tre måder: link et af de 74 færdige temaer, tilsidesæt det med din CSS, og tilføj temaskift under kørsel med hjælperen theme-picker.
 
 # Temaer
 
@@ -18,7 +18,7 @@ Gør først [framework-vejledningen](https://lilydesignsystem.com/da-dk/tutorial
 
 ## Trin 1 — Link et færdigt tema
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) mappen indeholder 63 selvstændige typografiark. Kopiér dem ind i din apps statiske ressourcer og link et:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) mappen indeholder 74 selvstændige typografiark. Kopiér dem ind i din apps statiske ressourcer og link et:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

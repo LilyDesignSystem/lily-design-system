@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## ជំហានបន្ទាប់
 
-- [កាតាឡុកសមាសភាគ](https://lilydesignsystem.com/components/) — ឯកសារយោងពេញលេញនៃសមាសភាគទាំង ៥៧១។
+- [កាតាឡុកសមាសភាគ](https://lilydesignsystem.com/components/) — ឯកសារយោងពេញលេញនៃសមាសភាគទាំង ៦៧៤។
 - [ជំនួយ](https://lilydesignsystem.com/km-001/help/) — ការដោះស្រាយបញ្ហា និងសំណួរញឹកញាប់។
 - [ហេតុអ្វី Lily](https://lilydesignsystem.com/km-001/why/) — និងរបៀបគាំទ្រគម្រោង។
 

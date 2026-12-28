@@ -78,7 +78,7 @@ Viết CSS dựa trên các hook:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Hoặc bỏ hẳn việc tự viết CSS — liên kết một trong 63 chủ đề dựng sẵn và cùng phần đánh dấu đó sẽ sáng lên:
+Hoặc bỏ hẳn việc tự viết CSS — liên kết một trong 74 chủ đề dựng sẵn và cùng phần đánh dấu đó sẽ sáng lên:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

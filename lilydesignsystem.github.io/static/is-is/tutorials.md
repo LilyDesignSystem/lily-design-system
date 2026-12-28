@@ -22,7 +22,7 @@ Nýbyrjuð(að) með höfuðlausa íhluti? Þú ert á réttum stað — hvert k
 
 1. **Fyrsti íhluturinn þinn** (~5 mínútur) — veldu ramma hér að neðan, náðu í kóðann og birtu Button.
 2. **Settu saman og stílaðu** (~5 mínútur) — byggðu eyðublað með merkimiðum og stílaðu það gegn kebab-case klasakrókunum (hluti af hverju rammakennsluefni).
-3. **Settu þema á það** (~15 mínútur) — skiptu handskrifuðu CSS út fyrir eitt af 63 tilbúnu þemunum og leyfðu svo notendum að skipta á keyrslutíma: [þemakennsluefni](https://lilydesignsystem.com/is-is/tutorials/theming/).
+3. **Settu þema á það** (~15 mínútur) — skiptu handskrifuðu CSS út fyrir eitt af 74 tilbúnu þemunum og leyfðu svo notendum að skipta á keyrslutíma: [þemakennsluefni](https://lilydesignsystem.com/is-is/tutorials/theming/).
 4. **Virtu stillingar** (~15 mínútur) — bættu við vali á tungumáli og textastærð með stillingahjálpartækjunum: [hjálpartækjakennsluefni](https://lilydesignsystem.com/is-is/tutorials/helpers/).
 
 ## Veldu rammann þinn
@@ -109,7 +109,7 @@ Miðlaraútgefin makró fyrir Eleventy og hvaða Node-sniðmátsferli sem er.
 
 ### Þemu
 
-Tengdu eitt af 63 tilbúnum þemum — NHS, GOV.UK, USWDS, ljóst, dökkt og fleiri — hnekktu því með þínu eigin CSS og bættu við þemaskiptum á keyrslutíma með theme-picker hjálpartækinu.
+Tengdu eitt af 74 tilbúnum þemum — NHS, GOV.UK, USWDS, ljóst, dökkt og fleiri — hnekktu því með þínu eigin CSS og bættu við þemaskiptum á keyrslutíma með theme-picker hjálpartækinu.
 
 ~15 mínútur
 

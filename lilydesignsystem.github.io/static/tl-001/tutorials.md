@@ -22,7 +22,7 @@ Bago sa mga headless na component? Nasa tamang lugar ka — ipinaliliwanag ng ba
 
 1. **Ang una mong component** (~5 minuto) — piliin ang iyong framework sa ibaba, kunin ang code, at i-render ang isang Button.
 2. **Buuin at bigyan ng istilo** (~5 minuto) — bumuo ng form na may label at bigyan ito ng istilo laban sa mga kebab-case na class hook (bahagi ng bawat tutorial ng framework).
-3. **Lagyan ng tema** (~15 minuto) — palitan ang iyong sulat-kamay na CSS ng isa sa 63 handa nang tema, pagkatapos ay hayaang magpalit ang mga user sa runtime: [tutorial sa theming](https://lilydesignsystem.com/tl-001/tutorials/theming/).
+3. **Lagyan ng tema** (~15 minuto) — palitan ang iyong sulat-kamay na CSS ng isa sa 74 handa nang tema, pagkatapos ay hayaang magpalit ang mga user sa runtime: [tutorial sa theming](https://lilydesignsystem.com/tl-001/tutorials/theming/).
 4. **Igalang ang mga preference** (~15 minuto) — magdagdag ng pagpili ng wika at laki ng teksto gamit ang mga preference helper: [tutorial sa mga helper](https://lilydesignsystem.com/tl-001/tutorials/helpers/).
 
 ## Piliin ang iyong framework
@@ -109,7 +109,7 @@ Hindi makapili? Magsimula sa [HTML](https://lilydesignsystem.com/tl-001/tutorial
 
 ### Theming
 
-Mag-link ng isa sa 63 handa nang tema — NHS, GOV.UK, USWDS, maliwanag, madilim, at iba pa — i-override ito gamit ang sarili mong CSS, at magdagdag ng runtime na pagpapalit ng tema gamit ang theme-picker helper.
+Mag-link ng isa sa 74 handa nang tema — NHS, GOV.UK, USWDS, maliwanag, madilim, at iba pa — i-override ito gamit ang sarili mong CSS, at magdagdag ng runtime na pagpapalit ng tema gamit ang theme-picker helper.
 
 ~15 minuto
 

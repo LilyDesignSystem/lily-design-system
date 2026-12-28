@@ -89,6 +89,6 @@ Lily একটি নয়, প্রতিটি দেশকে লক্ষ�
 ## পরবর্তী ধাপ
 
 - [প্রশিক্ষণ](https://lilydesignsystem.com/bn-001/training/) — আটটি মডিউল, প্রতিটিতে একটি অনুশীলন ও আত্মমূল্যায়ন।
-- [জাতীয় শনাক্তকারী](https://lilydesignsystem.com/components/): ৫০টিরও বেশি দেশের ৮২ ধরনের শনাক্তকারীর জন্য ১৬৪টি কম্পোনেন্ট, প্রতিটির একটি `-input` এবং একটি `-view`।
+- [জাতীয় শনাক্তকারী](https://lilydesignsystem.com/components/): ৫০টিরও বেশি দেশের ৯৪ ধরনের শনাক্তকারীর জন্য ১৮৮টি কম্পোনেন্ট, প্রতিটির একটি `-input` এবং একটি `-view`।
 - [পছন্দের সহায়ক](https://lilydesignsystem.com/bn-001/tutorials/helpers/): ভাষা, লেখার আকার, গতি ও সময় অঞ্চল।
 - [লোকেল](https://lilydesignsystem.com/bn-001/locales/): সাইট ও লেবেল প্যাক যে ভাষাগুলো কভার করে।

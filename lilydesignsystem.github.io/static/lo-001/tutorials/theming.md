@@ -2,7 +2,7 @@
 
 Title: ບົດສອນຮູບແບບສີສັນ — Lily Design System
 
-Description: ໃສ່ຮູບແບບສີສັນໃຫ້ Lily ສາມວິທີ: ເຊື່ອມຕໍ່ໜຶ່ງໃນ 63 ຮູບແບບສີສັນສຳເລັດຮູບ, ແທນທີ່ມັນດ້ວຍ CSS ຂອງທ່ານ, ແລະເພີ່ມການສະຫຼັບຮູບແບບສີສັນຕອນແລ່ນດ້ວຍຕົວຊ່ວຍ theme-picker.
+Description: ໃສ່ຮູບແບບສີສັນໃຫ້ Lily ສາມວິທີ: ເຊື່ອມຕໍ່ໜຶ່ງໃນ 74 ຮູບແບບສີສັນສຳເລັດຮູບ, ແທນທີ່ມັນດ້ວຍ CSS ຂອງທ່ານ, ແລະເພີ່ມການສະຫຼັບຮູບແບບສີສັນຕອນແລ່ນດ້ວຍຕົວຊ່ວຍ theme-picker.
 
 # ຮູບແບບສີສັນ
 
@@ -18,7 +18,7 @@ Description: ໃສ່ຮູບແບບສີສັນໃຫ້ Lily ສາມ�
 
 ## ຂັ້ນຕອນ 1 — ເຊື່ອມຕໍ່ຮູບແບບສີສັນສຳເລັດຮູບ
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ໄດເຣັກທໍຣີມີ stylesheet ເອກະລາດ 63 ອັນ. ສຳເນົາພວກມັນເຂົ້າຊັບສິນຄົງທີ່ຂອງແອັບຂອງທ່ານ ແລະເຊື່ອມຕໍ່ໜຶ່ງອັນ:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ໄດເຣັກທໍຣີມີ stylesheet ເອກະລາດ 74 ອັນ. ສຳເນົາພວກມັນເຂົ້າຊັບສິນຄົງທີ່ຂອງແອັບຂອງທ່ານ ແລະເຊື່ອມຕໍ່ໜຶ່ງອັນ:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

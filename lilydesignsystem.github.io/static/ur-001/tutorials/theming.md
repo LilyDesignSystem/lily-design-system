@@ -2,7 +2,7 @@
 
 Title: تھیم ٹیوٹوریل — Lily Design System
 
-Description: Lily کو تین طریقوں سے تھیم دیں: 63 تیار تھیموں میں سے ایک لنک کریں، اپنی CSS سے زیرِ اثر لائیں، اور theme-picker معاون کے ساتھ چلتے وقت تھیم کی تبدیلی شامل کریں۔
+Description: Lily کو تین طریقوں سے تھیم دیں: 74 تیار تھیموں میں سے ایک لنک کریں، اپنی CSS سے زیرِ اثر لائیں، اور theme-picker معاون کے ساتھ چلتے وقت تھیم کی تبدیلی شامل کریں۔
 
 # تھیمز
 
@@ -18,7 +18,7 @@ Lily اجزاء میں مستحکم کلاس ہُکس اور صفر CSS ہے —
 
 ## مرحلہ 1 — تیار تھیم لنک کریں
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ڈائریکٹری میں 63 آزاد اسٹائل شیٹیں ہیں۔ انہیں اپنی ایپ کے جامد اثاثوں میں کاپی کریں اور ایک لنک کریں:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ڈائریکٹری میں 74 آزاد اسٹائل شیٹیں ہیں۔ انہیں اپنی ایپ کے جامد اثاثوں میں کاپی کریں اور ایک لنک کریں:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

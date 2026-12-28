@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-あるいは CSS を自分で書くのをやめて、63 の既成テーマのどれかをリンクすれば、同じマークアップがそのまま装飾されます:
+あるいは CSS を自分で書くのをやめて、74 の既成テーマのどれかをリンクすれば、同じマークアップがそのまま装飾されます:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

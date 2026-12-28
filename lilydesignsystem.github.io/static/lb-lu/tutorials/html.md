@@ -78,7 +78,7 @@ Schreift CSS géint d'Hooks:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Oder iwwersprang d'Handschreiwe vu CSS ganz — verlinkt ee vun de 63 fäerdege Themen an datselwecht Markup liicht op:
+Oder iwwersprang d'Handschreiwe vu CSS ganz — verlinkt ee vun de 74 fäerdege Themen an datselwecht Markup liicht op:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

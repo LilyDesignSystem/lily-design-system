@@ -234,7 +234,7 @@ cd lily-design-system/lily-design-system-svelte-theme-picker
 
 ## পরবর্তী ধাপ
 
-- [কম্পোনেন্ট ক্যাটালগ](https://lilydesignsystem.com/components/) — ৫৭১টি কম্পোনেন্টের পূর্ণ রেফারেন্স।
+- [কম্পোনেন্ট ক্যাটালগ](https://lilydesignsystem.com/components/) — ৬৭৪টি কম্পোনেন্টের পূর্ণ রেফারেন্স।
 - [সহায়তা](https://lilydesignsystem.com/bn-001/help/) — সমস্যা সমাধান ও FAQ।
 - [কেন Lily](https://lilydesignsystem.com/bn-001/why/) — এবং প্রকল্পকে কীভাবে সমর্থন করবেন।
 

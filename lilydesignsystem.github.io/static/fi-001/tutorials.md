@@ -22,7 +22,7 @@ Oletko uusi päättömien komponenttien parissa? Olet oikeassa paikassa – joka
 
 1. **Ensimmäinen komponenttisi** (~5 minuuttia) – valitse kehys alta, hae koodi ja renderöi Button.
 2. **Yhdistä ja tyylittele** (~5 minuuttia) – rakenna nimiöity lomake ja tyylittele se kebab-case-luokkakoukkujen avulla (osa jokaista kehysopetusohjelmaa).
-3. **Anna sille teema** (~15 minuuttia) – vaihda käsin kirjoittamasi CSS yhteen 63 valmiista teemasta ja anna sitten käyttäjien vaihtaa ajon aikana: [teemaopetusohjelma](https://lilydesignsystem.com/fi-001/tutorials/theming/).
+3. **Anna sille teema** (~15 minuuttia) – vaihda käsin kirjoittamasi CSS yhteen 74 valmiista teemasta ja anna sitten käyttäjien vaihtaa ajon aikana: [teemaopetusohjelma](https://lilydesignsystem.com/fi-001/tutorials/theming/).
 4. **Kunnioita asetuksia** (~15 minuuttia) – lisää kielen ja tekstikoon valinta asetusapureilla: [apuriopetusohjelma](https://lilydesignsystem.com/fi-001/tutorials/helpers/).
 
 ## Valitse kehyksesi
@@ -109,7 +109,7 @@ Etkö osaa päättää? Aloita [HTML](https://lilydesignsystem.com/fi-001/tutori
 
 ### Teemat
 
-Linkitä yksi 63 valmiista teemasta – NHS, GOV.UK, USWDS, vaalea, tumma ja muita – ohita se omalla CSS:lläsi ja lisää ajonaikainen teemanvaihto theme-picker-apurilla.
+Linkitä yksi 74 valmiista teemasta – NHS, GOV.UK, USWDS, vaalea, tumma ja muita – ohita se omalla CSS:lläsi ja lisää ajonaikainen teemanvaihto theme-picker-apurilla.
 
 ~15 minuuttia
 

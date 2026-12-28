@@ -2,7 +2,7 @@
 
 Title: Vodič za teme — Lily Design System
 
-Description: Dajte Lily temu na tri načina: povežite jednu od 63 gotovih tema, nadjačajte je svojim CSS-om i dodajte prebacivanje teme tijekom izvođenja pomoćnikom theme-picker.
+Description: Dajte Lily temu na tri načina: povežite jednu od 74 gotovih tema, nadjačajte je svojim CSS-om i dodajte prebacivanje teme tijekom izvođenja pomoćnikom theme-picker.
 
 # Teme
 
@@ -18,7 +18,7 @@ Najprije dovršite [vodič za framework](https://lilydesignsystem.com/hr-001/tut
 
 ## Korak 1 — Povežite gotovu temu
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorij sadrži 63 samostalnih stilskih tablica. Kopirajte ih u statičke resurse svoje aplikacije i povežite jednu:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) direktorij sadrži 74 samostalnih stilskih tablica. Kopirajte ih u statičke resurse svoje aplikacije i povežite jednu:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

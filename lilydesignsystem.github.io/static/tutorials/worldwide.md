@@ -89,6 +89,6 @@ The data grid, kanban board, calendar, Gantt chart and filter carry many screen-
 ## Next steps
 
 - [Training](https://lilydesignsystem.com/training/) — eight modules, each with an exercise and a self-check.
-- [National identifiers](https://lilydesignsystem.com/components/): 164 components for 82 identifier types across more than 50 countries, each an `-input` and a `-view`.
+- [National identifiers](https://lilydesignsystem.com/components/): 188 components for 94 identifier types across more than 50 countries, each an `-input` and a `-view`.
 - [Preference helpers](https://lilydesignsystem.com/tutorials/helpers/): language, text size, motion and time zone.
 - [Locales](https://lilydesignsystem.com/locales/): the languages the site and the label packs cover.

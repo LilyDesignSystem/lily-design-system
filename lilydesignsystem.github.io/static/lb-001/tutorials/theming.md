@@ -2,7 +2,7 @@
 
 Title: Themen-Tutorial — Lily Design System
 
-Description: Gitt Lily op dräi Weeër en Thema: verlinkt een vun de 63 fäerdegen Themen, iwwerschreift et mat Ärem CSS an füügt Themewiessel zur Laafzäit mam Helper theme-picker derbäi.
+Description: Gitt Lily op dräi Weeër en Thema: verlinkt een vun de 74 fäerdegen Themen, iwwerschreift et mat Ärem CSS an füügt Themewiessel zur Laafzäit mam Helper theme-picker derbäi.
 
 # Themen
 
@@ -18,7 +18,7 @@ Maacht fir d'éischt de [Framework-Tutorial](https://lilydesignsystem.com/lb-001
 
 ## Schrëtt 1 — E fäerdegt Thema verlinken
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) -Verzeechnes enthält 63 eegestänneg Stylesheets. Kopéiert se an d'statesch Assets vun Ärer App a verlinkt ee:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) -Verzeechnes enthält 74 eegestänneg Stylesheets. Kopéiert se an d'statesch Assets vun Ärer App a verlinkt ee:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

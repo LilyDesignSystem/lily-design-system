@@ -2,7 +2,7 @@
 
 Title: থিম টিউটোরিয়াল — Lily Design System
 
-Description: Lily-কে তিন উপায়ে থিম দিন: ৫৭টি তৈরি থিমের একটি লিংক করুন, আপনার CSS দিয়ে ওভাররাইড করুন, এবং theme-picker সহায়ক দিয়ে চলার সময় থিম বদল যোগ করুন।
+Description: Lily-কে তিন উপায়ে থিম দিন: ৭৪টি তৈরি থিমের একটি লিংক করুন, আপনার CSS দিয়ে ওভাররাইড করুন, এবং theme-picker সহায়ক দিয়ে চলার সময় থিম বদল যোগ করুন।
 
 # থিম
 
@@ -18,7 +18,7 @@ Lily কম্পোনেন্টে স্থিতিশীল ক্লা�
 
 ## ধাপ ১ — একটি তৈরি থিম লিংক করুন
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ডিরেক্টরিতে ৫৭টি স্বতন্ত্র স্টাইলশিট আছে। সেগুলো আপনার অ্যাপের স্থির সম্পদে কপি করুন আর একটি লিংক করুন:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ডিরেক্টরিতে ৭৪টি স্বতন্ত্র স্টাইলশিট আছে। সেগুলো আপনার অ্যাপের স্থির সম্পদে কপি করুন আর একটি লিংক করুন:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

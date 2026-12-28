@@ -89,6 +89,6 @@ Lily हर देश को लक्ष्य करता है, किस�
 ## अगले कदम
 
 - [प्रशिक्षण](https://lilydesignsystem.com/hi-np/training/) — आठ मॉड्यूल, हर एक में एक अभ्यास और स्व-जाँच।
-- [राष्ट्रीय पहचानकर्ता](https://lilydesignsystem.com/components/): 50 से अधिक देशों के 82 पहचानकर्ता प्रकारों के लिए 164 कॉम्पोनेंट, हर एक का एक `-input` और एक `-view`।
+- [राष्ट्रीय पहचानकर्ता](https://lilydesignsystem.com/components/): 50 से अधिक देशों के 94 पहचानकर्ता प्रकारों के लिए 188 कॉम्पोनेंट, हर एक का एक `-input` और एक `-view`।
 - [प्राथमिकता हेल्पर](https://lilydesignsystem.com/hi-np/tutorials/helpers/): भाषा, पाठ का आकार, गति और समय क्षेत्र।
 - [लोकेल](https://lilydesignsystem.com/hi-np/locales/): साइट और लेबल पैक जिन भाषाओं को कवर करते हैं।

@@ -78,7 +78,7 @@ Sgrìobh CSS an aghaidh nan crochaidhean:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-No leum thairis air sgrìobhadh CSS gu tur — ceangail fear dhe na 63 ùrlar deiseil agus lasaidh an aon mharcachadh:
+No leum thairis air sgrìobhadh CSS gu tur — ceangail fear dhe na 74 ùrlar deiseil agus lasaidh an aon mharcachadh:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

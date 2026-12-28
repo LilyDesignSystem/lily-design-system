@@ -78,7 +78,7 @@ Rubuta CSS a kan ƙugiyoyin:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ko ka tsallake rubuta CSS da hannu gaba ɗaya — haɗa ɗaya daga cikin jigogi 63 da aka shirya kuma alamar rubutu iri ɗaya tana haskakawa:
+Ko ka tsallake rubuta CSS da hannu gaba ɗaya — haɗa ɗaya daga cikin jigogi 74 da aka shirya kuma alamar rubutu iri ɗaya tana haskakawa:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

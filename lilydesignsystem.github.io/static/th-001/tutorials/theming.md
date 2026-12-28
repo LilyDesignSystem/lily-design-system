@@ -2,7 +2,7 @@
 
 Title: บทเรียนการกำหนดธีม — Lily Design System
 
-Description: กำหนดธีมให้ Lily สามวิธี: ลิงก์ธีมสำเร็จรูปหนึ่งใน 63 ธีม ปรับแทนที่ด้วย CSS ของคุณ และเพิ่มการสลับธีมขณะรันไทม์ด้วยตัวช่วย theme-picker
+Description: กำหนดธีมให้ Lily สามวิธี: ลิงก์ธีมสำเร็จรูปหนึ่งใน 74 ธีม ปรับแทนที่ด้วย CSS ของคุณ และเพิ่มการสลับธีมขณะรันไทม์ด้วยตัวช่วย theme-picker
 
 # การกำหนดธีม
 
@@ -18,7 +18,7 @@ Description: กำหนดธีมให้ Lily สามวิธี: ล�
 
 ## ขั้นที่ 1 — ลิงก์ธีมสำเร็จรูป
 
-[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ไดเรกทอรีมีสไตล์ชีตแบบแยกอิสระ 63 ไฟล์ คัดลอกเข้าไปในสินทรัพย์สแตติกของแอปแล้วลิงก์หนึ่งไฟล์:
+[themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) ไดเรกทอรีมีสไตล์ชีตแบบแยกอิสระ 74 ไฟล์ คัดลอกเข้าไปในสินทรัพย์สแตติกของแอปแล้วลิงก์หนึ่งไฟล์:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />

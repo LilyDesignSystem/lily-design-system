@@ -78,7 +78,7 @@ cd lily-design-system/lily-design-system-html-headless
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-या हाथ से CSS लिखना पूरी तरह छोड़ दें — 63 तैयार थीम में से एक लिंक करें और वही मार्कअप चमक उठता है:
+या हाथ से CSS लिखना पूरी तरह छोड़ दें — 74 तैयार थीम में से एक लिंक करें और वही मार्कअप चमक उठता है:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

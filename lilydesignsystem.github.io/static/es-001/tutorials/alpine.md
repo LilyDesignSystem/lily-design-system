@@ -85,7 +85,7 @@ El comportamiento le da `role="switch"` y mantiene `aria-checked` al día cuando
 
 ## Paso 4 — Darle estilo
 
-Enlaza uno de los 63 temas listos para usar, que apuntan a las mismas clases:
+Enlaza uno de los 74 temas listos para usar, que apuntan a las mismas clases:
 
 ```
 <link rel="stylesheet" href="/themes/light.css" />

@@ -78,7 +78,7 @@ Magsulat ng CSS laban sa mga hook:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-O laktawan na ang pagsusulat ng CSS nang mano-mano — mag-link ng isa sa 63 handa nang tema at magliliwanag ang parehong markup:
+O laktawan na ang pagsusulat ng CSS nang mano-mano — mag-link ng isa sa 74 handa nang tema at magliliwanag ang parehong markup:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

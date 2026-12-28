@@ -22,7 +22,7 @@ Anyar karo komponèn tanpa sirah? Sampéyan ana ing panggonan sing bener — sab
 
 1. **Komponèn kapisan sampéyan** (~5 menit) — pilih framework sampéyan ing ngisor, jupuk kodené, lan render Button.
 2. **Rakit lan gaya** (~5 menit) — bangun formulir kanthi labèl lan gayani nganggo pancingan kelas kebab-case (bagéan saka saben tutorial framework).
-3. **Wènèhana tema** (~15 menit) — ganti CSS tulisan tangan sampéyan nganggo salah siji saka 63 tema siap, banjur supaya pangguna ngganti nalika mlaku: [tutorial tema](https://lilydesignsystem.com/jv-001/tutorials/theming/).
+3. **Wènèhana tema** (~15 menit) — ganti CSS tulisan tangan sampéyan nganggo salah siji saka 74 tema siap, banjur supaya pangguna ngganti nalika mlaku: [tutorial tema](https://lilydesignsystem.com/jv-001/tutorials/theming/).
 4. **Ajènana preferensi** (~15 menit) — tambahna pilihan basa lan ukuran tèks nganggo pembantu preferensi: [tutorial pembantu](https://lilydesignsystem.com/jv-001/tutorials/helpers/).
 
 ## Pilih framework sampéyan
@@ -109,7 +109,7 @@ Bingung milih? Wiwiti karo [HTML](https://lilydesignsystem.com/jv-001/tutorials/
 
 ### Tema
 
-Sambungna salah siji saka 63 tema siap — NHS, GOV.UK, USWDS, padhang, peteng, lan liyané — timpanana nganggo CSS sampéyan dhéwé, lan tambahna ganti tema nalika mlaku nganggo pembantu theme-picker.
+Sambungna salah siji saka 74 tema siap — NHS, GOV.UK, USWDS, padhang, peteng, lan liyané — timpanana nganggo CSS sampéyan dhéwé, lan tambahna ganti tema nalika mlaku nganggo pembantu theme-picker.
 
 ~15 menit
 

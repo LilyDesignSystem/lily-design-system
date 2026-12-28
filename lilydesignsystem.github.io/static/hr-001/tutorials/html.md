@@ -78,7 +78,7 @@ Napišite CSS prema kukama:
 .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
 ```
 
-Ili potpuno preskočite ručno pisanje CSS-a — povežite jednu od 63 gotovih tema i ista oznaka zasja:
+Ili potpuno preskočite ručno pisanje CSS-a — povežite jednu od 74 gotovih tema i ista oznaka zasja:
 
 ```
 <link rel="stylesheet" href="/themes/united-kingdom-national-health-service-england-for-patients.css" />

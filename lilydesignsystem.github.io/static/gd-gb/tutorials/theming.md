@@ -2,7 +2,7 @@
 
 Title: Oideachadh ùrlaran — Lily Design System
 
-Description: Cuir ùrlar air Lily ann an trì dòighean: ceangail fear dhe na 63 ùrlar deiseil, tar-sgrìobh e le do CSS, agus cuir atharrachadh ùrlair aig àm ruith ris leis a’ chuideachadh theme-picker.
+Description: Cuir ùrlar air Lily ann an trì dòighean: ceangail fear dhe na 74 ùrlar deiseil, tar-sgrìobh e le do CSS, agus cuir atharrachadh ùrlair aig àm ruith ris leis a’ chuideachadh theme-picker.
 
 # Ùrlaran
 
@@ -18,7 +18,7 @@ Cuir crìoch air an [oideachadh frèam](https://lilydesignsystem.com/gd-gb/tutor
 
 ## Ceum 1 — Ceangail ùrlar deiseil
 
-Tha an [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) tha 63 bileag-stoidhle neo-eisimeileach san eòlaire. Dèan lethbhreac dhiubh dha na stòrasan statach aig an tagradh agad agus ceangail fear:
+Tha an [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes) tha 74 bileag-stoidhle neo-eisimeileach san eòlaire. Dèan lethbhreac dhiubh dha na stòrasan statach aig an tagradh agad agus ceangail fear:
 
 ```
 <link rel="stylesheet" href="/assets/themes/united-kingdom-national-health-service-england-for-patients.css" />
