@@ -558,8 +558,9 @@ It covers all 16 composed pages, the catalog and every component page, and opens
 - Locally, run the smoke checks for what changed: the touched packages' unit tests, the checks the change can break
   (`bin/check-theme`, `bin/check-port-logic`, `bin/check-links`, the generators' `--check`) and the eslint and type checks.
   Push with `--no-verify`, and let GitHub Actions run the whole suite. Watch it with one `gh run watch`; never poll the API.
-- A newer push to `main` cancels the run in progress (`concurrency`). During a busy merge day, hold pushes until one run
-  finishes, or no commit gets a full result.
+- A newer push to `main` does not cancel the run in progress: it waits for it (`concurrency`, `cancel-in-progress` false on
+  `main` since P48-T8), and a run still waiting is replaced by the next push's. Only a pull request's superseded run is
+  cancelled. So a push during a run waits up to one run's length for its result.
 - What a full run caught that smoke checks missed on 2026-12-17: the coverage floors (new branches with no test), stale
   generated files (`generate-core`, `generate-page-markdown`, `generate-framework-docs`), `check-port-logic` gaps, and
   eslint in browser-test fixtures. After a merge, run the generators' checks locally.

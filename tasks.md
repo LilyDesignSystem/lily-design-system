@@ -3512,6 +3512,7 @@ catalog that copies it (`bin/sync-shared-modules`), and each defect gets a test 
       Measured 2026-12-13, run 49052057170: with the Eleventy job in two shards (about 16 min each), consumer smoke
       (15 min 5 s) is no longer the outlier; splitting it would shorten the run by about a minute. Held until it is the
       longest job again.
+      _(2026-12-28: it was the longest again (20 min); its packages now build in parallel within the one job, P85-T29.)_
 - [x] **P72-T18 css-what 6.2.2 under css-select 4 and 5** (Dependabot, GHSA-2xp8-p559-r942, medium: deeply nested selectors
       overflow the parser stack). 2026-12-10: every css-what 8.x copy moved to 8.1.0 (23 lockfiles); 6.2.2 is left in
       `angular-headless`, `angular-headless-identifiers`, `html-headless`, `html-headless-identifiers` and
@@ -4451,8 +4452,14 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T29 Faster CI, 3 of 4: shorten the critical path. Consumer smoke (22m) as a matrix per framework; the SvelteKit
       Playwright smoke (18m) sharded; Nunjucks in three shards (16-17m each with two); the lint job (11m) split into
       eslint, prettier (339s) and dotnet format, with `--cache` kept by `actions/cache`. Target: a full run in 10-12 minutes.
-- [ ] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
+      _(2026-12-28, progress: Nunjucks runs in four parts split by browser (three shards would have left 351 Firefox and
+      WebKit tests in one), and consumer smoke builds its packages several at once (`bin/build-packages`) instead of
+      becoming a matrix. Next longest: the SvelteKit smoke (14 to 17 minutes), then svelte-headless, then lint.)_
+- [x] P85-T30 Faster CI, 4 of 4: check that a newer push cancels a superseded run on main, and that Playwright browsers
       and .NET packages are cached.
+      Checked 2026-12-28: a started run on `main` is not cancelled, by decision (P48-T8, ci.yml); spec/testing said otherwise
+      and is corrected. Browsers are cached in the example-app jobs and NuGet packages in the `dotnet test` jobs; lint,
+      coverage floor and Blazor axe restore NuGet uncached, off the critical path, so no cache was added.
 - [x] P85-T22 WebKit does not make a modal dialog beneath another modal dialog inert (found 2026-12-15 by the P85-T20
       browser test): script focus, and Tab past the body, reach the form field in the dialog beneath, where Chromium and
       Firefox, following the HTML standard, block both. Decide whether the modal helpers in all ten catalogs set `inert`

@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+// bin/build-packages [-j N] <package-dir>...
+//
+// Install and build each package with plain npm, as a consumer would, then remove its node_modules. N packages run at once
+// (default: the number of cores, or LILY_BUILD_JOBS). A package waits for the ones it needs among those given: any
+// @lilydesignsystem/* dependency in its package.json, or a sibling's dist/ named in one of its build configs. Each
+// package's output is printed whole when it ends. The first failure stops new builds; those running finish; exit 1.
+// Used by the consumer-smoke job (bin/ci), which built 187 packages one at a time in 15 of its 18 minutes (tasks.md P85-T29).
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn } = require("child_process");
+
+const args = process.argv.slice(2);
+let jobs = Number(process.env.LILY_BUILD_JOBS) || os.availableParallelism();
+if (args[0] === "-j") jobs = Number(args.splice(0, 2)[1]);
+if (!args.length || !Number.isInteger(jobs) || jobs < 1) {
+    console.error("usage: bin/build-packages [-j N] <package-dir>...");
+    process.exit(2);
+}
+
+const CONFIGS = /^(build\.mjs|ng-package\.json|(tsup|vite|svelte)\.config\.(ts|js|mjs)|tsconfig[\w.-]*\.json)$/;
+
+/** The given directories that `dir` needs built first. */
+function needs(dir) {
+    const found = new Set();
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8"));
+    for (const field of ["dependencies", "devDependencies", "peerDependencies"]) {
+        for (const name of Object.keys(manifest[field] ?? {})) {
+            if (name.startsWith("@lilydesignsystem/")) found.add("lily-design-system-" + name.slice("@lilydesignsystem/".length));
+        }
+    }
+    for (const file of fs.readdirSync(dir).filter((f) => CONFIGS.test(f))) {
+        const text = fs.readFileSync(path.join(dir, file), "utf8");
+        for (const match of text.matchAll(/\.\.\/(lily-design-system-[a-z0-9-]+)\/dist\b/g)) found.add(match[1]);
+    }
+    found.delete(path.basename(dir));
+    return args.filter((other) => found.has(path.basename(other)));
+}
+
+const waiting = new Map(args.map((dir) => [dir, needs(dir)]));
+const done = new Set();
+const failed = [];
+let running = 0;
+
+function build(dir) {
+    running++;
+    const start = Date.now();
+    const output = [];
+    const child = spawn(
+        "bash",
+        ["-c", "npm install --no-audit --no-fund --legacy-peer-deps && npm run build && rm -rf node_modules"],
+        { cwd: dir, stdio: ["ignore", "pipe", "pipe"] },
+    );
+    child.stdout.on("data", (chunk) => output.push(chunk));
+    child.stderr.on("data", (chunk) => output.push(chunk));
+    child.on("close", (code) => {
+        running--;
+        const seconds = Math.round((Date.now() - start) / 1000);
+        process.stdout.write(`-- ${dir} (${seconds}s${code === 0 ? "" : ", FAILED"})\n`);
+        process.stdout.write(Buffer.concat(output));
+        if (code === 0) done.add(dir);
+        else failed.push(dir);
+        schedule();
+    });
+}
+
+function schedule() {
+    if (!failed.length) {
+        for (const [dir, deps] of waiting) {
+            if (running >= jobs) break;
+            if (!deps.every((dep) => done.has(dep))) continue;
+            waiting.delete(dir);
+            build(dir);
+        }
+    }
+    if (running) return;
+    if (failed.length) {
+        console.error(`build-packages: failed: ${failed.join(" ")}; ${waiting.size} not started`);
+        process.exit(1);
+    }
+    if (waiting.size) {
+        console.error(`build-packages: dependency cycle among: ${[...waiting.keys()].join(" ")}`);
+        process.exit(1);
+    }
+    console.log(`build-packages: OK (${done.size} packages, ${jobs} at a time)`);
+}
+
+schedule();

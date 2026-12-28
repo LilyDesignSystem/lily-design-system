@@ -430,9 +430,10 @@ jobs:
     # (2026-09-16 to 2026-10-10) without anyone noticing. Its build fails
     # on a missing headless directory or picker script, and the full
     # Playwright suite visits every component page in components.tsv.
-    # Two shards (tasks.md P72-T16): the axe and contrast sweeps are fixed batches of slugs, one test each, so
-    # Playwright's --shard spreads them, with every other spec, over two runners.
-    name: example-app build + Playwright (nunjucks-eleventy-examples, shard ${{ matrix.shard }})
+    # Four runners, split by browser (tasks.md P72-T16, P85-T29): Playwright's --shard alone fills shards in project order,
+    # which gave one every Firefox and WebKit test (22 minutes against 13). Every project in playwright.config.ts needs a part
+    # here; bin/ci.test checks that.
+    name: example-app build + Playwright (nunjucks-eleventy-examples, ${{ matrix.part }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: changes
@@ -440,7 +441,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ["1/2", "2/2"]
+        include:
+          - { part: "Chromium 1 of 2", args: "--project=chromium --shard=1/2" }
+          - { part: "Chromium 2 of 2", args: "--project=chromium --shard=2/2" }
+          - { part: "Firefox", args: "--project=firefox" }
+          - { part: "WebKit", args: "--project=webkit" }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -473,7 +478,7 @@ jobs:
         # A slow Ubuntu mirror once stalled this for the whole step; the script stops a stalled download and resumes it elsewhere.
         run: '"$GITHUB_WORKSPACE/bin/ci-playwright-deps" install-deps chromium firefox webkit'
       # Builds the locale and date-time pickers the site serves, builds the site, and runs every Playwright spec.
-      - run: bin/ci --job eleventy-example ${{ matrix.shard }}
+      - run: bin/ci --job eleventy-example ${{ matrix.args }}
       # A failed run keeps its evidence: the Playwright HTML report and the traces of failed tests (tasks.md P50-T21).
       - name: Upload Playwright report and traces
         if: failure()

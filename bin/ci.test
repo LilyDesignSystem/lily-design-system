@@ -504,4 +504,19 @@ git commit -q -m "require unlisted ghost-pkg"
 FAKE_IMAGE_EXISTS=0 run_container 1 bin/ci --clean --container --smoke
 grep -q "missing ghost-pkg" "$scratch/log" || { cat "$scratch/log" >&2; fail "expected clean-room container to fail on missing ghost-pkg"; }
 
+# ci.yml runs the Eleventy suite in parts: every Playwright project has one, and a sharded project has every shard.
+eleventy_config="$top/lily-design-system-nunjucks-eleventy-examples/playwright.config.ts"
+ci_yml="$top/.github/workflows/ci.yml"
+projects="$(grep -oE '\{ name: "[a-z]+", use:' "$eleventy_config" | cut -d'"' -f2)"
+[ -n "$projects" ] || fail "no Playwright projects found in the Eleventy config"
+for project in $projects; do
+    parts="$(grep -oE "args: \"--project=$project( --shard=[0-9]+/[0-9]+)?\"" "$ci_yml" || true)"
+    [ -n "$parts" ] || fail "ci.yml runs no Eleventy part for the Playwright project $project"
+    total="$(printf '%s\n' "$parts" | sed -n 's|.*--shard=[0-9]*/\([0-9]*\)"|\1|p' | sort -u)"
+    if [ -n "$total" ]; then
+        [ "$(printf '%s\n' "$parts" | sed -n 's|.*--shard=\([0-9]*\)/.*|\1|p' | sort -n | tr '\n' ' ')" = "$(seq 1 "$total" | tr '\n' ' ')" ] ||
+            fail "ci.yml does not run every shard of the Eleventy project $project"
+    fi
+done
+
 echo "ci.test: OK"

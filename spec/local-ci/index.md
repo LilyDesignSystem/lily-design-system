@@ -99,6 +99,20 @@ it is not split out of `bin/test`, which stays one script. Locally, `consumer-sm
 `LILY_CI_ALLOW_CONSUMER_SMOKE=1` is set, because it runs `npm install` inside pnpm projects and then deletes their
 `node_modules`; run it in a fresh worktree (`bin/ci --clean`, proposal 6).
 
+### What sets the length of a run (measured 2026-12-28)
+
+A full run has about 60 jobs and 4 hours of job time, on at most 20 runners at once. Once started, it lasts as long as its
+longest job; a push made meanwhile waits for it first (`main` never cancels a started run). The longest were the Nunjucks
+example app's two Playwright shards (13 and 22 minutes) and `consumer-smoke` (18 to 20 minutes), so (tasks.md P85-T29):
+
+- `eleventy-example` runs in four parts split by browser, because `--shard` alone filled shards in project order and gave
+  one every Firefox and WebKit test. `bin/ci.test` fails when a Playwright project has no part.
+- `consumer-smoke` installs and builds its 187 packages with `bin/build-packages`, several at once, a package only after
+  the siblings it needs, instead of one at a time (15 of its 18 minutes).
+
+Playwright's browsers are cached in the example-app jobs, and NuGet packages in the two `dotnet test` jobs. The lint,
+coverage-floor and Blazor axe jobs restore NuGet packages uncached; none of them is near the longest.
+
 ### 3. A pre-push hook for tier 1
 
 `.githooks/pre-push` runs `bin/ci --fast`: the parts of `bin/test` that need no install (required files, generated-file
