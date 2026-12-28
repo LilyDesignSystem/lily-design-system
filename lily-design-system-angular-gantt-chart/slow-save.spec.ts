@@ -290,3 +290,159 @@ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
         expect(asked).toHaveLength(0);
     });
 });
+
+/** The dates and progress of a task, saved by a server that answers when the test says so (tasks.md P89-T1j). */
+@Component({
+    imports: [GanttChart],
+    template: `<lily-gantt-chart label="B" [range]="range" [tasks]="tasks" [labels]="labels" [taskChangeHandler]="save" />`,
+})
+class Dates {
+    readonly range = { start: "2026-10-01", end: "2026-10-04" };
+    readonly tasks = [
+        { id: "t", label: "T", start: "2026-10-01", end: "2026-10-02", percentComplete: 40 },
+        { id: "u", label: "U", start: "2026-10-02", end: "2026-10-02" },
+    ];
+    readonly labels = {
+        startLabel: "Start",
+        endLabel: "End",
+        percentLabel: "Progress",
+        saveLabel: "Save",
+        cancelLabel: "Cancel",
+        dateTimePickerLabels: {
+            previousYear: "py",
+            previousMonth: "pm",
+            previousWeek: "pw",
+            previousDay: "pd",
+            nextDay: "nd",
+            nextWeek: "nw",
+            nextMonth: "nm",
+            nextYear: "ny",
+            confirm: "ok",
+            cancel: "no",
+        },
+        dateAnnouncement: (_: string, start: string, end: string) => `${start} to ${end}`,
+        savingEdit: (_: string, h: string) => `Saving ${h}`,
+        saveFailed: (_: string, h: string) => `${h} was not saved`,
+    };
+    answer!: { resolve: (value?: unknown) => void; reject: (reason?: unknown) => void };
+    readonly save = vi.fn(
+        () => new Promise((resolve, reject) => (this.answer = { resolve, reject })),
+    );
+}
+
+async function mountDates() {
+    const fixture = TestBed.createComponent(Dates);
+    shown = fixture;
+    const app = fixture.componentInstance;
+    fixture.autoDetectChanges();
+    await flush();
+    return {
+        onTaskChange: app.save,
+        settle: async (how: "resolve" | "reject", reason?: unknown) => {
+            app.answer[how](reason);
+            await flush();
+        },
+        unmount: () => fixture.destroy(),
+    };
+}
+
+const said = () => document.querySelector(".gantt-chart-status")!.textContent!.trim();
+const cell = () => document.querySelector<HTMLElement>('.gantt-table-td[tabindex="0"]')!;
+const taskRow = (id: string) => document.querySelector<HTMLElement>(`tr[data-task-id="${id}"]`)!;
+const region = () => document.querySelector<HTMLElement>(".gantt-chart-edit-row");
+const save = () => document.querySelector<HTMLElement>(".gantt-chart-save-button")!;
+const percent = () => document.querySelector<HTMLInputElement>(".gantt-chart-percent-input")!;
+const openRegion = () => fireEvent.keyDown(cell(), { key: "Enter" });
+/** The keyboard move of the first task by one column. */
+const moveLater = () => fireEvent.keyDown(cell(), { key: "ArrowRight", altKey: true });
+
+describe("GanttChart — a date or progress change that can fail (tasks.md P89-T1j)", () => {
+    test("the edit region stays open and busy until the save settles", async () => {
+        const { settle } = await mountDates();
+        await openRegion();
+        await fireEvent.click(save());
+        expect(region()).not.toBeNull();
+        expect(taskRow("t").getAttribute("aria-busy")).toBe("true");
+        expect(save().getAttribute("aria-disabled")).toBe("true");
+        expect(said()).toBe("Saving Start – End");
+        await settle("resolve");
+        expect(region()).toBeNull();
+        expect(taskRow("t").hasAttribute("aria-busy")).toBe(false);
+        expect(said()).toBe("2026-10-01 to 2026-10-02");
+        await vi.waitFor(() => expect(document.activeElement).toBe(cell()));
+    });
+
+    test("a save that fails keeps the drafts, says so by Save, and can be tried again", async () => {
+        const { onTaskChange, settle } = await mountDates();
+        await openRegion();
+        await fireEvent.input(percent(), { target: { value: "70" } });
+        await fireEvent.click(save());
+        expect(said()).toBe("Saving Progress");
+        await settle("reject", new Error("secret"));
+        expect(percent().value).toBe("70");
+        const message = document.getElementById(save().getAttribute("aria-describedby")!)!;
+        expect(message.textContent!.trim()).toBe("Progress was not saved");
+        expect(said()).toBe("Progress was not saved");
+        expect(save().hasAttribute("aria-disabled")).toBe(false);
+        await fireEvent.click(save());
+        expect(onTaskChange).toHaveBeenCalledTimes(2);
+        await settle("resolve");
+        expect(region()).toBeNull();
+        expect(document.querySelector(".gantt-chart-field-error")).toBeNull();
+    });
+
+    test("a move that fails is said by the task, with your own reason when you give one", async () => {
+        const { settle } = await mountDates();
+        await moveLater();
+        expect(taskRow("t").getAttribute("aria-busy")).toBe("true");
+        await settle("reject", "The ward is closed then");
+        expect(taskRow("t").hasAttribute("aria-busy")).toBe(false);
+        expect(taskRow("t").querySelector("th .gantt-chart-field-error")!.textContent!.trim()).toBe(
+            "The ward is closed then",
+        );
+        expect(said()).toContain("The ward is closed then");
+    });
+
+    test("one save at a time: nothing is changed, cancelled or opened meanwhile", async () => {
+        const { onTaskChange, settle } = await mountDates();
+        await openRegion();
+        await fireEvent.click(save());
+        await fireEvent.click(save());
+        await fireEvent.click(document.querySelector(".gantt-chart-cancel-button")!);
+        await fireEvent.keyDown(percent(), { key: "Escape" });
+        await moveLater();
+        expect(onTaskChange).toHaveBeenCalledTimes(1);
+        expect(region()).not.toBeNull();
+        expect(said()).toBe("Saving Start – End");
+        await settle("resolve");
+        expect(region()).toBeNull();
+    });
+
+    test("what is typed while the save runs is not thrown away", async () => {
+        const { settle } = await mountDates();
+        await openRegion();
+        await fireEvent.click(save());
+        await fireEvent.input(percent(), { target: { value: "90" } });
+        await settle("resolve");
+        expect(percent().value).toBe("90");
+    });
+
+    test("nobody who has moved on while the save ran is brought back to the grid", async () => {
+        const { settle } = await mountDates();
+        await openRegion();
+        await fireEvent.click(save());
+        const elsewhere = document.body.appendChild(document.createElement("button"));
+        elsewhere.focus();
+        await settle("resolve");
+        expect(region()).toBeNull();
+        expect(document.activeElement).toBe(elsewhere);
+        elsewhere.remove();
+    });
+
+    test("an answer that comes after the component is gone is ignored", async () => {
+        const { settle, unmount } = await mountDates();
+        await moveLater();
+        unmount();
+        await expect(settle("reject")).resolves.toBeUndefined();
+    });
+});

@@ -4904,8 +4904,9 @@ yet. Svelte first, then the other nine data-grid catalogs.
 - [ ] **P89-T1j A date or progress change that can fail, in the Gantt charts.** `onTaskChange` (bar drag and resize, the edit row's
       Save, percent) does not wait for a promise in any catalog. Give it the field edit's behaviour: busy until the save settles,
       the old dates kept and the failure said when it does not. Svelte first, then the ports. Verify: a test in each Gantt chart.
-      _(Svelte, React and Vue done 2026-12-28: edit region, drag and keyboard; the change is named by the chart's own Start, End
-      or progress labels, so no label pack changes. Vue takes a `taskChangeHandler` prop. Left: the other seven ports.)_
+      _(Svelte, React, Vue and Angular done 2026-12-28: edit region, drag and keyboard; the change is named by the chart's own
+      Start, End or progress labels, so no label pack changes. Vue and Angular take a `taskChangeHandler`. Left: the other six
+      ports.)_
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

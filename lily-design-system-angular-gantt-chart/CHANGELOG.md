@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a date or progress change that can fail. The `taskChangeHandler` input is called after `taskChange` and may return a promise; the task is `aria-busy` and the edit region stays open until it settles, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
+
 ## 0.9.0 — 2026-12-27
 
 - **Added:** a save that can fail. The `fieldEditHandler` input is called after `fieldEdit` and may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1b).
