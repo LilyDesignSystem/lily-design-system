@@ -157,6 +157,10 @@ public class ExportDataTests
     [InlineData("Mothers' notes", "Mothers' notes")]
     [InlineData("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx's notes", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")]
     [InlineData("''", "Sheet1")]
+    // P65-T24: Excel keeps the sheet name History for itself, in any case.
+    [InlineData("History", "Sheet1")]
+    [InlineData("'history' ", "Sheet1")]
+    [InlineData("History 2026", "History 2026")]
     public void P99_T11_An_Apostrophe_At_Either_End_Of_A_Sheet_Name_Is_Dropped(string name, string expected)
     {
         var workbook = Unzip(ExportData.ToXlsx(Table(new[] { "a" }, new object?[] { 1 }), name))["xl/workbook.xml"];

@@ -471,6 +471,17 @@ describe("edge cases of each format", () => {
         expect(nameOf("''")).toBe("Sheet1");
     });
 
+    test("Excel keeps the sheet name History for itself, in any case (P65-T24)", () => {
+        const nameOf = (sheetName: string) =>
+            /<sheet name="([^"]*)"/.exec(
+                unzip(toXlsx({ headers: ["A"], rows: [] }, { sheetName }))["xl/workbook.xml"],
+            )![1];
+        expect(nameOf("History")).toBe("Sheet1");
+        expect(nameOf("'history' ")).toBe("Sheet1");
+        expect(nameOf("HIS:TORY")).toBe("HIS TORY");
+        expect(nameOf("History 2026")).toBe("History 2026");
+    });
+
     test("xlsx: text that looks like a character code, and a carriage return, are written as codes (P99-T11)", () => {
         const rows = [["_x0041_x0042_ a_xyz_", "a\r\nb", { formula: "=A1", result: "_x000D_" }]];
         const sheet = unzip(toXlsx({ headers: ["A", "B", "C"], rows }, { header: false }))[

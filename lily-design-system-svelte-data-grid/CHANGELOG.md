@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).
+
 ## 0.13.0 — 2026-12-27
 
 - **Changed:** resizing a column in a grid that draws every row takes about half the time per step (Svelte spec §8.185; tasks.md P88-T6b).

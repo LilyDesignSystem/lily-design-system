@@ -180,7 +180,8 @@ public static class ExportData
         var cleaned = Regex.Replace(Regex.Replace(name, @"[\[\]:*?/\\]", " "), @"\s+", " ").TrimStart('\'', ' ');
         if (cleaned.Length > 31) cleaned = cleaned[..(char.IsHighSurrogate(cleaned[30]) ? 30 : 31)];
         cleaned = cleaned.TrimEnd('\'', ' ');
-        return cleaned.Length == 0 ? "Sheet1" : cleaned;
+        // Excel keeps the sheet name History for itself, in any case.
+        return cleaned.Length == 0 || cleaned.Equals("History", StringComparison.OrdinalIgnoreCase) ? "Sheet1" : cleaned;
     }
 
     // Cell styles: 0 default, 1 date, 2 date and time, 3 bold (headers).

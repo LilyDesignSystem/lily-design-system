@@ -3258,8 +3258,11 @@ need a changelog entry; publishing waits for the maintainer.
       `tile-map` takes no `data`. The allow list is empty. Left for P94-T3: the React, Vue, Solid and Web Components
       `super-banner` still render a dismiss button, and some catalogs keep `summary`, `label`, `current`, `phase` or
       `data` props the reference does not have.
-- [ ] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
+- [x] **P65-T24 Other sheet names Excel may refuse.** Not from the audit and not reproduced: Excel is said to refuse a name that
       begins or ends with an apostrophe, and the name `History`. `sheetNameFor` allows both. Verify: open such files in Excel.
+      _(Done 2026-12-28. The apostrophes were already dropped (P99-T11). Microsoft's "Rename a worksheet" support page lists
+      `History` as a reserved name, so `sheetNameFor`, in TypeScript and in Blazor, now writes `Sheet1` for it. Checked
+      against that page, not by opening a file in Excel.)_
 
 The report also listed what it did not cover: other browsers, assistive technology and native devices.
 

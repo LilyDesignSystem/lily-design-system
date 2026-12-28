@@ -184,7 +184,8 @@ function excelSerial(date: Date): number {
     return serial < 61 ? serial - 1 : serial;
 }
 
-// Excel refuses a sheet name over 31 characters, with any of `[ ] : * ? / \`, or with an apostrophe at either end, so those are cleaned rather than left to corrupt the file.
+// Excel refuses a sheet name over 31 characters, with any of `[ ] : * ? / \`, with an apostrophe at either end, or that is
+// `History` in any case (it keeps that one for itself), so those are cleaned rather than left to corrupt the file.
 function sheetNameFor(name: string): string {
     const cleaned = name
         .replace(/[[\]:*?/\\]/g, " ")
@@ -194,7 +195,7 @@ function sheetNameFor(name: string): string {
         // The limit counts UTF-16 units. Drop a high surrogate left at the cut.
         .replace(/[\uD800-\uDBFF]$/, "")
         .replace(/[' ]+$/, "");
-    return cleaned || "Sheet1";
+    return /^history$/i.test(cleaned) || !cleaned ? "Sheet1" : cleaned;
 }
 
 // Cell styles: 0 default, 1 date, 2 date and time, 3 bold (headers).
