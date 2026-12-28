@@ -5,6 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** a date or progress change that can fail. `onTaskChange` may return a promise; the task is `aria-busy` and the edit region stays open until it settles, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
+- **Changed:** an `onTaskChange` that is already `async` is now waited for, and announced with `labels.dateAnnouncement` only once it resolves.
+
 ## 0.2.0 — 2026-12-27
 
 - **Added:** a save that can fail. `onFieldEdit` may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1b).
