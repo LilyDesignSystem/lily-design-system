@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Fixed** in HTML, Nunjucks and Alpine.js headless: a `.field` has `data-invalid` while its error is shown, as the component
+  catalogs set it, so `.field[data-invalid]` styles work.
 - **Added** to HTML, Nunjucks and Alpine.js headless: a splitter position in pixels (`unitSize`) and a tag input `parse` for
   several tags from Enter or a paste, as the other catalogs have.
 - **Added** `lily-design-system-swift-skill` and `lily-design-system-kotlin-skill` (38 Claude Skills), and brought the Swift and

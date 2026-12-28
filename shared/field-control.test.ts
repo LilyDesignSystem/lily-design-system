@@ -166,6 +166,40 @@ test("a markup field follows its error as it is shown and hidden, keeping the co
     expect(control.getAttribute("aria-invalid")).toBe("true");
 });
 
+test("a markup field carries data-invalid while an error is shown, as the component catalogs do", async () => {
+    const root = mount(`<label for="f">Name</label>
+        <input id="f" />
+        <p class="field-error" id="f-error" hidden>Enter a name</p>`);
+    const stop = linkFieldMarkup(root);
+    expect(root.hasAttribute("data-invalid")).toBe(false);
+
+    document.getElementById("f-error")!.hidden = false;
+    await tick();
+    expect(root.getAttribute("data-invalid")).toBe("");
+
+    document.getElementById("f-error")!.hidden = true;
+    await tick();
+    expect(root.hasAttribute("data-invalid")).toBe(false);
+    stop();
+});
+
+test("a markup field keeps the data-invalid its author wrote, and marks an error with no control", async () => {
+    const root = mount(`<p class="error-message" id="e" hidden>Choose one</p>`);
+    root.setAttribute("data-invalid", "server");
+    const stop = linkFieldMarkup(root);
+    expect(root.getAttribute("data-invalid")).toBe("server");
+
+    root.removeAttribute("data-invalid");
+    document.getElementById("e")!.hidden = false;
+    await tick();
+    expect(root.getAttribute("data-invalid")).toBe("");
+
+    document.getElementById("e")!.hidden = true;
+    await tick();
+    expect(root.hasAttribute("data-invalid")).toBe(false);
+    stop();
+});
+
 test("a markup field whose label names no control links nothing", () => {
     const root = mount('<label for="nothing">Name</label><input id="f" />');
     const stop = linkFieldMarkup(root);

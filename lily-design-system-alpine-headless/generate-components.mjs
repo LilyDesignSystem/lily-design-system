@@ -234,8 +234,8 @@ let callbacks = [];
             "Links its words to its control (tasks.md P96-T46; shared/field-control.ts): the control is the element its",
             "  <label for> names; each .field-description and .field-error with an id that is not hidden goes first in the",
             "  control's aria-describedby, the description before the error, after none of the ids you wrote there are lost,",
-            '  and the control is aria-invalid="true" while an error is shown. Show or hide the error with the hidden',
-            "  attribute (x-show leaves it in place, so use :hidden) and the link follows.",
+            '  and the control is aria-invalid="true", and the field has data-invalid, while an error is shown. Show or hide',
+            "  the error with the hidden attribute (x-show leaves it in place, so use :hidden) and the link follows.",
         ],
         markup: `<div
   class="field"
@@ -253,7 +253,9 @@ let callbacks = [];
     const input = document.getElementById("name");
     expect(input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
     expect(input.hasAttribute("aria-invalid")).toBe(false);
+    expect(el().hasAttribute("data-invalid")).toBe(false);
     document.getElementById("messages").hidden = false; await tick();
+    expect(el().getAttribute("data-invalid")).toBe("");
     expect(input.getAttribute("aria-describedby")).toBe("name-desc name-error name-counter");
     expect(input.getAttribute("aria-invalid")).toBe("true");
   });`,

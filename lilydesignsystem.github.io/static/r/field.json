@@ -7,7 +7,8 @@
   "baseClass": ".field",
   "subClasses": [
     "field-description",
-    "field-error"
+    "field-error",
+    "field-label"
   ],
   "interactive": false,
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",

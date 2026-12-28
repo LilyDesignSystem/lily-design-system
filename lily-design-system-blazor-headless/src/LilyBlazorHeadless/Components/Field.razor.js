@@ -118,27 +118,42 @@ function attachFieldLink(
 const DESCRIPTION = ".field-description[id], .hint[id]";
 const ERROR = ".field-error[id], .error-message[id]";
 
+/** The messages matching the selector that have an id and are not in a hidden group, nor inside the control. */
+const shownMessages = (root         , selector        , control                 )           =>
+    Array.from(root.querySelectorAll(selector))
+        .filter((el) => !root.contains(el.closest("[hidden]")) && !control?.contains(el))
+        .map((el) => el.id);
+
 /** The link a markup field asks for now, or null when its label names no control inside it. */
 function readFieldMarkup(root         )                   {
     const id = root.querySelector("label[for]")?.getAttribute("for");
     const control = id ? findFieldControl(root, id) : null;
     if (!id || !control) return null;
-    const shown = (selector        )           =>
-        Array.from(root.querySelectorAll(selector))
-            .filter((el) => !root.contains(el.closest("[hidden]")) && !control.contains(el))
-            .map((el) => el.id);
-    const errors = shown(ERROR);
-    const ids = [...shown(DESCRIPTION), ...errors];
+    const errors = shownMessages(root, ERROR, control);
+    const ids = [...shownMessages(root, DESCRIPTION, control), ...errors];
     return { id, describedBy: ids.join(" ") || undefined, invalid: errors.length > 0 };
 }
 
 /**
  * Link a markup field now, and again whenever its content changes: an error shown or hidden, a description added, the
- * control swapped. Returns the cleanup, which disconnects the observer.
+ * control swapped. The field itself has data-invalid while an error is shown, as the component catalogs set it; one
+ * the author wrote stays. Returns the cleanup, which disconnects the observer.
  */
 function linkFieldMarkup(root         )             {
     const memory = newFieldLinkMemory();
+    let marked = false;
+    const mark = ()       => {
+        const invalid = shownMessages(root, ERROR).length > 0;
+        if (invalid && !root.hasAttribute("data-invalid")) {
+            root.setAttribute("data-invalid", "");
+            marked = true;
+        } else if (!invalid && marked) {
+            root.removeAttribute("data-invalid");
+            marked = false;
+        }
+    };
     const apply = ()       => {
+        mark();
         const link = readFieldMarkup(root);
         const control = link ? findFieldControl(root, link.id) : null;
         if (link && control) applyFieldLink(control, link, memory);

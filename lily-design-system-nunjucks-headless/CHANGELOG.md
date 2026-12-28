@@ -7,6 +7,7 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Fixed:** a `.field` has `data-invalid` while its error is shown, as the component catalogs set it, so `.field[data-invalid]` styles work (tasks.md P96-T76).
 - **Added:** a splitter's `data-unit-size` writes `--splitter-position` in pixels, and a tag input root's `parse` property adds several tags from Enter or a paste, keeping rejected ones in the field (tasks.md P85-T9).
 - **Added:** `name` and `form` on the `editable` macro. The field sends the value shown, never a cancelled draft, and a reset restores it (tasks.md P103-T8).
 

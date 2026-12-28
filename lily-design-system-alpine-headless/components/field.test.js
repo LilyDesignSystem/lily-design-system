@@ -20,8 +20,10 @@ describe("Field", () => {
         const input = document.getElementById("name");
         expect(input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
         expect(input.hasAttribute("aria-invalid")).toBe(false);
+        expect(el().hasAttribute("data-invalid")).toBe(false);
         document.getElementById("messages").hidden = false;
         await tick();
+        expect(el().getAttribute("data-invalid")).toBe("");
         expect(input.getAttribute("aria-describedby")).toBe("name-desc name-error name-counter");
         expect(input.getAttribute("aria-invalid")).toBe("true");
     });

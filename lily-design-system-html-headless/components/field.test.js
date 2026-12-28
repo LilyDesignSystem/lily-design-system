@@ -39,8 +39,10 @@ describe("Field links its words to the control", function () {
         const input = await $("#name");
         expect(await input.getAttribute("aria-describedby")).toBe("name-desc name-counter");
         expect(await input.getAttribute("aria-invalid")).toBeNull();
+        expect(await (await $(".field")).getAttribute("data-invalid")).toBeNull();
         await browser.execute(() => (document.getElementById("messages").hidden = false));
         await browser.pause(20);
+        expect(await (await $(".field")).getAttribute("data-invalid")).toBe("");
         expect(await input.getAttribute("aria-describedby")).toBe(
             "name-desc name-error name-counter",
         );

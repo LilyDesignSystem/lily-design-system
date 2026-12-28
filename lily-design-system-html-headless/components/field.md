@@ -162,4 +162,4 @@ none of its own: a `<div>` cannot take a name
 
 ## Linking the field's words
 
-The script links the field's words to its control (tasks.md P96-T46): the control its `<label for>` names gets the ids of each `.field-description` and `.field-error` that has an id and is not `hidden`, first in its `aria-describedby`, after none of your own ids are lost, and `aria-invalid="true"` while an error is shown. Show or hide the error with the `hidden` attribute and the link follows.
+The script links the field's words to its control (tasks.md P96-T46): the control its `<label for>` names gets the ids of each `.field-description` and `.field-error` that has an id and is not `hidden`, first in its `aria-describedby`, after none of your own ids are lost, and `aria-invalid="true"` while an error is shown, when the field also has `data-invalid` for your CSS. Show or hide the error with the `hidden` attribute and the link follows.
