@@ -110,6 +110,14 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
+      # Prettier skips a file whose content it has already passed (--cache-strategy content), so keeping that one file
+      # between runs saves most of its 4 to 11 minutes (tasks.md P85-T29). The key holds the lockfile: a new Prettier or
+      # plugin starts afresh.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/prettier-check
+          key: prettier-check-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: prettier-check-${{ hashFiles('pnpm-lock.yaml') }}-
       # ESLint, Prettier, dotnet format and the Alpine generator's --check.
       - run: bin/ci --job lint
 
