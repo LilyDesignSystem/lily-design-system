@@ -2342,6 +2342,11 @@ T3, then T4 and T5 together, then T6 to T8.
       docs site; `bin/ci --job swift`; Apple columns in `docs/screen-reader-matrix.md` (VoiceOver, Voice Control, Switch
       Control, Full Keyboard Access).
       Verify: `bin/ci --job swift` passes locally; the skill passes the skill checks in `bin/test`.
+      _(2026-12-28, progress: `bin/ci --job swift` and `--job kotlin`, run by `.github/workflows/mobile.yml` when those
+      packages or `shared/vectors` and `shared/label-packs` change. No workflow had run either toolchain, and the Kotlin
+      line floor had fallen to 87.9% unseen. Restored to 100%: each example screen is now driven through its own controls,
+      which found that after a new session the first "Stay signed in" was never answered (fixed; Swift now binds a reply to
+      the session that asked). Still to do: the skill, the docs-site tab and the screen-reader columns.)_
 - [ ] **P44-T8 Brand theme and time-zone helpers.** `ThemePicker` for an app's brand themes (`@AppStorage`) and
       `TimeZonePicker` on Foundation names ordered by UTC offset. Text-size, motion, locale, share, search, date-time and
       colour pickers are declined or native (see the topic).

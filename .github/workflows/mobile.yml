@@ -1,0 +1,57 @@
+# The Swift and Kotlin packages (tasks.md P44-T7). Their own workflow, so that only a change to them, or to what they read
+# from shared/, starts it; ci.yml runs neither toolchain. Run it by hand from the Actions tab, or locally with
+# bin/ci --job swift and bin/ci --job kotlin.
+name: mobile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lily-design-system-swift/**"
+      - "lily-design-system-kotlin/**"
+      - "shared/vectors/**"
+      - "shared/label-packs/**"
+      - "bin/ci"
+      - ".github/workflows/mobile.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "lily-design-system-swift/**"
+      - "lily-design-system-kotlin/**"
+      - "shared/vectors/**"
+      - "shared/label-packs/**"
+      - "bin/ci"
+      - ".github/workflows/mobile.yml"
+  workflow_dispatch:
+
+# As in ci.yml: a newer push to a pull request cancels the run it supersedes; a started run on main finishes.
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    name: swift test + LilyCore coverage
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      # macOS ships bash 3.2, which cannot parse bin/ci.
+      - run: brew install bash
+      - run: PATH="$(brew --prefix)/bin:$PATH" bin/ci --job swift
+
+  kotlin:
+    name: gradle build + coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      - run: bin/ci --job kotlin

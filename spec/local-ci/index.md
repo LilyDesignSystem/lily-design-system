@@ -257,6 +257,14 @@ Local verification now uses four tiers, leaving full uncached cross-framework an
 - **Remote deferral (`bin/ci --remote [--watch] [--dispatch]`, `make test-remote`).** `.github/workflows/ci.yml` includes `workflow_dispatch`, letting maintainers check, watch, or manually trigger full remote CI without burning local CPU. `bin/ci --verify-receipt` rejects empty `steps: []` receipts and accepts either a complete local `.ci/receipt.json` + `consumer-smoke` pass or a clean `HEAD` verified by `bin/check-ci-green`.
 - **Load-aware local worker throttling and fast commits.** `e2eWorkers()` in `shared/e2e-port.ts` (Playwright), `maxWorkers: "25%"` in local Vitest configs, `LILY_BROWSER_SMOKE=1`, WebdriverIO `maxInstances` caps, and `bin/coverage-report --only` bound local CPU saturation while leaving `CI` runs unchanged. `bin/commit-if-green` runs Prettier `--check`, targeted `vitest related` smoke when `shared/` or Svelte headless files are committed, and `bin/test` by default, deferring full `coverage-floor` runs to CI unless `--coverage` is passed.
 
+## Swift and Kotlin (2026-12-28)
+
+`.github/workflows/mobile.yml` runs `bin/ci --job swift` (on macOS: every product's tests, and `LilyCore` at 100% of lines and
+regions) and `bin/ci --job kotlin` (on Linux: `./gradlew build koverVerify`, 100% of lines). It is a workflow of its own,
+filtered by path, so that a web change starts no macOS runner. Neither job is in `bin/ci --full`: they need Xcode, or a JDK and
+the Android SDK. `bin/ci` needs bash 4 or later, so the macOS job installs Homebrew's. `LilyCore` on Linux is not yet run
+(tasks.md P44-T2).
+
 ## What is not adopted
 
 - **A paid CI service or larger runners.** No problem measured needs them.

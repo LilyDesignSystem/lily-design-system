@@ -21,7 +21,7 @@
 #                                 --container (alias: bin/ci --container ...) inside a rootless Podman Linux container
 #                                 (--platform linux/amd64 by default; tasks.md P24-T6, spec/containerization-with-podman)
 #
-# Each function below is one job in .github/workflows/ci.yml, and ci.yml calls `bin/ci --job <name>` for it, so the local and
+# Each function below is one job in .github/workflows/ci.yml (swift and kotlin: mobile.yml), and the workflow calls `bin/ci --job <name>` for it, so the local and
 # GitHub runs cannot drift: the YAML keeps only the setup (checkout, Node, pnpm, .NET, caches, Playwright browsers).
 #
 # Locally, `consumer-smoke` refuses to run unless CI is set or LILY_CI_ALLOW_CONSUMER_SMOKE=1: it runs `npm install` inside
@@ -39,6 +39,9 @@ JOBS=(verify lint helper-packages headless html-headless dotnet-tests dotnet-hel
 # Run weekly (.github/workflows/example-browser-suites.yml) and by name, not by --full: every Playwright spec of every app takes
 # about an hour in three browsers (tasks.md P49-T17).
 WEEKLY_JOBS=(example-browser-suites tutorials lighthouse site-browser-suite)
+# Run by .github/workflows/mobile.yml when the Swift or Kotlin packages change (tasks.md P44-T7): not by --full, since they
+# need Xcode, or a JDK and the Android SDK. bin/ci needs bash 4 or later (on macOS: Homebrew's, not /bin/bash 3.2).
+MOBILE_JOBS=(swift kotlin)
 HELPER_FRAMEWORKS=(svelte react vue angular html web-components nunjucks alpine solid)
 HEADLESS_CATALOGS=(lily-design-system-svelte-headless lily-design-system-svelte-headless-identifiers lily-design-system-react-headless lily-design-system-react-headless-identifiers lily-design-system-vue-headless lily-design-system-vue-headless-identifiers
     lily-design-system-angular-headless lily-design-system-angular-headless-identifiers lily-design-system-nunjucks-headless lily-design-system-nunjucks-headless-identifiers lily-design-system-web-components-headless lily-design-system-web-components-headless-identifiers
@@ -544,6 +547,23 @@ html_headless() {
 }
 
 job_html_headless() { step "html-headless: WebDriverIO" html_headless; }
+
+swift_package() {
+    cd lily-design-system-swift
+    swift --version
+    # The tests of every product, and LilyCore held at 100% of lines and regions.
+    ./coverage.sh
+}
+
+job_swift() { step "swift: lily-design-system-swift" swift_package; }
+
+kotlin_build() {
+    cd lily-design-system-kotlin
+    # Every module's tests, lint and the 100% line floor.
+    ./gradlew build koverVerify --console=plain
+}
+
+job_kotlin() { step "kotlin: lily-design-system-kotlin" kotlin_build; }
 
 dotnet_one() {
     # Its national identifiers add-on first (spec/headless-identifiers): the same SDK, its own bUnit project.
@@ -1455,6 +1475,7 @@ case "${1:-}" in
     --list)
         printf '%s\n' "${JOBS[@]}"
         printf '%s (weekly; not in --full)\n' "${WEEKLY_JOBS[@]}"
+        printf '%s (mobile.yml; not in --full)\n' "${MOBILE_JOBS[@]}"
         ;;
     --smoke)
         configure_local_workers
