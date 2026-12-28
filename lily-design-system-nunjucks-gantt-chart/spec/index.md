@@ -226,11 +226,11 @@ at all, anywhere.
 edit region opens, and `destroy()`s both controllers on close (Save or
 Cancel) — `date-time-picker.client.js` exposes no imperative
 "reset to this value" call, so re-seeding the underlying hidden input
-and text field to the task's OWN original `start`/`end` (carried on
-the edit row as `data-lily-gantt-chart-original-start`/`-end`) before
-each fresh `initDateTimePicker` call is how this module guarantees
-Cancel, or simply re-opening, never shows a stale half-typed edit from
-a previous session. Save reads both controllers' `getValue()`.
+and text field to the task's current `start`/`end` (read from the
+task's row, so a saved edit, drag or key shows) before each fresh
+`initDateTimePicker` call is how this module guarantees Cancel, or
+simply re-opening, never shows a stale half-typed edit from a previous
+session. Save reads both controllers' `getValue()`.
 
 **Date/duration edit — pointer.** Native HTML5 drag-and-drop from a
 task's bar reschedules it, preserving its own duration (computed via
@@ -284,11 +284,13 @@ role="grid">` whose `aria-label` comes from `label`.
   `labels.dateTimePickerLabels` is supplied (no edit row exists at all
   otherwise); a parent row's edit row never exists.
 - §9.10 Saving the edit region calls `onTaskChange` with the task's id
-  and the edited `start`/`end`, then closes the region.
+  and the edited `start`/`end`, then closes the region. When `onTaskChange`
+  returns a promise, the region closes only once that resolves (P89-T1j,
+  `slow-save.test.ts`).
 - §9.11 Cancelling the edit region discards changes without calling
   `onTaskChange`; re-opening (after Cancel, or fresh) always shows the
-  task's OWN original dates, never a stale typed value from a previous
-  session (§7).
+  task's current dates, as last saved, never a stale typed value from a
+  previous session (§7).
 - §9.12 A pointer drag-reschedule of a task's bar calls `onTaskChange`
   the same way the keyboard path does, preserving the task's own
   duration.
@@ -392,7 +394,7 @@ Tests §17.1–§17.9. In Nunjucks both are **client options** of `initGanttChar
 - Added PageUp / PageDown, type-ahead on task labels, and right-to-left arrow keys (`isRtl`, `logicalKey`; `gridMove` from `shared/`).
 - Added copy to the clipboard: `labels.copy` renders a button that puts the export (header row first, tab-separated) on the clipboard; `labels.copyAnnouncement`, `labels.copyFailed`, the client option `onCopy({ text, rowCount })` (return `false` to take over) and the `copy` event.
 - Added field `validate` (the editor stays open with `aria-invalid`; `labels.editRefused` announces the reason) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) reported through `onFieldEdit` and the `fieldedit` event; `labels.fieldUndoAnnouncement` / `fieldRedoAnnouncement`.
-- **A save that can fail** (P89-T1b): the client option `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit` (tokens `{task}`, `{field}`) is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed` (tokens `{task}`, `{field}`) beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. `onTaskChange` (dates and progress) does not wait yet. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the option. Tests: `slow-save.test.ts`.
+- **A save that can fail** (P89-T1b): the client option `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit` (tokens `{task}`, `{field}`) is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed` (tokens `{task}`, `{field}`) beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. **Dates and progress** (P89-T1j): `onTaskChange` may return a promise too, whether the change came from the edit region, a drag or a key. The row goes back to its old dates until it settles, the row is `aria-busy`, and no other change is saved; the edit region stays open with Save `aria-disabled`, and Cancel and Escape wait. The messages name the change by your own `startLabel` and `endLabel` (or your `percentLabel` when only the progress changed). If it rejects, the region stays with your drafts and the failure beside Save, or, for a drag or a key, the task's name cell says it. Focus that has moved on stays where it is. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the option. Tests: `slow-save.test.ts`.
 - **A click while editing** (P89-T1c): pressing another control of the component with a mouse or a finger leaves the editor, but the edit is saved, and the editor closed, only when that click arrives, just before the control acts on it. So nothing moves under the pointer and the click is not lost. A press that ends without a click (a drag, a context menu, a release elsewhere) saves straight after; Tab, or a press elsewhere on the page, saves at once.
 - The task label is now wrapped in `<span class="gantt-chart-task-label" data-lily-gantt-chart-task-label-text>` (search marks inside it).
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter, sort, unavailable days.

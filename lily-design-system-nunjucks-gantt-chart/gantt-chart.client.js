@@ -38,7 +38,7 @@
 //    `destroy()`s both when it closes (Save or Cancel). That
 //    package's client.js exposes no imperative "reset to this value"
 //    call, so a fresh init/destroy pair each session is how this
-//    module resets the two fields to the task's own original
+//    module resets the two fields to the task's current
 //    start/end before every edit — see openEdit()'s own comment.
 // F. Native HTML5 drag-and-drop as a SUPPLEMENTARY reschedule path —
 //    never the only one; the edit region in (E) is the accessible
@@ -129,7 +129,7 @@ function applyTemplate(template, taskLabel) {
  *
  * @param {HTMLElement} root - The `[data-lily-gantt-chart-root]`.
  * @param {{
- *   onTaskChange?: (taskId: string, start: string, end: string, percentComplete?: number) => void,
+ *   onTaskChange?: (taskId: string, start: string, end: string, percentComplete?: number) => unknown,
  *   fieldHooks?: Record<string, Record<string, unknown>>,
  *   onFieldEdit?: (edit: { taskId: string, fieldId: string, value: unknown, previous: unknown }) => unknown,
  *   onExport?: (file: { format: string, filename: string, taskCount: number, blob: Blob }) => boolean | void,
@@ -552,7 +552,15 @@ export function initGanttChart(root, opts = {}) {
             else tbody.insertBefore(node, cursor);
         }
         if (virtualEl) table.setAttribute("aria-rowcount", String(logical.length + 1));
-        if (focused && focused.isConnected === false) focused.focus({ preventScroll: true });
+        if (focused && focused.isConnected === false) {
+            // The row's cells were built again (new dates): the cursor goes to the new cell in the same place.
+            const again = focused.matches("[data-row][data-col]")
+                ? tbody.querySelector(
+                      `[data-row="${focused.getAttribute("data-row")}"][data-col="${focused.getAttribute("data-col")}"]`,
+                  )
+                : null;
+            (again || focused).focus({ preventScroll: true });
+        }
         measureArrows();
     }
 
@@ -1030,10 +1038,9 @@ export function initGanttChart(root, opts = {}) {
     // fresh on every open and destroyed on every close. date-time-
     // picker's client.js exposes no "reset to this value" call, so
     // re-seeding the underlying hidden input + text field to the task's
-    // ORIGINAL start/end (carried on the edit row as data attributes)
-    // before each fresh init is how this module guarantees Cancel — or
-    // simply re-opening — never shows a stale half-typed edit from a
-    // previous session. See this file's header comment (E).
+    // current start/end (from the task's row) before each fresh init is how
+    // this module guarantees Cancel — or simply re-opening — never shows a
+    // stale half-typed edit from a previous session. See this file's header comment (E).
     // -----------------------------------------------------------------
 
     /** @type {Map<string, {startRoot: HTMLElement, endRoot: HTMLElement, startController: ReturnType<typeof initDateTimePicker>, endController: ReturnType<typeof initDateTimePicker>}>} */
@@ -1051,6 +1058,7 @@ export function initGanttChart(root, opts = {}) {
         const editRow = editRowFor(taskId);
         if (!editRow) return; // no edit row exists: dateTimePickerLabels was absent, or this is a parent row
         if (openEdits.has(taskId)) return; // already open
+        if (savingDates(taskId)) return void waitsForSave();
 
         const pickerRoots = Array.from(
             editRow.querySelectorAll("[data-lily-date-time-picker-root]"),
@@ -1058,10 +1066,10 @@ export function initGanttChart(root, opts = {}) {
         const [startRoot, endRoot] = pickerRoots;
         if (!startRoot || !endRoot) return;
 
-        const originalStart = editRow.getAttribute("data-lily-gantt-chart-original-start") || "";
-        const originalEnd = editRow.getAttribute("data-lily-gantt-chart-original-end") || "";
-        resetPickerRoot(startRoot, originalStart);
-        resetPickerRoot(endRoot, originalEnd);
+        // The task's dates as they are now: a saved edit, drag or key has moved them since the page was rendered.
+        const taskRow = taskRowFor(taskId);
+        resetPickerRoot(startRoot, taskRow?.getAttribute("data-lily-gantt-chart-start"));
+        resetPickerRoot(endRoot, taskRow?.getAttribute("data-lily-gantt-chart-end"));
 
         const cell = editRow.querySelector("td");
         if (cell) cell.colSpan = columns.length + 1 + fields.length;
@@ -1086,12 +1094,14 @@ export function initGanttChart(root, opts = {}) {
         endController = initDateTimePicker(endRoot, { onChange: () => syncSave() });
         syncSave(); // an unscheduled task opens with both dates empty
         openEdits.set(taskId, { startRoot, endRoot, startController, endController });
+        saveButton?.removeAttribute("aria-disabled");
+        placeDateError(taskId); // a failure left on the task's name moves beside Save
 
         const firstField = startRoot.querySelector("[data-lily-date-time-picker-input]");
         firstField?.focus?.({ preventScroll: true });
     }
 
-    function closeEdit(taskId) {
+    function closeEdit(taskId, focus = true) {
         const entry = openEdits.get(taskId);
         if (!entry) return;
         entry.startController.destroy();
@@ -1099,6 +1109,7 @@ export function initGanttChart(root, opts = {}) {
         openEdits.delete(taskId);
         const editRow = editRowFor(taskId);
         if (editRow) editRow.hidden = true;
+        if (!focus) return;
 
         // Refocus the task's own grid cell — never leave focus stranded
         // inside a now-hidden row.
@@ -1109,29 +1120,156 @@ export function initGanttChart(root, opts = {}) {
         else focusActiveCell();
     }
 
-    function applyChange(taskId, start, end, percentComplete) {
-        if (!taskId || !start || !end) return;
-        const row = taskRowFor(taskId);
-        if (!row) return;
+    function savingDates(taskId) {
+        return saving !== null && saving.fieldId === null && saving.taskId === taskId;
+    }
+
+    /** What a date or progress change is called while it is saved: the consumer's own labels, so no new words. */
+    function changeName(row, start, end, percentComplete) {
+        const labels = config.labels || {};
+        const headers = labels.exportHeaders || {};
+        if (
+            percentComplete !== undefined &&
+            String(percentComplete) !==
+                row.getAttribute("data-lily-gantt-chart-percent-complete") &&
+            start === row.getAttribute("data-lily-gantt-chart-start") &&
+            end === row.getAttribute("data-lily-gantt-chart-end")
+        )
+            return labels.percentLabel || "";
+        return [labels.startLabel || headers.start, labels.endLabel || headers.end]
+            .filter(Boolean)
+            .join(" – ");
+    }
+
+    /** Puts new dates (and progress) on a task's row, and returns what puts the old ones back. */
+    function setDates(row, start, end, percentComplete) {
+        const names = [
+            "data-lily-gantt-chart-start",
+            "data-lily-gantt-chart-end",
+            "data-lily-gantt-chart-percent-complete",
+            "data-unscheduled",
+        ];
+        const before = names.map((name) => [name, row.getAttribute(name)]);
         row.setAttribute("data-lily-gantt-chart-start", start);
         row.setAttribute("data-lily-gantt-chart-end", end);
         row.removeAttribute("data-unscheduled"); // scheduling an unscheduled task
         if (percentComplete !== undefined)
             row.setAttribute("data-lily-gantt-chart-percent-complete", String(percentComplete));
         recomputeParentRanges();
-        if (typeof opts.onTaskChange === "function") {
-            if (percentComplete === undefined) opts.onTaskChange(taskId, start, end);
-            else opts.onTaskChange(taskId, start, end, percentComplete);
-        }
-        const announceFn = opts.labels && opts.labels.dateAnnouncement;
-        if (typeof announceFn === "function") {
-            const taskLabel = row.getAttribute("data-lily-gantt-chart-task-label") || "";
-            const message = announceFn(taskLabel, start, end);
-            if (message && statusEl) statusEl.textContent = message;
-        }
-        rebuildGrid();
+        return () => {
+            before.forEach(([name, value]) => {
+                if (value === null) row.removeAttribute(name);
+                else row.setAttribute(name, value);
+            });
+            recomputeParentRanges();
+        };
     }
 
+    /** A date save that failed is said beside Save while the task's edit region is open, and under its name otherwise. */
+    function placeDateError(taskId) {
+        if (!saveError || saveError.getAttribute("data-lily-gantt-chart-date-error") !== taskId)
+            return;
+        const button = openEdits.has(taskId)
+            ? editRowFor(taskId)?.querySelector("[data-lily-gantt-chart-save-button]")
+            : null;
+        if (button) {
+            button.setAttribute("aria-describedby", saveError.id);
+            button.parentElement.append(saveError);
+        } else taskRowFor(taskId)?.querySelector(".gantt-table-th")?.append(saveError);
+    }
+
+    /**
+     * Hands new dates to `onTaskChange`, with them already on the row. A promise puts the old ones back until it resolves.
+     * `done` runs once the change is certain. Waits its turn behind a save under way.
+     */
+    function applyChange(taskId, start, end, percentComplete, done) {
+        if (!taskId || !start || !end) return;
+        const row = taskRowFor(taskId);
+        if (!row || waitsForSave()) return;
+        clearSaveError();
+        const task = row.getAttribute("data-lily-gantt-chart-task-label") || "";
+        const header = changeName(row, start, end, percentComplete);
+        const at = { taskId, fieldId: null, header };
+        let restore = () => {};
+        const call = () => {
+            restore = setDates(row, start, end, percentComplete);
+            if (typeof opts.onTaskChange !== "function") return undefined;
+            return percentComplete === undefined
+                ? opts.onTaskChange(taskId, start, end)
+                : opts.onTaskChange(taskId, start, end, percentComplete);
+        };
+        handOverEdit(call, {
+            busy: (on) => {
+                saving = on ? at : null;
+                const button = editRowFor(taskId)?.querySelector(
+                    "[data-lily-gantt-chart-save-button]",
+                );
+                for (const [el, name] of [
+                    [row, "aria-busy"],
+                    [button, "aria-disabled"],
+                ]) {
+                    if (on) el?.setAttribute(name, "true");
+                    else el?.removeAttribute(name);
+                }
+            },
+            waiting: () => {
+                restore();
+                rebuildGrid();
+                // Cleared first, so the same failure twice is announced twice.
+                if (statusEl) statusEl.textContent = "";
+                announce(savingText(at));
+            },
+            settle: (finish) => {
+                if (!destroyed) finish();
+            },
+            saved: () => {
+                setDates(row, start, end, percentComplete);
+                const announceFn = opts.labels && opts.labels.dateAnnouncement;
+                if (typeof announceFn === "function") {
+                    const message = announceFn(task, start, end);
+                    if (message && statusEl) statusEl.textContent = message;
+                }
+                rebuildGrid();
+                if (done) done();
+            },
+            refused: (reason) => {
+                const text = saveErrorText(
+                    reason,
+                    labelText("saveFailed", { task, field: header }, task, header),
+                );
+                const said =
+                    text === reason
+                        ? labelText(
+                              "editRefused",
+                              { task, field: header, message: text },
+                              task,
+                              header,
+                              text,
+                          )
+                        : undefined;
+                if (text) {
+                    saveError = document.createElement("span");
+                    saveError.className = "gantt-chart-field-error";
+                    saveError.id = `${root.id || "gantt-chart"}-ce-${taskId}`;
+                    saveError.setAttribute("data-lily-gantt-chart-date-error", taskId);
+                    saveError.textContent = text;
+                    placeDateError(taskId);
+                }
+                announce(said ?? text);
+                warnMissingProp(
+                    "GanttChart",
+                    "labels.saveFailed",
+                    text,
+                    "A save failed and nothing says so.",
+                );
+            },
+        });
+    }
+
+    /**
+     * The region closes once the change is certain, and focus returns to the task's cell unless the person has gone elsewhere
+     * while a save ran. It stays open when the save fails, or when something else has been typed while it ran.
+     */
     function saveEdit(taskId) {
         const entry = openEdits.get(taskId);
         if (!entry) return;
@@ -1140,16 +1278,30 @@ export function initGanttChart(root, opts = {}) {
         if (!a || !b) return;
         // A range entered end-first is saved start-first.
         const { start, end } = orderedRange(a, b);
-        const percentInput = editRowFor(taskId)?.querySelector(
-            "[data-lily-gantt-chart-percent-input]",
-        );
+        const editRow = editRowFor(taskId);
+        const percentInput = editRow?.querySelector("[data-lily-gantt-chart-percent-input]");
         const raw = percentInput ? percentInput.value : "";
         const rounded = raw === "" ? NaN : Math.min(100, Math.max(0, Math.round(Number(raw))));
-        closeEdit(taskId);
-        applyChange(taskId, start, end, Number.isFinite(rounded) ? rounded : undefined);
+        const drafts = () =>
+            [
+                entry.startController.getValue(),
+                entry.endController.getValue(),
+                percentInput ? percentInput.value : "",
+            ].join("\n");
+        const sent = drafts();
+        applyChange(taskId, start, end, Number.isFinite(rounded) ? rounded : undefined, () => {
+            if (openEdits.get(taskId) !== entry || drafts() !== sent) return;
+            const active = document.activeElement;
+            const away = !!active && active !== document.body && !editRow?.contains(active);
+            closeEdit(taskId, !away);
+        });
     }
 
+    /** A change on its way to the server cannot be taken back by closing the region. */
     function cancelEdit(taskId) {
+        if (savingDates(taskId)) return void waitsForSave();
+        if (saveError && saveError.getAttribute("data-lily-gantt-chart-date-error") === taskId)
+            clearSaveError();
         closeEdit(taskId);
     }
 
@@ -1365,7 +1517,8 @@ export function initGanttChart(root, opts = {}) {
     const press = createEditPress();
 
     /** One save at a time, so its answer always has a field to go back to (P89-T1b). */
-    /** @type {{ taskId: string, fieldId: string } | null} */
+    /** A field, or a task's dates (`fieldId` null, with the name they are called by).
+     * @type {{ taskId: string, fieldId: string | null, header?: string } | null} */
     let saving = null;
     /** The message beside a field whose save failed. */
     let saveError = null;
@@ -1378,9 +1531,9 @@ export function initGanttChart(root, opts = {}) {
         return true;
     }
 
-    function savingText({ taskId, fieldId }) {
+    function savingText({ taskId, fieldId, header }) {
         const task = labelOf(taskId);
-        const field = fieldDef(fieldId).header;
+        const field = fieldId === null ? header : fieldDef(fieldId).header;
         return labelText("savingEdit", { task, field }, task, field);
     }
 
@@ -1388,7 +1541,8 @@ export function initGanttChart(root, opts = {}) {
     function clearSaveError() {
         if (!saveError) return;
         const editor = saveError.previousElementSibling;
-        if (editor && editor.matches("input, select")) editor.removeAttribute("aria-describedby");
+        if (editor && editor.matches("input, select, [data-lily-gantt-chart-save-button]"))
+            editor.removeAttribute("aria-describedby");
         saveError.remove();
         saveError = null;
     }

@@ -4906,7 +4906,7 @@ yet. Svelte first, then the other nine data-grid catalogs.
       the old dates kept and the failure said when it does not. Svelte first, then the ports. Verify: a test in each Gantt chart.
       _(Svelte, React, Vue, Angular, Solid and Blazor done 2026-12-28: edit region, drag and keyboard; the change is named by the
       chart's own Start, End or progress labels, so no label pack changes. Vue, Angular and Blazor take a
-      `taskChangeHandler`. HTML and Web Components done too. Left: Nunjucks and Alpine.)_
+      `taskChangeHandler`. HTML, Web Components and Nunjucks done too. Left: Alpine.)_
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is

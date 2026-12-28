@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** a date or progress change that can fail. `onTaskChange` may return a promise; the row is `aria-busy` with its old dates until it settles, the edit region stays open, and a rejection keeps the drafts and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1j). No new label is needed.
+- **Changed:** an `onTaskChange` that is already `async` is now waited for, and announced with `labels.dateAnnouncement` only once it resolves. The edit region closes after the change, not before it.
+- **Fixed:** reopening a task's edit region showed the dates the page was rendered with, so Save could undo an earlier edit, drag or key. It shows the task's current dates.
+- **Fixed:** moving a task with Alt+Arrow lost the keyboard cursor, because the row's cells are drawn again. Focus goes to the new cell in the same place.
+
 ## 0.9.0 — 2026-12-27
 
 - **Added:** a save that can fail. `onFieldEdit` may return a promise; the field is `aria-busy` and its editor stays open until it settles, and a rejection keeps the draft and says so (`labels.savingEdit`, `labels.saveFailed`; tasks.md P89-T1b).

@@ -194,8 +194,10 @@ import {
 
 `opts`:
 
-- `onTaskChange(taskId, start, end)` — called after every successful
-  edit, by either path.
+- `onTaskChange(taskId, start, end, percentComplete?)` — called after
+  every edit, by any path, with the new dates already on the row. It may
+  return a promise (see [Accessibility](#accessibility) and the dates
+  and progress note below).
 - `labels.columnLabel(start, end, timeUnit)` — formats a column
   header; defaults to the column's own `start` when absent.
 - `labels.dateAnnouncement(taskLabel, start, end)` — builds the
@@ -326,7 +328,7 @@ joel@joelparkerhenderson.com for other terms.
 - Added PageUp / PageDown, type-ahead on task labels, and right-to-left arrow keys (`isRtl`, `logicalKey`; `gridMove` from `shared/`).
 - Added copy to the clipboard: `labels.copy` renders a button that puts the export (header row first, tab-separated) on the clipboard; `labels.copyAnnouncement`, `labels.copyFailed`, the client option `onCopy({ text, rowCount })` (return `false` to take over) and the `copy` event.
 - Added field `validate` (the editor stays open with `aria-invalid`; `labels.editRefused` announces the reason) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) reported through `onFieldEdit` and the `fieldedit` event; `labels.fieldUndoAnnouncement` / `fieldRedoAnnouncement`.
-- **A save that can fail** (P89-T1b): the client option `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit` (tokens `{task}`, `{field}`) is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed` (tokens `{task}`, `{field}`) beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. `onTaskChange` (dates and progress) does not wait yet. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the option.
+- **A save that can fail** (P89-T1b): the client option `onFieldEdit` may return a promise. Until it settles the field is `aria-busy`, its editor stays open and read-only, and `labels.savingEdit` (tokens `{task}`, `{field}`) is announced; one save runs at a time. If it rejects, the draft stays with `labels.saveFailed` (tokens `{task}`, `{field}`) beside it, or your own text if you reject with a string, and Enter tries again. An `Error`'s message is never shown. An undo or redo waits and can fail too, and stays on its stack until it has succeeded. **Dates and progress** (P89-T1j): `onTaskChange` may return a promise too, whether the change came from the edit region, a drag or a key. The row goes back to its old dates until it settles, the row is `aria-busy`, and no other change is saved; the edit region stays open with Save `aria-disabled`, and Cancel and Escape wait. The messages name the change by your own `startLabel` and `endLabel` (or your `percentLabel` when only the progress changed). If it rejects, the region stays with your drafts and the failure beside Save, or, for a drag or a key, the task's name cell says it. Focus that has moved on stays where it is. A listener for the `fieldedit` event cannot return anything, so an app that saves slowly sets the option.
 - The task label is now wrapped in `<span class="gantt-chart-task-label" data-lily-gantt-chart-task-label-text>` (search marks inside it).
 - Not yet ported from the Svelte package: the headless `SearchInput` / `Mark` composition (the client builds the same markup by hand), filter, sort, unavailable days.
 

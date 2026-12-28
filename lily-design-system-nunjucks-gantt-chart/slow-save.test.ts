@@ -285,3 +285,216 @@ describe("GanttChart — a save that can fail (tasks.md P89-T1b)", () => {
         expect(asked).toHaveLength(0);
     });
 });
+
+describe("GanttChart — a date or progress change that can fail (tasks.md P89-T1j)", () => {
+    const PICKER = Object.fromEntries(
+        "previousYear previousMonth previousWeek previousDay nextDay nextWeek nextMonth nextYear confirm cancel"
+            .split(" ")
+            .map((name) => [name, name]),
+    );
+
+    function mountDates(extra: Record<string, unknown> = {}) {
+        const asked: unknown[][] = [];
+        const answers: { resolve: () => void; reject: (reason?: unknown) => void }[] = [];
+        const onTaskChange = (...args: unknown[]) => {
+            asked.push(args);
+            return new Promise<void>((resolve, reject) => answers.push({ resolve, reject }));
+        };
+        const labels = {
+            ...LABELS,
+            startLabel: "Start",
+            endLabel: "End",
+            percentLabel: "Progress",
+            saveLabel: "Save",
+            cancelLabel: "Cancel",
+            dateTimePickerLabels: PICKER,
+        };
+        const { controller } = mount(
+            {
+                onTaskChange,
+                labels: {
+                    dateAnnouncement: (t: string, s: string, e: string) => `${t}: ${s} to ${e}`,
+                },
+                ...extra,
+            },
+            { labels, range: { start: "2026-10-01", end: "2026-10-10" } },
+        );
+        const answer = async (how: "resolve" | "reject") => {
+            answers.at(-1)![how]();
+            await new Promise((r) => setTimeout(r));
+        };
+        return { asked, answer, controller };
+    }
+
+    const taskRow = () => document.querySelector<HTMLElement>("[data-lily-gantt-chart-start]")!;
+    const starts = () => taskRow().getAttribute("data-lily-gantt-chart-start");
+    const cell = () => document.querySelector<HTMLElement>('[data-row][data-col][tabindex="0"]')!;
+    const region = () =>
+        document.querySelector<HTMLElement>("[data-lily-gantt-chart-edit-row]:not([hidden])");
+    const save = () => region()!.querySelector<HTMLButtonElement>(".gantt-chart-save-button")!;
+    const cancel = () => region()!.querySelector<HTMLButtonElement>(".gantt-chart-cancel-button")!;
+    const percent = () => region()!.querySelector<HTMLInputElement>(".gantt-chart-percent-input")!;
+    const dates = () =>
+        Array.from(
+            region()!.querySelectorAll<HTMLInputElement>("[data-lily-date-time-picker-input]"),
+        );
+    const values = () =>
+        Array.from(
+            region()!.querySelectorAll<HTMLInputElement>(
+                "[data-lily-date-time-picker-hidden-input]",
+            ),
+        ).map((i) => i.value);
+    const errors = () => Array.from(document.querySelectorAll(".gantt-chart-field-error"));
+    function type(input: HTMLInputElement, value: string) {
+        put(input, value);
+        input.dispatchEvent(new Event("blur", { bubbles: true }));
+    }
+    function openRegion(start = "2026-10-03") {
+        key(cell(), "Enter");
+        type(dates()[1], "2026-10-05");
+        type(dates()[0], start);
+    }
+    const move = () => key(cell(), "ArrowRight", { altKey: true });
+
+    test("the region stays open and busy until the save settles, with the old dates on the row", async () => {
+        const { asked, answer } = mountDates();
+        openRegion();
+        save().click();
+        expect(asked).toEqual([["t", "2026-10-03", "2026-10-05"]]);
+        expect(region()).not.toBeNull();
+        expect(save().getAttribute("aria-disabled")).toBe("true");
+        expect(taskRow().getAttribute("aria-busy")).toBe("true");
+        expect(starts()).toBe("2026-10-01");
+        expect(status()).toBe("T: saving Start – End");
+        cancel().click();
+        key(cancel(), "Escape");
+        expect(region()).not.toBeNull();
+        await answer("resolve");
+        expect(region()).toBeNull();
+        expect(starts()).toBe("2026-10-03");
+        expect(taskRow().hasAttribute("aria-busy")).toBe(false);
+        expect(status()).toBe("T: 2026-10-03 to 2026-10-05");
+        expect(document.activeElement).toBe(cell());
+    });
+
+    test("a failed save keeps the drafts and says so beside Save, and can be tried again", async () => {
+        const { asked, answer } = mountDates();
+        openRegion();
+        save().click();
+        await answer("reject");
+        expect(values()).toEqual(["2026-10-03", "2026-10-05"]);
+        expect(starts()).toBe("2026-10-01");
+        expect(status()).toBe("T: Start – End was not saved");
+        expect(errors()).toHaveLength(1);
+        expect(save().getAttribute("aria-describedby")).toBe(errors()[0].id);
+        expect(save().hasAttribute("aria-disabled")).toBe(false);
+        save().click();
+        expect(errors()).toHaveLength(0);
+        expect(asked).toHaveLength(2);
+        await answer("resolve");
+        expect(starts()).toBe("2026-10-03");
+    });
+
+    test("cancelling after a failure takes the message with it", async () => {
+        const { answer } = mountDates();
+        openRegion();
+        save().click();
+        await answer("reject");
+        cancel().click();
+        expect(region()).toBeNull();
+        expect(errors()).toHaveLength(0);
+    });
+
+    test("a move that fails puts the dates back and says so under the task's name, or beside Save once it is opened", async () => {
+        const { answer } = mountDates();
+        cell().focus();
+        move();
+        expect(starts()).toBe("2026-10-01");
+        await answer("reject");
+        expect(starts()).toBe("2026-10-01");
+        expect(errors()).toHaveLength(1);
+        expect(errors()[0].closest("th")).not.toBeNull();
+        expect(document.activeElement).toBe(cell());
+        key(cell(), "Enter");
+        expect(errors()).toHaveLength(1);
+        expect(save().getAttribute("aria-describedby")).toBe(errors()[0].id);
+    });
+
+    test("a move keeps the keyboard cursor on its cell, though the cells are drawn again", async () => {
+        const sync = mountDates({ onTaskChange: () => undefined });
+        cell().focus();
+        move();
+        expect(starts()).toBe("2026-10-02");
+        expect(document.activeElement).toBe(cell());
+        sync.controller.destroy();
+        const { answer } = mountDates();
+        cell().focus();
+        move();
+        expect(document.activeElement).toBe(cell());
+        await answer("resolve");
+        expect(document.activeElement).toBe(cell());
+    });
+
+    test("only one change is saved at a time, and the task's region does not open meanwhile", async () => {
+        const { asked, answer } = mountDates();
+        cell().focus();
+        move();
+        move();
+        key(cell(), "Enter");
+        expect(region()).toBeNull();
+        expect(asked).toHaveLength(1);
+        expect(status()).toBe("T: saving Start – End");
+        await answer("resolve");
+        expect(starts()).toBe("2026-10-02");
+    });
+
+    test("something typed while the save runs is not thrown away", async () => {
+        const { answer } = mountDates();
+        openRegion();
+        save().click();
+        put(percent(), "70");
+        await answer("resolve");
+        expect(percent().value).toBe("70");
+    });
+
+    test("focus that has moved on stays where it is", async () => {
+        const { answer } = mountDates();
+        const elsewhere = document.createElement("button");
+        openRegion();
+        document.body.append(elsewhere);
+        save().click();
+        elsewhere.focus();
+        await answer("resolve");
+        expect(region()).toBeNull();
+        expect(document.activeElement).toBe(elsewhere);
+    });
+
+    test("a change of progress alone is named by the progress label", async () => {
+        const { answer } = mountDates();
+        key(cell(), "Enter");
+        put(percent(), "70");
+        save().click();
+        await answer("reject");
+        expect(status()).toBe("T: Progress was not saved");
+    });
+
+    test("an answer that comes after the chart is gone is ignored", async () => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const { answer, controller } = mountDates();
+        cell().focus();
+        move();
+        controller.destroy();
+        await answer("reject");
+        expect(warn).not.toHaveBeenCalled();
+        expect(errors()).toHaveLength(0);
+    });
+
+    test("opening the region again shows the dates that were saved, not the ones the page came with", () => {
+        const { controller } = mountDates({ onTaskChange: () => undefined });
+        openRegion();
+        save().click();
+        key(cell(), "Enter");
+        expect(values()).toEqual(["2026-10-03", "2026-10-05"]);
+        controller.destroy();
+    });
+});
