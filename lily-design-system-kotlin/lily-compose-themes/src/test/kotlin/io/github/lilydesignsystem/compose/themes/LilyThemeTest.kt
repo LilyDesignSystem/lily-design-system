@@ -23,6 +23,7 @@ import io.github.lilydesignsystem.compose.PlainDecoration
 import io.github.lilydesignsystem.compose.Politeness
 import io.github.lilydesignsystem.compose.Tag
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -94,6 +95,11 @@ class LilyThemeTest {
         assertEquals(androidx.compose.ui.Modifier, PlainDecoration.tag())
         assertEquals(androidx.compose.ui.Modifier, PlainDecoration.card())
         assertEquals(androidx.compose.ui.Modifier, PlainDecoration.insetText())
+    }
+
+    @Test fun aThemeDrawsAFieldsBoxAndThePlainDecorationLeavesItAlone() {
+        assertEquals(androidx.compose.ui.Modifier, PlainDecoration.field())
+        assertNotEquals(androidx.compose.ui.Modifier, TokenDecoration(LilyTokens.light).field())
     }
 
     @Test fun theRailsAreDrawn() {

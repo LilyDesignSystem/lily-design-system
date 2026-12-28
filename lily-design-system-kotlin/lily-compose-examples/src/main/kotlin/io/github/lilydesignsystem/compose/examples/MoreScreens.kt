@@ -470,8 +470,7 @@ public class SessionTimeoutModel(now: Double) {
 }
 
 @Composable
-public fun SessionTimeoutScreen() {
-    val clock = { System.currentTimeMillis() / 1000.0 }
+public fun SessionTimeoutScreen(clock: () -> Double = { System.currentTimeMillis() / 1000.0 }) {
     var model by remember { mutableStateOf(SessionTimeoutModel(clock())) }
     var pending by remember { mutableStateOf<Pair<Int, Long>?>(null) }
     LaunchedEffect(model) {
@@ -494,7 +493,9 @@ public fun SessionTimeoutScreen() {
             if (model.ended != null) {
                 SectionHeading("You have been signed out")
                 BasicText("Nothing was sent.")
-                ExampleButton("Start a new session") { model = SessionTimeoutModel(clock()) }
+                // A new session numbers its requests from the start again, so the last one asked must be forgotten, or an equal
+                    // first request would start no new wait and the button would stay on "Asking…" until signed out.
+                    ExampleButton("Start a new session") { pending = null; model = SessionTimeoutModel(clock()) }
             } else {
                 SectionHeading("You will be signed out soon")
                 BasicText("You will be signed out in ${model.countdown}.")

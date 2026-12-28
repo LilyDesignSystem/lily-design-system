@@ -16,6 +16,8 @@ dependencies {
 
 kover {
     reports {
+        // Kotlin's generated bridge for Java implementers of an interface with a default: no source line, not ours to test.
+        filters { excludes { classes("*\$DefaultImpls") } }
         verify { rule { minBound(100) } }
     }
 }

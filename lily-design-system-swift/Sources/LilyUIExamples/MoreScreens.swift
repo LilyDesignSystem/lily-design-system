@@ -331,10 +331,12 @@ public struct SessionTimeoutScreen: View {
                     Text(verbatim: "You will be signed out in \(model.countdown).").accessibilityHidden(true)
                     if model.refused { Text("Your session could not be extended. Copy your notes somewhere safe before the time runs out.").bold() }
                     Button(model.renewing ? "Asking to extend your session…" : "Stay signed in") {
-                        let (asked, after) = model.staySignedIn()
+                        // The reply belongs to the session that asked: a new session numbers its requests again.
+                        let session = model
+                        let (asked, after) = session.staySignedIn()
                         Task {
                             try? await Task.sleep(for: .seconds(after))
-                            model.answer(asked, at: Date().timeIntervalSince1970)
+                            session.answer(asked, at: Date().timeIntervalSince1970)
                         }
                     }
                     .disabled(model.renewing)
