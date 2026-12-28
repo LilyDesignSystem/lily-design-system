@@ -137,7 +137,8 @@ public struct ObservationsChartScreen: View {
             }
             Section("A dictated reading to review") {
                 Text(verbatim: "Dictated at \(ObservationsChartModel.dictatedAt) (a scripted, invented transcript): “Respiration rate fifteen… fifty, breaths per minute.”")
-                Picker("Which rate was said?", selection: Binding(get: { model.draft }, set: model.choose)) {
+                // A closure, not the method: Swift 6.3 crashes compiling `set: model.choose` (6.4 does not).
+                Picker("Which rate was said?", selection: Binding(get: { model.draft }, set: { model.choose($0) })) {
                     Text("Not chosen").tag("")
                     ForEach(ObservationsChartModel.candidates, id: \.self) { Text(verbatim: "\($0) breaths/min").tag($0) }
                 }
