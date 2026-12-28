@@ -5492,7 +5492,8 @@ only when two applications write the same code.
       wrapper never got the documented `data-invalid`, so their shared script sets it now.
       Also fixed 2026-12-28: `go-to-top` and `section-link` had no `href` default in several ports (in React, Vue and
       Solid an unfocusable `<a>`), and `section-list-item` had no `current` in React, Solid and Nunjucks. Left for a
-      decision: `description-list` renders `label` as `aria-label` everywhere but Svelte.
+      decision: `description-list` renders `label` as `aria-label` everywhere but Svelte. `lily-file-upload` also lacked
+      `data-drop-zone` (fixed).
 - [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
       handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
       WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom

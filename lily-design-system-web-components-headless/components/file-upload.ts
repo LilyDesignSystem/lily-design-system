@@ -32,8 +32,8 @@ function droppedFiles(files: FileList, multiple: boolean): FileList {
     return one.files;
 }
 
-// drop-zone: the element also accepts dropped files, into the same lily-change event and count, with data-drag-over while
-// a file is held over it; the button stays the keyboard path.
+// drop-zone: the element also accepts dropped files, into the same lily-change event and count, with data-drop-zone, and
+// data-drag-over while a file is held over it; the button stays the keyboard path.
 export class FileUpload extends HTMLElement {
     #built = false;
     #input: HTMLInputElement | null = null;
@@ -60,6 +60,12 @@ export class FileUpload extends HTMLElement {
         if (accept !== null) input.accept = accept;
         else input.removeAttribute("accept");
         input.multiple = this.hasAttribute("multiple");
+        this.#markDropZone();
+    }
+
+    /** data-drop-zone on the root while drops are accepted, for the consumer's CSS; no drag state without it. */
+    #markDropZone(): void {
+        this.toggleAttribute("data-drop-zone", this.hasAttribute("drop-zone"));
         if (!this.hasAttribute("drop-zone")) this.removeAttribute("data-drag-over");
     }
 
@@ -68,6 +74,7 @@ export class FileUpload extends HTMLElement {
         this.#built = true;
 
         applySelfClassName(this, "file-upload");
+        this.#markDropZone();
 
         const label = this.getAttribute("label") ?? "";
         const disabled = this.hasAttribute("disabled");

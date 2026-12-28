@@ -153,4 +153,18 @@ describe("FileUpload follows its attributes (P50-T28)", () => {
         expect(host.hasAttribute("data-drag-over")).toBe(false);
         expect(over()).toBe(false);
     });
+
+    test("the root has data-drop-zone only with drop-zone, as the other catalogs set it (P96-T76)", () => {
+        document.body.innerHTML = '<lily-file-upload label="Files" drop-zone></lily-file-upload>';
+        const el = document.querySelector("lily-file-upload")!;
+        expect(el.getAttribute("data-drop-zone")).toBe("");
+        el.removeAttribute("drop-zone");
+        expect(el.hasAttribute("data-drop-zone")).toBe(false);
+        el.setAttribute("drop-zone", "");
+        expect(el.getAttribute("data-drop-zone")).toBe("");
+        document.body.innerHTML = '<lily-file-upload label="Files"></lily-file-upload>';
+        expect(document.querySelector("lily-file-upload")!.hasAttribute("data-drop-zone")).toBe(
+            false,
+        );
+    });
 });

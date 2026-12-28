@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** `lily-file-upload` with `drop-zone` has `data-drop-zone` on its root, as the other catalogs set it (tasks.md P96-T76).
 - **Fixed:** `lily-section-link` without `href` links to `#top`; before, the `<a>` had no `href`, so the keyboard could not reach it (tasks.md P96-T76).
 - **Fixed:** `name` and `form` on `lily-pin-input-div` and `lily-editable` now put the code, or the value shown, in the form, and a reset restores it (tasks.md P103-T8).
 
