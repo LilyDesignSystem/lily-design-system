@@ -71,7 +71,11 @@ describe("Splitter data-unit-size", function () {
             const bad = run("no");
             const good = run("2");
             bar.dispatchEvent(
-                new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+                new KeyboardEvent("keydown", {
+                    key: "ArrowRight",
+                    bubbles: true,
+                    cancelable: true,
+                }),
             );
             return {
                 bad,
