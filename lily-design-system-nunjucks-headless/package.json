@@ -49,6 +49,7 @@
     "components/switch-button/switch-button.js",
     "components/field/field.js",
     "components/tag-input-div/tag-input-div.js",
+    "components/tag-entry.js",
     "components/government-banner/government-banner.js",
     "components/hamburger-menu/hamburger-menu.js",
     "components/command/command.js",

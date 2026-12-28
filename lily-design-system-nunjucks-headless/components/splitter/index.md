@@ -14,6 +14,12 @@ See [components/splitter/index.md](../../../components/splitter/index.md) for th
 {{ splitter({ }) }}
 ```
 
+## Attributes
+
+`data-step` is how far one arrow press moves it. `data-unit-size`, the pixels in one unit of the value, writes
+`--splitter-position` in pixels instead of a percentage. Pass either with the macro's `attributes`; one that is not a
+positive number is an error (tasks.md P85-T9).
+
 ## Files
 
 - `macro.njk` — Nunjucks macro implementation

@@ -31,6 +31,41 @@ const enter = (field, init = {}) => {
     return event;
 };
 
+describe("tag-input-div parse (tasks.md P85-T9)", () => {
+    const paste = (field, text) => {
+        const event = new Event("paste", { bubbles: true, cancelable: true });
+        Object.defineProperty(event, "clipboardData", { value: { getData: () => text } });
+        field.dispatchEvent(event);
+        return event.defaultPrevented;
+    };
+
+    it("Enter adds every tag and keeps the rejected ones", () => {
+        const { root, field } = wired();
+        const asked = [];
+        root.parse = (text) => text.split(",");
+        root.addEventListener("tag-input-div-add", (event) => {
+            asked.push(event.detail.value);
+            if (event.detail.value === "b") event.preventDefault();
+        });
+        field.value = "a, b ,c";
+        enter(field);
+        expect(asked).toEqual(["a", "b", "c"]);
+        expect(field.value).toBe("b");
+    });
+
+    it("a paste of two or more adds them, and a paste of one stays a paste", () => {
+        const { root, field } = wired();
+        const added = vi.fn();
+        root.parse = (text) => text.split(",");
+        root.addEventListener("tag-input-div-add", (event) => added(event.detail.value));
+        field.value = "draft";
+        expect(paste(field, "d")).toBe(false);
+        expect(paste(field, "e,f")).toBe(true);
+        expect(added.mock.calls).toEqual([["e"], ["f"]]);
+        expect(field.value).toBe("draft");
+    });
+});
+
 describe("tag-input-div", () => {
     it("renders a named group with a list of tags and a text input", () => {
         const { document } = render("tag-input-div", params);

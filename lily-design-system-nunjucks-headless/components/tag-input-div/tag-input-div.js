@@ -5,6 +5,11 @@
 // a surrounding form; during an IME composition it confirms the composition. A remove button takes its tag out of the
 // list, with the tag's hidden input, and fires `tag-input-div-remove`. The page adds the tag it is told about: only
 // the page knows the words its remove button needs.
+//
+// Set the root's `parse` property, (text) => string[], to add several tags at once (tasks.md P85-T9): Enter adds each, a
+// paste that splits into two or more adds them, and rejected tags stay in the field.
+
+import { isTagEnter, offerTags, pasteTags, tagsIn } from "../tag-entry.js";
 
 /** Wire one `.tag-input-div`. Returns a function that unwires it. */
 export function initTagInputDiv(root) {
@@ -19,22 +24,18 @@ export function initTagInputDiv(root) {
                 detail: { value },
             }),
         );
+    // A listener that calls preventDefault() rejects the tag, and the field keeps the text (tasks.md P96-T16).
+    const add = (tag) => notify("tag-input-div-add", tag);
     const onKeydown = (event) => {
-        if (
-            event.key !== "Enter" ||
-            event.isComposing ||
-            event.keyCode === 229 ||
-            event.defaultPrevented
-        )
-            return;
-        if (field.readOnly || field.matches(":disabled")) return;
+        if (!isTagEnter(event, field)) return;
         const draft = field.value;
-        const value = draft.trim();
-        if (!value) return;
+        const tags = tagsIn(draft, root.parse);
+        if (!tags.length) return;
         event.preventDefault();
-        // A listener that calls preventDefault() rejects the tag, and the field keeps the text (tasks.md P96-T16).
-        if (notify("tag-input-div-add", value) && field.value === draft) field.value = "";
+        const rest = offerTags(draft, tags, add);
+        if (field.value === draft) field.value = rest;
     };
+    const onPaste = (event) => pasteTags(event, field, root.parse, add);
     const onClick = (event) => {
         const button = event.target.closest?.(".tag-input-div-list-item-remove");
         if (
@@ -54,9 +55,11 @@ export function initTagInputDiv(root) {
         if (tree.activeElement === previous) field.focus();
     };
     field.addEventListener("keydown", onKeydown);
+    field.addEventListener("paste", onPaste);
     root.addEventListener("click", onClick);
     return () => {
         field.removeEventListener("keydown", onKeydown);
+        field.removeEventListener("paste", onPaste);
         root.removeEventListener("click", onClick);
     };
 }

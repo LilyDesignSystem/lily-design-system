@@ -33,8 +33,10 @@ import {
     attachSplitter,
     attachSplitView,
     attachToolbar,
+    splitterPosition,
     splitterValue,
 } from "./widget-keys.js";
+import { offerTags, pasteTags, tagsIn } from "./tag-entry.js";
 import { railController, tooltipTrigger } from "./tooltip-trigger.js";
 import { quickExit, watchShiftShortcut } from "./quick-exit.js";
 import { attach as attachCookieBanner } from "./cookie-banner.js";
@@ -2392,7 +2394,8 @@ export default function lily(Alpine) {
     // TagInputDiv: Enter adds the trimmed text as a tag (duplicates ignored) and
     // clears the field; Backspace on an empty field removes the last tag.
     // options.onadd(tag) is asked first; false rejects the tag and the field keeps
-    // the text, so the person can correct it (tasks.md P96-T16).
+    // the text, so the person can correct it (tasks.md P96-T16). options.parse(text), optional, splits text into tags:
+    // Enter adds each, and a paste of two or more adds them (tasks.md P85-T9).
     Alpine.data("lilyTagInputDiv", (tags = [], options = {}) => ({
         tags: [...tags],
         add(text) {
@@ -2406,8 +2409,16 @@ export default function lily(Alpine) {
             this.tags = this.tags.filter((t) => t !== tag);
             this.$dispatch("lily:remove", { value: tag, tags: [...this.tags] });
         },
+        /** Adds a tag unless options.onadd refuses it; a tag already there is taken as added. */
+        offer(tag) {
+            if (!this.tags.includes(tag) && options.onadd?.(tag) === false) return false;
+            this.add(tag);
+        },
         input: {
             type: "text",
+            "@paste"(event) {
+                pasteTags(event, this.$el, options.parse, (tag) => this.offer(tag));
+            },
             "@keydown"(event) {
                 if (
                     event.defaultPrevented ||
@@ -2417,13 +2428,14 @@ export default function lily(Alpine) {
                     this.$el.matches(":disabled")
                 )
                     return;
-                const draft = this.$el.value;
+                const field = this.$el;
+                const draft = field.value;
                 if (event.key === "Enter" && draft.trim()) {
+                    const tags = tagsIn(draft, options.parse);
+                    if (!tags.length) return;
                     event.preventDefault();
-                    const tag = draft.trim();
-                    if (!this.tags.includes(tag) && options.onadd?.(tag) === false) return;
-                    this.add(tag);
-                    if (this.$el.value === draft) this.$el.value = "";
+                    const rest = offerTags(draft, tags, (tag) => this.offer(tag));
+                    if (field.value === draft) field.value = rest;
                 } else if (event.key === "Backspace" && !this.$el.value && this.tags.length) {
                     this.remove(this.tags[this.tags.length - 1]);
                 }
@@ -3109,8 +3121,9 @@ export default function lily(Alpine) {
     // position is also exposed as --splitter-position on the separator.
     Alpine.data(
         "lilySplitter",
-        (value = 50, orientation = "vertical", min = 0, max = 100, step = 1) => ({
+        (value = 50, orientation = "vertical", min = 0, max = 100, step = 1, unitSize) => ({
             value: splitterValue(value, min, max),
+            unitSize,
             destroy() {
                 this.detach?.();
             },
@@ -3148,13 +3161,14 @@ export default function lily(Alpine) {
                     return String(this.value);
                 },
                 ":style"() {
-                    return { "--splitter-position": `${this.value}%` };
+                    return { "--splitter-position": splitterPosition(this.value, this.unitSize) };
                 },
                 // Use one set of keys and drag listeners even inside a split view.
                 "x-init"() {
                     this.detach?.();
                     this.detach = attachSplitter(this.$el, {
                         step: this.step,
+                        unitSize: this.unitSize,
                         onChange: (next) => this.set(next),
                         onCommit: () => this.commit(),
                     });

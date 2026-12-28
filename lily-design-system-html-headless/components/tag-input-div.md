@@ -72,6 +72,15 @@ The markup to copy, as the package ships it, with the script that adds its behav
 
 Enter with text adds it and clears the field (unless the add event is cancelled); with no text it stays a normal Enter
 
+## Parsing several tags
+
+Set the root element's `parse` property to add several tags at once. Enter adds each, a paste that splits into two or
+more adds them, and each is its own `tag-input-div-add` event, so rejected tags stay in the field (tasks.md P85-T9).
+
+```js
+document.querySelector(".tag-input-div").parse = (text) => text.split(",");
+```
+
 ## Accessibility
 
 role="group" and aria-label name the tags and the field together; the field has its own aria-label

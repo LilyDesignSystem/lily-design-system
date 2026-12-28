@@ -4227,7 +4227,7 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Roadmaps follow-up 2026-12-16 (Svelte): `initialFocus: "first"` for actions before a checked radio;
       `triggerAttributes` and `popupAttributes`; an ArrowDown opening passes the trigger as `showPopover({ source })`,
       so it is anchored under the button as a click is (browser-tests/dropdown-menu-anchor, bite-checked in Chromium).
-- [ ] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
+- [x] P85-T9 Splitter `step`, Home, End, Enter action and `oncommit` [33]; ClipboardCopyButton `copy` callback,
       fallback and duration [28]; TagInputDiv `inputAttributes` and `parse` [10]. All catalogs.
       Splitter done 2026-12-15: Home, End and Enter were already in `shared/widget-keys.ts`; added a pointer drag
       (capture; pointerup, pointercancel and lost capture end it; listeners only while dragging), `step` on every
@@ -4245,6 +4245,9 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       The copy button's `fallback` done in HTML, Nunjucks and Alpine.js 2026-12-27 (`data-clipboard-fallback`), so there `unitSize`
       and `parse` remain. Fixed in Blazor 2026-12-27 (rendered from C#, with the value kept in range); Web Components already moves when the
       `value` attribute changes.
+      `unitSize` and `parse` done in HTML, Nunjucks and Alpine.js 2026-12-28: `data-unit-size` on the separator (Alpine.js, the sixth
+      argument of `lilySplitter`); `parse` as a property of the `.tag-input-div` root (Alpine.js, `lilyTagInputDiv`'s options),
+      with Enter and paste from `shared/tag-entry.ts`. That closes the task.
       Pixel units and the press offset 2026-12-16 (Roadmaps tracker): `unitSize` on the shared `attachSplitter` and
       Svelte `Splitter`; a drag with it is relative to the press. shared/splitter-drag.test.ts covers the 256 + 24 = 280
       scenario with one commit on lost capture; the other catalogs' props follow.

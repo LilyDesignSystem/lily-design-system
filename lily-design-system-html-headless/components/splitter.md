@@ -805,6 +805,12 @@ The markup to copy, as the package ships it, with the script that adds its behav
 
 a vertical separator moves on ArrowLeft and ArrowRight, a horizontal one on ArrowUp and ArrowDown; Shift moves ten steps; Home and End jump to the bounds; Enter collapses and restores. Each change dispatches "splitter-change".
 
+## Options
+
+`data-step` is how far one arrow press moves it. `data-unit-size`, the pixels in one unit of the value, writes
+`--splitter-position` in pixels instead of a percentage, for a panel of a fixed width. Either one, if not a positive
+number, is an error (tasks.md P85-T9).
+
 ## Accessibility
 
 aria-label for accessible name

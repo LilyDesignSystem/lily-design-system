@@ -25,6 +25,21 @@ test("a data-step that is not a positive number is an error", () => {
     expect(() => autoInit()).toThrow(RangeError);
 });
 
+test("data-unit-size writes the position in pixels, and a size that is not positive is an error", () => {
+    document.body.innerHTML =
+        '<div class="splitter" role="separator" tabindex="0" aria-label="Resize" aria-valuenow="50" data-unit-size="2"></div>';
+    const cleanups = autoInit();
+    const separator = document.querySelector(".splitter");
+    separator.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+    );
+    expect(separator.style.getPropertyValue("--splitter-position")).toBe("102px");
+    cleanups.forEach((c) => c());
+    document.body.innerHTML =
+        '<div class="splitter" role="separator" aria-valuenow="50" data-unit-size="0"></div>';
+    expect(() => autoInit()).toThrow(RangeError);
+});
+
 test("a held Enter collapses only once and a disabled separator stays put", () => {
     const host = document.createElement("div");
     host.innerHTML =

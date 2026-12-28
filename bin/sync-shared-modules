@@ -314,6 +314,9 @@ EXTRA_TARGETS = {
         "lily-design-system-web-components-headless/lib/record-list-state.test.ts",
     ],
     "tag-entry.ts": [
+        "lily-design-system-nunjucks-headless/components/tag-entry.js",
+        "lily-design-system-alpine-headless/tag-entry.js",
+        "lily-design-system-html-headless/components/tag-input-div.html",
         "lily-design-system-svelte-headless/components/TagInputDiv/tag-entry.ts",
         "lily-design-system-react-headless/components/tag-entry.ts",
         "lily-design-system-react-next-examples/components/tag-entry.ts",

@@ -7,6 +7,8 @@
   Keyboard: a vertical separator moves on ArrowLeft and ArrowRight, a horizontal one on ArrowUp and ArrowDown; Shift moves ten
     steps; Home and End jump to the bounds; Enter collapses and restores. Each change dispatches "splitter-change".
   Accessibility: aria-label for accessible name
+  Options: data-step is how far one arrow press moves it; data-unit-size, the pixels in one unit of the value, writes
+    --splitter-position in pixels instead of a percentage
   Usage:
     <div class="splitter" role="separator" aria-label="Example">
       ...
@@ -1257,12 +1259,15 @@ function attach(
 }
 /* END shared/widget-keys.ts */
 
+    // data-unit-size: the pixels in one unit of the value, so --splitter-position is in pixels, not a percentage.
     // data-step: how far one arrow press moves it. A moving key press and the end of a pointer drag dispatch
     // "splitter-commit" with detail.value, the place to save the layout (tasks.md P85-T9).
     document.querySelectorAll(".splitter").forEach(function (separator) {
       var step = separator.dataset.step === undefined ? undefined : Number(separator.dataset.step);
       if (step !== undefined && !(step > 0)) throw new RangeError("splitter: data-step must be a positive number");
-      attachSplitter(separator, { step: step });
+      var unitSize = separator.dataset.unitSize === undefined ? undefined : Number(separator.dataset.unitSize);
+      if (unitSize !== undefined && !(unitSize > 0)) throw new RangeError("splitter: data-unit-size must be a positive number");
+      attachSplitter(separator, { step: step, unitSize: unitSize });
     });
   })();
 </script>

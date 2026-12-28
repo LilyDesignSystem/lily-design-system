@@ -52,8 +52,11 @@ role="group" with aria-label; the text field has its own aria-label; each remove
 
 ## Options
 
-`lilyTagInputDiv(tags, { onadd })`: `onadd(tag)` is asked before a new tag is added; `false` rejects it, no `lily:add`
-fires, and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16).
+`lilyTagInputDiv(tags, { onadd, parse })`: `onadd(tag)` is asked before a new tag is added; `false` rejects it, no
+`lily:add` fires, and the field keeps the text, so the draft survives the rejection (tasks.md P96-T16).
+
+`parse(text)`, optional, returns several tags from some text, such as `(text) => text.split(",")`: Enter adds each, and
+a paste that splits into two or more adds them. Rejected tags stay in the field (tasks.md P85-T9).
 
 ## Requires
 

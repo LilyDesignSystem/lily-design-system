@@ -322,6 +322,10 @@ const paste = (box, text) => {
         keyboard:
             "Enter adds the trimmed text as a tag; Backspace on an empty field removes the last tag",
         aria: 'role="group" with aria-label; the text field has its own aria-label; each remove button needs an aria-label',
+        notes: [
+            "Options: lilyTagInputDiv(tags, { onadd, parse }). onadd(tag) returning false rejects a tag and the field keeps it;",
+            "  parse(text) returns several tags: Enter adds each, and a paste that splits into two or more adds them",
+        ],
         markup: `<div class="tag-input-div" role="group" aria-label="" x-data="lilyTagInputDiv()">
   <ul class="tag-input-div-list">
     <template x-for="tag in tags" :key="tag">

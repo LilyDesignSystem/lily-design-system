@@ -224,3 +224,5 @@ lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/SearchInput
 lily-design-system-html-headless/components/page-check.js
 lily-design-system-nunjucks-headless/components/page-check.js
 lily-design-system-nunjucks-headless/components/search-escape.js
+lily-design-system-alpine-headless/tag-entry.js
+lily-design-system-nunjucks-headless/components/tag-entry.js

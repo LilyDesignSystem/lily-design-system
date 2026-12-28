@@ -49,6 +49,7 @@
   "files": [
     "index.js",
     "lily-alpine.js",
+    "tag-entry.js",
     "composer-enter.js",
     "field-control.js",
     "amount-text.js",

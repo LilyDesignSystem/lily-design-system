@@ -280,6 +280,10 @@ export default {
         keyboard:
             "Left/Right (side by side) or Up/Down (stacked) move it, Shift moves ten, Home/End jump, Enter collapses or restores. Drag with a pointer.",
         aria: 'role="separator" with aria-label, aria-orientation and aria-valuenow/min/max as a percentage; tabindex 0',
+        notes: [
+            "Options: lilySplitter(value, orientation, min, max, step, unitSize). With unitSize, the pixels in one unit of",
+            "  the value, --splitter-position is in pixels instead of a percentage",
+        ],
         markup: `<div x-data="lilySplitter(50, 'vertical')">
   <!-- Consumer provides the first pane -->
   <div class="splitter" aria-label="" x-bind="separator"></div>

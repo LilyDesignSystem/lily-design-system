@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added** to HTML, Nunjucks and Alpine.js headless: a splitter position in pixels (`unitSize`) and a tag input `parse` for
+  several tags from Enter or a paste, as the other catalogs have.
 - **Added** `lily-design-system-swift-skill` and `lily-design-system-kotlin-skill` (38 Claude Skills), and brought the Swift and
   Kotlin READMEs and the site's skill counts up to date.
 - **Fixed** Swift release 0.3.0's `LilyUIExamples` crashes the Swift 6.3 compiler; `main` builds with it. `LilyCore` now builds

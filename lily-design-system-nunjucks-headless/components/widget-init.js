@@ -57,6 +57,17 @@ function splitterStep(el) {
     return step;
 }
 
+/** A splitter's data-unit-size, the pixels in one unit of its value (tasks.md P85-T9); not positive is an error. */
+function splitterUnitSize(el) {
+    if (el.dataset.unitSize === undefined) return undefined;
+    const unitSize = Number(el.dataset.unitSize);
+    if (!(unitSize > 0))
+        throw new RangeError(
+            `splitter: data-unit-size must be a positive number, not "${el.dataset.unitSize}"`,
+        );
+    return unitSize;
+}
+
 /** `open` alone renders a dialog that is not modal. With `modal` it is made modal here, which is what gives it its keys. */
 function showModal(dialog) {
     dialog.close();
@@ -99,8 +110,11 @@ export function autoInit(doc = document) {
         ...all(".task-bar", (el) => attachToolbar(el)),
         ...all(".tool-bar", (el) => attachToolbar(el)),
         ...all(".segment-group", attachRadioGroup),
-        // data-step: how far one arrow press moves it; "splitter-commit" reports the settled value (tasks.md P85-T9).
-        ...all(".splitter", (el) => attachSplitter(el, { step: splitterStep(el) })),
+        // data-step: how far one arrow press moves it; data-unit-size: the position in pixels, that many to a unit.
+        // "splitter-commit" reports the settled value (tasks.md P85-T9).
+        ...all(".splitter", (el) =>
+            attachSplitter(el, { step: splitterStep(el), unitSize: splitterUnitSize(el) }),
+        ),
         ...all(".split-view", (el) => attachSplitView(el)),
         ...all(".cascader", (el) => attachTreePopup(el, { exclusive: true })),
         ...all(".tree-select", (el) => attachTreePopup(el)),
