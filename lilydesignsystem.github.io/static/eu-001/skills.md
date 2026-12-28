@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skill-ek sarrera-puntu zaindu eta kargagarri bat ematen diote Claude Code-ri Lily Design System-era — kontzeptu orokorrak, framework bakoitzaren sakabanatzaileak eta azpiproiektu bakoitzaren sakoneko trebetasunak liburutegi buru gaberako eta *-picker laguntzaileetarako.
+Description: 38 Claude Skill-ek sarrera-puntu zaindu eta kargagarri bat ematen diote Claude Code-ri Lily Design System-era — kontzeptu orokorrak, framework bakoitzaren sakabanatzaileak eta azpiproiektu bakoitzaren sakoneko trebetasunak liburutegi buru gaberako eta *-picker laguntzaileetarako.
 
 # IA agenteetako trebetasunek Lily are errazago egiten dute
 
@@ -13,8 +13,8 @@ Lilyk trebetasun fokatuak bidaltzen ditu — orokorrak, framework bakoitzekoak e
 Maila bakoitzak galdera desberdin bati erantzuten dio. Kargatu trebetasun orokorra Lily oraindik ezagutzen ez duzunean. Kargatu framework-trebetasun bat zure framework-a ezagutzen duzunean baina ez dakizunean zein azpiproiektu behar duzun. Kargatu headless-skill edo helpers-skill zuzenean zehazki zertan ari zaren badakizunean.
 
 - **Orokorra / mantentzailea** — “Zer da Lily?” / “Nola dago monorepo hau antolatuta?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework-sakabanatzailea** — “Zer dago eskuragarri {framework}-erako, eta zein pieza behar dut?” — 8, `{framework}-skill` bana
-- **Buru gabea / laguntzaileak** — “Nola erabili zehazki {framework}-en osagaiak / *-picker laguntzaileak?” — 16, `{framework}-headless-skill` bat eta `{framework}-helpers-skill` bat bakoitzeko
+- **Framework-sakabanatzailea** — “Zer dago eskuragarri {framework}-erako, eta zein pieza behar dut?” — 9, `{framework}-skill` bana
+- **Buru gabea / laguntzaileak** — “Nola erabili zehazki {framework}-en osagaiak / *-picker laguntzaileak?” — 18, `{framework}-headless-skill` bat eta `{framework}-helpers-skill` bat bakoitzeko
 
 ## Zortzi framework-ak
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Framework ugaritan ari zara lanean, edo monorepoan bertan? Klonatu [monorepo kanonikoa](https://github.com/LilyDesignSystem/lily-design-system) — 30 trebetasunak jada bere erroan daude, deskribatzen dituzten liburutegi buru gabeekin, laguntzaile-katalogoekin eta adibide-aplikazioekin batera.
+Framework ugaritan ari zara lanean, edo monorepoan bertan? Klonatu [monorepo kanonikoa](https://github.com/LilyDesignSystem/lily-design-system) — 38 trebetasunak jada bere erroan daude, deskribatzen dituzten liburutegi buru gabeekin, laguntzaile-katalogoekin eta adibide-aplikazioekin batera.

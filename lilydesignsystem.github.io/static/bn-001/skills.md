@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ৩০টি Claude স্কিল Claude Code-কে Lily Design System-এ একটি বাছাই করা, লোডযোগ্য প্রবেশপথ দেয় — সাধারণ ধারণা, প্রতি-ফ্রেমওয়ার্ক ছাতা স্কিল, এবং headless লাইব্রেরি ও *-picker সহায়কের জন্য প্রতি-উপপ্রকল্প গভীর বিবরণ।
+Description: ৩৮টি Claude স্কিল Claude Code-কে Lily Design System-এ একটি বাছাই করা, লোডযোগ্য প্রবেশপথ দেয় — সাধারণ ধারণা, প্রতি-ফ্রেমওয়ার্ক ছাতা স্কিল, এবং headless লাইব্রেরি ও *-picker সহায়কের জন্য প্রতি-উপপ্রকল্প গভীর বিবরণ।
 
 # AI এজেন্টের স্কিল Lily-কে আরও সহজ করে
 
@@ -13,8 +13,8 @@ Lily কেন্দ্রীভূত স্কিল নিয়ে আসে
 প্রতিটি স্তর একটি আলাদা প্রশ্নের উত্তর দেয়। আপনি যখন এখনো Lily চেনেন না তখন সাধারণ স্কিল লোড করুন। আপনার ফ্রেমওয়ার্ক জানেন কিন্তু কোন উপপ্রকল্প লাগবে তা জানেন না তখন ফ্রেমওয়ার্ক স্কিল লোড করুন। আপনি ঠিক কী নিয়ে কাজ করছেন তা জানলে সরাসরি headless স্কিল বা সহায়ক স্কিল লোড করুন।
 
 - **সাধারণ / রক্ষণাবেক্ষণ** — «Lily কী?» / «এই মনোরিপো কীভাবে সাজানো?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ফ্রেমওয়ার্ক ছাতা** — «{framework}-এর জন্য কী পাওয়া যায়, আর আমার কোন অংশটি লাগবে?» — ৮টি, প্রতিটির জন্য একটি `{framework}-skill`
-- **Headless / সহায়ক** — «আমি {framework}-এর কম্পোনেন্ট / *-picker সহায়ক ঠিক কীভাবে ব্যবহার করব?» — ১৬টি, প্রতিটির জন্য একটি `{framework}-headless-skill` ও একটি `{framework}-helpers-skill`
+- **ফ্রেমওয়ার্ক ছাতা** — «{framework}-এর জন্য কী পাওয়া যায়, আর আমার কোন অংশটি লাগবে?» — ৯টি, প্রতিটির জন্য একটি `{framework}-skill`
+- **Headless / সহায়ক** — «আমি {framework}-এর কম্পোনেন্ট / *-picker সহায়ক ঠিক কীভাবে ব্যবহার করব?» — ১৮টি, প্রতিটির জন্য একটি `{framework}-headless-skill` ও একটি `{framework}-helpers-skill`
 
 ## আটটি ফ্রেমওয়ার্ক
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-একাধিক ফ্রেমওয়ার্কে কাজ করছেন, বা মনোরিপো নিজেই? তার বদলে [আদর্শ মনোরিপো](https://github.com/LilyDesignSystem/lily-design-system) ক্লোন করুন — সব ৩০টি স্কিল ইতিমধ্যেই তার মূলে আছে, সঙ্গে সেই headless লাইব্রেরি, সহায়ক ক্যাটালগ ও উদাহরণ অ্যাপ যেগুলোর তারা বর্ণনা দেয়।
+একাধিক ফ্রেমওয়ার্কে কাজ করছেন, বা মনোরিপো নিজেই? তার বদলে [আদর্শ মনোরিপো](https://github.com/LilyDesignSystem/lily-design-system) ক্লোন করুন — সব ৩৮টি স্কিল ইতিমধ্যেই তার মূলে আছে, সঙ্গে সেই headless লাইব্রেরি, সহায়ক ক্যাটালগ ও উদাহরণ অ্যাপ যেগুলোর তারা বর্ণনা দেয়।

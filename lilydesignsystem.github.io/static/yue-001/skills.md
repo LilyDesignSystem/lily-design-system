@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 個 Claude 技能為 Claude Code 提供一個策劃好、可載入嘅入口去認識 Lily Design System — 通用概念、每個框架嘅總覽,以及無頭函式庫同 *-picker 輔助工具各個子項目嘅深入技能。
+Description: 38 個 Claude 技能為 Claude Code 提供一個策劃好、可載入嘅入口去認識 Lily Design System — 通用概念、每個框架嘅總覽,以及無頭函式庫同 *-picker 輔助工具各個子項目嘅深入技能。
 
 # AI 代理嘅技能令 Lily 更容易用
 
@@ -13,8 +13,8 @@ Lily 附帶專注嘅技能 — 通用、每個框架同每個子項目 — 等�
 每一層回答唔同嘅問題。唔識 Lily 嘅時候載入通用技能。識你嘅框架但唔知需要邊個子項目嘅時候載入框架技能。已經清楚知道自己做緊乜嘅時候,直接載入 headless-skill 或 helpers-skill。
 
 - **通用 / 維護者** — 「Lily 係乜?」/「呢個單一倉庫係點組成嘅?」— [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **框架總覽** — 「{framework} 有啲乜,我需要邊一部分?」— 8 個,每個框架一個 `{framework}-skill`
-- **無頭 / 輔助工具** — 「{framework} 嘅元件 / *-picker 輔助工具到底點用?」— 16 個,每個框架一個 `{framework}-headless-skill` 同一個 `{framework}-helpers-skill`
+- **框架總覽** — 「{framework} 有啲乜,我需要邊一部分?」— 9 個,每個框架一個 `{framework}-skill`
+- **無頭 / 輔助工具** — 「{framework} 嘅元件 / *-picker 輔助工具到底點用?」— 18 個,每個框架一個 `{framework}-headless-skill` 同一個 `{framework}-helpers-skill`
 
 ## 八個框架
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-跨幾個框架工作,或者喺單一倉庫本身工作?改為複製[標準單一倉庫](https://github.com/LilyDesignSystem/lily-design-system) — 全部 30 個技能已經喺佢嘅根部,同佢哋描述嘅無頭函式庫、輔助工具目錄同範例應用程式放埋一齊。
+跨幾個框架工作,或者喺單一倉庫本身工作?改為複製[標準單一倉庫](https://github.com/LilyDesignSystem/lily-design-system) — 全部 38 個技能已經喺佢嘅根部,同佢哋描述嘅無頭函式庫、輔助工具目錄同範例應用程式放埋一齊。

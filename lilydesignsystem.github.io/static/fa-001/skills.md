@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ۳۰ Claude Skill یک نقطهٔ ورود گزینش‌شده و بارگذاری‌شدنی به Lily Design System به Claude Code می‌دهند — مفاهیم عمومی، مهارت‌های چتر برای هر چارچوب، و مهارت‌های عمیق برای هر زیرپروژه، برای کتابخانهٔ بدون‌سر و یاریگرهای *-picker.
+Description: ۳۸ Claude Skill یک نقطهٔ ورود گزینش‌شده و بارگذاری‌شدنی به Lily Design System به Claude Code می‌دهند — مفاهیم عمومی، مهارت‌های چتر برای هر چارچوب، و مهارت‌های عمیق برای هر زیرپروژه، برای کتابخانهٔ بدون‌سر و یاریگرهای *-picker.
 
 # مهارت‌ها روی عامل‌های هوش مصنوعی Lily را باز هم آسان‌تر می‌کنند
 
@@ -13,8 +13,8 @@ Lily مهارت‌های متمرکز عرضه می‌کند — عمومی، ب
 هر سطح به پرسش دیگری پاسخ می‌دهد. وقتی هنوز Lily را نمی‌شناسید مهارت عمومی را بارگذاری کنید. وقتی چارچوبتان را می‌شناسید اما نمی‌دانید کدام زیرپروژه لازم است، مهارت چارچوب را بارگذاری کنید. وقتی دقیقاً می‌دانید روی چه کار می‌کنید، headless-skill یا helpers-skill را مستقیماً بارگذاری کنید.
 
 - **عمومی / نگهدار** — «Lily چیست؟» / «این مونورپو چگونه ساخته شده؟» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **چتر چارچوب** — «برای {framework} چه چیزی موجود است و کدام بخش را لازم دارم؟» — ۸ مورد، به‌ازای هر کدام یک `{framework}-skill`
-- **بدون‌سر / یاریگرها** — «دقیقاً چگونه از مؤلفه‌ها / یاریگرهای *-picker چارچوب {framework} استفاده کنم؟» — ۱۶ مورد، به‌ازای هر کدام یک `{framework}-headless-skill` و یک `{framework}-helpers-skill`
+- **چتر چارچوب** — «برای {framework} چه چیزی موجود است و کدام بخش را لازم دارم؟» — ۹ مورد، به‌ازای هر کدام یک `{framework}-skill`
+- **بدون‌سر / یاریگرها** — «دقیقاً چگونه از مؤلفه‌ها / یاریگرهای *-picker چارچوب {framework} استفاده کنم؟» — ۱۸ مورد، به‌ازای هر کدام یک `{framework}-headless-skill` و یک `{framework}-helpers-skill`
 
 ## هشت چارچوب
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-روی چند چارچوب کار می‌کنید، یا روی خود مونورپو؟ به‌جای آن [مونورپوی متعارف](https://github.com/LilyDesignSystem/lily-design-system) را کلون کنید — هر ۳۰ مهارت از قبل در ریشهٔ آن‌اند، در کنار کتابخانه‌های بدون‌سر، فهرست‌های یاریگر و برنامه‌های نمونه‌ای که توصیف می‌کنند.
+روی چند چارچوب کار می‌کنید، یا روی خود مونورپو؟ به‌جای آن [مونورپوی متعارف](https://github.com/LilyDesignSystem/lily-design-system) را کلون کنید — هر ۳۸ مهارت از قبل در ریشهٔ آن‌اند، در کنار کتابخانه‌های بدون‌سر، فهرست‌های یاریگر و برنامه‌های نمونه‌ای که توصیف می‌کنند.

@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills geben Claude Code einen kuratierten, ladbaren Einstieg in das Lily Design System – allgemeine Konzepte, Dach-Skills je Framework und Detailtiefe je Teilprojekt für die Headless-Bibliothek und die *-picker-Helfer.
+Description: 38 Claude Skills geben Claude Code einen kuratierten, ladbaren Einstieg in das Lily Design System – allgemeine Konzepte, Dach-Skills je Framework und Detailtiefe je Teilprojekt für die Headless-Bibliothek und die *-picker-Helfer.
 
 # Skills für KI-Agenten machen Lily noch einfacher
 
@@ -13,8 +13,8 @@ Lily liefert fokussierte Skills – allgemein, je Framework und je Teilprojekt �
 Jede Ebene beantwortet eine andere Frage. Laden Sie die allgemeine Skill, wenn Sie Lily noch nicht kennen. Laden Sie eine Framework-Skill, wenn Sie Ihr Framework kennen, aber nicht wissen, welches Teilprojekt Sie brauchen. Laden Sie eine headless-skill oder helpers-skill direkt, wenn Sie schon genau wissen, woran Sie arbeiten.
 
 - **Allgemein / Maintainer** – „Was ist Lily?” / „Wie ist dieses Monorepo aufgebaut?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework-Dach** – „Was gibt es für {framework}, und welches Teil brauche ich?” – 8, jeweils eine `{framework}-skill`
-- **Headless / Helfer** – „Wie genau verwende ich die Komponenten / *-picker-Helfer von {framework}?” – 16, jeweils eine `{framework}-headless-skill` und eine `{framework}-helpers-skill`
+- **Framework-Dach** – „Was gibt es für {framework}, und welches Teil brauche ich?” – 9, jeweils eine `{framework}-skill`
+- **Headless / Helfer** – „Wie genau verwende ich die Komponenten / *-picker-Helfer von {framework}?” – 18, jeweils eine `{framework}-headless-skill` und eine `{framework}-helpers-skill`
 
 ## Die acht Frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbeiten Sie über mehrere Frameworks hinweg oder am Monorepo selbst? Klonen Sie stattdessen das [kanonische Monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 30 Skills liegen bereits in dessen Root, neben den Headless-Bibliotheken, den Helferkatalogen und den Beispiel-Apps, die sie beschreiben.
+Arbeiten Sie über mehrere Frameworks hinweg oder am Monorepo selbst? Klonen Sie stattdessen das [kanonische Monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 38 Skills liegen bereits in dessen Root, neben den Headless-Bibliotheken, den Helferkatalogen und den Beispiel-Apps, die sie beschreiben.

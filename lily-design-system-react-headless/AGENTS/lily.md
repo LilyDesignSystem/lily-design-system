@@ -116,7 +116,7 @@ The [themes/](../themes) directory ships 74 standalone theme stylesheets (NHS En
 
 ## Agent skills
 
-Thirty-six top-level Claude Skill packages, including five cross-framework task playbooks and a .NET MAUI skill, spec: [spec/agent-skills/index.md](../spec/agent-skills/index.md).
+Thirty-eight top-level Claude Skill packages, including five cross-framework task playbooks and skills for .NET MAUI, Swift and Kotlin, spec: [spec/agent-skills/index.md](../spec/agent-skills/index.md).
 
 - [lily-design-system-skill](../lily-design-system-skill) — general-purpose: concepts, terminology, naming conventions, composition patterns, for people building _with_ Lily.
 - [lily-design-system-maintainer-skill](../lily-design-system-maintainer-skill) — technical: required files, `bin/` tooling, the spec-driven workflow, for people working _on_ this monorepo.
@@ -124,9 +124,10 @@ Thirty-six top-level Claude Skill packages, including five cross-framework task 
 - [lily-design-system-alpine-headless-skill](../lily-design-system-alpine-headless-skill) — Alpine.js headless catalog (snippets, plugin, behaviours, events); Alpine has no helpers-skill or umbrella skill yet.
 - Eighteen framework-specific skills, one `{framework}-headless-skill` and one `{framework}-helpers-skill` per framework family (`angular`, `blazor`, `html`, `nunjucks`, `react`, `solid`, `svelte`, `vue`, `web-components`).
 - [lily-design-system-maui-skill](../lily-design-system-maui-skill) — .NET MAUI: native controls and Blazor Hybrid full catalog.
+- [lily-design-system-swift-skill](../lily-design-system-swift-skill) and [lily-design-system-kotlin-skill](../lily-design-system-kotlin-skill) — SwiftUI and Jetpack Compose: the platform's own controls, Lily's views and composables, theming and testing.
 - Five task-shaped skills: `lily-design-system-{install,add-component,theme,migrate-from-bootstrap,compose-journey}` (local playbooks; public registry publication remains separately gated).
 
-All thirty-six follow the `lily-design-system-` prefix and get full subproject treatment (see [spec/agent-skills/index.md](../spec/agent-skills/index.md)).
+All thirty-eight follow the `lily-design-system-` prefix and get full subproject treatment (see [spec/agent-skills/index.md](../spec/agent-skills/index.md)).
 
 ## AI guidance files
 

@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Claude Skills 30 zinampa Claude Code mahali pa kuingilia palipochaguliwa na panapoweza kupakiwa katika Lily Design System — dhana za jumla, skili za mwavuli kwa kila mfumo wa kazi, na skili za kina kwa kila mradi mdogo kwa maktaba isiyo na mwonekano na visaidizi vya *-picker.
+Description: Claude Skills 38 zinampa Claude Code mahali pa kuingilia palipochaguliwa na panapoweza kupakiwa katika Lily Design System — dhana za jumla, skili za mwavuli kwa kila mfumo wa kazi, na skili za kina kwa kila mradi mdogo kwa maktaba isiyo na mwonekano na visaidizi vya *-picker.
 
 # Skili kwenye mawakala wa AI hurahisisha Lily zaidi
 
@@ -13,8 +13,8 @@ Lily inakuja na skili zilizolenga — za jumla, kwa kila mfumo wa kazi, na kwa k
 Kila ngazi hujibu swali tofauti. Pakia skili ya jumla ikiwa bado huifahamu Lily. Pakia skili ya mfumo wa kazi ikiwa unaujua mfumo wako lakini si mradi mdogo unaouhitaji. Pakia headless-skill au helpers-skill moja kwa moja ikiwa tayari unajua hasa unachofanyia kazi.
 
 - **Jumla / mtunzaji** — “Lily ni nini?” / “Hifadhi hii kuu imeundwaje?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Mwavuli wa mfumo wa kazi** — “Nini kinapatikana kwa {framework}, na ni sehemu gani ninayohitaji?” — 8, `{framework}-skill` moja kwa kila mfumo
-- **Bila mwonekano / visaidizi** — “Ninatumiaje hasa vipengele vya {framework} / visaidizi vya *-picker?” — 16, `{framework}-headless-skill` moja na `{framework}-helpers-skill` moja kwa kila mfumo
+- **Mwavuli wa mfumo wa kazi** — “Nini kinapatikana kwa {framework}, na ni sehemu gani ninayohitaji?” — 9, `{framework}-skill` moja kwa kila mfumo
+- **Bila mwonekano / visaidizi** — “Ninatumiaje hasa vipengele vya {framework} / visaidizi vya *-picker?” — 18, `{framework}-headless-skill` moja na `{framework}-helpers-skill` moja kwa kila mfumo
 
 ## Mifumo minane ya kazi
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Unafanya kazi kwenye mifumo kadhaa ya kazi, au kwenye hifadhi kuu yenyewe? Nakili [hifadhi kuu rasmi](https://github.com/LilyDesignSystem/lily-design-system) badala yake — kila moja ya skili 30 tayari iko kwenye mzizi wake, pamoja na maktaba zisizo na mwonekano, orodha za visaidizi, na programu za mifano zinazoeleza.
+Unafanya kazi kwenye mifumo kadhaa ya kazi, au kwenye hifadhi kuu yenyewe? Nakili [hifadhi kuu rasmi](https://github.com/LilyDesignSystem/lily-design-system) badala yake — kila moja ya skili 38 tayari iko kwenye mzizi wake, pamoja na maktaba zisizo na mwonekano, orodha za visaidizi, na programu za mifano zinazoeleza.

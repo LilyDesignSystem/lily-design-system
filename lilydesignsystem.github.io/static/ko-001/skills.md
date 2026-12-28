@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30개의 Claude Skills가 Claude Code에 Lily Design System으로 들어가는 엄선된 진입점을 제공합니다. 일반 개념, 프레임워크별 통합 스킬, 헤드리스 라이브러리와 *-picker 도우미의 하위 프로젝트별 심층 스킬입니다.
+Description: 38개의 Claude Skills가 Claude Code에 Lily Design System으로 들어가는 엄선된 진입점을 제공합니다. 일반 개념, 프레임워크별 통합 스킬, 헤드리스 라이브러리와 *-picker 도우미의 하위 프로젝트별 심층 스킬입니다.
 
 # AI 에이전트의 스킬이 Lily를 더 쉽게 만듭니다
 
@@ -13,8 +13,8 @@ Lily는 일반, 프레임워크별, 하위 프로젝트별로 초점을 맞춘 �
 각 계층은 서로 다른 질문에 답합니다. Lily를 아직 모를 때는 일반 스킬을 불러오세요. 프레임워크는 알지만 어떤 하위 프로젝트가 필요한지 모를 때는 프레임워크 스킬을 불러오세요. 무엇을 작업하는지 정확히 알 때는 headless-skill이나 helpers-skill을 바로 불러오세요.
 
 - **일반 / 유지관리자** — “Lily란 무엇인가?” / “이 모노레포는 어떻게 구성되어 있는가?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **프레임워크 통합 스킬** — “{framework}에는 무엇이 있고, 어떤 부분이 필요한가?” — 8개. 프레임워크마다 `{framework}-skill` 하나씩
-- **헤드리스 / 도우미** — “{framework}의 컴포넌트와 *-picker 도우미를 정확히 어떻게 쓰는가?” — 16개. 프레임워크마다 `{framework}-headless-skill`과 `{framework}-helpers-skill` 하나씩
+- **프레임워크 통합 스킬** — “{framework}에는 무엇이 있고, 어떤 부분이 필요한가?” — 9개. 프레임워크마다 `{framework}-skill` 하나씩
+- **헤드리스 / 도우미** — “{framework}의 컴포넌트와 *-picker 도우미를 정확히 어떻게 쓰는가?” — 18개. 프레임워크마다 `{framework}-headless-skill`과 `{framework}-helpers-skill` 하나씩
 
 ## 여덟 가지 프레임워크
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-여러 프레임워크에 걸쳐 작업하거나 모노레포 자체를 다루나요? 대신 [정식 모노레포](https://github.com/LilyDesignSystem/lily-design-system)를 복제하세요. 30개의 스킬이 모두 루트에 있으며, 그것들이 설명하는 헤드리스 라이브러리, 도우미 카탈로그, 예제 앱과 나란히 있습니다.
+여러 프레임워크에 걸쳐 작업하거나 모노레포 자체를 다루나요? 대신 [정식 모노레포](https://github.com/LilyDesignSystem/lily-design-system)를 복제하세요. 38개의 스킬이 모두 루트에 있으며, 그것들이 설명하는 헤드리스 라이브러리, 도우미 카탈로그, 예제 앱과 나란히 있습니다.

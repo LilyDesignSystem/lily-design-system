@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skill gondozott, betölthető belépési pontot ad a Claude Code-nak a Lily Design Systembe – általános fogalmak, keretrendszerenkénti ernyőkészségek és alprojektenkénti mélyfúrások a fej nélküli könyvtárhoz és a *-picker segédekhez.
+Description: 38 Claude Skill gondozott, betölthető belépési pontot ad a Claude Code-nak a Lily Design Systembe – általános fogalmak, keretrendszerenkénti ernyőkészségek és alprojektenkénti mélyfúrások a fej nélküli könyvtárhoz és a *-picker segédekhez.
 
 # Az MI-ügynökök készségei még könnyebbé teszik a Lilyt
 
@@ -13,8 +13,8 @@ A Lily célzott készségeket szállít – általánosakat, keretrendszerenkén
 Minden szint más kérdésre felel. Töltsd be az általános készséget, ha még nem ismered a Lilyt. Töltsd be egy keretrendszer készségét, ha ismered a keretrendszeredet, de nem tudod, melyik alprojektre van szükséged. Töltsd be közvetlenül a headless-skillt vagy a helpers-skillt, ha már pontosan tudod, min dolgozol.
 
 - **Általános / karbantartói** – „Mi a Lily?” / „Hogyan épül fel ez a monorepo?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Keretrendszer-ernyő** – „Mi érhető el a(z) {framework} számára, és melyik részre van szükségem?” – 8, mindegyikhez egy `{framework}-skill`
-- **Fej nélküli / segédek** – „Hogyan használom pontosan a(z) {framework} komponenseit / *-picker segédeit?” – 16, mindegyikhez egy `{framework}-headless-skill` és egy `{framework}-helpers-skill`
+- **Keretrendszer-ernyő** – „Mi érhető el a(z) {framework} számára, és melyik részre van szükségem?” – 9, mindegyikhez egy `{framework}-skill`
+- **Fej nélküli / segédek** – „Hogyan használom pontosan a(z) {framework} komponenseit / *-picker segédeit?” – 18, mindegyikhez egy `{framework}-headless-skill` és egy `{framework}-helpers-skill`
 
 ## A nyolc keretrendszer
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Több keretrendszeren dolgozol, vagy magán a monorepón? Klónozd helyette a [kanonikus monorepót](https://github.com/LilyDesignSystem/lily-design-system) – mind a 30 készség már a gyökerében van, a leírt fej nélküli könyvtárak, segédkatalógusok és példaalkalmazások mellett.
+Több keretrendszeren dolgozol, vagy magán a monorepón? Klónozd helyette a [kanonikus monorepót](https://github.com/LilyDesignSystem/lily-design-system) – mind a 38 készség már a gyökerében van, a leírt fej nélküli könyvtárak, segédkatalógusok és példaalkalmazások mellett.

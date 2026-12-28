@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ທັກສະ Claude 30 ອັນໃຫ້ Claude Code ມີທາງເຂົ້າທີ່ຄັດເລືອກ ແລະໂຫຼດໄດ້ໄປຫາ Lily Design System — ແນວຄິດທົ່ວໄປ, ຮົ່ມສຳລັບແຕ່ລະເຟຣມເວີກ, ແລະການເຈາະເລິກຕໍ່ໂຄງການຍ່ອຍສຳລັບໄລບຣາຣີແບບບໍ່ມີຫົວ ແລະຕົວຊ່ວຍ *-picker.
+Description: ທັກສະ Claude 38 ອັນໃຫ້ Claude Code ມີທາງເຂົ້າທີ່ຄັດເລືອກ ແລະໂຫຼດໄດ້ໄປຫາ Lily Design System — ແນວຄິດທົ່ວໄປ, ຮົ່ມສຳລັບແຕ່ລະເຟຣມເວີກ, ແລະການເຈາະເລິກຕໍ່ໂຄງການຍ່ອຍສຳລັບໄລບຣາຣີແບບບໍ່ມີຫົວ ແລະຕົວຊ່ວຍ *-picker.
 
 # ທັກສະໃນຕົວແທນ AI ເຮັດໃຫ້ Lily ງ່າຍຂຶ້ນອີກ
 
@@ -13,8 +13,8 @@ Lily ສົ່ງທັກສະທີ່ເນັ້ນຈຸດສຸມ — �
 ແຕ່ລະຊັ້ນຕອບຄຳຖາມທີ່ແຕກຕ່າງກັນ. ໂຫຼດທັກສະທົ່ວໄປເມື່ອທ່ານຍັງບໍ່ຮູ້ຈັກ Lily. ໂຫຼດທັກສະເຟຣມເວີກເມື່ອທ່ານຮູ້ຈັກເຟຣມເວີກຂອງທ່ານແຕ່ບໍ່ຮູ້ວ່າຕ້ອງການໂຄງການຍ່ອຍໃດ. ໂຫຼດ headless-skill ຫຼື helpers-skill ໂດຍກົງເມື່ອທ່ານຮູ້ຢ່າງແນ່ນອນວ່າກຳລັງເຮັດວຽກຫຍັງ.
 
 - **ທົ່ວໄປ / ຜູ້ບຳລຸງຮັກສາ** — “Lily ແມ່ນຫຍັງ?” / “monorepo ນີ້ຖືກປະກອບແນວໃດ?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ຮົ່ມເຟຣມເວີກ** — “ມີຫຍັງສຳລັບ {framework}, ແລະຂ້ອຍຕ້ອງການຊິ້ນໃດ?” — 8, ອັນລະ `{framework}-skill`
-- **ບໍ່ມີຫົວ / ຕົວຊ່ວຍ** — “ໃຊ້ອົງປະກອບ / ຕົວຊ່ວຍ *-picker ຂອງ {framework} ຢ່າງແນ່ນອນແນວໃດ?” — 16, ອັນລະ `{framework}-headless-skill` ແລະ `{framework}-helpers-skill`
+- **ຮົ່ມເຟຣມເວີກ** — “ມີຫຍັງສຳລັບ {framework}, ແລະຂ້ອຍຕ້ອງການຊິ້ນໃດ?” — 9, ອັນລະ `{framework}-skill`
+- **ບໍ່ມີຫົວ / ຕົວຊ່ວຍ** — “ໃຊ້ອົງປະກອບ / ຕົວຊ່ວຍ *-picker ຂອງ {framework} ຢ່າງແນ່ນອນແນວໃດ?” — 18, ອັນລະ `{framework}-headless-skill` ແລະ `{framework}-helpers-skill`
 
 ## ແປດເຟຣມເວີກ
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ເຮັດວຽກຂ້າມຫຼາຍເຟຣມເວີກ, ຫຼືກັບ monorepo ເອງບໍ? Clone [monorepo ມາດຕະຖານ](https://github.com/LilyDesignSystem/lily-design-system) ແທນ — ທັກສະທັງ 30 ຢູ່ທີ່ຮາກຂອງມັນແລ້ວ, ຄຽງຂ້າງໄລບຣາຣີແບບບໍ່ມີຫົວ, ແຄັດຕາລັອກຕົວຊ່ວຍ, ແລະແອັບຕົວຢ່າງທີ່ພວກມັນອະທິບາຍ.
+ເຮັດວຽກຂ້າມຫຼາຍເຟຣມເວີກ, ຫຼືກັບ monorepo ເອງບໍ? Clone [monorepo ມາດຕະຖານ](https://github.com/LilyDesignSystem/lily-design-system) ແທນ — ທັກສະທັງ 38 ຢູ່ທີ່ຮາກຂອງມັນແລ້ວ, ຄຽງຂ້າງໄລບຣາຣີແບບບໍ່ມີຫົວ, ແຄັດຕາລັອກຕົວຊ່ວຍ, ແລະແອັບຕົວຢ່າງທີ່ພວກມັນອະທິບາຍ.

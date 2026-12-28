@@ -144,7 +144,7 @@
         {
           "title": "spec/agent-skills/index.md",
           "url": "spec/agent-skills/index.md",
-          "description": "The 36 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, Alpine headless, .NET MAUI, and five task playbooks)."
+          "description": "The 38 Claude Skills (end-user, maintainer, nine framework umbrellas, eighteen headless/helpers skills, Alpine headless, .NET MAUI, Swift, Kotlin, and five task playbooks)."
         },
         {
           "title": "spec/examples/index.md",

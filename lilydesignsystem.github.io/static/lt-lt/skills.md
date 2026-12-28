@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills suteikia Claude Code kuruotą, įkeliamą įėjimo tašką į Lily Design System — bendrąsias sąvokas, skėtinius įgūdžius kiekvienam karkasui ir išsamius įgūdžius kiekvienam paprojekčiui bevaigei bibliotekai ir *-picker pagalbininkams.
+Description: 38 Claude Skills suteikia Claude Code kuruotą, įkeliamą įėjimo tašką į Lily Design System — bendrąsias sąvokas, skėtinius įgūdžius kiekvienam karkasui ir išsamius įgūdžius kiekvienam paprojekčiui bevaigei bibliotekai ir *-picker pagalbininkams.
 
 # DI agentų įgūdžiai Lily padaro dar paprastesnį
 
@@ -13,8 +13,8 @@ Lily tiekia sutelktus įgūdžius — bendruosius, kiekvienam karkasui ir kiekvi
 Kiekvienas lygis atsako į skirtingą klausimą. Įkelkite bendrąjį įgūdį, kai dar nepažįstate Lily. Įkelkite karkaso įgūdį, kai pažįstate savo karkasą, bet nežinote, kurio paprojekčio jums reikia. Įkelkite headless-skill ar helpers-skill tiesiogiai, kai jau tiksliai žinote, su kuo dirbate.
 
 - **Bendrasis / prižiūrėtojas** — „Kas yra Lily?” / „Kaip sudėtas šis monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Karkaso skėtis** — „Kas prieinama {framework} ir kurios dalies man reikia?” — 8, po vieną `{framework}-skill`
-- **Bevaigis / pagalbininkai** — „Kaip tiksliai naudoti {framework} komponentus / *-picker pagalbininkus?” — 16, po vieną `{framework}-headless-skill` ir vieną `{framework}-helpers-skill`
+- **Karkaso skėtis** — „Kas prieinama {framework} ir kurios dalies man reikia?” — 9, po vieną `{framework}-skill`
+- **Bevaigis / pagalbininkai** — „Kaip tiksliai naudoti {framework} komponentus / *-picker pagalbininkus?” — 18, po vieną `{framework}-headless-skill` ir vieną `{framework}-helpers-skill`
 
 ## Aštuoni karkasai
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Dirbate su keliais karkasais ar pačiu monorepo? Vietoj to klonuokite [kanoninį monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visi 30 įgūdžiai jau yra jo šaknyje, šalia bevaigių bibliotekų, pagalbininkų katalogų ir pavyzdinių programų, kurias jie aprašo.
+Dirbate su keliais karkasais ar pačiu monorepo? Vietoj to klonuokite [kanoninį monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visi 38 įgūdžiai jau yra jo šaknyje, šalia bevaigių bibliotekų, pagalbininkų katalogų ir pavyzdinių programų, kurias jie aprašo.

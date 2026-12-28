@@ -4,11 +4,11 @@
  "language": "swift",
  "package": "LilyUI",
  "identifiersPackage": "LilyIdentifiers",
- "version": "0.1.0",
- "identifiersVersion": "0.1.0",
+ "version": "0.3.0",
+ "identifiersVersion": "0.3.0",
  "supports": "Swift 6, iOS 18, macOS 15",
  "registry": "swiftpm",
- "install": ".package(url: \"https://github.com/LilyDesignSystem/lily-design-system-swift.git\", from: \"0.1.0\"),",
+ "install": ".package(url: \"https://github.com/LilyDesignSystem/lily-design-system-swift.git\", from: \"0.3.0\"),",
  "installNote": "Add the package in Xcode (File, Add Package Dependencies) or to Package.swift, then add the LilyUI product, and LilyIdentifiers for the national identifiers, to your target. The repository is a read-only export of the monorepo.",
  "components": {
   "alert": {

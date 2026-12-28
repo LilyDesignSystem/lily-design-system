@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills gie Claude Code a curatit, loadable entry pynt intae Lily Design System — general concepts, per-framework umbrellas, an per-subproject deep dives for the headless library an the *-picker helpers.
+Description: 38 Claude Skills gie Claude Code a curatit, loadable entry pynt intae Lily Design System — general concepts, per-framework umbrellas, an per-subproject deep dives for the headless library an the *-picker helpers.
 
 # Skills on AI agents mak Lily even easier
 
@@ -13,8 +13,8 @@ Lily ships focused skills — general, per-framework, an per-subproject — sae 
 Ilka tier answers a different question. Load the general skill whan ye dinnae ken Lily yet. Load a framework skill whan ye ken yer framework but no whit subproject ye need. Load a headless-skill or helpers-skill directly whan ye aareadies ken exactly whit ye're wirkin on.
 
 - **General / maintainer** — “Whit is Lily?” / “Hoo is this monorepo pit thegither?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework umbrella** — “Whit's available for {framework}, an whit piece dae I need?” — 8, ane `{framework}-skill` ilkane
-- **Headless / helpers** — “Hoo exactly dae I uise {framework}'s components / *-picker helpers?” — 16, ane `{framework}-headless-skill` an ane `{framework}-helpers-skill` ilkane
+- **Framework umbrella** — “Whit's available for {framework}, an whit piece dae I need?” — 9, ane `{framework}-skill` ilkane
+- **Headless / helpers** — “Hoo exactly dae I uise {framework}'s components / *-picker helpers?” — 18, ane `{framework}-headless-skill` an ane `{framework}-helpers-skill` ilkane
 
 ## The aicht frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Wirkin athort several frameworks, or on the monorepo itsel? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) insteid — ilka ane o the 30 skills aareadies lives at its root, alangside the headless libraries, the helpers catalogs, an the example apps they describe.
+Wirkin athort several frameworks, or on the monorepo itsel? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) insteid — ilka ane o the 38 skills aareadies lives at its root, alangside the headless libraries, the helpers catalogs, an the example apps they describe.

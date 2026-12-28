@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude ಕೌಶಲ್ಯಗಳು Claude Code ಗೆ Lily Design System ಗೆ ಆಯ್ದ, ಲೋಡ್ ಮಾಡಬಹುದಾದ ಪ್ರವೇಶ ಬಿಂದುವನ್ನು ನೀಡುತ್ತವೆ — ಸಾಮಾನ್ಯ ಪರಿಕಲ್ಪನೆಗಳು, ಪ್ರತಿ ಫ್ರೇಮ್‌ವರ್ಕ್‌ನ ಛತ್ರಿಗಳು, ಮತ್ತು ಹೆಡ್‌ಲೆಸ್ ಲೈಬ್ರರಿ ಹಾಗೂ *-picker ಸಹಾಯಕಗಳಿಗೆ ಪ್ರತಿ ಉಪಯೋಜನೆಯ ಆಳ ಅಧ್ಯಯನ.
+Description: 38 Claude ಕೌಶಲ್ಯಗಳು Claude Code ಗೆ Lily Design System ಗೆ ಆಯ್ದ, ಲೋಡ್ ಮಾಡಬಹುದಾದ ಪ್ರವೇಶ ಬಿಂದುವನ್ನು ನೀಡುತ್ತವೆ — ಸಾಮಾನ್ಯ ಪರಿಕಲ್ಪನೆಗಳು, ಪ್ರತಿ ಫ್ರೇಮ್‌ವರ್ಕ್‌ನ ಛತ್ರಿಗಳು, ಮತ್ತು ಹೆಡ್‌ಲೆಸ್ ಲೈಬ್ರರಿ ಹಾಗೂ *-picker ಸಹಾಯಕಗಳಿಗೆ ಪ್ರತಿ ಉಪಯೋಜನೆಯ ಆಳ ಅಧ್ಯಯನ.
 
 # AI ಏಜೆಂಟ್‌ಗಳಲ್ಲಿ ಕೌಶಲ್ಯಗಳು Lily ಯನ್ನು ಇನ್ನೂ ಸುಲಭಗೊಳಿಸುತ್ತವೆ
 
@@ -13,8 +13,8 @@ Lily ಕೇಂದ್ರೀಕೃತ ಕೌಶಲ್ಯಗಳನ್ನು ಕಳ�
 ಪ್ರತಿ ಹಂತವೂ ಬೇರೆ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸುತ್ತದೆ. Lily ಯನ್ನು ಇನ್ನೂ ತಿಳಿಯದಿದ್ದಾಗ ಸಾಮಾನ್ಯ ಕೌಶಲ್ಯವನ್ನು ಲೋಡ್ ಮಾಡಿ. ನಿಮ್ಮ ಫ್ರೇಮ್‌ವರ್ಕ್ ತಿಳಿದಿದ್ದು ಯಾವ ಉಪಯೋಜನೆ ಬೇಕೆಂದು ತಿಳಿಯದಿದ್ದಾಗ ಫ್ರೇಮ್‌ವರ್ಕ್ ಕೌಶಲ್ಯವನ್ನು ಲೋಡ್ ಮಾಡಿ. ನೀವು ಏನು ಮಾಡುತ್ತಿದ್ದೀರಿ ಎಂದು ನಿಖರವಾಗಿ ತಿಳಿದಿರುವಾಗ headless-skill ಅಥವಾ helpers-skill ಅನ್ನು ನೇರವಾಗಿ ಲೋಡ್ ಮಾಡಿ.
 
 - **ಸಾಮಾನ್ಯ / ನಿರ್ವಾಹಕ** — “Lily ಎಂದರೇನು?” / “ಈ ಮೊನೊರೆಪೊ ಹೇಗೆ ಜೋಡಿಸಲ್ಪಟ್ಟಿದೆ?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ಫ್ರೇಮ್‌ವರ್ಕ್ ಛತ್ರಿ** — “{framework} ಗೆ ಏನಿದೆ, ಮತ್ತು ನನಗೆ ಯಾವ ಭಾಗ ಬೇಕು?” — 8, ತಲಾ ಒಂದು `{framework}-skill`
-- **ಹೆಡ್‌ಲೆಸ್ / ಸಹಾಯಕಗಳು** — “{framework} ನ ಘಟಕಗಳು / *-picker ಸಹಾಯಕಗಳನ್ನು ನಿಖರವಾಗಿ ಹೇಗೆ ಬಳಸುವುದು?” — 16, ತಲಾ ಒಂದು `{framework}-headless-skill` ಮತ್ತು ಒಂದು `{framework}-helpers-skill`
+- **ಫ್ರೇಮ್‌ವರ್ಕ್ ಛತ್ರಿ** — “{framework} ಗೆ ಏನಿದೆ, ಮತ್ತು ನನಗೆ ಯಾವ ಭಾಗ ಬೇಕು?” — 9, ತಲಾ ಒಂದು `{framework}-skill`
+- **ಹೆಡ್‌ಲೆಸ್ / ಸಹಾಯಕಗಳು** — “{framework} ನ ಘಟಕಗಳು / *-picker ಸಹಾಯಕಗಳನ್ನು ನಿಖರವಾಗಿ ಹೇಗೆ ಬಳಸುವುದು?” — 18, ತಲಾ ಒಂದು `{framework}-headless-skill` ಮತ್ತು ಒಂದು `{framework}-helpers-skill`
 
 ## ಎಂಟು ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ಹಲವಾರು ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಅಥವಾ ಮೊನೊರೆಪೊದಲ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದೀರಾ? ಬದಲಿಗೆ [ಅಧಿಕೃತ ಮೊನೊರೆಪೊ](https://github.com/LilyDesignSystem/lily-design-system) ಕ್ಲೋನ್ ಮಾಡಿ — ಎಲ್ಲಾ 30 ಕೌಶಲ್ಯಗಳು ಈಗಾಗಲೇ ಅದರ ರೂಟ್‌ನಲ್ಲಿವೆ, ಅವು ವಿವರಿಸುವ ಹೆಡ್‌ಲೆಸ್ ಲೈಬ್ರರಿಗಳು, ಸಹಾಯಕ ಕ್ಯಾಟಲಾಗ್‌ಗಳು ಮತ್ತು ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಕ್ಕದಲ್ಲಿ.
+ಹಲವಾರು ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಅಥವಾ ಮೊನೊರೆಪೊದಲ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದೀರಾ? ಬದಲಿಗೆ [ಅಧಿಕೃತ ಮೊನೊರೆಪೊ](https://github.com/LilyDesignSystem/lily-design-system) ಕ್ಲೋನ್ ಮಾಡಿ — ಎಲ್ಲಾ 38 ಕೌಶಲ್ಯಗಳು ಈಗಾಗಲೇ ಅದರ ರೂಟ್‌ನಲ್ಲಿವೆ, ಅವು ವಿವರಿಸುವ ಹೆಡ್‌ಲೆಸ್ ಲೈಬ್ರರಿಗಳು, ಸಹಾಯಕ ಕ್ಯಾಟಲಾಗ್‌ಗಳು ಮತ್ತು ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಕ್ಕದಲ್ಲಿ.

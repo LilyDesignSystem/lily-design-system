@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills, Claude Code కు Lily Design System లోకి ఎంపిక చేసిన, లోడ్ చేయదగిన ప్రవేశ బిందువును ఇస్తాయి — సాధారణ భావనలు, ఫ్రేమ్‌వర్క్ వారీ గొడుగు నైపుణ్యాలు, మరియు హెడ్‌లెస్ లైబ్రరీ, *-picker సహాయకుల కోసం ఉప-ప్రాజెక్ట్ వారీ లోతైన నైపుణ్యాలు.
+Description: 38 Claude Skills, Claude Code కు Lily Design System లోకి ఎంపిక చేసిన, లోడ్ చేయదగిన ప్రవేశ బిందువును ఇస్తాయి — సాధారణ భావనలు, ఫ్రేమ్‌వర్క్ వారీ గొడుగు నైపుణ్యాలు, మరియు హెడ్‌లెస్ లైబ్రరీ, *-picker సహాయకుల కోసం ఉప-ప్రాజెక్ట్ వారీ లోతైన నైపుణ్యాలు.
 
 # AI ఏజెంట్లపై నైపుణ్యాలు Lily ని మరింత సులభం చేస్తాయి
 
@@ -13,8 +13,8 @@ Lily కేంద్రీకృత నైపుణ్యాలను అంద�
 ప్రతి స్థాయి వేరే ప్రశ్నకు సమాధానం ఇస్తుంది. మీకు Lily ఇంకా తెలియనప్పుడు సాధారణ నైపుణ్యాన్ని లోడ్ చేయండి. మీ ఫ్రేమ్‌వర్క్ తెలిసి కానీ ఏ ఉప-ప్రాజెక్ట్ కావాలో తెలియనప్పుడు ఫ్రేమ్‌వర్క్ నైపుణ్యాన్ని లోడ్ చేయండి. మీరు దేనిపై పని చేస్తున్నారో ఖచ్చితంగా తెలిసినప్పుడు headless-skill లేదా helpers-skill ను నేరుగా లోడ్ చేయండి.
 
 - **సాధారణ / నిర్వాహకుడు** — “Lily అంటే ఏమిటి?” / “ఈ మోనోరెపో ఎలా కూర్చబడింది?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ఫ్రేమ్‌వర్క్ గొడుగు** — “{framework} కోసం ఏమి అందుబాటులో ఉంది, నాకు ఏ భాగం కావాలి?” — 8, ఒక్కొక్కదానికి ఒక `{framework}-skill`
-- **హెడ్‌లెస్ / సహాయకులు** — “నేను {framework} యొక్క భాగాలు / *-picker సహాయకులను ఖచ్చితంగా ఎలా వాడాలి?” — 16, ఒక్కొక్కదానికి ఒక `{framework}-headless-skill` మరియు ఒక `{framework}-helpers-skill`
+- **ఫ్రేమ్‌వర్క్ గొడుగు** — “{framework} కోసం ఏమి అందుబాటులో ఉంది, నాకు ఏ భాగం కావాలి?” — 9, ఒక్కొక్కదానికి ఒక `{framework}-skill`
+- **హెడ్‌లెస్ / సహాయకులు** — “నేను {framework} యొక్క భాగాలు / *-picker సహాయకులను ఖచ్చితంగా ఎలా వాడాలి?” — 18, ఒక్కొక్కదానికి ఒక `{framework}-headless-skill` మరియు ఒక `{framework}-helpers-skill`
 
 ## ఎనిమిది ఫ్రేమ్‌వర్కులు
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-అనేక ఫ్రేమ్‌వర్కులలో, లేదా మోనోరెపోపైనే పని చేస్తున్నారా? బదులుగా [ప్రామాణిక మోనోరెపో](https://github.com/LilyDesignSystem/lily-design-system) క్లోన్ చేయండి — మొత్తం 30 నైపుణ్యాలు ఇప్పటికే దాని రూట్ వద్ద ఉన్నాయి, అవి వర్ణించే హెడ్‌లెస్ లైబ్రరీలు, సహాయక జాబితాలు మరియు ఉదాహరణ యాప్‌ల పక్కన.
+అనేక ఫ్రేమ్‌వర్కులలో, లేదా మోనోరెపోపైనే పని చేస్తున్నారా? బదులుగా [ప్రామాణిక మోనోరెపో](https://github.com/LilyDesignSystem/lily-design-system) క్లోన్ చేయండి — మొత్తం 38 నైపుణ్యాలు ఇప్పటికే దాని రూట్ వద్ద ఉన్నాయి, అవి వర్ణించే హెడ్‌లెస్ లైబ్రరీలు, సహాయక జాబితాలు మరియు ఉదాహరణ యాప్‌ల పక్కన.

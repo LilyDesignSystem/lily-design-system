@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 skians Claude a re dhe Claude Code entrans dewisys ha hy-hargys dhe Lily Design System — dyskansow kenedhlek, kudhyow rag pub framwyth, ha sowdhyans downa dre bub isravel rag an lyverva heb pen ha'n gweresoryon *-picker.
+Description: 38 skians Claude a re dhe Claude Code entrans dewisys ha hy-hargys dhe Lily Design System — dyskansow kenedhlek, kudhyow rag pub framwyth, ha sowdhyans downa dre bub isravel rag an lyverva heb pen ha'n gweresoryon *-picker.
 
 # Skians war ahentys AI a wra Lily hwath hweth esya
 
@@ -13,8 +13,8 @@ Lily a dhanvon skians fokusys — kenedhlek, dre bub framwyth, ha dre bub israve
 Pub gradh a worthyp dhe wovynn dyffrans. Kargewgh an skians kenedhlek pan na aswonnowgh Lily hwath. Kargewgh skians framwyth pan aswonnowgh dha framwyth mes ny wodhowgh pyth isravel a'n jeves othom. Kargewgh headless-skill po helpers-skill yn tevri pan wodhowgh seulajys pyth a obereth.
 
 - **Kenedhlek / gwithyer** — “Pyth yw Lily?” / “Fatell yw an monorepo ma kesstrewys?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Kudh framwyth** — “Pyth yw dhe-les rag {framework}, ha pyth darn yw othom dhymm?” — 8, unn `{framework}-skill` pub onan
-- **Heb pen / gweresoryon** — “Fatell usyav yn tevri darnow / gweresoryon *-picker {framework}?” — 16, unn `{framework}-headless-skill` ha unn `{framework}-helpers-skill` pub onan
+- **Kudh framwyth** — “Pyth yw dhe-les rag {framework}, ha pyth darn yw othom dhymm?” — 9, unn `{framework}-skill` pub onan
+- **Heb pen / gweresoryon** — “Fatell usyav yn tevri darnow / gweresoryon *-picker {framework}?” — 18, unn `{framework}-headless-skill` ha unn `{framework}-helpers-skill` pub onan
 
 ## An eth framwyth
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Ow ’oberi dres lies framwyth, po war an monorepo y honan? Klonewgh an [monorepo kenedhlek](https://github.com/LilyDesignSystem/lily-design-system) yn le henna — an 30 skians a drig seulajys orth y wreydh, ryb an lyvervaow heb pen, rolyansow gweresoryon, ha'n appys ensampel a dhisplettyans.
+Ow ’oberi dres lies framwyth, po war an monorepo y honan? Klonewgh an [monorepo kenedhlek](https://github.com/LilyDesignSystem/lily-design-system) yn le henna — an 38 skians a drig seulajys orth y wreydh, ryb an lyvervaow heb pen, rolyansow gweresoryon, ha'n appys ensampel a dhisplettyans.

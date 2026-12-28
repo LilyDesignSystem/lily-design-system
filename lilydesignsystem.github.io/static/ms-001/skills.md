@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Kemahiran Claude memberi Claude Code pintu masuk terkurasi dan boleh dimuatkan ke Lily Design System — konsep umum, payung bagi setiap rangka kerja, dan penyelaman mendalam bagi setiap subprojek untuk perpustakaan tanpa kepala dan pembantu *-picker.
+Description: 38 Kemahiran Claude memberi Claude Code pintu masuk terkurasi dan boleh dimuatkan ke Lily Design System — konsep umum, payung bagi setiap rangka kerja, dan penyelaman mendalam bagi setiap subprojek untuk perpustakaan tanpa kepala dan pembantu *-picker.
 
 # Kemahiran pada ejen AI menjadikan Lily lebih mudah
 
@@ -13,8 +13,8 @@ Lily menghantar kemahiran yang fokus — umum, bagi setiap rangka kerja, dan bag
 Setiap peringkat menjawab soalan berbeza. Muatkan kemahiran umum apabila anda belum mengenali Lily. Muatkan kemahiran rangka kerja apabila anda mengenali rangka kerja anda tetapi tidak tahu subprojek mana yang diperlukan. Muatkan headless-skill atau helpers-skill terus apabila anda sudah tahu dengan tepat apa yang anda usahakan.
 
 - **Umum / penyelenggara** — “Apa itu Lily?” / “Bagaimana monorepo ini disusun?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payung rangka kerja** — “Apa yang tersedia untuk {framework}, dan bahagian mana yang saya perlukan?” — 8, satu `{framework}-skill` setiap satu
-- **Tanpa kepala / pembantu** — “Bagaimana tepatnya saya menggunakan komponen / pembantu *-picker {framework}?” — 16, satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill` setiap satu
+- **Payung rangka kerja** — “Apa yang tersedia untuk {framework}, dan bahagian mana yang saya perlukan?” — 9, satu `{framework}-skill` setiap satu
+- **Tanpa kepala / pembantu** — “Bagaimana tepatnya saya menggunakan komponen / pembantu *-picker {framework}?” — 18, satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill` setiap satu
 
 ## Lapan rangka kerja
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Bekerja merentas beberapa rangka kerja, atau pada monorepo itu sendiri? Klon [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) sebaliknya — kesemua 30 kemahiran sudah berada pada akarnya, bersama perpustakaan tanpa kepala, katalog pembantu dan aplikasi contoh yang diperihalkannya.
+Bekerja merentas beberapa rangka kerja, atau pada monorepo itu sendiri? Klon [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) sebaliknya — kesemua 38 kemahiran sudah berada pada akarnya, bersama perpustakaan tanpa kepala, katalog pembantu dan aplikasi contoh yang diperihalkannya.

@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Claude Skills 30 suna ba Claude Code ingantacciyar hanyar shiga mai iya ɗorawa zuwa Lily Design System — ra’ayoyin gama-gari, ƙwarewar laima ta kowane tsarin aiki, da zurfin ƙwarewa ta kowane ƙaramin aiki don ɗakin karatu marar kai da masu taimakon *-picker.
+Description: Claude Skills 38 suna ba Claude Code ingantacciyar hanyar shiga mai iya ɗorawa zuwa Lily Design System — ra’ayoyin gama-gari, ƙwarewar laima ta kowane tsarin aiki, da zurfin ƙwarewa ta kowane ƙaramin aiki don ɗakin karatu marar kai da masu taimakon *-picker.
 
 # Ƙwarewa a kan wakilan AI suna sa Lily ta fi sauƙi
 
@@ -13,8 +13,8 @@ Lily tana kawo ƙwarewa mai mayar da hankali — ta gama-gari, ta kowane tsarin 
 Kowane mataki yana amsa tambaya daban. Ɗora ƙwarewar gama-gari idan ba ka san Lily ba tukuna. Ɗora ƙwarewar tsarin aiki idan ka san tsarin aikinka amma ba ka san wane ƙaramin aiki kake buƙata ba. Ɗora headless-skill ko helpers-skill kai tsaye idan ka riga ka san ainihin abin da kake aiki a kai.
 
 - **Gama-gari / mai kulawa** — “Menene Lily?” / “Yaya aka gina wannan monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Laimar tsarin aiki** — “Me ke akwai don {framework}, kuma wane ɓangare nake buƙata?” — 8, `{framework}-skill` ɗaya kowanne
-- **Marar kai / masu taimako** — “Ta yaya zan yi amfani da abubuwan / masu taimakon *-picker na {framework} daidai?” — 16, `{framework}-headless-skill` ɗaya da `{framework}-helpers-skill` ɗaya kowanne
+- **Laimar tsarin aiki** — “Me ke akwai don {framework}, kuma wane ɓangare nake buƙata?” — 9, `{framework}-skill` ɗaya kowanne
+- **Marar kai / masu taimako** — “Ta yaya zan yi amfani da abubuwan / masu taimakon *-picker na {framework} daidai?” — 18, `{framework}-headless-skill` ɗaya da `{framework}-helpers-skill` ɗaya kowanne
 
 ## Tsarin aiki takwas
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Kana aiki a kan tsarin aiki da yawa, ko a kan monorepo da kansa? Kwafa [monorepo na ƙa’ida](https://github.com/LilyDesignSystem/lily-design-system) maimakon haka — dukkan ƙwarewa 30 sun riga sun kasance a tushensa, kusa da ɗakunan karatu marasa kai, jerin masu taimako da aikace-aikacen misali da suke bayyanawa.
+Kana aiki a kan tsarin aiki da yawa, ko a kan monorepo da kansa? Kwafa [monorepo na ƙa’ida](https://github.com/LilyDesignSystem/lily-design-system) maimakon haka — dukkan ƙwarewa 38 sun riga sun kasance a tushensa, kusa da ɗakunan karatu marasa kai, jerin masu taimako da aikace-aikacen misali da suke bayyanawa.

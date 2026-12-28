@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Binibigyan ng 30 na Claude Skill ang Claude Code ng piniling, mai-load na pasukan sa Lily Design System — mga pangkalahatang konsepto, payong bawat framework, at malalimang pagsisid bawat subproject para sa headless na library at mga *-picker helper.
+Description: Binibigyan ng 38 na Claude Skill ang Claude Code ng piniling, mai-load na pasukan sa Lily Design System — mga pangkalahatang konsepto, payong bawat framework, at malalimang pagsisid bawat subproject para sa headless na library at mga *-picker helper.
 
 # Ginagawang mas madali ng mga skill sa mga AI agent ang Lily
 
@@ -13,8 +13,8 @@ Nagpapadala ang Lily ng mga nakatutok na skill — pangkalahatan, bawat framewor
 Bawat antas ay sumasagot sa ibang tanong. I-load ang pangkalahatang skill kapag hindi mo pa kilala ang Lily. I-load ang skill ng framework kapag kilala mo ang framework mo pero hindi mo alam kung aling subproject ang kailangan mo. I-load nang direkta ang headless-skill o helpers-skill kapag alam mo na nang eksakto kung ano ang ginagawa mo.
 
 - **Pangkalahatan / maintainer** — “Ano ang Lily?” / “Paano binuo ang monorepo na ito?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payong ng framework** — “Ano ang available para sa {framework}, at aling piraso ang kailangan ko?” — 8, tig-isang `{framework}-skill`
-- **Headless / mga helper** — “Paano eksaktong gagamitin ang mga component / *-picker helper ng {framework}?” — 16, tig-isang `{framework}-headless-skill` at `{framework}-helpers-skill`
+- **Payong ng framework** — “Ano ang available para sa {framework}, at aling piraso ang kailangan ko?” — 9, tig-isang `{framework}-skill`
+- **Headless / mga helper** — “Paano eksaktong gagamitin ang mga component / *-picker helper ng {framework}?” — 18, tig-isang `{framework}-headless-skill` at `{framework}-helpers-skill`
 
 ## Ang walong framework
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Nagtatrabaho sa ilang framework, o sa monorepo mismo? I-clone na lang ang [canonical na monorepo](https://github.com/LilyDesignSystem/lily-design-system) — ang lahat ng 30 na skill ay nasa root na nito, katabi ng mga headless na library, catalog ng mga helper, at halimbawang app na inilalarawan nila.
+Nagtatrabaho sa ilang framework, o sa monorepo mismo? I-clone na lang ang [canonical na monorepo](https://github.com/LilyDesignSystem/lily-design-system) — ang lahat ng 38 na skill ay nasa root na nito, katabi ng mga headless na library, catalog ng mga helper, at halimbawang app na inilalarawan nila.

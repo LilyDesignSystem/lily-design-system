@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills antaa Claude Codelle kuratoidun, ladattavan sisäänkäynnin Lily Design Systemiin – yleiset käsitteet, kehyskohtaiset kattotaidot ja aliprojektikohtaiset syväsukellukset päättömälle kirjastolle ja *-picker-apureille.
+Description: 38 Claude Skills antaa Claude Codelle kuratoidun, ladattavan sisäänkäynnin Lily Design Systemiin – yleiset käsitteet, kehyskohtaiset kattotaidot ja aliprojektikohtaiset syväsukellukset päättömälle kirjastolle ja *-picker-apureille.
 
 # Tekoälyagenttien taidot tekevät Lilystä vielä helpomman
 
@@ -13,8 +13,8 @@ Lily toimittaa kohdennettuja taitoja – yleisiä, kehyskohtaisia ja aliprojekti
 Jokainen taso vastaa eri kysymykseen. Lataa yleinen taito, kun et vielä tunne Lilyä. Lataa kehystaito, kun tunnet kehyksesi mutta et tiedä, mitä aliprojektia tarvitset. Lataa headless-skill tai helpers-skill suoraan, kun tiedät jo tarkalleen, minkä parissa työskentelet.
 
 - **Yleinen / ylläpitäjä** – ”Mikä on Lily?” / ”Miten tämä monorepo on rakennettu?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Kehyksen katto** – ”Mitä {framework}:lle on saatavilla, ja mitä osaa tarvitsen?” – 8, kullakin yksi `{framework}-skill`
-- **Päätön / apurit** – ”Miten tarkalleen käytän {framework}:n komponentteja / *-picker-apureita?” – 16, kullakin yksi `{framework}-headless-skill` ja yksi `{framework}-helpers-skill`
+- **Kehyksen katto** – ”Mitä {framework}:lle on saatavilla, ja mitä osaa tarvitsen?” – 9, kullakin yksi `{framework}-skill`
+- **Päätön / apurit** – ”Miten tarkalleen käytän {framework}:n komponentteja / *-picker-apureita?” – 18, kullakin yksi `{framework}-headless-skill` ja yksi `{framework}-helpers-skill`
 
 ## Kahdeksan kehystä
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Työskenteletkö usean kehyksen parissa tai itse monorepon parissa? Kloonaa sen sijaan [kanoninen monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kaikki 30 taitoa ovat jo sen juuressa päättömien kirjastojen, apuriluetteloiden ja niiden kuvaamien esimerkkisovellusten vieressä.
+Työskenteletkö usean kehyksen parissa tai itse monorepon parissa? Kloonaa sen sijaan [kanoninen monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kaikki 38 taitoa ovat jo sen juuressa päättömien kirjastojen, apuriluetteloiden ja niiden kuvaamien esimerkkisovellusten vieressä.

@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: ជំនាញ Claude ចំនួន 30 ផ្តល់ឱ្យ Claude Code នូវចំណុចចូលដែលបានជ្រើសរើស និងអាចផ្ទុកបានទៅកាន់ Lily Design System — គំនិតទូទៅ ឆត្រសម្រាប់ក្របខណ្ឌនីមួយៗ និងការស្វែងយល់ជ្រៅសម្រាប់គម្រោងរងនីមួយៗនៃបណ្ណាល័យគ្មានក្បាល និងជំនួយការ *-picker។
+Description: ជំនាញ Claude ចំនួន 38 ផ្តល់ឱ្យ Claude Code នូវចំណុចចូលដែលបានជ្រើសរើស និងអាចផ្ទុកបានទៅកាន់ Lily Design System — គំនិតទូទៅ ឆត្រសម្រាប់ក្របខណ្ឌនីមួយៗ និងការស្វែងយល់ជ្រៅសម្រាប់គម្រោងរងនីមួយៗនៃបណ្ណាល័យគ្មានក្បាល និងជំនួយការ *-picker។
 
 # ជំនាញលើភ្នាក់ងារ AI ធ្វើឱ្យ Lily កាន់តែងាយស្រួល
 
@@ -13,8 +13,8 @@ Lily ដឹកជញ្ជូនជំនាញដែលផ្តោតអារ
 កម្រិតនីមួយៗឆ្លើយសំណួរផ្សេងគ្នា។ ផ្ទុកជំនាញទូទៅនៅពេលអ្នកមិនទាន់ស្គាល់ Lily។ ផ្ទុកជំនាញក្របខណ្ឌនៅពេលអ្នកស្គាល់ក្របខណ្ឌរបស់អ្នក ប៉ុន្តែមិនដឹងថាត្រូវការគម្រោងរងមួយណា។ ផ្ទុក headless-skill ឬ helpers-skill ដោយផ្ទាល់នៅពេលអ្នកដឹងច្បាស់ថាអ្នកកំពុងធ្វើការលើអ្វី។
 
 - **ទូទៅ / អ្នកថែទាំ** — «Lily ជាអ្វី?» / «monorepo នេះត្រូវបានផ្គុំយ៉ាងដូចម្តេច?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ឆត្រក្របខណ្ឌ** — «មានអ្វីសម្រាប់ {framework} ហើយខ្ញុំត្រូវការបំណែកមួយណា?» — ៨ មួយ `{framework}-skill` ក្នុងមួយក្របខណ្ឌ
-- **គ្មានក្បាល / ជំនួយការ** — «តើប្រើសមាសភាគ / ជំនួយការ *-picker របស់ {framework} យ៉ាងដូចម្តេចពិតប្រាកដ?» — ១៦ មួយ `{framework}-headless-skill` និងមួយ `{framework}-helpers-skill` ក្នុងមួយក្របខណ្ឌ
+- **ឆត្រក្របខណ្ឌ** — «មានអ្វីសម្រាប់ {framework} ហើយខ្ញុំត្រូវការបំណែកមួយណា?» — ៩ មួយ `{framework}-skill` ក្នុងមួយក្របខណ្ឌ
+- **គ្មានក្បាល / ជំនួយការ** — «តើប្រើសមាសភាគ / ជំនួយការ *-picker របស់ {framework} យ៉ាងដូចម្តេចពិតប្រាកដ?» — ១៨ មួយ `{framework}-headless-skill` និងមួយ `{framework}-helpers-skill` ក្នុងមួយក្របខណ្ឌ
 
 ## ក្របខណ្ឌទាំងប្រាំបី
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-កំពុងធ្វើការឆ្លងក្របខណ្ឌច្រើន ឬលើ monorepo ខ្លួនឯង? ក្លូន [monorepo ស្តង់ដារ](https://github.com/LilyDesignSystem/lily-design-system) ជំនួសវិញ — ជំនាញទាំង 30 ស្ថិតនៅឫសរបស់វារួចហើយ ជាមួយបណ្ណាល័យគ្មានក្បាល កាតាឡុកជំនួយការ និងកម្មវិធីគំរូដែលពួកវាពិពណ៌នា។
+កំពុងធ្វើការឆ្លងក្របខណ្ឌច្រើន ឬលើ monorepo ខ្លួនឯង? ក្លូន [monorepo ស្តង់ដារ](https://github.com/LilyDesignSystem/lily-design-system) ជំនួសវិញ — ជំនាញទាំង 38 ស្ថិតនៅឫសរបស់វារួចហើយ ជាមួយបណ្ណាល័យគ្មានក្បាល កាតាឡុកជំនួយការ និងកម្មវិធីគំរូដែលពួកវាពិពណ៌នា។

@@ -66,7 +66,7 @@ coding agents.
 - [dependabot](dependabot/index.md): Repo-level security updates: grouped weekly updates and a dependency audit that fails on incomplete scans.
 - [node-current-version](node-current-version/index.md): The Node 26 requirement: `engines.node` across all `package.json` files and `deploy.yml`.
 - [post-quantum-cryptography](post-quantum-cryptography/index.md): Guidance on post-quantum cryptography, and [how it applies here](post-quantum-cryptography/project.md): the inventory, `bin/check-crypto-inventory` and the measured connections.
-- [agent-skills](agent-skills/index.md): The 36 Claude Skills: end-user, maintainer, framework, headless and helpers skills, and five task playbooks.
+- [agent-skills](agent-skills/index.md): The 38 Claude Skills: end-user, maintainer, framework, mobile, headless and helpers skills, and five task playbooks.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
 - [lessons](lessons/index.md): What Lily took from reviews of other design systems, health records and books, each a topic of planned work and what was declined.
 - [roadmaps-adoption](roadmaps-adoption/index.md): An advisory blueprint for Lily and the Roadmaps apps (2026-12-16), checked against the code: three theme tiers, RecordEditor with Field's hooks, and what is already planned or done.

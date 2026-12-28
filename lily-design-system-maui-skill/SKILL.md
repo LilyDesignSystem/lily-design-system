@@ -34,7 +34,7 @@ How to use them:
 ## 2. The whole catalog: Blazor Hybrid
 
 For a screen that is web-shaped (a long form, a table, a document), host a `BlazorWebView` and use
-[`LilyDesignSystem.Blazor.Headless`](../lily-design-system-blazor-headless/) unchanged, with one of the 65 reference themes'
+[`LilyDesignSystem.Blazor.Headless`](../lily-design-system-blazor-headless/) unchanged, with one of the reference themes'
 CSS in `wwwroot`. See [`lily-design-system-blazor-skill`](../lily-design-system-blazor-skill/).
 
 ## Which route for a component

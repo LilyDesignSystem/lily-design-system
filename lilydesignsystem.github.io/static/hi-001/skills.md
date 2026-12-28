@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude स्किल Claude Code को Lily Design System में एक चुना हुआ, लोड करने योग्य प्रवेश-बिंदु देती हैं — सामान्य अवधारणाएँ, प्रति-फ़्रेमवर्क छतरी स्किल, और headless लाइब्रेरी तथा *-picker सहायकों के लिए प्रति-उप-प्रोजेक्ट गहन विवरण।
+Description: 38 Claude स्किल Claude Code को Lily Design System में एक चुना हुआ, लोड करने योग्य प्रवेश-बिंदु देती हैं — सामान्य अवधारणाएँ, प्रति-फ़्रेमवर्क छतरी स्किल, और headless लाइब्रेरी तथा *-picker सहायकों के लिए प्रति-उप-प्रोजेक्ट गहन विवरण।
 
 # AI एजेंट पर स्किल Lily को और भी आसान बनाती हैं
 
@@ -13,8 +13,8 @@ Lily केंद्रित स्किल के साथ आता है 
 हर स्तर एक अलग सवाल का जवाब देता है। जब आप Lily को अभी नहीं जानते तो सामान्य स्किल लोड करें। जब आप अपना फ़्रेमवर्क जानते हैं पर यह नहीं कि कौन-सा उप-प्रोजेक्ट चाहिए तो फ़्रेमवर्क स्किल लोड करें। जब आप ठीक-ठीक जानते हैं कि किस पर काम कर रहे हैं तो headless स्किल या सहायक स्किल सीधे लोड करें।
 
 - **सामान्य / रखरखाव** — «Lily क्या है?» / «यह मोनोरेपो कैसे बना है?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **फ़्रेमवर्क छतरी** — «{framework} के लिए क्या उपलब्ध है, और मुझे कौन-सा हिस्सा चाहिए?» — 8, हर एक के लिए एक `{framework}-skill`
-- **Headless / सहायक** — «मैं {framework} के कंपोनेंट / *-picker सहायकों का ठीक-ठीक उपयोग कैसे करूँ?» — 16, हर एक के लिए एक `{framework}-headless-skill` और एक `{framework}-helpers-skill`
+- **फ़्रेमवर्क छतरी** — «{framework} के लिए क्या उपलब्ध है, और मुझे कौन-सा हिस्सा चाहिए?» — 9, हर एक के लिए एक `{framework}-skill`
+- **Headless / सहायक** — «मैं {framework} के कंपोनेंट / *-picker सहायकों का ठीक-ठीक उपयोग कैसे करूँ?» — 18, हर एक के लिए एक `{framework}-headless-skill` और एक `{framework}-helpers-skill`
 
 ## आठ फ़्रेमवर्क
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-कई फ़्रेमवर्क में काम कर रहे हैं, या स्वयं मोनोरेपो पर? इसके बजाय [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करें — सभी 30 स्किल पहले से उसकी जड़ में हैं, उन headless लाइब्रेरी, सहायक कैटलॉग और उदाहरण ऐप्स के साथ जिनका वे वर्णन करती हैं।
+कई फ़्रेमवर्क में काम कर रहे हैं, या स्वयं मोनोरेपो पर? इसके बजाय [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करें — सभी 38 स्किल पहले से उसकी जड़ में हैं, उन headless लाइब्रेरी, सहायक कैटलॉग और उदाहरण ऐप्स के साथ जिनका वे वर्णन करती हैं।

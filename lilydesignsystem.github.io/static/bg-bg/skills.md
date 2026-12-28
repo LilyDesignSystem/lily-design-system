@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills дават на Claude Code подбрана, зареждаема входна точка към Lily Design System — общи понятия, обединяващи умения за всеки фреймуърк и задълбочени умения за всеки подпроект за безглавата библиотека и помощниците *-picker.
+Description: 38 Claude Skills дават на Claude Code подбрана, зареждаема входна точка към Lily Design System — общи понятия, обединяващи умения за всеки фреймуърк и задълбочени умения за всеки подпроект за безглавата библиотека и помощниците *-picker.
 
 # Уменията на AI агентите правят Lily още по-лесен
 
@@ -13,8 +13,8 @@ Lily се доставя със фокусирани умения — общи, 
 Всяко ниво отговаря на различен въпрос. Заредете общото умение, когато още не познавате Lily. Заредете умение за фреймуърк, когато познавате фреймуърка си, но не знаете кой подпроект ви трябва. Заредете директно headless-skill или helpers-skill, когато вече знаете точно по какво работите.
 
 - **Общо / поддържащ** — „Какво е Lily?” / „Как е устроено това монорепо?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Чадър на фреймуърк** — „Какво е налично за {framework} и коя част ми трябва?” — 8, по едно `{framework}-skill`
-- **Безглав / помощници** — „Как точно да използвам компонентите / помощниците *-picker на {framework}?” — 16, по едно `{framework}-headless-skill` и едно `{framework}-helpers-skill`
+- **Чадър на фреймуърк** — „Какво е налично за {framework} и коя част ми трябва?” — 9, по едно `{framework}-skill`
+- **Безглав / помощници** — „Как точно да използвам компонентите / помощниците *-picker на {framework}?” — 18, по едно `{framework}-headless-skill` и едно `{framework}-helpers-skill`
 
 ## Осемте фреймуърка
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Работите върху няколко фреймуърка или върху самото монорепо? Клонирайте вместо това [каноничното монорепо](https://github.com/LilyDesignSystem/lily-design-system) — всичките 30 умения вече са в неговия корен, до безглавите библиотеки, каталозите с помощници и примерните приложения, които описват.
+Работите върху няколко фреймуърка или върху самото монорепо? Клонирайте вместо това [каноничното монорепо](https://github.com/LilyDesignSystem/lily-design-system) — всичките 38 умения вече са в неговия корен, до безглавите библиотеки, каталозите с помощници и примерните приложения, които описват.

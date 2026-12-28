@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills menehi Claude Code lawang mlebu sing wis dipilih lan bisa dimuat menyang Lily Design System — konsèp umum, kaprigelan payung saben framework, lan kaprigelan jero saben subproyèk kanggo pustaka tanpa sirah lan pembantu *-picker.
+Description: 38 Claude Skills menehi Claude Code lawang mlebu sing wis dipilih lan bisa dimuat menyang Lily Design System — konsèp umum, kaprigelan payung saben framework, lan kaprigelan jero saben subproyèk kanggo pustaka tanpa sirah lan pembantu *-picker.
 
 # Kaprigelan ing agèn AI ndadèkaké Lily luwih gampang
 
@@ -13,8 +13,8 @@ Lily nyedhiyakaké kaprigelan sing fokus — umum, saben framework, lan saben su
 Saben tingkat njawab pitakon sing béda. Muat kaprigelan umum nalika sampéyan durung ngerti Lily. Muat kaprigelan framework nalika sampéyan ngerti framework sampéyan nanging ora ngerti subproyèk endi sing dibutuhaké. Muat headless-skill utawa helpers-skill langsung nalika sampéyan wis ngerti persis apa sing lagi dikerjakaké.
 
 - **Umum / pangreksa** — “Apa kuwi Lily?” / “Kepriyé monorepo iki disusun?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payung framework** — “Apa sing kasedhiya kanggo {framework}, lan bagéan endi sing dibutuhaké?” — 8, siji `{framework}-skill` saben siji
-- **Tanpa sirah / pembantu** — “Kepriyé carané nggunakaké komponèn / pembantu *-picker {framework} kanthi pas?” — 16, siji `{framework}-headless-skill` lan siji `{framework}-helpers-skill` saben siji
+- **Payung framework** — “Apa sing kasedhiya kanggo {framework}, lan bagéan endi sing dibutuhaké?” — 9, siji `{framework}-skill` saben siji
+- **Tanpa sirah / pembantu** — “Kepriyé carané nggunakaké komponèn / pembantu *-picker {framework} kanthi pas?” — 18, siji `{framework}-headless-skill` lan siji `{framework}-helpers-skill` saben siji
 
 ## Wolung framework
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Makarya ing pirang-pirang framework, utawa ing monorepo dhéwé? Kloning [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) waé — kabèh 30 kaprigelan wis ana ing oyodé, jejer karo pustaka tanpa sirah, katalog pembantu, lan aplikasi conto sing diterangaké.
+Makarya ing pirang-pirang framework, utawa ing monorepo dhéwé? Kloning [monorepo kanonik](https://github.com/LilyDesignSystem/lily-design-system) waé — kabèh 38 kaprigelan wis ana ing oyodé, jejer karo pustaka tanpa sirah, katalog pembantu, lan aplikasi conto sing diterangaké.

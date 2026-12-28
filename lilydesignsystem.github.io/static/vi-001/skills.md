@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills cung cấp cho Claude Code một lối vào được tuyển chọn, có thể tải vào Lily Design System — khái niệm chung, skill bao quát theo framework, và skill chuyên sâu theo dự án con cho thư viện headless và các trợ thủ *-picker.
+Description: 38 Claude Skills cung cấp cho Claude Code một lối vào được tuyển chọn, có thể tải vào Lily Design System — khái niệm chung, skill bao quát theo framework, và skill chuyên sâu theo dự án con cho thư viện headless và các trợ thủ *-picker.
 
 # Skill trên các tác tử AI giúp Lily dễ dùng hơn nữa
 
@@ -13,8 +13,8 @@ Lily cung cấp các skill tập trung — chung, theo framework và theo dự �
 Mỗi tầng trả lời một câu hỏi khác nhau. Hãy tải skill chung khi bạn chưa biết Lily. Hãy tải skill framework khi bạn biết framework của mình nhưng không biết cần dự án con nào. Hãy tải trực tiếp headless-skill hoặc helpers-skill khi bạn đã biết chính xác mình đang làm gì.
 
 - **Chung / người bảo trì** — “Lily là gì?” / “Monorepo này được tổ chức ra sao?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Skill bao quát theo framework** — “Có gì cho {framework}, và tôi cần phần nào?” — 8 skill, mỗi framework một `{framework}-skill`
-- **Headless / trợ thủ** — “Tôi dùng chính xác các thành phần / trợ thủ *-picker của {framework} thế nào?” — 16 skill, mỗi framework một `{framework}-headless-skill` và một `{framework}-helpers-skill`
+- **Skill bao quát theo framework** — “Có gì cho {framework}, và tôi cần phần nào?” — 9 skill, mỗi framework một `{framework}-skill`
+- **Headless / trợ thủ** — “Tôi dùng chính xác các thành phần / trợ thủ *-picker của {framework} thế nào?” — 18 skill, mỗi framework một `{framework}-headless-skill` và một `{framework}-helpers-skill`
 
 ## Tám framework
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Làm việc trên nhiều framework, hoặc trên chính monorepo? Hãy sao chép [monorepo chuẩn](https://github.com/LilyDesignSystem/lily-design-system) thay vào đó — cả 30 skill đã nằm sẵn ở gốc của nó, cạnh các thư viện headless, danh mục trợ thủ và ứng dụng ví dụ mà chúng mô tả.
+Làm việc trên nhiều framework, hoặc trên chính monorepo? Hãy sao chép [monorepo chuẩn](https://github.com/LilyDesignSystem/lily-design-system) thay vào đó — cả 38 skill đã nằm sẵn ở gốc của nó, cạnh các thư viện headless, danh mục trợ thủ và ứng dụng ví dụ mà chúng mô tả.

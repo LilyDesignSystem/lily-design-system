@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills daje Claude Code wyselekcjonowane, ładowalne wejście do Lily Design System — pojęcia ogólne, umiejętności parasolowe dla każdego frameworka i szczegółowe omówienia dla każdego podprojektu: biblioteki bezgłowej i pomocników *-picker.
+Description: 38 Claude Skills daje Claude Code wyselekcjonowane, ładowalne wejście do Lily Design System — pojęcia ogólne, umiejętności parasolowe dla każdego frameworka i szczegółowe omówienia dla każdego podprojektu: biblioteki bezgłowej i pomocników *-picker.
 
 # Umiejętności agentów AI jeszcze bardziej ułatwiają Lily
 
@@ -13,8 +13,8 @@ Lily dostarcza umiejętności o wąskim zakresie — ogólne, dla każdego frame
 Każdy poziom odpowiada na inne pytanie. Załaduj umiejętność ogólną, gdy jeszcze nie znasz Lily. Załaduj umiejętność frameworka, gdy znasz swój framework, ale nie wiesz, którego podprojektu potrzebujesz. Załaduj headless-skill lub helpers-skill bezpośrednio, gdy już dokładnie wiesz, nad czym pracujesz.
 
 - **Ogólna / opiekun** — „Czym jest Lily?” / „Jak jest zbudowane to monorepozytorium?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Parasol frameworka** — „Co jest dostępne dla {framework} i której części potrzebuję?” — 8, po jednej `{framework}-skill`
-- **Bezgłowa / pomocnicy** — „Jak dokładnie używać komponentów / pomocników *-picker dla {framework}?” — 16, po jednej `{framework}-headless-skill` i jednej `{framework}-helpers-skill`
+- **Parasol frameworka** — „Co jest dostępne dla {framework} i której części potrzebuję?” — 9, po jednej `{framework}-skill`
+- **Bezgłowa / pomocnicy** — „Jak dokładnie używać komponentów / pomocników *-picker dla {framework}?” — 18, po jednej `{framework}-headless-skill` i jednej `{framework}-helpers-skill`
 
 ## Osiem frameworków
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Pracujesz z wieloma frameworkami lub nad samym monorepozytorium? Sklonuj zamiast tego [kanoniczne monorepozytorium](https://github.com/LilyDesignSystem/lily-design-system) — wszystkie 30 umiejętności leżą już w jego korzeniu, obok bibliotek bezgłowych, katalogów pomocników i aplikacji przykładowych, które opisują.
+Pracujesz z wieloma frameworkami lub nad samym monorepozytorium? Sklonuj zamiast tego [kanoniczne monorepozytorium](https://github.com/LilyDesignSystem/lily-design-system) — wszystkie 38 umiejętności leżą już w jego korzeniu, obok bibliotek bezgłowych, katalogów pomocników i aplikacji przykładowych, które opisują.

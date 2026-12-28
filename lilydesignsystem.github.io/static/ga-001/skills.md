@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Tugann 30 Claude Skills pointe iontrála curtha, inluchtaithe do Claude Code isteach i Lily Design System — coincheapa ginearálta, scileanna scáth in aghaidh an chreata, agus scileanna doimhne in aghaidh an fhophroisid don leabharlann gan cheann agus do na cúntóirí *-picker.
+Description: Tugann 38 Claude Skills pointe iontrála curtha, inluchtaithe do Claude Code isteach i Lily Design System — coincheapa ginearálta, scileanna scáth in aghaidh an chreata, agus scileanna doimhne in aghaidh an fhophroisid don leabharlann gan cheann agus do na cúntóirí *-picker.
 
 # Déanann scileanna ar ghníomhairí AI Lily níos éasca fós
 
@@ -13,8 +13,8 @@ Seolann Lily scileanna dírithe — ginearálta, in aghaidh an chreata, agus in 
 Freagraíonn gach leibhéal ceist dhifriúil. Lódáil an scil ghinearálta nuair nach bhfuil aithne agat ar Lily go fóill. Lódáil scil creata nuair atá aithne agat ar do chreat ach nach bhfuil a fhios agat cén fophroiséad atá de dhíth ort. Lódáil headless-skill nó helpers-skill go díreach nuair atá a fhios agat go beacht cad atá ar siúl agat.
 
 - **Ginearálta / cothabhálaí** — “Cad é Lily?” / “Conas atá an monorepo seo curtha le chéile?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Scáth creata** — “Cad atá ar fáil do {framework}, agus cén chuid atá de dhíth orm?” — 8, `{framework}-skill` amháin an ceann
-- **Gan cheann / cúntóirí** — “Conas a úsáidim go beacht comhpháirteanna / cúntóirí *-picker {framework}?” — 16, `{framework}-headless-skill` amháin agus `{framework}-helpers-skill` amháin an ceann
+- **Scáth creata** — “Cad atá ar fáil do {framework}, agus cén chuid atá de dhíth orm?” — 9, `{framework}-skill` amháin an ceann
+- **Gan cheann / cúntóirí** — “Conas a úsáidim go beacht comhpháirteanna / cúntóirí *-picker {framework}?” — 18, `{framework}-headless-skill` amháin agus `{framework}-helpers-skill` amháin an ceann
 
 ## An t-ocht gcreat
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-An bhfuil tú ag obair thar chreataí éagsúla, nó ar an monorepo féin? Cloin an [monorepo canónach](https://github.com/LilyDesignSystem/lily-design-system) ina ionad — tá gach ceann den 30 scil ina fhréamh cheana féin, taobh leis na leabharlanna gan cheann, na catalóga cúntóirí agus na haipeanna samplacha a dhéanann siad cur síos orthu.
+An bhfuil tú ag obair thar chreataí éagsúla, nó ar an monorepo féin? Cloin an [monorepo canónach](https://github.com/LilyDesignSystem/lily-design-system) ina ionad — tá gach ceann den 38 scil ina fhréamh cheana féin, taobh leis na leabharlanna gan cheann, na catalóga cúntóirí agus na haipeanna samplacha a dhéanann siad cur síos orthu.

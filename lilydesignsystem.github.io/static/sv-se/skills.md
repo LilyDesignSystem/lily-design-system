@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills ger Claude Code en kurerad, inläsningsbar ingång till Lily Design System – allmänna begrepp, paraplyfärdigheter per ramverk och djupdykningar per delprojekt för det huvudlösa biblioteket och *-picker-hjälparna.
+Description: 38 Claude Skills ger Claude Code en kurerad, inläsningsbar ingång till Lily Design System – allmänna begrepp, paraplyfärdigheter per ramverk och djupdykningar per delprojekt för det huvudlösa biblioteket och *-picker-hjälparna.
 
 # Färdigheter hos AI-agenter gör Lily ännu enklare
 
@@ -13,8 +13,8 @@ Lily levereras med fokuserade färdigheter – allmänna, per ramverk och per de
 Varje nivå svarar på en olika fråga. Läs in den allmänna färdigheten när du inte känner till Lily än. Läs in en ramverksfärdighet när du känner till ditt ramverk men inte vilket delprojekt du behöver. Läs in en headless-skill eller helpers-skill direkt när du redan vet exakt vad du arbetar med.
 
 - **Allmän / underhållare** – ”Vad är Lily?” / ”Hur är det här monorepot uppbyggt?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Ramverksparaply** – ”Vad finns för {framework}, och vilken del behöver jag?” – 8, en `{framework}-skill` vardera
-- **Huvudlös / hjälpare** – ”Hur använder jag exakt {framework}s komponenter / *-picker-hjälpare?” – 16, en `{framework}-headless-skill` och en `{framework}-helpers-skill` vardera
+- **Ramverksparaply** – ”Vad finns för {framework}, och vilken del behöver jag?” – 9, en `{framework}-skill` vardera
+- **Huvudlös / hjälpare** – ”Hur använder jag exakt {framework}s komponenter / *-picker-hjälpare?” – 18, en `{framework}-headless-skill` och en `{framework}-helpers-skill` vardera
 
 ## De åtta ramverken
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbetar du över flera ramverk, eller på själva monorepot? Klona i stället det [kanoniska monorepot](https://github.com/LilyDesignSystem/lily-design-system) – alla 30 färdigheter finns redan i dess rot, bredvid de huvudlösa biblioteken, hjälparkatalogerna och exempelapparna de beskriver.
+Arbetar du över flera ramverk, eller på själva monorepot? Klona i stället det [kanoniska monorepot](https://github.com/LilyDesignSystem/lily-design-system) – alla 38 färdigheter finns redan i dess rot, bredvid de huvudlösa biblioteken, hjälparkatalogerna och exempelapparna de beskriver.

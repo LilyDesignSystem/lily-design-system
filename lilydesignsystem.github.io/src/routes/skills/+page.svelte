@@ -2,7 +2,7 @@
   <title>Lily + Claude Code — Lily Design System</title>
   <meta
     name="description"
-    content="30 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers."
+    content="38 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers."
   />
 </svelte:head>
 
@@ -38,18 +38,18 @@
     </li>
     <li>
       <strong>Framework umbrella</strong> — "What's available for
-      {`{framework}`}, and which piece do I need?" — 8, one
+      {`{framework}`}, and which piece do I need?" — 9, one
       <code>{`{framework}`}-skill</code> each
     </li>
     <li>
       <strong>Headless / helpers</strong> — "How exactly do I use
-      {`{framework}`}'s components / *-picker helpers?" — 16, one
+      {`{framework}`}'s components / *-picker helpers?" — 18, one
       <code>{`{framework}`}-headless-skill</code> and one
       <code>{`{framework}`}-helpers-skill</code> each
     </li>
   </ul>
 
-  <h2>The eight frameworks</h2>
+  <h2>The nine frameworks</h2>
   <p>
     Every framework gets the same three-deep stack. The umbrella skill maps
     all of that framework's real subprojects — including the example app,
@@ -134,10 +134,10 @@
     Web Components is the one exception in both directions: its headless
     catalog is a deliberate 639-of-674 scope (native custom elements, no
     framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its
-    umbrella skill says so rather than implying one exists. A ninth catalog,
-    Alpine.js, is covered by a headless skill
-    (lily-design-system-alpine-headless-skill) for all 674 components, but it
-    has no helpers or example app yet, so it has no umbrella or helpers skill.
+    umbrella skill says so rather than implying one exists. A tenth catalog,
+    Alpine.js, is covered by one headless skill
+    (lily-design-system-alpine-headless-skill) for its components, its helpers and its example app, so it has no umbrella or
+    helpers skill.
   </p>
 
   <h2>Add one skill</h2>
@@ -153,8 +153,10 @@ cd lily-design-system/lily-design-system-svelte-skill`}</code></pre>
   <p>
     Working across several frameworks, or on the monorepo itself? Clone the
     <a href="https://github.com/LilyDesignSystem/lily-design-system">canonical monorepo</a>
-    instead — every one of the 30 skills already lives at its root, alongside
+    instead — every one of the 38 skills already lives at its root, alongside
     the headless libraries, the helpers catalogs, and the example apps they
-    describe.
+    describe. Beyond the web, there are skills for .NET MAUI, for SwiftUI (lily-design-system-swift-skill) and for
+    Jetpack Compose (lily-design-system-kotlin-skill), and five task playbooks: install, add a component, make a theme,
+    migrate from Bootstrap and compose a journey.
   </p>
 </section>

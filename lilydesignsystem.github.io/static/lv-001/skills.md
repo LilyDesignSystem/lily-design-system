@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills dod Claude Code kurētu, ielādējamu ieejas punktu Lily Design System — vispārīgi jēdzieni, jumta prasmes katram ietvaram un dziļas prasmes katram apakšprojektam bezgalvas bibliotēkai un *-picker palīgiem.
+Description: 38 Claude Skills dod Claude Code kurētu, ielādējamu ieejas punktu Lily Design System — vispārīgi jēdzieni, jumta prasmes katram ietvaram un dziļas prasmes katram apakšprojektam bezgalvas bibliotēkai un *-picker palīgiem.
 
 # Prasmes MI aģentos padara Lily vēl vieglāku
 
@@ -13,8 +13,8 @@ Lily piegādā fokusētas prasmes — vispārīgas, katram ietvaram un katram ap
 Katrs līmenis atbild uz citu jautājumu. Ielādējiet vispārīgo prasmi, kad vēl nepazīstat Lily. Ielādējiet ietvara prasmi, kad pazīstat savu ietvaru, bet nezināt, kurš apakšprojekts jums vajadzīgs. Ielādējiet headless-skill vai helpers-skill tieši, kad jau precīzi zināt, ar ko strādājat.
 
 - **Vispārīgā / uzturētāja** — „Kas ir Lily?” / „Kā ir uzbūvēts šis monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Ietvara jumts** — „Kas ir pieejams {framework} un kura daļa man vajadzīga?” — 8, katram viena `{framework}-skill`
-- **Bezgalvas / palīgi** — „Kā precīzi izmantot {framework} komponentes / *-picker palīgus?” — 16, katram viena `{framework}-headless-skill` un viena `{framework}-helpers-skill`
+- **Ietvara jumts** — „Kas ir pieejams {framework} un kura daļa man vajadzīga?” — 9, katram viena `{framework}-skill`
+- **Bezgalvas / palīgi** — „Kā precīzi izmantot {framework} komponentes / *-picker palīgus?” — 18, katram viena `{framework}-headless-skill` un viena `{framework}-helpers-skill`
 
 ## Astoņi ietvari
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Strādājat ar vairākiem ietvariem vai pašu monorepo? Tā vietā klonējiet [kanonisko monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visas 30 prasmes jau atrodas tā saknē, blakus bezgalvas bibliotēkām, palīgu katalogiem un paraugu lietotnēm, ko tās apraksta.
+Strādājat ar vairākiem ietvariem vai pašu monorepo? Tā vietā klonējiet [kanonisko monorepo](https://github.com/LilyDesignSystem/lily-design-system) — visas 38 prasmes jau atrodas tā saknē, blakus bezgalvas bibliotēkām, palīgu katalogiem un paraugu lietotnēm, ko tās apraksta.

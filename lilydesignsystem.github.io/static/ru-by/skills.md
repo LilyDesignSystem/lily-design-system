@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 навыков Claude дают Claude Code тщательно подобранную загружаемую точку входа в Lily Design System — общие понятия, обзорные навыки по фреймворкам и подробные разборы по подпроектам для headless-библиотеки и помощников *-picker.
+Description: 38 навыков Claude дают Claude Code тщательно подобранную загружаемую точку входа в Lily Design System — общие понятия, обзорные навыки по фреймворкам и подробные разборы по подпроектам для headless-библиотеки и помощников *-picker.
 
 # Навыки для ИИ-агентов делают Lily ещё проще
 
@@ -13,8 +13,8 @@ Lily поставляется с целевыми навыками — общи�
 Каждый уровень отвечает на свой вопрос. Загрузите общий навык, если вы ещё не знаете Lily. Загрузите навык фреймворка, если вы знаете свой фреймворк, но не знаете, какой подпроект вам нужен. Загрузите навык headless или навык помощников напрямую, если вы точно знаете, над чем работаете.
 
 - **Общий / сопровождение** — «Что такое Lily?» / «Как устроен этот монорепозиторий?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Обзорный навык фреймворка** — «Что доступно для {framework} и какая часть мне нужна?» — 8, по одному `{framework}-skill` на фреймворк
-- **Headless / помощники** — «Как именно использовать компоненты / помощники *-picker для {framework}?» — 16, по одному `{framework}-headless-skill` и одному `{framework}-helpers-skill` на фреймворк
+- **Обзорный навык фреймворка** — «Что доступно для {framework} и какая часть мне нужна?» — 9, по одному `{framework}-skill` на фреймворк
+- **Headless / помощники** — «Как именно использовать компоненты / помощники *-picker для {framework}?» — 18, по одному `{framework}-headless-skill` и одному `{framework}-helpers-skill` на фреймворк
 
 ## Восемь фреймворков
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Работаете с несколькими фреймворками или над самим монорепозиторием? Клонируйте вместо этого [канонический монорепозиторий](https://github.com/LilyDesignSystem/lily-design-system) — все 30 навыков уже лежат в его корне вместе с headless-библиотеками, каталогами помощников и примерами приложений, которые они описывают.
+Работаете с несколькими фреймворками или над самим монорепозиторием? Клонируйте вместо этого [канонический монорепозиторий](https://github.com/LilyDesignSystem/lily-design-system) — все 38 навыков уже лежат в его корне вместе с headless-библиотеками, каталогами помощников и примерами приложений, которые они описывают.

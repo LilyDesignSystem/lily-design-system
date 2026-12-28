@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills Claude Code ला Lily Design System मध्ये निवडक, लोड करता येण्याजोगा प्रवेश बिंदू देतात — सामान्य संकल्पना, प्रति-फ्रेमवर्क छत्री कौशल्ये आणि हेडलेस लायब्ररी व *-picker सहाय्यकांसाठी प्रति-उप-प्रकल्प सखोल कौशल्ये.
+Description: 38 Claude Skills Claude Code ला Lily Design System मध्ये निवडक, लोड करता येण्याजोगा प्रवेश बिंदू देतात — सामान्य संकल्पना, प्रति-फ्रेमवर्क छत्री कौशल्ये आणि हेडलेस लायब्ररी व *-picker सहाय्यकांसाठी प्रति-उप-प्रकल्प सखोल कौशल्ये.
 
 # AI एजंटवरील कौशल्ये Lily ला आणखी सोपे करतात
 
@@ -13,8 +13,8 @@ Lily केंद्रित कौशल्ये पुरवते — स�
 प्रत्येक स्तर वेगळ्या प्रश्नाचे उत्तर देतो. तुम्ही Lily अजून ओळखत नसाल तेव्हा सामान्य कौशल्य लोड करा. तुम्ही तुमचा फ्रेमवर्क ओळखता पण तुम्हाला कोणता उप-प्रकल्प हवा ते माहीत नसेल तेव्हा फ्रेमवर्क कौशल्य लोड करा. तुम्ही कशावर काम करत आहात ते नेमके माहीत असेल तेव्हा headless-skill किंवा helpers-skill थेट लोड करा.
 
 - **सामान्य / देखभालकर्ता** — “Lily म्हणजे काय?” / “हा मोनोरेपो कसा रचला आहे?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **फ्रेमवर्क छत्री** — “{framework} साठी काय उपलब्ध आहे, आणि मला कोणता भाग हवा?” — 8, प्रत्येकासाठी एक `{framework}-skill`
-- **हेडलेस / सहाय्यक** — “मी {framework} चे घटक / *-picker सहाय्यक नेमके कसे वापरू?” — 16, प्रत्येकासाठी एक `{framework}-headless-skill` आणि एक `{framework}-helpers-skill`
+- **फ्रेमवर्क छत्री** — “{framework} साठी काय उपलब्ध आहे, आणि मला कोणता भाग हवा?” — 9, प्रत्येकासाठी एक `{framework}-skill`
+- **हेडलेस / सहाय्यक** — “मी {framework} चे घटक / *-picker सहाय्यक नेमके कसे वापरू?” — 18, प्रत्येकासाठी एक `{framework}-headless-skill` आणि एक `{framework}-helpers-skill`
 
 ## आठ फ्रेमवर्क
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-अनेक फ्रेमवर्कमध्ये, किंवा मोनोरेपोवरच काम करत आहात? त्याऐवजी [प्रमाणित मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करा — सर्व 30 कौशल्ये आधीच त्याच्या मुळावर आहेत, ज्यांचे वर्णन ती करतात त्या हेडलेस लायब्ररी, सहाय्यक कॅटलॉग आणि उदाहरण अॅप्सच्या शेजारी.
+अनेक फ्रेमवर्कमध्ये, किंवा मोनोरेपोवरच काम करत आहात? त्याऐवजी [प्रमाणित मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करा — सर्व 38 कौशल्ये आधीच त्याच्या मुळावर आहेत, ज्यांचे वर्णन ती करतात त्या हेडलेस लायब्ररी, सहाय्यक कॅटलॉग आणि उदाहरण अॅप्सच्या शेजारी.

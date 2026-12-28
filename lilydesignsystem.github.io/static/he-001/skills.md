@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 מיומנויות Claude נותנות ל-Claude Code נקודת כניסה אצורה וניתנת לטעינה אל Lily Design System — מושגים כלליים, מטריות לכל מסגרת, וצלילות עומק לכל תת-פרויקט עבור הספרייה ללא הראש ועוזרי ה-*-picker.
+Description: 38 מיומנויות Claude נותנות ל-Claude Code נקודת כניסה אצורה וניתנת לטעינה אל Lily Design System — מושגים כלליים, מטריות לכל מסגרת, וצלילות עומק לכל תת-פרויקט עבור הספרייה ללא הראש ועוזרי ה-*-picker.
 
 # מיומנויות לסוכני בינה מלאכותית הופכות את Lily לקלה עוד יותר
 
@@ -13,8 +13,8 @@ Lily שולחת מיומנויות ממוקדות — כלליות, לכל מס�
 כל שכבה עונה על שאלה אחרת. טענו את המיומנות הכללית כשאתם עדיין לא מכירים את Lily. טענו מיומנות מסגרת כשאתם מכירים את המסגרת שלכם אך לא יודעים איזה תת-פרויקט אתם צריכים. טענו headless-skill או helpers-skill ישירות כשאתם כבר יודעים בדיוק על מה אתם עובדים.
 
 - **כללית / מתחזק** — ״מהי Lily?״ / ״איך המונוריפו הזה בנוי?״ — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **מטרייה למסגרת** — ״מה זמין עבור {framework}, ואיזה חלק אני צריך?״ — 8, `{framework}-skill` אחת לכל מסגרת
-- **ללא ראש / עוזרים** — ״איך בדיוק משתמשים ברכיבים / בעוזרי ה-*-picker של {framework}?״ — 16, `{framework}-headless-skill` אחת ו-`{framework}-helpers-skill` אחת לכל מסגרת
+- **מטרייה למסגרת** — ״מה זמין עבור {framework}, ואיזה חלק אני צריך?״ — 9, `{framework}-skill` אחת לכל מסגרת
+- **ללא ראש / עוזרים** — ״איך בדיוק משתמשים ברכיבים / בעוזרי ה-*-picker של {framework}?״ — 18, `{framework}-headless-skill` אחת ו-`{framework}-helpers-skill` אחת לכל מסגרת
 
 ## שמונה המסגרות
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-עובדים על כמה מסגרות, או על המונוריפו עצמו? שכפלו במקום זאת את [המונוריפו הקנוני](https://github.com/LilyDesignSystem/lily-design-system) — כל 30 המיומנויות כבר יושבות בשורשו, לצד הספריות ללא הראש, קטלוגי העוזרים ואפליקציות הדוגמה שהן מתארות.
+עובדים על כמה מסגרות, או על המונוריפו עצמו? שכפלו במקום זאת את [המונוריפו הקנוני](https://github.com/LilyDesignSystem/lily-design-system) — כל 38 המיומנויות כבר יושבות בשורשו, לצד הספריות ללא הראש, קטלוגי העוזרים ואפליקציות הדוגמה שהן מתארות.

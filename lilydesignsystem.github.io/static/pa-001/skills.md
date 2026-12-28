@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills, Claude Code ਨੂੰ Lily Design System ਵਿੱਚ ਇੱਕ ਚੁਣਿਆ, ਲੋਡ ਕਰਨ ਯੋਗ ਪ੍ਰਵੇਸ਼ ਬਿੰਦੂ ਦਿੰਦੇ ਹਨ — ਆਮ ਸੰਕਲਪ, ਪ੍ਰਤੀ-ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ ਹੁਨਰ, ਅਤੇ ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀ ਤੇ *-picker ਸਹਾਇਕਾਂ ਲਈ ਪ੍ਰਤੀ-ਉਪ-ਪ੍ਰੋਜੈਕਟ ਡੂੰਘੇ ਹੁਨਰ।
+Description: 38 Claude Skills, Claude Code ਨੂੰ Lily Design System ਵਿੱਚ ਇੱਕ ਚੁਣਿਆ, ਲੋਡ ਕਰਨ ਯੋਗ ਪ੍ਰਵੇਸ਼ ਬਿੰਦੂ ਦਿੰਦੇ ਹਨ — ਆਮ ਸੰਕਲਪ, ਪ੍ਰਤੀ-ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ ਹੁਨਰ, ਅਤੇ ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀ ਤੇ *-picker ਸਹਾਇਕਾਂ ਲਈ ਪ੍ਰਤੀ-ਉਪ-ਪ੍ਰੋਜੈਕਟ ਡੂੰਘੇ ਹੁਨਰ।
 
 # AI ਏਜੰਟਾਂ ਉੱਤੇ ਹੁਨਰ Lily ਨੂੰ ਹੋਰ ਵੀ ਆਸਾਨ ਬਣਾਉਂਦੇ ਹਨ
 
@@ -13,8 +13,8 @@ Lily ਕੇਂਦ੍ਰਿਤ ਹੁਨਰ ਦਿੰਦਾ ਹੈ — ਆਮ, �
 ਹਰ ਦਰਜਾ ਵੱਖਰੇ ਸਵਾਲ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ। ਜਦੋਂ ਤੁਸੀਂ Lily ਨੂੰ ਅਜੇ ਨਹੀਂ ਜਾਣਦੇ ਤਾਂ ਆਮ ਹੁਨਰ ਲੋਡ ਕਰੋ। ਜਦੋਂ ਤੁਸੀਂ ਆਪਣਾ ਫ੍ਰੇਮਵਰਕ ਜਾਣਦੇ ਹੋ ਪਰ ਇਹ ਨਹੀਂ ਕਿ ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਉਪ-ਪ੍ਰੋਜੈਕਟ ਚਾਹੀਦਾ ਹੈ ਤਾਂ ਫ੍ਰੇਮਵਰਕ ਹੁਨਰ ਲੋਡ ਕਰੋ। ਜਦੋਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਠੀਕ ਜਾਣਦੇ ਹੋ ਕਿ ਤੁਸੀਂ ਕਿਸ ਉੱਤੇ ਕੰਮ ਕਰ ਰਹੇ ਹੋ ਤਾਂ headless-skill ਜਾਂ helpers-skill ਸਿੱਧਾ ਲੋਡ ਕਰੋ।
 
 - **ਆਮ / ਸੰਭਾਲਕਰਤਾ** — “Lily ਕੀ ਹੈ?” / “ਇਹ ਮੋਨੋਰੈਪੋ ਕਿਵੇਂ ਬਣਿਆ ਹੈ?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ** — “{framework} ਲਈ ਕੀ ਉਪਲਬਧ ਹੈ, ਅਤੇ ਮੈਨੂੰ ਕਿਹੜਾ ਹਿੱਸਾ ਚਾਹੀਦਾ ਹੈ?” — 8, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-skill`
-- **ਹੈੱਡਲੈੱਸ / ਸਹਾਇਕ** — “ਮੈਂ {framework} ਦੇ ਕੰਪੋਨੈਂਟ / *-picker ਸਹਾਇਕ ਠੀਕ ਕਿਵੇਂ ਵਰਤਾਂ?” — 16, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-headless-skill` ਅਤੇ ਇੱਕ `{framework}-helpers-skill`
+- **ਫ੍ਰੇਮਵਰਕ ਛਤਰੀ** — “{framework} ਲਈ ਕੀ ਉਪਲਬਧ ਹੈ, ਅਤੇ ਮੈਨੂੰ ਕਿਹੜਾ ਹਿੱਸਾ ਚਾਹੀਦਾ ਹੈ?” — 9, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-skill`
+- **ਹੈੱਡਲੈੱਸ / ਸਹਾਇਕ** — “ਮੈਂ {framework} ਦੇ ਕੰਪੋਨੈਂਟ / *-picker ਸਹਾਇਕ ਠੀਕ ਕਿਵੇਂ ਵਰਤਾਂ?” — 18, ਹਰੇਕ ਲਈ ਇੱਕ `{framework}-headless-skill` ਅਤੇ ਇੱਕ `{framework}-helpers-skill`
 
 ## ਅੱਠ ਫ੍ਰੇਮਵਰਕ
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ਕਈ ਫ੍ਰੇਮਵਰਕਾਂ ਵਿੱਚ, ਜਾਂ ਮੋਨੋਰੈਪੋ ਉੱਤੇ ਹੀ ਕੰਮ ਕਰ ਰਹੇ ਹੋ? ਇਸ ਦੀ ਬਜਾਏ [ਮਿਆਰੀ ਮੋਨੋਰੈਪੋ](https://github.com/LilyDesignSystem/lily-design-system) ਕਲੋਨ ਕਰੋ — ਸਾਰੇ 30 ਹੁਨਰ ਪਹਿਲਾਂ ਹੀ ਇਸ ਦੀ ਰੂਟ ਵਿੱਚ ਹਨ, ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀਆਂ, ਸਹਾਇਕ ਕੈਟਾਲਾਗਾਂ ਅਤੇ ਉਦਾਹਰਨ ਐਪਾਂ ਦੇ ਨਾਲ ਜਿਨ੍ਹਾਂ ਦਾ ਇਹ ਵਰਣਨ ਕਰਦੇ ਹਨ।
+ਕਈ ਫ੍ਰੇਮਵਰਕਾਂ ਵਿੱਚ, ਜਾਂ ਮੋਨੋਰੈਪੋ ਉੱਤੇ ਹੀ ਕੰਮ ਕਰ ਰਹੇ ਹੋ? ਇਸ ਦੀ ਬਜਾਏ [ਮਿਆਰੀ ਮੋਨੋਰੈਪੋ](https://github.com/LilyDesignSystem/lily-design-system) ਕਲੋਨ ਕਰੋ — ਸਾਰੇ 38 ਹੁਨਰ ਪਹਿਲਾਂ ਹੀ ਇਸ ਦੀ ਰੂਟ ਵਿੱਚ ਹਨ, ਹੈੱਡਲੈੱਸ ਲਾਇਬ੍ਰੇਰੀਆਂ, ਸਹਾਇਕ ਕੈਟਾਲਾਗਾਂ ਅਤੇ ਉਦਾਹਰਨ ਐਪਾਂ ਦੇ ਨਾਲ ਜਿਨ੍ਹਾਂ ਦਾ ਇਹ ਵਰਣਨ ਕਰਦੇ ਹਨ।

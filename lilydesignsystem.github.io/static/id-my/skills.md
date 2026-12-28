@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Skill Claude memberi Claude Code pintu masuk terkurasi yang dapat dimuat ke Lily Design System — konsep umum, payung per framework, dan pendalaman per subproyek untuk pustaka headless dan asisten *-picker.
+Description: 38 Skill Claude memberi Claude Code pintu masuk terkurasi yang dapat dimuat ke Lily Design System — konsep umum, payung per framework, dan pendalaman per subproyek untuk pustaka headless dan asisten *-picker.
 
 # Skill pada agen AI membuat Lily semakin mudah
 
@@ -13,8 +13,8 @@ Lily menyertakan skill yang terfokus — umum, per framework, dan per subproyek 
 Setiap tingkat menjawab pertanyaan yang berbeda. Muat skill umum saat Anda belum mengenal Lily. Muat skill framework saat Anda mengenal framework Anda tetapi belum tahu subproyek mana yang Anda butuhkan. Muat skill headless atau skill asisten langsung saat Anda sudah tahu persis apa yang sedang dikerjakan.
 
 - **Umum / pemelihara** — “Apa itu Lily?” / “Bagaimana monorepo ini disusun?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Payung framework** — “Apa yang tersedia untuk {framework}, dan bagian mana yang saya butuhkan?” — 8, masing-masing satu `{framework}-skill`
-- **Headless / asisten** — “Bagaimana tepatnya saya memakai komponen / asisten *-picker {framework}?” — 16, masing-masing satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill`
+- **Payung framework** — “Apa yang tersedia untuk {framework}, dan bagian mana yang saya butuhkan?” — 9, masing-masing satu `{framework}-skill`
+- **Headless / asisten** — “Bagaimana tepatnya saya memakai komponen / asisten *-picker {framework}?” — 18, masing-masing satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill`
 
 ## Kedelapan framework
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Bekerja dengan beberapa framework, atau pada monorepo itu sendiri? Klon [monorepo kanonis](https://github.com/LilyDesignSystem/lily-design-system) saja — ke-30 skill sudah ada di akarnya, bersama pustaka headless, katalog asisten, dan aplikasi contoh yang mereka jelaskan.
+Bekerja dengan beberapa framework, atau pada monorepo itu sendiri? Klon [monorepo kanonis](https://github.com/LilyDesignSystem/lily-design-system) saja — ke-38 skill sudah ada di akarnya, bersama pustaka headless, katalog asisten, dan aplikasi contoh yang mereka jelaskan.

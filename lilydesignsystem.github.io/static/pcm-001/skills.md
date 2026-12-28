@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills give Claude Code curated, loadable entry point enter Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for di headless library and di *-picker helpers.
+Description: 38 Claude Skills give Claude Code curated, loadable entry point enter Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for di headless library and di *-picker helpers.
 
 # Skills for AI agents make Lily even easier
 
@@ -13,8 +13,8 @@ Lily dey ship focused skills — general, per-framework, and per-subproject — 
 Each tier answer different question. Load di general skill when you no know Lily yet. Load framework skill when you know your framework but you no know which subproject you need. Load headless-skill or helpers-skill directly when you already know exactly wetin you dey work on.
 
 - **General / maintainer** — “Wetin be Lily?” / “How dem put dis monorepo together?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework umbrella** — “Wetin dey available for {framework}, and which piece I need?” — 8, one `{framework}-skill` each
-- **Headless / helpers** — “How exactly I go use {framework} components / *-picker helpers?” — 16, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
+- **Framework umbrella** — “Wetin dey available for {framework}, and which piece I need?” — 9, one `{framework}-skill` each
+- **Headless / helpers** — “How exactly I go use {framework} components / *-picker helpers?” — 18, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
 
 ## Di eight frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-You dey work across several frameworks, or for di monorepo itself? Clone di [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — all 30 skills already dey for im root, beside di headless libraries, di helpers catalogs, and di example apps wey dem describe.
+You dey work across several frameworks, or for di monorepo itself? Clone di [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — all 38 skills already dey for im root, beside di headless libraries, di helpers catalogs, and di example apps wey dem describe.

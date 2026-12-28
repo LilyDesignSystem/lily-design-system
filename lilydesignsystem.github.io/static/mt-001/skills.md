@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills jagħtu lil Claude Code punt ta’ dħul ikkurat u li jista’ jitgħabba għal Lily Design System — kunċetti ġenerali, ħiliet ta’ umbrella għal kull framework u ħiliet fil-fond għal kull sottoproġett għal-librerija headless u l-għajnuniet *-picker.
+Description: 38 Claude Skills jagħtu lil Claude Code punt ta’ dħul ikkurat u li jista’ jitgħabba għal Lily Design System — kunċetti ġenerali, ħiliet ta’ umbrella għal kull framework u ħiliet fil-fond għal kull sottoproġett għal-librerija headless u l-għajnuniet *-picker.
 
 # Il-ħiliet fuq l-aġenti AI jagħmlu lil Lily saħansitra aktar faċli
 
@@ -13,8 +13,8 @@ Lily tibgħat ħiliet iffukati — ġenerali, għal kull framework u għal kull 
 Kull livell iwieġeb mistoqsija differenti. Itgħabbi l-ħila ġenerali meta ma tafx lil Lily għadek. Itgħabbi ħila ta’ framework meta tkun taf il-framework tiegħek imma mhux liema sottoproġett għandek bżonn. Itgħabbi headless-skill jew helpers-skill direttament meta diġà taf eżattament fuq xiex qed taħdem.
 
 - **Ġenerali / manutentur** — “X’inhi Lily?” / “Kif inhu mibni dan il-monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Umbrella tal-framework** — “X’hemm disponibbli għal {framework}, u liema parti għandi bżonn?” — 8, `{framework}-skill` wieħed kull wieħed
-- **Headless / għajnuniet** — “Kif eżattament nuża l-komponenti / l-għajnuniet *-picker ta’ {framework}?” — 16, `{framework}-headless-skill` wieħed u `{framework}-helpers-skill` wieħed kull wieħed
+- **Umbrella tal-framework** — “X’hemm disponibbli għal {framework}, u liema parti għandi bżonn?” — 9, `{framework}-skill` wieħed kull wieħed
+- **Headless / għajnuniet** — “Kif eżattament nuża l-komponenti / l-għajnuniet *-picker ta’ {framework}?” — 18, `{framework}-headless-skill` wieħed u `{framework}-helpers-skill` wieħed kull wieħed
 
 ## It-tmien frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Qed taħdem fuq diversi frameworks, jew fuq il-monorepo innifsu? Ikklona minflok il-[monorepo kanoniku](https://github.com/LilyDesignSystem/lily-design-system) — it-30 ħila kollha diġà jinsabu fl-għerq tiegħu, ħdejn il-libreriji headless, il-katalgi tal-għajnuniet u l-applikazzjonijiet ta’ eżempju li jiddeskrivu.
+Qed taħdem fuq diversi frameworks, jew fuq il-monorepo innifsu? Ikklona minflok il-[monorepo kanoniku](https://github.com/LilyDesignSystem/lily-design-system) — it-38 ħila kollha diġà jinsabu fl-għerq tiegħu, ħdejn il-libreriji headless, il-katalgi tal-għajnuniet u l-applikazzjonijiet ta’ eżempju li jiddeskrivu.

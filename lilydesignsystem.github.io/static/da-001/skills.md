@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills giver Claude Code en kurateret, indlæsbar indgang til Lily Design System – generelle begreber, paraplyer pr. framework og dybdegående gennemgange pr. delprojekt for det hovedløse bibliotek og *-picker-hjælperne.
+Description: 38 Claude Skills giver Claude Code en kurateret, indlæsbar indgang til Lily Design System – generelle begreber, paraplyer pr. framework og dybdegående gennemgange pr. delprojekt for det hovedløse bibliotek og *-picker-hjælperne.
 
 # Skills til AI-agenter gør Lily endnu nemmere
 
@@ -13,8 +13,8 @@ Lily leveres med fokuserede skills – generelle, pr. framework og pr. delprojek
 Hvert niveau besvarer et forskelligt spørgsmål. Indlæs den generelle skill, når du ikke kender Lily endnu. Indlæs en framework-skill, når du kender dit framework, men ikke ved, hvilket delprojekt du har brug for. Indlæs en headless-skill eller helpers-skill direkte, når du allerede ved præcis, hvad du arbejder på.
 
 - **Generel / vedligeholder** – „Hvad er Lily?” / „Hvordan er dette monorepo bygget op?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework-paraply** – „Hvad findes der til {framework}, og hvilken del har jeg brug for?” – 8, hver sin `{framework}-skill`
-- **Hovedløs / hjælpere** – „Hvordan bruger jeg præcist {framework}s komponenter / *-picker-hjælpere?” – 16, hver sin `{framework}-headless-skill` og `{framework}-helpers-skill`
+- **Framework-paraply** – „Hvad findes der til {framework}, og hvilken del har jeg brug for?” – 9, hver sin `{framework}-skill`
+- **Hovedløs / hjælpere** – „Hvordan bruger jeg præcist {framework}s komponenter / *-picker-hjælpere?” – 18, hver sin `{framework}-headless-skill` og `{framework}-helpers-skill`
 
 ## De otte frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbejder du på tværs af flere frameworks, eller på selve monorepoet? Klon i stedet det [kanoniske monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 30 skills ligger allerede i dets rod, ved siden af de hovedløse biblioteker, hjælperkatalogerne og de eksempelapps, de beskriver.
+Arbejder du på tværs af flere frameworks, eller på selve monorepoet? Klon i stedet det [kanoniske monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 38 skills ligger allerede i dets rod, ved siden af de hovedløse biblioteker, hjælperkatalogerne og de eksempelapps, de beskriver.

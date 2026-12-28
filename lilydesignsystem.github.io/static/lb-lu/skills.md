@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills ginn Claude Code e kuratéierten, luedbaren Entrée an de Lily Design System — allgemeng Konzepter, Schierm-Skills pro Framework an Déifgang-Skills pro Ënnerprojet fir d’Headless-Bibliothéik an d’*-picker-Helfer.
+Description: 38 Claude Skills ginn Claude Code e kuratéierten, luedbaren Entrée an de Lily Design System — allgemeng Konzepter, Schierm-Skills pro Framework an Déifgang-Skills pro Ënnerprojet fir d’Headless-Bibliothéik an d’*-picker-Helfer.
 
 # Skills op KI-Agenten maachen Lily nach méi einfach
 
@@ -13,8 +13,8 @@ Lily liwwert fokusséiert Skills — allgemeng, pro Framework a pro Ënnerprojet
 All Niveau beäntwert eng aner Fro. Lued déi allgemeng Skill, wann Dir Lily nach net kennt. Lued eng Framework-Skill, wann Dir Äre Framework kennt, awer net wësst, wéi en Ënnerprojet Dir braucht. Lued eng headless-skill oder helpers-skill direkt, wann Dir scho genee wësst, un wat Dir schafft.
 
 - **Allgemeng / Maintainer** — „Wat ass Lily?” / „Wéi ass dës Monorepo opgebaut?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework-Schierm** — „Wat ass fir {framework} verfügbar, a wéi en Deel brauch ech?” — 8, jeweils eng `{framework}-skill`
-- **Headless / Helfer** — „Wéi benotzen ech genee d’Komponenten / *-picker-Helfer vu {framework}?” — 16, jeweils eng `{framework}-headless-skill` an eng `{framework}-helpers-skill`
+- **Framework-Schierm** — „Wat ass fir {framework} verfügbar, a wéi en Deel brauch ech?” — 9, jeweils eng `{framework}-skill`
+- **Headless / Helfer** — „Wéi benotzen ech genee d’Komponenten / *-picker-Helfer vu {framework}?” — 18, jeweils eng `{framework}-headless-skill` an eng `{framework}-helpers-skill`
 
 ## Déi aacht Frameworken
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Schafft Dir iwwer méi Frameworken ewech, oder un der Monorepo selwer? Klonéiert amplaz déi [kanonesch Monorepo](https://github.com/LilyDesignSystem/lily-design-system) — all 30 Skills sinn do schonn op hirer Wuerzel, niewent den Headless-Bibliothéiken, den Helferkatalogen an de Beispillapplikatiounen, déi se beschreiwen.
+Schafft Dir iwwer méi Frameworken ewech, oder un der Monorepo selwer? Klonéiert amplaz déi [kanonesch Monorepo](https://github.com/LilyDesignSystem/lily-design-system) — all 38 Skills sinn do schonn op hirer Wuerzel, niewent den Headless-Bibliothéiken, den Helferkatalogen an de Beispillapplikatiounen, déi se beschreiwen.

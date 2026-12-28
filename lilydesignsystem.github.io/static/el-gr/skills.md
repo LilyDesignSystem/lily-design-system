@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills δίνουν στο Claude Code ένα επιμελημένο, φορτώσιμο σημείο εισόδου στο Lily Design System — γενικές έννοιες, δεξιότητες-ομπρέλες ανά πλαίσιο και αναλυτικές δεξιότητες ανά υποέργο για την κεφαλοχωρίς βιβλιοθήκη και τους βοηθούς *-picker.
+Description: 38 Claude Skills δίνουν στο Claude Code ένα επιμελημένο, φορτώσιμο σημείο εισόδου στο Lily Design System — γενικές έννοιες, δεξιότητες-ομπρέλες ανά πλαίσιο και αναλυτικές δεξιότητες ανά υποέργο για την κεφαλοχωρίς βιβλιοθήκη και τους βοηθούς *-picker.
 
 # Οι δεξιότητες στους πράκτορες AI κάνουν το Lily ακόμη πιο εύκολο
 
@@ -13,8 +13,8 @@ Description: 30 Claude Skills δίνουν στο Claude Code ένα επιμε�
 Κάθε επίπεδο απαντά σε διαφορετική ερώτηση. Φόρτωσε τη γενική δεξιότητα όταν δεν γνωρίζεις ακόμη το Lily. Φόρτωσε μια δεξιότητα πλαισίου όταν γνωρίζεις το πλαίσιό σου αλλά όχι ποιο υποέργο χρειάζεσαι. Φόρτωσε απευθείας μια headless-skill ή helpers-skill όταν ήδη ξέρεις ακριβώς με τι δουλεύεις.
 
 - **Γενική / συντηρητής** — «Τι είναι το Lily;» / «Πώς είναι δομημένο αυτό το monorepo;» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Ομπρέλα πλαισίου** — «Τι διατίθεται για το {framework} και ποιο κομμάτι χρειάζομαι;» — 8, μία `{framework}-skill` για το καθένα
-- **Κεφαλοχωρίς / βοηθοί** — «Πώς ακριβώς χρησιμοποιώ τα στοιχεία / τους βοηθούς *-picker του {framework};» — 16, μία `{framework}-headless-skill` και μία `{framework}-helpers-skill` για το καθένα
+- **Ομπρέλα πλαισίου** — «Τι διατίθεται για το {framework} και ποιο κομμάτι χρειάζομαι;» — 9, μία `{framework}-skill` για το καθένα
+- **Κεφαλοχωρίς / βοηθοί** — «Πώς ακριβώς χρησιμοποιώ τα στοιχεία / τους βοηθούς *-picker του {framework};» — 18, μία `{framework}-headless-skill` και μία `{framework}-helpers-skill` για το καθένα
 
 ## Τα οκτώ πλαίσια
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Δουλεύεις σε πολλά πλαίσια ή στο ίδιο το monorepo; Κλωνοποίησε αντί γι' αυτό το [κανονικό monorepo](https://github.com/LilyDesignSystem/lily-design-system) — και οι 30 δεξιότητες βρίσκονται ήδη στη ρίζα του, δίπλα στις κεφαλοχωρίς βιβλιοθήκες, τους καταλόγους βοηθών και τις εφαρμογές-παραδείγματα που περιγράφουν.
+Δουλεύεις σε πολλά πλαίσια ή στο ίδιο το monorepo; Κλωνοποίησε αντί γι' αυτό το [κανονικό monorepo](https://github.com/LilyDesignSystem/lily-design-system) — και οι 38 δεξιότητες βρίσκονται ήδη στη ρίζα του, δίπλα στις κεφαλοχωρίς βιβλιοθήκες, τους καταλόγους βοηθών και τις εφαρμογές-παραδείγματα που περιγράφουν.

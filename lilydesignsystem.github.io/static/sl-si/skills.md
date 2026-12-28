@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills daje Claude Code urejeno, nalagljivo vstopno točko v Lily Design System — splošne pojme, krovne spretnosti po ogrodju in poglobljene spretnosti po podprojektu za brezglavo knjižnico in pomočnike *-picker.
+Description: 38 Claude Skills daje Claude Code urejeno, nalagljivo vstopno točko v Lily Design System — splošne pojme, krovne spretnosti po ogrodju in poglobljene spretnosti po podprojektu za brezglavo knjižnico in pomočnike *-picker.
 
 # Spretnosti pri agentih UI naredijo Lily še lažji
 
@@ -13,8 +13,8 @@ Lily dobavlja ciljno usmerjene spretnosti — splošne, po ogrodju in po podproj
 Vsaka raven odgovarja na drugo vprašanje. Naložite splošno spretnost, ko Lily še ne poznate. Naložite spretnost ogrodja, ko poznate svoje ogrodje, ne veste pa, kateri podprojekt potrebujete. Naložite neposredno headless-skill ali helpers-skill, ko že natanko veste, na čem delate.
 
 - **Splošno / vzdrževalec** — „Kaj je Lily?” / „Kako je sestavljen ta monorepozitorij?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Krov ogrodja** — „Kaj je na voljo za {framework} in kateri del potrebujem?” — 8, po ena `{framework}-skill`
-- **Brezglavo / pomočniki** — „Kako natanko uporabljam komponente / pomočnike *-picker za {framework}?” — 16, po ena `{framework}-headless-skill` in ena `{framework}-helpers-skill`
+- **Krov ogrodja** — „Kaj je na voljo za {framework} in kateri del potrebujem?” — 9, po ena `{framework}-skill`
+- **Brezglavo / pomočniki** — „Kako natanko uporabljam komponente / pomočnike *-picker za {framework}?” — 18, po ena `{framework}-headless-skill` in ena `{framework}-helpers-skill`
 
 ## Osem ogrodij
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Delate čez več ogrodij ali na samem monorepozitoriju? Namesto tega klonirajte [kanonični monorepozitorij](https://github.com/LilyDesignSystem/lily-design-system) — vseh 30 spretnosti je že v njegovem korenu, ob brezglavih knjižnicah, katalogih pomočnikov in vzorčnih aplikacijah, ki jih opisujejo.
+Delate čez več ogrodij ali na samem monorepozitoriju? Namesto tega klonirajte [kanonični monorepozitorij](https://github.com/LilyDesignSystem/lily-design-system) — vseh 38 spretnosti je že v njegovem korenu, ob brezglavih knjižnicah, katalogih pomočnikov in vzorčnih aplikacijah, ki jih opisujejo.

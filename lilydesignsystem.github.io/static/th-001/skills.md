@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Claude Skills 30 รายการให้ Claude Code มีจุดเข้าที่คัดสรรและโหลดได้สู่ Lily Design System — แนวคิดทั่วไป skill ร่มของแต่ละเฟรมเวิร์ก และ skill เจาะลึกของแต่ละโครงการย่อยสำหรับไลบรารี headless และตัวช่วย *-picker
+Description: Claude Skills 38 รายการให้ Claude Code มีจุดเข้าที่คัดสรรและโหลดได้สู่ Lily Design System — แนวคิดทั่วไป skill ร่มของแต่ละเฟรมเวิร์ก และ skill เจาะลึกของแต่ละโครงการย่อยสำหรับไลบรารี headless และตัวช่วย *-picker
 
 # Skill บนเอเจนต์ AI ทำให้ Lily ใช้ง่ายขึ้นอีก
 
@@ -13,8 +13,8 @@ Lily มี skill ที่เจาะจง — ทั่วไป ต่อ�
 แต่ละระดับตอบคำถามที่ต่างกัน โหลด skill ทั่วไปเมื่อคุณยังไม่รู้จัก Lily โหลด skill ของเฟรมเวิร์กเมื่อคุณรู้จักเฟรมเวิร์กของคุณแต่ไม่รู้ว่าต้องใช้โครงการย่อยใด โหลด headless-skill หรือ helpers-skill โดยตรงเมื่อคุณรู้แน่ชัดอยู่แล้วว่ากำลังทำงานกับอะไร
 
 - **ทั่วไป / ผู้ดูแล** — “Lily คืออะไร?” / “โมโนรีโพนี้ประกอบกันอย่างไร?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **skill ร่มของเฟรมเวิร์ก** — “มีอะไรให้ใช้สำหรับ {framework} และฉันต้องการส่วนไหน?” — 8 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-skill`
-- **Headless / ตัวช่วย** — “ฉันใช้คอมโพเนนต์ / ตัวช่วย *-picker ของ {framework} อย่างไรกันแน่?” — 16 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-headless-skill` และหนึ่ง `{framework}-helpers-skill`
+- **skill ร่มของเฟรมเวิร์ก** — “มีอะไรให้ใช้สำหรับ {framework} และฉันต้องการส่วนไหน?” — 9 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-skill`
+- **Headless / ตัวช่วย** — “ฉันใช้คอมโพเนนต์ / ตัวช่วย *-picker ของ {framework} อย่างไรกันแน่?” — 18 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-headless-skill` และหนึ่ง `{framework}-helpers-skill`
 
 ## แปดเฟรมเวิร์ก
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ทำงานข้ามหลายเฟรมเวิร์ก หรือทำงานกับโมโนรีโพเองใช่ไหม? ให้โคลน[โมโนรีโพหลัก](https://github.com/LilyDesignSystem/lily-design-system)แทน — ทั้ง 30 skill อยู่ที่รากของมันอยู่แล้ว เคียงข้างไลบรารี headless แคตตาล็อกตัวช่วย และแอปตัวอย่างที่มันอธิบาย
+ทำงานข้ามหลายเฟรมเวิร์ก หรือทำงานกับโมโนรีโพเองใช่ไหม? ให้โคลน[โมโนรีโพหลัก](https://github.com/LilyDesignSystem/lily-design-system)แทน — ทั้ง 38 skill อยู่ที่รากของมันอยู่แล้ว เคียงข้างไลบรารี headless แคตตาล็อกตัวช่วย และแอปตัวอย่างที่มันอธิบาย

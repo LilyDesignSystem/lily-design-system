@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude-færnipakkar gefa Claude Code vandaðan, hlaðanlegan inngang að Lily Design System — almenn hugtök, regnhlífar fyrir hvern ramma og djúpköfun í hvert undirverkefni fyrir höfuðlausa safnið og *-picker hjálpartækin.
+Description: 38 Claude-færnipakkar gefa Claude Code vandaðan, hlaðanlegan inngang að Lily Design System — almenn hugtök, regnhlífar fyrir hvern ramma og djúpköfun í hvert undirverkefni fyrir höfuðlausa safnið og *-picker hjálpartækin.
 
 # Færni fyrir gervigreindarfulltrúa gerir Lily enn auðveldara
 
@@ -13,8 +13,8 @@ Lily sendir markvissa færnipakka — almenna, fyrir hvern ramma og fyrir hvert 
 Hvert þrep svarar ólíkri spurningu. Hlaðið almennu færninni þegar þú þekkir Lily ekki enn. Hlaðið rammafærni þegar þú þekkir rammann þinn en veist ekki hvaða undirverkefni þú þarft. Hlaðið headless-skill eða helpers-skill beint þegar þú veist nákvæmlega hvað þú ert að vinna að.
 
 - **Almennt / umsjón** — „Hvað er Lily?“ / „Hvernig er þetta einrepó sett saman?“ — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Rammaregnhlíf** — „Hvað er í boði fyrir {framework} og hvaða hluta þarf ég?“ — 8, ein `{framework}-skill` hver
-- **Höfuðlaust / hjálpartæki** — „Hvernig nákvæmlega nota ég íhluti / *-picker hjálpartæki {framework}?“ — 16, ein `{framework}-headless-skill` og ein `{framework}-helpers-skill` hver
+- **Rammaregnhlíf** — „Hvað er í boði fyrir {framework} og hvaða hluta þarf ég?“ — 9, ein `{framework}-skill` hver
+- **Höfuðlaust / hjálpartæki** — „Hvernig nákvæmlega nota ég íhluti / *-picker hjálpartæki {framework}?“ — 18, ein `{framework}-headless-skill` og ein `{framework}-helpers-skill` hver
 
 ## Rammarnir átta
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Vinnur þú með marga ramma, eða í einrepóinu sjálfu? Klónaðu þá [kanóníska einrepóið](https://github.com/LilyDesignSystem/lily-design-system) — allar 30 færnirnar eru þegar í rót þess, við hlið höfuðlausu safnanna, hjálparsafnanna og dæmaforritanna sem þær lýsa.
+Vinnur þú með marga ramma, eða í einrepóinu sjálfu? Klónaðu þá [kanóníska einrepóið](https://github.com/LilyDesignSystem/lily-design-system) — allar 38 færnirnar eru þegar í rót þess, við hlið höfuðlausu safnanna, hjálparsafnanna og dæmaforritanna sem þær lýsa.

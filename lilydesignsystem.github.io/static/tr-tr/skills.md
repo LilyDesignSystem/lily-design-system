@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skill, Claude Code'a Lily Design System'e derlenmiş, yüklenebilir bir giriş noktası sunar — genel kavramlar, çerçeve başına şemsiye skill'ler ve başsız kütüphane ile *-picker yardımcıları için alt proje başına derinlemesine skill'ler.
+Description: 38 Claude Skill, Claude Code'a Lily Design System'e derlenmiş, yüklenebilir bir giriş noktası sunar — genel kavramlar, çerçeve başına şemsiye skill'ler ve başsız kütüphane ile *-picker yardımcıları için alt proje başına derinlemesine skill'ler.
 
 # Yapay zekâ ajanlarındaki skill'ler Lily'yi daha da kolaylaştırır
 
@@ -13,8 +13,8 @@ Lily odaklı skill'ler sunar — genel, çerçeve başına ve alt proje başına
 Her katman farklı bir soruyu yanıtlar. Lily'yi henüz tanımıyorsanız genel skill'i yükleyin. Çerçevenizi biliyor ama hangi alt projeye ihtiyacınız olduğunu bilmiyorsanız bir çerçeve skill'i yükleyin. Üzerinde ne çalıştığınızı tam olarak biliyorsanız doğrudan bir headless-skill veya helpers-skill yükleyin.
 
 - **Genel / bakımcı** — “Lily nedir?” / “Bu monorepo nasıl kurulmuş?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Çerçeve şemsiyesi** — “{framework} için neler var ve hangi parçaya ihtiyacım var?” — 8 adet, her biri için bir `{framework}-skill`
-- **Başsız / yardımcılar** — “{framework} bileşenlerini / *-picker yardımcılarını tam olarak nasıl kullanırım?” — 16 adet, her biri için bir `{framework}-headless-skill` ve bir `{framework}-helpers-skill`
+- **Çerçeve şemsiyesi** — “{framework} için neler var ve hangi parçaya ihtiyacım var?” — 9 adet, her biri için bir `{framework}-skill`
+- **Başsız / yardımcılar** — “{framework} bileşenlerini / *-picker yardımcılarını tam olarak nasıl kullanırım?” — 18 adet, her biri için bir `{framework}-headless-skill` ve bir `{framework}-helpers-skill`
 
 ## Sekiz çerçeve
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Birden çok çerçevede veya monorepo'nun kendisinde mi çalışıyorsunuz? Bunun yerine [kanonik monorepo'yu](https://github.com/LilyDesignSystem/lily-design-system) klonlayın — 30 skill'in tümü, açıkladıkları başsız kütüphanelerin, yardımcı kataloglarının ve örnek uygulamaların yanında zaten kökünde yer alır.
+Birden çok çerçevede veya monorepo'nun kendisinde mi çalışıyorsunuz? Bunun yerine [kanonik monorepo'yu](https://github.com/LilyDesignSystem/lily-design-system) klonlayın — 38 skill'in tümü, açıkladıkları başsız kütüphanelerin, yardımcı kataloglarının ve örnek uygulamaların yanında zaten kökünde yer alır.

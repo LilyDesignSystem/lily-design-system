@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased
 
+- **Added** `lily-design-system-swift-skill` and `lily-design-system-kotlin-skill` (38 Claude Skills), and brought the Swift and
+  Kotlin READMEs and the site's skill counts up to date.
+- **Fixed** Swift release 0.3.0's `LilyUIExamples` crashes the Swift 6.3 compiler; `main` builds with it. `LilyCore` now builds
+  and is tested on Linux. After a new session in the Kotlin and Swift session-timeout examples, the first "Stay signed in" is
+  answered.
 - **Fixed** a sortable list item moved up and pressed again at once lost the key in Firefox (`SortableListItem` in Svelte, React, Vue, Solid, Angular and Blazor).
 - **Examples:** the Solid app has `/popups-in-a-modal` and `/sortable-priorities`, with their specs.
 - **Fixed** text typed into `PinInputDiv` and `Editable` was left out of a form post in the web catalogs. Both now take `name` (or a named field of yours) and follow a form reset.

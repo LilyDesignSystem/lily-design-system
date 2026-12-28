@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills daje Claudeu Code kuriran, učitljiv ulaz u Lily Design System — opći pojmovi, krovne vještine po frameworku i dubinske vještine po podprojektu za bezglavu biblioteku i *-picker pomoćnike.
+Description: 38 Claude Skills daje Claudeu Code kuriran, učitljiv ulaz u Lily Design System — opći pojmovi, krovne vještine po frameworku i dubinske vještine po podprojektu za bezglavu biblioteku i *-picker pomoćnike.
 
 # Vještine na AI agentima čine Lily još lakšim
 
@@ -13,8 +13,8 @@ Lily isporučuje fokusirane vještine — opće, po frameworku i po podprojektu 
 Svaka razina odgovara na drugo pitanje. Učitajte opću vještinu kad još ne poznajete Lily. Učitajte vještinu frameworka kad poznajete svoj framework, ali ne znate koji vam podprojekt treba. Učitajte izravno headless-skill ili helpers-skill kad već točno znate na čemu radite.
 
 - **Opća / održavatelj** — „Što je Lily?” / „Kako je ovaj monorepozitorij složen?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Krov frameworka** — „Što je dostupno za {framework} i koji dio mi treba?” — 8, po jedna `{framework}-skill`
-- **Bezglavo / pomoćnici** — „Kako točno koristim komponente / *-picker pomoćnike za {framework}?” — 16, po jedna `{framework}-headless-skill` i jedna `{framework}-helpers-skill`
+- **Krov frameworka** — „Što je dostupno za {framework} i koji dio mi treba?” — 9, po jedna `{framework}-skill`
+- **Bezglavo / pomoćnici** — „Kako točno koristim komponente / *-picker pomoćnike za {framework}?” — 18, po jedna `{framework}-headless-skill` i jedna `{framework}-helpers-skill`
 
 ## Osam frameworka
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Radite na više frameworka ili na samom monorepozitoriju? Umjesto toga klonirajte [kanonski monorepozitorij](https://github.com/LilyDesignSystem/lily-design-system) — svih 30 vještina već je u njegovu korijenu, pored bezglavih biblioteka, kataloga pomoćnika i primjernih aplikacija koje opisuju.
+Radite na više frameworka ili na samom monorepozitoriju? Umjesto toga klonirajte [kanonski monorepozitorij](https://github.com/LilyDesignSystem/lily-design-system) — svih 38 vještina već je u njegovu korijenu, pored bezglavih biblioteka, kataloga pomoćnika i primjernih aplikacija koje opisuju.

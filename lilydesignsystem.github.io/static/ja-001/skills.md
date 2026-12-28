@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 個の Claude Skills が、Claude Code に Lily Design System への厳選された読み込み可能な入り口を提供します。一般的な概念、フレームワークごとの総合スキル、ヘッドレスライブラリと *-picker ヘルパーのサブプロジェクトごとの詳細スキルです。
+Description: 38 個の Claude Skills が、Claude Code に Lily Design System への厳選された読み込み可能な入り口を提供します。一般的な概念、フレームワークごとの総合スキル、ヘッドレスライブラリと *-picker ヘルパーのサブプロジェクトごとの詳細スキルです。
 
 # AI エージェントのスキルで、Lily はさらに使いやすくなります
 
@@ -13,8 +13,8 @@ Lily は、一般向け、フレームワークごと、サブプロジェクト
 各階層は、それぞれ異なる問いに答えます。Lily をまだ知らないときは、一般向けスキルを読み込みます。 フレームワークは分かっていても、どのサブプロジェクトが必要か分からないときは、フレームワークのスキルを読み込みます。 取り組む対象が正確に分かっているときは、headless-skill か helpers-skill を直接読み込みます。
 
 - **一般 / メンテナー** — 「Lily とは何か？」/「このモノレポはどう構成されているか？」 — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **フレームワークの総合スキル** — 「{framework} には何があり、どの部品が必要か？」 — 8 個。 各フレームワークに `{framework}-skill` が 1 つずつ
-- **ヘッドレス / ヘルパー** — 「{framework} のコンポーネントや *-picker ヘルパーを正確にどう使うか？」 — 16 個。 各フレームワークに `{framework}-headless-skill` と `{framework}-helpers-skill` が 1 つずつ
+- **フレームワークの総合スキル** — 「{framework} には何があり、どの部品が必要か？」 — 9 個。 各フレームワークに `{framework}-skill` が 1 つずつ
+- **ヘッドレス / ヘルパー** — 「{framework} のコンポーネントや *-picker ヘルパーを正確にどう使うか？」 — 18 個。 各フレームワークに `{framework}-headless-skill` と `{framework}-helpers-skill` が 1 つずつ
 
 ## 8 つのフレームワーク
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-複数のフレームワークにまたがって作業する場合や、モノレポ自体を扱う場合は、代わりに [正式なモノレポ](https://github.com/LilyDesignSystem/lily-design-system)をクローンしてください。 30 個のスキルはすべてそのルートにあり、それらが説明するヘッドレスライブラリ、ヘルパーのカタログ、サンプルアプリと並んでいます。
+複数のフレームワークにまたがって作業する場合や、モノレポ自体を扱う場合は、代わりに [正式なモノレポ](https://github.com/LilyDesignSystem/lily-design-system)をクローンしてください。 38 個のスキルはすべてそのルートにあり、それらが説明するヘッドレスライブラリ、ヘルパーのカタログ、サンプルアプリと並んでいます。

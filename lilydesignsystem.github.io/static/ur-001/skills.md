@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude مہارتیں Claude Code کو Lily Design System کا ایک منتخب، قابلِ لوڈ داخلی نقطہ دیتی ہیں — عمومی تصورات، فی فریم ورک چھتری مہارتیں، اور headless لائبریری اور *-picker معاونین کے لیے فی ذیلی منصوبہ تفصیلی جائزے۔
+Description: 38 Claude مہارتیں Claude Code کو Lily Design System کا ایک منتخب، قابلِ لوڈ داخلی نقطہ دیتی ہیں — عمومی تصورات، فی فریم ورک چھتری مہارتیں، اور headless لائبریری اور *-picker معاونین کے لیے فی ذیلی منصوبہ تفصیلی جائزے۔
 
 # AI ایجنٹس پر مہارتیں Lily کو اور بھی آسان بناتی ہیں
 
@@ -13,8 +13,8 @@ Lily مرکوز مہارتیں فراہم کرتا ہے — عمومی، فی ف
 ہر درجہ ایک مختلف سوال کا جواب دیتا ہے۔ جب آپ ابھی Lily کو نہیں جانتے تو عمومی مہارت لوڈ کریں۔ جب آپ اپنا فریم ورک جانتے ہوں مگر یہ نہیں کہ کون سا ذیلی منصوبہ چاہیے تو فریم ورک مہارت لوڈ کریں۔ جب آپ بالکل جانتے ہوں کہ آپ کس پر کام کر رہے ہیں تو headless مہارت یا معاونین کی مہارت براہِ راست لوڈ کریں۔
 
 - **عمومی / دیکھ بھال** — «Lily کیا ہے؟» / «یہ مونو ریپو کیسے ترتیب دیا گیا ہے؟» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill)، [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **فریم ورک کی چھتری** — «{framework} کے لیے کیا دستیاب ہے، اور مجھے کون سا حصہ چاہیے؟» — 8، ہر ایک کے لیے ایک `{framework}-skill`
-- **Headless / معاونین** — «میں {framework} کے کمپوننٹس / *-picker معاونین کو عین کیسے استعمال کروں؟» — 16، ہر ایک کے لیے ایک `{framework}-headless-skill` اور ایک `{framework}-helpers-skill`
+- **فریم ورک کی چھتری** — «{framework} کے لیے کیا دستیاب ہے، اور مجھے کون سا حصہ چاہیے؟» — 9، ہر ایک کے لیے ایک `{framework}-skill`
+- **Headless / معاونین** — «میں {framework} کے کمپوننٹس / *-picker معاونین کو عین کیسے استعمال کروں؟» — 18، ہر ایک کے لیے ایک `{framework}-headless-skill` اور ایک `{framework}-helpers-skill`
 
 ## آٹھ فریم ورکس
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-کئی فریم ورکس میں کام کر رہے ہیں، یا خود مونو ریپو پر؟ اس کے بجائے [معیاری مونو ریپو](https://github.com/LilyDesignSystem/lily-design-system) کلون کریں — تمام 30 مہارتیں پہلے ہی اس کی جڑ میں موجود ہیں، ان headless لائبریریوں، معاونین کے کیٹلاگز، اور مثالی ایپس کے ساتھ جن کی وہ وضاحت کرتی ہیں۔
+کئی فریم ورکس میں کام کر رہے ہیں، یا خود مونو ریپو پر؟ اس کے بجائے [معیاری مونو ریپو](https://github.com/LilyDesignSystem/lily-design-system) کلون کریں — تمام 38 مہارتیں پہلے ہی اس کی جڑ میں موجود ہیں، ان headless لائبریریوں، معاونین کے کیٹلاگز، اور مثالی ایپس کے ساتھ جن کی وہ وضاحت کرتی ہیں۔

@@ -2350,6 +2350,8 @@ T3, then T4 and T5 together, then T6 to T8.
       line floor had fallen to 87.9% unseen. Restored to 100%: each example screen is now driven through its own controls,
       which found that after a new session the first "Stay signed in" was never answered (fixed; Swift now binds a reply to
       the session that asked). Still to do: the skill, the docs-site tab and the screen-reader columns.)_
+      _(2026-12-28: `lily-design-system-swift-skill` added, its sample compiled against `main` and release 0.3.0. Still to do:
+      the docs-site tab and the screen-reader columns.)_
 - [ ] **P44-T8 Brand theme and time-zone helpers.** `ThemePicker` for an app's brand themes (`@AppStorage`) and
       `TimeZonePicker` on Foundation names ordered by UTC offset. Text-size, motion, locale, share, search, date-time and
       colour pickers are declined or native (see the topic).
@@ -2414,6 +2416,8 @@ font_scale 2.0`). Its first run found the catalog's search field 44dp tall; it n
 kotlin` (JVM) and `--job kotlin-emulator` (ATF); Android columns in the screen-reader matrix (TalkBack, Switch Access,
       Voice Access, hardware keyboard).
       Verify: both jobs pass locally.
+      _(2026-12-28: `bin/ci --job kotlin` passes and runs in CI; `lily-design-system-kotlin-skill` added, its sample compiled
+      against the modules. Still to do: the docs-site tab, `--job kotlin-emulator` and the screen-reader columns.)_
 - [ ] **P45-T8 Helpers and Compose Multiplatform.** `ThemePicker` (DataStore), `TimeZonePicker`, a thin per-app language
       helper over `LocaleManager`, and a `ColorPicker` (Compose has none). Run one `lily-compose` screen under Compose
       Multiplatform on iOS with VoiceOver and record the result; it is a bonus, not the Apple product.
@@ -5995,6 +5999,12 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [ ] **P103-T5 Finish the native releases.** SwiftPM 0.3.0 is published (`97a0cff21f`, with 166 Swift tests passed
       locally; CI has no Swift job, so consider one). Kotlin still needs Maven Central signing credentials, and MAUI
       its first manual publication (see P102-T5).
+      _(2026-12-28: the first Swift CI run found that 0.3.0's `LilyUIExamples` crashes the Swift 6.3.3 compiler (Xcode 26.6);
+      `main` is fixed. A 0.3.1 tag (`make publish-swift TAG=0.3.1`, after a green `bin/ci --full`) would release the fix.)_
+- [ ] **P103-T9 Bring the site's skills page up to date in all 64 languages.** _(Added 2026-12-28: the counts (38, 9, 18) are
+      corrected in every language and the English page's facts; 63 translations still say "eight frameworks", that Alpine.js
+      has no helpers or example app, and name no .NET MAUI, Swift, Kotlin or task skills. A list of those skills needs new
+      markup, so it has to be translated at the same time, because `bin/check-site-page-translations` compares structure.)_
 - [ ] **P103-T6 Dependencies held back.** The Web Components Solid recipe is on `jsdom` 31 and `vitest` 5.
       `@testing-library/jest-dom` stays on 7 until `vite-plugin-solid` accepts 8. `npm audit` there reports high
       severity findings in the `parse5` under `babel-plugin-jsx-dom-expressions` (a test-time dependency); the

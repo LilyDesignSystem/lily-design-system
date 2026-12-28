@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers.
+Description: 38 Claude Skills give Claude Code a curated, loadable entry point into Lily Design System — general concepts, per-framework umbrellas, and per-subproject deep dives for the headless library and the *-picker helpers.
 
 # Skills on AI agents make Lily even easier
 
@@ -13,10 +13,10 @@ Lily ships focused skills — general, per-framework, and per-subproject — so 
 Each tier answers a different question. Load the general skill when you don't know Lily yet. Load a framework skill when you know your framework but not which subproject you need. Load a headless-skill or helpers-skill directly when you already know exactly what you're working on.
 
 - **General / maintainer** — "What is Lily?" / "How is this monorepo put together?" — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Framework umbrella** — "What's available for {framework}, and which piece do I need?" — 8, one `{framework}-skill` each
-- **Headless / helpers** — "How exactly do I use {framework}'s components / *-picker helpers?" — 16, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
+- **Framework umbrella** — "What's available for {framework}, and which piece do I need?" — 9, one `{framework}-skill` each
+- **Headless / helpers** — "How exactly do I use {framework}'s components / *-picker helpers?" — 18, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
 
-## The eight frameworks
+## The nine frameworks
 
 Every framework gets the same three-deep stack. The umbrella skill maps all of that framework's real subprojects — including the example app, which neither of its two sibling skills covers — and points down into them rather than repeating their contracts.
 
@@ -32,7 +32,7 @@ Every framework gets the same three-deep stack. The umbrella skill maps all of t
 | Vue | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-headless-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-vue-helpers-skill) |
 | Web Components | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-skill) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-headless-skill) (639/674) | [skill](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-web-components-helpers-skill) |
 
-Web Components is the one exception in both directions: its headless catalog is a deliberate 639-of-674 scope (native custom elements, no framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its umbrella skill says so rather than implying one exists. A ninth catalog, Alpine.js, is covered by a headless skill (lily-design-system-alpine-headless-skill) for all 674 components, but it has no helpers or example app yet, so it has no umbrella or helpers skill.
+Web Components is the one exception in both directions: its headless catalog is a deliberate 639-of-674 scope (native custom elements, no framework runtime; the other 35 components are permanently excluded), and there is no Web Components example app yet — its umbrella skill says so rather than implying one exists. A tenth catalog, Alpine.js, is covered by one headless skill (lily-design-system-alpine-headless-skill) for its components, its helpers and its example app, so it has no umbrella or helpers skill.
 
 ## Add one skill
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Working across several frameworks, or on the monorepo itself? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — every one of the 30 skills already lives at its root, alongside the headless libraries, the helpers catalogs, and the example apps they describe.
+Working across several frameworks, or on the monorepo itself? Clone the [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — every one of the 38 skills already lives at its root, alongside the headless libraries, the helpers catalogs, and the example apps they describe. Beyond the web, there are skills for .NET MAUI, for SwiftUI (lily-design-system-swift-skill) and for Jetpack Compose (lily-design-system-kotlin-skill), and five task playbooks: install, add a component, make a theme, migrate from Bootstrap and compose a journey.

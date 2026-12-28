@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 habilidades de Claude ofrecen a Claude Code un punto de entrada cargable y cuidado a Lily Design System: conceptos generales, paraguas por framework y análisis detallados por subproyecto de la biblioteca headless y de los asistentes *-picker.
+Description: 38 habilidades de Claude ofrecen a Claude Code un punto de entrada cargable y cuidado a Lily Design System: conceptos generales, paraguas por framework y análisis detallados por subproyecto de la biblioteca headless y de los asistentes *-picker.
 
 # Las habilidades en agentes de IA hacen Lily aún más fácil
 
@@ -13,8 +13,8 @@ Lily incluye habilidades específicas —generales, por framework y por subproye
 Cada nivel responde a una pregunta distinta. Carga la habilidad general cuando aún no conozcas Lily. Carga una habilidad de framework cuando conozcas tu framework pero no sepas qué subproyecto necesitas. Carga directamente una habilidad headless o de asistentes cuando ya sepas exactamente en qué estás trabajando.
 
 - **General / mantenimiento** — «¿Qué es Lily?» / «¿Cómo está organizado este monorrepositorio?» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Paraguas de framework** — «¿Qué hay disponible para {framework} y qué pieza necesito?» — 8, una `{framework}-skill` cada uno
-- **Headless / asistentes** — «¿Cómo uso exactamente los componentes / asistentes *-picker de {framework}?» — 16, una `{framework}-headless-skill` y una `{framework}-helpers-skill` cada uno
+- **Paraguas de framework** — «¿Qué hay disponible para {framework} y qué pieza necesito?» — 9, una `{framework}-skill` cada uno
+- **Headless / asistentes** — «¿Cómo uso exactamente los componentes / asistentes *-picker de {framework}?» — 18, una `{framework}-headless-skill` y una `{framework}-helpers-skill` cada uno
 
 ## Los ocho frameworks
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-¿Trabajas con varios frameworks, o en el propio monorrepositorio? Clona en su lugar el [monorrepositorio canónico](https://github.com/LilyDesignSystem/lily-design-system): las 30 habilidades ya viven en su raíz, junto con las bibliotecas headless, los catálogos de asistentes y las aplicaciones de ejemplo que describen.
+¿Trabajas con varios frameworks, o en el propio monorrepositorio? Clona en su lugar el [monorrepositorio canónico](https://github.com/LilyDesignSystem/lily-design-system): las 38 habilidades ya viven en su raíz, junto con las bibliotecas headless, los catálogos de asistentes y las aplicaciones de ejemplo que describen.

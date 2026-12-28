@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills dává Claude Code kurátorský, načitatelný vstup do Lily Design System — obecné pojmy, zastřešující dovednosti pro každý framework a hloubkové dovednosti pro každý podprojekt, pro bezhlavou knihovnu a pomocníky *-picker.
+Description: 38 Claude Skills dává Claude Code kurátorský, načitatelný vstup do Lily Design System — obecné pojmy, zastřešující dovednosti pro každý framework a hloubkové dovednosti pro každý podprojekt, pro bezhlavou knihovnu a pomocníky *-picker.
 
 # Dovednosti u AI agentů dělají Lily ještě snazší
 
@@ -13,8 +13,8 @@ Lily dodává cílené dovednosti — obecné, pro každý framework a pro každ
 Každá úroveň odpovídá na jinou otázku. Načtěte obecnou dovednost, když Lily ještě neznáte. Načtěte dovednost frameworku, když znáte svůj framework, ale nevíte, který podprojekt potřebujete. Načtěte přímo headless-skill nebo helpers-skill, když už přesně víte, na čem pracujete.
 
 - **Obecná / správce** — „Co je Lily?” / „Jak je tento monorepozitář sestaven?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Zastřešení frameworku** — „Co je k dispozici pro {framework} a kterou část potřebuji?” — 8, vždy jedna `{framework}-skill`
-- **Bezhlavé / pomocníci** — „Jak přesně používám komponenty / pomocníky *-picker pro {framework}?” — 16, vždy jedna `{framework}-headless-skill` a jedna `{framework}-helpers-skill`
+- **Zastřešení frameworku** — „Co je k dispozici pro {framework} a kterou část potřebuji?” — 9, vždy jedna `{framework}-skill`
+- **Bezhlavé / pomocníci** — „Jak přesně používám komponenty / pomocníky *-picker pro {framework}?” — 18, vždy jedna `{framework}-headless-skill` a jedna `{framework}-helpers-skill`
 
 ## Osm frameworků
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Pracujete napříč několika frameworky, nebo na samotném monorepozitáři? Naklonujte místo toho [kanonický monorepozitář](https://github.com/LilyDesignSystem/lily-design-system) — všech 30 dovedností už leží v jeho kořeni, vedle bezhlavých knihoven, katalogů pomocníků a ukázkových aplikací, které popisují.
+Pracujete napříč několika frameworky, nebo na samotném monorepozitáři? Naklonujte místo toho [kanonický monorepozitář](https://github.com/LilyDesignSystem/lily-design-system) — všech 38 dovedností už leží v jeho kořeni, vedle bezhlavých knihoven, katalogů pomocníků a ukázkových aplikací, které popisují.

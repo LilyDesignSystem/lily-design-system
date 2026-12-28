@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Bheir 30 Sgil Claude puing-inntrigidh taghte is luchdaidh do Claude Code gu Lily Design System — bun-bheachdan coitcheann, sgilean-sgàile airson gach frèam, agus sgilean doimhne airson gach fo-phròiseact airson na leabharlann gun cheann agus na cuideachaidhean *-picker.
+Description: Bheir 38 Sgil Claude puing-inntrigidh taghte is luchdaidh do Claude Code gu Lily Design System — bun-bheachdan coitcheann, sgilean-sgàile airson gach frèam, agus sgilean doimhne airson gach fo-phròiseact airson na leabharlann gun cheann agus na cuideachaidhean *-picker.
 
 # Bidh sgilean air àidseantan AI a’ dèanamh Lily nas fhasa
 
@@ -13,8 +13,8 @@ Bidh Lily a’ lìbhrigeadh sgilean cuimsichte — coitcheann, airson gach frèa
 Bidh gach ìre a’ freagairt ceist eadar-dhealaichte. Luchdaich an sgil choitcheann nuair nach eil thu eòlach air Lily fhathast. Luchdaich sgil frèam nuair a tha thu eòlach air an fhrèam agad ach nach eil fios agad dè am fo-phròiseact a dh’fheumas tu. Luchdaich headless-skill no helpers-skill gu dìreach nuair a tha fios agad dè dìreach a tha thu ag obair air.
 
 - **Coitcheann / neach-glèidhidh** — “Dè th’ ann an Lily?” / “Ciamar a tha am monorepo seo air a chur ri chèile?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Sgàil frèam** — “Dè tha ri fhaighinn airson {framework}, agus dè am pìos a dh’fheumas mi?” — 8, aon `{framework}-skill` gach fear
-- **Gun cheann / cuideachaidhean** — “Ciamar dìreach a chleachdas mi co-phàirtean / cuideachaidhean *-picker {framework}?” — 16, aon `{framework}-headless-skill` agus aon `{framework}-helpers-skill` gach fear
+- **Sgàil frèam** — “Dè tha ri fhaighinn airson {framework}, agus dè am pìos a dh’fheumas mi?” — 9, aon `{framework}-skill` gach fear
+- **Gun cheann / cuideachaidhean** — “Ciamar dìreach a chleachdas mi co-phàirtean / cuideachaidhean *-picker {framework}?” — 18, aon `{framework}-headless-skill` agus aon `{framework}-helpers-skill` gach fear
 
 ## Na h-ochd frèamaichean
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-A bheil thu ag obair thar iomadh frèam, no air a’ mhonorepo fhèin? Dèan clon air a’ [mhonorepo chanonta](https://github.com/LilyDesignSystem/lily-design-system) an àite sin — tha na 30 sgilean uile air an fhreumh aige mu thràth, ri taobh nan leabharlannan gun cheann, nan catalogan chuideachaidhean agus nan tagraidhean eisimpleir a tha iad a’ toirt cunntas orra.
+A bheil thu ag obair thar iomadh frèam, no air a’ mhonorepo fhèin? Dèan clon air a’ [mhonorepo chanonta](https://github.com/LilyDesignSystem/lily-design-system) an àite sin — tha na 38 sgilean uile air an fhreumh aige mu thràth, ri taobh nan leabharlannan gun cheann, nan catalogan chuideachaidhean agus nan tagraidhean eisimpleir a tha iad a’ toirt cunntas orra.

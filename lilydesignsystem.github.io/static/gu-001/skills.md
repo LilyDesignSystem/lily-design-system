@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills Claude Code ને Lily Design System માં પસંદ કરેલું, લોડ કરી શકાય તેવું પ્રવેશ બિંદુ આપે છે — સામાન્ય ખ્યાલો, ફ્રેમવર્ક-દીઠ છત્ર કૌશલ્યો, અને હેડલેસ લાઇબ્રેરી તથા *-picker સહાયકો માટે ઉપ-પ્રોજેક્ટ-દીઠ ઊંડા કૌશલ્યો.
+Description: 38 Claude Skills Claude Code ને Lily Design System માં પસંદ કરેલું, લોડ કરી શકાય તેવું પ્રવેશ બિંદુ આપે છે — સામાન્ય ખ્યાલો, ફ્રેમવર્ક-દીઠ છત્ર કૌશલ્યો, અને હેડલેસ લાઇબ્રેરી તથા *-picker સહાયકો માટે ઉપ-પ્રોજેક્ટ-દીઠ ઊંડા કૌશલ્યો.
 
 # AI એજન્ટ પરના કૌશલ્યો Lily ને વધુ સરળ બનાવે છે
 
@@ -13,8 +13,8 @@ Lily કેન્દ્રિત કૌશલ્યો આપે છે — સ�
 દરેક સ્તર અલગ પ્રશ્નનો જવાબ આપે છે. તમે Lily ને હજુ જાણતા ન હો ત્યારે સામાન્ય કૌશલ્ય લોડ કરો. તમે તમારું ફ્રેમવર્ક જાણો છો પણ કયો ઉપ-પ્રોજેક્ટ જોઈએ તે નથી જાણતા ત્યારે ફ્રેમવર્ક કૌશલ્ય લોડ કરો. તમે શેના પર કામ કરી રહ્યા છો તે બરાબર જાણો ત્યારે headless-skill અથવા helpers-skill સીધું લોડ કરો.
 
 - **સામાન્ય / જાળવનાર** — “Lily શું છે?” / “આ મોનોરેપો કેવી રીતે ગોઠવાયેલો છે?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **ફ્રેમવર્ક છત્ર** — “{framework} માટે શું ઉપલબ્ધ છે, અને મને કયો ભાગ જોઈએ?” — 8, દરેક માટે એક `{framework}-skill`
-- **હેડલેસ / સહાયકો** — “હું {framework} ના ઘટકો / *-picker સહાયકો બરાબર કેવી રીતે વાપરું?” — 16, દરેક માટે એક `{framework}-headless-skill` અને એક `{framework}-helpers-skill`
+- **ફ્રેમવર્ક છત્ર** — “{framework} માટે શું ઉપલબ્ધ છે, અને મને કયો ભાગ જોઈએ?” — 9, દરેક માટે એક `{framework}-skill`
+- **હેડલેસ / સહાયકો** — “હું {framework} ના ઘટકો / *-picker સહાયકો બરાબર કેવી રીતે વાપરું?” — 18, દરેક માટે એક `{framework}-headless-skill` અને એક `{framework}-helpers-skill`
 
 ## આઠ ફ્રેમવર્ક
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ઘણા ફ્રેમવર્કમાં, અથવા મોનોરેપો પર જ કામ કરો છો? તેના બદલે [પ્રમાણભૂત મોનોરેપો](https://github.com/LilyDesignSystem/lily-design-system) ક્લોન કરો — બધા 30 કૌશલ્યો પહેલેથી તેના રૂટ પર છે, જે હેડલેસ લાઇબ્રેરીઓ, સહાયક કેટલોગ અને ઉદાહરણ એપ્સનું તે વર્ણન કરે છે તેમની બાજુમાં.
+ઘણા ફ્રેમવર્કમાં, અથવા મોનોરેપો પર જ કામ કરો છો? તેના બદલે [પ્રમાણભૂત મોનોરેપો](https://github.com/LilyDesignSystem/lily-design-system) ક્લોન કરો — બધા 38 કૌશલ્યો પહેલેથી તેના રૂટ પર છે, જે હેડલેસ લાઇબ્રેરીઓ, સહાયક કેટલોગ અને ઉદાહરણ એપ્સનું તે વર્ણન કરે છે તેમની બાજુમાં.

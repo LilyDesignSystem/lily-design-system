@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills Claude Code के Lily Design System में चुनल, लोड करे लायक प्रवेश बिंदु देलें — सामान्य अवधारणा, फ्रेमवर्क-वार छतरी कौशल, आ हेडलेस लाइब्रेरी आ *-picker सहायक खातिर उप-परियोजना-वार गहिरा कौशल।
+Description: 38 Claude Skills Claude Code के Lily Design System में चुनल, लोड करे लायक प्रवेश बिंदु देलें — सामान्य अवधारणा, फ्रेमवर्क-वार छतरी कौशल, आ हेडलेस लाइब्रेरी आ *-picker सहायक खातिर उप-परियोजना-वार गहिरा कौशल।
 
 # AI एजेंट पर कौशल Lily के अउर आसान बना देलें
 
@@ -13,8 +13,8 @@ Lily केंद्रित कौशल देला — सामान्�
 हर स्तर अलग सवाल के जवाब देला। जब रउआ Lily के अबहीं ना जानीले त सामान्य कौशल लोड करीं। जब रउआ आपन फ्रेमवर्क जानीले बाकिर ना जानीले कि कवन उप-परियोजना चाहीं त फ्रेमवर्क कौशल लोड करीं। जब रउआ ठीक-ठीक जानीले कि का पर काम कर रहल बानी त headless-skill भा helpers-skill सीधे लोड करीं।
 
 - **सामान्य / अनुरक्षक** — “Lily का ह?” / “ई मोनोरेपो कइसे बनल बा?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **फ्रेमवर्क छतरी** — “{framework} खातिर का उपलब्ध बा, आ हमरा कवन हिस्सा चाहीं?” — 8, हर एक खातिर एगो `{framework}-skill`
-- **हेडलेस / सहायक** — “हम {framework} के घटक / *-picker सहायक के ठीक-ठीक कइसे प्रयोग करीं?” — 16, हर एक खातिर एगो `{framework}-headless-skill` आ एगो `{framework}-helpers-skill`
+- **फ्रेमवर्क छतरी** — “{framework} खातिर का उपलब्ध बा, आ हमरा कवन हिस्सा चाहीं?” — 9, हर एक खातिर एगो `{framework}-skill`
+- **हेडलेस / सहायक** — “हम {framework} के घटक / *-picker सहायक के ठीक-ठीक कइसे प्रयोग करीं?” — 18, हर एक खातिर एगो `{framework}-headless-skill` आ एगो `{framework}-helpers-skill`
 
 ## आठ फ्रेमवर्क
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-कई फ्रेमवर्क में, भा मोनोरेपो पर ही काम कर रहल बानी? एकरा बदले [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करीं — सब 30 कौशल पहिले से एकरा रूट पर बाड़ें, ओह हेडलेस लाइब्रेरी, सहायक कैटलॉग आ उदाहरण ऐप के बगल में जेकर ऊ वर्णन करेलें।
+कई फ्रेमवर्क में, भा मोनोरेपो पर ही काम कर रहल बानी? एकरा बदले [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करीं — सब 38 कौशल पहिले से एकरा रूट पर बाड़ें, ओह हेडलेस लाइब्रेरी, सहायक कैटलॉग आ उदाहरण ऐप के बगल में जेकर ऊ वर्णन करेलें।

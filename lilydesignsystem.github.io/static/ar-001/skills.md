@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: تمنح 30 مهارة من مهارات Claude أداة Claude Code نقطة دخول منتقاة وقابلة للتحميل إلى Lily Design System — مفاهيم عامة، ومظلات لكل إطار عمل، وتعمّقات لكل مشروع فرعي في مكتبة headless ومساعدات *-picker.
+Description: تمنح 38 مهارة من مهارات Claude أداة Claude Code نقطة دخول منتقاة وقابلة للتحميل إلى Lily Design System — مفاهيم عامة، ومظلات لكل إطار عمل، وتعمّقات لكل مشروع فرعي في مكتبة headless ومساعدات *-picker.
 
 # المهارات على وكلاء الذكاء الاصطناعي تجعل Lily أسهل
 
@@ -13,8 +13,8 @@ Description: تمنح 30 مهارة من مهارات Claude أداة Claude Cod
 يجيب كل مستوى عن سؤال مختلف. حمّل المهارة العامة حين لا تعرف Lily بعد. وحمّل مهارة إطار العمل حين تعرف إطار عملك لكنك لا تعرف أي مشروع فرعي تحتاج إليه. وحمّل مهارة headless أو مهارة المساعدات مباشرة حين تعرف بالضبط ما تعمل عليه.
 
 - **عامة / صيانة** — «ما هو Lily؟» / «كيف يتألف هذا المستودع الأحادي؟» — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill)، [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **مظلة إطار العمل** — «ما المتاح لـ {framework}، وأي قطعة أحتاج؟» — 8، واحدة `{framework}-skill` لكل إطار
-- **Headless / مساعدات** — «كيف أستخدم بالضبط مكوّنات / مساعدات *-picker الخاصة بـ {framework}؟» — 16، واحدة `{framework}-headless-skill` وواحدة `{framework}-helpers-skill` لكل إطار
+- **مظلة إطار العمل** — «ما المتاح لـ {framework}، وأي قطعة أحتاج؟» — 9، واحدة `{framework}-skill` لكل إطار
+- **Headless / مساعدات** — «كيف أستخدم بالضبط مكوّنات / مساعدات *-picker الخاصة بـ {framework}؟» — 18، واحدة `{framework}-headless-skill` وواحدة `{framework}-helpers-skill` لكل إطار
 
 ## أطر العمل الثمانية
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-تعمل عبر عدة أطر عمل، أو على المستودع الأحادي نفسها؟ انسخ بدلًا من ذلك [المستودع الأحادي المعتمد](https://github.com/LilyDesignSystem/lily-design-system) — فالمهارات الـ 30 كلها موجودة في جذرها، إلى جانب مكتبات headless وفهارس المساعدات وتطبيقات الأمثلة التي تصفها.
+تعمل عبر عدة أطر عمل، أو على المستودع الأحادي نفسها؟ انسخ بدلًا من ذلك [المستودع الأحادي المعتمد](https://github.com/LilyDesignSystem/lily-design-system) — فالمهارات الـ 38 كلها موجودة في جذرها، إلى جانب مكتبات headless وفهارس المساعدات وتطبيقات الأمثلة التي تصفها.

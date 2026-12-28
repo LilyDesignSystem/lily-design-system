@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 Claude Skills annavad Claude Code'ile kureeritud, laaditava sissepääsu Lily Design Systemisse – üldised mõisted, katusoskused raamistiku kohta ja süvaülevaated alamprojekti kohta päisteta teegi ja *-picker abiliste jaoks.
+Description: 38 Claude Skills annavad Claude Code'ile kureeritud, laaditava sissepääsu Lily Design Systemisse – üldised mõisted, katusoskused raamistiku kohta ja süvaülevaated alamprojekti kohta päisteta teegi ja *-picker abiliste jaoks.
 
 # Oskused AI-agentidel muudavad Lily veelgi lihtsamaks
 
@@ -13,8 +13,8 @@ Lily tarnib sihipäraseid oskusi – üldisi, raamistiku kaupa ja alamprojekti k
 Iga tase vastab erinevale küsimusele. Lae üldine oskus, kui sa Lilyt veel ei tunne. Lae raamistiku oskus, kui tunned oma raamistikku, kuid ei tea, millist alamprojekti vajad. Lae headless-skill või helpers-skill otse, kui tead juba täpselt, millega tegeled.
 
 - **Üldine / haldaja** – „Mis on Lily?” / „Kuidas see monorepo on üles ehitatud?” – [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Raamistiku katus** – „Mis on {framework} jaoks saadaval ja millist osa ma vajan?” – 8, igaühel üks `{framework}-skill`
-- **Päisteta / abilised** – „Kuidas täpselt kasutada {framework} komponente / *-picker abilisi?” – 16, igaühel üks `{framework}-headless-skill` ja üks `{framework}-helpers-skill`
+- **Raamistiku katus** – „Mis on {framework} jaoks saadaval ja millist osa ma vajan?” – 9, igaühel üks `{framework}-skill`
+- **Päisteta / abilised** – „Kuidas täpselt kasutada {framework} komponente / *-picker abilisi?” – 18, igaühel üks `{framework}-headless-skill` ja üks `{framework}-helpers-skill`
 
 ## Kaheksa raamistikku
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Töötad mitme raamistikuga või monorepo enda kallal? Klooni selle asemel [kanooniline monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kõik 30 oskust asuvad juba selle juures, koos päisteta teekide, abiliste kataloogide ja näiterakendustega, mida need kirjeldavad.
+Töötad mitme raamistikuga või monorepo enda kallal? Klooni selle asemel [kanooniline monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kõik 38 oskust asuvad juba selle juures, koos päisteta teekide, abiliste kataloogide ja näiterakendustega, mida need kirjeldavad.

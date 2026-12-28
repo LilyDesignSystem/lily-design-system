@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: Mae 30 o Sgiliau Claude yn rhoi pwynt mynediad wedi'i guradu i Claude Code i Lily Design System — cysyniadau cyffredinol, ymbarelau fesul fframwaith, a deifiadau dwfn fesul is-brosiect ar gyfer y llyfrgell headless a'r cynorthwywyr *-picker.
+Description: Mae 38 o Sgiliau Claude yn rhoi pwynt mynediad wedi'i guradu i Claude Code i Lily Design System — cysyniadau cyffredinol, ymbarelau fesul fframwaith, a deifiadau dwfn fesul is-brosiect ar gyfer y llyfrgell headless a'r cynorthwywyr *-picker.
 
 # Mae sgiliau ar asiantau AI yn gwneud Lily hyd yn oed yn haws
 
@@ -13,8 +13,8 @@ Mae Lily yn cludo sgiliau penodol — cyffredinol, fesul fframwaith, a fesul is-
 Mae pob haen yn ateb cwestiwn gwahanol. Llwythwch y sgil cyffredinol pan nad ydych yn adnabod Lily eto. Llwythwch sgil fframwaith pan fyddwch yn adnabod eich fframwaith ond ddim yn gwybod pa is-brosiect sydd ei angen arnoch. Llwythwch sgil headless neu sgil cynorthwywyr yn uniongyrchol pan fyddwch eisoes yn gwybod yn union beth rydych yn gweithio arno.
 
 - **Cyffredinol / cynhaliwr** — "Beth yw Lily?" / "Sut mae'r monorepo hwn wedi'i roi at ei gilydd?" — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Ymbarél fframwaith** — "Beth sydd ar gael ar gyfer {framework}, a pha ddarn sydd ei angen arnaf?" — 8, un `{framework}-skill` yr un
-- **Headless / helpers** — "Sut yn union ydw i'n defnyddio cydrannau / cynorthwywyr *-picker {framework}?" — 16, un `{framework}-headless-skill` ac un `{framework}-helpers-skill` yr un
+- **Ymbarél fframwaith** — "Beth sydd ar gael ar gyfer {framework}, a pha ddarn sydd ei angen arnaf?" — 9, un `{framework}-skill` yr un
+- **Headless / helpers** — "Sut yn union ydw i'n defnyddio cydrannau / cynorthwywyr *-picker {framework}?" — 18, un `{framework}-headless-skill` ac un `{framework}-helpers-skill` yr un
 
 ## Yr wyth fframwaith
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Yn gweithio ar draws sawl fframwaith, neu ar y monorepo ei hun? Clonïwch y [monorepo canonaidd](https://github.com/LilyDesignSystem/lily-design-system) yn lle hynny — mae pob un o'r 30 sgil eisoes yn byw yn ei wraidd, ochr yn ochr â'r llyfrgelloedd headless, y catalogau cynorthwywyr, a'r apiau enghreifftiol maen nhw'n eu disgrifio.
+Yn gweithio ar draws sawl fframwaith, neu ar y monorepo ei hun? Clonïwch y [monorepo canonaidd](https://github.com/LilyDesignSystem/lily-design-system) yn lle hynny — mae pob un o'r 38 sgil eisoes yn byw yn ei wraidd, ochr yn ochr â'r llyfrgelloedd headless, y catalogau cynorthwywyr, a'r apiau enghreifftiol maen nhw'n eu disgrifio.

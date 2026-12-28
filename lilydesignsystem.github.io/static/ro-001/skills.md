@@ -2,7 +2,7 @@
 
 Title: Lily + Claude Code — Lily Design System
 
-Description: 30 de Claude Skills oferă lui Claude Code un punct de intrare selectat și încărcabil în Lily Design System — concepte generale, competențe-umbrelă pe framework și analize aprofundate pe subproiect pentru biblioteca headless și ajutoarele *-picker.
+Description: 38 de Claude Skills oferă lui Claude Code un punct de intrare selectat și încărcabil în Lily Design System — concepte generale, competențe-umbrelă pe framework și analize aprofundate pe subproiect pentru biblioteca headless și ajutoarele *-picker.
 
 # Competențele agenților AI fac Lily și mai ușor de folosit
 
@@ -13,8 +13,8 @@ Lily livrează competențe țintite — generale, pe framework și pe subproiect
 Fiecare nivel răspunde la o altă întrebare. Încarcă competența generală când nu cunoști încă Lily. Încarcă o competență de framework când îți cunoști framework-ul, dar nu știi ce subproiect îți trebuie. Încarcă direct un headless-skill sau helpers-skill când știi deja exact la ce lucrezi.
 
 - **General / responsabil** — „Ce este Lily?” / „Cum este alcătuit acest monorepo?” — [`lily-design-system-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-skill), [`lily-design-system-maintainer-skill`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maintainer-skill)
-- **Umbrelă de framework** — „Ce este disponibil pentru {framework} și de ce parte am nevoie?” — 8, câte un `{framework}-skill`
-- **Headless / ajutoare** — „Cum folosesc exact componentele / ajutoarele *-picker ale {framework}?” — 16, câte un `{framework}-headless-skill` și un `{framework}-helpers-skill`
+- **Umbrelă de framework** — „Ce este disponibil pentru {framework} și de ce parte am nevoie?” — 9, câte un `{framework}-skill`
+- **Headless / ajutoare** — „Cum folosesc exact componentele / ajutoarele *-picker ale {framework}?” — 18, câte un `{framework}-headless-skill` și un `{framework}-helpers-skill`
 
 ## Cele opt framework-uri
 
@@ -43,4 +43,4 @@ git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Lucrezi pe mai multe framework-uri sau pe monorepo-ul însuși? Clonează în schimb [monorepo-ul canonic](https://github.com/LilyDesignSystem/lily-design-system) — toate cele 30 de competențe se află deja la rădăcina lui, alături de bibliotecile headless, cataloagele de ajutoare și aplicațiile-exemplu pe care le descriu.
+Lucrezi pe mai multe framework-uri sau pe monorepo-ul însuși? Clonează în schimb [monorepo-ul canonic](https://github.com/LilyDesignSystem/lily-design-system) — toate cele 38 de competențe se află deja la rădăcina lui, alături de bibliotecile headless, cataloagele de ajutoare și aplicațiile-exemplu pe care le descriu.
