@@ -4901,12 +4901,13 @@ yet. Svelte first, then the other nine data-grid catalogs.
       chart from days and fields (a new range or field list). Columns, days, events and fields are now keyed by id, or by start date,
       and read their values where they are drawn. A `keep-focus.test.tsx` in each board focuses every control in turn, and fails
       without the fix; checked too in Chromium, Firefox and WebKit, with new data arriving on a focused button and mid-typing.
-- [ ] **P89-T1j A date or progress change that can fail, in the Gantt charts.** `onTaskChange` (bar drag and resize, the edit row's
+- [x] **P89-T1j A date or progress change that can fail, in the Gantt charts.** `onTaskChange` (bar drag and resize, the edit row's
       Save, percent) does not wait for a promise in any catalog. Give it the field edit's behaviour: busy until the save settles,
       the old dates kept and the failure said when it does not. Svelte first, then the ports. Verify: a test in each Gantt chart.
       _(Svelte, React, Vue, Angular, Solid and Blazor done 2026-12-28: edit region, drag and keyboard; the change is named by the
       chart's own Start, End or progress labels, so no label pack changes. Vue, Angular and Blazor take a
-      `taskChangeHandler`. HTML, Web Components and Nunjucks done too. Left: Alpine.)_
+      `taskChangeHandler`. HTML, Web Components and Nunjucks done too.
+      The Alpine chart does not edit or drag dates, so it has nothing to wait for.)_
 - [x] **P89-T2 Keys that say themselves.** A movable column header is described by `messages.columnMoveHint` (for
       example "Alt and the arrow keys move this column"; Option on macOS, from the pack); at either end an Alt+Arrow
       announces `messages.columnMoveBlocked`. Both new keys in all 64 label packs as drafts. Verify: the description is
