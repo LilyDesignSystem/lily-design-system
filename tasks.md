@@ -4908,9 +4908,11 @@ first, then the other nine data-grid catalogs.
 - [ ] **P88-T6c The same in Solid, and measure React.** Solid can track widths per column in the same way (a store in place of one signal).
       React, Vue, Angular and the HTML grids draw every cell again on a step: measure them with the page `?resize=` of the Svelte grid's
       e2e harness as the pattern, and change them only if a virtualized grid costs more than a frame.
-- [ ] **P88-T7 Grouping stays a non-goal; record why.** In the data-grid spec: a grouped or expandable grid is the APG
+- [x] **P88-T7 Grouping stays a non-goal; record why.** (done 2026-12-29) In the data-grid spec: a grouped or expandable grid is the APG
       treegrid pattern (`aria-level`, `aria-expanded`, `aria-setsize`, `aria-posinset`, its own keyboard model), to
-      ship only with screen-reader sessions and an adopter asking.
+      ship only with screen-reader sessions and an adopter asking. _(2026-12-29: Recorded in
+      `lily-design-system-svelte-data-grid/spec/index.md` §9 alongside the EliteGrid aggregation/export rules and a link
+      to `recipes/table/row-details.html`.)_
 
 Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
 model, fuzzy ranking, a feature registry with gated types, devtools.
@@ -5195,9 +5197,10 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       its own `lang`. Recipe and an HTML example page; no component.
 - [ ] P95-T3 A Te Reo Māori label pack, `mi-001`, as an unreviewed draft in every `*-locale-translations` package; ask for
       a native-speaker review.
-- [ ] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
+- [x] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
       Accessibility Directive, Section 508, the Accessible Canada Act, Australia's DDA, Legge Stanca, Ley 26.653) to WCAG 2.2,
-      with what stays the adopter's (a statement, a feedback route).
+      with what stays the adopter's (a statement, a feedback route). _(Done 2026-12-29: added "Regional accessibility laws
+      and standards" to `spec/accessibility/index.md`, linking the EU statement recipe and Lily's self-assessed ACR.)_
 - [x] P95-T5 An accessibility statement page recipe with the headings the EU directive asks for, all words the adopter's.
       Done: `recipes/article-layout/accessibility-statement.html`, the headings of the annex to Commission Implementing
       Decision (EU) 2018/1523, with a note on where else to look.

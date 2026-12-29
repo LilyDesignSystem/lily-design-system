@@ -506,6 +506,27 @@ pagination on 2026-12-26: §8.180.) See §2 and
 [spec/helpers/index.md § data-grid contract](../../spec/helpers/index.md)
 for the reasoning behind each.
 
+**Why row grouping and expandable rows remain a non-goal (tasks.md P88-T7).**
+A grouped or expandable grid is not a `role="grid"` with a few extra
+rows — it is the WAI-ARIA APG **Treegrid** pattern (`role="treegrid"`),
+which requires `aria-level`, `aria-expanded`, `aria-setsize` and
+`aria-posinset` on every row plus its own keyboard model (Right/Left
+arrow expanding, collapsing and moving between parent and child rows
+alongside cell navigation). Shipping a treegrid without real
+screen-reader sessions (VoiceOver, NVDA, JAWS) risks broken hierarchy
+announcements and trapped focus, so grouping stays out of `data-grid`
+until an adopter asks and screen-reader evidence can ship with it.
+For a flat table that only needs per-row disclosure details, use the
+[row-details recipe](../../recipes/table/row-details.html) instead.
+If grouping is ever built, it must also follow the aggregation and
+export rules recorded in
+[spec/lessons/elitegrid.dev](../../spec/lessons/elitegrid.dev/index.md):
+a group heading cell stays blank in any column with no total (never
+copying the first row's value); totals are computed from the underlying
+rows rather than from subtotals (so averages and ratios stay exact);
+the grouped column is always included in exports regardless of which
+groups are expanded; and grouping by date requires an explicit period.
+
 Virtualization shipped in 0.6.0 (§13). The two lessons from §11 that
 were recorded here for it still apply to any change to it: measure the viewport in `$effect.pre`, not `$effect` —
 the window size must be known before the paint that uses it, or the

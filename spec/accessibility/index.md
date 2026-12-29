@@ -140,15 +140,28 @@ views still end the label with a plain space, and Web Components has no examples
 - [testing](../testing/index.md) — Playwright, axe-core, and per-framework test suites
 - [internationalization](../internationalization/index.md) — consumer-supplied labels that double as accessible names
 
+## Regional accessibility laws and standards (tasks.md P95-T4)
+
+Lily targets **WCAG 2.2 AAA** and **WAI-ARIA APG 1.2** across every component and theme. Most national and regional
+public-sector accessibility laws reference WCAG 2.0, 2.1 or 2.2 AA (often via EN 301 549), so meeting Lily's technical
+contract covers the component-level markup, keyboard, ARIA and contrast requirements — while legal, editorial and
+organisational duties always remain the adopting service's responsibility.
+
+| Region / Jurisdiction | Law or standard                                                        | Technical baseline mapped to WCAG 2.2                                                                           | What stays the adopter's responsibility                                                                                                                                                                |
+| --------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| European Union        | EN 301 549, Web Accessibility Directive (2016/2102), Accessibility Act | EN 301 549 Chapter 9 maps directly to WCAG 2.1 AA (subset of Lily's WCAG 2.2 AAA target); future update to 2.2. | Published accessibility statement ([statement recipe](../../recipes/article-layout/accessibility-statement.html)), feedback & enforcement procedure, disproportionate burden review, authored content. |
+| France                | RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité)       | 106 criteria mapped to WCAG 2.1 A/AA (subset of WCAG 2.2 AAA); adds French-specific HTML/document checks.       | Mandatory compliance declaration (mention _non/partiellement/totalement conforme_ on home page), multi-year accessibility plan, annual action plan, Défenseur des droits contact.                      |
+| United States         | Section 508 of the Rehabilitation Act (Revised 2017)                   | Incorporates WCAG 2.0 A/AA by reference (subset of WCAG 2.2 AAA); Chapter 5 covers software/web apps.           | Service-level ACR/VPAT (see Lily's self-assessed [ACR](../../docs/accessibility-conformance-report.md) as a starting input), agency procurement review, authored content and documents.                |
+| Canada                | Accessible Canada Act (ACA) & CAN/ASC-EN 301 549                       | Adopts EN 301 549 (WCAG 2.1 AA, subset of WCAG 2.2 AAA) for federally regulated entities and ICT procurement.   | Multi-year accessibility plan, annual progress reports, public feedback process (including anonymous feedback) and consultation with persons with disabilities.                                        |
+| Australia             | Disability Discrimination Act 1992 (DDA) & Digital Service Standard    | Australian Government standard mandates WCAG 2.1/2.2 AA (subset of Lily's WCAG 2.2 AAA target).                 | Agency accessibility statement, alternative-format contact route, user testing with people with disability, and non-HTML document accessibility.                                                       |
+| Italy                 | Legge Stanca (Legge 4/2004) & AgID Linee Guida sull'Accessibilità      | References EN 301 549 / WCAG 2.1 AA (subset of WCAG 2.2 AAA), aligned with the EU Web Accessibility Directive.  | Annual AgID _Dichiarazione di accessibilità_ via the AgID portal, _meccanismo di feedback_ link in the site footer, annual accessibility objectives (_obiettivi di accessibilità_).                    |
+| Argentina             | Ley 26.653 (Accesibilidad de la Información en las Páginas Web)        | Requires WCAG 2.0 AA (subset of WCAG 2.2 AAA) for national public administration and state-funded web sites.    | Institutional accessibility statement, ONTI compliance review, plain-language and alternative-format contact channel for authored content.                                                             |
+
 ## Sources
 
 - [AGENTS/accessibility.md](../../AGENTS/accessibility.md)
 - [AGENTS/headless.md](../../AGENTS/headless.md)
 - [spec/index.md](../index.md) §4.2 (Accessibility), §11.5 (axe-core audit)
-
----
-
-Lily™ and Lily Design System™ are trademarks.
 
 ## Live regions in bars and menus (2026-12-13, tasks.md P75-T5)
 
@@ -165,3 +178,7 @@ So no shared announcer is added. Put a status inside the item it describes ("Inb
 beside the menu or tab bar, never between its items. `e2e/live-regions-in-bars.spec.ts` checks both the passing places and
 that a badge moved between the menu items fails. A test that moves nodes waits for hydration first: SvelteKit's hydration
 removed a node moved before it finished, and axe then saw nothing to report.
+
+---
+
+Lily™ and Lily Design System™ are trademarks.
