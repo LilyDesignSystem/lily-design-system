@@ -79,12 +79,56 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | React TextSizePicker        | 98.7% (150 of 152)           | 92.5% (124 of 134)      | 100.0% (44 of 44)       | 97.3% (178 of 183)        |
 | React ThemePicker           | 99.0% (192 of 194)           | 93.1% (175 of 188)      | 100.0% (55 of 55)       | 97.4% (228 of 234)        |
 | React TimeZonePicker        | 91.2% (134 of 147)           | 77.9% (102 of 131)      | 86.4% (38 of 44)        | 86.6% (155 of 179)        |
-| **All measured packages**   | **98.0%** (76,219 of 77,761) |                         |                         |                           |
+| Vue Calendar                | 98.1% (513 of 523)           | 89.8% (624 of 695)      | 97.1% (168 of 173)      | 96.3% (607 of 630)        |
+| Vue ColorPicker             | 94.9% (94 of 99)             | 84.2% (80 of 95)        | 88.6% (31 of 35)        | 90.1% (100 of 111)        |
+| Vue DataGrid                | 98.1% (631 of 643)           | 90.0% (791 of 879)      | 99.2% (250 of 252)      | 96.4% (756 of 784)        |
+| Vue DateTimePicker          | 95.7% (684 of 715)           | 85.9% (671 of 781)      | 95.6% (175 of 183)      | 92.3% (818 of 886)        |
+| Vue Filter                  | 98.4% (121 of 123)           | 83.0% (112 of 135)      | 93.2% (55 of 59)        | 92.5% (136 of 147)        |
+| Vue GanttChart              | 97.3% (498 of 512)           | 90.6% (627 of 692)      | 95.0% (171 of 180)      | 95.4% (582 of 610)        |
+| Vue KanbanBoard             | 94.1% (643 of 683)           | 84.8% (738 of 870)      | 93.2% (205 of 220)      | 92.5% (763 of 825)        |
+| Vue LinkPicker              | 94.5% (104 of 110)           | 91.2% (83 of 91)        | 93.8% (30 of 32)        | 92.9% (117 of 126)        |
+| Vue LocalePicker            | 93.6% (162 of 173)           | 83.0% (142 of 171)      | 98.0% (49 of 50)        | 91.7% (189 of 206)        |
+| Vue LocaleTranslations      | 100.0% (214 of 214)          | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
+| Vue MarkdownEditor          | 100.0% (66 of 66)            | 84.2% (32 of 38)        | 100.0% (20 of 20)       | 98.7% (74 of 75)          |
+| Vue MenuPicker              | 88.8% (79 of 89)             | 85.9% (67 of 78)        | 89.3% (25 of 28)        | 88.0% (95 of 108)         |
+| Vue MotionPicker            | 97.7% (128 of 131)           | 93.6% (117 of 125)      | 100.0% (45 of 45)       | 96.7% (148 of 153)        |
+| Vue OrgEditor               | 100.0% (69 of 69)            | 86.0% (37 of 43)        | 100.0% (20 of 20)       | 98.7% (77 of 78)          |
+| Vue PickerBar               | 78.6% (11 of 14)             | 93.1% (27 of 29)        | 62.5% (5 of 8)          | 78.6% (11 of 14)          |
+| Vue RecordEditor            | 97.7% (294 of 301)           | 86.1% (309 of 359)      | 93.3% (111 of 119)      | 96.5% (333 of 345)        |
+| Vue SearchPicker            | 98.8% (81 of 82)             | 89.1% (57 of 64)        | 100.0% (30 of 30)       | 98.0% (96 of 98)          |
+| Vue SettingsPicker          | 88.8% (79 of 89)             | 85.9% (67 of 78)        | 89.3% (25 of 28)        | 88.0% (95 of 108)         |
+| Vue SharePicker             | 96.9% (126 of 130)           | 90.8% (89 of 98)        | 100.0% (36 of 36)       | 95.4% (144 of 151)        |
+| Vue TextSizePicker          | 99.3% (133 of 134)           | 94.4% (118 of 125)      | 100.0% (46 of 46)       | 98.1% (158 of 161)        |
+| Vue ThemePicker             | 99.5% (182 of 183)           | 97.0% (161 of 166)      | 100.0% (64 of 64)       | 99.1% (212 of 214)        |
+| Vue TimeZonePicker          | 94.5% (120 of 127)           | 87.2% (102 of 117)      | 91.3% (42 of 46)        | 92.7% (140 of 151)        |
+| Solid Calendar              | 98.4% (872 of 886)           | 87.8% (700 of 797)      | 97.3% (366 of 376)      | 96.7% (1,075 of 1,112)    |
+| Solid ColorPicker           | 97.0% (196 of 202)           | 87.4% (167 of 191)      | 96.3% (77 of 80)        | 94.9% (261 of 275)        |
+| Solid DataGrid              | 98.7% (1,103 of 1,118)       | 90.7% (935 of 1,031)    | 99.1% (544 of 549)      | 97.6% (1,400 of 1,434)    |
+| Solid DateTimePicker        | 97.0% (928 of 957)           | 88.5% (812 of 917)      | 97.0% (320 of 330)      | 94.4% (1,195 of 1,266)    |
+| Solid Filter                | 99.2% (260 of 262)           | 87.4% (187 of 214)      | 97.3% (145 of 149)      | 97.0% (351 of 362)        |
+| Solid GanttChart            | 98.8% (819 of 829)           | 89.4% (680 of 761)      | 97.7% (381 of 390)      | 97.4% (1,008 of 1,035)    |
+| Solid KanbanBoard           | 95.4% (1,005 of 1,054)       | 85.2% (837 of 982)      | 95.2% (398 of 418)      | 93.9% (1,208 of 1,286)    |
+| Solid LinkPicker            | 95.5% (147 of 154)           | 89.1% (106 of 119)      | 96.7% (58 of 60)        | 93.5% (174 of 186)        |
+| Solid LocalePicker          | 95.0% (208 of 219)           | 84.0% (173 of 206)      | 98.8% (81 of 82)        | 93.5% (257 of 275)        |
+| Solid LocaleTranslations    | 100.0% (214 of 214)          | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
+| Solid MarkdownEditor        | 98.9% (94 of 95)             | 89.8% (88 of 98)        | 100.0% (35 of 35)       | 98.4% (121 of 123)        |
+| Solid MenuPicker            | 91.1% (113 of 124)           | 83.0% (73 of 88)        | 92.2% (47 of 51)        | 90.3% (140 of 155)        |
+| Solid MotionPicker          | 97.7% (172 of 176)           | 90.8% (138 of 152)      | 100.0% (77 of 77)       | 96.4% (212 of 220)        |
+| Solid OrgEditor             | 99.0% (98 of 99)             | 90.5% (95 of 105)       | 100.0% (35 of 35)       | 98.4% (125 of 127)        |
+| Solid PickerBar             | 100.0% (44 of 44)            | 88.9% (16 of 18)        | 100.0% (28 of 28)       | 100.0% (46 of 46)         |
+| Solid RecordEditor          | 97.7% (467 of 478)           | 87.9% (328 of 373)      | 98.1% (318 of 324)      | 96.3% (701 of 728)        |
+| Solid SearchPicker          | 99.2% (126 of 127)           | 91.1% (92 of 101)       | 100.0% (56 of 56)       | 98.1% (156 of 159)        |
+| Solid SettingsPicker        | 91.1% (113 of 124)           | 83.0% (73 of 88)        | 92.2% (47 of 51)        | 90.3% (140 of 155)        |
+| Solid SharePicker           | 97.3% (178 of 183)           | 90.4% (122 of 135)      | 98.6% (69 of 70)        | 95.5% (213 of 223)        |
+| Solid TextSizePicker        | 98.9% (177 of 179)           | 91.4% (139 of 152)      | 100.0% (79 of 79)       | 97.3% (219 of 225)        |
+| Solid ThemePicker           | 99.2% (244 of 246)           | 93.7% (207 of 221)      | 100.0% (105 of 105)     | 98.1% (306 of 312)        |
+| Solid TimeZonePicker        | 90.8% (158 of 174)           | 79.9% (119 of 149)      | 88.8% (71 of 80)        | 88.2% (194 of 220)        |
+| **All measured packages**   | **97.9%** (88,559 of 90,487) |                         |                         |                           |
 
 Vitest with `@vitest/coverage-v8` measures the shared modules and the source files under each web catalog's `components/`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte and React helper suites measure their top-level runtime TypeScript, Svelte and TSX files. The LocaleTranslations
+Svelte, React, Vue and Solid helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
 suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses `dotnet test` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.

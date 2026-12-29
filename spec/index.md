@@ -40,7 +40,7 @@ coding agents.
 - [tooling](tooling/index.md): The `bin/` scripts, the rsync sync model, `bin/test` verification.
 - [monorepo-github-pages](monorepo-github-pages/index.md): Publishing the docs site via git subtree to a read-only sibling export repo (the one subtree left).
 - [homepage](homepage/index.md): The docs site's home page: the hero, then exactly six tile cards (1×6, 2×3, 3×2 or 6×1), the column rules, the proposed six, and today's gap.
-- [testing](testing/index.md): Per-framework test suites, coverage floors for shared modules, catalogs, Svelte, React and Blazor helpers, Storybook, Playwright, benchmark controls, axe and responsive checks.
+- [testing](testing/index.md): Per-framework test suites, coverage floors for shared modules, catalogs, Svelte, React, Vue, Solid and Blazor helpers, Storybook, Playwright, benchmark controls, axe and responsive checks.
 - [frameworks](frameworks/index.md): The seven framework pairs (plus the unpaired, Web Components catalog), per-framework file shapes and idioms, the copy-pattern.
 - [headless-improvements](headless-improvements/index.md): Research note: what the helpers gained that the `*-headless` libraries should own — table-part props, a grid keyboard primitive, a shared core, unused headless components.
 - [helpers](helpers/index.md): The helper packages (one top-level subproject each): the 11 pickers and `picker-bar`, the [data grid](helpers/index.md#data-grid-contract), the [Kanban board](helpers/index.md#kanban-board-contract), the [Gantt chart](helpers/index.md#gantt-chart-contract), the [calendar and its event placement rules](helpers/index.md#calendar-contract), other grid-like helpers and editors, their contracts, manifests, tooltips, and publish pipeline.

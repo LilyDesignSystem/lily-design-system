@@ -661,6 +661,14 @@ jobs:
           - react-gantt-chart,react-date-time-picker,react-record-editor,react-markdown-editor,react-org-editor,react-locale-translations
           - react-link-picker,react-locale-picker,react-menu-picker,react-motion-picker,react-search-picker,react-settings-picker
           - react-picker-bar,react-share-picker,react-text-size-picker,react-theme-picker,react-time-zone-picker
+          - vue-data-grid,vue-calendar,vue-color-picker,vue-filter,vue-kanban-board
+          - vue-gantt-chart,vue-date-time-picker,vue-record-editor,vue-markdown-editor,vue-org-editor,vue-locale-translations
+          - vue-link-picker,vue-locale-picker,vue-menu-picker,vue-motion-picker,vue-search-picker,vue-settings-picker
+          - vue-picker-bar,vue-share-picker,vue-text-size-picker,vue-theme-picker,vue-time-zone-picker
+          - solid-data-grid,solid-calendar,solid-color-picker,solid-filter,solid-kanban-board
+          - solid-gantt-chart,solid-date-time-picker,solid-record-editor,solid-markdown-editor,solid-org-editor,solid-locale-translations
+          - solid-link-picker,solid-locale-picker,solid-menu-picker,solid-motion-picker,solid-search-picker,solid-settings-picker
+          - solid-picker-bar,solid-share-picker,solid-text-size-picker,solid-theme-picker,solid-time-zone-picker
           - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
           - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
           - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker

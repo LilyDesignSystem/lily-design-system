@@ -38,6 +38,7 @@
     "@lilydesignsystem/vue-headless": "^0.18.0",
     "@testing-library/vue": "^8.1.0",
     "@vitejs/plugin-vue": "^6.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^31.3.0",
     "typescript": "^5.9.3",

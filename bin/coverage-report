@@ -289,7 +289,7 @@ function helperCoverage(framework, slug, extPattern) {
     const files = readdirSync(cwd).filter(
         (file) =>
             extPattern.test(file) &&
-            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$|^vitest-setup\./.test(
+            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$|^vitest-setup\.|^test-(act|utils)\.ts$/.test(
                 file,
             ) &&
             (loader || !copies.includes(file)),
@@ -328,6 +328,16 @@ const PACKAGES = [
         key: "react-" + slug,
         name: "React " + helperName(slug),
         run: () => helperCoverage("react", slug, /\.(ts|tsx)$/),
+    })),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "vue-" + slug,
+        name: "Vue " + helperName(slug),
+        run: () => helperCoverage("vue", slug, /\.(ts|vue)$/),
+    })),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "solid-" + slug,
+        name: "Solid " + helperName(slug),
+        run: () => helperCoverage("solid", slug, /\.(ts|tsx)$/),
     })),
 ];
 
@@ -464,7 +474,7 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte and React helper suites measure their top-level runtime TypeScript, Svelte and TSX files. The LocaleTranslations
+Svelte, React, Vue and Solid helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
 suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.

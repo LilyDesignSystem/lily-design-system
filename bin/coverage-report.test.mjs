@@ -18,6 +18,8 @@ function helpers(framework) {
 const blazorHelpers = helpers("blazor");
 const svelteHelpers = helpers("svelte");
 const reactHelpers = helpers("react");
+const vueHelpers = helpers("vue");
+const solidHelpers = helpers("solid");
 
 function fakeCoverlet(root, write) {
     for (const key of ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers])
@@ -52,6 +54,8 @@ function fixture(t) {
         "shared",
         ...svelteHelpers.map((slug) => "lily-design-system-" + slug),
         ...reactHelpers.map((slug) => "lily-design-system-" + slug),
+        ...vueHelpers.map((slug) => "lily-design-system-" + slug),
+        ...solidHelpers.map((slug) => "lily-design-system-" + slug),
         ...["svelte", "react", "solid", "vue", "web-components"].map(
             (key) => "lily-design-system-" + key + "-headless",
         ),
@@ -65,9 +69,12 @@ function fixture(t) {
                 name + (name.endsWith("locale-translations") ? "/loader.ts" : "/Widget.svelte"),
                 "",
             );
-        } else if (reactHelpers.includes(short)) {
+        } else if (reactHelpers.includes(short) || solidHelpers.includes(short)) {
             write(name + "/package.json", "{}");
             write(name + (name.endsWith("locale-translations") ? "/loader.ts" : "/Widget.tsx"), "");
+        } else if (vueHelpers.includes(short)) {
+            write(name + "/package.json", "{}");
+            write(name + (name.endsWith("locale-translations") ? "/loader.ts" : "/Widget.vue"), "");
         }
         write(
             name + "/node_modules/.bin/vitest",
@@ -78,7 +85,7 @@ fs.appendFileSync("../args", JSON.stringify(args) + "\\n");
 const dir = args.find(a => a.startsWith("--coverage.reportsDirectory=")).split("=")[1];
 fs.mkdirSync(dir, { recursive: true });
 const summary = JSON.parse(fs.readFileSync("../summary.json", "utf8"));
-const source = ["Widget.svelte", "Widget.tsx", "loader.ts"].find(file => fs.existsSync(file));
+const source = ["Widget.svelte", "Widget.tsx", "Widget.vue", "loader.ts"].find(file => fs.existsSync(file));
 if (source) {
     summary[require("node:path").resolve(source)] = summary["component.ts"];
     delete summary["component.ts"];
@@ -132,6 +139,14 @@ test("CI measures every package in the floor exactly once", () => {
         keys.filter((key) => key.startsWith("react-")),
         ["react-headless", ...reactHelpers].sort(),
     );
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("vue-")),
+        ["vue-headless", ...vueHelpers].sort(),
+    );
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("solid-")),
+        ["solid-headless", ...solidHelpers].sort(),
+    );
     assert.ok(workflow.includes("contains(matrix.suites, 'blazor-')"));
 });
 
@@ -159,10 +174,12 @@ test("updating the floor never writes a regression, even with a new package", (t
     // The shared loaders have their own floors but their duplicates must add no lines.
     assert.match(read("coverage-floor.tsv"), /svelte-locale-translations\t1\t0\n/);
     assert.match(read("coverage-floor.tsv"), /react-locale-translations\t1\t0\n/);
+    assert.match(read("coverage-floor.tsv"), /vue-locale-translations\t1\t0\n/);
+    assert.match(read("coverage-floor.tsv"), /solid-locale-translations\t1\t0\n/);
     const suites = read("coverage-floor.tsv")
         .split("\n")
         .filter((row) => row && !row.startsWith("#"));
-    const unique = suites.length - 2;
+    const unique = suites.length - 4;
     assert.ok(read("docs/coverage.md").includes(`(${4 * unique} of ${5 * unique})`));
     assert.match(read("docs/coverage.md"), /80\.0%/);
     assert.match(read("docs/coverage-badge.svg"), /coverage: 80%/);
