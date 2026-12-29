@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.23.1 — 2026-12-29
+
+- **Fixed:** disabling a `lily-file-upload` also disables its input, clears the drag indicator and ignores late file selections.
+
 ## 0.23.0 — 2026-12-28
 
 - **Fixed:** `lily-file-upload` with `drop-zone` has `data-drop-zone` on its root, as the other catalogs set it (tasks.md P96-T76).

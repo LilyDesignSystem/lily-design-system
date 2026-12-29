@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.12.2 — 2026-12-29
+
 - Descending sort now reverses custom comparers that return `int.MinValue`.
 - Changing `RowId` refreshes row identities. Select-all now tracks the current filter, page and selection, and delayed callbacks no longer reset the Shift-click anchor or repeat older announcements.
 - Pending person edits and undo detect changes made inside the original list. Date editors display the calendar day of `DateOnly` and `DateTime` values and preserve unchanged values. Accepting an unchanged link keeps its record even without a label.

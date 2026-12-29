@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-29
+
 - Added `Filter`, `Compare` and `SearchText`. Search shows matching tasks with their ancestors, including tasks under collapsed parents. Clearing the search restores collapse. Copy and export include all tasks by default and follow the chart order.
 - Fixed keyboard moves from outside the chart, final-day overflow, weekend shading for short weeks and months, and stale virtual rows after filtering. Day columns accept Sunday as 0 or 7. The working calendar is evaluated once per column across all rows.
 

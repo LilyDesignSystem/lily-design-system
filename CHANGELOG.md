@@ -11,8 +11,12 @@ highlights.
 
 ## Unreleased
 
-- **Added** sortable list move announcements to all 64 label packs. The 63 translations outside English are unreviewed drafts.
+## 0.13.0 — 2026-12-29
 
+- **Fixed** in all web and Blazor calendars, a long event is placed only on the days shown and keeps its dates in exports.
+- **Fixed** in the kanban boards, a group move reserves its capacity before an asynchronous save; in the Gantt charts, a keyboard move cannot wrap off the chart.
+- **Fixed** in Blazor, a malformed stored date or time is refused without throwing.
+- **Added** sortable list move announcements to all 64 label packs. The 63 translations outside English are unreviewed drafts.
 - **Fixed** in Web Components, disabling a file upload clears its drag indicator and prevents late file selections.
 - **Fixed** in Svelte, `DescriptionList` now applies an optional `label` to the native list as `aria-label`.
 

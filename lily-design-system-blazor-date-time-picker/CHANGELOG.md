@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.3.6 — 2026-12-29
+
+- **Fixed:** a stored date or time written with non-ASCII digits, or with year 0, is refused without throwing.
+
 ## 0.3.5 — 2026-12-27
 
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.

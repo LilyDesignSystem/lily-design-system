@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.8.0 — 2026-12-29
+
 - **Added** `LocaleTranslations.SortableMoveAnnouncement(locale)` and `sortable.moveAnnouncement` for a polite status after a move in all 64 packs (P77-T2). The 63 translations outside English are unreviewed drafts.
 
 ## 0.7.0 — 2026-12-27

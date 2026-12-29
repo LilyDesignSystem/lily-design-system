@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.10.1 — 2026-12-29
+
 - Moving selected cards into a column with a strict work-in-progress limit now fills the remaining spaces even when the first move is still saving.
 - Searching or collapsing rows keeps a keyboard tab stop on the board when rows remain. Changing a selection list in place updates which cards are selected.
 

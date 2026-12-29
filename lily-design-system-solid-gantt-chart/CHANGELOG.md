@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.3.1 — 2026-12-29
+
 - Alt+Arrow and Alt+Shift+Arrow leave the task unchanged when the edge being moved falls outside the chart. Previously a rightward move could jump to the first column.
 
 ## 0.3.0 — 2026-12-28

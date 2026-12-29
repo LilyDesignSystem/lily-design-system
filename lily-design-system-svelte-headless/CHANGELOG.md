@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.27.1 — 2026-12-29
+
 - **Fixed** `DescriptionList` now uses its optional `label` as the accessible name of the list. An explicit `aria-label` still takes precedence.
 
 ## 0.27.0 — 2026-12-28

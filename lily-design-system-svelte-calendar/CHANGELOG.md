@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.2 — 2026-12-29
+
 - Date keys now require exact `YYYY-MM-DD` values, including when the date picker accepts surrounding spaces. Invalid dates can no longer stall event placement or agenda rendering. The calendar expands long events only over displayed days and keeps their original start and end dates in exports.
 
 ## 0.9.1 — 2026-12-28
