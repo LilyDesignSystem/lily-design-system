@@ -1,6 +1,6 @@
 {
   "name": "@lilydesignsystem/web-components-headless",
-  "version": "0.23.1",
+  "version": "0.23.2",
   "engines": {
     "node": ">=26"
   },

@@ -7,6 +7,10 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.21.1 — 2026-12-29
+
+- The code is unchanged from 0.21.0. Released straight to npm `latest`.
+
 ## 0.21.0 — 2026-12-28
 
 - **Fixed:** a `.field` has `data-invalid` while its error is shown, as the component catalogs set it, so `.field[data-invalid]` styles work (tasks.md P96-T76).

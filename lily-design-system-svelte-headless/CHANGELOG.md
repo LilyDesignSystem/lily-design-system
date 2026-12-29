@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.27.2 — 2026-12-29
+
+- The code is unchanged from 0.27.1. Released straight to npm `latest`.
+
 ## 0.27.1 — 2026-12-29
 
 - **Fixed** `DescriptionList` now uses its optional `label` as the accessible name of the list. An explicit `aria-label` still takes precedence.

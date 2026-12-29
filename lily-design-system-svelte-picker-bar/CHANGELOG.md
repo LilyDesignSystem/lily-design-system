@@ -7,6 +7,10 @@ change what a page shows. The monorepo's root
 
 ## Unreleased
 
+## 0.13.2 — 2026-12-29
+
+- The code is unchanged from 0.13.1. Released straight to npm `latest`.
+
 ## 0.13.1 — 2026-12-27
 
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.

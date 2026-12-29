@@ -5,6 +5,10 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.21.1 — 2026-12-29
+
+- The code is unchanged from 0.21.0. Released straight to npm `latest`.
+
 ## 0.21.0 — 2026-12-28
 
 - **Fixed:** `GoToTop` and `SectionLink` link to `#top` when no `href` is given, as the other catalogs do; before, the `<a>` had no `href`, so the keyboard could not reach it (tasks.md P96-T76).

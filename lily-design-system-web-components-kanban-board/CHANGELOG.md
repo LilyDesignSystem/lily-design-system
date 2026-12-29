@@ -5,6 +5,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.4 — 2026-12-29
+
+- The code is unchanged from 0.9.3. Released straight to npm `latest`.
+
 ## 0.9.3 — 2026-12-29
 
 - Moving selected cards into a column with a strict work-in-progress limit now fills the remaining spaces even when the first move is still saving.

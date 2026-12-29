@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.11.2 — 2026-12-29
+
+- The code is unchanged from 0.11.1. Released straight to npm `latest`.
+
 ## 0.11.1 — 2026-12-29
 
 - Alt+Arrow and Alt+Shift+Arrow leave the task unchanged when the edge being moved falls outside the chart. Previously a rightward move could jump to the first column.

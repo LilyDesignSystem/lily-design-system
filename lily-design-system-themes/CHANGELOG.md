@@ -7,6 +7,10 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+## 0.18.1 — 2026-12-29
+
+- The code is unchanged from 0.18.0. Released straight to npm `latest`.
+
 ## 0.18.0 — 2026-12-27
 
 - **Fixed (looks, can change layout):** the themes drew the turning ring on the `loading` and `progress-spinner` box itself, 1.5rem square, so the words inside, which the docs ask for, were squeezed into it and turned with it, in all 74 themes. The element is now `inline-flex` and draws the ring as `::before`, the same size as before; an `aria-hidden="true"` child replaces the ring. If you restyled the ring through `.loading` or `.progress-spinner` (its `width`, `border` or `animation`), target `::before` instead (tasks.md P92-T3c).
