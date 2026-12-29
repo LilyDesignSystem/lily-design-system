@@ -40,6 +40,12 @@ export default defineConfig({
             "@lilydesignsystem/svelte-theme-picker": fileURLToPath(
                 new URL("../lily-design-system-svelte-theme-picker/dist/index.js", import.meta.url),
             ),
+            "@lilydesignsystem/svelte-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-svelte-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

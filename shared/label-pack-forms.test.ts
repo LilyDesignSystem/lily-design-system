@@ -1,4 +1,5 @@
 // The form components' words from a pack (the Roadmaps tracker, "helpers keyed by component props", 2026-12-16).
+/// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
 import {
     characterCounterMessages,

@@ -340,13 +340,20 @@ moved to the other matching option and back. Testing candidate confirmation with
 
 [`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/` and the Svelte, React, Vue,
 Solid, Web Components and Blazor headless catalogs. The badge in the repository index uses total covered lines divided by
-total measured lines. The Blazor identifier catalog and all 21 Blazor helpers have separate rows. The remaining
-catalogs and other frameworks’ helpers still need floors (P99-T9).
+total measured lines. The Blazor identifier catalog, all 21 Blazor helpers and all 22 Svelte helpers have separate rows.
+The remaining catalogs and other frameworks’ helpers still need floors (P99-T9).
+
+Svelte helpers ship runtime files from the package root. The coverage runner lists these files independently
+of the tests, excludes fixtures, tooling and byte-identical shared modules, and checks for omissions in Vitest’s
+summary. The LocaleTranslations loader consists of shared modules and a barrel. Its own tests have a coverage
+floor, but only the original modules contribute to the overall line count. Filtered helper runs build the
+sibling packages that the test aliases resolve from `dist/` before running Vitest.
 
 Each Blazor test project runs with a Coverlet inclusion filter for its own production assembly. The report must
 contain exactly that assembly. This keeps, for example, the calendar’s use of the date/time picker from counting
 the picker twice. The check measures .NET lines and branches. It does not measure JavaScript interop files.
-`bin/coverage-report.test.mjs` compares the Blazor floors with `bin/list-helper-packages blazor` and the complete
+
+`bin/coverage-report.test.mjs` compares both helper lists with `bin/list-helper-packages` and the complete
 set of floors with the CI matrix.
 
 Run `bin/ci --job coverage-floor` to check all measured packages or append a comma-separated list of keys from

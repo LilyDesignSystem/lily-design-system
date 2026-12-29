@@ -6,13 +6,17 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-const blazorHelpers = execFileSync("bin/list-helper-packages", ["blazor"], {
-    cwd: new URL("../", import.meta.url),
-    encoding: "utf8",
-})
-    .trim()
-    .split("\n")
-    .map((name) => name.replace(/^lily-design-system-/, ""));
+function helpers(framework) {
+    return execFileSync("bin/list-helper-packages", [framework], {
+        cwd: new URL("../", import.meta.url),
+        encoding: "utf8",
+    })
+        .trim()
+        .split("\n")
+        .map((name) => name.replace(/^lily-design-system-/, ""));
+}
+const blazorHelpers = helpers("blazor");
+const svelteHelpers = helpers("svelte");
 
 function fakeCoverlet(root, write) {
     for (const key of ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers])
@@ -45,12 +49,20 @@ function fixture(t) {
     copyFileSync(new URL("./coverage-report", import.meta.url), join(root, "bin/coverage-report"));
     for (const name of [
         "shared",
+        ...svelteHelpers.map((slug) => "lily-design-system-" + slug),
         ...["svelte", "react", "solid", "vue", "web-components"].map(
             (key) => "lily-design-system-" + key + "-headless",
         ),
     ]) {
         for (const dir of ["components", "node_modules/@vitest/coverage-v8", "node_modules/.bin"])
             mkdirSync(join(root, name, dir), { recursive: true });
+        if (svelteHelpers.includes(name.replace(/^lily-design-system-/, ""))) {
+            write(name + "/package.json", "{}");
+            write(
+                name + (name.endsWith("locale-translations") ? "/loader.ts" : "/Widget.svelte"),
+                "",
+            );
+        }
         write(
             name + "/node_modules/.bin/vitest",
             `#!/usr/bin/env node
@@ -59,7 +71,13 @@ const args = process.argv.slice(2);
 fs.appendFileSync("../args", JSON.stringify(args) + "\\n");
 const dir = args.find(a => a.startsWith("--coverage.reportsDirectory=")).split("=")[1];
 fs.mkdirSync(dir, { recursive: true });
-fs.copyFileSync("../summary.json", dir + "/coverage-summary.json");
+const summary = JSON.parse(fs.readFileSync("../summary.json", "utf8"));
+const source = ["Widget.svelte", "loader.ts"].find(file => fs.existsSync(file));
+if (source) {
+    summary[require("node:path").resolve(source)] = summary["component.ts"];
+    delete summary["component.ts"];
+}
+fs.writeFileSync(dir + "/coverage-summary.json", JSON.stringify(summary));
 `,
         );
     }
@@ -100,6 +118,10 @@ test("CI measures every package in the floor exactly once", () => {
         keys.filter((key) => key.startsWith("blazor-")),
         ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers].sort(),
     );
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("svelte-")),
+        ["svelte-headless", ...svelteHelpers].sort(),
+    );
     assert.ok(workflow.includes("contains(matrix.suites, 'blazor-')"));
 });
 
@@ -110,6 +132,7 @@ test("updating the floor never writes a regression, even with a new package", (t
     mkdirSync(join(root, "node_modules/.bin"), { recursive: true });
     write("node_modules/.bin/prettier", "#!/bin/sh\ncat\n");
     write("bin/pnpm", '#!/bin/sh\ntest "$1" = build\n');
+    write("shared/loader.ts", "");
     const original = "blazor-headless\t1\t0\n";
     write("coverage-floor.tsv", original);
     write("docs/coverage.md", "previous");
@@ -123,8 +146,55 @@ test("updating the floor never writes a regression, even with a new package", (t
     assert.equal(improvement.status, 0, improvement.stderr);
     assert.match(read("coverage-floor.tsv"), /blazor-headless\t1\t1\n/);
     assert.match(read("coverage-floor.tsv"), /web-components-headless\t1\t0\n/);
+    // The shared loader has its own floor but its duplicate must add no lines.
+    assert.match(read("coverage-floor.tsv"), /svelte-locale-translations\t1\t0\n/);
+    const suites = read("coverage-floor.tsv")
+        .split("\n")
+        .filter((row) => row && !row.startsWith("#"));
+    const unique = suites.length - 1;
+    assert.ok(read("docs/coverage.md").includes(`(${4 * unique} of ${5 * unique})`));
     assert.match(read("docs/coverage.md"), /80\.0%/);
     assert.match(read("docs/coverage-badge.svg"), /coverage: 80%/);
+});
+
+test("filtered Svelte helpers build local dependencies once and measure only shipped sources", (t) => {
+    const { run, write, read } = fixture(t);
+    const calendar = "lily-design-system-svelte-calendar/";
+    const manifest = JSON.stringify({
+        peerDependencies: { "@lilydesignsystem/svelte-headless": "*" },
+        dependencies: { "@lilydesignsystem/svelte-date-time-picker": "*" },
+    });
+    write(calendar + "package.json", manifest);
+    write("lily-design-system-svelte-gantt-chart/package.json", manifest);
+    write("bin/pnpm", '#!/bin/sh\ntest "$1" = build || exit 1\nbasename "$PWD" >> ../built\n');
+    write("coverage-floor.tsv", "svelte-calendar\t1\t0\nsvelte-gantt-chart\t1\t0\n");
+    write("shared/dates.ts", "export {}");
+    write(calendar + "dates.ts", "export {}");
+    for (const name of [
+        "Widget.test.ts",
+        "Widget.test.svelte",
+        "WidgetTestHost.svelte",
+        "playwright.config.ts",
+        "render.bench.ts",
+        "e2e-port.ts",
+        "Widget.stories.ts",
+    ])
+        write(calendar + name, "");
+    const result = run("--only", "svelte-calendar,svelte-gantt-chart");
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(read("built").trim().split("\n"), [
+        "lily-design-system-svelte-headless",
+        "lily-design-system-svelte-date-time-picker",
+    ]);
+    const args = JSON.parse(read("args").split("\n")[0]);
+    assert.deepEqual(
+        args.filter((a) => a.startsWith("--coverage.include=")),
+        ["--coverage.include=Widget.svelte"],
+    );
+    write(calendar + "dates.ts", "export const drift = true;");
+    const missing = run("--only", "svelte-calendar");
+    assert.equal(missing.status, 1);
+    assert.match(missing.stderr, /coverage omitted dates\.ts/);
 });
 
 test("Blazor measures the requested assembly alone, even when helpers reference other projects", (t) => {

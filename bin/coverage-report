@@ -24,15 +24,16 @@ const top = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The package's byte-identical copies of shared/ modules (bin/sync-shared-modules keeps them so). They are measured once,
 // in shared/, where their tests live; counting them again in a catalog scores the same code by whichever catalog tests
 // happen to run it. A copy that has drifted is not identical, so it stays measured here (and bin/test fails on the drift).
-function sharedCopies(dir) {
+function sharedCopies(dir, root = "components") {
     const found = [];
     const sources = new Set(sharedSources(join(top, "shared")));
     const walk = (rel) => {
         for (const name of readdirSync(join(top, dir, rel))) {
             const path = rel ? `${rel}/${name}` : name;
             if (name === "node_modules") continue;
-            if (statSync(join(top, dir, path)).isDirectory()) walk(path);
-            else if (/\.ts$/.test(name) && !/\.(test|stories|d)\.ts$/.test(name)) {
+            if (statSync(join(top, dir, path)).isDirectory()) {
+                if (root) walk(path);
+            } else if (/\.ts$/.test(name) && !/\.(test|stories|d)\.ts$/.test(name)) {
                 const source = join(top, "shared", name);
                 if (
                     sources.has(name) &&
@@ -42,7 +43,7 @@ function sharedCopies(dir) {
             }
         }
     };
-    walk("components");
+    walk(root);
     return found;
 }
 
@@ -56,11 +57,16 @@ function validCounts(metric) {
     );
 }
 
-function vitestCoverage(dir, include, exclude = []) {
+function ensureVitest(dir) {
     const cwd = join(top, dir);
     if (!existsSync(join(cwd, "node_modules", "@vitest", "coverage-v8"))) {
         execFileSync("pnpm", ["install", "--frozen-lockfile"], { cwd, stdio: "inherit" });
     }
+    return cwd;
+}
+
+function vitestCoverage(dir, include, exclude = [], duplicates = []) {
+    const cwd = ensureVitest(dir);
     // The Web Components entry-point tests import the real package bundle.
     if (dir === "lily-design-system-web-components-headless") {
         execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
@@ -71,7 +77,7 @@ function vitestCoverage(dir, include, exclude = []) {
         "--coverage",
         "--coverage.reporter=json-summary",
         "--coverage.reportsDirectory=reports/coverage",
-        ...(include ? [`--coverage.include=${include}`] : []),
+        ...[].concat(include ?? []).map((file) => `--coverage.include=${file}`),
         // Story files are not code under test, and the coverage provider cannot parse a .stories.svelte file.
         "--coverage.exclude=**/*.stories.*",
         // A local, git-ignored assistant settings file can sit under components/; it is not code.
@@ -100,10 +106,9 @@ function vitestCoverage(dir, include, exclude = []) {
     if (!existsSync(report)) fail(dir + ": no coverage summary written");
     const summary = JSON.parse(readFileSync(report, "utf8"));
     if (!summary?.total) fail(dir + ": missing coverage totals");
-    if (dir === "shared") {
-        const missing = sharedSources(cwd).filter((file) => !summary[join(cwd, file)]);
-        if (missing.length) fail("shared coverage omitted " + missing.join(", "));
-    }
+    const required = dir === "shared" ? sharedSources(cwd) : Array.isArray(include) ? include : [];
+    const missing = required.filter((file) => !summary[join(cwd, file)]);
+    if (missing.length) fail(dir + " coverage omitted " + missing.join(", "));
     const { total, ...files } = summary;
     const entries = Object.entries(files);
     if (!entries.length) fail(dir + ": no file coverage");
@@ -119,7 +124,15 @@ function vitestCoverage(dir, include, exclude = []) {
         if (covered !== total[kind]?.covered || count !== total[kind]?.total)
             fail(`${dir}: ${kind} coverage total differs from file counts`);
     }
-    return total;
+    // The translation loader consists entirely of shared modules and a barrel.
+    // Keep its package test floor without counting its copies again in the badge.
+    const uniqueLines = { ...total.lines };
+    for (const file of duplicates) {
+        const { lines } = files[join(cwd, file)];
+        uniqueLines.total -= lines.total;
+        uniqueLines.covered -= lines.covered;
+    }
+    return { ...total, uniqueLines };
 }
 
 function findFile(dir, name) {
@@ -198,7 +211,7 @@ function blazor(key, name, assembly, tests = "tests") {
     };
 }
 
-const blazorHelpers = [
+const helperSlugs = [
     "calendar",
     "color-picker",
     "data-grid",
@@ -220,13 +233,47 @@ const blazorHelpers = [
     "text-size-picker",
     "theme-picker",
     "time-zone-picker",
-].map((slug) => {
-    const name = slug
+];
+
+function helperName(slug) {
+    return slug
         .split("-")
         .map((word) => word[0].toUpperCase() + word.slice(1))
         .join("");
-    return blazor(slug, name, "LilyDesignSystem.Blazor." + name);
-});
+}
+
+const built = new Set();
+function buildSvelteDependency(slug) {
+    if (built.has(slug)) return;
+    const cwd = ensureVitest("lily-design-system-svelte-" + slug);
+    execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
+    built.add(slug);
+}
+
+function svelteHelperCoverage(slug) {
+    const dir = "lily-design-system-svelte-" + slug;
+    const cwd = join(top, dir);
+    // The test aliases point at sibling dist/ files, including on a filtered run in a clean checkout.
+    const manifest = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"));
+    if (manifest.peerDependencies?.["@lilydesignsystem/svelte-headless"])
+        buildSvelteDependency("headless");
+    const prefix = "@lilydesignsystem/svelte-";
+    for (const dep of Object.keys(manifest.dependencies ?? {})) {
+        if (dep.startsWith(prefix)) buildSvelteDependency(dep.slice(prefix.length));
+    }
+
+    // Mirror the flat runtime file selection in the helpers' build.js.
+    const copies = sharedCopies(dir, "");
+    const loader = slug === "locale-translations";
+    const files = readdirSync(cwd).filter(
+        (file) =>
+            /\.(ts|svelte)$/.test(file) &&
+            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$/.test(file) &&
+            (loader || !copies.includes(file)),
+    );
+    if (!files.length) fail(dir + ": no helper sources");
+    return vitestCoverage(dir, files, [], loader ? copies : []);
+}
 
 const PACKAGES = [
     { key: "shared", name: "shared/ (pure modules)", run: () => vitestCoverage("shared") },
@@ -245,7 +292,15 @@ const PACKAGES = [
         "LilyBlazorHeadless.Identifiers",
         "tests/LilyBlazorHeadless.Tests",
     ),
-    ...blazorHelpers,
+    ...helperSlugs.map((slug) => {
+        const name = helperName(slug);
+        return blazor(slug, name, "LilyDesignSystem.Blazor." + name);
+    }),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "svelte-" + slug,
+        name: "Svelte " + helperName(slug),
+        run: () => svelteHelperCoverage(slug),
+    })),
 ];
 
 const pct = (m) => (m && m.total ? (100 * m.covered) / m.total : null);
@@ -339,7 +394,10 @@ if (problems.length) {
 }
 
 const lines = rows.reduce(
-    (a, r) => ({ covered: a.covered + r.lines.covered, total: a.total + r.lines.total }),
+    (a, r) => {
+        const measured = r.uniqueLines ?? r.lines;
+        return { covered: a.covered + measured.covered, total: a.total + measured.total };
+    },
     { covered: 0, total: 0 },
 );
 const overall = pct(lines);
@@ -378,6 +436,8 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
+Svelte helper suites measure their top-level runtime TypeScript and Svelte files. The LocaleTranslations suite
+checks its shared loaders directly. Its row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 

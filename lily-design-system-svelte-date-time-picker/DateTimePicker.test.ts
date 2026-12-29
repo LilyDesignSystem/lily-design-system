@@ -15,6 +15,7 @@ import DateTimePicker, {
     parseDateTimeInput,
     gregorian,
     parseIsoDate,
+    parseIsoTime,
     parseTimeInput,
     splitValue,
     toEpochDay,
@@ -79,6 +80,19 @@ afterEach(() => {
 // =====================================================================
 
 describe("DateTimePicker — civil-date arithmetic", () => {
+    test.each([
+        ["٢٠٢٦-٠٣-١٥", "٠٩:٣٠"],
+        ["2026-０３-15", "09:３０"],
+    ])(
+        "§7.91–§7.92 normalize typed digits but keep stored ISO values strict (%s)",
+        (date, time) => {
+            expect(parseIsoDate(date)).toBeNull();
+            expect(parseIsoTime(time)).toBeNull();
+            expect(parseDateInput(date, "en-GB")).toBe("2026-03-15");
+            expect(parseTimeInput(time)).toBe("09:30");
+        },
+    );
+
     test("§7.1 parseIsoDate rejects impossible dates and accepts real ones", () => {
         expect(parseIsoDate("2026-02-31")).toBeNull();
         expect(parseIsoDate("2026-13-01")).toBeNull();
@@ -693,6 +707,39 @@ describe("DateTimePicker — time and datetime", () => {
         await fireEvent.click(screen.getByText(TIME_LABELS.confirm));
         expect(onChange).toHaveBeenCalledWith("2026-03-20T09:30");
     });
+
+    test.each([
+        ["09:30", "0", "pm", "12:45"],
+        ["21:30", "12", "am", "00:45"],
+    ])(
+        "§7.44 changing the day period from %s keeps the chosen minute",
+        async (value, hour, period, expected) => {
+            const onChange = vi.fn();
+            render(DateTimePicker, {
+                props: base({
+                    mode: "time",
+                    messages: TIME_LABELS,
+                    value,
+                    hour12: true,
+                    minuteStep: 15,
+                    onChange,
+                }),
+            });
+            await open();
+            await fireEvent.change(screen.getByLabelText(TIME_LABELS.hour), {
+                target: { value: hour },
+            });
+            await fireEvent.change(screen.getByLabelText(TIME_LABELS.minute), {
+                target: { value: "45" },
+            });
+            await fireEvent.change(screen.getByLabelText(TIME_LABELS.meridiem), {
+                target: { value: period },
+            });
+            expect(onChange).not.toHaveBeenCalled();
+            await fireEvent.click(screen.getByText(TIME_LABELS.confirm));
+            expect(onChange).toHaveBeenCalledExactlyOnceWith(expected);
+        },
+    );
 
     test("§7.44 hour12 renders a meridiem select labelled by the locale", async () => {
         render(DateTimePicker, {

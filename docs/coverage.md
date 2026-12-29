@@ -35,11 +35,35 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | Blazor TextSizePicker       | 93.6% (278 of 297)           | 88.6% (124 of 140)      | —                       | —                         |
 | Blazor ThemePicker          | 92.0% (448 of 487)           | 91.1% (215 of 236)      | —                       | —                         |
 | Blazor TimeZonePicker       | 87.9% (376 of 428)           | 82.2% (148 of 180)      | —                       | —                         |
-| **All measured packages**   | **98.2%** (65,023 of 66,248) |                         |                         |                           |
+| Svelte Calendar             | 98.7% (701 of 710)           | 86.8% (769 of 886)      | 97.1% (269 of 277)      | 95.3% (1,072 of 1,125)    |
+| Svelte ColorPicker          | 90.4% (104 of 115)           | 79.1% (68 of 86)        | 92.6% (50 of 54)        | 91.3% (200 of 219)        |
+| Svelte DataGrid             | 98.6% (889 of 902)           | 86.4% (949 of 1,099)    | 97.9% (429 of 438)      | 96.7% (1,433 of 1,482)    |
+| Svelte DateTimePicker       | 98.0% (816 of 833)           | 86.3% (787 of 912)      | 96.7% (238 of 246)      | 95.5% (1,198 of 1,255)    |
+| Svelte Filter               | 99.0% (195 of 197)           | 76.7% (138 of 180)      | 96.2% (100 of 104)      | 96.5% (335 of 347)        |
+| Svelte GanttChart           | 98.2% (666 of 678)           | 87.7% (703 of 802)      | 97.6% (283 of 290)      | 96.2% (1,024 of 1,064)    |
+| Svelte KanbanBoard          | 98.5% (866 of 879)           | 86.2% (913 of 1,059)    | 98.1% (355 of 362)      | 97.4% (1,324 of 1,360)    |
+| Svelte LinkPicker           | 95.1% (117 of 123)           | 85.4% (82 of 96)        | 94.6% (35 of 37)        | 92.4% (158 of 171)        |
+| Svelte LocalePicker         | 94.4% (184 of 195)           | 82.5% (141 of 171)      | 98.2% (56 of 57)        | 93.8% (240 of 256)        |
+| Svelte LocaleTranslations   | 100.0% (214 of 214)          | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
+| Svelte MarkdownEditor       | 98.6% (70 of 71)             | 84.4% (27 of 32)        | 96.6% (28 of 29)        | 97.2% (105 of 108)        |
+| Svelte MenuPicker           | 90.1% (91 of 101)            | 78.0% (64 of 82)        | 93.9% (31 of 33)        | 89.4% (127 of 142)        |
+| Svelte MotionPicker         | 98.0% (147 of 150)           | 92.8% (116 of 125)      | 100.0% (51 of 51)       | 97.5% (195 of 200)        |
+| Svelte OrgEditor            | 98.6% (73 of 74)             | 86.5% (32 of 37)        | 96.6% (28 of 29)        | 97.3% (109 of 112)        |
+| Svelte PickerBar            | 97.7% (43 of 44)             | 87.5% (14 of 16)        | 100.0% (23 of 23)       | 98.4% (61 of 62)          |
+| Svelte RecordEditor         | 98.8% (424 of 429)           | 84.1% (348 of 414)      | 97.9% (231 of 236)      | 96.8% (733 of 757)        |
+| Svelte SearchPicker         | 98.9% (94 of 95)             | 90.2% (55 of 61)        | 100.0% (33 of 33)       | 98.6% (136 of 138)        |
+| Svelte SettingsPicker       | 90.1% (91 of 101)            | 78.0% (64 of 82)        | 93.9% (31 of 33)        | 89.4% (127 of 142)        |
+| Svelte SharePicker          | 97.4% (150 of 154)           | 88.2% (97 of 110)       | 100.0% (44 of 44)       | 96.2% (201 of 209)        |
+| Svelte TextSizePicker       | 99.4% (154 of 155)           | 93.5% (115 of 123)      | 100.0% (53 of 53)       | 98.6% (207 of 210)        |
+| Svelte ThemePicker          | 99.5% (207 of 208)           | 94.8% (181 of 191)      | 100.0% (72 of 72)       | 99.0% (284 of 287)        |
+| Svelte TimeZonePicker       | 93.8% (136 of 145)           | 77.5% (100 of 129)      | 90.2% (46 of 51)        | 91.5% (182 of 199)        |
+| **All measured packages**   | **98.1%** (71,241 of 72,607) |                         |                         |                           |
 
 Vitest with `@vitest/coverage-v8` measures the shared modules and the source files under each web catalog's `components/`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
+Svelte helper suites measure their top-level runtime TypeScript and Svelte files. The LocaleTranslations suite
+checks its shared loaders directly. Its row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses `dotnet test` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 
