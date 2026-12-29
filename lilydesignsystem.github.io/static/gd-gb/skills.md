@@ -16,7 +16,7 @@ Bidh gach ìre a’ freagairt ceist eadar-dhealaichte. Luchdaich an sgil choitch
 - **Sgàil frèam** — “Dè tha ri fhaighinn airson {framework}, agus dè am pìos a dh’fheumas mi?” — 9, aon `{framework}-skill` gach fear
 - **Gun cheann / cuideachaidhean** — “Ciamar dìreach a chleachdas mi co-phàirtean / cuideachaidhean *-picker {framework}?” — 18, aon `{framework}-headless-skill` agus aon `{framework}-helpers-skill` gach fear
 
-## Na h-ochd frèamaichean
+## 9 frèamaichean
 
 Gheibh gach frèam an aon stac trì-doimhne. Bidh an sgil-sgàile a’ mapadh a h-uile fo-phròiseact fìor dhen fhrèam sin — a’ gabhail a-steach an tagradh eisimpleir, nach eil air a chòmhdach le gin dhen dà sgil-phiuthar aige — agus a’ comharrachadh sìos thuca seach a bhith ag ath-aithris an cùmhnantan.
 
@@ -34,13 +34,31 @@ Gheibh gach frèam an aon stac trì-doimhne. Bidh an sgil-sgàile a’ mapadh a 
 
 Is e Web Components an aon eisgeachd anns an dà stiùireadh: tha raon a chatalog gun cheann air a thaghadh a dh’aona ghnothach aig 639 à 674 (eileamaidean gnàthaichte dùthchasach, gun ùine-ruith frèam; tha na 35 co-phàirt eile air an dùnadh a-mach gu maireannach), agus chan eil tagradh eisimpleir Web Components ann fhathast — tha an sgil-sgàile aige ag ràdh sin seach a bhith a’ ciallachadh gu bheil fear ann.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Tha aon sgil a’ còmhdach nam pàirtean, an luchd-cuideachaidh agus na h-aplacaid eisimpleir.
+
+## Aplacaidean dùthchasach
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Gnìomhan
+
+- [Stàlaich Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Cuir pàirt ri Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Cruthaich ùrlar](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Imrich o Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Cruthaich turas cleachdaiche le iomadh ceum](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Cuir sgil ris
 
-’S e faidhle [`SKILL.md`](https://code.claude.com/docs/en/skills) a th’ anns gach sgil — a bharrachd air faidhlichean taiceil, gun cheum togail. Dèan clon air an fhear a dh’fheumas tu gu àite sam bith às an luchdaich suidheachadh Claude Code agad sgilean (faic na sgrìobhainnean oifigeil ceangailte gu h-àrd airson eòlaire sgilean a’ phròiseict no a’ chunntais agad):
+Clònaich stòras [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) airson na 38 sgilean gu lèir fhaighinn. Fosglaidh an eisimpleir seo pasgan sgil Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-A bheil thu ag obair thar iomadh frèam, no air a’ mhonorepo fhèin? Dèan clon air a’ [mhonorepo chanonta](https://github.com/LilyDesignSystem/lily-design-system) an àite sin — tha na 38 sgilean uile air an fhreumh aige mu thràth, ri taobh nan leabharlannan gun cheann, nan catalogan chuideachaidhean agus nan tagraidhean eisimpleir a tha iad a’ toirt cunntas orra.
+Dèan lethbhreac den phasgan gu lèir anns a bheil [`SKILL.md`](https://code.claude.com/docs/en/skills) ann an eòlaire sgilean an àidseint agad.

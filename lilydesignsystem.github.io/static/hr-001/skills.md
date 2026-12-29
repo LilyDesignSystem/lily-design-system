@@ -16,7 +16,7 @@ Svaka razina odgovara na drugo pitanje. Učitajte opću vještinu kad još ne po
 - **Krov frameworka** — „Što je dostupno za {framework} i koji dio mi treba?” — 9, po jedna `{framework}-skill`
 - **Bezglavo / pomoćnici** — „Kako točno koristim komponente / *-picker pomoćnike za {framework}?” — 18, po jedna `{framework}-headless-skill` i jedna `{framework}-helpers-skill`
 
-## Osam frameworka
+## 9 frameworka
 
 Svaki framework dobiva isti trorazinski stack. Krovna vještina mapira sve stvarne podprojekte tog frameworka — uključujući primjernu aplikaciju koju ne pokriva nijedna od njezine dvije sestrinske vještine — i pokazuje prema dolje na njih umjesto da ponavlja njihove ugovore.
 
@@ -34,13 +34,31 @@ Svaki framework dobiva isti trorazinski stack. Krovna vještina mapira sve stvar
 
 Web Components jedina je iznimka u oba smjera: njegov bezglavi katalog ima namjeran opseg od 639 od 674 (nativni prilagođeni elementi, bez runtimea frameworka; preostalih 35 komponenti trajno je isključeno), a primjerne aplikacije Web Components još nema — njegova krovna vještina to kaže umjesto da implicira da postoji.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Jedna vještina obuhvaća komponente, pomoćne alate i oglednu aplikaciju.
+
+## Izvorne aplikacije
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Zadaci
+
+- [Instalirajte Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Dodajte komponentu u Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Izradite temu](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Prijeđite s Bootstrapa](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Izradite korisničko putovanje u više koraka](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Dodajte jednu vještinu
 
-Svaka vještina je datoteka [`SKILL.md`](https://code.claude.com/docs/en/skills) — plus pomoćne datoteke, bez koraka izgradnje. Klonirajte onu koja vam treba ondje odakle vaša konfiguracija Claude Codea učitava vještine (pogledajte gore povezanu službenu dokumentaciju za direktorij vještina vašeg projekta ili računa):
+Klonirajte repozitorij [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) da biste dobili svih 38 vještina. Primjer otvara mapu vještine za Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Radite na više frameworka ili na samom monorepozitoriju? Umjesto toga klonirajte [kanonski monorepozitorij](https://github.com/LilyDesignSystem/lily-design-system) — svih 38 vještina već je u njegovu korijenu, pored bezglavih biblioteka, kataloga pomoćnika i primjernih aplikacija koje opisuju.
+Kopirajte cijelu mapu koja sadrži [`SKILL.md`](https://code.claude.com/docs/en/skills) u direktorij vještina svojeg agenta.

@@ -16,7 +16,7 @@ Lily มี skill ที่เจาะจง — ทั่วไป ต่อ�
 - **skill ร่มของเฟรมเวิร์ก** — “มีอะไรให้ใช้สำหรับ {framework} และฉันต้องการส่วนไหน?” — 9 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-skill`
 - **Headless / ตัวช่วย** — “ฉันใช้คอมโพเนนต์ / ตัวช่วย *-picker ของ {framework} อย่างไรกันแน่?” — 18 รายการ เฟรมเวิร์กละหนึ่ง `{framework}-headless-skill` และหนึ่ง `{framework}-helpers-skill`
 
-## แปดเฟรมเวิร์ก
+## 9 เฟรมเวิร์ก
 
 ทุกเฟรมเวิร์กมีสแตกสามชั้นเหมือนกัน skill ร่มจะแมปโครงการย่อยจริงทั้งหมดของเฟรมเวิร์กนั้น — รวมถึงแอปตัวอย่างซึ่ง skill พี่น้องทั้งสองไม่ครอบคลุม — และชี้ลงไปยังโครงการเหล่านั้นแทนที่จะพูดซ้ำข้อตกลงของมัน
 
@@ -34,13 +34,31 @@ Lily มี skill ที่เจาะจง — ทั่วไป ต่อ�
 
 Web Components เป็นข้อยกเว้นเพียงรายเดียวทั้งสองทาง: แคตตาล็อก headless ของมันมีขอบเขตตั้งใจที่ 639 จาก 674 (custom element แบบเนทีฟ ไม่มีรันไทม์ของเฟรมเวิร์ก ส่วนอีก 35 คอมโพเนนต์ถูกยกเว้นถาวร) และยังไม่มีแอปตัวอย่าง Web Components — skill ร่มของมันบอกเช่นนั้นแทนที่จะบอกเป็นนัยว่ามี
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+skillเดียวครอบคลุมทั้งคอมโพเนนต์ ตัวช่วย และแอปตัวอย่าง
+
+## แอปเนทีฟ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## งาน
+
+- [ติดตั้ง Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [เพิ่มคอมโพเนนต์ใน Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [สร้างธีม](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [ย้ายจาก Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [สร้างเส้นทางผู้ใช้แบบหลายขั้นตอน](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## เพิ่มหนึ่ง skill
 
-แต่ละ skill คือไฟล์ [`SKILL.md`](https://code.claude.com/docs/en/skills) พร้อมไฟล์สนับสนุน ไม่มีขั้นตอนบิลด์ โคลนอันที่คุณต้องการไปไว้ที่ที่การตั้งค่า Claude Code ของคุณโหลด skill (ดูเอกสารทางการที่ลิงก์ไว้ด้านบนสำหรับไดเรกทอรี skill ของโปรเจกต์หรือบัญชีของคุณ):
+โคลนคลังโค้ด [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) เพื่อรับskillทั้ง 38 รายการ ตัวอย่างนี้จะเปิดโฟลเดอร์skill Svelte
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ทำงานข้ามหลายเฟรมเวิร์ก หรือทำงานกับโมโนรีโพเองใช่ไหม? ให้โคลน[โมโนรีโพหลัก](https://github.com/LilyDesignSystem/lily-design-system)แทน — ทั้ง 38 skill อยู่ที่รากของมันอยู่แล้ว เคียงข้างไลบรารี headless แคตตาล็อกตัวช่วย และแอปตัวอย่างที่มันอธิบาย
+คัดลอกทั้งโฟลเดอร์ที่มีไฟล์ [`SKILL.md`](https://code.claude.com/docs/en/skills) ไปยังไดเรกทอรีskillของเอเจนต์

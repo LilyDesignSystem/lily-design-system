@@ -16,7 +16,7 @@ Lily는 일반, 프레임워크별, 하위 프로젝트별로 초점을 맞춘 �
 - **프레임워크 통합 스킬** — “{framework}에는 무엇이 있고, 어떤 부분이 필요한가?” — 9개. 프레임워크마다 `{framework}-skill` 하나씩
 - **헤드리스 / 도우미** — “{framework}의 컴포넌트와 *-picker 도우미를 정확히 어떻게 쓰는가?” — 18개. 프레임워크마다 `{framework}-headless-skill`과 `{framework}-helpers-skill` 하나씩
 
-## 여덟 가지 프레임워크
+## 9가지 프레임워크
 
 모든 프레임워크는 같은 3단 구성을 갖습니다. 통합 스킬은 그 프레임워크의 실제 하위 프로젝트를 모두 대응시키며, 자매 스킬 두 개가 모두 다루지 않는 예제 앱도 포함합니다. 그리고 규약을 반복하는 대신 각 하위 프로젝트를 가리킵니다.
 
@@ -34,13 +34,31 @@ Lily는 일반, 프레임워크별, 하위 프로젝트별로 초점을 맞춘 �
 
 Web Components는 양쪽 모두에서 유일한 예외입니다. 헤드리스 카탈로그는 의도적으로 674개 중 639개 범위이며(네이티브 커스텀 엘리먼트이고 프레임워크 런타임이 없으며, 나머지 35개 컴포넌트는 영구적으로 제외됩니다), Web Components 예제 앱은 아직 없습니다. 통합 스킬은 있는 것처럼 암시하지 않고 그대로 그렇게 밝힙니다.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+하나의 스킬이 컴포넌트, 헬퍼, 예제 앱을 모두 다룹니다.
+
+## 네이티브 앱
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## 작업
+
+- [Lily 설치하기](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily에 컴포넌트 추가하기](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [테마 만들기](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap에서 이전하기](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [여러 단계의 사용자 여정 만들기](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## 스킬 하나 추가하기
 
-각 스킬은 [`SKILL.md`](https://code.claude.com/docs/en/skills) 파일과 보조 파일로 이루어져 있으며 빌드 단계가 없습니다. 필요한 것을 Claude Code가 스킬을 불러오는 위치에 복제하세요(프로젝트나 계정의 스킬 디렉터리는 위에 링크한 공식 문서를 참고하세요).
+[Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) 저장소를 복제하면 스킬 38개를 모두 받을 수 있습니다. 이 예제에서는 Svelte 스킬 폴더를 엽니다.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-여러 프레임워크에 걸쳐 작업하거나 모노레포 자체를 다루나요? 대신 [정식 모노레포](https://github.com/LilyDesignSystem/lily-design-system)를 복제하세요. 38개의 스킬이 모두 루트에 있으며, 그것들이 설명하는 헤드리스 라이브러리, 도우미 카탈로그, 예제 앱과 나란히 있습니다.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) 파일이 있는 폴더 전체를 에이전트의 스킬 디렉터리에 복사하세요.

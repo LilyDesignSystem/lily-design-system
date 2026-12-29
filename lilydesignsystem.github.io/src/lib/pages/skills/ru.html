@@ -15,7 +15,7 @@
     <li><strong>Headless / помощники</strong> — «Как именно использовать компоненты / помощники *-picker для {framework}?» — 18, по одному <code>{framework}-headless-skill</code> и одному <code>{framework}-helpers-skill</code> на фреймворк</li>
   </ul>
 
-  <h2>Восемь фреймворков</h2>
+  <h2>9 фреймворков</h2>
   <p>Каждый фреймворк получает один и тот же трёхуровневый набор. Обзорный навык отображает все настоящие подпроекты этого фреймворка — включая пример приложения, которого не охватывает ни один из двух соседних навыков, — и отсылает к ним, а не повторяет их контракты.</p>
 
   <table>
@@ -93,10 +93,28 @@
   </table>
   <p>Web Components — единственное исключение в обе стороны: его headless-каталог намеренно охватывает 639 из 674 компонента (нативные пользовательские элементы, без среды выполнения фреймворка; остальные 35 компонентов исключены навсегда), и примера приложения на Web Components пока нет — обзорный навык говорит об этом, а не создаёт впечатление, что оно существует.</p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>Один навык охватывает компоненты, вспомогательные инструменты и пример приложения.</p>
+
+  <h2>Нативные приложения</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Задачи</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Установить Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Добавить компонент в Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Создать тему</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Перейти с Bootstrap</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Создать многоэтапный пользовательский сценарий</a></li>
+  </ul>
+
   <h2>Добавьте один навык</h2>
-  <p>Каждый навык — это файл <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> плюс вспомогательные файлы, без этапа сборки. Клонируйте нужный туда, откуда ваша установка Claude Code загружает навыки (каталог навыков вашего проекта или учётной записи см. в официальной документации по ссылке выше):</p>
-  
+  <p>Клонируйте репозиторий <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a>, чтобы получить все 38 навыков. В этом примере открывается папка навыка для Svelte.</p>
   <pre tabindex="0"><code>git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill</code></pre>
-  <p>Работаете с несколькими фреймворками или над самим монорепозиторием? Клонируйте вместо этого <a href="https://github.com/LilyDesignSystem/lily-design-system">канонический монорепозиторий</a> — все 38 навыков уже лежат в его корне вместе с headless-библиотеками, каталогами помощников и примерами приложений, которые они описывают.</p>
+  <p>Скопируйте всю папку с файлом <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> в каталог навыков вашего агента.</p>
 </section>

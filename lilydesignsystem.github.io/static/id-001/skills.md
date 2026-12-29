@@ -16,7 +16,7 @@ Setiap tingkat menjawab pertanyaan yang berbeda. Muat skill umum saat Anda belum
 - **Payung framework** — “Apa yang tersedia untuk {framework}, dan bagian mana yang saya butuhkan?” — 9, masing-masing satu `{framework}-skill`
 - **Headless / asisten** — “Bagaimana tepatnya saya memakai komponen / asisten *-picker {framework}?” — 18, masing-masing satu `{framework}-headless-skill` dan satu `{framework}-helpers-skill`
 
-## Kedelapan framework
+## 9 framework
 
 Setiap framework mendapat tumpukan tiga lapis yang sama. Skill payung memetakan semua subproyek nyata framework itu — termasuk aplikasi contoh, yang tidak dicakup oleh kedua skill saudaranya — dan menunjuk ke bawah ke dalamnya alih-alih mengulang kontraknya.
 
@@ -34,13 +34,31 @@ Setiap framework mendapat tumpukan tiga lapis yang sama. Skill payung memetakan 
 
 Web Components adalah satu-satunya pengecualian di kedua arah: katalog headless-nya memiliki cakupan yang disengaja yaitu 639 dari 674 (elemen kustom native, tanpa runtime framework; 35 komponen lainnya dikecualikan secara permanen), dan belum ada aplikasi contoh Web Components — skill payungnya menyatakan hal itu alih-alih menyiratkan adanya aplikasi tersebut.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Satu skill mencakup komponen, alat bantu, dan aplikasi contoh.
+
+## Aplikasi native
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tugas
+
+- [Instal Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Tambahkan komponen ke Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Buat tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrasi dari Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Buat alur pengguna dengan beberapa langkah](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Tambahkan satu skill
 
-Setiap skill adalah berkas [`SKILL.md`](https://code.claude.com/docs/en/skills) beserta berkas pendukung, tanpa langkah build. Klon yang Anda butuhkan ke lokasi tempat penyiapan Claude Code Anda memuat skill (lihat dokumentasi resmi yang ditautkan di atas untuk direktori skill proyek atau akun Anda):
+Klon repositori [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) untuk mendapatkan semua 38 skill. Contoh ini membuka folder skill Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Bekerja dengan beberapa framework, atau pada monorepo itu sendiri? Klon [monorepo kanonis](https://github.com/LilyDesignSystem/lily-design-system) saja — ke-38 skill sudah ada di akarnya, bersama pustaka headless, katalog asisten, dan aplikasi contoh yang mereka jelaskan.
+Salin seluruh folder yang berisi [`SKILL.md`](https://code.claude.com/docs/en/skills) ke direktori skill agen Anda.

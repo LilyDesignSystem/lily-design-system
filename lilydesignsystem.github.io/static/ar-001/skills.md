@@ -16,7 +16,7 @@ Description: تمنح 38 مهارة من مهارات Claude أداة Claude Cod
 - **مظلة إطار العمل** — «ما المتاح لـ {framework}، وأي قطعة أحتاج؟» — 9، واحدة `{framework}-skill` لكل إطار
 - **Headless / مساعدات** — «كيف أستخدم بالضبط مكوّنات / مساعدات *-picker الخاصة بـ {framework}؟» — 18، واحدة `{framework}-headless-skill` وواحدة `{framework}-helpers-skill` لكل إطار
 
-## أطر العمل الثمانية
+## 9 أطر عمل
 
 يحصل كل إطار عمل على الحزمة الثلاثية المستويات نفسها. وترسم مهارة المظلة جميع المشاريع الفرعية الحقيقية لذلك الإطار — بما فيها تطبيق المثال الذي لا تغطيه أي من مهارتيه الشقيقتين — وتشير إليها بدل تكرار عقودها.
 
@@ -34,13 +34,31 @@ Description: تمنح 38 مهارة من مهارات Claude أداة Claude Cod
 
 Web Components هو الاستثناء الوحيد في الاتجاهين: فنطاق فهرسه headless مقصود وهو 639 من 674 (عناصر مخصصة أصلية بلا بيئة تشغيل لإطار عمل؛ أما المكوّنات الـ 35 الأخرى فمستبعدة نهائيًا)، ولا يوجد بعد تطبيق مثال لـ Web Components — وتذكر مهارة المظلة الخاصة به ذلك بدلًا من الإيحاء بوجوده.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+تغطي مهارة واحدة المكونات والأدوات المساعدة والتطبيق النموذجي.
+
+## التطبيقات الأصلية
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## المهام
+
+- [تثبيت Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [إضافة مكوّن إلى Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [إنشاء سمة](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [الانتقال من Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [إنشاء رحلة مستخدم متعددة الخطوات](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## أضف مهارة واحدة
 
-كل مهارة هي ملف [`SKILL.md`](https://code.claude.com/docs/en/skills) مع ملفات داعمة، بلا خطوة بناء. انسخ المهارة التي تحتاج إليها إلى المكان الذي يحمّل منه إعداد Claude Code الخاص بك المهارات (راجع الوثائق الرسمية المرتبطة أعلاه لمعرفة دليل المهارات لمشروعك أو حسابك):
+استنسخ مستودع [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) للحصول على المهارات الـ 38. يفتح هذا المثال مجلد مهارة Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-تعمل عبر عدة أطر عمل، أو على المستودع الأحادي نفسها؟ انسخ بدلًا من ذلك [المستودع الأحادي المعتمد](https://github.com/LilyDesignSystem/lily-design-system) — فالمهارات الـ 38 كلها موجودة في جذرها، إلى جانب مكتبات headless وفهارس المساعدات وتطبيقات الأمثلة التي تصفها.
+انسخ المجلد الذي يحتوي على [`SKILL.md`](https://code.claude.com/docs/en/skills) بالكامل إلى دليل مهارات وكيلك.

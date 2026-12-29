@@ -16,7 +16,7 @@ Lily ដឹកជញ្ជូនជំនាញដែលផ្តោតអារ
 - **ឆត្រក្របខណ្ឌ** — «មានអ្វីសម្រាប់ {framework} ហើយខ្ញុំត្រូវការបំណែកមួយណា?» — ៩ មួយ `{framework}-skill` ក្នុងមួយក្របខណ្ឌ
 - **គ្មានក្បាល / ជំនួយការ** — «តើប្រើសមាសភាគ / ជំនួយការ *-picker របស់ {framework} យ៉ាងដូចម្តេចពិតប្រាកដ?» — ១៨ មួយ `{framework}-headless-skill` និងមួយ `{framework}-helpers-skill` ក្នុងមួយក្របខណ្ឌ
 
-## ក្របខណ្ឌទាំងប្រាំបី
+## ក្របខណ្ឌចំនួន ៩
 
 ក្របខណ្ឌនីមួយៗទទួលបានស្ទែកបីជម្រៅដូចគ្នា។ ជំនាញឆត្រផែនទីគម្រោងរងពិតប្រាកដទាំងអស់នៃក្របខណ្ឌនោះ — រួមទាំងកម្មវិធីគំរូ ដែលជំនាញបងប្អូនទាំងពីរមិនគ្របដណ្តប់ — ហើយចង្អុលចុះទៅពួកវា ជាជាងធ្វើឡើងវិញនូវកិច្ចសន្យារបស់ពួកវា។
 
@@ -34,13 +34,31 @@ Lily ដឹកជញ្ជូនជំនាញដែលផ្តោតអារ
 
 Web Components ជាករណីលើកលែងតែមួយក្នុងទិសទាំងពីរ៖ កាតាឡុកគ្មានក្បាលរបស់វាមានវិសាលភាពដោយចេតនា ៦៣៩ ក្នុងចំណោម ៦៧៤ (ធាតុផ្ទាល់ខ្លួនដើម គ្មានពេលដំណើរការក្របខណ្ឌ; សមាសភាគ ៣៥ ផ្សេងទៀតត្រូវបានដកចេញជាអចិន្ត្រៃយ៍) ហើយមិនទាន់មានកម្មវិធីគំរូ Web Components ទេ — ជំនាញឆត្ររបស់វាបញ្ជាក់ដូច្នេះ ជាជាងបង្កប់ន័យថាមាន។
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ជំនាញតែមួយគ្របដណ្ដប់លើសមាសភាគ ឧបករណ៍ជំនួយ និងកម្មវិធីគំរូ។
+
+## កម្មវិធីដើម
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## កិច្ចការ
+
+- [ដំឡើង Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [បន្ថែមសមាសភាគទៅ Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [បង្កើតរូបរាង](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [ផ្លាស់ប្ដូរពី Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [បង្កើតដំណើរអ្នកប្រើប្រាស់ដែលមានច្រើនជំហាន](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## បន្ថែមជំនាញមួយ
 
-ជំនាញនីមួយៗជាឯកសារ [`SKILL.md`](https://code.claude.com/docs/en/skills) — បូកឯកសារគាំទ្រ គ្មានជំហានសាងសង់។ ក្លូនមួយដែលអ្នកត្រូវការទៅកន្លែងណាដែលការដំឡើង Claude Code របស់អ្នកផ្ទុកជំនាញ (មើលឯកសារផ្លូវការដែលបានភ្ជាប់ខាងលើសម្រាប់ថតជំនាញនៃគម្រោង ឬគណនីរបស់អ្នក)៖
+ក្លូនឃ្លាំង [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ដើម្បីទទួលបានជំនាញទាំង ៣៨។ ឧទាហរណ៍នេះបើកថតជំនាញ Svelte។
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-កំពុងធ្វើការឆ្លងក្របខណ្ឌច្រើន ឬលើ monorepo ខ្លួនឯង? ក្លូន [monorepo ស្តង់ដារ](https://github.com/LilyDesignSystem/lily-design-system) ជំនួសវិញ — ជំនាញទាំង 38 ស្ថិតនៅឫសរបស់វារួចហើយ ជាមួយបណ្ណាល័យគ្មានក្បាល កាតាឡុកជំនួយការ និងកម្មវិធីគំរូដែលពួកវាពិពណ៌នា។
+ចម្លងថតទាំងមូលដែលមាន [`SKILL.md`](https://code.claude.com/docs/en/skills) ទៅក្នុងថតជំនាញរបស់ភ្នាក់ងារអ្នក។

@@ -16,7 +16,7 @@ Lily ສົ່ງທັກສະທີ່ເນັ້ນຈຸດສຸມ — �
 - **ຮົ່ມເຟຣມເວີກ** — “ມີຫຍັງສຳລັບ {framework}, ແລະຂ້ອຍຕ້ອງການຊິ້ນໃດ?” — 9, ອັນລະ `{framework}-skill`
 - **ບໍ່ມີຫົວ / ຕົວຊ່ວຍ** — “ໃຊ້ອົງປະກອບ / ຕົວຊ່ວຍ *-picker ຂອງ {framework} ຢ່າງແນ່ນອນແນວໃດ?” — 18, ອັນລະ `{framework}-headless-skill` ແລະ `{framework}-helpers-skill`
 
-## ແປດເຟຣມເວີກ
+## 9 ເຟຣມເວີກ
 
 ທຸກເຟຣມເວີກໄດ້ສະແຕັກສາມຊັ້ນດຽວກັນ. ທັກສະຮົ່ມແມັບທຸກໂຄງການຍ່ອຍຈິງຂອງເຟຣມເວີກນັ້ນ — ລວມທັງແອັບຕົວຢ່າງ, ທີ່ທັກສະພີ່ນ້ອງທັງສອງບໍ່ໄດ້ກວມເອົາ — ແລະຊີ້ລົງໄປຫາພວກມັນແທນທີ່ຈະເວົ້າຊ້ຳສັນຍາຂອງພວກມັນ.
 
@@ -34,13 +34,31 @@ Lily ສົ່ງທັກສະທີ່ເນັ້ນຈຸດສຸມ — �
 
 Web Components ແມ່ນຂໍ້ຍົກເວັ້ນດຽວໃນທັງສອງທິດທາງ: ແຄັດຕາລັອກແບບບໍ່ມີຫົວຂອງມັນຕັ້ງໃຈມີຂອບເຂດ 639 ຈາກ 674 (ອົງປະກອບກຳນົດເອງພື້ນເມືອງ, ບໍ່ມີ runtime ເຟຣມເວີກ; 35 ອົງປະກອບທີ່ເຫຼືອຖືກຍົກເວັ້ນຖາວອນ), ແລະຍັງບໍ່ມີແອັບຕົວຢ່າງ Web Components — ທັກສະຮົ່ມຂອງມັນບອກແນວນັ້ນແທນທີ່ຈະບອກເປັນນັຍວ່າມີ.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ທັກສະດຽວຄອບຄຸມສ່ວນປະກອບ, ຕົວຊ່ວຍ ແລະ ແອັບຕົວຢ່າງ.
+
+## ແອັບເນທີບ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## ໜ້າວຽກ
+
+- [ຕິດຕັ້ງ Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [ເພີ່ມສ່ວນປະກອບໃຫ້ Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [ສ້າງທີມຮູບແບບ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [ຍ້າຍຈາກ Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [ສ້າງເສັ້ນທາງຜູ້ໃຊ້ແບບຫຼາຍຂັ້ນຕອນ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ເພີ່ມທັກສະໜຶ່ງອັນ
 
-ແຕ່ລະທັກສະແມ່ນໄຟລ໌ [`SKILL.md`](https://code.claude.com/docs/en/skills) — ບວກໄຟລ໌ສະໜັບສະໜູນ, ບໍ່ມີຂັ້ນຕອນສ້າງ. Clone ອັນທີ່ທ່ານຕ້ອງການໄປບ່ອນທີ່ການຕັ້ງຄ່າ Claude Code ຂອງທ່ານໂຫຼດທັກສະ (ເບິ່ງເອກະສານທາງການທີ່ເຊື່ອມຕໍ່ຂ້າງເທິງສຳລັບໄດເຣັກທໍຣີທັກສະຂອງໂຄງການ ຫຼືບັນຊີຂອງທ່ານ):
+ໂຄລນຄັງ [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ເພື່ອຮັບທັກສະທັງ 38 ຢ່າງ. ຕົວຢ່າງນີ້ເປີດໂຟນເດີທັກສະ Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ເຮັດວຽກຂ້າມຫຼາຍເຟຣມເວີກ, ຫຼືກັບ monorepo ເອງບໍ? Clone [monorepo ມາດຕະຖານ](https://github.com/LilyDesignSystem/lily-design-system) ແທນ — ທັກສະທັງ 38 ຢູ່ທີ່ຮາກຂອງມັນແລ້ວ, ຄຽງຂ້າງໄລບຣາຣີແບບບໍ່ມີຫົວ, ແຄັດຕາລັອກຕົວຊ່ວຍ, ແລະແອັບຕົວຢ່າງທີ່ພວກມັນອະທິບາຍ.
+ສຳເນົາໂຟນເດີທັງໝົດທີ່ມີ [`SKILL.md`](https://code.claude.com/docs/en/skills) ໄປໃສ່ໂຟນເດີທັກສະຂອງຕົວແທນຂອງທ່ານ.

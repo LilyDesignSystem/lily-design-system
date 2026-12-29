@@ -16,7 +16,7 @@ Lily केंद्रित कौशल देला — सामान्�
 - **फ्रेमवर्क छतरी** — “{framework} खातिर का उपलब्ध बा, आ हमरा कवन हिस्सा चाहीं?” — 9, हर एक खातिर एगो `{framework}-skill`
 - **हेडलेस / सहायक** — “हम {framework} के घटक / *-picker सहायक के ठीक-ठीक कइसे प्रयोग करीं?” — 18, हर एक खातिर एगो `{framework}-headless-skill` आ एगो `{framework}-helpers-skill`
 
-## आठ फ्रेमवर्क
+## 9 फ्रेमवर्क
 
 हर फ्रेमवर्क के उहे तीन-स्तरीय स्टैक मिलेला। छतरी कौशल ओह फ्रेमवर्क के सब असली उप-परियोजना के नक्शा बनावेला — उदाहरण ऐप समेत, जेकरा के एकरा दूनो सहोदर कौशल में से कवनो कवर ना करेला — आ उनहन के करार दोहरावे के बदले उनहन के ओर नीचे इशारा करेला।
 
@@ -34,13 +34,31 @@ Lily केंद्रित कौशल देला — सामान्�
 
 Web Components दूनो दिशा में एकमात्र अपवाद ह: एकर हेडलेस कैटलॉग के जानबूझ के दायरा 674 में से 639 बा (मूल कस्टम तत्व, फ्रेमवर्क रनटाइम ना; बाकी 35 घटक स्थायी रूप से बाहर बाड़ें), आ अबहीं कवनो Web Components उदाहरण ऐप नइखे — एकर छतरी कौशल एगो होखे के संकेत देवे के बदले ई कहेला।
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+एगो कौशल में घटक, सहायक आ उदाहरण ऐप तीनों शामिल बा।
+
+## नेटिव ऐप
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## काम
+
+- [Lily इंस्टॉल करीं](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily में घटक जोड़ीं](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [थीम बनाईं](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap से माइग्रेट करीं](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [कई गो चरण वाला उपयोगकर्ता यात्रा बनाईं](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## एगो कौशल जोड़ीं
 
-हर कौशल एगो [`SKILL.md`](https://code.claude.com/docs/en/skills) फाइल ह — संगे सहायक फाइल, बिल्ड कदम ना। जवन रउआ के चाहीं ऊ ओहिजा क्लोन करीं जहाँ से रउआ के Claude Code सेटअप कौशल लोड करेला (रउआ के परियोजना भा खाता के कौशल डायरेक्टरी खातिर ऊपर जोड़ल आधिकारिक दस्तावेज देखीं):
+सभ 38 गो कौशल पावे खातिर [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) के रिपॉजिटरी क्लोन करीं। एह उदाहरण में Svelte कौशल के फोल्डर खुलेला।
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-कई फ्रेमवर्क में, भा मोनोरेपो पर ही काम कर रहल बानी? एकरा बदले [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करीं — सब 38 कौशल पहिले से एकरा रूट पर बाड़ें, ओह हेडलेस लाइब्रेरी, सहायक कैटलॉग आ उदाहरण ऐप के बगल में जेकर ऊ वर्णन करेलें।
+[`SKILL.md`](https://code.claude.com/docs/en/skills) वाला पूरा फोल्डर अपना एजेंट के कौशल डायरेक्टरी में कॉपी करीं।

@@ -31,7 +31,7 @@
     </li>
   </ul>
 
-  <h2>Gli otto framework</h2>
+  <h2>9 framework</h2>
   <p>
     Ogni framework ha la stessa pila a tre livelli. La skill ombrello mappa tutti i sottoprogetti reali di quel framework – compresa l'app di esempio, che nessuna delle sue due skill sorelle copre – e rimanda a essi invece di ripetere i loro contratti.
   </p>
@@ -113,14 +113,28 @@
     Web Components è l'unica eccezione in entrambe le direzioni: il suo catalogo headless ha un ambito volutamente di 639 su 674 (custom element nativi, nessun runtime di framework; gli altri 35 componenti sono esclusi in modo permanente), e non esiste ancora un'app di esempio Web Components – la sua skill ombrello lo dice invece di lasciar intendere che ce ne sia una.
   </p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>Una sola skill copre i componenti, gli strumenti di supporto e l’app di esempio.</p>
+
+  <h2>App native</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Attività</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Installare Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Aggiungere un componente a Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Creare un tema</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Migrare da Bootstrap</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Creare un percorso utente in più passaggi</a></li>
+  </ul>
+
   <h2>Aggiungi una skill</h2>
-  <p>
-    Ogni skill è un file <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> – più i file di supporto, senza passaggi di build. Clona quella che ti serve nel punto da cui la tua configurazione di Claude Code carica le skill (vedi la documentazione ufficiale collegata sopra per la directory delle skill del tuo progetto o account):
-  </p>
-  
+  <p>Clona il repository di <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a> per ottenere tutte le 38 skill. L’esempio apre la cartella della skill per Svelte.</p>
   <pre tabindex="0"><code>git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill</code></pre>
-  <p>
-    Lavori su più framework o sul monorepo stesso? Clona invece il <a href="https://github.com/LilyDesignSystem/lily-design-system">monorepo canonico</a> – tutte e 38 le skill sono già nella sua radice, accanto alle librerie headless, ai cataloghi helper e alle app di esempio che descrivono.
-  </p>
+  <p>Copia l’intera cartella che contiene <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> nella directory delle skill del tuo agente.</p>
 </section>

@@ -16,7 +16,7 @@ Każdy poziom odpowiada na inne pytanie. Załaduj umiejętność ogólną, gdy j
 - **Parasol frameworka** — „Co jest dostępne dla {framework} i której części potrzebuję?” — 9, po jednej `{framework}-skill`
 - **Bezgłowa / pomocnicy** — „Jak dokładnie używać komponentów / pomocników *-picker dla {framework}?” — 18, po jednej `{framework}-headless-skill` i jednej `{framework}-helpers-skill`
 
-## Osiem frameworków
+## 9 frameworków
 
 Każdy framework ma ten sam trzypoziomowy stos. Umiejętność parasolowa mapuje wszystkie rzeczywiste podprojekty tego frameworka — w tym aplikację przykładową, której nie obejmuje żadna z dwóch umiejętności siostrzanych — i wskazuje w dół na nie, zamiast powtarzać ich kontrakty.
 
@@ -34,13 +34,31 @@ Każdy framework ma ten sam trzypoziomowy stos. Umiejętność parasolowa mapuje
 
 Web Components to jedyny wyjątek w obu kierunkach: jego katalog bezgłowy ma celowy zakres 639 z 674 (natywne elementy niestandardowe, bez środowiska uruchomieniowego frameworka; pozostałe 35 komponentów jest trwale wyłączonych), a aplikacji przykładowej Web Components jeszcze nie ma — jego umiejętność parasolowa mówi o tym wprost, zamiast sugerować, że istnieje.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Jedna umiejętność obejmuje komponenty, narzędzia pomocnicze i przykładową aplikację.
+
+## Aplikacje natywne
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Zadania
+
+- [Zainstaluj Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Dodaj komponent do Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Utwórz motyw](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Przejdź z Bootstrapa na Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Zaprojektuj wieloetapową ścieżkę użytkownika](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Dodaj jedną umiejętność
 
-Każda umiejętność to plik [`SKILL.md`](https://code.claude.com/docs/en/skills) — plus pliki pomocnicze, bez kroku budowania. Sklonuj potrzebną tam, skąd twoja konfiguracja Claude Code ładuje umiejętności (zobacz oficjalną dokumentację podlinkowaną powyżej, aby znaleźć katalog umiejętności projektu lub konta):
+Sklonuj repozytorium [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system), aby uzyskać wszystkie 38 umiejętności. Ten przykład otwiera folder umiejętności dla Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Pracujesz z wieloma frameworkami lub nad samym monorepozytorium? Sklonuj zamiast tego [kanoniczne monorepozytorium](https://github.com/LilyDesignSystem/lily-design-system) — wszystkie 38 umiejętności leżą już w jego korzeniu, obok bibliotek bezgłowych, katalogów pomocników i aplikacji przykładowych, które opisują.
+Skopiuj cały folder zawierający [`SKILL.md`](https://code.claude.com/docs/en/skills) do katalogu umiejętności swojego agenta.

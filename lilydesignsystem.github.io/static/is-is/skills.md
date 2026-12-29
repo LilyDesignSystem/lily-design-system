@@ -16,7 +16,7 @@ Hvert þrep svarar ólíkri spurningu. Hlaðið almennu færninni þegar þú þ
 - **Rammaregnhlíf** — „Hvað er í boði fyrir {framework} og hvaða hluta þarf ég?“ — 9, ein `{framework}-skill` hver
 - **Höfuðlaust / hjálpartæki** — „Hvernig nákvæmlega nota ég íhluti / *-picker hjálpartæki {framework}?“ — 18, ein `{framework}-headless-skill` og ein `{framework}-helpers-skill` hver
 
-## Rammarnir átta
+## 9 rammar
 
 Hver rammi fær sömu þríþættu uppbyggingu. Regnhlífarfærnin kortleggur öll raunveruleg undirverkefni þess ramma — líka dæmaforritið, sem hvorug systurfærnin nær yfir — og vísar niður í þau í stað þess að endurtaka samninga þeirra.
 
@@ -34,13 +34,31 @@ Hver rammi fær sömu þríþættu uppbyggingu. Regnhlífarfærnin kortleggur ö
 
 Web Components er eina undantekningin í báðar áttir: höfuðlausa safnið er viljandi 639 af 674 (innbyggðir sérþættir, engin rammakeyrsla; hinir 35 íhlutirnir eru varanlega undanskildir) og ekkert Web Components dæmaforrit er til enn — regnhlífarfærnin segir það í stað þess að gefa í skyn að eitt sé til.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Ein færni nær yfir íhlutina, hjálpartólin og sýniforritið.
+
+## Innbyggð forrit
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Verkefni
+
+- [Setja upp Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Bæta íhlut við Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Búa til þema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Flytja úr Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Búa til notendaferli í mörgum skrefum](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Bættu við einni færni
 
-Hver færni er [`SKILL.md`](https://code.claude.com/docs/en/skills) skrá — auk stuðningsskráa, án byggingarskrefs. Klónaðu þá sem þú þarft þangað sem Claude Code uppsetning þín hleður færni (sjá opinberu skjölin hér að ofan fyrir færnimöppu verkefnisins eða reikningsins):
+Klónaðu [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) safnið til að fá alla 38 færniþættina. Dæmið opnar möppuna fyrir Svelte-færnina.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Vinnur þú með marga ramma, eða í einrepóinu sjálfu? Klónaðu þá [kanóníska einrepóið](https://github.com/LilyDesignSystem/lily-design-system) — allar 38 færnirnar eru þegar í rót þess, við hlið höfuðlausu safnanna, hjálparsafnanna og dæmaforritanna sem þær lýsa.
+Afritaðu alla möppuna sem inniheldur [`SKILL.md`](https://code.claude.com/docs/en/skills) í færnimöppu fulltrúans þíns.

@@ -16,7 +16,7 @@ Lily ಕೇಂದ್ರೀಕೃತ ಕೌಶಲ್ಯಗಳನ್ನು ಕಳ�
 - **ಫ್ರೇಮ್‌ವರ್ಕ್ ಛತ್ರಿ** — “{framework} ಗೆ ಏನಿದೆ, ಮತ್ತು ನನಗೆ ಯಾವ ಭಾಗ ಬೇಕು?” — 9, ತಲಾ ಒಂದು `{framework}-skill`
 - **ಹೆಡ್‌ಲೆಸ್ / ಸಹಾಯಕಗಳು** — “{framework} ನ ಘಟಕಗಳು / *-picker ಸಹಾಯಕಗಳನ್ನು ನಿಖರವಾಗಿ ಹೇಗೆ ಬಳಸುವುದು?” — 18, ತಲಾ ಒಂದು `{framework}-headless-skill` ಮತ್ತು ಒಂದು `{framework}-helpers-skill`
 
-## ಎಂಟು ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು
+## 9 ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು
 
 ಪ್ರತಿ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗೂ ಅದೇ ಮೂರು-ಆಳದ ಸ್ಟ್ಯಾಕ್ ಸಿಗುತ್ತದೆ. ಛತ್ರಿ ಕೌಶಲ್ಯವು ಆ ಫ್ರೇಮ್‌ವರ್ಕ್‌ನ ಎಲ್ಲಾ ನಿಜವಾದ ಉಪಯೋಜನೆಗಳನ್ನು — ಅದರ ಎರಡೂ ಸಹೋದರ ಕೌಶಲ್ಯಗಳು ಒಳಗೊಳ್ಳದ ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್ ಸೇರಿದಂತೆ — ನಕ್ಷೆ ಮಾಡುತ್ತದೆ ಮತ್ತು ಅವುಗಳ ಒಪ್ಪಂದಗಳನ್ನು ಪುನರಾವರ್ತಿಸುವ ಬದಲು ಅವುಗಳತ್ತ ಕೆಳಮುಖವಾಗಿ ಸೂಚಿಸುತ್ತದೆ.
 
@@ -34,13 +34,31 @@ Lily ಕೇಂದ್ರೀಕೃತ ಕೌಶಲ್ಯಗಳನ್ನು ಕಳ�
 
 Web Components ಎರಡೂ ದಿಕ್ಕುಗಳಲ್ಲಿ ಏಕೈಕ ಅಪವಾದ: ಅದರ ಹೆಡ್‌ಲೆಸ್ ಕ್ಯಾಟಲಾಗ್ ಉದ್ದೇಶಪೂರ್ವಕ 674 ರಲ್ಲಿ 639 ವ್ಯಾಪ್ತಿ (ಸ್ಥಳೀಯ ಕಸ್ಟಮ್ ಎಲಿಮೆಂಟ್‌ಗಳು, ಫ್ರೇಮ್‌ವರ್ಕ್ ರನ್‌ಟೈಮ್ ಇಲ್ಲ; ಉಳಿದ 35 ಘಟಕಗಳು ಶಾಶ್ವತವಾಗಿ ಹೊರಗಿವೆ), ಮತ್ತು ಇನ್ನೂ Web Components ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್ ಇಲ್ಲ — ಅದರ ಛತ್ರಿ ಕೌಶಲ್ಯ ಒಂದಿದೆ ಎಂದು ಸೂಚಿಸುವ ಬದಲು ಹಾಗೆಂದು ಹೇಳುತ್ತದೆ.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ಒಂದೇ ಕೌಶಲ್ಯವು ಘಟಕಗಳು, ಸಹಾಯಕಗಳು ಮತ್ತು ಮಾದರಿ ಆ್ಯಪ್ ಅನ್ನು ಒಳಗೊಂಡಿದೆ.
+
+## ನೇಟಿವ್ ಆ್ಯಪ್‌ಗಳು
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## ಕಾರ್ಯಗಳು
+
+- [Lily ಸ್ಥಾಪಿಸಿ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily ಗೆ ಘಟಕ ಸೇರಿಸಿ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [ಥೀಮ್ ರಚಿಸಿ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap ನಿಂದ ವಲಸೆ ಬನ್ನಿ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [ಹಲವು ಹಂತಗಳ ಬಳಕೆದಾರರ ಪ್ರಯಾಣ ರಚಿಸಿ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ಒಂದು ಕೌಶಲ್ಯವನ್ನು ಸೇರಿಸಿ
 
-ಪ್ರತಿ ಕೌಶಲ್ಯವು ಒಂದು [`SKILL.md`](https://code.claude.com/docs/en/skills) ಫೈಲ್ — ಜೊತೆಗೆ ಬೆಂಬಲ ಫೈಲ್‌ಗಳು, ಬಿಲ್ಡ್ ಹಂತವಿಲ್ಲ. ನಿಮ್ಮ Claude Code ಸೆಟಪ್ ಕೌಶಲ್ಯಗಳನ್ನು ಲೋಡ್ ಮಾಡುವ ಎಲ್ಲಿಗಾದರೂ ನಿಮಗೆ ಬೇಕಾದದ್ದನ್ನು ಕ್ಲೋನ್ ಮಾಡಿ (ನಿಮ್ಮ ಯೋಜನೆ ಅಥವಾ ಖಾತೆಯ ಕೌಶಲ್ಯ ಡೈರೆಕ್ಟರಿಗಾಗಿ ಮೇಲೆ ಲಿಂಕ್ ಮಾಡಿದ ಅಧಿಕೃತ ದಾಖಲೆಗಳನ್ನು ನೋಡಿ):
+ಎಲ್ಲಾ 38 ಕೌಶಲ್ಯಗಳನ್ನು ಪಡೆಯಲು [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ರೆಪೊಸಿಟರಿಯನ್ನು ಕ್ಲೋನ್ ಮಾಡಿ. ಈ ಉದಾಹರಣೆಯು Svelte ಕೌಶಲ್ಯದ ಫೋಲ್ಡರ್ ತೆರೆಯುತ್ತದೆ.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ಹಲವಾರು ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಅಥವಾ ಮೊನೊರೆಪೊದಲ್ಲೇ ಕೆಲಸ ಮಾಡುತ್ತಿದ್ದೀರಾ? ಬದಲಿಗೆ [ಅಧಿಕೃತ ಮೊನೊರೆಪೊ](https://github.com/LilyDesignSystem/lily-design-system) ಕ್ಲೋನ್ ಮಾಡಿ — ಎಲ್ಲಾ 38 ಕೌಶಲ್ಯಗಳು ಈಗಾಗಲೇ ಅದರ ರೂಟ್‌ನಲ್ಲಿವೆ, ಅವು ವಿವರಿಸುವ ಹೆಡ್‌ಲೆಸ್ ಲೈಬ್ರರಿಗಳು, ಸಹಾಯಕ ಕ್ಯಾಟಲಾಗ್‌ಗಳು ಮತ್ತು ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಪಕ್ಕದಲ್ಲಿ.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) ಇರುವ ಸಂಪೂರ್ಣ ಫೋಲ್ಡರ್ ಅನ್ನು ನಿಮ್ಮ ಏಜೆಂಟ್‌ನ ಕೌಶಲ್ಯಗಳ ಡೈರೆಕ್ಟರಿಗೆ ನಕಲಿಸಿ.

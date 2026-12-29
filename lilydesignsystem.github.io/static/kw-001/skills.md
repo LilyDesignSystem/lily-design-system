@@ -16,7 +16,7 @@ Pub gradh a worthyp dhe wovynn dyffrans. Kargewgh an skians kenedhlek pan na asw
 - **Kudh framwyth** — “Pyth yw dhe-les rag {framework}, ha pyth darn yw othom dhymm?” — 9, unn `{framework}-skill` pub onan
 - **Heb pen / gweresoryon** — “Fatell usyav yn tevri darnow / gweresoryon *-picker {framework}?” — 18, unn `{framework}-headless-skill` ha unn `{framework}-helpers-skill` pub onan
 
-## An eth framwyth
+## 9 framwyth
 
 Pub framwyth a gev an keth stakk teyr-downder. An skians kudh a vapp oll isravelyow gwir an framwyth na — gans an app ensampel, na dhalgh nagonan a'y dhew skians-wreg — ha poyntyes ha-woeles anedha yn le a dherivas aga hevambosow arta.
 
@@ -34,13 +34,31 @@ Pub framwyth a gev an keth stakk teyr-downder. An skians kudh a vapp oll isravel
 
 Web Components yw an unnik dhiwysyans yn dhew tu: y rolyans heb pen yw skope arbennik a 639 a 674 (elvennow usyes genesek, heb termyn-dyrghas framwyth; an 35 darn aral yw dishys yn ebrys), ha nyns eus hwath app ensampel Web Components — y skians kudh a lever henna yn le a styrya bos onan.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Unn skians a dhalgh an darnow, an gweresoryon ha’n app ensampel.
+
+## Appys teythyek
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Oberow
+
+- [Stallyewgh Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Keworrewgh darn dhe Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Gwrewgh thema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Dibarthewgh dhyworth Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Gwrewgh viaj usyer gans lies kamm](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Keworrewgh unn skians
 
-Pub skians yw restren [`SKILL.md`](https://code.claude.com/docs/en/skills) — ha restrennow skoodhya, heb kamm drehevel. Klonewgh an unn a'n jeves othom dhe le may kargh dha settyans Claude Code skians (gwelewgh an dhogynnans ofisek kevrys a-ugh rag kuntelleth skians dha raglen po dha gontow):
+Klonewgh kovva [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) rag kavos oll an 38 skians. An ensampel ma a ygor plegel skians Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Ow ’oberi dres lies framwyth, po war an monorepo y honan? Klonewgh an [monorepo kenedhlek](https://github.com/LilyDesignSystem/lily-design-system) yn le henna — an 38 skians a drig seulajys orth y wreydh, ryb an lyvervaow heb pen, rolyansow gweresoryon, ha'n appys ensampel a dhisplettyans.
+Kopiwgh an blegel dien may ma [`SKILL.md`](https://code.claude.com/docs/en/skills) dhe guntelleth skians agas ahant.

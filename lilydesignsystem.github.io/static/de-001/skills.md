@@ -16,7 +16,7 @@ Jede Ebene beantwortet eine andere Frage. Laden Sie die allgemeine Skill, wenn S
 - **Framework-Dach** – „Was gibt es für {framework}, und welches Teil brauche ich?” – 9, jeweils eine `{framework}-skill`
 - **Headless / Helfer** – „Wie genau verwende ich die Komponenten / *-picker-Helfer von {framework}?” – 18, jeweils eine `{framework}-headless-skill` und eine `{framework}-helpers-skill`
 
-## Die acht Frameworks
+## 9 Frameworks
 
 Jedes Framework erhält denselben dreistufigen Aufbau. Die Dach-Skill bildet alle echten Teilprojekte dieses Frameworks ab – einschließlich der Beispiel-App, die keine ihrer beiden Schwester-Skills abdeckt – und verweist nach unten auf sie, statt ihre Verträge zu wiederholen.
 
@@ -34,13 +34,31 @@ Jedes Framework erhält denselben dreistufigen Aufbau. Die Dach-Skill bildet all
 
 Web Components ist die einzige Ausnahme in beide Richtungen: Der Headless-Katalog hat einen bewussten Umfang von 639 von 674 (native Custom Elements, keine Framework-Laufzeit; die übrigen 35 Komponenten sind dauerhaft ausgeschlossen), und es gibt noch keine Web-Components-Beispiel-App – die Dach-Skill sagt das, statt anzudeuten, es gäbe eine.
 
-## Eine Skill hinzufügen
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
 
-Jede Skill ist eine [`SKILL.md`](https://code.claude.com/docs/en/skills)-Datei – plus Hilfsdateien, kein Build-Schritt. Klonen Sie die gewünschte dorthin, wo Ihre Claude-Code-Einrichtung Skills lädt (siehe die oben verlinkte offizielle Dokumentation für das Skills-Verzeichnis Ihres Projekts oder Kontos):
+Ein Skill deckt Komponenten, Helfer und die Beispielanwendung ab.
+
+## Native Apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Aufgaben
+
+- [Lily installieren](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Eine Komponente zu Lily hinzufügen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Ein Theme erstellen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Von Bootstrap umsteigen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Einen mehrstufigen Nutzerablauf erstellen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
+## Einen Skill hinzufügen
+
+Klone das Repository von [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system), um alle 38 Skills zu erhalten. Das Beispiel öffnet den Ordner für den Svelte-Skill.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbeiten Sie über mehrere Frameworks hinweg oder am Monorepo selbst? Klonen Sie stattdessen das [kanonische Monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 38 Skills liegen bereits in dessen Root, neben den Headless-Bibliotheken, den Helferkatalogen und den Beispiel-Apps, die sie beschreiben.
+Kopiere den gesamten Ordner mit [`SKILL.md`](https://code.claude.com/docs/en/skills) in das Skill-Verzeichnis deines Agenten.

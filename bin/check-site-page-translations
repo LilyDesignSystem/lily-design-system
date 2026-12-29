@@ -9,6 +9,7 @@
 //   * code       — every <pre> block byte-identical (code samples are not translated);
 //   * metadata   — a title and a description comment;
 //   * Figma     — keep the named import paths and token parsers in the visible page text;
+//   * skills    — link each top-level skill once and keep the directory counts current;
 //   * numbers    — a translation states no number of 20 or more that the English page does not, whatever script its
 //                  digits are in (a stale theme or component count);
 //   * not-English — most of a page's longer text nodes must differ from the English (a copied file is
@@ -35,7 +36,7 @@ const read = (p) => fs.readFileSync(p, "utf8");
 const errors = [];
 const err = (m) => errors.push(m);
 
-function tokens(html) {
+function tokens(html, links) {
   const body = html.replace(/<!--[\s\S]*?-->/g, "");
   const out = [];
   const re = /<(\/?)([a-zA-Z][\w:-]*)((?:\s+[^\s=>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>/g;
@@ -47,6 +48,7 @@ function tokens(html) {
     while ((a = are.exec(m[3]))) {
       const name = a[1].toLowerCase();
       const val = a[2] ?? a[3] ?? a[4] ?? "";
+      if (links && name === "href" && m[2].toLowerCase() === "a") links.push(val);
       if (KEEP_ATTRS.has(name)) attrs.push(`${name}=${val}`);
       else if (name.startsWith("aria-") || name === "alt" || name === "title" || name === "placeholder") attrs.push(name); // present, text may differ
       else attrs.push(`${name}=${val}`);
@@ -68,7 +70,7 @@ function longTexts(html) {
 
 // The numbers of 20 or more that a page states, in any script's digits. Smaller ones are spelled out too often to compare.
 // A digit is one of ten in a run that starts at its zero, so its value is its distance from the run's first character.
-function numbers(html) {
+function numbers(html, minimum = 20) {
   const text = html
     .replace(/<pre[\s\S]*?<\/pre>/g, " ")
     .replace(/<!--|-->|<[^>]*>|&#?\w+;/g, " ")
@@ -81,8 +83,38 @@ function numbers(html) {
     // Thousands separators (comma, period, spaces, U+066C) out; a decimal comma or U+066B becomes a period.
     .replace(/(\d)[,.\s\u{66C}](?=\d{3}(?!\d))/gu, "$1")
     .replace(/(\d)[,\u{66B}](?=\d)/gu, "$1.");
-  return new Set((text.match(/\d+(?:\.\d+)*/g) || []).filter((n) => parseFloat(n) >= 20));
+  return new Set((text.match(/\d+(?:\.\d+)*/g) || []).filter((n) => parseFloat(n) >= minimum));
 }
+
+// Translations inherit the English links through tokens(). Check the source against
+// the folders themselves, including the task playbooks whose names lack "-skill".
+const skillFolders = fs.readdirSync(top).filter((name) =>
+  name.startsWith("lily-design-system-") && fs.existsSync(path.join(top, name, "SKILL.md"))
+);
+const frameworks = skillFolders.filter((name) => name.endsWith("-helpers-skill")).length;
+const skillSource = read(path.join(pagesDir, "skills/en.html"));
+const skillLinks = [];
+tokens(skillSource, skillLinks);
+const tree = "https://github.com/LilyDesignSystem/lily-design-system/tree/main/";
+for (const folder of skillFolders) {
+  const count = skillLinks.filter((href) => href === tree + folder).length;
+  if (count !== 1) err(`skills/en.html: expected one link to ${folder}, found ${count}`);
+}
+for (const href of skillLinks) {
+  if (href.startsWith(tree) && !skillFolders.includes(href.slice(tree.length))) err(`skills/en.html: unknown skill link ${href}`);
+}
+
+function checkSkillCounts(label, html) {
+  const body = html.replace(/<!--[\s\S]*?-->/g, "");
+  const tiers = numbers(body.match(/<ul>[\s\S]*?<\/ul>/)?.[0] ?? "", 0);
+  const headings = numbers((body.match(/<h2>[\s\S]*?<\/h2>/g) ?? []).join(" "), 0);
+  if (!headings.has(String(frameworks))) err(`${label}: expected ${frameworks} frameworks in the heading`);
+  if (!tiers.has(String(frameworks)) || !tiers.has(String(2 * frameworks))) {
+    err(`${label}: expected ${frameworks} umbrella and ${2 * frameworks} headless/helper skills`);
+  }
+  if (!numbers(body).has(String(skillFolders.length))) err(`${label}: expected ${skillFolders.length} skills`);
+}
+checkSkillCounts("skills/en.html", skillSource);
 
 const langs = new Set();
 for (const slug of SLUGS) {
@@ -112,6 +144,7 @@ for (const lang of [...langs].sort()) {
     if (isExtra) extraCount++;
     const en = read(path.join(pagesDir, slug, "en.html"));
     const tr = read(file);
+    if (slug === "skills") checkSkillCounts(label, tr);
     if (slug === "lily-figma") {
       // A translation can keep every tag while dropping the paragraph about what was tested (P103-T11).
       const visible = (html) => html.replace(/<!--[\s\S]*?-->|<[^>]+>/g, " ").replace(/\s+/g, " ");

@@ -16,7 +16,7 @@ Minden szint más kérdésre felel. Töltsd be az általános készséget, ha m�
 - **Keretrendszer-ernyő** – „Mi érhető el a(z) {framework} számára, és melyik részre van szükségem?” – 9, mindegyikhez egy `{framework}-skill`
 - **Fej nélküli / segédek** – „Hogyan használom pontosan a(z) {framework} komponenseit / *-picker segédeit?” – 18, mindegyikhez egy `{framework}-headless-skill` és egy `{framework}-helpers-skill`
 
-## A nyolc keretrendszer
+## 9 keretrendszer
 
 Minden keretrendszer ugyanazt a háromszintű veremet kapja. Az ernyőkészség feltérképezi az adott keretrendszer összes valódi alprojektjét – a példaalkalmazást is, amelyet a két testvérkészség egyike sem fed le –, és lefelé mutat rájuk, ahelyett hogy megismételné a szerződéseiket.
 
@@ -34,13 +34,31 @@ Minden keretrendszer ugyanazt a háromszintű veremet kapja. Az ernyőkészség 
 
 A Web Components az egyetlen kivétel mindkét irányban: fej nélküli katalógusa szándékos hatókörű, 674-ből 639 (natív egyedi elemek, nincs keretrendszer-futtatókörnyezet; a többi 35 komponens tartósan ki van zárva), és Web Components példaalkalmazás még nincs – az ernyőkészsége ezt mondja ki, ahelyett hogy azt sugallná, hogy van.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Egy készség fedi le a komponenseket, a segédeszközöket és a mintaalkalmazást.
+
+## Natív alkalmazások
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Feladatok
+
+- [A Lily telepítése](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Komponens hozzáadása a Lilyhez](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Téma létrehozása](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Áttérés a Bootstrapről](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Többlépéses felhasználói út létrehozása](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Adj hozzá egy készséget
 
-Minden készség egy [`SKILL.md`](https://code.claude.com/docs/en/skills) fájl – plusz támogató fájlok, build-lépés nélkül. Klónozd a szükségeset oda, ahonnan a Claude Code-beállításod a készségeket tölti (a projekted vagy fiókod készségkönyvtárához lásd a fent linkelt hivatalos dokumentációt):
+Mind a 38 készség beszerzéséhez klónozd a [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) tárolóját. A példa a Svelte-készség mappáját nyitja meg.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Több keretrendszeren dolgozol, vagy magán a monorepón? Klónozd helyette a [kanonikus monorepót](https://github.com/LilyDesignSystem/lily-design-system) – mind a 38 készség már a gyökerében van, a leírt fej nélküli könyvtárak, segédkatalógusok és példaalkalmazások mellett.
+Másold a [`SKILL.md`](https://code.claude.com/docs/en/skills) fájlt tartalmazó teljes mappát az ügynököd készségeinek könyvtárába.

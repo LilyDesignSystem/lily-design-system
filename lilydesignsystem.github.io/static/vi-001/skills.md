@@ -16,7 +16,7 @@ Mỗi tầng trả lời một câu hỏi khác nhau. Hãy tải skill chung khi
 - **Skill bao quát theo framework** — “Có gì cho {framework}, và tôi cần phần nào?” — 9 skill, mỗi framework một `{framework}-skill`
 - **Headless / trợ thủ** — “Tôi dùng chính xác các thành phần / trợ thủ *-picker của {framework} thế nào?” — 18 skill, mỗi framework một `{framework}-headless-skill` và một `{framework}-helpers-skill`
 
-## Tám framework
+## 9 framework
 
 Mỗi framework có cùng một ngăn xếp ba tầng. Skill bao quát ánh xạ mọi dự án con thực của framework đó — kể cả ứng dụng ví dụ mà không skill nào trong hai skill anh em bao phủ — và trỏ xuống chúng thay vì lặp lại hợp đồng của chúng.
 
@@ -34,13 +34,31 @@ Mỗi framework có cùng một ngăn xếp ba tầng. Skill bao quát ánh xạ
 
 Web Components là ngoại lệ duy nhất ở cả hai chiều: danh mục headless của nó có phạm vi cố ý là 639 trên 674 (phần tử tùy chỉnh gốc, không có môi trường chạy framework; 35 thành phần còn lại bị loại trừ vĩnh viễn), và hiện chưa có ứng dụng ví dụ Web Components — skill bao quát của nó nói rõ điều đó thay vì ngầm ý rằng có.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Một skill bao quát các thành phần, công cụ hỗ trợ và ứng dụng mẫu.
+
+## Ứng dụng gốc
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tác vụ
+
+- [Cài đặt Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Thêm thành phần vào Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Tạo chủ đề](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Chuyển từ Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Xây dựng hành trình người dùng nhiều bước](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Thêm một skill
 
-Mỗi skill là một tệp [`SKILL.md`](https://code.claude.com/docs/en/skills) — cộng với các tệp hỗ trợ, không có bước build. Hãy sao chép skill bạn cần vào nơi thiết lập Claude Code của bạn tải skill (xem tài liệu chính thức được liên kết ở trên để biết thư mục skill của dự án hoặc tài khoản):
+Nhân bản kho mã [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) để lấy đủ 38 skill. Ví dụ này mở thư mục skill Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Làm việc trên nhiều framework, hoặc trên chính monorepo? Hãy sao chép [monorepo chuẩn](https://github.com/LilyDesignSystem/lily-design-system) thay vào đó — cả 38 skill đã nằm sẵn ở gốc của nó, cạnh các thư viện headless, danh mục trợ thủ và ứng dụng ví dụ mà chúng mô tả.
+Sao chép toàn bộ thư mục chứa [`SKILL.md`](https://code.claude.com/docs/en/skills) vào thư mục skill của tác nhân.

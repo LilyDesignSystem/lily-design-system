@@ -16,7 +16,7 @@ Lily 附带有针对性的技能——通用的、按框架的、按子项目的
 - **框架总览** — “{framework} 有哪些可用的内容，我需要哪一块？” — 9 个，每个框架一个 `{framework}-skill`
 - **Headless / 辅助组件** — “我具体该如何使用 {framework} 的组件 / *-picker 辅助组件？” — 18 个，每个框架各一个 `{framework}-headless-skill` 和 `{framework}-helpers-skill`
 
-## 八种框架
+## 9 种框架
 
 每个框架都获得同样的三层结构。总览技能会梳理该框架所有真实的子项目——包括它的两个同级技能都未涵盖的示例应用——并指向它们，而不是重复它们的契约。
 
@@ -34,13 +34,31 @@ Lily 附带有针对性的技能——通用的、按框架的、按子项目的
 
 Web Components 是双向的唯一例外：其 headless 目录刻意限定为 674 个中的 639 个（原生自定义元素，无框架运行时；另外 35 个组件被永久排除），并且目前还没有 Web Components 示例应用——它的总览技能如实说明了这一点，而不是暗示存在一个。
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+一个技能涵盖组件、辅助工具和示例应用。
+
+## 原生应用
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## 任务
+
+- [安装 Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [向 Lily 添加组件](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [创建主题](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [从 Bootstrap 迁移](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [设计多步骤用户流程](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## 添加一项技能
 
-每项技能都是一个 [`SKILL.md`](https://code.claude.com/docs/en/skills) 文件，外加辅助文件，无需构建步骤。把你需要的那一个克隆到你的 Claude Code 加载技能的位置（项目或账户的技能目录请参阅上方链接的官方文档）：
+克隆 [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) 仓库即可获取全部 38 个技能。此示例会打开 Svelte 技能文件夹。
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-要跨多个框架工作，或在单体仓库本身上工作？那就改为克隆[规范单体仓库](https://github.com/LilyDesignSystem/lily-design-system)——全部 38 项技能已在其根目录，与它们所描述的 headless 库、辅助组件目录和示例应用放在一起。
+将包含 [`SKILL.md`](https://code.claude.com/docs/en/skills) 的整个文件夹复制到智能体的技能目录中。

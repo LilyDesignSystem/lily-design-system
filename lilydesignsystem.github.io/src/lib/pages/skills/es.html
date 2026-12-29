@@ -15,7 +15,7 @@
     <li><strong>Headless / asistentes</strong> — «¿Cómo uso exactamente los componentes / asistentes *-picker de {framework}?» — 18, una <code>{framework}-headless-skill</code> y una <code>{framework}-helpers-skill</code> cada uno</li>
   </ul>
 
-  <h2>Los ocho frameworks</h2>
+  <h2>9 frameworks</h2>
   <p>Cada framework recibe la misma pila de tres niveles. La habilidad paraguas mapea todos los subproyectos reales de ese framework —incluida la aplicación de ejemplo, que ninguna de sus dos habilidades hermanas cubre— y remite a ellos en lugar de repetir sus contratos.</p>
 
   <table>
@@ -93,10 +93,28 @@
   </table>
   <p>Web Components es la única excepción en ambos sentidos: su catálogo headless tiene un alcance deliberado de 639 de 674 (elementos personalizados nativos, sin entorno de ejecución de framework; los otros 35 componentes quedan excluidos de forma permanente), y todavía no existe una aplicación de ejemplo de Web Components: su habilidad paraguas lo dice en lugar de dar a entender que existe una.</p>
 
+  <h2><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill">Alpine.js</a></h2>
+  <p>Una sola habilidad abarca los componentes, las herramientas auxiliares y la aplicación de ejemplo.</p>
+
+  <h2>Aplicaciones nativas</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill">.NET MAUI</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill">SwiftUI (Swift)</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill">Jetpack Compose (Kotlin)</a></li>
+  </ul>
+
+  <h2>Tareas</h2>
+  <ul>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install">Instalar Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component">Añadir un componente a Lily</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme">Crear un tema</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap">Migrar desde Bootstrap</a></li>
+    <li><a href="https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey">Crear un recorrido de usuario en varios pasos</a></li>
+  </ul>
+
   <h2>Añade una habilidad</h2>
-  <p>Cada habilidad es un archivo <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> más archivos de apoyo, sin paso de compilación. Clona la que necesites en el lugar desde donde tu configuración de Claude Code carga las habilidades (consulta la documentación oficial enlazada arriba para ver el directorio de habilidades de tu proyecto o de tu cuenta):</p>
-  
+  <p>Clona el repositorio de <a href="https://github.com/LilyDesignSystem/lily-design-system">Lily Design System</a> para obtener las 38 habilidades. Este ejemplo abre la carpeta de la habilidad para Svelte.</p>
   <pre tabindex="0"><code>git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill</code></pre>
-  <p>¿Trabajas con varios frameworks, o en el propio monorrepositorio? Clona en su lugar el <a href="https://github.com/LilyDesignSystem/lily-design-system">monorrepositorio canónico</a>: las 38 habilidades ya viven en su raíz, junto con las bibliotecas headless, los catálogos de asistentes y las aplicaciones de ejemplo que describen.</p>
+  <p>Copia la carpeta completa que contiene <a href="https://code.claude.com/docs/en/skills"><code>SKILL.md</code></a> en el directorio de habilidades de tu agente.</p>
 </section>

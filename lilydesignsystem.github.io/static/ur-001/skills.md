@@ -16,7 +16,7 @@ Lily مرکوز مہارتیں فراہم کرتا ہے — عمومی، فی ف
 - **فریم ورک کی چھتری** — «{framework} کے لیے کیا دستیاب ہے، اور مجھے کون سا حصہ چاہیے؟» — 9، ہر ایک کے لیے ایک `{framework}-skill`
 - **Headless / معاونین** — «میں {framework} کے کمپوننٹس / *-picker معاونین کو عین کیسے استعمال کروں؟» — 18، ہر ایک کے لیے ایک `{framework}-headless-skill` اور ایک `{framework}-helpers-skill`
 
-## آٹھ فریم ورکس
+## 9 فریم ورکس
 
 ہر فریم ورک کو وہی تین تہوں والا ڈھانچا ملتا ہے۔ چھتری مہارت اس فریم ورک کے تمام حقیقی ذیلی منصوبوں کا نقشہ بناتی ہے — بشمول مثالی ایپ، جسے اس کی دونوں ساتھی مہارتیں احاطہ نہیں کرتیں — اور ان کے معاہدے دہرانے کے بجائے ان کی طرف اشارہ کرتی ہے۔
 
@@ -34,13 +34,31 @@ Lily مرکوز مہارتیں فراہم کرتا ہے — عمومی، فی ف
 
 Web Components دونوں طرف سے واحد استثنا ہے: اس کا headless کیٹلاگ 674 میں سے 639 کا دانستہ دائرہ ہے (مقامی کسٹم عناصر، کوئی فریم ورک رن ٹائم نہیں؛ باقی 35 کمپوننٹس مستقل طور پر خارج ہیں)، اور ابھی تک Web Components کی کوئی مثالی ایپ موجود نہیں — اس کی چھتری مہارت یہ بتاتی ہے بجائے اس کے کہ کسی کے ہونے کا تاثر دے۔
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ایک ہی مہارت میں اجزا، معاون ٹولز اور نمونہ ایپ شامل ہیں۔
+
+## نیٹو ایپس
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## کام
+
+- [Lily انسٹال کریں](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily میں ایک جزو شامل کریں](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [تھیم بنائیں](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap سے منتقل ہوں](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [صارف کے لیے کئی مراحل پر مشتمل راستہ بنائیں](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ایک مہارت شامل کریں
 
-ہر مہارت ایک [`SKILL.md`](https://code.claude.com/docs/en/skills) فائل ہے اور معاون فائلیں بھی، بغیر کسی بلڈ مرحلے کے۔ جو آپ کو چاہیے اسے وہاں کلون کریں جہاں سے آپ کا Claude Code سیٹ اپ مہارتیں لوڈ کرتا ہے (اپنے منصوبے یا اکاؤنٹ کی مہارتوں کی ڈائریکٹری کے لیے اوپر دی گئی سرکاری دستاویزات دیکھیں):
+تمام 38 مہارتیں حاصل کرنے کے لیے [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) کی ریپوزٹری کلون کریں۔ اس مثال میں Svelte کی مہارت کا فولڈر کھلتا ہے۔
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-کئی فریم ورکس میں کام کر رہے ہیں، یا خود مونو ریپو پر؟ اس کے بجائے [معیاری مونو ریپو](https://github.com/LilyDesignSystem/lily-design-system) کلون کریں — تمام 38 مہارتیں پہلے ہی اس کی جڑ میں موجود ہیں، ان headless لائبریریوں، معاونین کے کیٹلاگز، اور مثالی ایپس کے ساتھ جن کی وہ وضاحت کرتی ہیں۔
+[`SKILL.md`](https://code.claude.com/docs/en/skills) والا پورا فولڈر اپنے ایجنٹ کی مہارتوں کی ڈائریکٹری میں کاپی کریں۔

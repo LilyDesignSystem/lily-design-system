@@ -16,7 +16,7 @@ Fiecare nivel răspunde la o altă întrebare. Încarcă competența generală c
 - **Umbrelă de framework** — „Ce este disponibil pentru {framework} și de ce parte am nevoie?” — 9, câte un `{framework}-skill`
 - **Headless / ajutoare** — „Cum folosesc exact componentele / ajutoarele *-picker ale {framework}?” — 18, câte un `{framework}-headless-skill` și un `{framework}-helpers-skill`
 
-## Cele opt framework-uri
+## 9 framework-uri
 
 Fiecare framework primește aceeași stivă pe trei niveluri. Competența-umbrelă cartografiază toate subproiectele reale ale acelui framework — inclusiv aplicația-exemplu, pe care niciuna dintre cele două competențe surori nu o acoperă — și indică în jos către ele, în loc să le repete contractele.
 
@@ -34,13 +34,31 @@ Fiecare framework primește aceeași stivă pe trei niveluri. Competența-umbrel
 
 Web Components este singura excepție în ambele direcții: catalogul său headless are un domeniu deliberat de 639 din 674 (elemente personalizate native, fără mediu de rulare al unui framework; celelalte 35 de componente sunt excluse permanent), iar încă nu există o aplicație-exemplu Web Components — competența sa-umbrelă spune asta, în loc să sugereze că ar exista una.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+O singură competență acoperă componentele, instrumentele auxiliare și aplicația demonstrativă.
+
+## Aplicații native
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Sarcini
+
+- [Instalează Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Adaugă o componentă în Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Creează o temă](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrează de la Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Creează un parcurs al utilizatorului în mai mulți pași](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Adaugă o competență
 
-Fiecare competență este un fișier [`SKILL.md`](https://code.claude.com/docs/en/skills) — plus fișiere de suport, fără pas de build. Clonează-o pe cea de care ai nevoie acolo de unde configurația ta Claude Code încarcă competențele (vezi documentația oficială legată mai sus pentru directorul de competențe al proiectului sau al contului tău):
+Clonează depozitul [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) pentru a obține toate cele 38 de competențe. Acest exemplu deschide folderul competenței pentru Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Lucrezi pe mai multe framework-uri sau pe monorepo-ul însuși? Clonează în schimb [monorepo-ul canonic](https://github.com/LilyDesignSystem/lily-design-system) — toate cele 38 de competențe se află deja la rădăcina lui, alături de bibliotecile headless, cataloagele de ajutoare și aplicațiile-exemplu pe care le descriu.
+Copiază întregul folder care conține [`SKILL.md`](https://code.claude.com/docs/en/skills) în directorul de competențe al agentului tău.

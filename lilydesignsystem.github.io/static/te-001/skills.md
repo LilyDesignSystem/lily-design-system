@@ -16,7 +16,7 @@ Lily కేంద్రీకృత నైపుణ్యాలను అంద�
 - **ఫ్రేమ్‌వర్క్ గొడుగు** — “{framework} కోసం ఏమి అందుబాటులో ఉంది, నాకు ఏ భాగం కావాలి?” — 9, ఒక్కొక్కదానికి ఒక `{framework}-skill`
 - **హెడ్‌లెస్ / సహాయకులు** — “నేను {framework} యొక్క భాగాలు / *-picker సహాయకులను ఖచ్చితంగా ఎలా వాడాలి?” — 18, ఒక్కొక్కదానికి ఒక `{framework}-headless-skill` మరియు ఒక `{framework}-helpers-skill`
 
-## ఎనిమిది ఫ్రేమ్‌వర్కులు
+## 9 ఫ్రేమ్‌వర్కులు
 
 ప్రతి ఫ్రేమ్‌వర్క్‌కు అదే మూడు-స్థాయి స్టాక్ ఉంటుంది. గొడుగు నైపుణ్యం ఆ ఫ్రేమ్‌వర్క్ యొక్క అన్ని నిజమైన ఉప-ప్రాజెక్టులను మ్యాప్ చేస్తుంది — దాని రెండు తోబుట్టువు నైపుణ్యాల్లో ఏదీ కవర్ చేయని ఉదాహరణ యాప్‌తో సహా — మరియు వాటి ఒప్పందాలను పునరావృతం చేయకుండా వాటి వైపు కిందికి చూపుతుంది.
 
@@ -34,13 +34,31 @@ Lily కేంద్రీకృత నైపుణ్యాలను అంద�
 
 రెండు దిశల్లో Web Components ఏకైక మినహాయింపు: దాని హెడ్‌లెస్ జాబితా ఉద్దేశపూర్వకంగా 674 లో 639 పరిధి (స్థానిక కస్టమ్ ఎలిమెంట్లు, ఫ్రేమ్‌వర్క్ రన్‌టైమ్ లేదు; మిగిలిన 35 భాగాలు శాశ్వతంగా మినహాయించబడ్డాయి), మరియు ఇంకా Web Components ఉదాహరణ యాప్ లేదు — దాని గొడుగు నైపుణ్యం ఒకటి ఉందని సూచించే బదులు ఆ విషయం చెబుతుంది.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ఒకే నైపుణ్యంలో భాగాలు, సహాయకాలు, నమూనా యాప్ ఉంటాయి.
+
+## నేటివ్ యాప్‌లు
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## పనులు
+
+- [Lily ఇన్‌స్టాల్ చేయండి](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lilyకి ఒక భాగాన్ని జోడించండి](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [థీమ్ సృష్టించండి](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap నుంచి మారండి](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [అనేక దశలతో వినియోగదారు ప్రయాణాన్ని రూపొందించండి](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ఒక నైపుణ్యాన్ని జోడించండి
 
-ప్రతి నైపుణ్యం ఒక [`SKILL.md`](https://code.claude.com/docs/en/skills) ఫైల్ — మద్దతు ఫైళ్లతో పాటు, బిల్డ్ దశ లేదు. మీ Claude Code సెటప్ నైపుణ్యాలను లోడ్ చేసే చోట మీకు కావలసినదాన్ని క్లోన్ చేయండి (మీ ప్రాజెక్ట్ లేదా ఖాతా నైపుణ్యాల డైరెక్టరీ కోసం పైన లింక్ చేసిన అధికారిక పత్రాలు చూడండి):
+మొత్తం 38 నైపుణ్యాలను పొందడానికి [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) రిపోజిటరీని క్లోన్ చేయండి. ఈ ఉదాహరణ Svelte నైపుణ్యం ఫోల్డర్‌ను తెరుస్తుంది.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-అనేక ఫ్రేమ్‌వర్కులలో, లేదా మోనోరెపోపైనే పని చేస్తున్నారా? బదులుగా [ప్రామాణిక మోనోరెపో](https://github.com/LilyDesignSystem/lily-design-system) క్లోన్ చేయండి — మొత్తం 38 నైపుణ్యాలు ఇప్పటికే దాని రూట్ వద్ద ఉన్నాయి, అవి వర్ణించే హెడ్‌లెస్ లైబ్రరీలు, సహాయక జాబితాలు మరియు ఉదాహరణ యాప్‌ల పక్కన.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) ఉన్న ఫోల్డర్ మొత్తాన్ని మీ ఏజెంట్ నైపుణ్యాల డైరెక్టరీకి కాపీ చేయండి.

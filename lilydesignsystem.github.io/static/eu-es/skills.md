@@ -16,7 +16,7 @@ Maila bakoitzak galdera desberdin bati erantzuten dio. Kargatu trebetasun orokor
 - **Framework-sakabanatzailea** — “Zer dago eskuragarri {framework}-erako, eta zein pieza behar dut?” — 9, `{framework}-skill` bana
 - **Buru gabea / laguntzaileak** — “Nola erabili zehazki {framework}-en osagaiak / *-picker laguntzaileak?” — 18, `{framework}-headless-skill` bat eta `{framework}-helpers-skill` bat bakoitzeko
 
-## Zortzi framework-ak
+## 9 framework
 
 Framework bakoitzak hiru mailako stack bera du. Sakabanatzaile-trebetasunak framework horren azpiproiektu errealak mapatzen ditu — adibide-aplikazioa barne, bere bi trebetasun-ahizpek estaltzen ez dutena — eta beheranzko seinalatzen ditu, haien kontratuak errepikatu beharrean.
 
@@ -34,13 +34,31 @@ Framework bakoitzak hiru mailako stack bera du. Sakabanatzaile-trebetasunak fram
 
 Web Components bi norabideetan salbuespena da: bere katalogo buru gabea nahita 674etik 639ko irismena da (elementu pertsonalizatu natiboak, framework-exekuziorik gabe; beste 35 osagaiak betiko baztertuta daude), eta oraindik ez dago Web Components adibide-aplikaziorik — bere sakabanatzaile-trebetasunak hala dio, bat badagoela ziurtatu beharrean.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Trebetasun bakar batek osagaiak, laguntzaileak eta adibideko aplikazioa hartzen ditu barne.
+
+## Aplikazio natiboak
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Zereginak
+
+- [Instalatu Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Gehitu osagai bat Lilyri](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Sortu gai bat](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migratu Bootstrapetik](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Sortu erabiltzailearen ibilbidea hainbat urratsetan](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Gehitu trebetasun bat
 
-Trebetasun bakoitza [`SKILL.md`](https://code.claude.com/docs/en/skills) fitxategi bat da — gehi laguntza-fitxategiak, eraikitze-pausorik gabe. Klonatu behar duzuna zure Claude Code konfigurazioak trebetasunak kargatzen dituen tokira (ikusi goiko dokumentazio ofiziala zure proiektuaren edo kontuaren trebetasun-direktorioa jakiteko):
+Klonatu [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) biltegia 38 trebetasunak eskuratzeko. Adibide honek Svelteren trebetasunaren karpeta irekitzen du.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Framework ugaritan ari zara lanean, edo monorepoan bertan? Klonatu [monorepo kanonikoa](https://github.com/LilyDesignSystem/lily-design-system) — 38 trebetasunak jada bere erroan daude, deskribatzen dituzten liburutegi buru gabeekin, laguntzaile-katalogoekin eta adibide-aplikazioekin batera.
+Kopiatu [`SKILL.md`](https://code.claude.com/docs/en/skills) duen karpeta osoa zure agentearen trebetasunen direktorioan.

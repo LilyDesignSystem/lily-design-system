@@ -16,7 +16,7 @@ Lily 附帶專注嘅技能 — 通用、每個框架同每個子項目 — 等�
 - **框架總覽** — 「{framework} 有啲乜,我需要邊一部分?」— 9 個,每個框架一個 `{framework}-skill`
 - **無頭 / 輔助工具** — 「{framework} 嘅元件 / *-picker 輔助工具到底點用?」— 18 個,每個框架一個 `{framework}-headless-skill` 同一個 `{framework}-helpers-skill`
 
-## 八個框架
+## 9 個框架
 
 每個框架都有同樣嘅三層結構。總覽技能映射該框架所有真實嘅子項目 — 包括範例應用程式,呢個係兩個兄弟技能都冇覆蓋嘅 — 並指向下層,而唔係重複佢哋嘅合約。
 
@@ -34,13 +34,31 @@ Lily 附帶專注嘅技能 — 通用、每個框架同每個子項目 — 等�
 
 Web Components 係兩個方向上唯一嘅例外:佢嘅無頭目錄係刻意嘅 674 個中嘅 639 個範圍(原生自訂元素,冇框架運行時;其餘 35 個元件永久排除),而且仲未有 Web Components 範例應用程式 — 佢嘅總覽技能會直接講明,而唔係暗示有一個。
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+一個技能涵蓋組件、輔助工具同示例應用程式。
+
+## 原生應用程式
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## 任務
+
+- [安裝 Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [喺 Lily 加入組件](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [建立主題](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [由 Bootstrap 遷移過嚟](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [設計多步驟嘅用戶流程](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## 加入一個技能
 
-每個技能都係一個 [`SKILL.md`](https://code.claude.com/docs/en/skills) 檔案 — 加上輔助檔案,冇建置步驟。將你需要嘅複製到你嘅 Claude Code 設定載入技能嘅位置(睇上面連結嘅官方文件,了解你項目或帳戶嘅技能目錄):
+複製 [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) 儲存庫就可以取得全部 38 個技能。呢個例子會開啟 Svelte 技能嘅資料夾。
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-跨幾個框架工作,或者喺單一倉庫本身工作?改為複製[標準單一倉庫](https://github.com/LilyDesignSystem/lily-design-system) — 全部 38 個技能已經喺佢嘅根部,同佢哋描述嘅無頭函式庫、輔助工具目錄同範例應用程式放埋一齊。
+將包含 [`SKILL.md`](https://code.claude.com/docs/en/skills) 嘅成個資料夾複製到代理嘅技能目錄。

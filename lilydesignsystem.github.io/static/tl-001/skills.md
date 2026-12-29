@@ -16,7 +16,7 @@ Bawat antas ay sumasagot sa ibang tanong. I-load ang pangkalahatang skill kapag 
 - **Payong ng framework** — “Ano ang available para sa {framework}, at aling piraso ang kailangan ko?” — 9, tig-isang `{framework}-skill`
 - **Headless / mga helper** — “Paano eksaktong gagamitin ang mga component / *-picker helper ng {framework}?” — 18, tig-isang `{framework}-headless-skill` at `{framework}-helpers-skill`
 
-## Ang walong framework
+## 9 na framework
 
 Nakakakuha ang bawat framework ng parehong tatlong-antas na stack. Imamapa ng payong na skill ang lahat ng tunay na subproject ng framework na iyon — kasama ang halimbawang app, na hindi sinasaklaw ng alinman sa dalawang kapatid nitong skill — at tutukoy pababa sa mga ito sa halip na ulitin ang kanilang mga kontrata.
 
@@ -34,13 +34,31 @@ Nakakakuha ang bawat framework ng parehong tatlong-antas na stack. Imamapa ng pa
 
 Ang Web Components ang nag-iisang eksepsiyon sa magkabilang direksyon: ang headless na catalog nito ay sadyang saklaw na 639 sa 674 (mga native na custom element, walang framework runtime; ang iba pang 35 component ay permanenteng hindi kasama), at wala pang halimbawang app ng Web Components — sinasabi iyon ng payong na skill nito sa halip na ipahiwatig na mayroon.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Saklaw ng iisang skill ang mga bahagi, pantulong at halimbawang app.
+
+## Mga native na app
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Mga gawain
+
+- [I-install ang Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Magdagdag ng bahagi sa Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Gumawa ng tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Lumipat mula sa Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Bumuo ng daloy ng user na may ilang hakbang](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Magdagdag ng isang skill
 
-Ang bawat skill ay isang [`SKILL.md`](https://code.claude.com/docs/en/skills) na file — kasama ang mga sumusuportang file, walang build step. I-clone ang kailangan mo sa kahit saan nilo-load ng iyong setup ng Claude Code ang mga skill (tingnan ang opisyal na dokumentong naka-link sa itaas para sa direktoryo ng skill ng iyong proyekto o account):
+I-clone ang repository ng [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) para makuha ang lahat ng 38 skill. Binubuksan ng halimbawang ito ang folder ng skill para sa Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Nagtatrabaho sa ilang framework, o sa monorepo mismo? I-clone na lang ang [canonical na monorepo](https://github.com/LilyDesignSystem/lily-design-system) — ang lahat ng 38 na skill ay nasa root na nito, katabi ng mga headless na library, catalog ng mga helper, at halimbawang app na inilalarawan nila.
+Kopyahin ang buong folder na naglalaman ng [`SKILL.md`](https://code.claude.com/docs/en/skills) sa direktoryo ng mga skill ng iyong ahente.

@@ -16,7 +16,7 @@ Varje nivå svarar på en olika fråga. Läs in den allmänna färdigheten när 
 - **Ramverksparaply** – ”Vad finns för {framework}, och vilken del behöver jag?” – 9, en `{framework}-skill` vardera
 - **Huvudlös / hjälpare** – ”Hur använder jag exakt {framework}s komponenter / *-picker-hjälpare?” – 18, en `{framework}-headless-skill` och en `{framework}-helpers-skill` vardera
 
-## De åtta ramverken
+## 9 ramverk
 
 Varje ramverk får samma tre nivåer djupt. Paraplyfärdigheten kartlägger alla det ramverkets verkliga delprojekt – inklusive exempelappen, som ingen av dess två syskonfärdigheter täcker – och pekar nedåt mot dem i stället för att upprepa deras kontrakt.
 
@@ -34,13 +34,31 @@ Varje ramverk får samma tre nivåer djupt. Paraplyfärdigheten kartlägger alla
 
 Web Components är det enda undantaget åt båda håll: dess huvudlösa katalog har ett medvetet omfång på 639 av 674 (inbyggda anpassade element, ingen ramverksruntid; de övriga 35 komponenterna är permanent uteslutna), och det finns ännu ingen exempelapp för Web Components – dess paraplyfärdighet säger det i stället för att antyda att en finns.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+En enda färdighet omfattar komponenterna, hjälpverktygen och exempelappen.
+
+## Plattformsspecifika appar
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Uppgifter
+
+- [Installera Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lägg till en komponent i Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Skapa ett tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrera från Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Skapa en användarresa i flera steg](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Lägg till en färdighet
 
-Varje färdighet är en [`SKILL.md`](https://code.claude.com/docs/en/skills)-fil – plus stödfiler, inget byggsteg. Klona den du behöver dit där din Claude Code-konfiguration läser in färdigheter (se den officiella dokumentationen som länkas ovan för ditt projekts eller kontos färdighetskatalog):
+Klona kodarkivet för [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) för att hämta alla 38 färdigheter. Exemplet öppnar mappen för Svelte-färdigheten.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbetar du över flera ramverk, eller på själva monorepot? Klona i stället det [kanoniska monorepot](https://github.com/LilyDesignSystem/lily-design-system) – alla 38 färdigheter finns redan i dess rot, bredvid de huvudlösa biblioteken, hjälparkatalogerna och exempelapparna de beskriver.
+Kopiera hela mappen som innehåller [`SKILL.md`](https://code.claude.com/docs/en/skills) till agentens färdighetskatalog.

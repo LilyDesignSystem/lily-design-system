@@ -2,21 +2,15 @@
 
 ## Summary
 
-Thirty-eight repository top-level [Claude Skill](https://code.claude.com/docs/en/skills)
-packages give AI coding agents a curated, loadable entry point into Lily
-Design System, in four groups: [`lily-design-system-skill`](../../lily-design-system-skill/)
-for people building _with_ the system in general and
-[`lily-design-system-maintainer-skill`](../../lily-design-system-maintainer-skill/)
-for people working _on_ this monorepo (the original two); nine
-framework-umbrella skills, one per framework family, added 2026-09-05 (Solid 2026-11-18);
-and nineteen framework-specific skills, one headless-skill and one
-helpers-skill per framework, added 2026-09-04, plus
-`lily-design-system-alpine-headless-skill` (2026-10-21; it also covers the six Alpine helpers and the
-example app, so there is no separate helpers-skill or umbrella yet); and four
-task-shaped playbooks added 2026-11-19, a fifth (`lily-design-system-compose-journey`) on 2026-12-01; and `lily-design-system-maui-skill` for .NET MAUI, added 2026-11-26; and `lily-design-system-swift-skill` and `lily-design-system-kotlin-skill`, added 2026-12-28. All thirty-eight follow the
-same `lily-design-system-` naming convention and get identical
-full-subproject treatment — see "Naming-split retirement" and
-"Framework-specific skills reversal" below for how each tier arrived.
+The [skills directory](../../lilydesignsystem.github.io/src/routes/skills/+page.svelte)
+links to all 38 [Claude Skills](https://code.claude.com/docs/en/skills) at the
+repository root. Two introduce Lily and its maintenance workflow. Nine web
+frameworks have three skills each, and one skill covers Alpine.js. Three
+skills cover native apps and five guide agents through specific tasks.
+
+All 38 follow the `lily-design-system-` naming convention and carry the same
+required files as other subprojects. See "Naming-split retirement" and
+"Framework-specific skills reversal" below for the history.
 
 ## Scope
 
@@ -34,17 +28,19 @@ full-subproject treatment — see "Naming-split retirement" and
   `lily-design-system-migrate-from-bootstrap`, and `lily-design-system-compose-journey`. These cut across framework
   tiers and lead an agent through one complete job.
 - Nine framework-umbrella skills, `lily-design-system-{framework}-skill`,
-  one per framework family (including Solid) — see "The framework-umbrella skills"
+  one per framework family (including Solid) — see "The nine framework-umbrella skills"
   below. Each ties together the up-to-three real subprojects for that
   framework (headless library, helper packages, example app) and points
   down into the two more specific sibling skills below rather than
   duplicating them.
 - Eighteen framework-specific skills, `lily-design-system-{framework}-headless-skill`
   and `lily-design-system-{framework}-helpers-skill` for each of the nine
-  framework families (including Solid), plus `lily-design-system-alpine-headless-skill`
-  for the Alpine.js headless catalog (covering its six Alpine helpers and example app;
-  no separate helpers-skill yet), `lily-design-system-maui-skill` for .NET MAUI, and
-  `lily-design-system-swift-skill` and `lily-design-system-kotlin-skill` for SwiftUI and Jetpack Compose.
+  framework families (including Solid).
+- One `lily-design-system-alpine-headless-skill` covers the Alpine.js headless
+  catalog, its six helpers and its example app.
+- Three native app skills cover .NET MAUI (`lily-design-system-maui-skill`),
+  SwiftUI (`lily-design-system-swift-skill`) and Jetpack Compose
+  (`lily-design-system-kotlin-skill`).
 - Each skill's own `SKILL.md` (the Claude Skill entry point: YAML
   frontmatter with `name`/`description`/`license`, then Markdown
   instructions) and any `reference/*.md` files it loads on demand.
@@ -62,7 +58,7 @@ full-subproject treatment — see "Naming-split retirement" and
   packages — a skill is documentation for an AI agent, never code that
   ships to a consumer.
 - Inventing an example application for Web Components — none exists yet
-  (see "The eight framework-umbrella skills" below), and
+  (see "The nine framework-umbrella skills" below), and
   `lily-design-system-web-components-skill` says so rather than
   papering over the gap.
 
@@ -247,6 +243,13 @@ tasks.md P22-T28.
 
 ### Tooling touched
 
+`bin/check-site-page-translations` checks the English skills directory against
+the top-level `lily-design-system-*/SKILL.md` files. Each skill must have one
+link. All 64 languages use the same links and show the skill total, the
+number of frameworks with an umbrella skill and the size of the paired
+headless and helpers set. The Markdown copies follow the same source via
+`bin/generate-page-markdown` (P103-T9).
+
 `bin/list-implementations`'s glob was tightened from `lily-*` to
 `lily-design-system-*` when `lily-skill` was first added, so a future
 top-level `lily-*` package that isn't an implementation subproject
@@ -352,10 +355,14 @@ subproject's remote carries remains a maintainer step.
 
 - [`lily-design-system-skill/SKILL.md`](../../lily-design-system-skill/SKILL.md)
 - [`lily-design-system-maintainer-skill/SKILL.md`](../../lily-design-system-maintainer-skill/SKILL.md)
-- The eight `lily-design-system-{framework}-skill/SKILL.md` files listed
-  in "The eight framework-umbrella skills" above.
-- The sixteen `lily-design-system-{framework}-{headless,helpers}-skill/SKILL.md`
-  files listed in "The sixteen framework-specific skills" above.
+- The nine `lily-design-system-{framework}-skill/SKILL.md` files listed
+  in "The nine framework-umbrella skills" above.
+- The eighteen `lily-design-system-{framework}-{headless,helpers}-skill/SKILL.md`
+  files listed in "The eighteen framework-specific skills" above.
+- [Alpine.js](../../lily-design-system-alpine-headless-skill/SKILL.md)
+- [.NET MAUI](../../lily-design-system-maui-skill/SKILL.md),
+  [SwiftUI](../../lily-design-system-swift-skill/SKILL.md) and
+  [Jetpack Compose](../../lily-design-system-kotlin-skill/SKILL.md)
 - The five task-shaped `SKILL.md` files listed in "The five task-shaped
   skills" above.
 - [`bin/list-implementations`](../../bin/list-implementations)

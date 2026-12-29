@@ -16,7 +16,7 @@ Iga tase vastab erinevale küsimusele. Lae üldine oskus, kui sa Lilyt veel ei t
 - **Raamistiku katus** – „Mis on {framework} jaoks saadaval ja millist osa ma vajan?” – 9, igaühel üks `{framework}-skill`
 - **Päisteta / abilised** – „Kuidas täpselt kasutada {framework} komponente / *-picker abilisi?” – 18, igaühel üks `{framework}-headless-skill` ja üks `{framework}-helpers-skill`
 
-## Kaheksa raamistikku
+## 9 raamistikku
 
 Iga raamistik saab sama kolmekihilise paketi. Katuseoskus kaardistab selle raamistiku kõik tegelikud alamprojektid – sealhulgas näiterakenduse, mida ükski selle kahest õeoskusest ei kata – ja osutab nende poole, selle asemel et nende lepinguid korrata.
 
@@ -34,13 +34,31 @@ Iga raamistik saab sama kolmekihilise paketi. Katuseoskus kaardistab selle raami
 
 Web Components on ainus erand mõlemas suunas: selle päisteta kataloogil on tahtlik ulatus 639 komponenti 674-st (natiivsed kohandatud elemendid, raamistiku käituskeskkonda pole; ülejäänud 35 komponenti on jäädavalt välja jäetud) ja Web Components'i näiterakendust veel pole – selle katuseoskus ütleb seda, selle asemel et vihjata, et see on olemas.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Üks oskus hõlmab komponente, abitööriistu ja näidisrakendust.
+
+## Omarakendused
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Ülesanded
+
+- [Paigalda Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lisa Lilyle komponent](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Loo kujundus](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Liigu Bootstrapilt üle](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Loo mitmeastmeline kasutajateekond](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Lisa üks oskus
 
-Iga oskus on [`SKILL.md`](https://code.claude.com/docs/en/skills) fail – pluss tugifailid, ehitusetappi pole. Klooni vajalik sinna, kust sinu Claude Code'i seadistus oskusi laeb (vaata ülal lingitud ametlikku dokumentatsiooni oma projekti või konto oskuste kataloogi kohta):
+Kõigi 38 oskuse saamiseks klooni [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) hoidla. Näide avab Svelte’i oskuse kausta.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Töötad mitme raamistikuga või monorepo enda kallal? Klooni selle asemel [kanooniline monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kõik 38 oskust asuvad juba selle juures, koos päisteta teekide, abiliste kataloogide ja näiterakendustega, mida need kirjeldavad.
+Kopeeri kogu faili [`SKILL.md`](https://code.claude.com/docs/en/skills) sisaldav kaust oma agendi oskuste kataloogi.

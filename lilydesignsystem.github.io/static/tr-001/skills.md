@@ -16,7 +16,7 @@ Her katman farklı bir soruyu yanıtlar. Lily'yi henüz tanımıyorsanız genel 
 - **Çerçeve şemsiyesi** — “{framework} için neler var ve hangi parçaya ihtiyacım var?” — 9 adet, her biri için bir `{framework}-skill`
 - **Başsız / yardımcılar** — “{framework} bileşenlerini / *-picker yardımcılarını tam olarak nasıl kullanırım?” — 18 adet, her biri için bir `{framework}-headless-skill` ve bir `{framework}-helpers-skill`
 
-## Sekiz çerçeve
+## 9 çerçeve
 
 Her çerçeve aynı üç katmanlı yığına sahiptir. Şemsiye skill, o çerçevenin gerçek alt projelerinin tümünü eşler — iki kardeş skill'in de kapsamadığı örnek uygulama dahil — ve sözleşmelerini tekrarlamak yerine aşağıdaki bunlara yönlendirir.
 
@@ -34,13 +34,31 @@ Her çerçeve aynı üç katmanlı yığına sahiptir. Şemsiye skill, o çerçe
 
 Web Components her iki yönde de tek istisnadır: başsız kataloğu bilinçli olarak 674'in 639'sı kapsamındadır (yerel özel öğeler, çerçeve çalışma zamanı yok; diğer 35 bileşen kalıcı olarak dışarıda bırakılmıştır) ve henüz bir Web Components örnek uygulaması yoktur — şemsiye skill'i bir tane varmış gibi ima etmek yerine bunu söyler.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Tek bir skill bileşenleri, yardımcı araçları ve örnek uygulamayı kapsar.
+
+## Yerel uygulamalar
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Görevler
+
+- [Lily’yi kurun](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily’ye bileşen ekleyin](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Tema oluşturun](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap’tan geçiş yapın](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Çok adımlı bir kullanıcı yolculuğu oluşturun](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Bir skill ekleyin
 
-Her skill bir [`SKILL.md`](https://code.claude.com/docs/en/skills) dosyasıdır — artı destek dosyaları, derleme adımı yok. İhtiyacınız olanı, Claude Code kurulumunuzun skill'leri yüklediği yere klonlayın (projenizin veya hesabınızın skill dizini için yukarıda bağlantısı verilen resmî belgelere bakın):
+38 skill’in tamamını edinmek için [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) deposunu klonlayın. Bu örnek Svelte skill klasörünü açar.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Birden çok çerçevede veya monorepo'nun kendisinde mi çalışıyorsunuz? Bunun yerine [kanonik monorepo'yu](https://github.com/LilyDesignSystem/lily-design-system) klonlayın — 38 skill'in tümü, açıkladıkları başsız kütüphanelerin, yardımcı kataloglarının ve örnek uygulamaların yanında zaten kökünde yer alır.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) dosyasını içeren klasörün tamamını aracınızın skill dizinine kopyalayın.

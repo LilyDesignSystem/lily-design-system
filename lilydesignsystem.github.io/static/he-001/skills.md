@@ -16,7 +16,7 @@ Lily שולחת מיומנויות ממוקדות — כלליות, לכל מס�
 - **מטרייה למסגרת** — ״מה זמין עבור {framework}, ואיזה חלק אני צריך?״ — 9, `{framework}-skill` אחת לכל מסגרת
 - **ללא ראש / עוזרים** — ״איך בדיוק משתמשים ברכיבים / בעוזרי ה-*-picker של {framework}?״ — 18, `{framework}-headless-skill` אחת ו-`{framework}-helpers-skill` אחת לכל מסגרת
 
-## שמונה המסגרות
+## 9 מסגרות עבודה
 
 כל מסגרת מקבלת אותה ערימה תלת-שכבתית. מיומנות המטרייה ממפה את כל תתי-הפרויקטים האמיתיים של אותה מסגרת — כולל אפליקציית הדוגמה, שאף אחת משתי מיומנויות האחיות אינה מכסה — ומצביעה כלפי מטה אליהם במקום לחזור על החוזים שלהם.
 
@@ -34,13 +34,31 @@ Lily שולחת מיומנויות ממוקדות — כלליות, לכל מס�
 
 Web Components היא החריג היחיד בשני הכיוונים: הקטלוג ללא הראש שלה הוא היקף מכוון של 639 מתוך 674 (אלמנטים מותאמים מקוריים, ללא סביבת ריצה של מסגרת; 35 הרכיבים האחרים מוחרגים לצמיתות), ועדיין אין אפליקציית דוגמה של Web Components — מיומנות המטרייה שלה אומרת זאת במקום לרמוז שקיימת אחת.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+מיומנות אחת מכסה את הרכיבים, כלי העזר ויישום הדוגמה.
+
+## יישומים מקוריים
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## משימות
+
+- [התקנת Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [הוספת רכיב ל־Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [יצירת ערכת נושא](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [מעבר מ־Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [בניית מסלול משתמש רב־שלבי](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## הוסיפו מיומנות אחת
 
-כל מיומנות היא קובץ [`SKILL.md`](https://code.claude.com/docs/en/skills) — בתוספת קבצי תמיכה, ללא שלב בנייה. שכפלו את זו שאתם צריכים אל המקום שממנו ההתקנה של Claude Code שלכם טוענת מיומנויות (ראו את התיעוד הרשמי שקושר לעיל עבור ספריית המיומנויות של הפרויקט או החשבון שלכם):
+כדי לקבל את כל 38 המיומנויות, שכפלו את המאגר של [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system). הדוגמה פותחת את תיקיית המיומנות של Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-עובדים על כמה מסגרות, או על המונוריפו עצמו? שכפלו במקום זאת את [המונוריפו הקנוני](https://github.com/LilyDesignSystem/lily-design-system) — כל 38 המיומנויות כבר יושבות בשורשו, לצד הספריות ללא הראש, קטלוגי העוזרים ואפליקציות הדוגמה שהן מתארות.
+העתיקו את התיקייה כולה המכילה את [`SKILL.md`](https://code.claude.com/docs/en/skills) לספריית המיומנויות של הסוכן שלכם.

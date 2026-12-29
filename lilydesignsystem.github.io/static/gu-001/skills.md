@@ -16,7 +16,7 @@ Lily કેન્દ્રિત કૌશલ્યો આપે છે — સ�
 - **ફ્રેમવર્ક છત્ર** — “{framework} માટે શું ઉપલબ્ધ છે, અને મને કયો ભાગ જોઈએ?” — 9, દરેક માટે એક `{framework}-skill`
 - **હેડલેસ / સહાયકો** — “હું {framework} ના ઘટકો / *-picker સહાયકો બરાબર કેવી રીતે વાપરું?” — 18, દરેક માટે એક `{framework}-headless-skill` અને એક `{framework}-helpers-skill`
 
-## આઠ ફ્રેમવર્ક
+## 9 ફ્રેમવર્ક
 
 દરેક ફ્રેમવર્કને એ જ ત્રણ-સ્તરીય સ્ટેક મળે છે. છત્ર કૌશલ્ય તે ફ્રેમવર્કના બધા વાસ્તવિક ઉપ-પ્રોજેક્ટનો નકશો બનાવે છે — ઉદાહરણ એપ સહિત, જેને તેના બંને ભાઈ-બહેન કૌશલ્યોમાંથી એક પણ આવરતું નથી — અને તેમના કરારો પુનરાવર્તિત કરવાને બદલે તેમની તરફ નીચે નિર્દેશ કરે છે.
 
@@ -34,13 +34,31 @@ Lily કેન્દ્રિત કૌશલ્યો આપે છે — સ�
 
 Web Components બંને દિશામાં એકમાત્ર અપવાદ છે: તેનો હેડલેસ કેટલોગ 674 માંથી 639 નો ઇરાદાપૂર્વકનો વ્યાપ ધરાવે છે (મૂળ કસ્ટમ એલિમેન્ટ, કોઈ ફ્રેમવર્ક રનટાઇમ નથી; બાકીના 35 ઘટકો કાયમી રીતે બાકાત છે), અને હજુ Web Components ઉદાહરણ એપ નથી — તેનું છત્ર કૌશલ્ય એક છે એવો સંકેત આપવાને બદલે આ કહે છે.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+એક જ કૌશલ્યમાં ઘટકો, સહાયકો અને ઉદાહરણ ઍપનો સમાવેશ થાય છે.
+
+## નેટિવ ઍપ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## કાર્યો
+
+- [Lily ઇન્સ્ટૉલ કરો](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily માં ઘટક ઉમેરો](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [થીમ બનાવો](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap માંથી સ્થળાંતર કરો](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [અનેક પગલાં ધરાવતી વપરાશકર્તા યાત્રા બનાવો](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## એક કૌશલ્ય ઉમેરો
 
-દરેક કૌશલ્ય એક [`SKILL.md`](https://code.claude.com/docs/en/skills) ફાઇલ છે — ઉપરાંત સહાયક ફાઇલો, બિલ્ડ પગલું નથી. તમારું Claude Code સેટઅપ જ્યાંથી કૌશલ્યો લોડ કરે છે ત્યાં તમને જોઈતું ક્લોન કરો (તમારા પ્રોજેક્ટ અથવા ખાતાની કૌશલ્ય ડિરેક્ટરી માટે ઉપર લિંક કરેલા અધિકૃત દસ્તાવેજો જુઓ):
+બધાં 38 કૌશલ્યો મેળવવા [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) ની રિપોઝિટરી ક્લોન કરો. આ ઉદાહરણ Svelte કૌશલ્યનું ફોલ્ડર ખોલે છે.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-ઘણા ફ્રેમવર્કમાં, અથવા મોનોરેપો પર જ કામ કરો છો? તેના બદલે [પ્રમાણભૂત મોનોરેપો](https://github.com/LilyDesignSystem/lily-design-system) ક્લોન કરો — બધા 38 કૌશલ્યો પહેલેથી તેના રૂટ પર છે, જે હેડલેસ લાઇબ્રેરીઓ, સહાયક કેટલોગ અને ઉદાહરણ એપ્સનું તે વર્ણન કરે છે તેમની બાજુમાં.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) ધરાવતું આખું ફોલ્ડર તમારા એજન્ટની કૌશલ્ય ડિરેક્ટરીમાં કૉપિ કરો.

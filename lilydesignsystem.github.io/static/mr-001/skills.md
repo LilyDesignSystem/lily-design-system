@@ -16,7 +16,7 @@ Lily केंद्रित कौशल्ये पुरवते — स�
 - **फ्रेमवर्क छत्री** — “{framework} साठी काय उपलब्ध आहे, आणि मला कोणता भाग हवा?” — 9, प्रत्येकासाठी एक `{framework}-skill`
 - **हेडलेस / सहाय्यक** — “मी {framework} चे घटक / *-picker सहाय्यक नेमके कसे वापरू?” — 18, प्रत्येकासाठी एक `{framework}-headless-skill` आणि एक `{framework}-helpers-skill`
 
-## आठ फ्रेमवर्क
+## 9 फ्रेमवर्क
 
 प्रत्येक फ्रेमवर्कला तोच तीन-स्तरीय स्टॅक मिळतो. छत्री कौशल्य त्या फ्रेमवर्कचे सर्व वास्तविक उप-प्रकल्प मांडते — उदाहरण अॅपसह, जे त्याच्या दोन्ही भावंड कौशल्यांपैकी कोणतेही व्यापत नाही — आणि त्यांचे करार पुन्हा न सांगता त्यांच्याकडे खाली निर्देश करते.
 
@@ -34,13 +34,31 @@ Lily केंद्रित कौशल्ये पुरवते — स�
 
 Web Components हा दोन्ही दिशांमध्ये एकमेव अपवाद आहे: त्याच्या हेडलेस कॅटलॉगची व्याप्ती 674 पैकी 639 अशी जाणीवपूर्वक आहे (मूळ कस्टम घटक, फ्रेमवर्क रनटाइम नाही; उर्वरित 35 घटक कायमचे वगळलेले आहेत), आणि अद्याप Web Components उदाहरण अॅप नाही — त्याचे छत्री कौशल्य एक आहे असे सुचवण्याऐवजी हे सांगते.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+एकाच कौशल्यात घटक, सहाय्यक आणि उदाहरण अ‍ॅप समाविष्ट आहेत.
+
+## नेटिव्ह अ‍ॅप्स
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## कामे
+
+- [Lily इन्स्टॉल करा](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily मध्ये घटक जोडा](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [थीम तयार करा](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap वरून स्थलांतर करा](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [अनेक टप्प्यांचा वापरकर्ता प्रवास तयार करा](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## एक कौशल्य जोडा
 
-प्रत्येक कौशल्य एक [`SKILL.md`](https://code.claude.com/docs/en/skills) फाइल आहे — शिवाय सहाय्यक फाइल, बिल्ड पायरी नाही. तुम्हाला हवे ते तिथे क्लोन करा जिथून तुमचा Claude Code सेटअप कौशल्ये लोड करतो (तुमच्या प्रकल्पाच्या किंवा खात्याच्या कौशल्य निर्देशिकेसाठी वर दिलेले अधिकृत दस्तऐवज पहा):
+सर्व 38 कौशल्ये मिळवण्यासाठी [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) चे रिपॉझिटरी क्लोन करा. हे उदाहरण Svelte कौशल्याचे फोल्डर उघडते.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-अनेक फ्रेमवर्कमध्ये, किंवा मोनोरेपोवरच काम करत आहात? त्याऐवजी [प्रमाणित मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करा — सर्व 38 कौशल्ये आधीच त्याच्या मुळावर आहेत, ज्यांचे वर्णन ती करतात त्या हेडलेस लायब्ररी, सहाय्यक कॅटलॉग आणि उदाहरण अॅप्सच्या शेजारी.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) असलेले संपूर्ण फोल्डर तुमच्या एजंटच्या कौशल्य निर्देशिकेत कॉपी करा.

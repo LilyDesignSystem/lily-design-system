@@ -16,7 +16,7 @@ Hvert niveau besvarer et forskelligt spørgsmål. Indlæs den generelle skill, n
 - **Framework-paraply** – „Hvad findes der til {framework}, og hvilken del har jeg brug for?” – 9, hver sin `{framework}-skill`
 - **Hovedløs / hjælpere** – „Hvordan bruger jeg præcist {framework}s komponenter / *-picker-hjælpere?” – 18, hver sin `{framework}-headless-skill` og `{framework}-helpers-skill`
 
-## De otte frameworks
+## 9 frameworks
 
 Hvert framework får den samme tredelte stak. Paraply-skillen kortlægger alle dette frameworks virkelige delprojekter – inklusive eksempelappen, som ingen af dens to søsterskills dækker – og peger nedad mod dem i stedet for at gentage deres kontrakter.
 
@@ -34,13 +34,31 @@ Hvert framework får den samme tredelte stak. Paraply-skillen kortlægger alle d
 
 Web Components er den eneste undtagelse i begge retninger: dets hovedløse katalog har et bevidst omfang på 639 af 674 (native custom elements, ingen framework-runtime; de øvrige 35 komponenter er permanent udeladt), og der findes endnu ingen Web Components-eksempelapp – dets paraply-skill siger det i stedet for at antyde, at der er en.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Én skill dækker komponenterne, hjælperne og eksempelappen.
+
+## Platformsspecifikke apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Opgaver
+
+- [Installer Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Føj en komponent til Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Opret et tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrer fra Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Lav en brugerrejse i flere trin](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Tilføj én skill
 
-Hver skill er en [`SKILL.md`](https://code.claude.com/docs/en/skills)-fil – plus understøttende filer, intet byggetrin. Klon den, du har brug for, dér hvor din Claude Code-opsætning indlæser skills (se den officielle dokumentation, der er linket ovenfor, for dit projekts eller din kontos skills-mappe):
+Klon [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) for at hente alle 38 skills. Eksemplet åbner mappen med Svelte-skillen.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Arbejder du på tværs af flere frameworks, eller på selve monorepoet? Klon i stedet det [kanoniske monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 38 skills ligger allerede i dets rod, ved siden af de hovedløse biblioteker, hjælperkatalogerne og de eksempelapps, de beskriver.
+Kopiér hele mappen med [`SKILL.md`](https://code.claude.com/docs/en/skills) til din agents mappe med skills.

@@ -16,7 +16,7 @@ Mae pob haen yn ateb cwestiwn gwahanol. Llwythwch y sgil cyffredinol pan nad ydy
 - **Ymbarél fframwaith** — "Beth sydd ar gael ar gyfer {framework}, a pha ddarn sydd ei angen arnaf?" — 9, un `{framework}-skill` yr un
 - **Headless / helpers** — "Sut yn union ydw i'n defnyddio cydrannau / cynorthwywyr *-picker {framework}?" — 18, un `{framework}-headless-skill` ac un `{framework}-helpers-skill` yr un
 
-## Yr wyth fframwaith
+## 9 fframwaith
 
 Mae pob fframwaith yn cael yr un pentwr tair haen. Mae'r sgil ymbarél yn mapio holl is-brosiectau go iawn y fframwaith hwnnw — gan gynnwys yr ap enghreifftiol, nad yw'r un o'i ddau sgil cyfagos yn ei gwmpasu — ac yn cyfeirio i lawr atynt yn hytrach nag ailadrodd eu cytundebau.
 
@@ -34,13 +34,31 @@ Mae pob fframwaith yn cael yr un pentwr tair haen. Mae'r sgil ymbarél yn mapio 
 
 Web Components yw'r un eithriad i'r ddau gyfeiriad: mae ei gatalog headless yn gwmpas bwriadol o 639 o 674 (elfennau cyfaddas brodorol, dim amser rhedeg fframwaith; mae'r 35 cydran arall wedi'u heithrio'n barhaol), ac nid oes ap enghreifftiol Web Components eto — mae ei sgil ymbarél yn dweud hynny yn hytrach na honni bod un yn bodoli.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Mae un sgil yn cwmpasu’r cydrannau, y cynorthwywyr a’r ap enghreifftiol.
+
+## Apiau brodorol
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tasgau
+
+- [Gosod Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Ychwanegu cydran at Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Creu thema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Mudo o Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Creu taith defnyddiwr mewn sawl cam](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Ychwanegwch un sgil
 
-Ffeil [`SKILL.md`](https://code.claude.com/docs/en/skills) yw pob sgil — ynghyd â ffeiliau ategol, heb gam adeiladu. Clonïwch yr un sydd ei angen arnoch i'r lle mae eich gosodiad Claude Code yn llwytho sgiliau ohono (gweler y ddogfennaeth swyddogol a gysylltir uchod am gyfeiriadur sgiliau eich prosiect neu eich cyfrif):
+Cloniwch ystorfa [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) i gael pob un o’r 38 sgil. Mae’r enghraifft hon yn agor ffolder sgil Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Yn gweithio ar draws sawl fframwaith, neu ar y monorepo ei hun? Clonïwch y [monorepo canonaidd](https://github.com/LilyDesignSystem/lily-design-system) yn lle hynny — mae pob un o'r 38 sgil eisoes yn byw yn ei wraidd, ochr yn ochr â'r llyfrgelloedd headless, y catalogau cynorthwywyr, a'r apiau enghreifftiol maen nhw'n eu disgrifio.
+Copïwch y ffolder cyfan sy’n cynnwys [`SKILL.md`](https://code.claude.com/docs/en/skills) i gyfeiriadur sgiliau eich asiant.

@@ -16,7 +16,7 @@ Každá úroveň odpovídá na jinou otázku. Načtěte obecnou dovednost, když
 - **Zastřešení frameworku** — „Co je k dispozici pro {framework} a kterou část potřebuji?” — 9, vždy jedna `{framework}-skill`
 - **Bezhlavé / pomocníci** — „Jak přesně používám komponenty / pomocníky *-picker pro {framework}?” — 18, vždy jedna `{framework}-headless-skill` a jedna `{framework}-helpers-skill`
 
-## Osm frameworků
+## 9 frameworků
 
 Každý framework dostává stejný třívrstvý stack. Zastřešující dovednost mapuje všechny skutečné podprojekty daného frameworku — včetně ukázkové aplikace, kterou nepokrývá žádná z jejích dvou sesterských dovedností — a odkazuje na ně dolů, místo aby opakovala jejich smlouvy.
 
@@ -34,13 +34,31 @@ Každý framework dostává stejný třívrstvý stack. Zastřešující dovedno
 
 Web Components je jedinou výjimkou v obou směrech: jeho bezhlavý katalog má záměrný rozsah 639 z 674 (nativní vlastní prvky, žádný runtime frameworku; zbývajících 35 komponent je trvale vyloučeno) a ukázková aplikace Web Components zatím neexistuje — jeho zastřešující dovednost to říká, místo aby naznačovala, že nějaká je.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Jedna dovednost pokrývá komponenty, pomocné nástroje i ukázkovou aplikaci.
+
+## Nativní aplikace
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Úkoly
+
+- [Nainstalovat Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Přidat komponentu do Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Vytvořit motiv](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Přejít z Bootstrapu](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Vytvořit vícekrokový uživatelský postup](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Přidejte jednu dovednost
 
-Každá dovednost je soubor [`SKILL.md`](https://code.claude.com/docs/en/skills) — plus podpůrné soubory, žádný krok sestavení. Naklonujte tu, kterou potřebujete, tam, odkud vaše nastavení Claude Code načítá dovednosti (viz oficiální dokumentace odkázaná výše pro adresář dovedností vašeho projektu nebo účtu):
+Naklonujte repozitář [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) se všemi 38 dovednostmi. Příklad otevře složku dovednosti pro Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Pracujete napříč několika frameworky, nebo na samotném monorepozitáři? Naklonujte místo toho [kanonický monorepozitář](https://github.com/LilyDesignSystem/lily-design-system) — všech 38 dovedností už leží v jeho kořeni, vedle bezhlavých knihoven, katalogů pomocníků a ukázkových aplikací, které popisují.
+Zkopírujte celou složku obsahující [`SKILL.md`](https://code.claude.com/docs/en/skills) do adresáře dovedností svého agenta.

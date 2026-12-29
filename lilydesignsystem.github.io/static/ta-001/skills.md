@@ -16,7 +16,7 @@ Lily கவனம் செலுத்திய திறன்களை வழ
 - **கட்டமைப்புக் குடை** — “{framework} க்கு என்ன கிடைக்கிறது, எனக்கு எந்தப் பகுதி தேவை?” — 9, ஒவ்வொன்றுக்கும் ஒரு `{framework}-skill`
 - **தலையற்றது / உதவியாளர்கள்** — “{framework} இன் கூறுகள் / *-picker உதவியாளர்களை நான் துல்லியமாக எப்படிப் பயன்படுத்துவது?” — 18, ஒவ்வொன்றுக்கும் ஒரு `{framework}-headless-skill` மற்றும் ஒரு `{framework}-helpers-skill`
 
-## எட்டு கட்டமைப்புகள்
+## 9 கட்டமைப்புகள்
 
 ஒவ்வொரு கட்டமைப்புக்கும் அதே மூன்று-நிலை அடுக்கு. குடைத் திறன் அந்தக் கட்டமைப்பின் அனைத்து உண்மையான துணைத் திட்டங்களையும் வரைபடமாக்குகிறது — அதன் இரண்டு உடன்பிறப்புத் திறன்களில் எதுவும் உள்ளடக்காத எடுத்துக்காட்டு பயன்பாட்டுடன் — அவற்றின் ஒப்பந்தங்களை மீண்டும் சொல்வதற்குப் பதிலாக அவற்றை நோக்கிக் கீழே சுட்டுகிறது.
 
@@ -34,13 +34,31 @@ Lily கவனம் செலுத்திய திறன்களை வழ
 
 Web Components இரு திசைகளிலும் ஒரே விதிவிலக்கு: அதன் தலையற்ற பட்டியல் வேண்டுமென்றே 674 இல் 639 நோக்கம் (இயல்பான தனிப்பயன் உறுப்புகள், கட்டமைப்பு இயக்க நேரம் இல்லை; மீதமுள்ள 35 கூறுகள் நிரந்தரமாக விலக்கப்பட்டுள்ளன), மேலும் இன்னும் Web Components எடுத்துக்காட்டு பயன்பாடு இல்லை — அதன் குடைத் திறன் ஒன்று இருப்பதாகக் குறிப்பிடுவதற்குப் பதிலாக இதைச் சொல்கிறது.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+ஒரே திறன் கூறுகள், உதவிக் கருவிகள் மற்றும் மாதிரிச் செயலியை உள்ளடக்குகிறது.
+
+## தளம் சார்ந்த செயலிகள்
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## பணிகள்
+
+- [Lily நிறுவுதல்](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily இல் ஒரு கூறைச் சேர்த்தல்](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [கருப்பொருளை உருவாக்குதல்](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap இலிருந்து மாறுதல்](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [பல படிகளைக் கொண்ட பயனர் பயணத்தை உருவாக்குதல்](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## ஒரு திறனைச் சேருங்கள்
 
-ஒவ்வொரு திறனும் ஒரு [`SKILL.md`](https://code.claude.com/docs/en/skills) கோப்பு — துணைக் கோப்புகளுடன், உருவாக்கப் படி இல்லை. உங்கள் Claude Code அமைவு திறன்களை ஏற்றும் இடத்தில் உங்களுக்குத் தேவையானதை குளோன் செய்யுங்கள் (உங்கள் திட்டம் அல்லது கணக்கின் திறன் கோப்பகத்திற்கு மேலே இணைக்கப்பட்ட அதிகாரப்பூர்வ ஆவணங்களைப் பாருங்கள்):
+38 திறன்களையும் பெற [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) களஞ்சியத்தை நகலெடுக்கவும். இந்த எடுத்துக்காட்டு Svelte திறனின் கோப்புறையைத் திறக்கும்.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-பல கட்டமைப்புகளில், அல்லது மோனோரெப்போவிலேயே வேலை செய்கிறீர்களா? அதற்குப் பதிலாக [நியம மோனோரெப்போவை](https://github.com/LilyDesignSystem/lily-design-system) குளோன் செய்யுங்கள் — 38 திறன்களும் ஏற்கனவே அதன் மூலத்தில் உள்ளன, அவை விவரிக்கும் தலையற்ற நூலகங்கள், உதவியாளர் பட்டியல்கள் மற்றும் எடுத்துக்காட்டு பயன்பாடுகளுக்கு அருகில்.
+[`SKILL.md`](https://code.claude.com/docs/en/skills) உள்ள கோப்புறை முழுவதையும் உங்கள் முகவரின் திறன்கள் கோப்பகத்திற்கு நகலெடுக்கவும்.

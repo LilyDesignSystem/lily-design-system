@@ -16,7 +16,7 @@ Lily は、一般向け、フレームワークごと、サブプロジェクト
 - **フレームワークの総合スキル** — 「{framework} には何があり、どの部品が必要か？」 — 9 個。 各フレームワークに `{framework}-skill` が 1 つずつ
 - **ヘッドレス / ヘルパー** — 「{framework} のコンポーネントや *-picker ヘルパーを正確にどう使うか？」 — 18 個。 各フレームワークに `{framework}-headless-skill` と `{framework}-helpers-skill` が 1 つずつ
 
-## 8 つのフレームワーク
+## 9 つのフレームワーク
 
 どのフレームワークにも、同じ 3 階層の構成があります。総合スキルは、そのフレームワークの実在するすべてのサブプロジェクトを対応づけます。 これには、兄弟の 2 つのスキルがどちらも扱わないサンプルアプリも含まれます。そして約束事を繰り返さず、各サブプロジェクトを指し示します。
 
@@ -34,13 +34,31 @@ Lily は、一般向け、フレームワークごと、サブプロジェクト
 
 Web Components は、両方向での唯一の例外です。ヘッドレスカタログは意図的に 674 個中 639 個の範囲で（ネイティブのカスタム要素で、フレームワークのランタイムはなく、 残りの 35 個のコンポーネントは恒久的に対象外です）、Web Components のサンプルアプリもまだありません。総合スキルは、あるかのようにほのめかさず、ありのままにそう述べています。
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+1 つのスキルでコンポーネント、ヘルパー、サンプルアプリを扱います。
+
+## ネイティブアプリ
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## タスク
+
+- [Lily をインストールする](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily にコンポーネントを追加する](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [テーマを作成する](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap から移行する](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [複数のステップからなるユーザーフローを作成する](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## スキルを 1 つ追加する
 
-各スキルは [`SKILL.md`](https://code.claude.com/docs/en/skills) ファイルと補助ファイルで構成され、ビルド手順はありません。必要なものを、お使いの Claude Code がスキルを読み込む場所にクローンしてください （プロジェクトやアカウントのスキルディレクトリについては、上にリンクした公式ドキュメントを参照）。
+[Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) のリポジトリをクローンすると、全 38 個のスキルを取得できます。この例では Svelte スキルのフォルダーを開きます。
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-複数のフレームワークにまたがって作業する場合や、モノレポ自体を扱う場合は、代わりに [正式なモノレポ](https://github.com/LilyDesignSystem/lily-design-system)をクローンしてください。 38 個のスキルはすべてそのルートにあり、それらが説明するヘッドレスライブラリ、ヘルパーのカタログ、サンプルアプリと並んでいます。
+[`SKILL.md`](https://code.claude.com/docs/en/skills) が入っているフォルダーを丸ごとエージェントのスキルディレクトリにコピーしてください。

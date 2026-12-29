@@ -6121,10 +6121,11 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       its first manual publication (see P102-T5).
       _(2026-12-28: the first Swift CI run found that 0.3.0's `LilyUIExamples` crashes the Swift 6.3.3 compiler (Xcode 26.6);
       `main` is fixed. A 0.3.1 tag (`make publish-swift TAG=0.3.1`, after a green `bin/ci --full`) would release the fix.)_
-- [ ] **P103-T9 Bring the site's skills page up to date in all 64 languages.** _(Added 2026-12-28: the counts (38, 9, 18) are
-      corrected in every language and the English page's facts; 63 translations still say "eight frameworks", that Alpine.js
-      has no helpers or example app, and name no .NET MAUI, Swift, Kotlin or task skills. A list of those skills needs new
-      markup, so it has to be translated at the same time, because `bin/check-site-page-translations` compares structure.)_
+- [x] **P103-T9 Bring the site's skills page up to date in all 64 languages.** The directory links all 38 skills,
+      including the Alpine.js skill covering components, helpers and the example app, the three native app skills
+      and the five task playbooks. Corrected the nine-framework heading and the instructions for copying one skill.
+      Regenerated the 121 Markdown copies. `bin/check-site-page-translations` checks the links against the repository
+      and verifies the counts in every language, including languages that use other numerals.
 - [x] **P103-T10 Finish the last stale theme counts.** Updated the install guides, package metadata, picker and
       Gantt chart documentation, and the DHCW comparison (674 components). `bin/sync-special-files` counts stylesheets in
       `themes/` for the install guides and citations. Verified 74 with `bin/check-counts`, `bin/sync-special-files --check` and

@@ -16,7 +16,7 @@ Každá úroveň odpovedá na inú otázku. Načítajte všeobecnú zručnosť, 
 - **Zastrešenie frameworku** — „Čo je k dispozícii pre {framework} a ktorú časť potrebujem?” — 9, vždy jedna `{framework}-skill`
 - **Bezhlavé / pomocníci** — „Ako presne používam komponenty / pomocníkov *-picker pre {framework}?” — 18, vždy jedna `{framework}-headless-skill` a jedna `{framework}-helpers-skill`
 
-## Osem frameworkov
+## 9 frameworkov
 
 Každý framework dostáva rovnaký trojvrstvový stack. Zastrešujúca zručnosť mapuje všetky skutočné podprojekty daného frameworku — vrátane ukážkovej aplikácie, ktorú nepokrýva žiadna z jej dvoch sesterských zručností — a odkazuje na ne nadol, namiesto aby opakovala ich zmluvy.
 
@@ -34,13 +34,31 @@ Každý framework dostáva rovnaký trojvrstvový stack. Zastrešujúca zručnos
 
 Web Components je jedinou výnimkou v oboch smeroch: jeho bezhlavý katalóg má zámerný rozsah 639 z 674 (natívne vlastné prvky, žiadny runtime frameworku; zvyšných 35 komponentov je trvalo vylúčených) a ukážková aplikácia Web Components zatiaľ neexistuje — jeho zastrešujúca zručnosť to hovorí, namiesto toho, aby naznačovala, že nejaká je.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Jedna zručnosť pokrýva komponenty, pomocné nástroje aj ukážkovú aplikáciu.
+
+## Natívne aplikácie
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Úlohy
+
+- [Nainštalovať Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Pridať komponent do Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Vytvoriť tému](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Prejsť z Bootstrapu](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Vytvoriť viackrokový používateľský postup](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Pridajte jednu zručnosť
 
-Každá zručnosť je súbor [`SKILL.md`](https://code.claude.com/docs/en/skills) — plus podporné súbory, žiadny krok zostavenia. Naklonujte tú, ktorú potrebujete, tam, odkiaľ vaše nastavenie Claude Code načítava zručnosti (pozrite oficiálnu dokumentáciu prepojenú vyššie pre adresár zručností vášho projektu alebo účtu):
+Naklonujte repozitár [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) a získate všetkých 38 zručností. Príklad otvorí priečinok zručnosti pre Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Pracujete naprieč viacerými frameworkmi, alebo na samotnom monorepozitári? Naklonujte namiesto toho [kanonický monorepozitár](https://github.com/LilyDesignSystem/lily-design-system) — všetkých 38 zručností už leží v jeho koreni, vedľa bezhlavých knižníc, katalógov pomocníkov a ukážkových aplikácií, ktoré opisujú.
+Skopírujte celý priečinok obsahujúci [`SKILL.md`](https://code.claude.com/docs/en/skills) do adresára zručností svojho agenta.

@@ -16,7 +16,7 @@ Lily се доставя със фокусирани умения — общи, 
 - **Чадър на фреймуърк** — „Какво е налично за {framework} и коя част ми трябва?” — 9, по едно `{framework}-skill`
 - **Безглав / помощници** — „Как точно да използвам компонентите / помощниците *-picker на {framework}?” — 18, по едно `{framework}-headless-skill` и едно `{framework}-helpers-skill`
 
-## Осемте фреймуърка
+## 9 фреймуърка
 
 Всеки фреймуърк получава един и същ тристепенен стек. Чадърното умение картографира всички реални подпроекти на този фреймуърк — включително примерното приложение, което нито едно от двете му сестрински умения не покрива — и сочи надолу към тях, вместо да повтаря техните договори.
 
@@ -34,13 +34,31 @@ Lily се доставя със фокусирани умения — общи, 
 
 Web Components е единственото изключение в двете посоки: неговият безглав каталог има умишлен обхват от 639 от 674 (родни потребителски елементи, без среда за изпълнение на фреймуърк; останалите 35 компонента са изключени завинаги), а примерно приложение за Web Components още няма — неговото чадърно умение го казва, вместо да намеква, че има.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Едно умение обхваща компонентите, помощните модули и примерното приложение.
+
+## Нативни приложения
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Задачи
+
+- [Инсталиране на Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Добавяне на компонент към Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Създаване на тема](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Мигриране от Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Създаване на потребителски процес с няколко стъпки](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Добавете едно умение
 
-Всяко умение е файл [`SKILL.md`](https://code.claude.com/docs/en/skills) — плюс помощни файлове, без стъпка за изграждане. Клонирайте нужното там, откъдето вашата настройка на Claude Code зарежда умения (вижте официалната документация, свързана по-горе, за директорията с умения на вашия проект или акаунт):
+Клонирайте хранилището на [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system), за да получите всичките 38 умения. Примерът отваря папката на умението за Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Работите върху няколко фреймуърка или върху самото монорепо? Клонирайте вместо това [каноничното монорепо](https://github.com/LilyDesignSystem/lily-design-system) — всичките 38 умения вече са в неговия корен, до безглавите библиотеки, каталозите с помощници и примерните приложения, които описват.
+Копирайте цялата папка, съдържаща [`SKILL.md`](https://code.claude.com/docs/en/skills), в директорията с умения на агента.

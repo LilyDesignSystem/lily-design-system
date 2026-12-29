@@ -16,7 +16,7 @@ Each tier answer different question. Load di general skill when you no know Lily
 - **Framework umbrella** — “Wetin dey available for {framework}, and which piece I need?” — 9, one `{framework}-skill` each
 - **Headless / helpers** — “How exactly I go use {framework} components / *-picker helpers?” — 18, one `{framework}-headless-skill` and one `{framework}-helpers-skill` each
 
-## Di eight frameworks
+## 9 frameworks
 
 Every framework get di same three-deep stack. Di umbrella skill dey map all di real subprojects of dat framework — including di example app, wey neither of im two sibling skills cover — and e dey point down enter dem instead of to repeat dia contracts.
 
@@ -34,13 +34,31 @@ Every framework get di same three-deep stack. Di umbrella skill dey map all di r
 
 Web Components na di one exception for both directions: im headless catalog na deliberate 639-of-674 scope (native custom elements, no framework runtime; di other 35 components dem permanently exclude), and no Web Components example app dey yet — im umbrella skill talk so instead of to imply say one dey.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Na one skill cover di components, helpers and example app.
+
+## Native apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Work wey you fit do
+
+- [Install Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Add component to Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Make theme](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Move from Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Build user journey wey get plenty steps](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Add one skill
 
-Each skill na [`SKILL.md`](https://code.claude.com/docs/en/skills) file — plus supporting files, no build step. Clone di one wey you need enter wherever your Claude Code setup dey load skills from (see di official docs wey dem link above for your project or account skills directory):
+Clone di [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) repo to get all di 38 skills. Dis example go open di Svelte skill folder.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-You dey work across several frameworks, or for di monorepo itself? Clone di [canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system) instead — all 38 skills already dey for im root, beside di headless libraries, di helpers catalogs, and di example apps wey dem describe.
+Copy di whole folder wey get [`SKILL.md`](https://code.claude.com/docs/en/skills) put for your agent skills directory.

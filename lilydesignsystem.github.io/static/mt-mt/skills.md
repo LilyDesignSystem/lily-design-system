@@ -16,7 +16,7 @@ Kull livell iwieġeb mistoqsija differenti. Itgħabbi l-ħila ġenerali meta ma 
 - **Umbrella tal-framework** — “X’hemm disponibbli għal {framework}, u liema parti għandi bżonn?” — 9, `{framework}-skill` wieħed kull wieħed
 - **Headless / għajnuniet** — “Kif eżattament nuża l-komponenti / l-għajnuniet *-picker ta’ {framework}?” — 18, `{framework}-headless-skill` wieħed u `{framework}-helpers-skill` wieħed kull wieħed
 
-## It-tmien frameworks
+## 9 frameworks
 
 Kull framework jieħu l-istess stack ta’ tliet livelli. Il-ħila umbrella timmappa s-sottoproġetti reali kollha ta’ dak il-framework — inkluża l-applikazzjoni ta’ eżempju, li l-ebda waħda miż-żewġ ħiliet oħtha ma tkopri — u tipponta ’l isfel lejhom minflok ma tirrepeti l-kuntratti tagħhom.
 
@@ -34,13 +34,31 @@ Kull framework jieħu l-istess stack ta’ tliet livelli. Il-ħila umbrella timm
 
 Web Components huwa l-uniku eċċezzjoni fiż-żewġ direzzjonijiet: il-katalgu headless tiegħu għandu ambitu deliberat ta’ 639 minn 674 (elementi personalizzati nattivi, l-ebda runtime ta’ framework; il-35 komponent l-oħra huma esklużi b’mod permanenti), u għad m’hemmx applikazzjoni ta’ eżempju Web Components — il-ħila umbrella tiegħu tgħid hekk minflok ma timplika li teżisti waħda.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Ħila waħda tkopri l-komponenti, l-għodod ta’ għajnuna u l-app ta’ eżempju.
+
+## Apps nattivi
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Kompiti
+
+- [Installa Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Żid komponent ma’ Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Oħloq tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Aqleb minn Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Oħloq vjaġġ tal-utent f’diversi passi](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Żid ħila waħda
 
-Kull ħila hija fajl [`SKILL.md`](https://code.claude.com/docs/en/skills) — flimkien ma’ fajls ta’ appoġġ, l-ebda pass tal-bini. Ikklona dik li għandek bżonn fejn is-setup tiegħek ta’ Claude Code jgħabbi ħiliet (ara d-dokumentazzjoni uffiċjali marbuta hawn fuq għad-direttorju tal-ħiliet tal-proġett jew tal-kont tiegħek):
+Ikklona r-repożitorju ta’ [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) biex tikseb it-38 ħila kollha. Dan l-eżempju jiftaħ il-folder tal-ħila ta’ Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Qed taħdem fuq diversi frameworks, jew fuq il-monorepo innifsu? Ikklona minflok il-[monorepo kanoniku](https://github.com/LilyDesignSystem/lily-design-system) — it-38 ħila kollha diġà jinsabu fl-għerq tiegħu, ħdejn il-libreriji headless, il-katalgi tal-għajnuniet u l-applikazzjonijiet ta’ eżempju li jiddeskrivu.
+Ikkopja l-folder kollu li fih [`SKILL.md`](https://code.claude.com/docs/en/skills) fid-direttorju tal-ħiliet tal-aġent tiegħek.

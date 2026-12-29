@@ -16,7 +16,7 @@ Jokainen taso vastaa eri kysymykseen. Lataa yleinen taito, kun et vielä tunne L
 - **Kehyksen katto** – ”Mitä {framework}:lle on saatavilla, ja mitä osaa tarvitsen?” – 9, kullakin yksi `{framework}-skill`
 - **Päätön / apurit** – ”Miten tarkalleen käytän {framework}:n komponentteja / *-picker-apureita?” – 18, kullakin yksi `{framework}-headless-skill` ja yksi `{framework}-helpers-skill`
 
-## Kahdeksan kehystä
+## 9 kehystä
 
 Jokainen kehys saa saman kolmitasoisen pinon. Kattotaito kartoittaa kaikki kyseisen kehyksen todelliset aliprojektit – mukaan lukien esimerkkisovelluksen, jota kumpikaan sen kahdesta sisartaidosta ei kata – ja osoittaa alaspäin niihin sen sijaan, että toistaisi niiden sopimuksia.
 
@@ -34,13 +34,31 @@ Jokainen kehys saa saman kolmitasoisen pinon. Kattotaito kartoittaa kaikki kysei
 
 Web Components on ainoa poikkeus molempiin suuntiin: sen päätön luettelo on tarkoituksellisesti rajattu 639 komponenttiin 674:stä (natiivit mukautetut elementit, ei kehyksen ajonaikaista osaa; muut 35 komponenttia on jätetty pysyvästi pois), eikä Web Components -esimerkkisovellusta ole vielä – sen kattotaito sanoo näin sen sijaan, että antaisi ymmärtää sellaisen olevan.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Yksi taito kattaa komponentit, aputyökalut ja esimerkkisovelluksen.
+
+## Natiivisovellukset
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tehtävät
+
+- [Asenna Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lisää komponentti Lilyyn](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Luo teema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Siirry Bootstrapista Lilyyn](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Luo monivaiheinen käyttäjäpolku](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Lisää yksi taito
 
-Jokainen taito on [`SKILL.md`](https://code.claude.com/docs/en/skills)-tiedosto – sekä tukitiedostot, ei rakennusvaihetta. Kloonaa tarvitsemasi sinne, mistä Claude Code -asetuksesi lataa taitoja (katso yllä linkitetty virallinen dokumentaatio projektisi tai tilisi taitohakemistosta):
+Kloonaa [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) -tietovarasto, niin saat kaikki 38 taitoa. Esimerkki avaa Svelte-taidon kansion.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Työskenteletkö usean kehyksen parissa tai itse monorepon parissa? Kloonaa sen sijaan [kanoninen monorepo](https://github.com/LilyDesignSystem/lily-design-system) – kaikki 38 taitoa ovat jo sen juuressa päättömien kirjastojen, apuriluetteloiden ja niiden kuvaamien esimerkkisovellusten vieressä.
+Kopioi koko tiedoston [`SKILL.md`](https://code.claude.com/docs/en/skills) sisältävä kansio agenttisi taitohakemistoon.

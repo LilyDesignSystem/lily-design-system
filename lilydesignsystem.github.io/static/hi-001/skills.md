@@ -16,7 +16,7 @@ Lily केंद्रित स्किल के साथ आता है 
 - **फ़्रेमवर्क छतरी** — «{framework} के लिए क्या उपलब्ध है, और मुझे कौन-सा हिस्सा चाहिए?» — 9, हर एक के लिए एक `{framework}-skill`
 - **Headless / सहायक** — «मैं {framework} के कंपोनेंट / *-picker सहायकों का ठीक-ठीक उपयोग कैसे करूँ?» — 18, हर एक के लिए एक `{framework}-headless-skill` और एक `{framework}-helpers-skill`
 
-## आठ फ़्रेमवर्क
+## 9 फ़्रेमवर्क
 
 हर फ़्रेमवर्क को वही तीन-स्तरीय ढाँचा मिलता है। छतरी स्किल उस फ़्रेमवर्क के सभी असली उप-प्रोजेक्ट का नक्शा बनाती है — उदाहरण ऐप सहित, जिसे उसकी दोनों सहोदर स्किल कवर नहीं करतीं — और उनके अनुबंध दोहराने के बजाय उनकी ओर संकेत करती है।
 
@@ -34,13 +34,31 @@ Lily केंद्रित स्किल के साथ आता है 
 
 Web Components दोनों दिशाओं में एकमात्र अपवाद है: उसका headless कैटलॉग 674 में से 639 का जान-बूझकर तय दायरा है (मूल कस्टम एलिमेंट, कोई फ़्रेमवर्क रनटाइम नहीं; शेष 35 कंपोनेंट स्थायी रूप से बाहर हैं), और अभी तक कोई Web Components उदाहरण ऐप नहीं है — उसकी छतरी स्किल यह बताती है, बजाय इसके कि किसी के होने का आभास दे।
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+एक ही स्किल में घटक, सहायक और उदाहरण ऐप शामिल हैं।
+
+## नेटिव ऐप
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## कार्य
+
+- [Lily इंस्टॉल करें](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Lily में घटक जोड़ें](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [थीम बनाएँ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Bootstrap से माइग्रेट करें](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [कई चरणों वाली उपयोगकर्ता यात्रा बनाएँ](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## एक स्किल जोड़ें
 
-हर स्किल एक [`SKILL.md`](https://code.claude.com/docs/en/skills) फ़ाइल है और सहायक फ़ाइलें भी, बिना किसी बिल्ड चरण के। जिसकी आपको ज़रूरत है उसे वहाँ क्लोन करें जहाँ से आपका Claude Code सेटअप स्किल लोड करता है (अपने प्रोजेक्ट या खाते की स्किल डायरेक्टरी के लिए ऊपर जुड़े आधिकारिक दस्तावेज़ देखें):
+सभी 38 स्किल पाने के लिए [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) की रिपॉज़िटरी क्लोन करें। यह उदाहरण Svelte स्किल का फ़ोल्डर खोलता है।
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-कई फ़्रेमवर्क में काम कर रहे हैं, या स्वयं मोनोरेपो पर? इसके बजाय [मानक मोनोरेपो](https://github.com/LilyDesignSystem/lily-design-system) क्लोन करें — सभी 38 स्किल पहले से उसकी जड़ में हैं, उन headless लाइब्रेरी, सहायक कैटलॉग और उदाहरण ऐप्स के साथ जिनका वे वर्णन करती हैं।
+[`SKILL.md`](https://code.claude.com/docs/en/skills) वाला पूरा फ़ोल्डर अपने एजेंट की स्किल डायरेक्टरी में कॉपी करें।

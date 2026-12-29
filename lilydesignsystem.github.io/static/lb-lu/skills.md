@@ -16,7 +16,7 @@ All Niveau beäntwert eng aner Fro. Lued déi allgemeng Skill, wann Dir Lily nac
 - **Framework-Schierm** — „Wat ass fir {framework} verfügbar, a wéi en Deel brauch ech?” — 9, jeweils eng `{framework}-skill`
 - **Headless / Helfer** — „Wéi benotzen ech genee d’Komponenten / *-picker-Helfer vu {framework}?” — 18, jeweils eng `{framework}-headless-skill` an eng `{framework}-helpers-skill`
 
-## Déi aacht Frameworken
+## 9 Frameworken
 
 All Framework kritt dee selwechten Dräi-Niveau-Stack. D’Schierm-Skill mapt all déi richteg Ënnerprojete vun deem Framework — dorënner d’Beispillapplikatioun, déi keng vu senge zwou Schwësterskills ofdeckt — a weist no ënnen op se, amplaz hir Kontrakter ze widderhuelen.
 
@@ -34,13 +34,31 @@ All Framework kritt dee selwechten Dräi-Niveau-Stack. D’Schierm-Skill mapt al
 
 Web Components ass déi eenzeg Ausnam a béid Richtungen: säi Headless-Katalog huet en bewosst Ëmfang vu 639 vun 674 (native Custom Elements, keng Framework-Runtime; déi aner 35 Komponente sinn dauerhaft ausgeschloss), an et gëtt nach keng Web-Components-Beispillapplikatioun — seng Schierm-Skill seet dat, amplaz unzedeuten, datt et eng gëtt.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Eng eenzeg Skill deckt d’Komponenten, d’Hëllefsmëttel an d’Beispillapp of.
+
+## Nativ Apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Aufgaben
+
+- [Lily installéieren](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Eng Komponent bei Lily derbäisetzen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [En Theema erstellen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Vun Bootstrap wiesselen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [E Benotzerwee mat e puer Schrëtt erstellen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Eng Skill derbäisetzen
 
-All Skill ass eng [`SKILL.md`](https://code.claude.com/docs/en/skills)-Datei — plus Ënnerstëtzungsdateien, kee Build-Schrëtt. Klonéiert déi, déi Dir braucht, dohin, wou Är Claude-Code-Astellung Skills luet (kuckt déi uewe verlinkt offiziell Dokumentatioun fir de Skills-Verzeechnes vun Ärem Projet oder Kont):
+Klonéiert de Repository vu [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) fir all 38 Skills ze kréien. Dëst Beispill mécht den Dossier vun der Svelte-Skill op.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Schafft Dir iwwer méi Frameworken ewech, oder un der Monorepo selwer? Klonéiert amplaz déi [kanonesch Monorepo](https://github.com/LilyDesignSystem/lily-design-system) — all 38 Skills sinn do schonn op hirer Wuerzel, niewent den Headless-Bibliothéiken, den Helferkatalogen an de Beispillapplikatiounen, déi se beschreiwen.
+Kopéiert de ganzen Dossier mat [`SKILL.md`](https://code.claude.com/docs/en/skills) an de Verzeechnes vun de Skills vun Ärem Agent.

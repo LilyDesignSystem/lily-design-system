@@ -16,7 +16,7 @@ Description: 38 Claude Skills δίνουν στο Claude Code ένα επιμε�
 - **Ομπρέλα πλαισίου** — «Τι διατίθεται για το {framework} και ποιο κομμάτι χρειάζομαι;» — 9, μία `{framework}-skill` για το καθένα
 - **Κεφαλοχωρίς / βοηθοί** — «Πώς ακριβώς χρησιμοποιώ τα στοιχεία / τους βοηθούς *-picker του {framework};» — 18, μία `{framework}-headless-skill` και μία `{framework}-helpers-skill` για το καθένα
 
-## Τα οκτώ πλαίσια
+## 9 πλαίσια
 
 Κάθε πλαίσιο παίρνει την ίδια στοίβα τριών επιπέδων. Η δεξιότητα-ομπρέλα χαρτογραφεί όλα τα πραγματικά υποέργα του εν λόγω πλαισίου — συμπεριλαμβανομένης της εφαρμογής-παραδείγματος, που καμία από τις δύο αδελφές της δεξιότητες δεν καλύπτει — και δείχνει προς τα κάτω σε αυτά αντί να επαναλαμβάνει τα συμβόλαιά τους.
 
@@ -34,13 +34,31 @@ Description: 38 Claude Skills δίνουν στο Claude Code ένα επιμε�
 
 Το Web Components είναι η μοναδική εξαίρεση προς τις δύο κατευθύνσεις: ο κεφαλοχωρίς κατάλογός του έχει σκόπιμο εύρος 639 από 674 (εγγενή προσαρμοσμένα στοιχεία, χωρίς χρόνο εκτέλεσης πλαισίου· τα υπόλοιπα 35 στοιχεία αποκλείονται μόνιμα), και δεν υπάρχει ακόμη εφαρμογή-παράδειγμα Web Components — η δεξιότητα-ομπρέλα του το λέει αντί να υπονοεί ότι υπάρχει.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Μία δεξιότητα καλύπτει τα στοιχεία, τα βοηθήματα και την εφαρμογή επίδειξης.
+
+## Εγγενείς εφαρμογές
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Εργασίες
+
+- [Εγκατάσταση του Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Προσθήκη στοιχείου στο Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Δημιουργία θέματος](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Μετάβαση από το Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Δημιουργία διαδρομής χρήστη με πολλά βήματα](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Πρόσθεσε μία δεξιότητα
 
-Κάθε δεξιότητα είναι ένα αρχείο [`SKILL.md`](https://code.claude.com/docs/en/skills) — συν αρχεία υποστήριξης, χωρίς βήμα δόμησης. Κλωνοποίησε αυτήν που χρειάζεσαι εκεί από όπου η ρύθμιση του Claude Code σου φορτώνει δεξιότητες (δες την επίσημη τεκμηρίωση που συνδέεται παραπάνω για τον κατάλογο δεξιοτήτων του έργου ή του λογαριασμού σου):
+Κλωνοποίησε το αποθετήριο του [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) για να λάβεις και τις 38 δεξιότητες. Το παράδειγμα ανοίγει τον φάκελο της δεξιότητας για το Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Δουλεύεις σε πολλά πλαίσια ή στο ίδιο το monorepo; Κλωνοποίησε αντί γι' αυτό το [κανονικό monorepo](https://github.com/LilyDesignSystem/lily-design-system) — και οι 38 δεξιότητες βρίσκονται ήδη στη ρίζα του, δίπλα στις κεφαλοχωρίς βιβλιοθήκες, τους καταλόγους βοηθών και τις εφαρμογές-παραδείγματα που περιγράφουν.
+Αντίγραψε ολόκληρο τον φάκελο που περιέχει το [`SKILL.md`](https://code.claude.com/docs/en/skills) στον κατάλογο δεξιοτήτων του πράκτορά σου.

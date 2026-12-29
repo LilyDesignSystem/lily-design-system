@@ -16,7 +16,7 @@ Elke laag beantwoordt een andere vraag. Laad de algemene skill als je Lily nog n
 - **Frameworkparaplu** – „Wat is er beschikbaar voor {framework}, en welk onderdeel heb ik nodig?” – 9, telkens één `{framework}-skill`
 - **Headless / helpers** – „Hoe gebruik ik precies de componenten / *-picker-helpers van {framework}?” – 18, telkens één `{framework}-headless-skill` en één `{framework}-helpers-skill`
 
-## De acht frameworks
+## 9 frameworks
 
 Elk framework krijgt dezelfde stapel van drie lagen. De paraplu-skill brengt alle echte subprojecten van dat framework in kaart – inclusief de voorbeeldapp, die geen van zijn twee zusterskills dekt – en wijst naar beneden naar die subprojecten in plaats van hun contracten te herhalen.
 
@@ -34,13 +34,31 @@ Elk framework krijgt dezelfde stapel van drie lagen. De paraplu-skill brengt all
 
 Web Components is de enige uitzondering in beide richtingen: de headless catalogus heeft een bewuste scope van 639 van 674 (native custom elements, geen framework-runtime; de overige 35 componenten zijn permanent uitgesloten), en er is nog geen voorbeeldapp voor Web Components – de paraplu-skill zegt dat in plaats van te suggereren dat die er is.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Eén skill omvat de componenten, de hulpmiddelen en de voorbeeldapp.
+
+## Native apps
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Taken
+
+- [Lily installeren](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Een component aan Lily toevoegen](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Een thema maken](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Overstappen van Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Een gebruikersreis met meerdere stappen maken](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Voeg één skill toe
 
-Elke skill is een [`SKILL.md`](https://code.claude.com/docs/en/skills)-bestand – plus ondersteunende bestanden, geen buildstap. Kloon degene die je nodig hebt naar de plek waar je Claude Code-configuratie skills laadt (zie de hierboven gelinkte officiële documentatie voor de skillsmap van je project of account):
+Kloon de repository van [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) om alle 38 skills te krijgen. Dit voorbeeld opent de map van de Svelte-skill.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Werk je met meerdere frameworks, of aan de monorepo zelf? Kloon dan de [canonieke monorepo](https://github.com/LilyDesignSystem/lily-design-system) – alle 38 skills staan al in de root, naast de headless bibliotheken, de helpercatalogi en de voorbeeldapps die ze beschrijven.
+Kopieer de hele map met [`SKILL.md`](https://code.claude.com/docs/en/skills) naar de map met skills van je agent.

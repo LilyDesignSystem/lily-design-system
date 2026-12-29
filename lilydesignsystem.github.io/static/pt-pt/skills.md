@@ -16,7 +16,7 @@ Cada nível responde a uma pergunta diferente. Carregue a habilidade geral quand
 - **Guarda-chuva de framework** — “O que existe para {framework}, e de qual peça eu preciso?” — 9, uma `{framework}-skill` cada
 - **Headless / assistentes** — “Como exatamente uso os componentes / assistentes *-picker de {framework}?” — 18, uma `{framework}-headless-skill` e uma `{framework}-helpers-skill` cada
 
-## Os oito frameworks
+## 9 frameworks
 
 Cada framework recebe a mesma pilha de três níveis. A habilidade guarda-chuva mapeia todos os subprojetos reais desse framework — incluindo o aplicativo de exemplo, que nenhuma das duas habilidades irmãs cobre — e aponta para eles em vez de repetir seus contratos.
 
@@ -34,13 +34,31 @@ Cada framework recebe a mesma pilha de três níveis. A habilidade guarda-chuva 
 
 O Web Components é a única exceção nos dois sentidos: seu catálogo headless tem um escopo deliberado de 639 de 674 (elementos personalizados nativos, sem runtime de framework; os outros 35 componentes estão excluídos permanentemente), e ainda não existe um aplicativo de exemplo de Web Components — sua habilidade guarda-chuva diz isso em vez de sugerir que exista.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Uma única habilidade abrange os componentes, os auxiliares e a aplicativo de exemplo.
+
+## Aplicativos nativos
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tarefas
+
+- [Instalar a Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Adicionar um componente à Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Criar um tema](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Migrar do Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Criar uma jornada do usuário em várias etapas](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Adicione uma habilidade
 
-Cada habilidade é um arquivo [`SKILL.md`](https://code.claude.com/docs/en/skills) mais arquivos de apoio, sem etapa de build. Clone a que você precisa para onde a sua configuração do Claude Code carrega habilidades (consulte a documentação oficial linkada acima para o diretório de habilidades do seu projeto ou conta):
+Clone o repositório de [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) para obter as 38 habilidades. Este exemplo abre a pasta da habilidade para Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-Trabalha com vários frameworks, ou no próprio monorrepositório? Clone o [monorrepositório canônico](https://github.com/LilyDesignSystem/lily-design-system) — as 38 habilidades já estão na raiz, junto com as bibliotecas headless, os catálogos de assistentes e os aplicativos de exemplo que elas descrevem.
+Copie a pasta inteira que contém [`SKILL.md`](https://code.claude.com/docs/en/skills) para o diretório de habilidades do seu agente.

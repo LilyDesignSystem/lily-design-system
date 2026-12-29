@@ -16,7 +16,7 @@ Freagraíonn gach leibhéal ceist dhifriúil. Lódáil an scil ghinearálta nuai
 - **Scáth creata** — “Cad atá ar fáil do {framework}, agus cén chuid atá de dhíth orm?” — 9, `{framework}-skill` amháin an ceann
 - **Gan cheann / cúntóirí** — “Conas a úsáidim go beacht comhpháirteanna / cúntóirí *-picker {framework}?” — 18, `{framework}-headless-skill` amháin agus `{framework}-helpers-skill` amháin an ceann
 
-## An t-ocht gcreat
+## 9 gcreat
 
 Faigheann gach creat an chruach thrí leibhéal chéanna. Mapálann an scil scáth fophroisid fíor uile an chreata sin — lena n-áirítear an aip shamplach, nach gclúdaíonn aon cheann dá dhá scil dheirfiúracha — agus pointeálann sí síos orthu in ionad a gconarthaí a athrá.
 
@@ -34,13 +34,31 @@ Faigheann gach creat an chruach thrí leibhéal chéanna. Mapálann an scil scá
 
 Is é Web Components an t-eisceacht amháin sa dá threo: tá raon feidhme d’aon ghnó ag a chatalóg gan cheann de 639 as 674 (eilimintí saincheaptha dúchasacha, gan aon rith-am creata; tá an 35 comhpháirt eile eisiata go buan), agus níl aip shamplach Web Components ann fós — deir a scil scáth amhlaidh in ionad a thabhairt le tuiscint go bhfuil ceann ann.
 
+## [Alpine.js](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-alpine-headless-skill)
+
+Clúdaíonn scil amháin na comhpháirteanna, na cúntóirí agus an aip shamplach.
+
+## Aipeanna dúchasacha
+
+- [.NET MAUI](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-maui-skill)
+- [SwiftUI (Swift)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-swift-skill)
+- [Jetpack Compose (Kotlin)](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-kotlin-skill)
+
+## Tascanna
+
+- [Suiteáil Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-install)
+- [Cuir comhpháirt le Lily](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-add-component)
+- [Cruthaigh téama](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-theme)
+- [Aistrigh ó Bootstrap](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-migrate-from-bootstrap)
+- [Cruthaigh aistear úsáideora ina bhfuil roinnt céimeanna](https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-compose-journey)
+
 ## Cuir scil amháin leis
 
-Is comhad [`SKILL.md`](https://code.claude.com/docs/en/skills) gach scil — móide comhaid tacaíochta, gan aon chéim tógála. Cloin an ceann atá uait go dtí cibé áit a luchtaíonn do shocrú Claude Code scileanna (féach an doiciméadú oifigiúil nasctha thuas le haghaidh chomhadlann scileanna do thionscadail nó do chuntais):
+Clónáil stór [Lily Design System](https://github.com/LilyDesignSystem/lily-design-system) chun na 38 scil ar fad a fháil. Osclaíonn an sampla seo fillteán scil Svelte.
 
 ```
 git clone https://github.com/LilyDesignSystem/lily-design-system
 cd lily-design-system/lily-design-system-svelte-skill
 ```
 
-An bhfuil tú ag obair thar chreataí éagsúla, nó ar an monorepo féin? Cloin an [monorepo canónach](https://github.com/LilyDesignSystem/lily-design-system) ina ionad — tá gach ceann den 38 scil ina fhréamh cheana féin, taobh leis na leabharlanna gan cheann, na catalóga cúntóirí agus na haipeanna samplacha a dhéanann siad cur síos orthu.
+Cóipeáil an fillteán iomlán ina bhfuil [`SKILL.md`](https://code.claude.com/docs/en/skills) isteach in eolaire scileanna do ghníomhaire.
