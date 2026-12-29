@@ -335,6 +335,12 @@ public partial class CalendarView : ComponentBase
     [Parameter] public string SearchValue { get; set; } = "";
     [Parameter] public EventCallback<string> SearchValueChanged { get; set; }
 
+    /// <summary>Only events accepted by the filter and search appear in the calendar or export.</summary>
+    [Parameter] public Func<CalendarEvent, bool>? Filter { get; set; }
+
+    /// <summary>Replaces the event title and field values used for search.</summary>
+    [Parameter] public Func<CalendarEvent, string>? SearchText { get; set; }
+
     /// <summary>Orders the events within a day (stable: the consumer's order breaks ties).</summary>
     [Parameter] public Comparison<CalendarEvent>? EventCompare { get; set; }
 
@@ -406,38 +412,21 @@ public partial class CalendarView : ComponentBase
 
     private string EffectiveAnchor => !string.IsNullOrEmpty(AnchorDate) ? AnchorDate : (!string.IsNullOrEmpty(Today) ? Today! : "1970-01-01");
 
-    private string[][] Days => PeriodDays(View, EffectiveAnchor, FirstDay);
+    private string[][]? _days;
+    private string[][] Days => _days ??= PeriodDays(View, EffectiveAnchor, FirstDay);
 
-    /// <summary>The days of the shown month the agenda lists: those with events, or all of them with <c>AgendaEmptyDays</c>.</summary>
-    private List<string> AgendaDayList(IReadOnlyDictionary<string, IReadOnlyList<CalendarEvent>> eventMap)
-    {
-        var (start, end) = PeriodRange(CalendarViewMode.Agenda, EffectiveAnchor, FirstDay);
-        var days = new List<string>();
-        for (var d = start; string.CompareOrdinal(d, end) <= 0; d = DateTimePicker.AddDays(d, 1))
-        {
-            if (AgendaEmptyDays || (eventMap.TryGetValue(d, out var list) && list.Count > 0)) days.Add(d);
-        }
-        return days;
-    }
+    private CalendarLayout? _layout;
+    private CalendarLayout Layout => _layout ??= new CalendarLayout(
+        CalendarLayout.MatchingEvents(Events, SearchValue, SearchText ?? EventSearchText, Filter),
+        PeriodRange(View, EffectiveAnchor, FirstDay), View == CalendarViewMode.Agenda ? null : Days,
+        AgendaEmptyDays, EventCompare, Ranges, ExportScope);
 
     private string? _draggingEventId;
     private bool _eventKeyHandled;
 
-    // The picked days as a set, rebuilt only when the list changes (a render asks once per cell).
-    private IReadOnlyList<string>? _selectedDatesSource;
     private HashSet<string> _selectedDateSet = new();
 
-    private bool IsPicked(string d)
-    {
-        if (RangeSelection) return false;
-        if (!MultipleSelection) return SelectedDate == d;
-        if (!ReferenceEquals(_selectedDatesSource, SelectedDates))
-        {
-            _selectedDatesSource = SelectedDates;
-            _selectedDateSet = new HashSet<string>(SelectedDates);
-        }
-        return _selectedDateSet.Contains(d);
-    }
+    private bool IsPicked(string d) => !RangeSelection && (MultipleSelection ? _selectedDateSet.Contains(d) : SelectedDate == d);
 
     private EditHistory _fieldHistory = EditHistory.Empty;
     private bool Rtl => string.Equals(Direction, "rtl", StringComparison.OrdinalIgnoreCase);
@@ -446,26 +435,12 @@ public partial class CalendarView : ComponentBase
     private string EventSearchText(CalendarEvent calendarEvent)
         => string.Join(" ", new[] { EventTitle(calendarEvent) }.Concat(ResolvedFields.Select(f => TypedFields.Text(f, calendarEvent.Values))));
 
-    private bool MatchesSearch(CalendarEvent calendarEvent) => SearchText.Matches(EventSearchText(calendarEvent), SearchValue);
-
-    /// <summary>The events the search leaves.</summary>
-    private IReadOnlyList<CalendarEvent> ShownEvents => SearchValue.Trim().Length == 0 ? Events : Events.Where(MatchesSearch).ToList();
-
-    /// <summary>The shown events by day, each day in <c>EventCompare</c> order.</summary>
-    private IReadOnlyDictionary<string, IReadOnlyList<CalendarEvent>> ShownEventsByDay()
-    {
-        var map = EventsByDay(ShownEvents);
-        if (EventCompare is null) return map;
-        var cmp = Comparer<CalendarEvent>.Create(EventCompare);
-        return map.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<CalendarEvent>)kv.Value.OrderBy(e => e, cmp).ToList());
-    }
-
     private async Task SetSearchAsync(string value)
     {
         SearchValue = value;
-        await SearchValueChanged.InvokeAsync(SearchValue);
-        var matched = Events.Count(MatchesSearch);
-        if (Labels.SearchAnnouncement?.Invoke(matched, Events.Count) is { } message) _statusMessage = message;
+        _layout = null;
+        if (Labels.SearchAnnouncement?.Invoke(Layout.MatchCount, Events.Count) is { } message) _statusMessage = message;
+        await SearchValueChanged.InvokeAsync(value);
     }
 
     private async Task OnSearchKeyDownAsync(KeyboardEventArgs args)
@@ -536,7 +511,7 @@ public partial class CalendarView : ComponentBase
         if (view == CalendarViewMode.Agenda) return Array.Empty<string[]>();
         if (view == CalendarViewMode.Month)
         {
-            var parsed = DateTimePicker.ParseIsoDate(anchorDate);
+            var parsed = CalendarLayout.Parse(anchorDate);
             if (parsed is null) return Array.Empty<string[]>();
             return DateTimePicker.MonthMatrix(parsed.Value.Year, parsed.Value.Month, firstDayOfWeek);
         }
@@ -557,7 +532,7 @@ public partial class CalendarView : ComponentBase
     {
         if (view == CalendarViewMode.Month || view == CalendarViewMode.Agenda)
         {
-            var parsed = DateTimePicker.ParseIsoDate(anchorDate);
+            var parsed = CalendarLayout.Parse(anchorDate);
             if (parsed is null) return (anchorDate, anchorDate);
             var p = parsed.Value;
             return (
@@ -582,32 +557,7 @@ public partial class CalendarView : ComponentBase
 
     /// <summary>Map each event to every ISO date it covers.</summary>
     public static IReadOnlyDictionary<string, IReadOnlyList<CalendarEvent>> EventsByDay(IReadOnlyList<CalendarEvent> events)
-    {
-        var map = new Dictionary<string, List<CalendarEvent>>();
-        void Add(string iso, CalendarEvent e)
-        {
-            if (!map.TryGetValue(iso, out var list)) map[iso] = list = new List<CalendarEvent>();
-            list.Add(e);
-        }
-        foreach (var e in events)
-        {
-            if (!string.IsNullOrEmpty(e.Date))
-            {
-                Add(e.Date!, e);
-            }
-            else if (!string.IsNullOrEmpty(e.Start) && !string.IsNullOrEmpty(e.End))
-            {
-                var cursor = e.Start!;
-                var guard = 0;
-                while (string.CompareOrdinal(cursor, e.End) <= 0 && guard++ < 10000)
-                {
-                    Add(cursor, e);
-                    cursor = DateTimePicker.AddDays(cursor, 1);
-                }
-            }
-        }
-        return map.ToDictionary(kv => kv.Key, kv => (IReadOnlyList<CalendarEvent>)kv.Value);
-    }
+        => CalendarLayout.AllDays(events);
 
     // -------------------------------------------------------------------
     // Cursor and navigation
@@ -626,24 +576,7 @@ public partial class CalendarView : ComponentBase
     // Typed fields, inline editing (agenda), export
     // -------------------------------------------------------------------
 
-    // Type defaults (format, compare, export value) resolved once per EventFields / Locale change, never per event or keystroke.
-    private IReadOnlyList<DataGridColumn>? _fieldsSource;
-    private string? _localeSource;
-    private IReadOnlyList<DataGridColumn> _resolvedFields = Array.Empty<DataGridColumn>();
-
-    private IReadOnlyList<DataGridColumn> ResolvedFields
-    {
-        get
-        {
-            if (!ReferenceEquals(_fieldsSource, EventFields) || _localeSource != Locale)
-            {
-                _fieldsSource = EventFields;
-                _localeSource = Locale;
-                _resolvedFields = TypedFields.Resolve(EventFields, Locale);
-            }
-            return _resolvedFields;
-        }
-    }
+    private IReadOnlyList<DataGridColumn> ResolvedFields { get; set; } = [];
 
     private bool CanEditFields => OnFieldEdit.HasDelegate || FieldEditHandler is not null;
 
@@ -775,6 +708,7 @@ public partial class CalendarView : ComponentBase
         {
             _fieldHistory = _fieldHistory.Record(new EditRecord(calendarEvent.Id, field.Id, outcome.Value, outcome.Previous));
             await OnFieldEdit.InvokeAsync(edit);
+            _layout = null;
             var message = Labels.EditAnnouncement?.Invoke(EventTitle(calendarEvent), field.Header, outcome.Text);
             if (message is not null) _statusMessage = message;
         }
@@ -823,27 +757,7 @@ public partial class CalendarView : ComponentBase
         await CommitFieldEditAsync(true);
     }
 
-    /// <summary>The first and last day an event covers.</summary>
-    private static (string Start, string End)? EventSpan(CalendarEvent calendarEvent)
-        => !string.IsNullOrEmpty(calendarEvent.Date) ? (calendarEvent.Date, calendarEvent.Date)
-            : !string.IsNullOrEmpty(calendarEvent.Start) && !string.IsNullOrEmpty(calendarEvent.End) ? (calendarEvent.Start, calendarEvent.End)
-            : null;
-
-    /// <summary>The events an export holds: dated ones that touch the shown period (or every one), by start date.</summary>
-    private List<CalendarEvent> ExportEvents()
-    {
-        var (periodStart, periodEnd) = PeriodRange(View, EffectiveAnchor, FirstDay);
-        return ShownEvents
-            .Where(e => EventSpan(e) is { } span && (ExportScope == CalendarExportScope.All
-                || (string.CompareOrdinal(span.Start, periodEnd) <= 0 && string.CompareOrdinal(span.End, periodStart) >= 0)))
-            .OrderBy(e => EventSpan(e)!.Value.Start, StringComparer.Ordinal)
-            .ToList();
-    }
-
     private bool HasExportButtons => Labels.ExportHeaders is not null && (Labels.Copy is not null || Labels.ExportCsv is not null || Labels.ExportTsv is not null || Labels.ExportExcel is not null);
-
-    private static object? ExportDate(string iso)
-        => DateOnly.TryParseExact(iso, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
 
     private async Task RunCopyAsync()
     {
@@ -873,10 +787,9 @@ public partial class CalendarView : ComponentBase
         var headers = new List<string> { h.Title, h.Start, h.End };
         foreach (var f in fields) headers.Add(f.Header);
         var rows = new List<IReadOnlyList<object?>>();
-        foreach (var calendarEvent in ExportEvents())
+        foreach (var (calendarEvent, start, end) in Layout.ExportRows)
         {
-            var span = EventSpan(calendarEvent)!.Value;
-            var cells = new List<object?> { EventTitle(calendarEvent), ExportDate(span.Start), ExportDate(span.End) };
+            var cells = new List<object?> { EventTitle(calendarEvent), start, end };
             foreach (var f in fields) cells.Add(TypedFields.ExportCell(f, calendarEvent.Values));
             rows.Add(cells);
         }
@@ -967,22 +880,8 @@ public partial class CalendarView : ComponentBase
         await ConfirmRangeAsync(range);
     }
 
-    // The marked ranges per day, found once per day per Ranges change rather than once per cell per render.
-    private IReadOnlyList<CalendarRange>? _rangesSource;
-    private readonly Dictionary<string, IReadOnlyList<CalendarRange>> _rangesByDay = new();
-
-    private IReadOnlyList<CalendarRange> RangesFor(string d)
-    {
-        if (!ReferenceEquals(_rangesSource, Ranges))
-        {
-            _rangesSource = Ranges;
-            _rangesByDay.Clear();
-        }
-        if (_rangesByDay.TryGetValue(d, out var hit)) return hit;
-        var list = Ranges.Where(r => string.CompareOrdinal(d, r.Start) >= 0 && string.CompareOrdinal(d, r.End) <= 0).ToList();
-        _rangesByDay[d] = list;
-        return list;
-    }
+    private IReadOnlyList<CalendarRange> RangesFor(string day)
+        => Layout.RangesByDay.GetValueOrDefault(day) ?? Array.Empty<CalendarRange>();
 
     /// <summary>The ISO week number of the week shown in <paramref name="row"/> (its Thursday decides, as ISO 8601 says).</summary>
     private static int WeekNumberOf(string[] row)
@@ -1015,6 +914,7 @@ public partial class CalendarView : ComponentBase
             SelectedDates = SelectedDates.Contains(isoDate)
                 ? SelectedDates.Where(x => x != isoDate).ToList()
                 : SelectedDates.Append(isoDate).OrderBy(x => x, StringComparer.Ordinal).ToList();
+            _selectedDateSet = new(SelectedDates);
             await SelectedDatesChanged.InvokeAsync(SelectedDates);
         }
         else
@@ -1037,6 +937,8 @@ public partial class CalendarView : ComponentBase
     private async Task NavigateToAsync(string nextAnchor)
     {
         AnchorDate = nextAnchor;
+        _days = null;
+        _layout = null;
         await AnchorDateChanged.InvokeAsync(nextAnchor);
         var (start, end) = PeriodRange(View, nextAnchor, FirstDay);
         await OnNavigate.InvokeAsync((View, start, end));
@@ -1064,6 +966,8 @@ public partial class CalendarView : ComponentBase
     private async Task SetViewAsync(CalendarViewMode next)
     {
         View = next;
+        _days = null;
+        _layout = null;
         await ViewChanged.InvokeAsync(next);
         var (start, end) = PeriodRange(next, EffectiveAnchor, FirstDay);
         await OnNavigate.InvokeAsync((next, start, end));
@@ -1155,6 +1059,7 @@ public partial class CalendarView : ComponentBase
         if (!await SaveFieldAsync(edit, EventTitle(calendarEvent), field.Header)) return;
         _fieldHistory = step.History;
         await OnFieldEdit.InvokeAsync(edit);
+        _layout = null;
         var text = TypedFields.TextOf(field, restored, calendarEvent.Values);
         var message = (action == "undo" ? Labels.FieldUndoAnnouncement : Labels.FieldRedoAnnouncement)?.Invoke(EventTitle(calendarEvent), field.Header, text);
         if (message is not null) _statusMessage = message;
@@ -1261,7 +1166,15 @@ public partial class CalendarView : ComponentBase
     // Focus — deferred to after render, like KanbanBoard.
     // -------------------------------------------------------------------
 
-    protected override void OnParametersSet() => _saves.KeepEditor(_fieldEditing is not null);
+    protected override void OnParametersSet()
+    {
+        _saves.KeepEditor(_fieldEditing is not null);
+        _days = null;
+        // A consumer can rebind a list after editing it in place.
+        _layout = null;
+        _selectedDateSet = new(SelectedDates);
+        ResolvedFields = TypedFields.Resolve(EventFields, Locale);
+    }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {

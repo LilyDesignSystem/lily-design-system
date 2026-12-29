@@ -39,6 +39,17 @@ Ported from the Svelte canonical spec (§14 there; clauses §8.31–§8.50): the
 
 Ported from the Svelte canonical (its spec "Agenda view", tests §8.64–§8.68): `View="CalendarViewMode.Agenda"` is the list counterpart of the month grid over the same period (`periodRange` treats it as the month; `periodDays` is empty). A plain `<ol class="calendar-view-agenda" aria-label>` with ordinary tab stops, no roving cursor, no selection keys. Each `<li class="calendar-view-agenda-day" data-date>` carries `data-today` / `aria-current="date"`, `data-weekend`, `data-range`, a `<time class="calendar-view-agenda-date" datetime>` heading (`labels.day(date, weekday, false)`, else the ISO date) and the day's events — the `Day` template when given, otherwise a `.calendar-view-event` button per event (its `title` when a string, else its id) that fires `OnEventClick`. Only days with events unless `AgendaEmptyDays`; `Labels.AgendaEmpty` shows when there are none.
 
+## Event placement
+
+[CalendarLayout.cs](../CalendarLayout.cs) indexes only the days in the current grid or agenda.
+A month grid includes adjacent days. The agenda and `CalendarExportScope.Period` use the month itself.
+Each export row keeps the event's original endpoints. An invalid, incomplete or reversed span contributes
+no dates or export rows. `CalendarView.EventsByDay` returns the full inclusive span for callers that need
+every covered day. Use `yyyy-MM-dd` dates in the range of `DateOnly`.
+
+Rebinding event fields, marked ranges or selected dates refreshes the calendar even when the caller
+reuses a list. Local focus changes reuse the current layout.
+
 ## Typed event fields, inline editing, export (0.5.0, 2026-10-16)
 
 The data grid's cell types and export, applied to events; ported from the Svelte canonical with these Blazor idioms.
@@ -53,6 +64,7 @@ The data grid's cell types and export, applied to events; ported from the Svelte
 ## Search, copy, keyboard, validation and undo (0.6.0)
 
 - Added search: `Labels.Search` renders a field and `SearchValue` (bindable) keeps the events whose title and field text contain every typed word, in any order, ignoring case and diacritics; Escape clears it; `Labels.SearchAnnouncement`. The field carries the headless `search-input` class (written by hand, not composed).
+- `Filter` accepts or rejects each event before search. `SearchText` replaces the title and field text used for matching. Grid, agenda, copy and export all use the events that pass both tests.
 - Added `EventCompare`, which orders a day's events (stable).
 - Added copy to the clipboard: `Labels.Copy` (needs `ExportHeaders`), `Labels.CopyAnnouncement`, `Labels.CopyFailed`, `OnCopy`, `CopyHandler` (return `false` to take over).
 - Added right-to-left arrow keys through the `Direction` parameter (Blazor cannot read the DOM's `dir` without JS interop, so the consumer says); Alt+Arrow event moves follow the arrow.

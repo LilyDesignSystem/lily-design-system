@@ -9,7 +9,8 @@ event buttons per day. Composes the headless `CalendarTable` family and the sibl
 `DateTimePicker`'s civil-date arithmetic. Ships no CSS.
 
 Files: `CalendarView.razor` (markup), `CalendarView.razor.cs` (code-behind, public pure helpers),
-`CalendarViewTests.cs` (bUnit, one test per §8 clause), `tests/` (the test project).
+`CalendarLayout.cs` (event placement, filtering, agenda days, marked ranges and exports),
+`CalendarLayoutTests.cs` (pure layout tests), `CalendarViewTests.cs` (bUnit), `tests/` (the test project).
 
 Parameters: `Label`, `View`, `AnchorDate`, `SelectedDate` (each bindable), `Events`, `Today`,
 `MinDate`, `MaxDate`, `IsDisabled`, `Locale`, `Labels`, `OnNavigate`, `OnDayClick`, `OnEventClick`,

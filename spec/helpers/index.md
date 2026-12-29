@@ -744,9 +744,13 @@ accessibility documentation before writing the table above:
 Solid, Angular, HTML, Web Components, Nunjucks and Blazor have calendar ports.
 [Alpine.js](../../lily-design-system-alpine-calendar/spec/index.md) implements a subset.
 
-Svelte uses [calendar-layout.ts](../../shared/calendar-layout.ts) for event placement, agenda days,
-marked ranges and exports. The grid includes adjacent-month padding in its event lookup.
-The agenda and period export cover the month itself.
+Svelte, React, Solid, Vue, Angular, HTML, Web Components and Nunjucks use
+[calendar-layout.ts](../../shared/calendar-layout.ts) for event placement, agenda days, marked ranges
+and exports. Blazor implements the same rules in
+[CalendarLayout.cs](../../lily-design-system-blazor-calendar/CalendarLayout.cs).
+The grid indexes only the displayed days, including adjacent-month padding.
+The agenda and period export cover the month itself. Each export row preserves the original dates.
+The public event lookup still covers full spans. Invalid, incomplete and reversed dates are skipped.
 
 A read/browse surface over the headless `CalendarTable` family —
 `CalendarTable`/`CalendarTableHead`/`CalendarTableBody`/

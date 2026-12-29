@@ -67,6 +67,92 @@ public class CalendarViewFeaturesTests : TestContext
     private static IReadOnlyList<string> Titles(IRenderedComponent<CalendarView> cut) => cut.FindAll(".calendar-view-event").Select(b => b.TextContent.Trim()).ToList();
 
     [Fact]
+    public void Filter_And_Custom_Search_Agree_In_Grid_Agenda_And_Copy()
+    {
+        DataGridCopy? copy = null;
+        var cut = Render(p => p.Add(x => x.Filter, e => e.Id != "e2")
+            .Add(x => x.SearchText, e => e.Id == "e3" ? "other" : "Málaga")
+            .Add(x => x.CopyHandler, c => { copy = c; return false; }));
+        cut.Find(".calendar-view-search").Input("malaga");
+        Assert.Equal(new[] { "Design review" }, Titles(cut));
+        Assert.Equal("1 of 3 events", Status(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.View, CalendarViewMode.Agenda));
+        Assert.Equal(new[] { "Design review" }, Titles(cut));
+        cut.Find("[data-calendar-export-format='copy']").Click();
+        Assert.Equal(1, copy!.RowCount);
+        Assert.Contains("Design review", copy.Text);
+        cut.Find(".calendar-view-search").KeyDown(Key("Escape"));
+        Assert.Equal(new[] { "Design review", "Write docs" }, Titles(cut));
+    }
+
+    [Fact]
+    public void Invalid_Agenda_Anchor_Produces_No_Days_And_Last_Month_Stops_At_The_Last_Date()
+    {
+        var cut = Render(p => p.Add(x => x.AgendaEmptyDays, true), CalendarViewMode.Agenda);
+        cut.SetParametersAndRender(p => p.Add(x => x.AnchorDate, "2026-02-30"));
+        Assert.Empty(cut.FindAll(".calendar-view-agenda-day"));
+        cut.SetParametersAndRender(p => p.Add(x => x.AnchorDate, "9999-12-31"));
+        Assert.Equal(31, cut.FindAll(".calendar-view-agenda-day").Count);
+        Assert.Equal("9999-12-31", cut.FindAll(".calendar-view-agenda-day").Last().GetAttribute("data-date"));
+    }
+
+    [Fact]
+    public void Long_Events_Reach_The_Current_Grid_And_Agenda_With_Original_Dates_In_Copy()
+    {
+        var events = new[]
+        {
+            new CalendarEvent { Id = "long", Title = "Long", Start = "1900-01-01", End = "2100-12-31" },
+            new CalendarEvent { Id = "padding", Title = "Padding", Date = "2025-12-31" },
+        };
+        DataGridCopy? copy = null;
+        var cut = Render(p => p.Add(x => x.CopyHandler, c => { copy = c; return false; }), CalendarViewMode.Month, events);
+        Assert.Equal(42, Titles(cut).Count(title => title == "Long"));
+        Assert.Contains("Padding", Titles(cut));
+        cut.Find("[data-calendar-export-format='copy']").Click();
+        Assert.Equal(1, copy!.RowCount);
+        Assert.Contains("1900-01-01", copy.Text);
+        Assert.Contains("2100-12-31", copy.Text);
+        cut.SetParametersAndRender(p => p.Add(x => x.View, CalendarViewMode.Agenda).Add(x => x.AnchorDate, "2028-02-01"));
+        Assert.Equal(29, Titles(cut).Count);
+        cut.SetParametersAndRender(p => p.Add(x => x.ExportScope, CalendarExportScope.All));
+        cut.Find("[data-calendar-export-format='copy']").Click();
+        Assert.Equal(2, copy.RowCount);
+    }
+
+    [Fact]
+    public void Invalid_And_Reversed_Events_Are_Excluded_From_All_Exports()
+    {
+        var events = new[]
+        {
+            new CalendarEvent { Id = "bad", Date = "2026-02-30" },
+            new CalendarEvent { Id = "reverse", Start = "2026-01-07", End = "2026-01-06" },
+            Events[0],
+        };
+        DataGridCopy? copy = null;
+        var cut = Render(p => p.Add(x => x.ExportScope, CalendarExportScope.All)
+            .Add(x => x.CopyHandler, c => { copy = c; return false; }), events: events);
+        cut.Find("[data-calendar-export-format='copy']").Click();
+        Assert.Equal(1, copy!.RowCount);
+        Assert.Contains("Design review", copy.Text);
+    }
+
+    [Fact]
+    public void Rebinding_The_Same_Lists_Refreshes_Marks_And_Selection()
+    {
+        const string day = "2026-01-06";
+        var marked = new List<CalendarRange>();
+        var picked = new List<string>();
+        var cut = Render(p => p.Add(x => x.MultipleSelection, true)
+            .Add(x => x.SelectedDates, picked).Add(x => x.Ranges, marked));
+        marked.Add(new CalendarRange(day, day, "leave"));
+        picked.Add(day);
+        cut.SetParametersAndRender(p => p.Add(x => x.SelectedDates, picked).Add(x => x.Ranges, marked));
+        var cell = cut.Find(".calendar-table-td[data-date='2026-01-06']");
+        Assert.Equal("leave", cell.GetAttribute("data-range"));
+        Assert.Equal("true", cell.GetAttribute("aria-selected"));
+    }
+
+    [Fact]
     public void Section_8_110_Every_Search_Word_Must_Appear_Ignoring_Case_And_Diacritics()
     {
         var cut = Render();

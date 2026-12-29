@@ -163,7 +163,7 @@ public class CalendarViewTests : TestContext
     {
         var cut = Render(configure: p => p.Add(x => x.Today, "2026-01-08"));
         Assert.Equal("date", Cell(cut, "2026-01-08").GetAttribute("aria-current"));
-        Assert.Single(Cells(cut).Where(c => c.GetAttribute("aria-current") == "date"));
+        Assert.Single(Cells(cut), c => c.GetAttribute("aria-current") == "date");
     }
 
     [Fact]

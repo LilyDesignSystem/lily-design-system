@@ -28,7 +28,7 @@ P50-T6 now has nine runners, including Blazor, Android Compose and SwiftUI.
 Alpine.js ships static clinical snippets and Nunjucks renders these components on the server. Neither has an in-place client update.
 HC-T6 step 3 needs a decision. An unavailable list hides its supplied entries on mobile while the web lists show them.
 
-P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The Svelte calendar uses the new shared event layout. The other calendar ports are next.
+P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The eight web calendars and Blazor now share the event placement rules. Alpine.js supports only single-day events.
 The Svelte template split still needs a maintainer decision.
 
 ## Work in progress handoff — 2026-12-17
@@ -1334,8 +1334,13 @@ a task was measured on 2026-10-21; re-measure before closing it.
       _(2026-12-29)_ The Svelte calendar uses `shared/calendar-layout.ts` for event placement, agenda days,
       marked ranges and export rows. Rendering clips long events to the shown days, including month padding.
       Invalid dates no longer stall the event or agenda loop. Six shared tests passed at 100% coverage, along
-      with the 231 Svelte calendar tests, type check and package build. The other calendar ports and the
-      Svelte template decision remain open.
+      with the 231 Svelte calendar tests, type check and package build.
+      _(2026-12-29)_ React, Solid, Vue, Angular, HTML, Web Components and Nunjucks now use the same calendar
+      layout as Svelte. All eight shared tests passed at 100% coverage. The web calendar suites passed 1,732
+      tests. All eight packages passed type checks and builds. Blazor uses `CalendarLayout.cs` to remove the
+      10,000-day cutoff and handle invalid events, custom search, filters and lists changed in place.
+      All 121 Blazor calendar tests passed. Alpine.js only matches single dates. The Svelte template split
+      still needs a maintainer decision.
 - [x] **P12-T12 Themes honour the preference pickers.** None of the 57 themes styles `data-text-size` or `data-motion`;
       _(2026-10-29: every theme carries a pinned "Text size and motion preferences" section (seven `data-text-size` steps in %, `data-motion="reduce"` at 0.01ms), enforced by `bin/check-theme` rules 5 and 13. Open: a Playwright run in an example app showing the change; decide whether the three steps below `normal` (80/90/95%) conflict with the responsive rule that text never shrinks below 1rem)_
       only the docs site's `style.css` maps text size. Add the seven-step size scale and a `data-motion="reduce"` rule

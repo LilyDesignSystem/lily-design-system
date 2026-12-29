@@ -6,6 +6,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Long events now appear throughout their span, including dates more than 10,000 days after the start. The grid and agenda expand only the days on screen. Exports skip invalid dates and keep the original dates of overlapping events.
+- Added `Filter` and `SearchText` for event filtering and custom search. Rebinding lists after an in-place change now refreshes marked and selected days.
+
 - Native date fields open on the stored day for `DateOnly` and `DateTime`. Leaving that day unchanged preserves the original value without reporting an edit.
 
 ## 0.9.0 — 2026-12-27

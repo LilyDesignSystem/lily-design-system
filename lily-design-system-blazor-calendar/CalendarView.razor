@@ -88,7 +88,7 @@
     }
     @if (HasExportButtons)
     {
-        var exportEvents = ExportEvents();
+        var exportEvents = Layout.ExportRows;
         <div class="calendar-view-export" role="group" aria-label="@Labels.Export">
             @if (Labels.Copy is not null)
             {
@@ -112,8 +112,8 @@
     @if (View == CalendarViewMode.Agenda)
     {
         @* The agenda is a plain list of days, not a grid: ordinary tab stops, no roving cursor. *@
-        var agendaEvents = ShownEventsByDay();
-        var agendaDays = AgendaDayList(agendaEvents);
+        var agendaEvents = Layout.EventsByDay;
+        var agendaDays = Layout.AgendaDays;
         <ol class="calendar-view-agenda" aria-label="@Label" @onkeydown="OnAgendaKeyDownAsync">
             @foreach (var agendaDate in agendaDays)
             {
@@ -278,7 +278,7 @@
         <CalendarTableBody>
             @{
                 var weeks = gridDays;
-                var eventMap = ShownEventsByDay();
+                var eventMap = Layout.EventsByDay;
                 var cursor = gridCursor;
             }
             @foreach (var week in weeks)
