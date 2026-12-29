@@ -277,19 +277,21 @@ function buildLocalDependencies(framework, dir, stack = new Set()) {
     }
 }
 
-function svelteHelperCoverage(slug) {
-    const dir = "lily-design-system-svelte-" + slug;
+function helperCoverage(framework, slug, extPattern) {
+    const dir = `lily-design-system-${framework}-${slug}`;
     const cwd = join(top, dir);
     // The test aliases point at sibling dist/ files, including on a filtered run in a clean checkout.
-    buildLocalDependencies("svelte", dir);
+    buildLocalDependencies(framework, dir);
 
     // Mirror the flat runtime file selection in the helpers' build.js.
     const copies = sharedCopies(dir, "");
     const loader = slug === "locale-translations";
     const files = readdirSync(cwd).filter(
         (file) =>
-            /\.(ts|svelte)$/.test(file) &&
-            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$/.test(file) &&
+            extPattern.test(file) &&
+            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$|^vitest-setup\./.test(
+                file,
+            ) &&
             (loader || !copies.includes(file)),
     );
     if (!files.length) fail(dir + ": no helper sources");
@@ -320,7 +322,12 @@ const PACKAGES = [
     ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
         key: "svelte-" + slug,
         name: "Svelte " + helperName(slug),
-        run: () => svelteHelperCoverage(slug),
+        run: () => helperCoverage("svelte", slug, /\.(ts|svelte)$/),
+    })),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "react-" + slug,
+        name: "React " + helperName(slug),
+        run: () => helperCoverage("react", slug, /\.(ts|tsx)$/),
     })),
 ];
 
@@ -457,8 +464,8 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte helper suites measure their top-level runtime TypeScript and Svelte files. The LocaleTranslations suite
-checks its shared loaders directly. Its row has a separate floor, and identical copies add no lines to the overall total.
+Svelte and React helper suites measure their top-level runtime TypeScript, Svelte and TSX files. The LocaleTranslations
+suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 

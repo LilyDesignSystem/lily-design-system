@@ -657,6 +657,10 @@ jobs:
           - svelte-gantt-chart,svelte-date-time-picker,svelte-record-editor,svelte-markdown-editor,svelte-org-editor,svelte-locale-translations
           - svelte-link-picker,svelte-locale-picker,svelte-menu-picker,svelte-motion-picker,svelte-search-picker,svelte-settings-picker
           - svelte-picker-bar,svelte-share-picker,svelte-text-size-picker,svelte-theme-picker,svelte-time-zone-picker
+          - react-data-grid,react-calendar,react-color-picker,react-filter,react-kanban-board
+          - react-gantt-chart,react-date-time-picker,react-record-editor,react-markdown-editor,react-org-editor,react-locale-translations
+          - react-link-picker,react-locale-picker,react-menu-picker,react-motion-picker,react-search-picker,react-settings-picker
+          - react-picker-bar,react-share-picker,react-text-size-picker,react-theme-picker,react-time-zone-picker
           - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
           - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
           - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker

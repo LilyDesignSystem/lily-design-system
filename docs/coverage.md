@@ -57,13 +57,35 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | Svelte TextSizePicker       | 99.4% (154 of 155)           | 93.5% (115 of 123)      | 100.0% (53 of 53)       | 98.6% (207 of 210)        |
 | Svelte ThemePicker          | 99.5% (207 of 208)           | 94.8% (181 of 191)      | 100.0% (72 of 72)       | 99.0% (284 of 287)        |
 | Svelte TimeZonePicker       | 93.8% (136 of 145)           | 77.5% (100 of 129)      | 90.2% (46 of 51)        | 91.5% (182 of 199)        |
-| **All measured packages**   | **98.1%** (71,241 of 72,607) |                         |                         |                           |
+| React Calendar              | 97.7% (546 of 559)           | 89.0% (645 of 725)      | 94.6% (140 of 148)      | 95.3% (623 of 654)        |
+| React ColorPicker           | 100.0% (116 of 116)          | 82.5% (85 of 103)       | 100.0% (34 of 34)       | 94.2% (131 of 139)        |
+| React DataGrid              | 98.3% (645 of 656)           | 91.1% (829 of 910)      | 99.0% (208 of 210)      | 96.5% (753 of 780)        |
+| React DateTimePicker        | 95.6% (658 of 688)           | 88.4% (671 of 759)      | 94.2% (146 of 155)      | 92.0% (777 of 845)        |
+| React Filter                | 98.4% (121 of 123)           | 84.6% (126 of 149)      | 93.1% (54 of 58)        | 92.8% (141 of 152)        |
+| React GanttChart            | 97.9% (504 of 515)           | 90.7% (634 of 699)      | 95.0% (151 of 159)      | 95.8% (575 of 600)        |
+| React KanbanBoard           | 93.9% (650 of 692)           | 85.7% (772 of 901)      | 91.5% (173 of 189)      | 92.2% (755 of 819)        |
+| React LinkPicker            | 94.5% (120 of 127)           | 88.8% (87 of 98)        | 94.1% (32 of 34)        | 93.1% (134 of 144)        |
+| React LocalePicker          | 93.8% (180 of 192)           | 82.4% (150 of 182)      | 97.9% (47 of 48)        | 91.8% (214 of 233)        |
+| React LocaleTranslations    | 100.0% (214 of 214)          | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
+| React MarkdownEditor        | 100.0% (63 of 63)            | 88.2% (45 of 51)        | 100.0% (16 of 16)       | 98.6% (69 of 70)          |
+| React MenuPicker            | 90.5% (95 of 105)            | 81.9% (68 of 83)        | 90.0% (27 of 30)        | 88.7% (110 of 124)        |
+| React MotionPicker          | 97.3% (146 of 150)           | 91.8% (123 of 134)      | 100.0% (43 of 43)       | 96.1% (172 of 179)        |
+| React OrgEditor             | 100.0% (66 of 66)            | 89.3% (50 of 56)        | 100.0% (16 of 16)       | 98.6% (72 of 73)          |
+| React PickerBar             | 100.0% (4 of 4)              | 92.9% (26 of 28)        | 100.0% (1 of 1)         | 100.0% (4 of 4)           |
+| React RecordEditor          | 99.2% (253 of 255)           | 90.8% (248 of 273)      | 100.0% (91 of 91)       | 98.0% (294 of 300)        |
+| React SearchPicker          | 99.0% (96 of 97)             | 93.0% (66 of 71)        | 100.0% (29 of 29)       | 99.1% (113 of 114)        |
+| React SettingsPicker        | 90.5% (95 of 105)            | 81.9% (68 of 83)        | 90.0% (27 of 30)        | 88.7% (110 of 124)        |
+| React SharePicker           | 97.3% (144 of 148)           | 90.9% (100 of 110)      | 100.0% (38 of 38)       | 95.9% (162 of 169)        |
+| React TextSizePicker        | 98.7% (150 of 152)           | 92.5% (124 of 134)      | 100.0% (44 of 44)       | 97.3% (178 of 183)        |
+| React ThemePicker           | 99.0% (192 of 194)           | 93.1% (175 of 188)      | 100.0% (55 of 55)       | 97.4% (228 of 234)        |
+| React TimeZonePicker        | 91.2% (134 of 147)           | 77.9% (102 of 131)      | 86.4% (38 of 44)        | 86.6% (155 of 179)        |
+| **All measured packages**   | **98.0%** (76,219 of 77,761) |                         |                         |                           |
 
 Vitest with `@vitest/coverage-v8` measures the shared modules and the source files under each web catalog's `components/`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte helper suites measure their top-level runtime TypeScript and Svelte files. The LocaleTranslations suite
-checks its shared loaders directly. Its row has a separate floor, and identical copies add no lines to the overall total.
+Svelte and React helper suites measure their top-level runtime TypeScript, Svelte and TSX files. The LocaleTranslations
+suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses `dotnet test` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 
