@@ -594,10 +594,6 @@ did not, which is a role whose source changed. Update the rows, the token JSON a
 
 Found by the Roadmaps team's DHCW tracker (P0 · DHCW foundations; NHS Wales DHCW theme measurements).
 
----
-
-Lily™ and Lily Design System™ are trademarks.
-
 ## Navigation hooks, shared DHCW structure and two theme defects (2026-12-17, tasks.md P96-T5, P96-T24)
 
 - **Navigation hooks.** A shared "Navigation hooks" section in all 74 themes styles every menu from the roles and states the
@@ -678,3 +674,7 @@ keyboard;`. The entries keep the full theme's cascade whatever subset loads, in 
 - **Budget.** `theme-sizes.tsv` records each full `themes/{slug}.css` in bytes and gzip bytes (about 62 kB gzip for most,
   82 kB the largest); `bin/check-theme-sizes` (in `bin/test`) fails a theme whose gzip size rises 5% or more, and by at
   least 1 KB, until the rise is recorded with `--update` (tasks.md P95-T7).
+
+---
+
+Lily™ and Lily Design System™ are trademarks.

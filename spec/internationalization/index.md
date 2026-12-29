@@ -33,7 +33,7 @@ ignores printable key events during IME composition. Space retains the control's
 Menus, tree widgets and wheel pickers also accept a single printable Unicode initial after NFC normalization. Menus
 and trees match each initial on its own. Wheel pickers accept a growing prefix and skip disabled options when cycling.
 A browser exercise for input method editor (IME) composition is tracked in
-[Phase 39](../../tasks.md#phase-39--worldwide-keyboard-navigation).
+[P39-T3 in tasks.md](../../tasks.md).
 Search folding also removes combining marks across scripts. For example, searching for `कु` currently matches `की`.
 P39-T4 tracks this distinction because the two vowel signs carry different information.
 

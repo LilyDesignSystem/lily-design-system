@@ -27,7 +27,7 @@ It does **not** cover: the headless 674-component catalog and its rules (see [he
 
 ## Where the helpers live
 
-Every framework's helpers are one top-level subproject per package, `lily-design-system-{framework}-{package}/` (since 2026-10-10; until then one `*-helpers` catalog per framework). Lists below: [Svelte](#svelte-helper-packages), [React](#react-helper-packages), [Vue](#vue-helper-packages), [Angular](#angular-helper-packages), [HTML](#html-helper-packages), [Web Components](#web-components-helper-packages), [Nunjucks](#nunjucks-helper-packages), [Blazor](#blazor-helper-packages).
+Every framework's helpers are one top-level subproject per package, `lily-design-system-{framework}-{package}/` (since 2026-10-10; until then one `*-helpers` catalog per framework). Lists below: [Svelte](#svelte-helper-packages), [React](#react-helper-packages), [Solid](#solid-helper-packages), [Vue](#vue-helper-packages), [Angular](#angular-helper-packages), [HTML](#html-helper-packages), [Web Components](#web-components-helper-packages), [Nunjucks](#nunjucks-helper-packages), [Blazor](#blazor-helper-packages).
 
 | Framework                                                             | Manifest per package                  | Packages                                                                                                                                                   |
 | --------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -106,6 +106,33 @@ packages above. [`bin/list-helper-packages react`](../../bin/list-helper-package
 - [`lily-design-system-react-calendar`](../../lily-design-system-react-calendar/) — `@lilydesignsystem/react-calendar`
 - [`lily-design-system-react-gantt-chart`](../../lily-design-system-react-gantt-chart/) — `@lilydesignsystem/react-gantt-chart`
 - [`lily-design-system-react-picker-bar`](../../lily-design-system-react-picker-bar/) — `@lilydesignsystem/react-picker-bar`
+
+### Solid helper packages
+
+Standalone packages mirroring the Svelte helper set for Solid 2. [`bin/list-helper-packages solid`](../../bin/list-helper-packages) prints the build order.
+
+- [`lily-design-system-solid-color-picker`](../../lily-design-system-solid-color-picker/) — `@lilydesignsystem/solid-color-picker`
+- [`lily-design-system-solid-data-grid`](../../lily-design-system-solid-data-grid/) — `@lilydesignsystem/solid-data-grid`
+- [`lily-design-system-solid-date-time-picker`](../../lily-design-system-solid-date-time-picker/) — `@lilydesignsystem/solid-date-time-picker`
+- [`lily-design-system-solid-filter`](../../lily-design-system-solid-filter/) — `@lilydesignsystem/solid-filter`
+- [`lily-design-system-solid-kanban-board`](../../lily-design-system-solid-kanban-board/) — `@lilydesignsystem/solid-kanban-board`
+- [`lily-design-system-solid-link-picker`](../../lily-design-system-solid-link-picker/) — `@lilydesignsystem/solid-link-picker`
+- [`lily-design-system-solid-locale-picker`](../../lily-design-system-solid-locale-picker/) — `@lilydesignsystem/solid-locale-picker`
+- [`lily-design-system-solid-locale-translations`](../../lily-design-system-solid-locale-translations/) — `@lilydesignsystem/solid-locale-translations`
+- [`lily-design-system-solid-markdown-editor`](../../lily-design-system-solid-markdown-editor/) — `@lilydesignsystem/solid-markdown-editor`
+- [`lily-design-system-solid-menu-picker`](../../lily-design-system-solid-menu-picker/) — `@lilydesignsystem/solid-menu-picker`
+- [`lily-design-system-solid-motion-picker`](../../lily-design-system-solid-motion-picker/) — `@lilydesignsystem/solid-motion-picker`
+- [`lily-design-system-solid-org-editor`](../../lily-design-system-solid-org-editor/) — `@lilydesignsystem/solid-org-editor`
+- [`lily-design-system-solid-record-editor`](../../lily-design-system-solid-record-editor/) — `@lilydesignsystem/solid-record-editor`
+- [`lily-design-system-solid-search-picker`](../../lily-design-system-solid-search-picker/) — `@lilydesignsystem/solid-search-picker`
+- [`lily-design-system-solid-settings-picker`](../../lily-design-system-solid-settings-picker/) — `@lilydesignsystem/solid-settings-picker`
+- [`lily-design-system-solid-share-picker`](../../lily-design-system-solid-share-picker/) — `@lilydesignsystem/solid-share-picker`
+- [`lily-design-system-solid-text-size-picker`](../../lily-design-system-solid-text-size-picker/) — `@lilydesignsystem/solid-text-size-picker`
+- [`lily-design-system-solid-theme-picker`](../../lily-design-system-solid-theme-picker/) — `@lilydesignsystem/solid-theme-picker`
+- [`lily-design-system-solid-time-zone-picker`](../../lily-design-system-solid-time-zone-picker/) — `@lilydesignsystem/solid-time-zone-picker`
+- [`lily-design-system-solid-calendar`](../../lily-design-system-solid-calendar/) — `@lilydesignsystem/solid-calendar`
+- [`lily-design-system-solid-gantt-chart`](../../lily-design-system-solid-gantt-chart/) — `@lilydesignsystem/solid-gantt-chart`
+- [`lily-design-system-solid-picker-bar`](../../lily-design-system-solid-picker-bar/) — `@lilydesignsystem/solid-picker-bar`
 
 ### Vue helper packages
 
