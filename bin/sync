@@ -15,15 +15,10 @@ esac
 # their *-helpers catalog, rather than the canonical root AGENTS/ set.
 helper_packages="$("$top/bin/list-helper-packages" angular blazor html nunjucks react solid svelte vue web-components)"
 
-agents_targets="$("$top/bin/list-implementations" | while read -r implementation; do
-    case "$implementation" in
-        (*-helpers) continue ;;
-    esac
-    if printf '%s\n' "$helper_packages" | grep -qx -- "$implementation"; then
-        continue
-    fi
-    printf '%s\n' "$implementation"
-done)"
+# Pass the whole newline-separated exclusion list to grep once. Keep exact
+# matches so a helper name cannot also exclude its skill or example project.
+implementations="$("$top/bin/list-implementations")"
+agents_targets="$(printf '%s\n' "$implementations" | grep -Fvx -e "$helper_packages" | sed '/-helpers$/d')"
 
 vendored_dir="$top/lily-design-system-html-css-js-examples/assets/js"
 
