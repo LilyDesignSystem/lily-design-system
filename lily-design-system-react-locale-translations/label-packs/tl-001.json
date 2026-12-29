@@ -285,6 +285,9 @@
     "copyFailed": "Hindi makopya ang link",
     "followDevice": "Sundan ang device"
   },
+  "sortable": {
+    "moveAnnouncement": "Inilipat ang {item} sa posisyon {position} sa {count}."
+  },
   "forms": {
     "requiredText": "(kailangan)",
     "optionalText": "(opsyonal)",

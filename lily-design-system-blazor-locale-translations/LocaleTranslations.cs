@@ -4,6 +4,7 @@
 //
 // Every pack is a flat entry; whether a native speaker has read it is the pack's own "reviewed" flag, not where it lives.
 
+using System.Globalization;
 using System.Reflection;
 using System.Text.Json.Nodes;
 
@@ -39,6 +40,23 @@ public static class LocaleTranslations
 
     /// <summary>Has a native speaker checked the pack?</summary>
     public static bool Reviewed(string locale) => (bool?)Parse(locale)["reviewed"] ?? false;
+
+    /// <summary>Build a polite status message for a sortable item, its one-based position and the list length.</summary>
+    public static Func<string, int, int, string>? SortableMoveAnnouncement(string locale)
+    {
+        var template = (string?)Parse(locale)["sortable"]?["moveAnnouncement"];
+        if (string.IsNullOrWhiteSpace(template)) return null;
+        var culture = CultureInfo.GetCultureInfo(locale);
+        var digits = culture.NumberFormat.NativeDigits;
+        string Number(int value) => string.Concat(value.ToString("N0", culture)
+            .Select(c => char.IsAsciiDigit(c) ? digits[c - '0'] : c.ToString()));
+
+        // Insert the user's text last so even a literal "{count}" in the item stays intact.
+        return (item, position, count) => template
+            .Replace("{position}", Number(position))
+            .Replace("{count}", Number(count))
+            .Replace("{item}", item);
+    }
 
     /// <summary>The text-size-picker's seven size names (<c>largest</c> … <c>smallest</c>) for <c>SizeLabels</c>; a size the pack lacks is omitted.</summary>
     public static IReadOnlyDictionary<string, string> TextSizeLabels(string locale)

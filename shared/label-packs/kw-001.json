@@ -285,6 +285,9 @@
     "copyFailed": "Ny yllir kopiya an kevren",
     "followDevice": "Holya an dyvnas"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} gwaynys dhe savla {position} a {count}."
+  },
   "forms": {
     "requiredText": "(res)",
     "optionalText": "(dewisel)",

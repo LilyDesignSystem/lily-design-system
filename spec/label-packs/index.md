@@ -113,6 +113,22 @@ button's name, the pack uses what a native UI would. The words are unreviewed ma
 excepted), and Cornish, Scots, Bhojpuri and Nigerian Pidgin are lowest confidence. An app can still pass its own `labels`; they win
 over a pack.
 
+## Sortable list announcements
+
+Each pack's `sortable.moveAnnouncement` has three placeholders. The app supplies the item's accessible name as
+`{item}`, its new one-based `{position}` and the list length as `{count}`. Put the result in a single polite
+[`status` region](../../components/sortable-list/index.md#announcing-a-move) after a successful move.
+The 63 translations outside English are unreviewed drafts.
+
+```ts
+const { moveAnnouncement } = sortableMessages(pack);
+status = moveAnnouncement?.(item.name, to + 1, items.length) ?? "";
+```
+
+The TypeScript loader formats the two numbers in the pack's locale and leaves the function out for a missing
+or blank template. In Blazor, `LocaleTranslations.SortableMoveAnnouncement(locale)` returns a delegate with
+the same arguments. Both loaders leave text such as `{count}` inside an item name unchanged.
+
 ## Form words (added 2026-12-16)
 
 A `forms` section in all 64 packs holds nine plain strings for the form components: `requiredText` ("(required)"),

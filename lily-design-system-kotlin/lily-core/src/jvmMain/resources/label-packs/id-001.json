@@ -329,6 +329,9 @@
     "copyFailed": "Tautan tidak dapat disalin",
     "followDevice": "Ikuti perangkat"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} dipindahkan ke posisi {position} dari {count}."
+  },
   "forms": {
     "requiredText": "(wajib)",
     "optionalText": "(opsional)",

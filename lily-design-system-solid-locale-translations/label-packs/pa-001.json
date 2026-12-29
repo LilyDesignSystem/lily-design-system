@@ -329,6 +329,9 @@
     "copyFailed": "ਲਿੰਕ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕਿਆ",
     "followDevice": "ਡਿਵਾਈਸ ਦੀ ਪਾਲਣਾ ਕਰੋ"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} ਨੂੰ ਸਥਾਨ {position} / {count} ਉੱਤੇ ਲਿਜਾਇਆ ਗਿਆ।"
+  },
   "forms": {
     "requiredText": "(ਲਾਜ਼ਮੀ)",
     "optionalText": "(ਵਿਕਲਪਿਕ)",

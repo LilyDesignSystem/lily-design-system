@@ -21,6 +21,10 @@ import ta from "./label-packs/ta-001.json";
 from `{placeholder}` templates. Where wording depends on a value (ascending / descending, collapsed / expanded, the calendar view,
 the dependency type, the filter operator) the pack holds an object keyed by that value.
 
+For a sortable list, `sortableMessages(pack).moveAnnouncement?.(item, position, count)` builds the
+[polite status message](../../spec/label-packs/index.md#sortable-list-announcements). Positions start at one.
+The 63 translations outside English are unreviewed drafts.
+
 ## Not in a pack
 
 Anything that depends on how a locale writes dates is left to `Intl`: weekday names, the calendar's `day`, `periodTitle`,

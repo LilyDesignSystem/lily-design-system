@@ -15,6 +15,7 @@ import {
     pickerLabels,
     PICKER_LABEL_KEYS,
     shareLabels,
+    sortableMessages,
     dateTimeNowInputLabels,
     type LabelHelper,
     type LabelPack,
@@ -40,9 +41,32 @@ const SECTIONS = [
     "filter",
     "text-size",
     "pickers",
+    "sortable",
     "forms",
 ] as const;
 const HELPERS: LabelHelper[] = ["data-grid", "kanban-board", "calendar", "gantt-chart", "filter"];
+
+describe("sortable move announcements", () => {
+    it("keeps item text literal and writes both numbers in the pack's locale", () => {
+        for (const pack of packs.values()) {
+            const { moveAnnouncement } = sortableMessages(pack);
+            const format = new Intl.NumberFormat(pack.locale);
+            const message = moveAnnouncement!("A {count} $&", 1234, 5678);
+            expect(message).toContain("A {count} $&");
+            expect(message).toContain(format.format(1234));
+            expect(message).toContain(format.format(5678));
+            expect(message).not.toMatch(/\{item\}|\{position\}/);
+        }
+    });
+
+    it("matches the example's polite status and omits missing or blank messages", () => {
+        expect(sortableMessages(english).moveAnnouncement!("Pain in my knee", 3, 5)).toBe(
+            "Pain in my knee moved to position 3 of 5.",
+        );
+        expect(sortableMessages({ ...english, sortable: undefined })).toEqual({});
+        expect(sortableMessages({ ...english, sortable: { moveAnnouncement: " " } })).toEqual({});
+    });
+});
 
 /** Every message of a pack with its path, e.g. `data-grid.sortAnnouncement.ascending`; plural forms are one message. */
 function leaves(pack: LabelPack): Map<string, string> {

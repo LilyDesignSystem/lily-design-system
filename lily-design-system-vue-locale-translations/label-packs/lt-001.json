@@ -329,6 +329,9 @@
     "copyFailed": "Nepavyko nukopijuoti nuorodos",
     "followDevice": "Sekti įrenginį"
   },
+  "sortable": {
+    "moveAnnouncement": "Elementas „{item}“ perkeltas į poziciją {position} iš {count}."
+  },
   "forms": {
     "requiredText": "(privaloma)",
     "optionalText": "(neprivaloma)",

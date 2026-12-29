@@ -330,6 +330,9 @@
     "copyFailed": "लिंक कॉपी ना हो सकल",
     "followDevice": "डिवाइस के हिसाब से"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} के जगह {position} / {count} पर ले जावल गइल।"
+  },
   "forms": {
     "requiredText": "(जरूरी)",
     "optionalText": "(वैकल्पिक)",

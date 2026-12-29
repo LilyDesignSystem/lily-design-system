@@ -285,6 +285,9 @@
     "copyFailed": "ಲಿಂಕ್ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
     "followDevice": "ಸಾಧನವನ್ನು ಅನುಸರಿಸಿ"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} ಅನ್ನು {count} ರಲ್ಲಿ {position} ಸ್ಥಾನಕ್ಕೆ ಸರಿಸಲಾಗಿದೆ."
+  },
   "forms": {
     "requiredText": "(ಅಗತ್ಯ)",
     "optionalText": "(ಐಚ್ಛಿಕ)",

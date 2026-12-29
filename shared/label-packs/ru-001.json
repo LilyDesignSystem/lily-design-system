@@ -329,6 +329,9 @@
     "copyFailed": "Не удалось скопировать ссылку",
     "followDevice": "Как на устройстве"
   },
+  "sortable": {
+    "moveAnnouncement": "Элемент «{item}» перемещён на позицию {position} из {count}."
+  },
   "forms": {
     "requiredText": "(обязательно)",
     "optionalText": "(необязательно)",

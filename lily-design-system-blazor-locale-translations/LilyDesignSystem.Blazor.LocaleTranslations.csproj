@@ -9,7 +9,7 @@
     <PackageId>LilyDesignSystem.Blazor.LocaleTranslations</PackageId>
     <Version>0.7.0</Version>
     <Authors>Joel Parker Henderson</Authors>
-    <Description>Lily Design System locale translations for Blazor: the 46 per-locale label packs (data grid, kanban board, calendar, Gantt chart, filter) embedded as resources, with each language's endonym and exonyms. Pairs with LabelPack.FromJson in the helper packages.</Description>
+    <Description>Lily Design System locale translations for Blazor: 64 per-locale label packs (data grid, kanban board, calendar, Gantt chart, filter, sortable lists) embedded as resources, with each language's endonym and exonyms. Pairs with LabelPack.FromJson in the helper packages.</Description>
     <PackageProjectUrl>https://lilydesignsystem.com/</PackageProjectUrl>
     <RepositoryUrl>https://github.com/LilyDesignSystem/lily-design-system</RepositoryUrl>
     <RepositoryType>git</RepositoryType>

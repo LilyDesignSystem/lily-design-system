@@ -329,6 +329,9 @@
     "copyFailed": "کپی پیوند ممکن نشد",
     "followDevice": "پیروی از دستگاه"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} به جایگاه {position} از {count} منتقل شد."
+  },
   "forms": {
     "requiredText": "(الزامی)",
     "optionalText": "(اختیاری)",

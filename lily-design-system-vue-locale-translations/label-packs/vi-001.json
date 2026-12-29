@@ -329,6 +329,9 @@
     "copyFailed": "Không thể sao chép liên kết",
     "followDevice": "Theo thiết bị"
   },
+  "sortable": {
+    "moveAnnouncement": "Đã chuyển {item} đến vị trí {position} trên {count}."
+  },
   "forms": {
     "requiredText": "(bắt buộc)",
     "optionalText": "(không bắt buộc)",

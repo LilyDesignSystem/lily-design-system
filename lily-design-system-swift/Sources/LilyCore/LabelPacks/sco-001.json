@@ -285,6 +285,9 @@
     "copyFailed": "Couldnae copy the link",
     "followDevice": "Follae the device"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} muived tae position {position} o {count}."
+  },
   "forms": {
     "requiredText": "(needit)",
     "optionalText": "(optional)",

@@ -285,6 +285,9 @@
     "copyFailed": "לא ניתן היה להעתיק את הקישור",
     "followDevice": "התאמה להתקן"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} הועבר למיקום {position} מתוך {count}."
+  },
   "forms": {
     "requiredText": "(חובה)",
     "optionalText": "(רשות)",

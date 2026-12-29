@@ -329,6 +329,9 @@
     "copyFailed": "Bağlantı kopyalanamadı",
     "followDevice": "Cihazı izle"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} öğesi toplam {count} öğe içinde {position}. konuma taşındı."
+  },
   "forms": {
     "requiredText": "(zorunlu)",
     "optionalText": "(isteğe bağlı)",

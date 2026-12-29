@@ -354,6 +354,9 @@
     "copyFailed": "Could not copy the link",
     "followDevice": "Follow this device"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} moved to position {position} of {count}."
+  },
   "forms": {
     "requiredText": "(required)",
     "optionalText": "(optional)",

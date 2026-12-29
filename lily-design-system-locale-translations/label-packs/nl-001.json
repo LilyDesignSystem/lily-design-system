@@ -329,6 +329,9 @@
     "copyFailed": "Link kopiëren mislukt",
     "followDevice": "Apparaat volgen"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} verplaatst naar positie {position} van {count}."
+  },
   "forms": {
     "requiredText": "(verplicht)",
     "optionalText": "(optioneel)",

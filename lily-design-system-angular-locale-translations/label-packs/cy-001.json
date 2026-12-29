@@ -364,6 +364,9 @@
     "copyFailed": "Methu copïo’r ddolen",
     "followDevice": "Dilyn y ddyfais"
   },
+  "sortable": {
+    "moveAnnouncement": "Symudwyd {item} i safle {position} o {count}."
+  },
   "forms": {
     "requiredText": "(gofynnol)",
     "optionalText": "(dewisol)",

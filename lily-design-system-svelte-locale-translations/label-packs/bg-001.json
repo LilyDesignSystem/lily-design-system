@@ -329,6 +329,9 @@
     "copyFailed": "Връзката не можа да се копира",
     "followDevice": "Следване на устройството"
   },
+  "sortable": {
+    "moveAnnouncement": "Елементът {item} е преместен на позиция {position} от {count}."
+  },
   "forms": {
     "requiredText": "(задължително)",
     "optionalText": "(по избор)",

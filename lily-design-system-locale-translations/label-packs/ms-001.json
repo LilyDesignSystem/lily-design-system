@@ -285,6 +285,9 @@
     "copyFailed": "Pautan tidak dapat disalin",
     "followDevice": "Ikut peranti"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} dialihkan ke kedudukan {position} daripada {count}."
+  },
   "forms": {
     "requiredText": "(wajib)",
     "optionalText": "(pilihan)",

@@ -329,6 +329,9 @@
     "copyFailed": "लिंक कॉपी नहीं हो सका",
     "followDevice": "डिवाइस के अनुसार"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} को {count} में से स्थान {position} पर ले जाया गया।"
+  },
   "forms": {
     "requiredText": "(आवश्यक)",
     "optionalText": "(वैकल्पिक)",

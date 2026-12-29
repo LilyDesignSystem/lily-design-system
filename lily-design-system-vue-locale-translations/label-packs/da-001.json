@@ -329,6 +329,9 @@
     "copyFailed": "Linket kunne ikke kopieres",
     "followDevice": "Følg enheden"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} flyttet til position {position} af {count}."
+  },
   "forms": {
     "requiredText": "(påkrævet)",
     "optionalText": "(valgfrit)",

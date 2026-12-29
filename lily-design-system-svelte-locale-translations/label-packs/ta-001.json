@@ -329,6 +329,9 @@
     "copyFailed": "இணைப்பை நகலெடுக்க முடியவில்லை",
     "followDevice": "சாதனத்தைப் பின்பற்று"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} நிலை {position} / {count} க்கு நகர்த்தப்பட்டது."
+  },
   "forms": {
     "requiredText": "(தேவை)",
     "optionalText": "(விருப்பத்தேர்வு)",

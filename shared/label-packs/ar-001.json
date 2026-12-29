@@ -329,6 +329,9 @@
     "copyFailed": "تعذّر نسخ الرابط",
     "followDevice": "اتبع جهازك"
   },
+  "sortable": {
+    "moveAnnouncement": "نُقل العنصر {item} إلى الموضع {position} من {count}."
+  },
   "forms": {
     "requiredText": "(مطلوب)",
     "optionalText": "(اختياري)",

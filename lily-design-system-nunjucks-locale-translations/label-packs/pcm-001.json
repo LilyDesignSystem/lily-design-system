@@ -285,6 +285,9 @@
     "copyFailed": "We no fit copy di link",
     "followDevice": "Follow di device"
   },
+  "sortable": {
+    "moveAnnouncement": "Dem move {item} go position {position} for {count}."
+  },
   "forms": {
     "requiredText": "(e must dey)",
     "optionalText": "(e no must)",

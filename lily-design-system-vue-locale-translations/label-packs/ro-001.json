@@ -329,6 +329,9 @@
     "copyFailed": "Linkul nu a putut fi copiat",
     "followDevice": "Urmează dispozitivul"
   },
+  "sortable": {
+    "moveAnnouncement": "Elementul {item} a fost mutat pe poziția {position} din {count}."
+  },
   "forms": {
     "requiredText": "(obligatoriu)",
     "optionalText": "(opțional)",

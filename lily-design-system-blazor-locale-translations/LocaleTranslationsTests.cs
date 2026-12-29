@@ -5,6 +5,25 @@ namespace LilyDesignSystem.Blazor.LocaleTranslations.Tests;
 public class LocaleTranslationsTests
 {
     [Fact]
+    public void SortableMoveAnnouncement_keeps_literal_item_text_and_localizes_the_position_and_length()
+    {
+        Assert.All(LocaleTranslations.Locales, locale =>
+        {
+            var announce = LocaleTranslations.SortableMoveAnnouncement(locale);
+            Assert.NotNull(announce);
+            var text = announce("A {count} $&", 3, 5);
+            Assert.Contains("A {count} $&", text);
+            Assert.DoesNotContain("{position}", text);
+            Assert.DoesNotContain("{count}", text.Replace("A {count} $&", ""));
+        });
+        Assert.Equal("Pain in my knee moved to position 3 of 5.",
+            LocaleTranslations.SortableMoveAnnouncement("en-001")!("Pain in my knee", 3, 5));
+        var persian = LocaleTranslations.SortableMoveAnnouncement("fa-001")!("A", 3, 5);
+        Assert.Contains("۳", persian);
+        Assert.Contains("۵", persian);
+    }
+
+    [Fact]
     public void TextSizeLabels_has_all_seven_sizes_in_every_pack()
     {
         string[] seven = ["largest", "larger", "large", "normal", "small", "smaller", "smallest"];

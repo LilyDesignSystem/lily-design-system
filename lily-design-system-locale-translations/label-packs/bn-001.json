@@ -329,6 +329,9 @@
     "copyFailed": "লিংক কপি করা যায়নি",
     "followDevice": "ডিভাইস অনুসরণ করুন"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} {count}-এর মধ্যে অবস্থান {position}-এ সরানো হয়েছে।"
+  },
   "forms": {
     "requiredText": "(আবশ্যক)",
     "optionalText": "(ঐচ্ছিক)",

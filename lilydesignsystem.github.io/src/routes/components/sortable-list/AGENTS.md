@@ -42,15 +42,15 @@ Focus stays on the pressed button, so a screen reader does not re-read the item'
 once per move, in the consumer's language (WCAG 4.1.3):
 
 ```js
-// The consumer's words: a template with the item and its new place filled in.
-const movedTemplate = "{item} moved to position {position} of {count}.";
-const number = new Intl.NumberFormat(locale);
-announcement = movedTemplate
-  .replace("{item}", item.name)
-  .replace("{position}", number.format(to + 1))
-  .replace("{count}", number.format(items.length));
+import { sortableMessages } from "@lilydesignsystem/locale-translations";
+
+// The move template is "{item} moved to position {position} of {count}." in English.
+const { moveAnnouncement } = sortableMessages(pack);
+announcement = moveAnnouncement?.(item.name, to + 1, items.length) ?? "";
 ```
 
+- The [label packs](https://github.com/LilyDesignSystem/lily-design-system/blob/main/spec/label-packs/index.md#sortable-list-announcements) provide the template as
+  `sortable.moveAnnouncement`. Check the draft wording with a native speaker before use.
 - One message per move: never announce each place an item passes on its way to the top.
 - Format the numbers with `Intl.NumberFormat` for the reader's locale, and keep the word order in the template, since
   languages put the item, the position and the count in different places.

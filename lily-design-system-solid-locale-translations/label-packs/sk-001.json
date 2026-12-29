@@ -329,6 +329,9 @@
     "copyFailed": "Odkaz sa nepodarilo skopírovať",
     "followDevice": "Podľa zariadenia"
   },
+  "sortable": {
+    "moveAnnouncement": "Položka {item} bola presunutá na pozíciu {position} z {count}."
+  },
   "forms": {
     "requiredText": "(povinné)",
     "optionalText": "(nepovinné)",

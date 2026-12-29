@@ -329,6 +329,9 @@
     "copyFailed": "Link konnte nicht kopiert werden",
     "followDevice": "Dem Gerät folgen"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} an Position {position} von {count} verschoben."
+  },
   "forms": {
     "requiredText": "(erforderlich)",
     "optionalText": "(optional)",

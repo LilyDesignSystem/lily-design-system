@@ -329,6 +329,9 @@
     "copyFailed": "لنک کاپی نہیں ہو سکا",
     "followDevice": "آلے کی پیروی کریں"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} کو {count} میں سے مقام {position} پر منتقل کیا گیا۔"
+  },
   "forms": {
     "requiredText": "(لازمی)",
     "optionalText": "(اختیاری)",

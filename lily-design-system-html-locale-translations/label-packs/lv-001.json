@@ -329,6 +329,9 @@
     "copyFailed": "Saiti nevarēja nokopēt",
     "followDevice": "Sekot ierīcei"
   },
+  "sortable": {
+    "moveAnnouncement": "Vienums {item} pārvietots uz {position}. pozīciju no {count}."
+  },
   "forms": {
     "requiredText": "(obligāts)",
     "optionalText": "(neobligāts)",

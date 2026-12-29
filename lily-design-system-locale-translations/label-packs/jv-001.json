@@ -329,6 +329,9 @@
     "copyFailed": "Pranala mboten saged dipunsalin",
     "followDevice": "Tumut piranti"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} dipindhah menyang posisi {position} saka {count}."
+  },
   "forms": {
     "requiredText": "(wajib)",
     "optionalText": "(pilihan)",

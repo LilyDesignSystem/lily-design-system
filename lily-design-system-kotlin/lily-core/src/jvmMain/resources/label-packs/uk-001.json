@@ -285,6 +285,9 @@
     "copyFailed": "Не вдалося скопіювати посилання",
     "followDevice": "Як на пристрої"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} переміщено на позицію {position} з {count}."
+  },
   "forms": {
     "requiredText": "(обов’язково)",
     "optionalText": "(необов’язково)",

@@ -329,6 +329,9 @@
     "copyFailed": "Ba a iya kwafar mahaɗin ba",
     "followDevice": "Bi na’ura"
   },
+  "sortable": {
+    "moveAnnouncement": "An mayar da {item} zuwa matsayi na {position} cikin {count}."
+  },
   "forms": {
     "requiredText": "(dole)",
     "optionalText": "(na zaɓi)",

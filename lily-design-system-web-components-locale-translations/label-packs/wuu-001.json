@@ -285,6 +285,9 @@
     "copyFailed": "链接复制失败",
     "followDevice": "跟牢设备"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} 已经移到第 {position} 位,总共 {count} 位。"
+  },
   "forms": {
     "requiredText": "（必填）",
     "optionalText": "（选填）",

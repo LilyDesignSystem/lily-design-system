@@ -285,6 +285,9 @@
     "copyFailed": "មិនអាចចម្លងតំណបានទេ",
     "followDevice": "តាមឧបករណ៍"
   },
+  "sortable": {
+    "moveAnnouncement": "បានផ្លាស់ប្តូរ {item} ទៅទីតាំង {position} នៃ {count}។"
+  },
   "forms": {
     "requiredText": "(ចាំបាច់)",
     "optionalText": "(ស្រេចចិត្ត)",

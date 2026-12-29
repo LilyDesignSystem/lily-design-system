@@ -285,6 +285,9 @@
     "copyFailed": "Cha deach leis lethbhreac a dhèanamh den cheangal",
     "followDevice": "Lean an uidheam"
   },
+  "sortable": {
+    "moveAnnouncement": "Chaidh {item} a ghluasad gu ionad {position} à {count}."
+  },
   "forms": {
     "requiredText": "(riatanach)",
     "optionalText": "(roghainneil)",

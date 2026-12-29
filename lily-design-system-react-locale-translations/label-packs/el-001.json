@@ -329,6 +329,9 @@
     "copyFailed": "Δεν ήταν δυνατή η αντιγραφή του συνδέσμου",
     "followDevice": "Ακολούθηση συσκευής"
   },
+  "sortable": {
+    "moveAnnouncement": "Το στοιχείο {item} μετακινήθηκε στη θέση {position} από {count}."
+  },
   "forms": {
     "requiredText": "(υποχρεωτικό)",
     "optionalText": "(προαιρετικό)",

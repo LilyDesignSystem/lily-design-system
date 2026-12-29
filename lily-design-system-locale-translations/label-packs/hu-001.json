@@ -329,6 +329,9 @@
     "copyFailed": "A hivatkozást nem sikerült másolni",
     "followDevice": "Eszköz követése"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} áthelyezve a(z) {position}. helyre ({count} közül)."
+  },
   "forms": {
     "requiredText": "(kötelező)",
     "optionalText": "(nem kötelező)",

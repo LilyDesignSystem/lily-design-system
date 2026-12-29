@@ -329,6 +329,9 @@
     "copyFailed": "Níorbh fhéidir an nasc a chóipeáil",
     "followDevice": "Lean an gléas"
   },
+  "sortable": {
+    "moveAnnouncement": "Bogadh {item} go dtí an áit {position} as {count}."
+  },
   "forms": {
     "requiredText": "(riachtanach)",
     "optionalText": "(roghnach)",

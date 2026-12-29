@@ -329,6 +329,9 @@
     "copyFailed": "Linki ei saanud kopeerida",
     "followDevice": "Järgi seadet"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} liigutati kohale {position} / {count}."
+  },
   "forms": {
     "requiredText": "(kohustuslik)",
     "optionalText": "(valikuline)",

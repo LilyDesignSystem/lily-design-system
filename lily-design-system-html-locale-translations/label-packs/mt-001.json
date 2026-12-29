@@ -329,6 +329,9 @@
     "copyFailed": "Ma setax jiġi kkopjat il-link",
     "followDevice": "Segwi l-apparat"
   },
+  "sortable": {
+    "moveAnnouncement": "L-element {item} tmexxa għall-pożizzjoni {position} minn {count}."
+  },
   "forms": {
     "requiredText": "(meħtieġ)",
     "optionalText": "(mhux obbligatorju)",

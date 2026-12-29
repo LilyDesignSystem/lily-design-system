@@ -329,6 +329,9 @@
     "copyFailed": "リンクをコピーできませんでした",
     "followDevice": "デバイスに合わせる"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} を全 {count} 件中 {position} 番目に移動しました。"
+  },
   "forms": {
     "requiredText": "（必須）",
     "optionalText": "（任意）",

@@ -329,6 +329,9 @@
     "copyFailed": "Poveznicu nije moguće kopirati",
     "followDevice": "Prati uređaj"
   },
+  "sortable": {
+    "moveAnnouncement": "Stavka {item} premještena je na položaj {position} od {count}."
+  },
   "forms": {
     "requiredText": "(obavezno)",
     "optionalText": "(neobavezno)",

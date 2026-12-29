@@ -329,6 +329,9 @@
     "copyFailed": "Odkaz se nepodařilo zkopírovat",
     "followDevice": "Podle zařízení"
   },
+  "sortable": {
+    "moveAnnouncement": "Položka {item} přesunuta na pozici {position} z {count}."
+  },
   "forms": {
     "requiredText": "(povinné)",
     "optionalText": "(nepovinné)",

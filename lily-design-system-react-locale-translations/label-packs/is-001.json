@@ -285,6 +285,9 @@
     "copyFailed": "Ekki tókst að afrita tengilinn",
     "followDevice": "Fylgja tæki"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} fært í stöðu {position} af {count}."
+  },
   "forms": {
     "requiredText": "(nauðsynlegt)",
     "optionalText": "(valfrjálst)",

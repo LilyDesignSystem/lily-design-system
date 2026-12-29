@@ -285,6 +285,9 @@
     "copyFailed": "Kunne ikke kopiere lenken",
     "followDevice": "Følg enheten"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} flyttet til posisjon {position} av {count}."
+  },
   "forms": {
     "requiredText": "(påkrevd)",
     "optionalText": "(valgfritt)",

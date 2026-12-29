@@ -329,6 +329,9 @@
     "copyFailed": "Det gick inte att kopiera länken",
     "followDevice": "Följ enheten"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} flyttad till position {position} av {count}."
+  },
   "forms": {
     "requiredText": "(obligatoriskt)",
     "optionalText": "(valfritt)",

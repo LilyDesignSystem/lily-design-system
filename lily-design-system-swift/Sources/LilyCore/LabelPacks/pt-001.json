@@ -329,6 +329,9 @@
     "copyFailed": "Não foi possível copiar o link",
     "followDevice": "Seguir o dispositivo"
   },
+  "sortable": {
+    "moveAnnouncement": "O item {item} foi movido para a posição {position} de {count}."
+  },
   "forms": {
     "requiredText": "(obrigatório)",
     "optionalText": "(opcional)",

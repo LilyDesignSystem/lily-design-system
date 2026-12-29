@@ -285,6 +285,9 @@
     "copyFailed": "คัดลอกลิงก์ไม่ได้",
     "followDevice": "ตามอุปกรณ์"
   },
+  "sortable": {
+    "moveAnnouncement": "ย้าย {item} ไปตำแหน่งที่ {position} จาก {count}"
+  },
   "forms": {
     "requiredText": "(จำเป็น)",
     "optionalText": "(ไม่บังคับ)",

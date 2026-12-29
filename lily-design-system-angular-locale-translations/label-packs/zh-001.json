@@ -329,6 +329,9 @@
     "copyFailed": "无法复制链接",
     "followDevice": "跟随设备"
   },
+  "sortable": {
+    "moveAnnouncement": "已将{item}移到第 {position} 位，共 {count} 项。"
+  },
   "forms": {
     "requiredText": "（必填）",
     "optionalText": "（选填）",

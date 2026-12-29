@@ -55,6 +55,8 @@ export type LabelPack = {
     "date-time-now-input"?: Record<string, string>;
     /** The page-header pickers' names and messages (`theme`, `locale`, `share`, `copyLink`, …), plain strings. */
     pickers?: Record<string, string>;
+    /** A sortable list's polite status after a move, with a one-based position. */
+    sortable?: { moveAnnouncement?: string };
     /** The form components' words (`requiredText`, `errorPrefix`, `save`, `charactersLeft`, …), plain strings (2026-12-16). */
     forms?: Record<string, string>;
 };
@@ -520,6 +522,15 @@ export function textSizeLabels(pack: LabelPack): Record<string, string> {
     for (const [size, label] of Object.entries(pack["text-size"] ?? {}))
         if (typeof label === "string" && label !== "") out[size] = label;
     return out;
+}
+
+/** The app announces one completed move in a status region. Position starts at one. */
+export function sortableMessages(pack: LabelPack): {
+    moveAnnouncement?: (item: string, position: number, count: number) => string;
+} {
+    const template = pack.sortable?.moveAnnouncement;
+    if (typeof template !== "string" || !template.trim()) return {};
+    return { moveAnnouncement: build(template, ["item", "position", "count"], pack.locale) };
 }
 
 /** The date-time-now-input's label props, as every catalog names them. */

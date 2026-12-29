@@ -329,6 +329,9 @@
     "copyFailed": "લિંક કૉપિ થઈ શકી નથી",
     "followDevice": "ઉપકરણને અનુસરો"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} ને {count} માંથી {position} સ્થાને ખસેડવામાં આવ્યું."
+  },
   "forms": {
     "requiredText": "(જરૂરી)",
     "optionalText": "(વૈકલ્પિક)",

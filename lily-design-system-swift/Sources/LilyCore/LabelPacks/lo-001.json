@@ -285,6 +285,9 @@
     "copyFailed": "ບໍ່ສາມາດສຳເນົາລິ້ງໄດ້",
     "followDevice": "ຕາມອຸປະກອນ"
   },
+  "sortable": {
+    "moveAnnouncement": "ຍ້າຍ {item} ໄປຕຳແໜ່ງ {position} ຈາກ {count}."
+  },
   "forms": {
     "requiredText": "(ຈຳເປັນ)",
     "optionalText": "(ທາງເລືອກ)",

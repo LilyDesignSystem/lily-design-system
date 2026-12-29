@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added** `sortableMessages(pack)` and `sortable.moveAnnouncement` for a polite status after a move in all 64 packs (P77-T2). The 63 translations outside English are unreviewed drafts.
+
 ## 0.5.0 — 2026-12-27
 
 - **Added:** `savingEdit` and `saveFailed` (a field edit that is being saved, or was not) for the kanban board, calendar and Gantt chart, and `savingTitle` and `saveTitleFailed` for a kanban card's title, in all 64 packs (unreviewed drafts except English; tasks.md P89-T1b).

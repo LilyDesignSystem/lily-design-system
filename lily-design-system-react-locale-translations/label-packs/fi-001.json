@@ -329,6 +329,9 @@
     "copyFailed": "Linkin kopiointi epäonnistui",
     "followDevice": "Seuraa laitetta"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} siirrettiin sijalle {position} / {count}."
+  },
   "forms": {
     "requiredText": "(pakollinen)",
     "optionalText": "(valinnainen)",

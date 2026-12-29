@@ -285,6 +285,9 @@
     "copyFailed": "Imeshindwa kunakili kiungo",
     "followDevice": "Fuata kifaa"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} imehamishwa hadi nafasi ya {position} kati ya {count}."
+  },
   "forms": {
     "requiredText": "(inahitajika)",
     "optionalText": "(si lazima)",

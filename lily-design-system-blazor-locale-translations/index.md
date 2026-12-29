@@ -9,12 +9,18 @@ var pack = LabelPack.FromJson(LocaleTranslations.Json("cy-001"));   // LabelPack
 
 | Member                                        | What it is                                                                                                     |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `Locales`                                     | The 49 locale tags.                                                                                            |
+| `Locales`                                     | The 64 locale tags.                                                                                            |
 | `Json(locale)`                                | One pack's JSON text.                                                                                          |
 | `Endonym(locale)`, `Exonym(locale, inLocale)` | The language's name in itself and in another pack's language (none for Bhojpuri).                              |
 | `Reviewed(locale)`                            | Only `en-001` is reviewed; the other 63 are machine drafts, so have a native speaker read one before it ships. |
 
 The packs are the npm package `@lilydesignsystem/locale-translations`'s files (edited in `shared/label-packs/`); this package embeds that copy.
+
+## Sortable lists
+
+Use `LocaleTranslations.SortableMoveAnnouncement(locale)` to get the function that announces a move.
+Pass the item's name, its new position starting at one, and the list length. Put the result in a single
+polite status region after a successful move. The 63 translations outside English are unreviewed drafts.
 
 ## Text size names
 

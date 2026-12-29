@@ -329,6 +329,9 @@
     "copyFailed": "Ezin izan da esteka kopiatu",
     "followDevice": "Jarraitu gailua"
   },
+  "sortable": {
+    "moveAnnouncement": "{item} elementua {position}. tokira mugitu da, {count} elementutik."
+  },
   "forms": {
     "requiredText": "(derrigorrezkoa)",
     "optionalText": "(aukerakoa)",
