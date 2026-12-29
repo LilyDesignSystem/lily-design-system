@@ -1,0 +1,23 @@
+# What key exchange a GitHub runner negotiates with the hosts this project talks to, publishing registries included
+# (spec/post-quantum-cryptography, tasks.md P64-T4). Run by hand: it needs the network and reports, it does not gate.
+name: pqc hops
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: measure key exchange
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    timeout-minutes: 10
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git openssh-client openssl
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: openssl version
+      - run: bin/check-pqc-hops

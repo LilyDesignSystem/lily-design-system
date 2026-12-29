@@ -14,7 +14,7 @@ Phase 45).
 | `lily-compose-themes` | Generated tokens (`bin/generate-mobile-tokens`): `LilyTokens.light`, `dark`, `nhsEnglandPatients`, `govUk`, `uswds`, `japanDigitalAgency`, `lightHighContrast`, `darkHighContrast`, with the 20 colour roles and the radii and border in dp; and `LilyTheme(tokens) { … }`, which draws the components through `LocalLilyDecoration`. | Light and dark pairs tested at 4.5:1; semantics unchanged in every theme; 100% of lines. |
 | `lily-compose-examples` | A worked example of every `lily-compose` component (real words, its code beside it) and `ExampleCatalog`, a searchable list with a detail view: the mobile form of the web apps' `/components` routes. | Every example composes and is tested with Robolectric. |
 
-Planned: the optional `lily-compose-material3` adapter. Requirements: Kotlin 2.4, `minSdk` 24 and compileSdk 37.2 (Compose 1.13 requires both), JVM bytecode 17.
+Planned: the optional `lily-compose-material3` adapter. Requirements: Kotlin 2.5, `minSdk` 24 and compileSdk 37.2 (Compose 1.13 requires both), JVM bytecode 17.
 
 ## Use
 
