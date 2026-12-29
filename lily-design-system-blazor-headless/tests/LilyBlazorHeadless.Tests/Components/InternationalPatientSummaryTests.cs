@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class InternationalPatientSummaryTests : TestContext
+public class InternationalPatientSummaryTests : BunitContext
 {
     private static readonly Dictionary<string, string> Headings = new()
     {
@@ -14,7 +14,7 @@ public class InternationalPatientSummaryTests : TestContext
     };
 
     private IRenderedComponent<InternationalPatientSummary> Render(IReadOnlyList<IpsSectionEntry> sections, string? contents = null) =>
-        RenderComponent<InternationalPatientSummary>(p => p
+        Render<InternationalPatientSummary>(p => p
             .Add(x => x.Label, "Patient summary")
             .Add(x => x.Sections, sections)
             .Add(x => x.RequiredHeadings, Headings)
@@ -38,7 +38,7 @@ public class InternationalPatientSummaryTests : TestContext
     public void Contents_and_heading_targets_follow_a_changed_prefix()
     {
         var cut = Render([], "Contents");
-        cut.SetParametersAndRender(p => p.Add(x => x.IdPrefix, "new"));
+        cut.Render(p => p.Add(x => x.IdPrefix, "new"));
         var links = cut.FindAll("nav a");
         Assert.Equal(3, links.Count);
         foreach (var link in links)
@@ -130,7 +130,7 @@ public class InternationalPatientSummaryTests : TestContext
     [Fact]
     public void IdPrefix_gives_the_added_sections_and_the_contents_links_their_own_ids()
     {
-        var cut = RenderComponent<InternationalPatientSummary>(p => p
+        var cut = Render<InternationalPatientSummary>(p => p
             .Add(x => x.Label, "Second").Add(x => x.IdPrefix, "second")
             .Add(x => x.RequiredHeadings, Headings).Add(x => x.OmittedLabel, "Missing")
             .Add(x => x.ContentsLabel, "Contents"));

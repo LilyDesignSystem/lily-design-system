@@ -6081,7 +6081,8 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       the .NET test SDK, coverage collector, xUnit runner, ASP.NET Core and MAUI in `8c327645ad`. Verify with
       `bin/check-lockfiles` (213 passed), frozen installs, the Vue type check, the Nunjucks Field test and
       Svelte and Web Components builds. GitHub reported no open Dependabot alerts, issues or pull requests.
-- [ ] **P102-T2 Migrate the test projects to bUnit 2.** bUnit 1.40 brings in AngleSharp 1.2.0
+- [x] **P102-T2 Migrate the test projects to bUnit 2.** _(Done 2026-12-29: bUnit 2.16.3 in all 25 test projects, 7,677 tests
+      passing, and `dotnet list package --vulnerable --include-transitive` clean for the headless tests.)_ bUnit 1.40 brings in AngleSharp 1.2.0
       ([AngleSharp advisory](https://github.com/advisories/GHSA-pgww-w46g-26qg)). Overriding it to 1.5.0 breaks
       collection indexing and 1.11.4 breaks element wrappers. Update the context and rendering API together.
       Verify all Blazor tests and run `dotnet list package --vulnerable --include-transitive` for each test project.

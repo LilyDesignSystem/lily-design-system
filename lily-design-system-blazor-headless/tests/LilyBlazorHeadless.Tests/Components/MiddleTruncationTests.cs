@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MiddleTruncationTests : TestContext
+public class MiddleTruncationTests : BunitContext
 {
     private const string Text = "abcdefghijklmnopqrstuvwxyz";
 
     private IRenderedComponent<MiddleTruncation> Render(Action<Bunit.ComponentParameterCollectionBuilder<MiddleTruncation>>? extra = null) =>
-        RenderComponent<MiddleTruncation>(p => { p.Add(x => x.Text, Text).Add(x => x.Ellipsis, "…"); extra?.Invoke(p); });
+        Render<MiddleTruncation>(p => { p.Add(x => x.Text, Text).Add(x => x.Ellipsis, "…"); extra?.Invoke(p); });
 
     [Fact]
     public void Renders_span_with_base_class_first_then_consumer_class() =>
@@ -46,7 +46,7 @@ public class MiddleTruncationTests : TestContext
 
     [Fact]
     public void Uses_the_consumers_ellipsis() =>
-        Assert.Equal("a[...]yz", RenderComponent<MiddleTruncation>(p => p.Add(x => x.Text, Text).Add(x => x.Ellipsis, "[...]").Add(x => x.MaxCharacters, 8)).Find(".middle-truncation-visual").TextContent);
+        Assert.Equal("a[...]yz", Render<MiddleTruncation>(p => p.Add(x => x.Text, Text).Add(x => x.Ellipsis, "[...]").Add(x => x.MaxCharacters, 8)).Find(".middle-truncation-visual").TextContent);
 
     [Fact]
     public void Fixed_end_keeps_exactly_End_characters()

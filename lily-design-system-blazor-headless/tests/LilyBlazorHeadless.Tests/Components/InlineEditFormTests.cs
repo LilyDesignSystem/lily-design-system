@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class InlineEditFormTests : TestContext
+public class InlineEditFormTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .AddChildContent("body"));
         var root = cut.Find(".inline-edit-form");
@@ -20,7 +20,7 @@ public class InlineEditFormTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
@@ -31,7 +31,7 @@ public class InlineEditFormTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
@@ -42,14 +42,14 @@ public class InlineEditFormTests : TestContext
     [Fact]
     public void Renders_nothing_while_not_editing()
     {
-        var cut = RenderComponent<InlineEditForm>(p => p.Add(x => x.Label, "Address").AddChildContent("body"));
+        var cut = Render<InlineEditForm>(p => p.Add(x => x.Label, "Address").AddChildContent("body"));
         Assert.Empty(cut.FindAll("form"));
     }
 
     [Fact]
     public void Is_a_labelled_focusable_form()
     {
-        var cut = RenderComponent<InlineEditForm>(p => p.Add(x => x.Editing, true).Add(x => x.Label, "Address").AddChildContent("body"));
+        var cut = Render<InlineEditForm>(p => p.Add(x => x.Editing, true).Add(x => x.Label, "Address").AddChildContent("body"));
         var form = cut.Find("form.inline-edit-form");
         Assert.Equal("Address", form.GetAttribute("aria-label"));
         Assert.Equal("-1", form.GetAttribute("tabindex"));
@@ -61,7 +61,7 @@ public class InlineEditFormTests : TestContext
         bool? editing = null;
         var submitted = 0;
         var cancelled = 0;
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .Add(x => x.Label, "Address")
             .Add(x => x.EditingChanged, (bool v) => editing = v)
@@ -80,7 +80,7 @@ public class InlineEditFormTests : TestContext
         bool? editing = null;
         var submitted = 0;
         var cancelled = 0;
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .Add(x => x.Label, "Address")
             .Add(x => x.EditingChanged, (bool v) => editing = v)
@@ -102,7 +102,7 @@ public class InlineEditFormTests : TestContext
     {
         bool? editing = null;
         var submitted = 0;
-        var cut = RenderComponent<InlineEditForm>(p => p
+        var cut = Render<InlineEditForm>(p => p
             .Add(x => x.Editing, true)
             .Add(x => x.Label, "Add")
             .Add(x => x.CloseOnSubmit, false)

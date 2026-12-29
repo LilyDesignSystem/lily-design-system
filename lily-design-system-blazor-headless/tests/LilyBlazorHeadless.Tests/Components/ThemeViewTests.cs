@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ThemeViewTests : TestContext
+public class ThemeViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ThemeView>(p => p
+        var cut = Render<ThemeView>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".theme-view");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ThemeViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ThemeView>(p => p
+        var cut = Render<ThemeView>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".theme-view");
@@ -28,7 +28,7 @@ public class ThemeViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ThemeView>(p => p
+        var cut = Render<ThemeView>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".theme-view");
@@ -39,8 +39,8 @@ public class ThemeViewTests : TestContext
     [Fact]
     public void Value_is_the_text_and_children_win()
     {
-        var cut = RenderComponent<ThemeView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
+        var cut = Render<ThemeView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
         Assert.Equal("Score\u00a042", cut.Find(".theme-view").TextContent);
-        Assert.Equal("Mine", RenderComponent<ThemeView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".theme-view").TextContent);
+        Assert.Equal("Mine", Render<ThemeView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".theme-view").TextContent);
     }
 }

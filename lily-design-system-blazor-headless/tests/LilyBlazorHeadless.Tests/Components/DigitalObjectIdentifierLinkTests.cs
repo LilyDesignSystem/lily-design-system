@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DigitalObjectIdentifierLinkTests : TestContext
+public class DigitalObjectIdentifierLinkTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<DigitalObjectIdentifierLink>(p => p
+        var cut = Render<DigitalObjectIdentifierLink>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".digital-object-identifier-link");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class DigitalObjectIdentifierLinkTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<DigitalObjectIdentifierLink>(p => p
+        var cut = Render<DigitalObjectIdentifierLink>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".digital-object-identifier-link");
@@ -28,7 +28,7 @@ public class DigitalObjectIdentifierLinkTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<DigitalObjectIdentifierLink>(p => p
+        var cut = Render<DigitalObjectIdentifierLink>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".digital-object-identifier-link");
@@ -39,7 +39,7 @@ public class DigitalObjectIdentifierLinkTests : TestContext
     [Fact]
     public void Doi_makes_the_resolver_link_and_its_text()
     {
-        var cut = RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1000/xyz123"));
+        var cut = Render<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1000/xyz123"));
         var a = cut.Find(".digital-object-identifier-link");
         Assert.Equal("https://doi.org/10.1000/xyz123", a.GetAttribute("href"));
         Assert.Equal("noopener noreferrer", a.GetAttribute("rel"));
@@ -50,7 +50,7 @@ public class DigitalObjectIdentifierLinkTests : TestContext
     [Fact]
     public void Label_is_written_only_when_given()
     {
-        Assert.False(RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x")).Find(".digital-object-identifier-link").HasAttribute("aria-label"));
-        Assert.Equal("Name", RenderComponent<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x").Add(x => x.Label, "Name")).Find(".digital-object-identifier-link").GetAttribute("aria-label"));
+        Assert.False(Render<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x")).Find(".digital-object-identifier-link").HasAttribute("aria-label"));
+        Assert.Equal("Name", Render<DigitalObjectIdentifierLink>(p => p.Add(x => x.Doi, "10.1/x").Add(x => x.Label, "Name")).Find(".digital-object-identifier-link").GetAttribute("aria-label"));
     }
 }

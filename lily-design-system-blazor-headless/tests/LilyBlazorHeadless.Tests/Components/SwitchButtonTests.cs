@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SwitchButtonTests : TestContext
+public class SwitchButtonTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".switch-button");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class SwitchButtonTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".switch-button");
@@ -28,7 +28,7 @@ public class SwitchButtonTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".switch-button");
@@ -39,7 +39,7 @@ public class SwitchButtonTests : TestContext
     public void Clicking_toggles_Checked_and_invokes_CheckedChanged()
     {
         bool? changed = null;
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .Add(x => x.Checked, false)
             .Add(x => x.CheckedChanged, v => changed = v));
         var root = cut.Find(".switch-button");
@@ -57,7 +57,7 @@ public class SwitchButtonTests : TestContext
     public void With_a_Name_a_hidden_input_sends_Value_only_while_on_and_enabled()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .Add(x => x.Label, "Reminders")
             .Add(x => x.Name, "reminders")
             .Add(x => x.Value, "yes")
@@ -71,7 +71,7 @@ public class SwitchButtonTests : TestContext
         cut.Find(".switch-button").Click();
         Assert.False(cut.Find("input[type=hidden]").HasAttribute("disabled"));
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         Assert.True(cut.Find("input[type=hidden]").HasAttribute("disabled"));
         Assert.True(cut.Find(".switch-button").HasAttribute("disabled"));
     }
@@ -80,10 +80,10 @@ public class SwitchButtonTests : TestContext
     public void The_Value_defaults_to_on_and_no_Name_renders_no_input()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var named = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "R").Add(x => x.Name, "r").Add(x => x.Checked, true));
+        var named = Render<SwitchButton>(p => p.Add(x => x.Label, "R").Add(x => x.Name, "r").Add(x => x.Checked, true));
         Assert.Equal("on", named.Find("input[type=hidden]").GetAttribute("value"));
         Assert.False(named.Find("input[type=hidden]").HasAttribute("disabled"));
-        var plain = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "R"));
+        var plain = Render<SwitchButton>(p => p.Add(x => x.Label, "R"));
         Assert.Empty(plain.FindAll("input"));
     }
 
@@ -93,7 +93,7 @@ public class SwitchButtonTests : TestContext
         var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
         module.SetupModule("attachFormReset", _ => true);
         bool? changed = null;
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .Add(x => x.Label, "Reminders")
             .Add(x => x.Name, "reminders")
             .Add(x => x.CheckedChanged, v => changed = v));
@@ -111,7 +111,7 @@ public class SwitchButtonTests : TestContext
     public void A_disabled_switch_does_not_toggle()
     {
         bool? changed = null;
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .Add(x => x.Label, "Reminders")
             .Add(x => x.Disabled, true)
             .Add(x => x.CheckedChanged, v => changed = v));
@@ -125,7 +125,7 @@ public class SwitchButtonTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         bool? changed = null;
-        var cut = RenderComponent<SwitchButton>(p => p
+        var cut = Render<SwitchButton>(p => p
             .Add(x => x.Label, "Reminders")
             .Add(x => x.Name, "reminders")
             .Add(x => x.Checked, true)
@@ -141,7 +141,7 @@ public class SwitchButtonTests : TestContext
         var module = JSInterop.SetupModule(SwitchButton.FormResetModulePath);
         var handle = module.SetupModule("attachFormReset", _ => true);
         handle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
-        var cut = RenderComponent<SwitchButton>(p => p.Add(x => x.Label, "Reminders").Add(x => x.Name, "reminders"));
+        var cut = Render<SwitchButton>(p => p.Add(x => x.Label, "Reminders").Add(x => x.Name, "reminders"));
         await cut.Instance.DisposeAsync();
         Assert.Single(handle.Invocations, i => i.Identifier == "dispose");
     }

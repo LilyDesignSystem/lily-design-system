@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DecisionSupportCardTests : TestContext
+public class DecisionSupportCardTests : BunitContext
 {
     private IRenderedComponent<DecisionSupportCard> Render(Action<ComponentParameterCollectionBuilder<DecisionSupportCard>>? more = null)
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        return RenderComponent<DecisionSupportCard>(p =>
+        return Render<DecisionSupportCard>(p =>
         {
             p.Add(x => x.Summary, "Penicillin allergy recorded").Add(x => x.Indicator, "critical")
              .Add(x => x.IndicatorLabel, "Critical").Add(x => x.SourceLabel, "Local formulary");
@@ -35,12 +35,12 @@ public class DecisionSupportCardTests : TestContext
     public void BlankIdsAndReopeningTheFormDoNotRestoreAChoice()
     {
         var (cut, sent) = Chosen("　");
-        cut.SetParametersAndRender(p => p.Add(x => x.Summary, "New card"));
+        cut.Render(p => p.Add(x => x.Summary, "New card"));
         cut.Find("form").Submit();
         Assert.Empty(sent);
         cut.Find("select").Change("error");
-        cut.SetParametersAndRender(p => p.Add(x => x.DismissLabel, ""));
-        cut.SetParametersAndRender(p => p.Add(x => x.DismissLabel, "Dismiss"));
+        cut.Render(p => p.Add(x => x.DismissLabel, ""));
+        cut.Render(p => p.Add(x => x.DismissLabel, "Dismiss"));
         cut.Find("form").Submit();
         Assert.Empty(sent);
     }
@@ -159,13 +159,13 @@ public class DecisionSupportCardTests : TestContext
         foreach (var reasons in new[] { ReasonsA, ReasonsB })
         {
             var (cut, dismissed) = Chosen(null);
-            cut.SetParametersAndRender(p => p.Add(x => x.Summary, "Reduce the dose").Add(x => x.OverrideReasons, reasons));
+            cut.Render(p => p.Add(x => x.Summary, "Reduce the dose").Add(x => x.OverrideReasons, reasons));
             Assert.Equal("", cut.Find("select").GetAttribute("value") ?? "");
             cut.Find("form").Submit();
             Assert.Empty(dismissed);
         }
         var (same, none) = Chosen("patient-1/card-9");
-        same.SetParametersAndRender(p => p.Add(x => x.CardId, "patient-2/card-9"));
+        same.Render(p => p.Add(x => x.CardId, "patient-2/card-9"));
         same.Find("form").Submit();
         Assert.Empty(none);
     }
@@ -175,11 +175,11 @@ public class DecisionSupportCardTests : TestContext
     public void A_reason_no_longer_offered_is_not_submitted_and_the_same_card_keeps_its_choice()
     {
         var (cut, dismissed) = Chosen("patient-1/card-9");
-        cut.SetParametersAndRender(p => p.Add(x => x.OverrideReasons, ReasonsB));
+        cut.Render(p => p.Add(x => x.OverrideReasons, ReasonsB));
         cut.Find("form").Submit();
         Assert.Empty(dismissed);
         var (kept, sent) = Chosen("patient-1/card-9");
-        kept.SetParametersAndRender(p => p.Add(x => x.OverrideReasons, ReasonsA.ToArray()).Add(x => x.Summary, "Penicillin allergy recorded today"));
+        kept.Render(p => p.Add(x => x.OverrideReasons, ReasonsA.ToArray()).Add(x => x.Summary, "Penicillin allergy recorded today"));
         kept.Find("form").Submit();
         Assert.Equal(new string?[] { "error" }, sent);
     }

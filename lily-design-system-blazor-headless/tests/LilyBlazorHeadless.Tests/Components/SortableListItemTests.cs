@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SortableListItemTests : TestContext
+public class SortableListItemTests : BunitContext
 {
     private readonly List<string> _log = new();
 
@@ -19,7 +19,7 @@ public class SortableListItemTests : TestContext
     }
 
     private IRenderedComponent<SortableListItem> Item(bool first = false, bool last = false, bool toEnds = false) =>
-        RenderComponent<SortableListItem>(p => p
+        Render<SortableListItem>(p => p
             .Add(x => x.MoveFirstLabel, toEnds ? "Move Milk to the top" : null)
             .Add(x => x.MoveLastLabel, toEnds ? "Move Milk to the bottom" : null)
             .Add(x => x.OnMoveFirst, EventCallback.Factory.Create(this, () => _log.Add("first")))

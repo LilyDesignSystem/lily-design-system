@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class IbanViewTests : TestContext
+public class IbanViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<IbanView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<IbanView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".iban-view");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class IbanViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<IbanView>(p => p
+        var cut = Render<IbanView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".iban-view");
@@ -27,7 +27,7 @@ public class IbanViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<IbanView>(p => p
+        var cut = Render<IbanView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".iban-view");
@@ -38,8 +38,8 @@ public class IbanViewTests : TestContext
     [Fact]
     public void Value_is_the_text_and_children_win()
     {
-        var cut = RenderComponent<IbanView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
+        var cut = Render<IbanView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
         Assert.Equal("Score\u00a042", cut.Find(".iban-view").TextContent);
-        Assert.Equal("Mine", RenderComponent<IbanView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".iban-view").TextContent);
+        Assert.Equal("Mine", Render<IbanView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".iban-view").TextContent);
     }
 }

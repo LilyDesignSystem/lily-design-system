@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class OrgEditorTests : TestContext
+public class OrgEditorTests : BunitContext
 {
     private static readonly Dictionary<string, string> AllLabels = new()
     {
@@ -48,7 +48,7 @@ public class OrgEditorTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
         var sel = selection ?? new[] { 0, 5 };
         JSInterop.Setup<int[]?>("eval", s => s.Arguments.Count > 0 && ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(sel);
-        return RenderComponent<OrgEditor>(p =>
+        return Render<OrgEditor>(p =>
         {
             p.Add(c => c.Label, "Notes")
              .Add(c => c.ToolbarLabel, "Formatting")
@@ -71,7 +71,7 @@ public class OrgEditorTests : TestContext
     {
         JSInterop.Setup<int[]?>("eval", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
         var changed = 0;
-        var cut = RenderComponent<OrgEditor>(p => p
+        var cut = Render<OrgEditor>(p => p
             .Add(c => c.Label, "Notes").Add(c => c.ToolbarLabel, "Formatting").Add(c => c.Labels, AllLabels)
             .Add(c => c.Value, "hello").Add(c => c.ValueChanged, (string _) => changed++));
         cut.Find("button[aria-label=Bold]").Click();
@@ -434,7 +434,7 @@ public class OrgEditorTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         JSInterop.Setup<int[]?>("eval", s => ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(new[] { 0, 0 });
-        var cut = RenderComponent<OrgEditor>(p => p.Add(c => c.Label, "N").Add(c => c.ToolbarLabel, "F").Add(c => c.Labels, AllLabels).Add(c => c.Value, "x"));
+        var cut = Render<OrgEditor>(p => p.Add(c => c.Label, "N").Add(c => c.ToolbarLabel, "F").Add(c => c.Labels, AllLabels).Add(c => c.Value, "x"));
         await cut.Find("button[data-tool=timestamp]").ClickAsync(new MouseEventArgs());
         Assert.Matches(@"<\d{4}-\d{2}-\d{2} (Sun|Mon|Tue|Wed|Thu|Fri|Sat)>x", LastApplied()!.Replace("\\u003C", "<").Replace("\\u003E", ">"));
     }

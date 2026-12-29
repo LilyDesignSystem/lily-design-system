@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SignaturePadTests : TestContext
+public class SignaturePadTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SignaturePad>(p => p
+        var cut = Render<SignaturePad>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".signature-pad");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class SignaturePadTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SignaturePad>(p => p
+        var cut = Render<SignaturePad>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".signature-pad");
@@ -28,7 +28,7 @@ public class SignaturePadTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SignaturePad>(p => p
+        var cut = Render<SignaturePad>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".signature-pad");
@@ -39,7 +39,7 @@ public class SignaturePadTests : TestContext
     public void A_named_group_with_the_attestation_a_typed_name_field_and_an_outcome_notice()
     {
         var typed = "";
-        var cut = RenderComponent<SignaturePad>(p => p
+        var cut = Render<SignaturePad>(p => p
             .Add(x => x.Label, "Consent signature")
             .Add(x => x.Attestation, "I confirm.")
             .Add(x => x.TypedNameLabel, "Type your full name")

@@ -6,12 +6,12 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 // bUnit runs no JavaScript: shared/tooltip-trigger.test.ts checks what the script does.
-public class RailNavTests : TestContext
+public class RailNavTests : BunitContext
 {
     public RailNavTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<RailNav> Rail(Action<ComponentParameterCollectionBuilder<RailNav>>? more = null) =>
-        RenderComponent<RailNav>(p =>
+        Render<RailNav>(p =>
         {
             p.Add(x => x.Label, "Main").Add(x => x.ExpandLabel, "Expand navigation").Add(x => x.CollapseLabel, "Collapse navigation");
             more?.Invoke(p);
@@ -41,7 +41,7 @@ public class RailNavTests : TestContext
         Assert.Equal("Expand navigation", cut.Find(".rail-nav-toggle-label").TextContent);
         Assert.Equal("Expand navigation", cut.Find(".rail-nav-tooltip").TextContent);
         // A re-render with the same parameter does not undo the press.
-        cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
+        cut.Render(p => p.Add(x => x.Expanded, true));
         Assert.Equal("compact", cut.Find("nav").GetAttribute("data-state"));
         cut.Find("button").Click();
         Assert.Equal(new[] { false, true }, changes);
@@ -52,7 +52,7 @@ public class RailNavTests : TestContext
     {
         var cut = Rail(p => p.Add(x => x.Expanded, false));
         Assert.Equal("compact", cut.Find("nav").GetAttribute("data-state"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
+        cut.Render(p => p.Add(x => x.Expanded, true));
         Assert.Equal("expanded", cut.Find("nav").GetAttribute("data-state"));
     }
 

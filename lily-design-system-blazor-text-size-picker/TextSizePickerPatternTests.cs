@@ -5,13 +5,13 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class TextSizePickerPatternTests : TestContext
+public class TextSizePickerPatternTests : BunitContext
 {
     [Fact]
     public void Meets_the_picker_listbox_contract()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Picker")
             .Add(x => x.Sizes, new[] { "large", "normal", "small" })
             .Add(x => x.Value, "large"));

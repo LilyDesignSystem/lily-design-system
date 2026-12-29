@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NestListItemTests : TestContext
+public class NestListItemTests : BunitContext
 {
     [Fact]
     public void Renders_the_element_with_base_class_class_hook_and_attributes()
     {
-        var cut = RenderComponent<NestListItem>(p => p
+        var cut = Render<NestListItem>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value"));
@@ -22,7 +22,7 @@ public class NestListItemTests : TestContext
     [Fact]
     public void Value_becomes_data_value()
     {
-        var cut = RenderComponent<NestListItem>(p => p.Add(x => x.Value, "two"));
+        var cut = Render<NestListItem>(p => p.Add(x => x.Value, "two"));
         Assert.Equal("two", cut.Find("li").GetAttribute("data-value"));
     }
 }

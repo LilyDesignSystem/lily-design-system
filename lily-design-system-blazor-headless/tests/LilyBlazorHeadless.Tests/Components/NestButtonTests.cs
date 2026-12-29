@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NestButtonTests : TestContext
+public class NestButtonTests : BunitContext
 {
     [Fact]
     public void Renders_the_element_with_base_class_class_hook_and_attributes()
     {
-        var cut = RenderComponent<NestButton>(p => p
+        var cut = Render<NestButton>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value"));

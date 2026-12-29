@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class MarkdownEditorTests : TestContext
+public class MarkdownEditorTests : BunitContext
 {
     private static readonly Dictionary<string, string> AllLabels = new()
     {
@@ -33,7 +33,7 @@ public class MarkdownEditorTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
         var sel = selection ?? new[] { 0, 5 };
         JSInterop.Setup<int[]?>("eval", s => s.Arguments.Count > 0 && ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(sel);
-        return RenderComponent<MarkdownEditor>(p =>
+        return Render<MarkdownEditor>(p =>
         {
             p.Add(c => c.Label, "Message")
              .Add(c => c.ToolbarLabel, "Formatting")
@@ -53,7 +53,7 @@ public class MarkdownEditorTests : TestContext
     {
         JSInterop.Setup<int[]?>("eval", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
         var changed = 0;
-        var cut = RenderComponent<MarkdownEditor>(p => p
+        var cut = Render<MarkdownEditor>(p => p
             .Add(c => c.Label, "Message").Add(c => c.ToolbarLabel, "Formatting").Add(c => c.Labels, AllLabels)
             .Add(c => c.Value, "hello").Add(c => c.ValueChanged, (string _) => changed++));
         cut.Find("button[aria-label=Bold]").Click();

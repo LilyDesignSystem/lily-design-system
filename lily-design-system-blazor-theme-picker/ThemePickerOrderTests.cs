@@ -10,7 +10,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerOrderTests : TestContext
+public class ThemePickerOrderTests : BunitContext
 {
     private static readonly string[] Given =
     {
@@ -31,7 +31,7 @@ public class ThemePickerOrderTests : TestContext
     }
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? more = null)
-        => RenderComponent<ThemePicker>(p =>
+        => Render<ThemePicker>(p =>
         {
             p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/t/").Add(x => x.Themes, Given)
              .Add(x => x.ThemeLabels, Labels);
@@ -75,7 +75,7 @@ public class ThemePickerOrderTests : TestContext
     [Fact]
     public void A_slug_with_no_label_is_sorted_by_its_title_cased_name()
     {
-        var cut = RenderComponent<ThemePicker>(p => p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/t/")
+        var cut = Render<ThemePicker>(p => p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/t/")
             .Add(x => x.Themes, new[] { "zeta-one", "alpha-two" }));
         Assert.Equal(new[] { "Alpha Two", "Zeta One" }, Names(cut));
     }
@@ -150,7 +150,7 @@ public class ThemePickerOrderTests : TestContext
     public void A_changed_Themes_list_is_sorted_again()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Themes, new[] { "zz", "dark", "aa" }));
+        cut.Render(p => p.Add(x => x.Themes, new[] { "zz", "dark", "aa" }));
         Assert.Equal(new[] { "Aa", "Dark", "Zz" }, Names(cut));
     }
 
@@ -158,19 +158,19 @@ public class ThemePickerOrderTests : TestContext
     public void Changed_labels_are_sorted_again()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.ThemeLabels, new Dictionary<string, string> { ["dark"] = "Zzz" }));
+        cut.Render(p => p.Add(x => x.ThemeLabels, new Dictionary<string, string> { ["dark"] = "Zzz" }));
         Assert.Equal("Zzz", Names(cut).Last());
     }
 
     [Fact]
     public void A_changed_Language_sorts_again()
     {
-        var cut = RenderComponent<ThemePicker>(p => p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/t/")
+        var cut = Render<ThemePicker>(p => p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/t/")
             .Add(x => x.Themes, new[] { "z", "a" })
             .Add(x => x.ThemeLabels, new Dictionary<string, string> { ["a"] = "Äpple", ["z"] = "Zebra" })
             .Add(x => x.Language, "en"));
         Assert.Equal(new[] { "Äpple", "Zebra" }, Names(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.SortThemes, false));
+        cut.Render(p => p.Add(x => x.SortThemes, false));
         Assert.Equal(new[] { "Zebra", "Äpple" }, Names(cut));
     }
 }

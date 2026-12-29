@@ -8,7 +8,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // tasks.md P14-T4: the dialog is opened with showModal() through Drawer.razor.js (ModalDialogBase). bUnit mocks the
 // JS, so these tests assert the markup, the open/close state and the module call; the Tab trap and inert page are the
 // browser's part.
-public class FileDialogTests : TestContext
+public class FileDialogTests : BunitContext
 {
     public FileDialogTests()
     {
@@ -16,7 +16,7 @@ public class FileDialogTests : TestContext
     }
 
     private IRenderedComponent<FileDialog> Render(Action<ComponentParameterCollectionBuilder<FileDialog>>? more = null, bool open = true) =>
-        RenderComponent<FileDialog>(p =>
+        Render<FileDialog>(p =>
         {
             p.Add(x => x.Label, "Choose a file").Add(x => x.Open, open).AddChildContent("<button>Inside</button>");
             more?.Invoke(p);

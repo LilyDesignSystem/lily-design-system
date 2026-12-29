@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ThemeSelectTests : TestContext
+public class ThemeSelectTests : BunitContext
 {
     private IRenderedComponent<ThemeSelect> Make(Action<ComponentParameterCollectionBuilder<ThemeSelect>>? more = null) =>
-        RenderComponent<ThemeSelect>(p =>
+        Render<ThemeSelect>(p =>
         {
             p
             .Add(x => x.Label, "Pick");

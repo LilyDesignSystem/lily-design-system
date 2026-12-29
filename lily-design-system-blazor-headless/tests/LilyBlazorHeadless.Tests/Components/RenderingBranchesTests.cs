@@ -5,7 +5,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 // Rendering branches no other test reached: a clear button, a card's links, each heading level, each corner.
-public class RenderingBranchesTests : TestContext
+public class RenderingBranchesTests : BunitContext
 {
     public RenderingBranchesTests()
     {
@@ -16,9 +16,9 @@ public class RenderingBranchesTests : TestContext
     public void ActionBar_shows_its_clear_button_only_with_a_label_and_it_clears()
     {
         var cleared = 0;
-        var without = RenderComponent<ActionBar>(p => p.Add(x => x.Label, "Actions"));
+        var without = Render<ActionBar>(p => p.Add(x => x.Label, "Actions"));
         Assert.Empty(without.FindAll(".action-bar-clear"));
-        var cut = RenderComponent<ActionBar>(p => p
+        var cut = Render<ActionBar>(p => p
             .Add(x => x.Label, "Actions")
             .Add(x => x.ClearSelectionLabel, "Clear selection")
             .Add(x => x.OnClearSelection, () => cleared++));
@@ -31,7 +31,7 @@ public class RenderingBranchesTests : TestContext
     [Fact]
     public void DecisionSupportCard_lists_its_links_and_none_when_there_are_none()
     {
-        var cut = RenderComponent<DecisionSupportCard>(p => p
+        var cut = Render<DecisionSupportCard>(p => p
             .Add(x => x.Summary, "Check renal dose")
             .Add(x => x.IndicatorLabel, "Warning")
             .Add(x => x.SourceLabel, "Service")
@@ -39,7 +39,7 @@ public class RenderingBranchesTests : TestContext
         var links = cut.FindAll(".decision-support-card-links a");
         Assert.Equal(["Guideline", "Calculator"], links.Select(a => a.TextContent));
         Assert.Equal("/c", links[1].GetAttribute("href"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Links, Array.Empty<DecisionSupportLink>()));
+        cut.Render(p => p.Add(x => x.Links, Array.Empty<DecisionSupportLink>()));
         Assert.Empty(cut.FindAll(".decision-support-card-links"));
     }
 
@@ -52,7 +52,7 @@ public class RenderingBranchesTests : TestContext
     [InlineData(9, "H2")]
     public void InternationalPatientSummarySection_renders_its_heading_level(int level, string tag)
     {
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "allergies")
             .Add(x => x.Heading, "Allergies")
             .Add(x => x.HeadingLevel, level));
@@ -69,7 +69,7 @@ public class RenderingBranchesTests : TestContext
     [InlineData("nowhere", "bottom: 1rem; right: 1rem;")]
     public void FloatButton_puts_itself_in_its_corner(string position, string offsets)
     {
-        var cut = RenderComponent<FloatButton>(p => p.Add(x => x.Label, "Help").Add(x => x.Position, position));
+        var cut = Render<FloatButton>(p => p.Add(x => x.Label, "Help").Add(x => x.Position, position));
         var button = cut.Find(".float-button");
         Assert.Equal(position, button.GetAttribute("data-position"));
         Assert.Equal($"position: fixed; {offsets}", button.GetAttribute("style"));

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class GoToTopTests : TestContext
+public class GoToTopTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<GoToTop>(p => p
+        var cut = Render<GoToTop>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".go-to-top");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class GoToTopTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<GoToTop>(p => p
+        var cut = Render<GoToTop>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".go-to-top");
@@ -28,7 +28,7 @@ public class GoToTopTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<GoToTop>(p => p
+        var cut = Render<GoToTop>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".go-to-top");
@@ -38,10 +38,10 @@ public class GoToTopTests : TestContext
     [Fact]
     public void Links_to_top_by_default_or_to_Href()
     {
-        var cut = RenderComponent<GoToTop>(p => p
+        var cut = Render<GoToTop>(p => p
             .AddChildContent("body"));
         Assert.Equal("#top", cut.Find(".go-to-top").GetAttribute("href"));
-        cut = RenderComponent<GoToTop>(p => p
+        cut = Render<GoToTop>(p => p
             .AddChildContent("body")
             .Add(x => x.Href, "#start"));
         Assert.Equal("#start", cut.Find(".go-to-top").GetAttribute("href"));

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TourListItemTests : TestContext
+public class TourListItemTests : BunitContext
 {
     public TourListItemTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<TourListItem> Make(Action<ComponentParameterCollectionBuilder<TourListItem>>? more = null) =>
-        RenderComponent<TourListItem>(p =>
+        Render<TourListItem>(p =>
         {
             p.Add(x => x.Label, "Welcome");
             more?.Invoke(p);

@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class MotionPickerTests : TestContext
+public class MotionPickerTests : BunitContext
 {
     private static readonly string[] Motions = { "no-preference", "reduce" };
 
@@ -31,7 +31,7 @@ public class MotionPickerTests : TestContext
     }
 
     private IRenderedComponent<MotionPicker> RenderDefault()
-        => RenderComponent<MotionPicker>(p => p
+        => Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions));
 
@@ -93,7 +93,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public void Section_7_3_AriaLabel_Names_Button_And_Listbox()
     {
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Choose motion")
             .Add(x => x.Motions, Motions));
 
@@ -108,7 +108,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public async Task Section_7_4_One_Option_Per_Motion_Hidden_Input_Carries_Name_And_Value()
     {
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.Name, "reduced-motion"));
@@ -200,7 +200,7 @@ public class MotionPickerTests : TestContext
             .Select(li => li.TextContent.Trim()).ToList();
         Assert.Equal(new[] { "No Preference", "Reduce" }, labels);
 
-        var cut2 = RenderComponent<MotionPicker>(p => p
+        var cut2 = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, new[] { "no-preference", "reduce" })
             .Add(x => x.MotionLabels,
@@ -342,7 +342,7 @@ public class MotionPickerTests : TestContext
     public async Task Section_7_13_Enter_Selects_The_Active_Option_Applies_And_Closes()
     {
         var changed = "";
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v)));
@@ -383,7 +383,7 @@ public class MotionPickerTests : TestContext
     public async Task Section_7_14_Escape_Closes_Without_Changing_The_Value()
     {
         var changed = "";
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v)));
@@ -422,7 +422,7 @@ public class MotionPickerTests : TestContext
     public async Task Section_7_16_Clicking_An_Option_Selects_And_Closes()
     {
         var valueChanged = "";
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.ValueChanged,
@@ -481,7 +481,7 @@ public class MotionPickerTests : TestContext
     {
         MockReducedMotion(false);
         var observed = "";
-        RenderComponent<MotionPicker>(p => p
+        Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
@@ -490,7 +490,7 @@ public class MotionPickerTests : TestContext
 
         MockReducedMotion(true);
         var observed2 = "";
-        RenderComponent<MotionPicker>(p => p
+        Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed2 = v)));
@@ -499,7 +499,7 @@ public class MotionPickerTests : TestContext
 
         MockReducedMotion(true);
         var observed3 = "";
-        RenderComponent<MotionPicker>(p => p
+        Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, new[] { "standard", "minimal" })
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed3 = v)));
@@ -537,7 +537,7 @@ public class MotionPickerTests : TestContext
         var without = MotionPicker.BuildApplyScript("reduce", storageKey: null);
         Assert.DoesNotContain("localStorage.setItem", without);
 
-        RenderComponent<MotionPicker>(p => p
+        Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.StorageKey, "lily-motion"));
@@ -555,7 +555,7 @@ public class MotionPickerTests : TestContext
     public async Task Section_7_21_Explicit_Value_Wins()
     {
         MockReducedMotion(true);
-        RenderComponent<MotionPicker>(p => p
+        Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.Value, "no-preference")
@@ -582,7 +582,7 @@ public class MotionPickerTests : TestContext
 
         // The rendered option labels come from the very same function, so
         // consumers can reproduce them without duplicating the rule.
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, new[] { "reduce", "no-preference" }));
 
@@ -603,7 +603,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public void Section_7_23_AdditionalAttributes_Spread_Onto_The_Root()
     {
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .AddUnmatched("data-testid", "mp"));
@@ -628,7 +628,7 @@ public class MotionPickerTests : TestContext
             builder.CloseElement();
         };
 
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.ChildContent, custom));
@@ -696,7 +696,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public async Task Section_7_26_A_Repeated_Typeahead_Character_Cycles_Through_Its_Matches()
     {
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, new[] { "r1", "r2", "r3", "m" })
             .Add(x => x.MotionLabels,
@@ -722,7 +722,7 @@ public class MotionPickerTests : TestContext
 
         // And a buffer of DIFFERING characters refines from the active
         // option instead of cycling (canonical §7.15's second half).
-        var cut2 = RenderComponent<MotionPicker>(p => p
+        var cut2 = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, new[] { "r1", "r2", "r3", "m" })
             .Add(x => x.MotionLabels,
@@ -749,7 +749,7 @@ public class MotionPickerTests : TestContext
     public async Task Section_7_27_PageUp_And_PageDown_Move_The_Cursor_By_Ten_Clamped()
     {
         var many = Enumerable.Range(0, 25).Select(i => $"s{i:D2}").ToArray();
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, many));
         await Task.Yield();
@@ -774,7 +774,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public async Task Section_7_28_An_Empty_List_Opens_Without_AriaActivedescendant()
     {
-        var cut = RenderComponent<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, System.Array.Empty<string>()));
         await Task.Yield();
@@ -986,7 +986,7 @@ public class MotionPickerTests : TestContext
     [Fact]
     public async Task P48_T14b_Stores_Nothing_On_A_First_Visit_Until_A_Choice()
     {
-        var cut = RenderComponent<MotionPicker>(p => p.Add(x => x.Label, "Motion").Add(x => x.Motions, Motions).Add(x => x.StorageKey, "lily-motion"));
+        var cut = Render<MotionPicker>(p => p.Add(x => x.Label, "Motion").Add(x => x.Motions, Motions).Add(x => x.StorageKey, "lily-motion"));
         await Task.Yield();
         Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetMotionAsync("reduce"));
@@ -995,7 +995,7 @@ public class MotionPickerTests : TestContext
 
 }
 
-public class MotionPickerOpenStateTests : TestContext
+public class MotionPickerOpenStateTests : BunitContext
 {
     public MotionPickerOpenStateTests()
     {
@@ -1006,7 +1006,7 @@ public class MotionPickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<MotionPicker> Render(Action<ComponentParameterCollectionBuilder<MotionPicker>>? configure = null)
-        => RenderComponent<MotionPicker>(p =>
+        => Render<MotionPicker>(p =>
         {
             p.Add(x => x.Label, "Motion").Add(x => x.Motions, new[] { "no-preference", "reduce" });
             configure?.Invoke(p);
@@ -1042,9 +1042,9 @@ public class MotionPickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

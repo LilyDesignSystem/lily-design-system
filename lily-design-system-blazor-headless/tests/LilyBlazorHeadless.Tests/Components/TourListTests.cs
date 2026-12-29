@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TourListTests : TestContext
+public class TourListTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .AddChildContent("body"));
         var root = cut.Find(".tour-list");
@@ -19,7 +19,7 @@ public class TourListTests : TestContext
     [Fact]
     public void Is_a_focusable_labelled_list_not_a_dialog()
     {
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .Add(x => x.Label, "Getting started")
             .AddChildContent("body"));
@@ -33,7 +33,7 @@ public class TourListTests : TestContext
     [Fact]
     public void Renders_nothing_while_inactive()
     {
-        var cut = RenderComponent<TourList>(p => p.AddChildContent("body"));
+        var cut = Render<TourList>(p => p.AddChildContent("body"));
         Assert.Empty(cut.FindAll(".tour-list"));
     }
 
@@ -41,7 +41,7 @@ public class TourListTests : TestContext
     public void Escape_closes_the_tour_and_reports_it()
     {
         bool? reported = null;
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .Add(x => x.ActiveChanged, (bool v) => reported = v)
             .AddChildContent("body"));
@@ -54,7 +54,7 @@ public class TourListTests : TestContext
     public void Other_keys_leave_it_open()
     {
         bool? reported = null;
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .Add(x => x.ActiveChanged, (bool v) => reported = v)
             .AddChildContent("body"));
@@ -67,7 +67,7 @@ public class TourListTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
@@ -78,7 +78,7 @@ public class TourListTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<TourList>(p => p
+        var cut = Render<TourList>(p => p
             .Add(x => x.Active, true)
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));

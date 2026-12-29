@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TagTests : TestContext
+public class TagTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Tag>(p => p
+        var cut = Render<Tag>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".tag");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class TagTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Tag>(p => p
+        var cut = Render<Tag>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".tag");
@@ -28,7 +28,7 @@ public class TagTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Tag>(p => p
+        var cut = Render<Tag>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".tag");
@@ -38,7 +38,7 @@ public class TagTests : TestContext
     [Fact]
     public void Is_not_a_live_region_by_default_and_the_label_is_screen_reader_text()
     {
-        var cut = RenderComponent<Tag>(p => p
+        var cut = Render<Tag>(p => p
             .Add(x => x.Label, "Priority: High")
             .AddChildContent("High"));
         var root = cut.Find("span.tag");
@@ -52,7 +52,7 @@ public class TagTests : TestContext
     [Fact]
     public void Live_renders_a_status_region_named_by_aria_label()
     {
-        var cut = RenderComponent<Tag>(p => p
+        var cut = Render<Tag>(p => p
             .Add(x => x.Label, "Build: Passing")
             .Add(x => x.Live, true)
             .AddChildContent("Passing"));

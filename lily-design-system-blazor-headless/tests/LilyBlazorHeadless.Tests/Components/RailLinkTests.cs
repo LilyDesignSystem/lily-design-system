@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class RailLinkTests : TestContext
+public class RailLinkTests : BunitContext
 {
     public RailLinkTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<RailLink> Link(Action<ComponentParameterCollectionBuilder<RailLink>>? more = null) =>
-        RenderComponent<RailLink>(p =>
+        Render<RailLink>(p =>
         {
             p.Add(x => x.Href, "/roadmaps").Add(x => x.Label, "Roadmaps").Add(x => x.Initials, "Ro");
             more?.Invoke(p);
@@ -43,7 +43,7 @@ public class RailLinkTests : TestContext
         var module = JSInterop.SetupModule(Tooltip.ModulePath);
         var handle = module.SetupModule("revealWhenCompact", _ => true);
         var cut = Link();
-        cut.SetParametersAndRender(p => p.Add(x => x.Current, true)); // wired on the first render only
+        cut.Render(p => p.Add(x => x.Current, true)); // wired on the first render only
         Assert.Single(module.Invocations, i => i.Identifier == "revealWhenCompact");
         await cut.Instance.DisposeAsync();
         Assert.Contains(handle.Invocations, i => i.Identifier == "dispose");

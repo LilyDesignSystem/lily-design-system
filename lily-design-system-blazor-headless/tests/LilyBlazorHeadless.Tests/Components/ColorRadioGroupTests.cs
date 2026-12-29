@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ColorRadioGroupTests : TestContext
+public class ColorRadioGroupTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ColorRadioGroup>(p => p
+        var cut = Render<ColorRadioGroup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".color-radio-group");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ColorRadioGroupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ColorRadioGroup>(p => p
+        var cut = Render<ColorRadioGroup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".color-radio-group");
@@ -28,7 +28,7 @@ public class ColorRadioGroupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ColorRadioGroup>(p => p
+        var cut = Render<ColorRadioGroup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".color-radio-group");
@@ -38,7 +38,7 @@ public class ColorRadioGroupTests : TestContext
     [Fact]
     public void Root_is_a_fieldset_with_role_radiogroup()
     {
-        var cut = RenderComponent<ColorRadioGroup>(p => p.AddChildContent("body"));
+        var cut = Render<ColorRadioGroup>(p => p.AddChildContent("body"));
         var root = cut.Find(".color-radio-group");
         Assert.Equal("FIELDSET", root.TagName);
         Assert.Equal("radiogroup", root.GetAttribute("role"));

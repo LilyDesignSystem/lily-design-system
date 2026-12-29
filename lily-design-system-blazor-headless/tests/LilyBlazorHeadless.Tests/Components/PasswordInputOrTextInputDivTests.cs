@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PasswordInputOrTextInputDivTests : TestContext
+public class PasswordInputOrTextInputDivTests : BunitContext
 {
     public PasswordInputOrTextInputDivTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<PasswordInputOrTextInputDiv> Make(Action<ComponentParameterCollectionBuilder<PasswordInputOrTextInputDiv>>? more = null) =>
-        RenderComponent<PasswordInputOrTextInputDiv>(p =>
+        Render<PasswordInputOrTextInputDiv>(p =>
         {
             p.Add(x => x.Label, "Password").Add(x => x.ToggleLabel, "Show");
             more?.Invoke(p);

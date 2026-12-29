@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class FilterBuilderTests : TestContext
+public class FilterBuilderTests : BunitContext
 {
     private static readonly IReadOnlyList<FilterField> Fields = new[]
     {
@@ -84,7 +84,7 @@ public class FilterBuilderTests : TestContext
     }
 
     private IRenderedComponent<FilterBuilder> Render(FilterGroup? value = null, Action<ComponentParameterCollectionBuilder<FilterBuilder>>? configure = null, List<FilterGroup>? changes = null, IReadOnlyList<FilterField>? fields = null, FilterLabels? labels = null)
-        => RenderComponent<FilterBuilder>(p =>
+        => Render<FilterBuilder>(p =>
         {
             p.Add(x => x.Label, "Filter people");
             p.Add(x => x.Fields, fields ?? Fields);
@@ -409,7 +409,7 @@ public class FilterBuilderTests : TestContext
     public void Section_8_26_Every_operator_the_fields_offer_is_named_by_the_bundle_so_the_builder_reads_as_Chinese_only()
     {
         var value = Start(Rule("name", "contains", "王"), Rule("age", "between", 18d, 65d), Rule("team", "in", new[] { "red" }), FilterModel.CreateGroup("or", new FilterNode[] { Rule("age", "gt", 30d) }));
-        var cut = RenderComponent<FilterBuilder>(p =>
+        var cut = Render<FilterBuilder>(p =>
         {
             p.Add(x => x.Label, "筛选人员"); p.Add(x => x.Fields, ZhFields); p.Add(x => x.Labels, Zh); p.Add(x => x.Value, value);
         });
@@ -425,7 +425,7 @@ public class FilterBuilderTests : TestContext
     [Fact]
     public void Section_8_27_Announcements_are_the_bundles_own_words()
     {
-        var cut = RenderComponent<FilterBuilder>(p => { p.Add(x => x.Label, "筛选人员"); p.Add(x => x.Fields, ZhFields); p.Add(x => x.Labels, Zh); });
+        var cut = Render<FilterBuilder>(p => { p.Add(x => x.Label, "筛选人员"); p.Add(x => x.Fields, ZhFields); p.Add(x => x.Labels, Zh); });
         ByText(cut, "添加条件").Click();
         Assert.Equal("已添加条件 1", Status(cut));
         ByText(cut, "删除条件 1").Click();
@@ -435,7 +435,7 @@ public class FilterBuilderTests : TestContext
     [Fact]
     public void Section_8_28_The_controls_come_in_the_same_order_whatever_the_direction()
     {
-        var cut = RenderComponent<FilterBuilder>(p => { p.Add(x => x.Label, "筛选人员"); p.Add(x => x.Fields, ZhFields); p.Add(x => x.Labels, Zh); p.AddUnmatched("dir", "rtl"); });
+        var cut = Render<FilterBuilder>(p => { p.Add(x => x.Label, "筛选人员"); p.Add(x => x.Fields, ZhFields); p.Add(x => x.Labels, Zh); p.AddUnmatched("dir", "rtl"); });
         ByText(cut, "添加条件").Click();
         var order = cut.Find(".filter-rule").Children.Select(c => c.ClassList.First()).Take(3).ToArray();
         Assert.Equal(new[] { "filter-field", "filter-operator", "filter-value" }, order);

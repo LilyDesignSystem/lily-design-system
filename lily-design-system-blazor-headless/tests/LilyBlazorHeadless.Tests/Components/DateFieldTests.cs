@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DateFieldTests : TestContext
+public class DateFieldTests : BunitContext
 {
     public DateFieldTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<DateField> Make(Action<ComponentParameterCollectionBuilder<DateField>>? more = null) =>
-        RenderComponent<DateField>(p =>
+        Render<DateField>(p =>
         {
             p.Add(x => x.Label, "Date of birth").Add(x => x.DayLabel, "Day").Add(x => x.MonthLabel, "Month").Add(x => x.YearLabel, "Year");
             more?.Invoke(p);
@@ -23,11 +23,11 @@ public class DateFieldTests : TestContext
     {
         var changes = new List<string>();
         var cut = Make(p => p.Add(x => x.Value, "2024-02-29").Add(x => x.ValueChanged, changes.Add));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         cut.Find(".date-field-day").Input("05");
         Assert.Empty(changes);
         Assert.Equal("2024-02-29", cut.Instance.Value);
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Render(p => p.Add(x => x.Disabled, false));
         cut.Find(".date-field-month").Input("03");
         Assert.Equal(new[] { "2024-03-29" }, changes);
     }
@@ -37,10 +37,10 @@ public class DateFieldTests : TestContext
     {
         var cut = Make();
         cut.Find(".date-field-day").Input("5");
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, "").Add(x => x.Error, "Complete the date"));
+        cut.Render(p => p.Add(x => x.Value, "").Add(x => x.Error, "Complete the date"));
         Assert.Equal("5", cut.Find(".date-field-day").GetAttribute("value"));
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, "2000-02-29"));
+        cut.Render(p => p.Add(x => x.Value, "2000-02-29"));
         Assert.Equal("29", cut.Find(".date-field-day").GetAttribute("value"));
         Assert.Equal("02", cut.Find(".date-field-month").GetAttribute("value"));
         Assert.Equal("2000", cut.Find(".date-field-year").GetAttribute("value"));
@@ -51,11 +51,11 @@ public class DateFieldTests : TestContext
     {
         var cut = Make(p => p.Add(x => x.Form, "profile").Add(x => x.Name, "dob"));
         cut.Find(".date-field-year").Input("2000");
-        cut.SetParametersAndRender(p => p.Add(x => x.Precision, "month"));
+        cut.Render(p => p.Add(x => x.Precision, "month"));
         Assert.Empty(cut.FindAll(".date-field-day"));
         Assert.Equal("", cut.Find(".date-field-year").GetAttribute("value"));
         Assert.All(cut.FindAll("input"), input => Assert.Equal("profile", input.GetAttribute("form")));
-        cut.SetParametersAndRender(p => p.Add(x => x.Precision, "year").Add(x => x.Value, "1999"));
+        cut.Render(p => p.Add(x => x.Precision, "year").Add(x => x.Value, "1999"));
         var year = Assert.Single(cut.FindAll("input"));
         Assert.Equal("dob-year", year.GetAttribute("name"));
         Assert.Equal("1999", year.GetAttribute("value"));

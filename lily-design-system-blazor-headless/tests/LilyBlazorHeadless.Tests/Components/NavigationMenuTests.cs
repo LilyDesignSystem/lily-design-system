@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NavigationMenuTests : TestContext
+public class NavigationMenuTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<NavigationMenu>(p => p
+        var cut = Render<NavigationMenu>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".navigation-menu");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class NavigationMenuTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<NavigationMenu>(p => p
+        var cut = Render<NavigationMenu>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".navigation-menu");
@@ -28,7 +28,7 @@ public class NavigationMenuTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<NavigationMenu>(p => p
+        var cut = Render<NavigationMenu>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".navigation-menu");
@@ -38,7 +38,7 @@ public class NavigationMenuTests : TestContext
     [Fact]
     public void Overflow_unset_renders_as_before_with_no_list_no_More_and_no_JS()
     {
-        var cut = RenderComponent<NavigationMenu>(p => p
+        var cut = Render<NavigationMenu>(p => p
             .Add(x => x.Label, "Main")
             .AddChildContent("body"));
         Assert.Empty(cut.FindAll(".navigation-menu-list"));
@@ -51,7 +51,7 @@ public class NavigationMenuTests : TestContext
     {
         var module = JSInterop.SetupModule(NavigationMenu.ModulePath);
         module.Mode = JSRuntimeMode.Loose;
-        return RenderComponent<NavigationMenu>(p => p
+        return Render<NavigationMenu>(p => p
             .Add(x => x.Label, "Main")
             .Add(x => x.Overflow, true)
             .Add(x => x.MoreLabel, "Mwy")

@@ -10,7 +10,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // A popup opened while its script is still loading (tasks.md P99-T3): attach was sent "closed", the page set Open before
 // the call came back, and the component then took the new value as already sent. It said open, and showed nothing. The
 // change is now sent when attach returns. The runtime here holds attach until the test lets it go, as a circuit does.
-public class PopoverAttachRaceTests : TestContext
+public class PopoverAttachRaceTests : BunitContext
 {
     private sealed class HeldRuntime : IJSRuntime, IJSObjectReference
     {
@@ -35,12 +35,12 @@ public class PopoverAttachRaceTests : TestContext
     {
         var runtime = new HeldRuntime();
         Services.AddSingleton<IJSRuntime>(runtime);
-        var parameters = new List<ComponentParameter> { ComponentParameter.CreateParameter(parameter, false) };
+        var parameters = new List<(string, object?)> { (parameter, false) };
         if (typeof(T) == typeof(ActionGroup))
-            parameters.Add(ComponentParameter.CreateParameter(nameof(ActionGroup.Overflow), (RenderFragment)(b => b.AddContent(0, "More"))));
-        var cut = RenderComponent<T>([.. parameters]);
+            parameters.Add((nameof(ActionGroup.Overflow), (RenderFragment)(b => b.AddContent(0, "More"))));
+        var cut = Render<T>(Named.Parameters<T>([.. parameters]));
         foreach (var open in whileAttaching)
-            cut.SetParametersAndRender(ComponentParameter.CreateParameter(parameter, open));
+            cut.Render(Named.Parameters<T>((parameter, open)));
         Assert.Empty(runtime.Calls);
         await cut.InvokeAsync(() => runtime.Attached.SetResult());
         if (typeof(T) == typeof(Combobox))

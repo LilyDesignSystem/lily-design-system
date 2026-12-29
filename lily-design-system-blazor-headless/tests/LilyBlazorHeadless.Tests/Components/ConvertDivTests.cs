@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ConvertDivTests : TestContext
+public class ConvertDivTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ConvertDiv>(p => p
+        var cut = Render<ConvertDiv>(p => p
             .Add(x => x.Label, "Currency converter")
             .AddChildContent("body"));
         var root = cut.Find("div.convert-div");
@@ -19,7 +19,7 @@ public class ConvertDivTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ConvertDiv>(p => p
+        var cut = Render<ConvertDiv>(p => p
             .Add(x => x.Label, "Currency converter")
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
@@ -30,7 +30,7 @@ public class ConvertDivTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ConvertDiv>(p => p
+        var cut = Render<ConvertDiv>(p => p
             .Add(x => x.Label, "Currency converter")
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
@@ -41,7 +41,7 @@ public class ConvertDivTests : TestContext
     [Fact]
     public void Is_a_named_group()
     {
-        var cut = RenderComponent<ConvertDiv>(p => p
+        var cut = Render<ConvertDiv>(p => p
             .Add(x => x.Label, "Currency converter")
             .AddChildContent("body"));
         var root = cut.Find(".convert-div");

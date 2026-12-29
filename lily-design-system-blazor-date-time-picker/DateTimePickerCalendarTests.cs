@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DateTimePickerCalendarTests : TestContext
+public class DateTimePickerCalendarTests : BunitContext
 {
     private static readonly DateTimePickerLabels Labels = new()
     {
@@ -25,7 +25,7 @@ public class DateTimePickerCalendarTests : TestContext
     private async Task<IRenderedComponent<DateTimePicker>> OpenOn(string calendar, string value, string locale)
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<DateTimePicker>(p => p
+        var cut = Render<DateTimePicker>(p => p
             .Add(x => x.Label, "Date").Add(x => x.Name, "d").Add(x => x.Labels, Labels)
             .Add(x => x.Locale, locale).Add(x => x.CalendarId, calendar).Add(x => x.Value, value));
         await cut.Find("button.date-time-picker-button").ClickAsync(new MouseEventArgs());

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BreadcrumbListTests : TestContext
+public class BreadcrumbListTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<BreadcrumbList>(p => p
+        var cut = Render<BreadcrumbList>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".breadcrumb-list");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class BreadcrumbListTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<BreadcrumbList>(p => p
+        var cut = Render<BreadcrumbList>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".breadcrumb-list");
@@ -28,7 +28,7 @@ public class BreadcrumbListTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<BreadcrumbList>(p => p
+        var cut = Render<BreadcrumbList>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".breadcrumb-list");

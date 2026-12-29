@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TextInputWithSearchTests : TestContext
+public class TextInputWithSearchTests : BunitContext
 {
     public TextInputWithSearchTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<TextInputWithSearch> Make(Action<ComponentParameterCollectionBuilder<TextInputWithSearch>>? more = null) =>
-        RenderComponent<TextInputWithSearch>(p =>
+        Render<TextInputWithSearch>(p =>
         {
             p.Add(x => x.Label, "Site").Add(x => x.InputLabel, "Terms").Add(x => x.SearchLabel, "Search");
             more?.Invoke(p);
@@ -55,7 +55,7 @@ public class TextInputWithSearchTests : TestContext
         var cut = Make(p => p.Add(x => x.Required, true).Add(x => x.OnSearch, (string v) => seen.Add(v)));
         cut.Find("button").Click();
         await cut.InvokeAsync(() => cut.Instance.OnEnter(""));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true).Add(x => x.Value, "kept"));
+        cut.Render(p => p.Add(x => x.Disabled, true).Add(x => x.Value, "kept"));
         await cut.InvokeAsync(() => cut.Instance.OnEnter("stale"));
         Assert.Empty(seen);
         Assert.Equal("kept", cut.Instance.Value);
@@ -82,7 +82,7 @@ public class TextInputWithSearchTests : TestContext
         var pending = cut.InvokeAsync(() => cut.Instance.OnEnter("Old"));
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
         if (action == "edit") cut.Find("input").Input("New");
-        if (action == "disable") cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        if (action == "disable") cut.Render(p => p.Add(x => x.Disabled, true));
         if (action == "dispose") await cut.InvokeAsync(() => cut.Instance.DisposeAsync().AsTask());
         if (action == "retry") cut.Find("button").Click();
         done.SetResult();

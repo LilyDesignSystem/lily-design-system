@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ImageCropperTests : TestContext
+public class ImageCropperTests : BunitContext
 {
     public ImageCropperTests()
     {
@@ -16,7 +16,7 @@ public class ImageCropperTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ImageCropper>(p => p
+        var cut = Render<ImageCropper>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".image-cropper");
         Assert.NotNull(root);
@@ -25,7 +25,7 @@ public class ImageCropperTests : TestContext
     [Fact]
     public void Renders_with_application_role()
     {
-        var cut = RenderComponent<ImageCropper>(p => p
+        var cut = Render<ImageCropper>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".image-cropper");
         Assert.Equal("application", root.GetAttribute("role"));
@@ -34,7 +34,7 @@ public class ImageCropperTests : TestContext
     [Fact]
     public void AriaLabel_reflects_Label()
     {
-        var cut = RenderComponent<ImageCropper>(p => p
+        var cut = Render<ImageCropper>(p => p
             .AddChildContent("body")
             .Add(x => x.Label, "Crop avatar"));
         var root = cut.Find(".image-cropper");
@@ -44,7 +44,7 @@ public class ImageCropperTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ImageCropper>(p => p
+        var cut = Render<ImageCropper>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".image-cropper");
@@ -54,7 +54,7 @@ public class ImageCropperTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ImageCropper>(p => p
+        var cut = Render<ImageCropper>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".image-cropper");
@@ -67,13 +67,13 @@ public class ImageCropperTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         var module = JSInterop.SetupModule(_ => true);
-        RenderComponent<ImageCropper>(p => p.Add(x => x.Label, "Crop").Add(x => x.Crop, new CropRect(10, 20, 30, 40)).AddChildContent("<img alt=''>"));
+        Render<ImageCropper>(p => p.Add(x => x.Label, "Crop").Add(x => x.Crop, new CropRect(10, 20, 30, 40)).AddChildContent("<img alt=''>"));
         var attach = module.Invocations.Single(i => i.Identifier == "attach");
         Assert.Equal("cropper", attach.Arguments[0]);
         var json = System.Text.Json.JsonSerializer.Serialize(attach.Arguments[2]);
         Assert.Contains("\"crop\"", json);
         Assert.Contains("30", json);
         var none = JSInterop.SetupModule(_ => true);
-        RenderComponent<ImageCropper>(p => p.Add(x => x.Label, "Crop").AddChildContent("<img alt=''>"));
+        Render<ImageCropper>(p => p.Add(x => x.Label, "Crop").AddChildContent("<img alt=''>"));
     }
 }

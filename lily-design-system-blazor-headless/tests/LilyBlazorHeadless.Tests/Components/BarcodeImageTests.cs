@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BarcodeImageTests : TestContext
+public class BarcodeImageTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<BarcodeImage>(p => p
+        var cut = Render<BarcodeImage>(p => p
             .Add(x => x.Src, "https://example.com/barcode-image.png")
             .Add(x => x.Alt, "Order 123"));
         var root = cut.Find(".barcode-image");
@@ -19,7 +19,7 @@ public class BarcodeImageTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<BarcodeImage>(p => p
+        var cut = Render<BarcodeImage>(p => p
             .Add(x => x.Src, "https://example.com/barcode-image.png")
             .Add(x => x.Alt, "Order 123")
             .Add(x => x.CssClass, "extra"));
@@ -30,7 +30,7 @@ public class BarcodeImageTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<BarcodeImage>(p => p
+        var cut = Render<BarcodeImage>(p => p
             .Add(x => x.Src, "https://example.com/barcode-image.png")
             .Add(x => x.Alt, "Order 123")
             .AddUnmatched("data-test", "value"));
@@ -41,7 +41,7 @@ public class BarcodeImageTests : TestContext
     [Fact]
     public void Src_and_Alt_are_set_on_img()
     {
-        var cut = RenderComponent<BarcodeImage>(p => p
+        var cut = Render<BarcodeImage>(p => p
             .Add(x => x.Src, "https://example.com/barcode-image.png")
             .Add(x => x.Alt, "Order 123"));
         var root = cut.Find(".barcode-image");

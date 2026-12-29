@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AvatarGroupTests : TestContext
+public class AvatarGroupTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AvatarGroup>(p => p
+        var cut = Render<AvatarGroup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".avatar-group");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class AvatarGroupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AvatarGroup>(p => p
+        var cut = Render<AvatarGroup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".avatar-group");
@@ -28,7 +28,7 @@ public class AvatarGroupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AvatarGroup>(p => p
+        var cut = Render<AvatarGroup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".avatar-group");
@@ -38,7 +38,7 @@ public class AvatarGroupTests : TestContext
     [Fact]
     public void Says_how_many_avatars_it_does_not_show_last()
     {
-        var cut = RenderComponent<AvatarGroup>(p => p.Add(x => x.Label, "Care team").Add(x => x.OverflowLabel, "and 12 more").AddChildContent("<span>A</span>"));
+        var cut = Render<AvatarGroup>(p => p.Add(x => x.Label, "Care team").Add(x => x.OverflowLabel, "and 12 more").AddChildContent("<span>A</span>"));
         var el = cut.Find(".avatar-group");
         Assert.Equal("avatar-group-overflow", el.LastElementChild?.ClassName);
         Assert.Equal("and 12 more", el.LastElementChild?.TextContent);

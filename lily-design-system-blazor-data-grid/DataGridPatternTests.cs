@@ -7,14 +7,14 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridPatternTests : TestContext
+public class DataGridPatternTests : BunitContext
 {
     [Fact]
     public void Meets_the_grid_contract()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         var ids = new[] { "a", "b", "c" };
-        var cut = RenderComponent<DataGrid>(p => p
+        var cut = Render<DataGrid>(p => p
             .Add(x => x.Label, "People")
             .Add(x => x.Columns, ids.Select(id => new DataGridColumn { Id = id, Header = id }).ToArray())
             .Add(x => x.Rows, Enumerable.Range(1, 3)
@@ -28,7 +28,7 @@ public class DataGridPatternTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         var ids = new[] { "a", "b", "c" };
-        var cut = RenderComponent<DataGrid>(p => p
+        var cut = Render<DataGrid>(p => p
             .Add(x => x.Label, "People")
             .Add(x => x.SelectionMode, DataGridSelectionMode.Multiple)
             .Add(x => x.Columns, ids.Select(id => new DataGridColumn { Id = id, Header = id, Sortable = id == "a", Editable = id == "a" }).ToArray())

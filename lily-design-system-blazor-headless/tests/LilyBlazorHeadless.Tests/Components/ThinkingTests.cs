@@ -6,10 +6,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ThinkingTests : TestContext
+public class ThinkingTests : BunitContext
 {
     private IRenderedComponent<Thinking> Render(Action<ComponentParameterCollectionBuilder<Thinking>>? extra = null)
-        => RenderComponent<Thinking>(p =>
+        => Render<Thinking>(p =>
         {
             p.Add(x => x.Label, "Thinking").AddChildContent("<p>reasoning</p>");
             extra?.Invoke(p);

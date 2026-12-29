@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DescriptionListTests : TestContext
+public class DescriptionListTests : BunitContext
 {
     [Fact]
     public void Labels_the_native_description_list()
     {
-        var cut = RenderComponent<DescriptionList>(p => p
+        var cut = Render<DescriptionList>(p => p
             .Add(x => x.Label, "Delivery details")
             .AddChildContent("<dt>Arrival</dt><dd>Friday</dd>"));
         var root = cut.Find("dl.description-list");
@@ -19,7 +19,7 @@ public class DescriptionListTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<DescriptionList>(p => p
+        var cut = Render<DescriptionList>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".description-list");
@@ -29,7 +29,7 @@ public class DescriptionListTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<DescriptionList>(p => p
+        var cut = Render<DescriptionList>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".description-list");

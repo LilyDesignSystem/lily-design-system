@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class KanbanTableHeadTests : TestContext
+public class KanbanTableHeadTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<KanbanTableHead>(p => p
+        var cut = Render<KanbanTableHead>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".kanban-table-head");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class KanbanTableHeadTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<KanbanTableHead>(p => p
+        var cut = Render<KanbanTableHead>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".kanban-table-head");
@@ -28,7 +28,7 @@ public class KanbanTableHeadTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<KanbanTableHead>(p => p
+        var cut = Render<KanbanTableHead>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".kanban-table-head");

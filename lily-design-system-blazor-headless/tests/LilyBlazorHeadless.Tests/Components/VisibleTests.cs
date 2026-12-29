@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class VisibleTests : TestContext
+public class VisibleTests : BunitContext
 {
     public VisibleTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Visible> Make(Action<ComponentParameterCollectionBuilder<Visible>>? more = null) =>
-        RenderComponent<Visible>(p =>
+        Render<Visible>(p =>
         {
             p.AddUnmatched("data-root", "1");
             more?.Invoke(p);

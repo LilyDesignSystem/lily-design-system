@@ -5,10 +5,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ToolCallTests : TestContext
+public class ToolCallTests : BunitContext
 {
     private IRenderedComponent<ToolCall> Render(Action<Bunit.ComponentParameterCollectionBuilder<ToolCall>>? extra = null) =>
-        RenderComponent<ToolCall>(p =>
+        Render<ToolCall>(p =>
         {
             p.Add(x => x.Summary, (RenderFragment)(b => b.AddMarkupContent(0, "<span data-testid=\"sum\">search_web</span>")));
             p.AddChildContent("<span data-testid=\"body\">Body</span>");

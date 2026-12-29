@@ -5,13 +5,13 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerPatternTests : TestContext
+public class ThemePickerPatternTests : BunitContext
 {
     [Fact]
     public void Meets_the_picker_listbox_contract()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Picker")
             .Add(x => x.Themes, new[] { "abyss", "dark", "light" })
             .Add(x => x.Value, "abyss")

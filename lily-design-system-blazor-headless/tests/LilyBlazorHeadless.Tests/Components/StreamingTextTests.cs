@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class StreamingTextTests : TestContext
+public class StreamingTextTests : BunitContext
 {
     private IRenderedComponent<StreamingText> Render(Action<Bunit.ComponentParameterCollectionBuilder<StreamingText>>? extra = null) =>
-        RenderComponent<StreamingText>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
+        Render<StreamingText>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
 
     [Fact] public void Renders_div_with_base_class() => Assert.NotNull(Render().Find("div.streaming-text"));
     [Fact]
@@ -35,7 +35,7 @@ public class StreamingTextTests : TestContext
     public void Clears_busy_when_streaming_becomes_false()
     {
         var c = Render(p => p.Add(x => x.Streaming, true));
-        c.SetParametersAndRender(p => p.Add(x => x.Streaming, false));
+        c.Render(p => p.Add(x => x.Streaming, false));
         var el = c.Find("[role=status]");
         Assert.Null(el.GetAttribute("aria-busy"));
         Assert.Null(el.GetAttribute("data-streaming"));

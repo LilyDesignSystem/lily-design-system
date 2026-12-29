@@ -10,7 +10,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 // Components that load a script after they render: the page can lose them, or the circuit can drop, at any point on the
 // way. Nothing they attached may outlive them, and a circuit that has gone is not an error.
-public class ModuleLifetimeTests : TestContext
+public class ModuleLifetimeTests : BunitContext
 {
     /// <summary>A runtime that can hold one call, or fail one as a dropped circuit does, and records them all.</summary>
     private sealed class Runtime : IJSRuntime, IJSObjectReference
@@ -50,23 +50,23 @@ public class ModuleLifetimeTests : TestContext
         return runtime;
     }
 
-    private IRenderedFragment Show(string name) => name switch
+    private IRenderedComponent<Microsoft.AspNetCore.Components.IComponent> Show(string name) => name switch
     {
-        nameof(RangeFieldset) => RenderComponent<RangeFieldset>(p => p
+        nameof(RangeFieldset) => Render<RangeFieldset>(p => p
             .Add(x => x.Legend, "Price").Add(x => x.MinimumLabel, "From").Add(x => x.MaximumLabel, "To")),
-        nameof(Slider) => RenderComponent<Slider>(p => p.Add(x => x.Label, "Volume")),
-        nameof(RangeInput) => RenderComponent<RangeInput>(p => p.Add(x => x.Label, "Volume")),
-        nameof(AngleSliderRangeInput) => RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Label, "Angle")),
-        nameof(BodyMap) => RenderComponent<BodyMap>(p => p
+        nameof(Slider) => Render<Slider>(p => p.Add(x => x.Label, "Volume")),
+        nameof(RangeInput) => Render<RangeInput>(p => p.Add(x => x.Label, "Volume")),
+        nameof(AngleSliderRangeInput) => Render<AngleSliderRangeInput>(p => p.Add(x => x.Label, "Angle")),
+        nameof(BodyMap) => Render<BodyMap>(p => p
             .Add(x => x.Label, "Where does it hurt?").Add(x => x.Regions, [new BodyMapRegion("head", "Head")])),
-        nameof(DecisionSupportCard) => RenderComponent<DecisionSupportCard>(p => p
+        nameof(DecisionSupportCard) => Render<DecisionSupportCard>(p => p
             .Add(x => x.Summary, "Interaction").Add(x => x.DismissLabel, "Dismiss").Add(x => x.OverrideReasons, Reasons)),
-        nameof(NumericRatingScalePicker) => RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Pain")),
-        nameof(SortableList) => RenderComponent<SortableList>(p => p.Add(x => x.Label, "Order")),
+        nameof(NumericRatingScalePicker) => Render<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Pain")),
+        nameof(SortableList) => Render<SortableList>(p => p.Add(x => x.Label, "Order")),
         _ => throw new ArgumentOutOfRangeException(nameof(name)),
     };
 
-    private static IAsyncDisposable Instance(IRenderedFragment cut) => cut switch
+    private static IAsyncDisposable Instance(IRenderedComponent<Microsoft.AspNetCore.Components.IComponent> cut) => cut switch
     {
         IRenderedComponent<RangeFieldset> c => c.Instance,
         IRenderedComponent<Slider> c => c.Instance,
@@ -137,7 +137,7 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_tag_field_removed_while_its_script_loads_is_detached(string hold)
     {
         var runtime = Use(hold: hold);
-        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        var cut = Render<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
         await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
         runtime.Resume.SetResult();
         cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "dispose", "release", "release"], runtime.Calls));
@@ -149,7 +149,7 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_search_field_removed_while_its_script_loads_is_detached(string hold)
     {
         var runtime = Use(hold: hold);
-        var cut = RenderComponent<TextInputWithSearch>(p =>
+        var cut = Render<TextInputWithSearch>(p =>
             p.Add(x => x.InputLabel, "Terms").Add(x => x.SearchLabel, "Search"));
         await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
         runtime.Resume.SetResult();
@@ -162,7 +162,7 @@ public class ModuleLifetimeTests : TestContext
     public async Task An_autosuggest_removed_while_its_script_loads_is_detached(string hold)
     {
         var runtime = Use(hold: hold);
-        var cut = RenderComponent<Autosuggest>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "a"));
+        var cut = Render<Autosuggest>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "a"));
         await cut.InvokeAsync(async () =>
         {
             await cut.Instance.DisposeAsync();
@@ -178,7 +178,7 @@ public class ModuleLifetimeTests : TestContext
     public void A_circuit_that_drops_while_loading_search_is_not_an_error()
     {
         var runtime = Use(drop: "import");
-        RenderComponent<TextInputWithSearch>(p =>
+        Render<TextInputWithSearch>(p =>
             p.Add(x => x.InputLabel, "Terms").Add(x => x.SearchLabel, "Search"));
         Assert.Equal(["import"], runtime.Calls);
     }
@@ -187,8 +187,8 @@ public class ModuleLifetimeTests : TestContext
     public void A_tag_field_given_Parse_while_its_script_loads_tells_the_script_once_it_has()
     {
         var runtime = Use(hold: "attach");
-        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Parse, text => text.Split(',')));
+        var cut = Render<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        cut.Render(p => p.Add(x => x.Parse, text => text.Split(',')));
         Assert.Equal(["import", "attach"], runtime.Calls);
         runtime.Resume.SetResult();
         cut.WaitForAssertion(() => Assert.Equal(["import", "attach", "set"], runtime.Calls));
@@ -212,8 +212,8 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_circuit_that_drops_at_any_call_of_a_popup_is_not_an_error(string drop, string calls)
     {
         var runtime = Use(drop: drop);
-        var cut = RenderComponent<Popover>(p => p.Add(x => x.Label, "Help"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        var cut = Render<Popover>(p => p.Add(x => x.Label, "Help"));
+        cut.Render(p => p.Add(x => x.Open, true));
         await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
         Assert.Equal(calls.Split(','), runtime.Calls);
     }
@@ -225,8 +225,8 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_circuit_that_drops_at_any_call_of_an_attached_module_is_not_an_error(string drop, string calls)
     {
         var runtime = Use(drop: drop);
-        var cut = RenderComponent<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Parse, text => text.Split(',')));
+        var cut = Render<TagInputDiv>(p => p.Add(x => x.Label, "Tags"));
+        cut.Render(p => p.Add(x => x.Parse, text => text.Split(',')));
         await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
         Assert.Equal(calls.Split(','), runtime.Calls);
     }
@@ -238,8 +238,8 @@ public class ModuleLifetimeTests : TestContext
     public void A_circuit_that_drops_as_a_dialog_opens_or_closes_is_not_an_error(string drop, string calls)
     {
         var runtime = Use(drop: drop);
-        var cut = RenderComponent<Dialog>(p => p.Add(x => x.Label, "Edit").Add(x => x.Open, true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        var cut = Render<Dialog>(p => p.Add(x => x.Label, "Edit").Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal(calls.Split(','), runtime.Calls);
     }
 
@@ -247,7 +247,7 @@ public class ModuleLifetimeTests : TestContext
     public void An_error_in_the_script_itself_still_reaches_the_app()
     {
         Use(fail: "attach");
-        Assert.Throws<JSException>(() => RenderComponent<Popover>(p => p.Add(x => x.Label, "Help")));
+        Assert.Throws<JSException>(() => Render<Popover>(p => p.Add(x => x.Label, "Help")));
     }
 
     [Fact]
@@ -255,7 +255,7 @@ public class ModuleLifetimeTests : TestContext
     {
         var runtime = Use(drop: "import");
         var moved = 0;
-        var cut = RenderComponent<SortableListItem>(p => p
+        var cut = Render<SortableListItem>(p => p
             .Add(x => x.MoveUpLabel, "Up").Add(x => x.MoveDownLabel, "Down").Add(x => x.OnMoveDown, () => moved++));
         cut.Find(".sortable-list-item-down").Click();
         Assert.Equal(1, moved);
@@ -267,7 +267,7 @@ public class ModuleLifetimeTests : TestContext
     {
         Use();
         var chosen = new List<string>();
-        var map = RenderComponent<BodyMap>(p => p
+        var map = Render<BodyMap>(p => p
             .Add(x => x.Label, "Where?").Add(x => x.Regions, [new BodyMapRegion("head", "Head")])
             .Add(x => x.SelectedChanged, ids => chosen.Add(string.Join(",", ids))));
         map.Find("input").Change(true);
@@ -276,13 +276,13 @@ public class ModuleLifetimeTests : TestContext
         Assert.Equal(["head"], chosen);
 
         var rated = new List<string>();
-        var rating = RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Pain").Add(x => x.ValueChanged, rated.Add));
+        var rating = Render<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Pain").Add(x => x.ValueChanged, rated.Add));
         rating.FindAll("input")[3].Change("3");
         await rating.InvokeAsync(async () => await rating.Instance.DisposeAsync());
         await rating.InvokeAsync(rating.Instance.OnFormReset);
         Assert.Equal(["3"], rated);
 
-        var card = RenderComponent<DecisionSupportCard>(p => p
+        var card = Render<DecisionSupportCard>(p => p
             .Add(x => x.Summary, "Interaction").Add(x => x.DismissLabel, "Dismiss").Add(x => x.OverrideReasons, Reasons));
         card.Find("select").Change("known");
         await card.InvokeAsync(async () => await card.Instance.DisposeAsync());
@@ -294,7 +294,7 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_reset_clears_a_missing_reason_error()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var card = RenderComponent<DecisionSupportCard>(p => p
+        var card = Render<DecisionSupportCard>(p => p
             .Add(x => x.Summary, "Interaction").Add(x => x.DismissLabel, "Dismiss").Add(x => x.OverrideReasons, Reasons));
         card.Find("form").Submit();
         Assert.Equal("true", card.Find("select").GetAttribute("aria-invalid"));
@@ -309,11 +309,11 @@ public class ModuleLifetimeTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         string? given = "unset";
-        var card = RenderComponent<DecisionSupportCard>(p => p
+        var card = Render<DecisionSupportCard>(p => p
             .Add(x => x.Summary, "Interaction").Add(x => x.DismissLabel, "Dismiss").Add(x => x.OverrideReasons, Reasons)
             .Add(x => x.OnDismiss, reason => given = reason));
         card.Find("select").Change("known");
-        card.SetParametersAndRender(p => p.Add(x => x.OverrideReasons, empty ? [] : null));
+        card.Render(p => p.Add(x => x.OverrideReasons, empty ? [] : null));
         Assert.Empty(card.FindAll("select"));
         card.Find("form").Submit();
         Assert.Null(given);
@@ -327,12 +327,12 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_slider_button_disabled_while_the_direction_loads_does_not_move()
     {
         var runtime = Use(hold: "import");
-        var cut = RenderComponent<SliderButton>(p => p.Add(x => x.Label, "Slide to confirm"));
+        var cut = Render<SliderButton>(p => p.Add(x => x.Label, "Slide to confirm"));
         var pressed = cut.Find("button").KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         runtime.Resume.SetResult();
         await pressed.WaitAsync(TimeSpan.FromSeconds(3));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Render(p => p.Add(x => x.Disabled, false));
         Assert.Equal("0", cut.Find("button").GetAttribute("aria-valuenow"));
     }
 
@@ -340,9 +340,9 @@ public class ModuleLifetimeTests : TestContext
     public async Task A_dial_disabled_while_the_direction_loads_does_not_move()
     {
         var runtime = Use(hold: "import");
-        var cut = RenderComponent<Dial>(p => p.Add(x => x.Label, "Volume").Add(x => x.Value, 20));
+        var cut = Render<Dial>(p => p.Add(x => x.Label, "Volume").Add(x => x.Value, 20));
         var pressed = cut.Find(".dial").KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         runtime.Resume.SetResult();
         await pressed.WaitAsync(TimeSpan.FromSeconds(3));
         Assert.Equal("20", cut.Find(".dial").GetAttribute("aria-valuenow"));
@@ -357,20 +357,20 @@ public class ModuleLifetimeTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
         var attributes = new Dictionary<string, object> { ["aria-disabled"] = value! };
         var confirmed = 0;
-        var slider = RenderComponent<SliderButton>(p => p
+        var slider = Render<SliderButton>(p => p
             .Add(x => x.Label, "Slide").Add(x => x.OnConfirm, () => confirmed++).Add(x => x.AdditionalAttributes, attributes));
         slider.Find("button").KeyDown("End");
         Assert.Equal(acts ? 1 : 0, confirmed);
 
         var copied = 0;
-        var copy = RenderComponent<ClipboardCopyButton>(p => p
+        var copy = Render<ClipboardCopyButton>(p => p
             .Add(x => x.Label, "Copy").Add(x => x.Text, "A").Add(x => x.OnSuccess, () => copied++).Add(x => x.AdditionalAttributes, attributes));
         copy.Find("button").Click();
         Assert.Equal(acts ? 1 : 0, copied);
     }
 
     private IRenderedComponent<ClipboardCopyButton> CopyButton(List<string> said, Func<ElementReference?>? fallback = null, int duration = 60_000) =>
-        RenderComponent<ClipboardCopyButton>(p => p
+        Render<ClipboardCopyButton>(p => p
             .Add(x => x.Label, "Copy").Add(x => x.Text, "A").Add(x => x.Duration, duration).Add(x => x.Fallback, fallback)
             .Add(x => x.OnSuccess, () => said.Add("copied")).Add(x => x.OnError, (string _) => said.Add("failed")));
 
@@ -426,7 +426,7 @@ public class ModuleLifetimeTests : TestContext
             await cut.Find("button").ClickAsync(new MouseEventArgs());
             // The first copy's time runs out while the page is busy, and the next press is handled first.
             Thread.Sleep(200);
-            cut.SetParametersAndRender(p => p.Add(x => x.Duration, 60_000));
+            cut.Render(p => p.Add(x => x.Duration, 60_000));
             await cut.Find("button").ClickAsync(new MouseEventArgs());
         });
         await Task.Delay(50);
@@ -443,7 +443,7 @@ public class ModuleLifetimeTests : TestContext
     [InlineData("aria-labelledby", " ")]
     public void A_badge_ignores_a_name_that_is_no_words(string attribute, object? value)
     {
-        var cut = RenderComponent<Badge>(p => p
+        var cut = Render<Badge>(p => p
             .Add(x => x.Label, "New").Add(x => x.AdditionalAttributes, new Dictionary<string, object> { [attribute] = value! }));
         var badge = cut.Find(".badge");
         Assert.Equal("New", badge.GetAttribute("aria-label"));
@@ -453,7 +453,7 @@ public class ModuleLifetimeTests : TestContext
     [Fact]
     public void A_conflicting_list_with_no_status_words_shows_the_conflict_words()
     {
-        var cut = RenderComponent<RecordList>(p => p
+        var cut = Render<RecordList>(p => p
             .Add(x => x.Status, "none-known").Add(x => x.StatusLabel, null!).Add(x => x.ConflictLabel, "Check the source.").Add(x => x.EntryCount, 1));
         Assert.Contains("Check the source.", cut.Markup);
     }

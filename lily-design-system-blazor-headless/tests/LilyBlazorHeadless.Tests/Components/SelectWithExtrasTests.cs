@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SelectWithExtrasTests : TestContext
+public class SelectWithExtrasTests : BunitContext
 {
     public SelectWithExtrasTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<SelectWithExtras> Make(Action<ComponentParameterCollectionBuilder<SelectWithExtras>>? more = null) =>
-        RenderComponent<SelectWithExtras>(p =>
+        Render<SelectWithExtras>(p =>
         {
             p.Add(x => x.Label, "Pick");
             more?.Invoke(p);

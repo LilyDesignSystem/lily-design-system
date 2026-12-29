@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerSystemTests : TestContext
+public class ThemePickerSystemTests : BunitContext
 {
     // In the order the picker lists them: alphabetical by the name shown (spec/theme-picker, "Order of themes").
     private static readonly string[] Themes = { "abyss", "dark", "light" };
@@ -44,7 +44,7 @@ public class ThemePickerSystemTests : TestContext
     private static bool Sets(string script, string theme) => script.Contains($"setAttribute('data-theme',\"{theme}\")");
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? more = null)
-        => RenderComponent<ThemePicker>(p =>
+        => Render<ThemePicker>(p =>
         {
             p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/assets/themes/").Add(x => x.Themes, Themes);
             more?.Invoke(p);

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MedicalBannerTests : TestContext
+public class MedicalBannerTests : BunitContext
 {
     public MedicalBannerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<MedicalBanner> Make(Action<ComponentParameterCollectionBuilder<MedicalBanner>>? more = null) =>
-        RenderComponent<MedicalBanner>(p =>
+        Render<MedicalBanner>(p =>
         {
             p.Add(x => x.Label, "Notice");
             more?.Invoke(p);
@@ -52,7 +52,7 @@ public class MedicalBannerTests : TestContext
         button.Click();
         Assert.Equal(1, closed);
         Assert.Empty(cut.FindAll("div"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Type, "error"));
+        cut.Render(p => p.Add(x => x.Type, "error"));
         Assert.Empty(cut.FindAll("div"));
     }
 

@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridSlowSaveTests : TestContext
+public class DataGridSlowSaveTests : BunitContext
 {
     private static readonly DataGridColumn[] Cols =
     {
@@ -42,7 +42,7 @@ public class DataGridSlowSaveTests : TestContext
     /// <summary>A grid whose saves wait for Answer, and whose rows change only once one has succeeded.</summary>
     private void Mount(Func<DataGridCellEdit, Task>? handler = null)
     {
-        _cut = RenderComponent<DataGrid>(p => p
+        _cut = Render<DataGrid>(p => p
             .Add(x => x.Label, "G")
             .Add(x => x.Columns, Cols)
             .Add(x => x.Rows, new[] { new DataGridRow { ["name"] = "Ann", ["dose"] = 5, ["route"] = "oral" } })
@@ -54,7 +54,7 @@ public class DataGridSlowSaveTests : TestContext
                 var row = new DataGridRow();
                 foreach (var (key, value) in edit.Row) row[key] = value;
                 row[edit.ColumnId] = edit.Value;
-                _cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { row }));
+                _cut.Render(p => p.Add(x => x.Rows, new[] { row }));
             })));
     }
 
@@ -205,7 +205,7 @@ public class DataGridSlowSaveTests : TestContext
         Type(0, "Bea");
         Assert.False(IsOpen);
         Assert.Equal("Name is now Bea", Status);
-        _cut.SetParametersAndRender(p => p.Add(x => x.CellEditHandler, null));
+        _cut.Render(p => p.Add(x => x.CellEditHandler, null));
         Type(0, "Cy");
         Assert.Equal(2, _made.Count);
     }

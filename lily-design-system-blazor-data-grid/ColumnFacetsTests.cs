@@ -9,7 +9,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ColumnFacetsTests : TestContext
+public class ColumnFacetsTests : BunitContext
 {
     private static readonly DataGridColumn Plain = new() { Id = "v", Header = "V" };
     private static DataGridColumn Typed(DataGridCellType type) => Plain with { Type = type };
@@ -151,7 +151,7 @@ public class ColumnFacetsTests : TestContext
     private string Sorted(DataGridColumn column, string? locale, params string[] values)
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<DataGrid>(p => p
+        var cut = Render<DataGrid>(p => p
             .Add(x => x.Label, "G").Add(x => x.Rows, Rows(values)).Add(x => x.Columns, new[] { column }).Add(x => x.Locale, locale)
             .Add(x => x.Sort, new DataGridSort("v", DataGridSortDirection.Ascending)));
         return string.Join(",", cut.FindAll("tbody td").Select(td => td.TextContent.Trim()));

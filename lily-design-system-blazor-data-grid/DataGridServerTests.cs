@@ -10,7 +10,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridServerTests : TestContext
+public class DataGridServerTests : BunitContext
 {
     private static DataGridRow Person(string id, string name, int ward) => new() { ["id"] = id, ["name"] = name, ["ward"] = ward };
 
@@ -39,7 +39,7 @@ public class DataGridServerTests : TestContext
     }
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, bool server = true, int? total = 40, int? pageSize = 3)
-        => RenderComponent<DataGrid>(p =>
+        => Render<DataGrid>(p =>
         {
             p.Add(x => x.Label, "Patients");
             p.Add(x => x.Columns, new[] { new DataGridColumn { Id = "name", Header = "Name", Sortable = true }, new DataGridColumn { Id = "ward", Header = "Ward", Sortable = true } });
@@ -82,7 +82,7 @@ public class DataGridServerTests : TestContext
     public void Section_8_180_New_Rows_Are_Shown_At_Once_In_The_Order_Given_With_HoldOrder_On()
     {
         var cut = Render(p => p.Add(x => x.HoldOrder, true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { Loaded[1], Loaded[2], Loaded[0] }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { Loaded[1], Loaded[2], Loaded[0] }));
         Assert.Equal("Ann|Bea|Cai", Names(cut));
     }
 
@@ -166,9 +166,9 @@ public class DataGridServerTests : TestContext
         var cut = Render(p => p.Add(x => x.Page, 2));
         cut.Find("input[type=search]").Input("a");
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Busy, true));
+        cut.Render(p => p.Add(x => x.Busy, true));
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { Loaded[1] }).Add(x => x.TotalRows, 1).Add(x => x.Busy, false));
+        cut.Render(p => p.Add(x => x.Rows, new[] { Loaded[1] }).Add(x => x.TotalRows, 1).Add(x => x.Busy, false));
         Assert.Equal("Page 1 of 1 (1 rows)", Status(cut));
     }
 
@@ -178,7 +178,7 @@ public class DataGridServerTests : TestContext
         var cut = Render();
         cut.Find("select").Change("name");
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { Loaded[0], Loaded[1] }).Add(x => x.TotalRows, 2));
+        cut.Render(p => p.Add(x => x.Rows, new[] { Loaded[0], Loaded[1] }).Add(x => x.TotalRows, 2));
         Assert.Equal("Page 1 of 1 (2 rows)", Status(cut));
     }
 
@@ -187,11 +187,11 @@ public class DataGridServerTests : TestContext
     {
         var cut = Render();
         cut.Find("input[type=search]").Input("a");
-        cut.SetParametersAndRender(p => p.Add(x => x.Busy, true).Add(x => x.TotalRows, 5));
+        cut.Render(p => p.Add(x => x.Busy, true).Add(x => x.TotalRows, 5));
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Busy, false).Add(x => x.Failed, NotLoaded));
+        cut.Render(p => p.Add(x => x.Busy, false).Add(x => x.Failed, NotLoaded));
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Failed, (RenderFragment?)null));
+        cut.Render(p => p.Add(x => x.Failed, (RenderFragment?)null));
         Assert.Equal("Page 1 of 2 (5 rows)", Status(cut));
     }
 
@@ -200,10 +200,10 @@ public class DataGridServerTests : TestContext
     {
         var cut = Render();
         cut.Find("input[type=search]").Input("a");
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, Loaded.ToArray()));
+        cut.Render(p => p.Add(x => x.Rows, Loaded.ToArray()));
         Assert.Equal("", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Busy, true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Busy, false));
+        cut.Render(p => p.Add(x => x.Busy, true));
+        cut.Render(p => p.Add(x => x.Busy, false));
         Assert.Equal("Page 1 of 14 (40 rows)", Status(cut));
     }
 
@@ -211,7 +211,7 @@ public class DataGridServerTests : TestContext
     public void Section_8_182_Rows_That_Arrive_With_No_Search_Asked_For_Are_Not_Announced()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { Loaded[1] }).Add(x => x.TotalRows, 1));
+        cut.Render(p => p.Add(x => x.Rows, new[] { Loaded[1] }).Add(x => x.TotalRows, 1));
         Assert.Equal("", Status(cut));
     }
 

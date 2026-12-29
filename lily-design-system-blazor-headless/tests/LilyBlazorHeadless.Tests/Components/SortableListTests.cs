@@ -7,14 +7,14 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SortableListTests : TestContext
+public class SortableListTests : BunitContext
 {
     public SortableListTests() => JSInterop.SetupModule(SortableList.ModulePath).SetupModule("attach", _ => true);
 
     [Fact]
     public void Is_a_named_ordered_list_with_its_items()
     {
-        var cut = RenderComponent<SortableList>(p => p
+        var cut = Render<SortableList>(p => p
             .Add(x => x.Label, "Priorities")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value")
@@ -28,7 +28,7 @@ public class SortableListTests : TestContext
     [Fact]
     public void Attaches_the_focus_keeper_to_its_own_list()
     {
-        var cut = RenderComponent<SortableList>(p => p.Add(x => x.Label, "Priorities"));
+        var cut = Render<SortableList>(p => p.Add(x => x.Label, "Priorities"));
         var attach = JSInterop.Invocations.Single(i => i.Identifier == "attach");
         Assert.Single(attach.Arguments);
         Assert.IsType<ElementReference>(attach.Arguments[0]);
@@ -44,15 +44,15 @@ public class SortableListTests : TestContext
     [Fact]
     public void A_later_render_attaches_nothing_more()
     {
-        var cut = RenderComponent<SortableList>(p => p.Add(x => x.Label, "Priorities"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Label, "Your priorities"));
+        var cut = Render<SortableList>(p => p.Add(x => x.Label, "Priorities"));
+        cut.Render(p => p.Add(x => x.Label, "Your priorities"));
         Assert.Single(JSInterop.Invocations, i => i.Identifier == "attach");
         Assert.Equal("Your priorities", cut.Find("ol").GetAttribute("aria-label"));
     }
 }
 
 // A server-rendered list may leave the page between the two browser calls.
-public class SortableListLifetimeTests : TestContext
+public class SortableListLifetimeTests : BunitContext
 {
     private sealed class HeldRuntime(string hold) : IJSRuntime, IJSObjectReference
     {
@@ -85,7 +85,7 @@ public class SortableListLifetimeTests : TestContext
     {
         var runtime = new HeldRuntime(hold);
         Services.AddSingleton<IJSRuntime>(runtime);
-        var cut = RenderComponent<SortableList>(p => p.Add(x => x.Label, "Order"));
+        var cut = Render<SortableList>(p => p.Add(x => x.Label, "Order"));
         Assert.Contains(hold, runtime.Calls);
         await cut.InvokeAsync(async () => await cut.Instance.DisposeAsync());
         runtime.Resume.SetResult();
@@ -100,10 +100,10 @@ public class SortableListLifetimeTests : TestContext
     {
         var runtime = new HeldRuntime("import");
         Services.AddSingleton<IJSRuntime>(runtime);
-        var cut = RenderComponent<SortableListItem>(p => p.Add(x => x.MoveUpLabel, "Up").Add(x => x.MoveDownLabel, "Down"));
+        var cut = Render<SortableListItem>(p => p.Add(x => x.MoveUpLabel, "Up").Add(x => x.MoveDownLabel, "Down"));
         cut.Find(".sortable-list-item-down").Click();
         Assert.Contains("import", runtime.Calls);
-        DisposeComponents();
+        await DisposeComponentsAsync();
         runtime.Resume.SetResult();
         await runtime.Released.Task.WaitAsync(TimeSpan.FromSeconds(3));
         Assert.Equal(["import", "release"], runtime.Calls);

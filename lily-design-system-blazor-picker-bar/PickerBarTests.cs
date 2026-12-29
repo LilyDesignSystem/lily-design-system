@@ -10,7 +10,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class PickerBarTests : TestContext
+public class PickerBarTests : BunitContext
 {
     private static readonly PickerBarLabels Labels = new()
     {
@@ -38,7 +38,7 @@ public class PickerBarTests : TestContext
 
     private IRenderedComponent<PickerBar> RenderBar(
         System.Action<ComponentParameterCollectionBuilder<PickerBar>>? extra = null)
-        => RenderComponent<PickerBar>(p =>
+        => Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, Labels);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -264,7 +264,7 @@ public class PickerBarTests : TestContext
 
     private IRenderedComponent<PickerBar> RenderBarWithLinks(
         System.Action<ComponentParameterCollectionBuilder<PickerBar>>? extra = null)
-        => RenderComponent<PickerBar>(p =>
+        => Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, LabelsWithLink);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -291,7 +291,7 @@ public class PickerBarTests : TestContext
         Assert.Empty(none.FindAll(".link-picker"));
         Assert.Contains("search-picker", none.Find(".picker-bar > div").GetAttribute("class"));
 
-        var empty = RenderComponent<PickerBar>(p =>
+        var empty = Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, LabelsWithLink);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -338,7 +338,7 @@ public class PickerBarTests : TestContext
     [Fact]
     public void Section_T1_TimeZonePicker_Renders_After_The_Locale_Picker_When_Label_And_Locale_Are_Given()
     {
-        var cut = RenderComponent<PickerBar>(p =>
+        var cut = Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, LabelsWithTimeZone);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -355,7 +355,7 @@ public class PickerBarTests : TestContext
     {
         Assert.Empty(RenderBar().FindAll(".time-zone-picker"));
         Assert.Empty(RenderBar(p => p.Add(x => x.TimeZoneLocale, "en")).FindAll(".time-zone-picker"));
-        var noLocale = RenderComponent<PickerBar>(p =>
+        var noLocale = Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, LabelsWithTimeZone);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -367,7 +367,7 @@ public class PickerBarTests : TestContext
     [Fact]
     public void Section_T3_TimeZoneAttributes_Reach_The_TimeZonePicker()
     {
-        var cut = RenderComponent<PickerBar>(p =>
+        var cut = Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, LabelsWithTimeZone);
             p.Add(x => x.ThemesUrl, ThemesUrl);
@@ -382,7 +382,7 @@ public class PickerBarTests : TestContext
     [Fact]
     public void Without_Labels_Search_there_is_no_search_picker_and_theme_comes_first()
     {
-        var cut = RenderComponent<PickerBar>(p =>
+        var cut = Render<PickerBar>(p =>
         {
             p.Add(x => x.Labels, Labels with { Search = null, SearchInput = null, SearchSubmit = null });
             p.Add(x => x.ThemesUrl, ThemesUrl);

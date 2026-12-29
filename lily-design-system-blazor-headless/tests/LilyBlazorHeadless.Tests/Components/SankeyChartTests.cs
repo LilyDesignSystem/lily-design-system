@@ -4,13 +4,13 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SankeyChartTests : TestContext
+public class SankeyChartTests : BunitContext
 {
     private const string Svg = "<svg data-testid=\"art\" viewBox=\"0 0 10 10\"><circle r=\"4\" /></svg>";
     private const string Table = "<table><caption>Values</caption><tbody><tr><th scope=\"row\">A</th><td>1</td></tr></tbody></table>";
 
     private IRenderedComponent<SankeyChart> Render(Action<Bunit.ComponentParameterCollectionBuilder<SankeyChart>>? extra = null) =>
-        RenderComponent<SankeyChart>(p => { p.Add(x => x.Label, "Quarterly figures").AddChildContent(Svg); extra?.Invoke(p); });
+        Render<SankeyChart>(p => { p.Add(x => x.Label, "Quarterly figures").AddChildContent(Svg); extra?.Invoke(p); });
 
     [Fact] public void Renders_figure_with_base_class() => Assert.NotNull(Render().Find("figure.sankey-chart"));
     [Fact]

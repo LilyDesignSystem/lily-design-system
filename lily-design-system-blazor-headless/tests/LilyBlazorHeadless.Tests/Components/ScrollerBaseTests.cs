@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ScrollerBaseTests : TestContext
+public class ScrollerBaseTests : BunitContext
 {
     public ScrollerBaseTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<ScrollerBase> Make(Action<ComponentParameterCollectionBuilder<ScrollerBase>>? more = null) =>
-        RenderComponent<ScrollerBase>(p =>
+        Render<ScrollerBase>(p =>
         {
             p.Add(x => x.Label, "Story");
             more?.Invoke(p);
@@ -54,7 +54,7 @@ public class ScrollerBaseTests : TestContext
     [Fact]
     public void Is_a_named_group_when_labelled()
     {
-        var cut = RenderComponent<ScrollerBase>(p => p
+        var cut = Render<ScrollerBase>(p => p
             .AddChildContent("body")
             .Add(x => x.Label, "Story"));
         var root = cut.Find(".scroller-base");
@@ -65,7 +65,7 @@ public class ScrollerBaseTests : TestContext
     [Fact]
     public void Has_no_role_without_a_label()
     {
-        var cut = RenderComponent<ScrollerBase>(p => p.AddChildContent("body"));
+        var cut = Render<ScrollerBase>(p => p.AddChildContent("body"));
         Assert.False(cut.Find(".scroller-base").HasAttribute("role"));
     }
 }

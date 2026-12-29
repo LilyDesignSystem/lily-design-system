@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BadgeTests : TestContext
+public class BadgeTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Badge>(p => p
+        var cut = Render<Badge>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".badge");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Badge>(p => p
+        var cut = Render<Badge>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".badge");
@@ -31,7 +31,7 @@ public class BadgeTests : TestContext
     [InlineData(true)]
     public void Blank_labels_leave_the_visible_badge_available(bool live)
     {
-        var root = RenderComponent<Badge>(p => p
+        var root = Render<Badge>(p => p
             .Add(x => x.Label, " \u00A0")
             .Add(x => x.Live, live)
             .AddChildContent("3")).Find(".badge");
@@ -43,7 +43,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void A_reference_alone_names_a_static_badge()
     {
-        var root = RenderComponent<Badge>(p => p
+        var root = Render<Badge>(p => p
             .AddUnmatched("aria-labelledby", "count context")
             .AddChildContent("3")).Find(".badge");
         Assert.Equal("img", root.GetAttribute("role"));
@@ -56,7 +56,7 @@ public class BadgeTests : TestContext
     [InlineData("\t\u00A0", "Unread")]
     public void Forwarded_labels_override_only_with_nonblank_text(string forwarded, string expected)
     {
-        var root = RenderComponent<Badge>(p => p
+        var root = Render<Badge>(p => p
             .Add(x => x.Live, true)
             .Add(x => x.Label, "Unread")
             .AddUnmatched("aria-label", forwarded)
@@ -72,7 +72,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void Plain_span_by_default()
     {
-        var root = RenderComponent<Badge>(p => p.AddChildContent("New")).Find(".badge");
+        var root = Render<Badge>(p => p.AddChildContent("New")).Find(".badge");
         Assert.False(root.HasAttribute("role"));
         Assert.False(root.HasAttribute("aria-label"));
     }
@@ -80,7 +80,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void Label_makes_a_static_badge_role_img()
     {
-        var root = RenderComponent<Badge>(p => p
+        var root = Render<Badge>(p => p
             .AddChildContent("3")
             .Add(x => x.Label, "3 unread messages")).Find(".badge");
         Assert.Equal("img", root.GetAttribute("role"));
@@ -90,7 +90,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void Live_makes_it_role_status()
     {
-        var root = RenderComponent<Badge>(p => p
+        var root = Render<Badge>(p => p
             .AddChildContent("4")
             .Add(x => x.Live, true)).Find(".badge");
         Assert.Equal("status", root.GetAttribute("role"));
@@ -99,7 +99,7 @@ public class BadgeTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Badge>(p => p
+        var cut = Render<Badge>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".badge");

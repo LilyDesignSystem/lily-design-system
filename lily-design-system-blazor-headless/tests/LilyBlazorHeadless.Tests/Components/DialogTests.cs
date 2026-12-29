@@ -8,7 +8,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // tasks.md P14-T4: the dialog is opened with showModal() through Drawer.razor.js (ModalDialogBase). bUnit mocks the
 // JS, so these tests assert the markup, the open/close state and the module call; the Tab trap and inert page are the
 // browser's part.
-public class DialogTests : TestContext
+public class DialogTests : BunitContext
 {
     public DialogTests()
     {
@@ -16,7 +16,7 @@ public class DialogTests : TestContext
     }
 
     private IRenderedComponent<Dialog> Render(Action<ComponentParameterCollectionBuilder<Dialog>>? more = null, bool open = true) =>
-        RenderComponent<Dialog>(p =>
+        Render<Dialog>(p =>
         {
             p.Add(x => x.Label, "Settings").Add(x => x.Open, open).AddChildContent("<button>Inside</button>");
             more?.Invoke(p);
@@ -136,7 +136,7 @@ public class DialogTests : TestContext
         var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
         Assert.Equal(_cancel, open.Arguments[2]);
         Assert.Equal(_cancel, open.Arguments[3]);
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         var close = Assert.Single(JSInterop.Invocations, i => i.Identifier == "close");
         Assert.Equal(_cancel, Assert.Single(close.Arguments));
     }
@@ -148,7 +148,7 @@ public class DialogTests : TestContext
         var open = Assert.Single(JSInterop.Invocations, i => i.Identifier == "open");
         Assert.Null(open.Arguments[2]);
         Assert.Null(open.Arguments[3]);
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Empty(Assert.Single(JSInterop.Invocations, i => i.Identifier == "close").Arguments);
     }
 

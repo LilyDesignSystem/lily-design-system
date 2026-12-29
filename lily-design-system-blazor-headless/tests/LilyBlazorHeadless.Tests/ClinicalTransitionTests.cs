@@ -9,7 +9,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests;
 
 // bin/generate-clinical-transitions exports shared/clinical-transitions.ts to this test project.
-public class ClinicalTransitionTests : TestContext
+public class ClinicalTransitionTests : BunitContext
 {
     private record Transition(string Id, string Component, Step[] Steps, string[] Rules, string Finding, string Title);
     private record Step(Dictionary<string, JsonElement> Props, Expected Expect, Entry[]? Entries, ActionStep? Act);
@@ -62,9 +62,9 @@ public class ClinicalTransitionTests : TestContext
                 values[nameof(DecisionSupportCard.OnDismiss)] = EventCallback.Factory.Create<string?>(this, dismissed.Add);
 
             if (cut is null)
-                cut = RenderComponent<DynamicComponent>(p => p.Add(x => x.Type, type).Add(x => x.Parameters, values));
+                cut = Render<DynamicComponent>(p => p.Add(x => x.Type, type).Add(x => x.Parameters, values));
             else
-                cut.SetParametersAndRender(p => p.Add(x => x.Parameters, values));
+                cut.Render(p => p.Add(x => x.Parameters, values));
 
             if (step.Act?.Choose is string reason) cut.Find("select").Change(reason);
             if (step.Act?.Dismiss == true)
@@ -87,7 +87,7 @@ public class ClinicalTransitionTests : TestContext
         }
     };
 
-    private static void Check(IRenderedFragment cut, Expected expected, List<string?> dismissed)
+    private static void Check(IRenderedComponent<Microsoft.AspNetCore.Components.IComponent> cut, Expected expected, List<string?> dismissed)
     {
         var text = Regex.Replace(string.Concat(cut.Nodes.Select(node => node.TextContent)), @"\s+", " ");
         var attributes = cut.FindAll("*").SelectMany(el => el.Attributes).Select(a => a.Value).ToArray();

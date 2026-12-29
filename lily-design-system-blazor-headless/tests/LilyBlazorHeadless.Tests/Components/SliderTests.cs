@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SliderTests : TestContext
+public class SliderTests : BunitContext
 {
     public SliderTests()
     {
@@ -14,7 +14,7 @@ public class SliderTests : TestContext
     }
 
     private IRenderedComponent<Slider> Make(Action<ComponentParameterCollectionBuilder<Slider>>? more = null) =>
-        RenderComponent<Slider>(p =>
+        Render<Slider>(p =>
         {
             p
             .Add(x => x.Label, "Volume");
@@ -86,7 +86,7 @@ public class SliderTests : TestContext
         var cut = Make(p => p.Add(x => x.Min, 100).Add(x => x.Max, 150.25).Add(x => x.Step, 0.25)
             .Add(x => x.ValueChanged, (double value) => edits.Add(value)));
         cut.Find("input").Input("180");
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         cut.Find("input").Input("140");
         Assert.Equal(new double[] { 150.25 }, edits);
     }

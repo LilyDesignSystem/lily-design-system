@@ -12,7 +12,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerTests : TestContext
+public class ThemePickerTests : BunitContext
 {
     // In the order the picker lists them: alphabetical by the name shown (spec/theme-picker, "Order of themes").
     private static readonly string[] Themes = { "abyss", "dark", "light" };
@@ -30,7 +30,7 @@ public class ThemePickerTests : TestContext
     }
 
     private IRenderedComponent<ThemePicker> RenderDefault()
-        => RenderComponent<ThemePicker>(p => p
+        => Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes));
@@ -89,7 +89,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public void Section_7_3_AriaLabel_Names_Button_And_Listbox()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Choose theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes));
@@ -105,7 +105,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public async Task Section_7_4_One_Option_Per_Theme_Hidden_Input_Carries_Name_And_Value()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -181,7 +181,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public void Section_7_7_Default_Labels_TitleCase_And_Overrideable()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "light", "dark" }));
@@ -198,7 +198,7 @@ public class ThemePickerTests : TestContext
             Assert.DoesNotContain("default", label, System.StringComparison.OrdinalIgnoreCase);
         }
 
-        var cut2 = RenderComponent<ThemePicker>(p => p
+        var cut2 = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "light", "dark" })
@@ -340,7 +340,7 @@ public class ThemePickerTests : TestContext
     public async Task Section_7_13_Enter_Selects_The_Active_Option_Applies_And_Closes()
     {
         var changed = "";
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -384,7 +384,7 @@ public class ThemePickerTests : TestContext
     public async Task Section_7_14_Escape_Closes_Without_Changing_The_Value()
     {
         var changed = "";
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -432,7 +432,7 @@ public class ThemePickerTests : TestContext
     public async Task Section_7_16_Clicking_An_Option_Selects_And_Closes()
     {
         var valueChanged = "";
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -490,7 +490,7 @@ public class ThemePickerTests : TestContext
     public async Task Section_7_18_Initial_Value_Resolves_To_Light_Or_First()
     {
         var observed = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -500,7 +500,7 @@ public class ThemePickerTests : TestContext
         Assert.Equal("light", observed);
 
         var observed2 = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "dark", "abyss" })
@@ -535,7 +535,7 @@ public class ThemePickerTests : TestContext
         var noKey = ThemePicker.BuildApplyScript("theme", "/assets/themes/dark.css", "dark", null);
         Assert.DoesNotContain("localStorage.setItem", noKey);
 
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -563,7 +563,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public async Task Section_7_21_Explicit_Value_Wins()
     {
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -593,7 +593,7 @@ public class ThemePickerTests : TestContext
 
         // The rendered option labels come from the very same function, so
         // consumers can reproduce them without duplicating the rule.
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "high-contrast", "dark" }));
@@ -643,7 +643,7 @@ public class ThemePickerTests : TestContext
         JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
 
         var observed = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -666,7 +666,7 @@ public class ThemePickerTests : TestContext
         JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
 
         var observed = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -691,7 +691,7 @@ public class ThemePickerTests : TestContext
         JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
 
         var observed = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -709,7 +709,7 @@ public class ThemePickerTests : TestContext
         JSInterop.Setup<string?>("eval", _ => true).SetResult("not-a-theme");
 
         var observed = "";
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -728,7 +728,7 @@ public class ThemePickerTests : TestContext
     {
         JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
 
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -762,7 +762,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public void Section_7_23_AdditionalAttributes_Spread_Onto_The_Root()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -788,7 +788,7 @@ public class ThemePickerTests : TestContext
             builder.CloseElement();
         };
 
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -874,7 +874,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public async Task Section_7_27_A_Repeated_Typeahead_Character_Cycles_Through_Its_Matches()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "dark", "dim", "dracula", "light" }));
@@ -899,7 +899,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public async Task Section_7_27_A_MultiCharacter_Buffer_Refines_From_The_Active_Option()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, new[] { "dark", "dim", "dracula", "light" }));
@@ -919,7 +919,7 @@ public class ThemePickerTests : TestContext
     public async Task Section_7_28_PageUp_And_PageDown_Move_The_Cursor_By_Ten_Clamped()
     {
         var many = Enumerable.Range(0, 25).Select(i => $"t{i:D2}").ToArray();
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, many));
@@ -946,7 +946,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public async Task Section_7_29_An_Empty_List_Opens_Without_AriaActivedescendant()
     {
-        var cut = RenderComponent<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, System.Array.Empty<string>()));
@@ -1004,7 +1004,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public void ThemeColor_ParameterReachesTheInteropCall()
     {
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -1016,7 +1016,7 @@ public class ThemePickerTests : TestContext
     [Fact]
     public void ThemeColor_OffByDefault_NeverReadsTheBrandColour()
     {
-        RenderComponent<ThemePicker>(p => p
+        Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
@@ -1177,7 +1177,7 @@ public class ThemePickerTests : TestContext
     }
 }
 
-public class ThemePickerOpenStateTests : TestContext
+public class ThemePickerOpenStateTests : BunitContext
 {
     public ThemePickerOpenStateTests()
     {
@@ -1188,7 +1188,7 @@ public class ThemePickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? configure = null)
-        => RenderComponent<ThemePicker>(p =>
+        => Render<ThemePicker>(p =>
         {
             p.Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, "/assets/themes/").Add(x => x.Themes, new[] { "light", "dark", "abyss" });
             configure?.Invoke(p);
@@ -1224,9 +1224,9 @@ public class ThemePickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 
@@ -1253,7 +1253,7 @@ public class ThemePickerOpenStateTests : TestContext
 }
 
 /// <summary>variant="select" (§select, RFC 3 prototype; ported from the Svelte reference 2026-10-30).</summary>
-public class ThemePickerSelectVariantTests : TestContext
+public class ThemePickerSelectVariantTests : BunitContext
 {
     private static readonly string[] Themes = { "light", "dark", "abyss" };
     private const string UrlTrailing = "/assets/themes/";
@@ -1268,7 +1268,7 @@ public class ThemePickerSelectVariantTests : TestContext
 
     private IRenderedComponent<ThemePicker> RenderSelect(
         Action<ComponentParameterCollectionBuilder<ThemePicker>>? more = null, string label = "Colour theme")
-        => RenderComponent<ThemePicker>(p =>
+        => Render<ThemePicker>(p =>
         {
             p.Add(x => x.Label, label).Add(x => x.ThemesUrl, UrlTrailing).Add(x => x.Themes, Themes)
              .Add(x => x.Variant, "select");
@@ -1345,7 +1345,7 @@ public class ThemePickerSelectVariantTests : TestContext
     {
         var cut = RenderSelect(p => p.Add(x => x.Value, "dark"));
         Assert.True(cut.Find("option[value=dark]").HasAttribute("selected"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, "abyss"));
+        cut.Render(p => p.Add(x => x.Value, "abyss"));
         Assert.True(cut.Find("option[value=abyss]").HasAttribute("selected"));
     }
 

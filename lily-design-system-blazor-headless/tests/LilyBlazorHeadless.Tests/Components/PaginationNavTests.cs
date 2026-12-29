@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PaginationNavTests : TestContext
+public class PaginationNavTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<PaginationNav>(p => p
+        var cut = Render<PaginationNav>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".pagination-nav");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class PaginationNavTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<PaginationNav>(p => p
+        var cut = Render<PaginationNav>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".pagination-nav");
@@ -28,7 +28,7 @@ public class PaginationNavTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<PaginationNav>(p => p
+        var cut = Render<PaginationNav>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".pagination-nav");
@@ -38,7 +38,7 @@ public class PaginationNavTests : TestContext
     [Fact]
     public void Names_itself_with_aria_label()
     {
-        var cut = RenderComponent<PaginationNav>(p => p.Add(x => x.Label, "Name"));
+        var cut = Render<PaginationNav>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("nav.pagination-nav").GetAttribute("aria-label"));
     }
 }

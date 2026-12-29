@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class RangeFieldsetTests : TestContext
+public class RangeFieldsetTests : BunitContext
 {
     public RangeFieldsetTests()
     {
@@ -19,7 +19,7 @@ public class RangeFieldsetTests : TestContext
     {
         var cut = Render(p => p.Add(x => x.Minimum, 90).Add(x => x.Maximum, 45.5)
             .Add(x => x.Step, 0.5).AddUnmatched("form", "prices"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 10).Add(x => x.Maximum, 70));
+        cut.Render(p => p.Add(x => x.Minimum, 10).Add(x => x.Maximum, 70));
         var call = Assert.Single(JSInterop.Invocations["attachRangePairReset"]);
         Assert.Equal(45.5, call.Arguments[1]);
         Assert.Equal(45.5, call.Arguments[2]);
@@ -47,7 +47,7 @@ public class RangeFieldsetTests : TestContext
             .Add(x => x.MinimumChanged, value => lows.Add(value))
             .Add(x => x.MaximumChanged, value => highs.Add(value))
             .Add(x => x.OnChange, pair => changes.Add(pair)));
-        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55)
+        cut.Render(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55)
             .Add(x => x.Min, 30).Add(x => x.Max, 70).Add(x => x.Disabled, true));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(20.5, 80.5));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(30, 70));
@@ -71,7 +71,7 @@ public class RangeFieldsetTests : TestContext
         var changes = new List<(double, double)>();
         var cut = Render(p => p.Add(x => x.Minimum, 20).Add(x => x.Maximum, 80)
             .Add(x => x.OnChange, pair => changes.Add(pair)));
-        cut.SetParametersAndRender(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55));
+        cut.Render(p => p.Add(x => x.Minimum, 35).Add(x => x.Maximum, 55));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(20, 80));
         await cut.FindAll("input")[lower ? 0 : 1].InputAsync(new ChangeEventArgs { Value = lower ? "95" : "5" });
         Assert.Equal([(20d, 80d), lower ? (80d, 80d) : (20d, 20d)], changes);
@@ -222,7 +222,7 @@ public class RangeFieldsetTests : TestContext
     }
 
     private IRenderedComponent<RangeFieldset> Render(Action<ComponentParameterCollectionBuilder<RangeFieldset>>? more = null) =>
-        RenderComponent<RangeFieldset>(p =>
+        Render<RangeFieldset>(p =>
         {
             p.Add(x => x.Legend, "Price")
              .Add(x => x.MinimumLabel, "Lowest price")
@@ -334,7 +334,7 @@ public class RangeFieldsetTests : TestContext
             .Add(x => x.Disabled, true).Add(x => x.OnChange, pair => changes.Add(pair)));
         var low = cut.Find(".range-fieldset-minimum");
         await low.InputAsync(new ChangeEventArgs { Value = "30" });
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Render(p => p.Add(x => x.Disabled, false));
         foreach (var invalid in new[] { "bad", "NaN", "Infinity" })
             await low.InputAsync(new ChangeEventArgs { Value = invalid });
         Assert.Empty(changes);
@@ -346,7 +346,7 @@ public class RangeFieldsetTests : TestContext
     [Fact]
     public void A_limit_that_is_no_number_falls_back_to_the_native_scale()
     {
-        var cut = RenderComponent<RangeFieldset>(p => p
+        var cut = Render<RangeFieldset>(p => p
             .Add(x => x.Legend, "Price")
             .Add(x => x.Min, double.NaN).Add(x => x.Max, double.PositiveInfinity)
             .Add(x => x.Minimum, -5).Add(x => x.Maximum, 500));

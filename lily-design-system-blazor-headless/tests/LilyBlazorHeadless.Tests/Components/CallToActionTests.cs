@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CallToActionTests : TestContext
+public class CallToActionTests : BunitContext
 {
     public CallToActionTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<CallToAction> Make(Action<ComponentParameterCollectionBuilder<CallToAction>>? more = null) =>
-        RenderComponent<CallToAction>(p =>
+        Render<CallToAction>(p =>
         {
             p.AddUnmatched("data-root", "1");
             more?.Invoke(p);

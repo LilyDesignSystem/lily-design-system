@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PostalCodeViewTests : TestContext
+public class PostalCodeViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<PostalCodeView>(p => p
+        var cut = Render<PostalCodeView>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".postal-code-view");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class PostalCodeViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<PostalCodeView>(p => p
+        var cut = Render<PostalCodeView>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".postal-code-view");
@@ -28,7 +28,7 @@ public class PostalCodeViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<PostalCodeView>(p => p
+        var cut = Render<PostalCodeView>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".postal-code-view");
@@ -38,7 +38,7 @@ public class PostalCodeViewTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<PostalCodeView>();
+        var cut = Render<PostalCodeView>();
         Assert.False(cut.Find(".postal-code-view").HasAttribute("aria-label"));
     }
 
@@ -46,7 +46,7 @@ public class PostalCodeViewTests : TestContext
     [Fact]
     public void Text_is_the_content_and_children_win()
     {
-        Assert.Equal("SW1A 1AA", RenderComponent<PostalCodeView>(p => p.Add(x => x.Text, "SW1A 1AA")).Find(".postal-code-view").TextContent);
-        Assert.Equal("Mine", RenderComponent<PostalCodeView>(p => p.Add(x => x.Text, "x").AddChildContent("Mine")).Find(".postal-code-view").TextContent);
+        Assert.Equal("SW1A 1AA", Render<PostalCodeView>(p => p.Add(x => x.Text, "SW1A 1AA")).Find(".postal-code-view").TextContent);
+        Assert.Equal("Mine", Render<PostalCodeView>(p => p.Add(x => x.Text, "x").AddChildContent("Mine")).Find(".postal-code-view").TextContent);
     }
 }

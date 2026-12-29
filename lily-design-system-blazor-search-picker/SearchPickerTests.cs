@@ -13,7 +13,7 @@
 //    the browser to focus. Same mechanism as SharePickerTests.
 //
 // 2. Navigation. The default navigation is NavigationManager.NavigateTo(href,
-//    forceLoad: true); bUnit registers a FakeNavigationManager that records
+//    forceLoad: true); bUnit registers a BunitNavigationManager that records
 //    each call in History, which is the C# equivalent of the canonical suite
 //    stubbing location.assign.
 //
@@ -43,7 +43,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class SearchPickerTests : TestContext
+public class SearchPickerTests : BunitContext
 {
     private const string LabelText = "Search this site";
     private const string InputLabelText = "Search terms";
@@ -106,7 +106,7 @@ public class SearchPickerTests : TestContext
 
     private IRenderedComponent<SearchPicker> Render(
         Action<ComponentParameterCollectionBuilder<SearchPicker>>? extra = null)
-        => RenderComponent<SearchPicker>(p =>
+        => Render<SearchPicker>(p =>
         {
             p.Add(x => x.Label, LabelText)
              .Add(x => x.InputLabel, InputLabelText)
@@ -419,7 +419,7 @@ public class SearchPickerTests : TestContext
     [Fact]
     public void Section_7_14_Without_Navigate_The_Default_Is_A_Forced_Load()
     {
-        var nav = Services.GetRequiredService<FakeNavigationManager>();
+        var nav = Services.GetRequiredService<BunitNavigationManager>();
 
         var cut = Render();
         cut.Find("button.search-picker-button").Click();
@@ -818,7 +818,7 @@ public class SearchPickerTests : TestContext
     }
 }
 
-public class SearchPickerOpenStateTests : TestContext
+public class SearchPickerOpenStateTests : BunitContext
 {
     public SearchPickerOpenStateTests()
     {
@@ -829,7 +829,7 @@ public class SearchPickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<SearchPicker> Render(Action<ComponentParameterCollectionBuilder<SearchPicker>>? configure = null)
-        => RenderComponent<SearchPicker>(p =>
+        => Render<SearchPicker>(p =>
         {
             p.Add(x => x.Label, "Find").Add(x => x.InputLabel, "Query").Add(x => x.SubmitLabel, "Go");
             configure?.Invoke(p);
@@ -865,9 +865,9 @@ public class SearchPickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ScrollerVideoTests : TestContext
+public class ScrollerVideoTests : BunitContext
 {
     public ScrollerVideoTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<ScrollerVideo> Make(Action<ComponentParameterCollectionBuilder<ScrollerVideo>>? more = null) =>
-        RenderComponent<ScrollerVideo>(p =>
+        Render<ScrollerVideo>(p =>
         {
             p.Add(x => x.Src, "/a.webm").Add(x => x.Label, "Story").Add(x => x.Alt, "A river");
             more?.Invoke(p);
@@ -55,7 +55,7 @@ public class ScrollerVideoTests : TestContext
     [Fact]
     public void Is_a_named_group_when_labelled()
     {
-        var cut = RenderComponent<ScrollerVideo>(p => p
+        var cut = Render<ScrollerVideo>(p => p
             .AddChildContent("body")
             .Add(x => x.Alt, "Alt")
             .Add(x => x.Label, "Story"));

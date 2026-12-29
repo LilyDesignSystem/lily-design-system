@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MeasurementUnitInputTests : TestContext
+public class MeasurementUnitInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<MeasurementUnitInput>(p => { });
+        var cut = Render<MeasurementUnitInput>();
         var root = cut.Find(".measurement-unit-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class MeasurementUnitInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<MeasurementUnitInput>(p => p
+        var cut = Render<MeasurementUnitInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".measurement-unit-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class MeasurementUnitInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<MeasurementUnitInput>(p => p
+        var cut = Render<MeasurementUnitInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".measurement-unit-input");
         Assert.Equal("value", root.GetAttribute("data-test"));

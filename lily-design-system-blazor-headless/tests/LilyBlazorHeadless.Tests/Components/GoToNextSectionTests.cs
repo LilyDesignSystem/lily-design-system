@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class GoToNextSectionTests : TestContext
+public class GoToNextSectionTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<GoToNextSection>(p => { });
+        var cut = Render<GoToNextSection>();
         var root = cut.Find(".go-to-next-section");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class GoToNextSectionTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<GoToNextSection>(p => p
+        var cut = Render<GoToNextSection>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".go-to-next-section");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class GoToNextSectionTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<GoToNextSection>(p => p
+        var cut = Render<GoToNextSection>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".go-to-next-section");
         Assert.Equal("value", root.GetAttribute("data-test"));

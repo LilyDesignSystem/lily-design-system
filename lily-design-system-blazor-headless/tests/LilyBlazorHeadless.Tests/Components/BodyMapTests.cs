@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BodyMapTests : TestContext
+public class BodyMapTests : BunitContext
 {
     private static readonly BodyMapRegion[] Regions = [new("head", "Head"), new("left-arm", "Left arm")];
 
@@ -20,7 +20,7 @@ public class BodyMapTests : TestContext
     {
         var initial = new List<string> { "head" };
         var changes = new List<string>();
-        var cut = RenderComponent<BodyMap>(p => p.Add(x => x.Label, "Pain").Add(x => x.Regions, Regions)
+        var cut = Render<BodyMap>(p => p.Add(x => x.Label, "Pain").Add(x => x.Regions, Regions)
             .Add(x => x.Form, "survey").Add(x => x.Name, "sites").Add(x => x.Selected, initial)
             .Add(x => x.SelectedChanged, (IReadOnlyList<string> s) => changes.Add(string.Join(",", s)))
             .Add(x => x.Drawing, (IReadOnlyList<string> selected) => b => b.AddContent(0, string.Join(",", selected))));
@@ -39,7 +39,7 @@ public class BodyMapTests : TestContext
     public void Is_a_fieldset_whose_regions_are_checkboxes_and_whose_drawing_gets_the_choice()
     {
         IReadOnlyList<string>? chosen = null;
-        var cut = RenderComponent<BodyMap>(p => p
+        var cut = Render<BodyMap>(p => p
             .Add(x => x.Label, "Where is the pain?").Add(x => x.Regions, Regions).Add(x => x.Name, "sites")
             .Add(x => x.SelectedChanged, (IReadOnlyList<string> s) => chosen = s)
             .Add(x => x.Drawing, (IReadOnlyList<string> selected) => b => b.AddMarkupContent(0, $"<svg data-chosen=\"{string.Join(",", selected)}\"></svg>")));

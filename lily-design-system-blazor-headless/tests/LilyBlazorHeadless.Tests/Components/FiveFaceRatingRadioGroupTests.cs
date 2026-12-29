@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FiveFaceRatingRadioGroupTests : TestContext
+public class FiveFaceRatingRadioGroupTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<FiveFaceRatingRadioGroup>(p => p
+        var cut = Render<FiveFaceRatingRadioGroup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".five-face-rating-radio-group");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class FiveFaceRatingRadioGroupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<FiveFaceRatingRadioGroup>(p => p
+        var cut = Render<FiveFaceRatingRadioGroup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".five-face-rating-radio-group");
@@ -28,7 +28,7 @@ public class FiveFaceRatingRadioGroupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<FiveFaceRatingRadioGroup>(p => p
+        var cut = Render<FiveFaceRatingRadioGroup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".five-face-rating-radio-group");
@@ -38,7 +38,7 @@ public class FiveFaceRatingRadioGroupTests : TestContext
     [Fact]
     public void Root_is_a_fieldset_with_role_radiogroup()
     {
-        var cut = RenderComponent<FiveFaceRatingRadioGroup>(p => p.AddChildContent("body"));
+        var cut = Render<FiveFaceRatingRadioGroup>(p => p.AddChildContent("body"));
         var root = cut.Find(".five-face-rating-radio-group");
         Assert.Equal("FIELDSET", root.TagName);
         Assert.Equal("radiogroup", root.GetAttribute("role"));

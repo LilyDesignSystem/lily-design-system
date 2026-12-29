@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class VideoPlayerTests : TestContext
+public class VideoPlayerTests : BunitContext
 {
     public VideoPlayerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<VideoPlayer> Make(Action<ComponentParameterCollectionBuilder<VideoPlayer>>? more = null) =>
-        RenderComponent<VideoPlayer>(p =>
+        Render<VideoPlayer>(p =>
         {
             p.Add(x => x.Src, "/a.webm").Add(x => x.Label, "Tour");
             more?.Invoke(p);

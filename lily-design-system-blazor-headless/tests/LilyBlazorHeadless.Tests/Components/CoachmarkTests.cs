@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CoachmarkTests : TestContext
+public class CoachmarkTests : BunitContext
 {
     public CoachmarkTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Coachmark> Make(Action<ComponentParameterCollectionBuilder<Coachmark>>? more = null) =>
-        RenderComponent<Coachmark>(p =>
+        Render<Coachmark>(p =>
         {
             p.Add(x => x.Title, "New").Add(x => x.DismissLabel, "Close");
             more?.Invoke(p);
@@ -39,7 +39,7 @@ public class CoachmarkTests : TestContext
     {
         var cut = Make();
         var before = JSInterop.Invocations.Count;
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Contains(JSInterop.Invocations.Skip(before), i => i.Identifier == "set" && (bool)i.Arguments[0]!);
     }
 

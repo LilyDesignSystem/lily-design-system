@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AccordionListItemTests : TestContext
+public class AccordionListItemTests : BunitContext
 {
     public AccordionListItemTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<AccordionListItem> Make(Action<ComponentParameterCollectionBuilder<AccordionListItem>>? more = null) =>
-        RenderComponent<AccordionListItem>(p =>
+        Render<AccordionListItem>(p =>
         {
             p.AddUnmatched("data-item", "1");
             more?.Invoke(p);

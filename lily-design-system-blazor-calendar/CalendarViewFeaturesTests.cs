@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class CalendarViewFeaturesTests : TestContext
+public class CalendarViewFeaturesTests : BunitContext
 {
     private static DataGridRow Values(params (string Key, object? Value)[] values)
         => new(values.Select(v => new KeyValuePair<string, object?>(v.Key, v.Value)));
@@ -52,7 +52,7 @@ public class CalendarViewFeaturesTests : TestContext
     }
 
     private IRenderedComponent<CalendarView> Render(Action<ComponentParameterCollectionBuilder<CalendarView>>? configure = null, CalendarViewMode view = CalendarViewMode.Week, IReadOnlyList<CalendarEvent>? events = null)
-        => RenderComponent<CalendarView>(p =>
+        => Render<CalendarView>(p =>
         {
             p.Add(x => x.Label, "Cal");
             p.Add(x => x.View, view);
@@ -76,7 +76,7 @@ public class CalendarViewFeaturesTests : TestContext
         cut.Find(".calendar-view-search").Input("malaga");
         Assert.Equal(new[] { "Design review" }, Titles(cut));
         Assert.Equal("1 of 3 events", Status(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.View, CalendarViewMode.Agenda));
+        cut.Render(p => p.Add(x => x.View, CalendarViewMode.Agenda));
         Assert.Equal(new[] { "Design review" }, Titles(cut));
         cut.Find("[data-calendar-export-format='copy']").Click();
         Assert.Equal(1, copy!.RowCount);
@@ -89,9 +89,9 @@ public class CalendarViewFeaturesTests : TestContext
     public void Invalid_Agenda_Anchor_Produces_No_Days_And_Last_Month_Stops_At_The_Last_Date()
     {
         var cut = Render(p => p.Add(x => x.AgendaEmptyDays, true), CalendarViewMode.Agenda);
-        cut.SetParametersAndRender(p => p.Add(x => x.AnchorDate, "2026-02-30"));
+        cut.Render(p => p.Add(x => x.AnchorDate, "2026-02-30"));
         Assert.Empty(cut.FindAll(".calendar-view-agenda-day"));
-        cut.SetParametersAndRender(p => p.Add(x => x.AnchorDate, "9999-12-31"));
+        cut.Render(p => p.Add(x => x.AnchorDate, "9999-12-31"));
         Assert.Equal(31, cut.FindAll(".calendar-view-agenda-day").Count);
         Assert.Equal("9999-12-31", cut.FindAll(".calendar-view-agenda-day").Last().GetAttribute("data-date"));
     }
@@ -112,9 +112,9 @@ public class CalendarViewFeaturesTests : TestContext
         Assert.Equal(1, copy!.RowCount);
         Assert.Contains("1900-01-01", copy.Text);
         Assert.Contains("2100-12-31", copy.Text);
-        cut.SetParametersAndRender(p => p.Add(x => x.View, CalendarViewMode.Agenda).Add(x => x.AnchorDate, "2028-02-01"));
+        cut.Render(p => p.Add(x => x.View, CalendarViewMode.Agenda).Add(x => x.AnchorDate, "2028-02-01"));
         Assert.Equal(29, Titles(cut).Count);
-        cut.SetParametersAndRender(p => p.Add(x => x.ExportScope, CalendarExportScope.All));
+        cut.Render(p => p.Add(x => x.ExportScope, CalendarExportScope.All));
         cut.Find("[data-calendar-export-format='copy']").Click();
         Assert.Equal(2, copy.RowCount);
     }
@@ -146,7 +146,7 @@ public class CalendarViewFeaturesTests : TestContext
             .Add(x => x.SelectedDates, picked).Add(x => x.Ranges, marked));
         marked.Add(new CalendarRange(day, day, "leave"));
         picked.Add(day);
-        cut.SetParametersAndRender(p => p.Add(x => x.SelectedDates, picked).Add(x => x.Ranges, marked));
+        cut.Render(p => p.Add(x => x.SelectedDates, picked).Add(x => x.Ranges, marked));
         var cell = cut.Find(".calendar-table-td[data-date='2026-01-06']");
         Assert.Equal("leave", cell.GetAttribute("data-range"));
         Assert.Equal("true", cell.GetAttribute("aria-selected"));
@@ -311,7 +311,7 @@ public class CalendarViewFeaturesTests : TestContext
     {
         var edits = new List<CalendarFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.EventFields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
+        cut.Render(p => p.Add(x => x.EventFields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
         cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
         Assert.Equal("Review Cost: not undone", Status(cut));
@@ -322,7 +322,7 @@ public class CalendarViewFeaturesTests : TestContext
     {
         var edits = new List<CalendarFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Events, new[] { new CalendarEvent { Id = "other", Date = "2026-01-06", Title = "Review", Values = Values(("cost", 5)) } }));
+        cut.Render(p => p.Add(x => x.Events, new[] { new CalendarEvent { Id = "other", Date = "2026-01-06", Title = "Review", Values = Values(("cost", 5)) } }));
         cut.Find(".calendar-view-agenda").KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
     }

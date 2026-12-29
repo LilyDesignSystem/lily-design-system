@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class QuickExitLinkTests : TestContext
+public class QuickExitLinkTests : BunitContext
 {
 #pragma warning disable BL0016 // a test stand-in for the JS runtime, and the test that drives it
     private sealed class SlowImports : IJSRuntime
@@ -30,7 +30,7 @@ public class QuickExitLinkTests : TestContext
     public QuickExitLinkTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<QuickExitLink> Link(Action<ComponentParameterCollectionBuilder<QuickExitLink>>? more = null) =>
-        RenderComponent<QuickExitLink>(p =>
+        Render<QuickExitLink>(p =>
         {
             p.Add(x => x.Href, "/safe").AddChildContent("Exit this page");
             more?.Invoke(p);

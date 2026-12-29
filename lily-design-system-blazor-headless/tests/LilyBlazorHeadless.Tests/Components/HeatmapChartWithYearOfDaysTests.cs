@@ -4,13 +4,13 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class HeatmapChartWithYearOfDaysTests : TestContext
+public class HeatmapChartWithYearOfDaysTests : BunitContext
 {
     private const string Svg = "<svg data-testid=\"art\" viewBox=\"0 0 10 10\"><circle r=\"4\" /></svg>";
     private const string Table = "<table><caption>Values</caption><tbody><tr><th scope=\"row\">A</th><td>1</td></tr></tbody></table>";
 
     private IRenderedComponent<HeatmapChartWithYearOfDays> Render(Action<Bunit.ComponentParameterCollectionBuilder<HeatmapChartWithYearOfDays>>? extra = null) =>
-        RenderComponent<HeatmapChartWithYearOfDays>(p => { p.Add(x => x.Label, "Quarterly figures").Add(x => x.Year, 2026).Add(x => x.WeekStart, 0).AddChildContent(Svg); extra?.Invoke(p); });
+        Render<HeatmapChartWithYearOfDays>(p => { p.Add(x => x.Label, "Quarterly figures").Add(x => x.Year, 2026).Add(x => x.WeekStart, 0).AddChildContent(Svg); extra?.Invoke(p); });
 
     [Fact] public void Renders_figure_with_base_class() => Assert.NotNull(Render().Find("figure.heatmap-chart-with-year-of-days"));
     [Fact]
@@ -48,7 +48,7 @@ public class HeatmapChartWithYearOfDaysTests : TestContext
         var el = Render().Find("figure");
         Assert.Equal("2026", el.GetAttribute("data-year"));
         Assert.Equal("0", el.GetAttribute("data-week-start"));
-        var other = RenderComponent<HeatmapChartWithYearOfDays>(p => p.Add(x => x.Label, "L").Add(x => x.Year, 2025).Add(x => x.WeekStart, 1)).Find("figure");
+        var other = Render<HeatmapChartWithYearOfDays>(p => p.Add(x => x.Label, "L").Add(x => x.Year, 2025).Add(x => x.WeekStart, 1)).Find("figure");
         Assert.Equal("2025", other.GetAttribute("data-year"));
         Assert.Equal("1", other.GetAttribute("data-week-start"));
     }

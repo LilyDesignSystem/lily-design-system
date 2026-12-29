@@ -6,10 +6,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MultiSelectWithExtrasTests : TestContext
+public class MultiSelectWithExtrasTests : BunitContext
 {
     private IRenderedComponent<MultiSelectWithExtras> Render(Action<ComponentParameterCollectionBuilder<MultiSelectWithExtras>>? extra = null)
-        => RenderComponent<MultiSelectWithExtras>(p =>
+        => Render<MultiSelectWithExtras>(p =>
         {
             p.Add(x => x.Label, "Toppings").AddChildContent("<option value=\"a\">A</option><option value=\"b\">B</option>");
             extra?.Invoke(p);

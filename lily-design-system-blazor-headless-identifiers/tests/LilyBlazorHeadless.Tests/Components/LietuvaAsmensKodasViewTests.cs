@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class LietuvaAsmensKodasViewTests : TestContext
+public class LietuvaAsmensKodasViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<LietuvaAsmensKodasView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<LietuvaAsmensKodasView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".lietuva-asmens-kodas-view");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class LietuvaAsmensKodasViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<LietuvaAsmensKodasView>(p => p
+        var cut = Render<LietuvaAsmensKodasView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".lietuva-asmens-kodas-view");
@@ -27,7 +27,7 @@ public class LietuvaAsmensKodasViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<LietuvaAsmensKodasView>(p => p
+        var cut = Render<LietuvaAsmensKodasView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".lietuva-asmens-kodas-view");

@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ChatComposerTests : TestContext
+public class ChatComposerTests : BunitContext
 {
     [Theory]
     [InlineData("\uFEFF \u00A0", false)]
@@ -24,7 +24,7 @@ public class ChatComposerTests : TestContext
     public ChatComposerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<ChatComposer> Render(Action<Bunit.ComponentParameterCollectionBuilder<ChatComposer>>? extra = null) =>
-        RenderComponent<ChatComposer>(p =>
+        Render<ChatComposer>(p =>
         {
             p.Add(x => x.Label, "Message").Add(x => x.SendLabel, "Send").Add(x => x.StopLabel, "Stop");
             extra?.Invoke(p);
@@ -168,7 +168,7 @@ public class ChatComposerTests : TestContext
         Assert.Empty(sent);
         field.KeyDown(new KeyboardEventArgs { Key = "Enter", CtrlKey = true });
         Assert.Equal(["Next"], sent);
-        c.SetParametersAndRender(p => p.Add(x => x.Busy, true).Add(x => x.Disabled, true));
+        c.Render(p => p.Add(x => x.Busy, true).Add(x => x.Disabled, true));
         c.Find("button").TriggerEvent("onclick", new MouseEventArgs());
         Assert.Equal(0, stops);
     }

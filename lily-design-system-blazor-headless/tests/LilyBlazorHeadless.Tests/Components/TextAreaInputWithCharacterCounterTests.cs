@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TextAreaInputWithCharacterCounterTests : TestContext
+public class TextAreaInputWithCharacterCounterTests : BunitContext
 {
     public TextAreaInputWithCharacterCounterTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<TextAreaInputWithCharacterCounter> Make(Action<ComponentParameterCollectionBuilder<TextAreaInputWithCharacterCounter>>? more = null) =>
-        RenderComponent<TextAreaInputWithCharacterCounter>(p =>
+        Render<TextAreaInputWithCharacterCounter>(p =>
         {
             p.Add(x => x.Label, "Notes").Add(x => x.MaxLength, 10).Add(x => x.CounterTemplate, "{count}/{max}");
             more?.Invoke(p);
@@ -55,7 +55,7 @@ public class TextAreaInputWithCharacterCounterTests : TestContext
     {
         var cut = Make(p => p.Add(x => x.AnnounceDelay, 200));
         foreach (var text in new[] { "a", "ab", "abc" })
-            cut.SetParametersAndRender(p => p.Add(x => x.Value, text));
+            cut.Render(p => p.Add(x => x.Value, text));
         Assert.Equal("3/10", cut.Find("span [aria-hidden=true]").TextContent);
         Assert.Equal("0/10", cut.Find("[role=status]").TextContent);
         cut.WaitForAssertion(() => Assert.Equal("3/10", cut.Find("[role=status]").TextContent));

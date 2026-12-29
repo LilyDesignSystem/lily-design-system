@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class GrailLayoutTests : TestContext
+public class GrailLayoutTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<GrailLayout>(p => p
+        var cut = Render<GrailLayout>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".grail-layout");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class GrailLayoutTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<GrailLayout>(p => p
+        var cut = Render<GrailLayout>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".grail-layout");
@@ -28,7 +28,7 @@ public class GrailLayoutTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<GrailLayout>(p => p
+        var cut = Render<GrailLayout>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".grail-layout");
@@ -38,7 +38,7 @@ public class GrailLayoutTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<GrailLayout>();
+        var cut = Render<GrailLayout>();
         Assert.False(cut.Find(".grail-layout").HasAttribute("aria-label"));
     }
 }

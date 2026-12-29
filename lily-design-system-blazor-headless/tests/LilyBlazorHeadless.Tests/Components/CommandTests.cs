@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CommandTests : TestContext
+public class CommandTests : BunitContext
 {
     public CommandTests()
     {
@@ -14,7 +14,7 @@ public class CommandTests : TestContext
     [Fact]
     public void Links_the_search_input_to_its_listbox_and_names_both()
     {
-        var cut = RenderComponent<Command>(p => p
+        var cut = Render<Command>(p => p
             .Add(x => x.Label, "Actions")
             .AddChildContent("<div role=\"option\">One</div>"));
         var input = cut.Find("input[type='search']");
@@ -27,7 +27,7 @@ public class CommandTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Command>(p => p
+        var cut = Render<Command>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".command");
         Assert.NotNull(root);
@@ -36,7 +36,7 @@ public class CommandTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Command>(p => p
+        var cut = Render<Command>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".command");
@@ -46,7 +46,7 @@ public class CommandTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Command>(p => p
+        var cut = Render<Command>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".command");
@@ -57,7 +57,7 @@ public class CommandTests : TestContext
     public void Typing_reports_the_query()
     {
         string? reported = null;
-        var cut = RenderComponent<Command>(p => p
+        var cut = Render<Command>(p => p
             .Add(x => x.Label, "Actions")
             .Add(x => x.ValueChanged, v => reported = v));
         cut.Find("input").Input("open");

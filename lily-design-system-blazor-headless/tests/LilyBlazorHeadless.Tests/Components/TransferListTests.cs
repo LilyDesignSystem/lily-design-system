@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TransferListTests : TestContext
+public class TransferListTests : BunitContext
 {
     public TransferListTests()
     {
@@ -17,7 +17,7 @@ public class TransferListTests : TestContext
     public void Attaches_the_focus_module_to_the_group()
     {
         // P75-T6: TransferList.razor.js keeps focus on a move button with work left, else follows the items (tests/js).
-        RenderComponent<TransferList>(p => p.Add(x => x.Label, "Roles"));
+        Render<TransferList>(p => p.Add(x => x.Label, "Roles"));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == TransferList.ModulePath);
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach");
     }
@@ -25,7 +25,7 @@ public class TransferListTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<TransferList>(p => p
+        var cut = Render<TransferList>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".transfer-list");
         Assert.NotNull(root);
@@ -34,7 +34,7 @@ public class TransferListTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<TransferList>(p => p
+        var cut = Render<TransferList>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".transfer-list");
@@ -44,7 +44,7 @@ public class TransferListTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<TransferList>(p => p
+        var cut = Render<TransferList>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".transfer-list");
@@ -55,7 +55,7 @@ public class TransferListTests : TestContext
     [Fact]
     public void Source_actions_and_target_in_order()
     {
-        var cut = RenderComponent<TransferList>(p => p.Add(x => x.Label, "Choose fields")
+        var cut = Render<TransferList>(p => p.Add(x => x.Label, "Choose fields")
             .Add(x => x.SourceLabel, "Available").Add(x => x.TargetLabel, "Chosen")
             .Add(x => x.Source, b => b.AddMarkupContent(0, "<ul><li>Age</li></ul>"))
             .Add(x => x.Actions, b => b.AddMarkupContent(0, "<button type='button'>Add</button>"))
@@ -69,9 +69,9 @@ public class TransferListTests : TestContext
     [Fact]
     public void No_actions_and_no_parts()
     {
-        var two = RenderComponent<TransferList>(p => p.Add(x => x.Label, "x").Add(x => x.Target, b => b.AddContent(0, "t")));
+        var two = Render<TransferList>(p => p.Add(x => x.Label, "x").Add(x => x.Target, b => b.AddContent(0, "t")));
         Assert.Empty(two.FindAll(".transfer-list-actions"));
         Assert.NotNull(two.Find(".transfer-list-source"));
-        Assert.Empty(RenderComponent<TransferList>(p => p.Add(x => x.Label, "x").AddChildContent("y")).FindAll("section"));
+        Assert.Empty(Render<TransferList>(p => p.Add(x => x.Label, "x").AddChildContent("y")).FindAll("section"));
     }
 }

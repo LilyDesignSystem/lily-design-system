@@ -34,7 +34,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class SharePickerTests : TestContext
+public class SharePickerTests : BunitContext
 {
     private const string UrlUnderTest = "https://example.test/article";
 
@@ -145,7 +145,7 @@ public class SharePickerTests : TestContext
 
     private IRenderedComponent<SharePicker> Render(
         Action<ComponentParameterCollectionBuilder<SharePicker>>? extra = null)
-        => RenderComponent<SharePicker>(p =>
+        => Render<SharePicker>(p =>
         {
             p.Add(x => x.Label, "Share")
              .Add(x => x.Targets, Targets)
@@ -277,7 +277,7 @@ public class SharePickerTests : TestContext
             },
         };
 
-        var cut = RenderComponent<SharePicker>(p => p
+        var cut = Render<SharePicker>(p => p
             .Add(x => x.Label, "Share")
             .Add(x => x.Targets, sameTab)
             .Add(x => x.Url, UrlUnderTest));
@@ -773,7 +773,7 @@ public class SharePickerTests : TestContext
     {
         var navigation = Services.GetRequiredService<NavigationManager>();
 
-        var cut = RenderComponent<SharePicker>(p => p
+        var cut = Render<SharePicker>(p => p
             .Add(x => x.Label, "Share")
             .Add(x => x.Targets, Targets));
         cut.Find("button.share-picker-button").Click();
@@ -999,7 +999,7 @@ public class SharePickerTests : TestContext
     }
 }
 
-public class SharePickerOpenStateTests : TestContext
+public class SharePickerOpenStateTests : BunitContext
 {
     public SharePickerOpenStateTests()
     {
@@ -1010,7 +1010,7 @@ public class SharePickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<SharePicker> Render(Action<ComponentParameterCollectionBuilder<SharePicker>>? configure = null)
-        => RenderComponent<SharePicker>(p =>
+        => Render<SharePicker>(p =>
         {
             p.Add(x => x.Label, "Share").Add(x => x.Url, "https://example.test/a").Add(x => x.Targets, new List<ShareTarget> { new ShareTarget { Id = "t", Label = "T", Href = (u, _, _) => "https://t.test/?u=" + u } });
             configure?.Invoke(p);
@@ -1046,9 +1046,9 @@ public class SharePickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

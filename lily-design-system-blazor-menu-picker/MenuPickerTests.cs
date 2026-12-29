@@ -20,7 +20,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class MenuPickerTests : TestContext
+public class MenuPickerTests : BunitContext
 {
     private const string FocusIdentifier = "Blazor._internal.domWrapper.focus";
 
@@ -57,7 +57,7 @@ public class MenuPickerTests : TestContext
         };
 
     private IRenderedComponent<MenuPicker> Render(Action<ComponentParameterCollectionBuilder<MenuPicker>>? extra = null, bool content = true)
-        => RenderComponent<MenuPicker>(p =>
+        => Render<MenuPicker>(p =>
         {
             p.Add(x => x.Label, "Menu");
             if (content) p.Add(x => x.ChildContent, Content());

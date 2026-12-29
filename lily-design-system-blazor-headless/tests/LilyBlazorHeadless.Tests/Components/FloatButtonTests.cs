@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FloatButtonTests : TestContext
+public class FloatButtonTests : BunitContext
 {
     public FloatButtonTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<FloatButton> Make(Action<ComponentParameterCollectionBuilder<FloatButton>>? more = null) =>
-        RenderComponent<FloatButton>(p =>
+        Render<FloatButton>(p =>
         {
             p.Add(x => x.Label, "Help");
             more?.Invoke(p);

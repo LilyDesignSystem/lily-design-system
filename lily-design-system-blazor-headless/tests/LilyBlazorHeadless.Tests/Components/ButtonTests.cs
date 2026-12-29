@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ButtonTests : TestContext
+public class ButtonTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".button");
         Assert.NotNull(root);
@@ -19,7 +19,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".button");
@@ -29,7 +29,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".button");
@@ -39,7 +39,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void Names_itself_with_aria_label()
     {
-        var cut = RenderComponent<Button>(p => p.Add(x => x.Label, "Name"));
+        var cut = Render<Button>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("button.button").GetAttribute("aria-label"));
     }
 
@@ -48,7 +48,7 @@ public class ButtonTests : TestContext
     {
         var pending = false;
         var starts = 0;
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Saving")
             .AddUnmatched("aria-busy", "true")
             .AddUnmatched("aria-disabled", "true")
@@ -74,7 +74,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void Data_density_reaches_the_button()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Save")
             .AddUnmatched("data-density", "more"));
         Assert.Equal("more", cut.Find("button").GetAttribute("data-density"));
@@ -83,7 +83,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void DisabledFocusable_stays_focusable_with_aria_disabled_never_native_disabled()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Publish")
             .Add(x => x.DisabledFocusable, true)
             .AddUnmatched("disabled", true));
@@ -96,7 +96,7 @@ public class ButtonTests : TestContext
     public void DisabledFocusable_refuses_the_click_and_stops_it()
     {
         var clicks = 0;
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Publish")
             .Add(x => x.DisabledFocusable, true)
             .AddUnmatched("disabled", true)
@@ -114,7 +114,7 @@ public class ButtonTests : TestContext
     public void DisabledFocusable_only_modifies_disabled()
     {
         var clicks = 0;
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Publish")
             .Add(x => x.DisabledFocusable, true)
             .AddUnmatched("onclick", EventCallback.Factory.Create(this, () => clicks++)));
@@ -138,7 +138,7 @@ public class ButtonTests : TestContext
     [InlineData("", true)]
     public void DisabledFocusable_refuses_only_a_disabled_value_that_disables(object? disabled, bool refused)
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Publish")
             .Add(x => x.DisabledFocusable, true)
             .AddUnmatched("disabled", disabled!));
@@ -150,7 +150,7 @@ public class ButtonTests : TestContext
     [Fact]
     public void Without_DisabledFocusable_a_disabled_button_is_natively_disabled()
     {
-        var cut = RenderComponent<Button>(p => p
+        var cut = Render<Button>(p => p
             .AddChildContent("Publish")
             .AddUnmatched("disabled", true));
         var button = cut.Find("button");

@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DateRangeTests : TestContext
+public class DateRangeTests : BunitContext
 {
     private IRenderedComponent<DateRange> Render(Action<ComponentParameterCollectionBuilder<DateRange>>? more = null) =>
-        RenderComponent<DateRange>(p =>
+        Render<DateRange>(p =>
         {
             p.Add(x => x.Label, "Trip dates")
              .Add(x => x.StartLabel, "Departure")

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SummaryBoxTests : TestContext
+public class SummaryBoxTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SummaryBox>(p => p
+        var cut = Render<SummaryBox>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".summary-box");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class SummaryBoxTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SummaryBox>(p => p
+        var cut = Render<SummaryBox>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".summary-box");
@@ -28,7 +28,7 @@ public class SummaryBoxTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SummaryBox>(p => p
+        var cut = Render<SummaryBox>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".summary-box");
@@ -39,11 +39,11 @@ public class SummaryBoxTests : TestContext
     [Fact]
     public void Heading_and_body()
     {
-        var cut = RenderComponent<SummaryBox>(p => p.Add(x => x.Heading, "Key points").AddChildContent("<p>x</p>"));
+        var cut = Render<SummaryBox>(p => p.Add(x => x.Heading, "Key points").AddChildContent("<p>x</p>"));
         Assert.Equal("Key points", cut.Find(".summary-box > h3.summary-box-heading").TextContent);
         Assert.Equal("x", cut.Find(".summary-box > .summary-box-body > p").TextContent);
         Assert.Equal("Key points", cut.Find(".summary-box").GetAttribute("aria-label"));
-        var plain = RenderComponent<SummaryBox>(p => p.Add(x => x.Label, "Summary").AddChildContent("<p>y</p>"));
+        var plain = Render<SummaryBox>(p => p.Add(x => x.Label, "Summary").AddChildContent("<p>y</p>"));
         Assert.Empty(plain.FindAll(".summary-box-heading, .summary-box-body"));
         Assert.Equal("Summary", plain.Find(".summary-box").GetAttribute("aria-label"));
     }

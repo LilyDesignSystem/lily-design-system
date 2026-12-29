@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class CalendarViewTests : TestContext
+public class CalendarViewTests : BunitContext
 {
     private static readonly string[] Weekdays = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
 
@@ -48,7 +48,7 @@ public class CalendarViewTests : TestContext
         CalendarViewMode view = CalendarViewMode.Week,
         string anchor = "2026-01-06",
         Action<ComponentParameterCollectionBuilder<CalendarView>>? configure = null)
-        => RenderComponent<CalendarView>(p =>
+        => Render<CalendarView>(p =>
         {
             p.Add(x => x.Label, "Appointments");
             p.Add(x => x.View, view);
@@ -898,7 +898,7 @@ public class CalendarViewTests : TestContext
 
     private IRenderedComponent<CalendarView> RenderFields(Action<ComponentParameterCollectionBuilder<CalendarView>>? configure = null, bool editable = true, List<CalendarFieldEdit>? edits = null,
         IReadOnlyList<DataGridColumn>? fields = null, IReadOnlyList<CalendarEvent>? events = null, CalendarViewLabels? labels = null)
-        => RenderComponent<CalendarView>(p =>
+        => Render<CalendarView>(p =>
         {
             p.Add(x => x.Label, "Cal");
             p.Add(x => x.View, CalendarViewMode.Agenda);
@@ -933,7 +933,7 @@ public class CalendarViewTests : TestContext
     [Fact]
     public void Section_8_71_A_Day_Template_Reads_A_Fields_Formatted_Text_Through_FieldText()
     {
-        var cut = RenderComponent<CalendarView>(p =>
+        var cut = Render<CalendarView>(p =>
         {
             p.Add(x => x.Label, "Cal");
             p.Add(x => x.View, CalendarViewMode.Month);

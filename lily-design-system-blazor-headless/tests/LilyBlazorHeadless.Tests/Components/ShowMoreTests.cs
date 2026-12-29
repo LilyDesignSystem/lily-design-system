@@ -6,10 +6,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ShowMoreTests : TestContext
+public class ShowMoreTests : BunitContext
 {
     private IRenderedComponent<ShowMore> Render(Action<ComponentParameterCollectionBuilder<ShowMore>>? extra = null)
-        => RenderComponent<ShowMore>(p =>
+        => Render<ShowMore>(p =>
         {
             p.Add(x => x.MoreLabel, "Show more").Add(x => x.LessLabel, "Show less").AddChildContent("<p>Long text</p>");
             extra?.Invoke(p);

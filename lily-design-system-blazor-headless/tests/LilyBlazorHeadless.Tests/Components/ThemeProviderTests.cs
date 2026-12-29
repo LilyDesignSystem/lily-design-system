@@ -6,12 +6,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ThemeProviderTests : TestContext
+public class ThemeProviderTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ThemeProvider>(p => p
+        var cut = Render<ThemeProvider>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".theme-provider");
         Assert.NotNull(root);
@@ -20,7 +20,7 @@ public class ThemeProviderTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ThemeProvider>(p => p
+        var cut = Render<ThemeProvider>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".theme-provider");
@@ -30,7 +30,7 @@ public class ThemeProviderTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ThemeProvider>(p => p
+        var cut = Render<ThemeProvider>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".theme-provider");
@@ -48,11 +48,11 @@ public class ThemeProviderTests : TestContext
             ["ratio"] = 1.5,
             ["list"] = new[] { "a", "b" },
         };
-        var cut = RenderComponent<ThemeProvider>(p => p.Add(x => x.Theme, theme).Add(x => x.Base, "dark").AddChildContent("x"));
+        var cut = Render<ThemeProvider>(p => p.Add(x => x.Theme, theme).Add(x => x.Base, "dark").AddChildContent("x"));
         var root = cut.Find(".theme-provider");
         Assert.Equal("dark", root.GetAttribute("data-theme"));
         Assert.Equal("display: contents; --theme-color-primary: #2563eb; --theme-space-md: 1rem; --theme-ratio: 1.5;", root.GetAttribute("style"));
-        var plain = RenderComponent<ThemeProvider>(p => p.AddChildContent("x")).Find(".theme-provider");
+        var plain = Render<ThemeProvider>(p => p.AddChildContent("x")).Find(".theme-provider");
         Assert.Equal("light", plain.GetAttribute("data-theme"));
         Assert.Equal("display: contents;", plain.GetAttribute("style"));
     }

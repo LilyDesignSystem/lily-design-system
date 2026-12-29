@@ -20,7 +20,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class LinkPickerTests : TestContext
+public class LinkPickerTests : BunitContext
 {
     private const string FocusIdentifier = "Blazor._internal.domWrapper.focus";
 
@@ -71,7 +71,7 @@ public class LinkPickerTests : TestContext
     private IRenderedComponent<LinkPicker> Render(
         Action<ComponentParameterCollectionBuilder<LinkPicker>>? extra = null,
         IReadOnlyList<LinkItem>? links = null)
-        => RenderComponent<LinkPicker>(p =>
+        => Render<LinkPicker>(p =>
         {
             p.Add(x => x.Label, "Pages").Add(x => x.Links, links ?? Links);
             extra?.Invoke(p);
@@ -375,7 +375,7 @@ public class LinkPickerTests : TestContext
     }
 }
 
-public class LinkPickerOpenStateTests : TestContext
+public class LinkPickerOpenStateTests : BunitContext
 {
     public LinkPickerOpenStateTests()
     {
@@ -386,7 +386,7 @@ public class LinkPickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<LinkPicker> Render(Action<ComponentParameterCollectionBuilder<LinkPicker>>? configure = null)
-        => RenderComponent<LinkPicker>(p =>
+        => Render<LinkPicker>(p =>
         {
             p.Add(x => x.Label, "Pages").Add(x => x.Links, new List<LinkItem> { new LinkItem { Label = "Home", Href = "/" }, new LinkItem { Label = "About", Href = "/about/" } });
             configure?.Invoke(p);
@@ -422,9 +422,9 @@ public class LinkPickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

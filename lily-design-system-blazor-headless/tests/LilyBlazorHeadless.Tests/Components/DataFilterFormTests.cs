@@ -5,10 +5,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DataFilterFormTests : TestContext
+public class DataFilterFormTests : BunitContext
 {
     private IRenderedComponent<DataFilterForm> Make(Action<ComponentParameterCollectionBuilder<DataFilterForm>>? more = null) =>
-        RenderComponent<DataFilterForm>(p =>
+        Render<DataFilterForm>(p =>
         {
             p
             .Add(x => x.Label, "Named").AddChildContent("body");

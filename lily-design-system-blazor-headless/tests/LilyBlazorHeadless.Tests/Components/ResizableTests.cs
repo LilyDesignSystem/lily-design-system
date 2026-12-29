@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ResizableTests : TestContext
+public class ResizableTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Resizable>(p => p
+        var cut = Render<Resizable>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".resizable");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ResizableTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Resizable>(p => p
+        var cut = Render<Resizable>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".resizable");
@@ -28,7 +28,7 @@ public class ResizableTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Resizable>(p => p
+        var cut = Render<Resizable>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".resizable");
@@ -39,11 +39,11 @@ public class ResizableTests : TestContext
     [Fact]
     public void Direction_and_focus()
     {
-        var cut = RenderComponent<Resizable>(p => p.Add(x => x.Label, "Notes").AddChildContent("x"));
+        var cut = Render<Resizable>(p => p.Add(x => x.Label, "Notes").AddChildContent("x"));
         var root = cut.Find(".resizable");
         Assert.Equal("both", root.GetAttribute("data-resize"));
         Assert.Equal("0", root.GetAttribute("tabindex"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Direction, "vertical"));
+        cut.Render(p => p.Add(x => x.Direction, "vertical"));
         Assert.Equal("vertical", cut.Find(".resizable").GetAttribute("data-resize"));
     }
 }

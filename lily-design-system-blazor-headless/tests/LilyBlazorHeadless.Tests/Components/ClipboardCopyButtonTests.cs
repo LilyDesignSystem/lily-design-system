@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ClipboardCopyButtonTests : TestContext
+public class ClipboardCopyButtonTests : BunitContext
 {
     public ClipboardCopyButtonTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<ClipboardCopyButton> Make(Action<ComponentParameterCollectionBuilder<ClipboardCopyButton>>? more = null) =>
-        RenderComponent<ClipboardCopyButton>(p =>
+        Render<ClipboardCopyButton>(p =>
         {
             p.Add(x => x.Text, "copy me").Add(x => x.Label, "Copy");
             more?.Invoke(p);
@@ -119,7 +119,7 @@ public class ClipboardCopyButtonTests : TestContext
         var text = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
         var cut = Make(p => p.Add(x => x.Copy, () => text.Task));
         var pending = cut.Find("button").ClickAsync(new());
-        DisposeComponents();
+        await DisposeComponentsAsync();
         text.SetResult("stale");
         await pending;
         Assert.Empty(JSInterop.Invocations);

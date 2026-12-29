@@ -7,7 +7,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 // The keys' default actions are cancelled in Autosuggest.razor.js (bUnit runs no JavaScript);
 // tests/js/autosuggest.test.mjs tests it. The key logic is C# and tested here.
-public class AutosuggestTests : TestContext
+public class AutosuggestTests : BunitContext
 {
     private static readonly AutosuggestSuggestion[] Fruit =
     [
@@ -26,7 +26,7 @@ public class AutosuggestTests : TestContext
     }
 
     private IRenderedComponent<Autosuggest> Render(IReadOnlyList<AutosuggestSuggestion>? suggestions = null, string value = "") =>
-        RenderComponent<Autosuggest>(p => p
+        Render<Autosuggest>(p => p
             .Add(x => x.Label, "Fruit")
             .Add(x => x.Value, value)
             .Add(x => x.Suggestions, suggestions ?? Fruit)
@@ -51,7 +51,7 @@ public class AutosuggestTests : TestContext
     {
         var changes = new List<string>();
         var cut = Render(value: "a");
-        cut.SetParametersAndRender(p => p.Add(x => x.ValueChanged, (string v) => changes.Add(v)));
+        cut.Render(p => p.Add(x => x.ValueChanged, (string v) => changes.Add(v)));
         cut.Find("input").Input("old");
         Press(cut, "ArrowDown");
         await cut.InvokeAsync(() => cut.Instance.OnFormReset("a"));
@@ -80,7 +80,7 @@ public class AutosuggestTests : TestContext
             await done.Task;
         }
         var cut = Render(value: "initial");
-        cut.SetParametersAndRender(p => p.Add(x => x.ValueChanged,
+        cut.Render(p => p.Add(x => x.ValueChanged,
             Microsoft.AspNetCore.Components.EventCallback.Factory.Create<string>(this, Change)));
         Press(cut, "ArrowDown");
         var pending = choosing
@@ -112,12 +112,12 @@ public class AutosuggestTests : TestContext
     {
         var cut = Render();
         Press(cut, "ArrowDown");
-        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[1], Fruit[0]]));
+        cut.Render(p => p.Add(x => x.Suggestions, [Fruit[1], Fruit[0]]));
         Assert.Equal(1, Active(cut));
         Press(cut, "Enter");
         Assert.Equal(["apple"], _selected);
         Press(cut, "ArrowDown");
-        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[2]]));
+        cut.Render(p => p.Add(x => x.Suggestions, [Fruit[2]]));
         Assert.Equal(-1, Active(cut));
         Press(cut, "Enter");
         Assert.Equal(["apple"], _selected);
@@ -129,7 +129,7 @@ public class AutosuggestTests : TestContext
         var cut = Render(suggestions: []);
         cut.Find("input").Input("ap");
         Press(cut, "Escape");
-        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, Fruit));
+        cut.Render(p => p.Add(x => x.Suggestions, Fruit));
         Assert.Equal("false", Expanded(cut));
     }
 
@@ -151,7 +151,7 @@ public class AutosuggestTests : TestContext
     [Fact]
     public void Renders_a_div_root_with_an_input_combobox_and_a_hidden_listbox()
     {
-        var cut = RenderComponent<Autosuggest>(p => p
+        var cut = Render<Autosuggest>(p => p
             .Add(x => x.Label, "Fruit")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value"));
@@ -283,7 +283,7 @@ public class AutosuggestTests : TestContext
         Press(cut, "ArrowDown");
         Press(cut, "ArrowDown");
         Assert.Equal(2, Active(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Suggestions, [Fruit[0]]));
+        cut.Render(p => p.Add(x => x.Suggestions, [Fruit[0]]));
         Press(cut, "Enter");
         Assert.Empty(_selected);
     }

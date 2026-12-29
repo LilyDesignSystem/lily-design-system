@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ProgressCircleTests : TestContext
+public class ProgressCircleTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ProgressCircle>(p => p
+        var cut = Render<ProgressCircle>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".progress-circle");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ProgressCircleTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ProgressCircle>(p => p
+        var cut = Render<ProgressCircle>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".progress-circle");
@@ -28,7 +28,7 @@ public class ProgressCircleTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ProgressCircle>(p => p
+        var cut = Render<ProgressCircle>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".progress-circle");

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AnswerTests : TestContext
+public class AnswerTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Answer>(p => p
+        var cut = Render<Answer>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".answer");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class AnswerTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Answer>(p => p
+        var cut = Render<Answer>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".answer");
@@ -28,7 +28,7 @@ public class AnswerTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Answer>(p => p
+        var cut = Render<Answer>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".answer");
@@ -38,7 +38,7 @@ public class AnswerTests : TestContext
     [Fact]
     public void Is_a_named_group_when_labelled()
     {
-        var cut = RenderComponent<Answer>(p => p.Add(x => x.Label, "Story"));
+        var cut = Render<Answer>(p => p.Add(x => x.Label, "Story"));
         var root = cut.Find(".answer");
         Assert.Equal("group", root.GetAttribute("role"));
         Assert.Equal("Story", root.GetAttribute("aria-label"));
@@ -47,7 +47,7 @@ public class AnswerTests : TestContext
     [Fact]
     public void Has_no_role_without_a_label()
     {
-        var cut = RenderComponent<Answer>();
+        var cut = Render<Answer>();
         Assert.False(cut.Find(".answer").HasAttribute("role"));
     }
 }

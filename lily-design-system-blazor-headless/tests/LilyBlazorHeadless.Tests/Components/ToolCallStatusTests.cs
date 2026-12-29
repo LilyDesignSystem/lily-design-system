@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ToolCallStatusTests : TestContext
+public class ToolCallStatusTests : BunitContext
 {
     private IRenderedComponent<ToolCallStatus> Render(Action<Bunit.ComponentParameterCollectionBuilder<ToolCallStatus>>? extra = null) =>
-        RenderComponent<ToolCallStatus>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
+        Render<ToolCallStatus>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
 
     [Fact] public void Renders_span_with_base_class() => Assert.NotNull(Render().Find("span.tool-call-status"));
 

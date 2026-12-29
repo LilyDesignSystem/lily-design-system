@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PasswordInputTests : TestContext
+public class PasswordInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<PasswordInput>(p => { });
+        var cut = Render<PasswordInput>();
         var root = cut.Find(".password-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class PasswordInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<PasswordInput>(p => p
+        var cut = Render<PasswordInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".password-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class PasswordInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<PasswordInput>(p => p
+        var cut = Render<PasswordInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".password-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
@@ -35,7 +35,7 @@ public class PasswordInputTests : TestContext
     [Fact]
     public void Names_itself_with_aria_label()
     {
-        var cut = RenderComponent<PasswordInput>(p => p.Add(x => x.Label, "Name"));
+        var cut = Render<PasswordInput>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("input.password-input").GetAttribute("aria-label"));
     }
 
@@ -43,9 +43,9 @@ public class PasswordInputTests : TestContext
     [Fact]
     public void Autocomplete_defaults_to_current_password_and_can_be_set()
     {
-        var cut = RenderComponent<PasswordInput>(p => p.Add(x => x.Label, "Password"));
+        var cut = Render<PasswordInput>(p => p.Add(x => x.Label, "Password"));
         Assert.Equal("current-password", cut.Find(".password-input").GetAttribute("autocomplete"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Autocomplete, "new-password"));
+        cut.Render(p => p.Add(x => x.Autocomplete, "new-password"));
         Assert.Equal("new-password", cut.Find(".password-input").GetAttribute("autocomplete"));
     }
 }

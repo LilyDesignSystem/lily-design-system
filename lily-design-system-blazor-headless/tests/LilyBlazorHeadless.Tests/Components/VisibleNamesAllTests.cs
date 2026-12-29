@@ -95,7 +95,7 @@ public class VisibleNamesAllTests : TestContext
 
     public VisibleNamesAllTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
-    private IRenderedFragment Show(Type type, params (string Name, object Value)[] parameters) =>
+    private IRenderedComponent<Microsoft.AspNetCore.Components.IComponent> Show(Type type, params (string Name, object Value)[] parameters) =>
         Render(builder =>
         {
             builder.OpenComponent(0, type);

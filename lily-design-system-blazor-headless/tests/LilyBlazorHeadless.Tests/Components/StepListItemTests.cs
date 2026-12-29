@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class StepListItemTests : TestContext
+public class StepListItemTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<StepListItem>(p => p
+        var cut = Render<StepListItem>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".step-list-item");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class StepListItemTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<StepListItem>(p => p
+        var cut = Render<StepListItem>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".step-list-item");
@@ -28,7 +28,7 @@ public class StepListItemTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<StepListItem>(p => p
+        var cut = Render<StepListItem>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".step-list-item");

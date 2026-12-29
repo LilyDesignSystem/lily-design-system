@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class TimeZonePickerTests : TestContext
+public class TimeZonePickerTests : BunitContext
 {
     // A fixed date, so offsets do not depend on the day the tests run: January, standard time in the north.
     private static readonly DateTimeOffset Winter = new(2026, 1, 15, 12, 0, 0, TimeSpan.Zero);
@@ -45,7 +45,7 @@ public class TimeZonePickerTests : TestContext
         string[]? zones = null,
         DateTimeOffset? date = null,
         Dictionary<string, (string Standard, string? Daylight)>? names = null)
-        => RenderComponent<TimeZonePicker>(p =>
+        => Render<TimeZonePicker>(p =>
         {
             p.Add(x => x.Label, label)
              .Add(x => x.Locale, "en")
@@ -273,7 +273,7 @@ public class TimeZonePickerTests : TestContext
     [Fact]
     public void The_Default_List_Is_Offered_When_No_Zones_Are_Given()
     {
-        var cut = RenderComponent<TimeZonePicker>(p => p
+        var cut = Render<TimeZonePicker>(p => p
             .Add(x => x.Label, "Time zone").Add(x => x.Locale, "en").Add(x => x.Date, Winter));
         Assert.Equal(TimeZones.DefaultZones.Count, cut.FindAll("li.time-zone-picker-option").Count);
     }
@@ -366,11 +366,11 @@ public class TimeZonePickerTests : TestContext
     {
         JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("getItem") == true).SetResult("Asia/Kolkata");
         Assert.Equal("Asia/Kolkata", Hidden(Render(p => p.Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"))));
-        using var other = new TestContext();
+        using var other = new BunitContext();
         other.JSInterop.Mode = JSRuntimeMode.Loose;
         other.JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
         other.JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("getItem") == true).SetResult("Pacific/Auckland");
-        var cut = other.RenderComponent<TimeZonePicker>(p => p
+        var cut = other.Render<TimeZonePicker>(p => p
             .Add(x => x.Label, "Time zone").Add(x => x.Locale, "en").Add(x => x.Zones, Zones).Add(x => x.Date, Winter).Add(x => x.Names, Names)
             .Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"));
         Assert.Equal("UTC", Hidden(cut));

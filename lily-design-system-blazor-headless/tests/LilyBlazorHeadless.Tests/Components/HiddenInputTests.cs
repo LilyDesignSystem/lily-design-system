@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class HiddenInputTests : TestContext
+public class HiddenInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<HiddenInput>(p => { });
+        var cut = Render<HiddenInput>();
         var root = cut.Find(".hidden-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class HiddenInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<HiddenInput>(p => p
+        var cut = Render<HiddenInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".hidden-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class HiddenInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<HiddenInput>(p => p
+        var cut = Render<HiddenInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".hidden-input");
         Assert.Equal("value", root.GetAttribute("data-test"));

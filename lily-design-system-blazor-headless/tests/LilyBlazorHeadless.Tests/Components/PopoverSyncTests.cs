@@ -10,7 +10,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // The components whose popup is the Popover module: after the first render they attach it, and from then on a change to
 // their open parameter is sent to it with set, once per change. Disposing releases the handle, and a circuit that has
 // already gone is not an error. Combobox, which also attaches keys, has its own tests.
-public class PopoverSyncTests : TestContext
+public class PopoverSyncTests : BunitContext
 {
     public static TheoryData<string, string> Popups => new()
     {
@@ -33,10 +33,10 @@ public class PopoverSyncTests : TestContext
     // ActionGroup has a popup only when it has an overflow menu to put in it.
     private IRenderedComponent<T> Mount<T>(string parameter, bool open) where T : IComponent
     {
-        var parameters = new List<ComponentParameter> { ComponentParameter.CreateParameter(parameter, open) };
+        var parameters = new List<(string, object?)> { (parameter, open) };
         if (typeof(T) == typeof(ActionGroup))
-            parameters.Add(ComponentParameter.CreateParameter(nameof(ActionGroup.Overflow), (RenderFragment)(b => b.AddContent(0, "More"))));
-        return RenderComponent<T>([.. parameters]);
+            parameters.Add((nameof(ActionGroup.Overflow), (RenderFragment)(b => b.AddContent(0, "More"))));
+        return Render<T>(Named.Parameters<T>([.. parameters]));
     }
 
     private BunitJSModuleInterop Handle()
@@ -51,7 +51,7 @@ public class PopoverSyncTests : TestContext
         var cut = Mount<T>(parameter, false);
         Assert.DoesNotContain(handle.Invocations, i => i.Identifier == "set");
         foreach (var open in new[] { true, true, false })
-            cut.SetParametersAndRender(ComponentParameter.CreateParameter(parameter, open));
+            cut.Render(Named.Parameters<T>((parameter, open)));
         var sets = handle.Invocations.Where(i => i.Identifier == "set").Select(i => (bool)i.Arguments[0]!).ToList();
         Assert.Equal([true, false], sets);
         return Task.CompletedTask;

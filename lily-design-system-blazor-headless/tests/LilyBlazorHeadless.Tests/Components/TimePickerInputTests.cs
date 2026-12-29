@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TimePickerInputTests : TestContext
+public class TimePickerInputTests : BunitContext
 {
     private IRenderedComponent<TimePickerInput> Make(Action<ComponentParameterCollectionBuilder<TimePickerInput>>? more = null) =>
-        RenderComponent<TimePickerInput>(p =>
+        Render<TimePickerInput>(p =>
         {
             p
             .Add(x => x.Label, "Start");

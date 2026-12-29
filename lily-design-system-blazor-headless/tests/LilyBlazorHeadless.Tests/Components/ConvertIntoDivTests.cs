@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ConvertIntoDivTests : TestContext
+public class ConvertIntoDivTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ConvertIntoDiv>(p => p
+        var cut = Render<ConvertIntoDiv>(p => p
             .AddChildContent("body"));
         var root = cut.Find("div.convert-into-div");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ConvertIntoDivTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ConvertIntoDiv>(p => p
+        var cut = Render<ConvertIntoDiv>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".convert-into-div");
@@ -28,7 +28,7 @@ public class ConvertIntoDivTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ConvertIntoDiv>(p => p
+        var cut = Render<ConvertIntoDiv>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".convert-into-div");
@@ -38,7 +38,7 @@ public class ConvertIntoDivTests : TestContext
     [Fact]
     public void Has_no_role_and_no_aria_label()
     {
-        var cut = RenderComponent<ConvertIntoDiv>(p => p
+        var cut = Render<ConvertIntoDiv>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".convert-into-div");
         Assert.Null(root.GetAttribute("role"));

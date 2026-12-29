@@ -18,7 +18,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class KanbanBoardTests : TestContext
+public class KanbanBoardTests : BunitContext
 {
     private static readonly IReadOnlyList<KanbanColumn> Columns = new[]
     {
@@ -54,7 +54,7 @@ public class KanbanBoardTests : TestContext
     }
 
     private IRenderedComponent<KanbanBoard> RenderDefault(KanbanLabels? labels = null, EventCallback<(string, string)>? onMove = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Sprint board");
             p.Add(x => x.Columns, Columns);
@@ -311,7 +311,7 @@ public class KanbanBoardTests : TestContext
         // P81-T3: a collapsed column shows no cards, so a drop there names no place.
         var atCalls = 0;
         (string, string)? moved = null;
-        var cut = RenderComponent<KanbanBoard>(p =>
+        var cut = Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Sprint board");
             p.Add(x => x.Columns, Columns);
@@ -353,7 +353,7 @@ public class KanbanBoardTests : TestContext
     [Fact]
     public void Section_8_12_Extra_Attributes_Spread_Onto_Root()
     {
-        var cut = RenderComponent<KanbanBoard>(p => p
+        var cut = Render<KanbanBoard>(p => p
             .Add(x => x.Label, "Sprint board")
             .Add(x => x.Columns, Columns)
             .Add(x => x.Cards, Cards)
@@ -396,7 +396,7 @@ public class KanbanBoardTests : TestContext
     [Fact]
     public async Task Section_8_8_After_A_Move_Focus_And_The_Tab_Stop_Follow_The_Card()
     {
-        var host = RenderComponent<MovingHost>(p => p.Add(x => x.Labels, Labels));
+        var host = Render<MovingHost>(p => p.Add(x => x.Labels, Labels));
         var board = host.FindComponent<KanbanBoard>();
 
         board.FindAll(".kanban-table-td[tabindex='0']").Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
@@ -437,7 +437,7 @@ public class KanbanBoardTests : TestContext
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "End" });
         Assert.Equal("1", TabbableCells(cut).Single().GetAttribute("data-row"));
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Cards, Cards.Where(c => c.Id != "c2" && c.Id != "c4").ToList()));
+        cut.Render(p => p.Add(x => x.Cards, Cards.Where(c => c.Id != "c2" && c.Id != "c4").ToList()));
 
         Assert.Single(BodyRows(cut));
         Assert.Single(TabbableCells(cut));
@@ -475,7 +475,7 @@ public class KanbanBoardTests : TestContext
     [Fact]
     public void Section_8_3_A_Column_Exactly_At_Its_WipLimit_Is_Not_Over_It()
     {
-        var cut = RenderComponent<KanbanBoard>(p => p
+        var cut = Render<KanbanBoard>(p => p
             .Add(x => x.Label, "Sprint board")
             .Add(x => x.Columns, Columns)
             .Add(x => x.Cards, Cards.Where(c => c.Id != "c4").ToList())
@@ -497,7 +497,7 @@ public class KanbanBoardTests : TestContext
             .ToList();
 }
 
-public class KanbanBoardInteractionTests : TestContext
+public class KanbanBoardInteractionTests : BunitContext
 {
     private static readonly IReadOnlyList<KanbanColumn> Columns = new[]
     {
@@ -530,7 +530,7 @@ public class KanbanBoardInteractionTests : TestContext
     }
 
     private IRenderedComponent<KanbanBoard> Render(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Sprint board");
             p.Add(x => x.Columns, Columns);
@@ -622,7 +622,7 @@ public class KanbanBoardInteractionTests : TestContext
         Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null,
         KanbanLabels? labels = null,
         IReadOnlyList<KanbanColumn>? columns = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Sprint board");
             p.Add(x => x.Columns, columns ?? Columns);
@@ -770,7 +770,7 @@ public class KanbanBoardInteractionTests : TestContext
         KanbanLabels? labels = null,
         IReadOnlyList<KanbanCard>? cards = null,
         IReadOnlyList<KanbanColumn>? columns = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Board");
             p.Add(x => x.Columns, columns ?? RichColumns);
@@ -1017,7 +1017,7 @@ public class KanbanBoardInteractionTests : TestContext
     // ---- 0.4.0 (§8.63–§8.83) ----
 
     private IRenderedComponent<KanbanBoard> RenderV4(System.Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null, IReadOnlyList<KanbanCard>? cards = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Board");
             p.Add(x => x.Columns, Columns);
@@ -1066,7 +1066,7 @@ public class KanbanBoardInteractionTests : TestContext
         var save = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         var started = new List<string>();
         var cards = Cards.Take(3).Append(new KanbanCard { Id = "c5", Title = "Five", ColumnId = "todo" }).ToArray();
-        var cut = RenderComponent<KanbanBoard>(p => p.Add(x => x.Label, "Board")
+        var cut = Render<KanbanBoard>(p => p.Add(x => x.Label, "Board")
             .Add(x => x.Cards, cards)
             .Add(x => x.Columns, StrictColumns(3))
             .Add(x => x.Selectable, true)
@@ -1095,7 +1095,7 @@ public class KanbanBoardInteractionTests : TestContext
         var cut = RenderV4(p => p.Add(x => x.Selectable, true).Add(x => x.Selected, selected));
         Assert.Equal("true", CardCell(cut, "c1").GetAttribute("aria-selected"));
         selected[0] = "c2";
-        cut.SetParametersAndRender(p => p.Add(x => x.Selected, selected));
+        cut.Render(p => p.Add(x => x.Selected, selected));
         Assert.False(CardCell(cut, "c1").HasAttribute("data-selected"));
         Assert.Equal("true", CardCell(cut, "c2").GetAttribute("aria-selected"));
     }
@@ -1123,7 +1123,7 @@ public class KanbanBoardInteractionTests : TestContext
         CardCell(cut, "c1").FocusIn(new FocusEventArgs());
         Tabbable(cut).KeyDown(new KeyboardEventArgs { Key = "ArrowRight", AltKey = true });
         // the consumer owns Cards: put the card where the move left it
-        cut.SetParametersAndRender(p => p.Add(x => x.Cards, Cards.Select(c => c.Id == "c1" ? new KanbanCard { Id = "c1", ColumnId = "doing", Title = c.Title } : c).ToList()));
+        cut.Render(p => p.Add(x => x.Cards, Cards.Select(c => c.Id == "c1" ? new KanbanCard { Id = "c1", ColumnId = "doing", Title = c.Title } : c).ToList()));
         Tabbable(cut).KeyDown(new KeyboardEventArgs { Key = "z", CtrlKey = true });
         Assert.Equal(new[] { ("c1", "doing"), ("c1", "todo") }, moves.ToArray());
     }
@@ -1276,7 +1276,7 @@ public class KanbanBoardInteractionTests : TestContext
     };
 
     private IRenderedComponent<KanbanBoard> RenderLanes(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null, KanbanLabels? labels = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Board");
             p.Add(x => x.Columns, LaneColumns);
@@ -1374,7 +1374,7 @@ public class KanbanBoardInteractionTests : TestContext
 
     private IRenderedComponent<KanbanBoard> RenderFields(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null, bool editable = true, List<KanbanFieldEdit>? edits = null,
         IReadOnlyList<DataGridColumn>? fields = null, IReadOnlyList<KanbanCard>? cards = null, KanbanLabels? labels = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "B");
             p.Add(x => x.Columns, Columns);

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class InputWithMaskTests : TestContext
+public class InputWithMaskTests : BunitContext
 {
     public InputWithMaskTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<InputWithMask> Make(Action<ComponentParameterCollectionBuilder<InputWithMask>>? more = null) =>
-        RenderComponent<InputWithMask>(p =>
+        Render<InputWithMask>(p =>
         {
             p.Add(x => x.Label, "Phone").Add(x => x.Mask, "___-____");
             more?.Invoke(p);

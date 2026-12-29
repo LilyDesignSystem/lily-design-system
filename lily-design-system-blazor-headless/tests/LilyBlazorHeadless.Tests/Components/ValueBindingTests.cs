@@ -7,7 +7,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 /// <summary>Every value input can be bound with @bind-Value, and none of the rest are forgotten.</summary>
-public class ValueBindingTests : TestContext
+public class ValueBindingTests : BunitContext
 {
     public ValueBindingTests()
     {
@@ -112,8 +112,8 @@ public class ValueBindingTests : TestContext
     public void Time_inputs_drop_the_seconds_Blazor_adds(string sent, string expected)
     {
         string? time = null, picker = null;
-        RenderComponent<TimeInput>(p => p.Add(x => x.ValueChanged, (string v) => time = v)).Find("input").Input(sent);
-        RenderComponent<TimePickerInput>(p => p.Add(x => x.ValueChanged, (string v) => picker = v)).Find("input").Input(sent);
+        Render<TimeInput>(p => p.Add(x => x.ValueChanged, (string v) => time = v)).Find("input").Input(sent);
+        Render<TimePickerInput>(p => p.Add(x => x.ValueChanged, (string v) => picker = v)).Find("input").Input(sent);
         Assert.Equal(expected, time);
         Assert.Equal(expected, picker);
     }
@@ -124,7 +124,7 @@ public class ValueBindingTests : TestContext
     public void DateTimeLocalInput_drops_them_too(string sent, string expected)
     {
         string? seen = null;
-        RenderComponent<DateTimeLocalInput>(p => p.Add(x => x.ValueChanged, (string v) => seen = v)).Find("input").Input(sent);
+        Render<DateTimeLocalInput>(p => p.Add(x => x.ValueChanged, (string v) => seen = v)).Find("input").Input(sent);
         Assert.Equal(expected, seen);
     }
 
@@ -132,7 +132,7 @@ public class ValueBindingTests : TestContext
     public void TextAreaInput_binds()
     {
         string? seen = null;
-        var cut = RenderComponent<TextAreaInput>(p => p
+        var cut = Render<TextAreaInput>(p => p
             .Add(x => x.Value, "before")
             .Add(x => x.ValueChanged, (string v) => seen = v));
         var box = cut.Find("textarea");
@@ -145,10 +145,10 @@ public class ValueBindingTests : TestContext
     public void Numbers_bind()
     {
         double? number = null, money = null, range = null, angle = null;
-        RenderComponent<NumberInput>(p => p.Add(x => x.ValueChanged, (double? v) => number = v)).Find("input").Change("4.5");
-        RenderComponent<CurrencyInput>(p => p.Add(x => x.ValueChanged, (double? v) => money = v)).Find("input").Change("12.25");
-        RenderComponent<RangeInput>(p => p.Add(x => x.ValueChanged, (double v) => range = v)).Find("input").Input("30");
-        RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.ValueChanged, (double v) => angle = v)).Find("input").Input("90");
+        Render<NumberInput>(p => p.Add(x => x.ValueChanged, (double? v) => number = v)).Find("input").Change("4.5");
+        Render<CurrencyInput>(p => p.Add(x => x.ValueChanged, (double? v) => money = v)).Find("input").Change("12.25");
+        Render<RangeInput>(p => p.Add(x => x.ValueChanged, (double v) => range = v)).Find("input").Input("30");
+        Render<AngleSliderRangeInput>(p => p.Add(x => x.ValueChanged, (double v) => angle = v)).Find("input").Input("90");
         Assert.Equal(4.5, number);
         Assert.Equal(12.25, money);
         Assert.Equal(30, range);
@@ -159,7 +159,7 @@ public class ValueBindingTests : TestContext
     public void An_empty_number_is_no_number()
     {
         double? seen = 1;
-        RenderComponent<NumberInput>(p => p.Add(x => x.Value, 1).Add(x => x.ValueChanged, (double? v) => seen = v))
+        Render<NumberInput>(p => p.Add(x => x.Value, 1).Add(x => x.ValueChanged, (double? v) => seen = v))
             .Find("input").Change("");
         Assert.Null(seen);
     }
@@ -167,7 +167,7 @@ public class ValueBindingTests : TestContext
     [Fact]
     public void The_angle_slider_is_a_range_that_says_its_angle()
     {
-        var input = RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Value, 90)).Find("input");
+        var input = Render<AngleSliderRangeInput>(p => p.Add(x => x.Value, 90)).Find("input");
         Assert.Equal("range", input.GetAttribute("type"));
         Assert.Equal("360", input.GetAttribute("max"));
         Assert.Null(input.GetAttribute("role"));
@@ -178,7 +178,7 @@ public class ValueBindingTests : TestContext
     public void Checkbox_binds_Checked()
     {
         bool? seen = null;
-        var cut = RenderComponent<CheckboxInput>(p => p
+        var cut = Render<CheckboxInput>(p => p
             .Add(x => x.Checked, true)
             .Add(x => x.CheckedChanged, (bool v) => seen = v));
         var box = cut.Find("input");
@@ -190,6 +190,6 @@ public class ValueBindingTests : TestContext
     [Fact]
     public void ImageFileInput_is_a_file_input()
     {
-        Assert.Equal("file", RenderComponent<ImageFileInput>().Find("input").GetAttribute("type"));
+        Assert.Equal("file", Render<ImageFileInput>().Find("input").GetAttribute("type"));
     }
 }

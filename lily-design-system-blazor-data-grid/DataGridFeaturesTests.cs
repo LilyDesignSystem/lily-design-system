@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridFeaturesTests : TestContext
+public class DataGridFeaturesTests : BunitContext
 {
     private static DataGridRow R(params (string Key, object? Value)[] pairs)
         => new(pairs.Select(p => new KeyValuePair<string, object?>(p.Key, p.Value)));
@@ -41,7 +41,7 @@ public class DataGridFeaturesTests : TestContext
     }
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, IReadOnlyList<DataGridColumn>? columns = null, IReadOnlyList<DataGridRow>? rows = null)
-        => RenderComponent<DataGrid>(p =>
+        => Render<DataGrid>(p =>
         {
             p.Add(x => x.Label, "People");
             p.Add(x => x.Columns, columns ?? Columns);
@@ -302,7 +302,7 @@ public class DataGridFeaturesTests : TestContext
     public void Section_8_159_An_Undo_Is_Dropped_When_Its_Column_Can_No_Longer_Be_Edited()
     {
         var (cut, row, edits) = EditedAge();
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, Columns.Select(c => c.Id == "age" ? new DataGridColumn { Id = "age", Header = "Age", Type = DataGridCellType.Number } : c).ToList()));
+        cut.Render(p => p.Add(x => x.Columns, Columns.Select(c => c.Id == "age" ? new DataGridColumn { Id = "age", Header = "Age", Type = DataGridCellType.Number } : c).ToList()));
         DataCell(cut, 0, 2).KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
         Assert.Equal(31d, Convert.ToDouble(row["age"]));
@@ -313,7 +313,7 @@ public class DataGridFeaturesTests : TestContext
     public void An_Undo_For_A_Row_That_Is_Gone_Reports_Nothing()
     {
         var (cut, _, edits) = EditedAge();
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, Array.Empty<DataGridRow>()));
+        cut.Render(p => p.Add(x => x.Rows, Array.Empty<DataGridRow>()));
         cut.Find("[data-row='-1'][data-col='0']").KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
     }

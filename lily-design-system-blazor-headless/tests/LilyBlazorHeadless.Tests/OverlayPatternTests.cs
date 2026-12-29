@@ -6,14 +6,14 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests;
 
-public class OverlayPatternTests : TestContext
+public class OverlayPatternTests : BunitContext
 {
     private void Run<T>(string pattern, string hook) where T : IComponent
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<T>(ComponentParameter.CreateParameter("Label", "Name"));
+        var cut = Render<T>(Named.Parameters<T>(("Label", "Name")));
         PatternTester.Run(cut, pattern, hook, () =>
-            cut.SetParametersAndRender(ComponentParameter.CreateParameter("Open", true)));
+            cut.Render(Named.Parameters<T>(("Open", true))));
     }
 
     [Fact]
@@ -21,7 +21,7 @@ public class OverlayPatternTests : TestContext
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
         var suggestions = new[] { "Apple", "Banana", "Cherry" }.Select(s => new AutosuggestSuggestion(s, s)).ToArray();
-        var cut = RenderComponent<Autosuggest>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Suggestions, suggestions));
+        var cut = Render<Autosuggest>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Suggestions, suggestions));
         PatternTester.Run(cut, "autosuggest", "autosuggest");
     }
 
@@ -29,7 +29,7 @@ public class OverlayPatternTests : TestContext
     public void TreeListItem_toggle_flips_and_reports_expanded()
     {
         bool? reported = null;
-        var cut = RenderComponent<TreeListItem>(p => p
+        var cut = Render<TreeListItem>(p => p
             .Add(x => x.Label, "Branch")
             .Add(x => x.Expanded, false)
             .Add(x => x.ExpandedChanged, (bool value) => reported = value));
@@ -41,7 +41,7 @@ public class OverlayPatternTests : TestContext
     [Fact]
     public void TreeListItem_leaf_has_no_aria_expanded()
     {
-        var cut = RenderComponent<TreeListItem>(p => p.Add(x => x.Label, "Leaf"));
+        var cut = Render<TreeListItem>(p => p.Add(x => x.Label, "Leaf"));
         Assert.False(cut.Find("li").HasAttribute("aria-expanded"));
     }
 
@@ -50,9 +50,9 @@ public class OverlayPatternTests : TestContext
     public void AlertDialog_meets_the_dialog_contract()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<AlertDialog>(p => p.Add(x => x.Title, "Delete the record?"));
+        var cut = Render<AlertDialog>(p => p.Add(x => x.Title, "Delete the record?"));
         PatternTester.Run(cut, "dialog", "alert-dialog", () =>
-            cut.SetParametersAndRender(p => p.Add(x => x.Open, true)));
+            cut.Render(p => p.Add(x => x.Open, true)));
     }
     [Fact] public void Dialog_meets_the_dialog_contract() => Run<Dialog>("dialog", "dialog");
     [Fact] public void Drawer_meets_the_dialog_contract() => Run<Drawer>("dialog", "drawer");

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DialGroupTests : TestContext
+public class DialGroupTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<DialGroup>(p => p
+        var cut = Render<DialGroup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".dial-group");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class DialGroupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<DialGroup>(p => p
+        var cut = Render<DialGroup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".dial-group");
@@ -28,7 +28,7 @@ public class DialGroupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<DialGroup>(p => p
+        var cut = Render<DialGroup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".dial-group");

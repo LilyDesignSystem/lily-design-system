@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class RangeInputBaseTests : TestContext
+public class RangeInputBaseTests : BunitContext
 {
     public RangeInputBaseTests()
     {
@@ -22,11 +22,11 @@ public class RangeInputBaseTests : TestContext
     private async Task CheckReset<T>() where T : RangeInputBase
     {
         var edits = new List<double>();
-        var cut = RenderComponent<T>(p => p
+        var cut = Render<T>(p => p
             .Add(x => x.Value, 150.25).Add(x => x.Min, 100).Add(x => x.Max, 200).Add(x => x.Step, 0.25)
             .Add(x => x.ValueChanged, (double value) => edits.Add(value)));
         cut.Find("input").Input("180");
-        cut.SetParametersAndRender(p => p.Add(x => x.Max, 140.5)
+        cut.Render(p => p.Add(x => x.Max, 140.5)
             .Add(x => x.AdditionalAttributes, new Dictionary<string, object> { ["disabled"] = true }));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(150.25));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(150.25));
@@ -35,7 +35,7 @@ public class RangeInputBaseTests : TestContext
 
         await cut.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
-        cut.SetParametersAndRender(p => p.Add(x => x.AdditionalAttributes, new Dictionary<string, object>()));
+        cut.Render(p => p.Add(x => x.AdditionalAttributes, new Dictionary<string, object>()));
         cut.Find("input").Input("125");
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(100));
         Assert.Equal(new double[] { 180, 140.5 }, edits);
@@ -56,7 +56,7 @@ public class RangeInputBaseTests : TestContext
 
     private void CheckStep<T>(double step) where T : RangeInputBase
     {
-        var cut = RenderComponent<T>(p => p.Add(x => x.Step, step));
+        var cut = Render<T>(p => p.Add(x => x.Step, step));
         Assert.Equal("1", cut.Find("input").GetAttribute("step"));
     }
 
@@ -68,10 +68,10 @@ public class RangeInputBaseTests : TestContext
 
     private void CheckAttachment<T>() where T : RangeInputBase
     {
-        var cut = RenderComponent<T>(p => p
+        var cut = Render<T>(p => p
             .Add(x => x.Value, 250).Add(x => x.Min, 100).Add(x => x.Max, 150.25)
             .Add(x => x.Step, 0.25).AddUnmatched("form", "settings"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, 122.5).Add(x => x.Max, 200));
+        cut.Render(p => p.Add(x => x.Value, 122.5).Add(x => x.Max, 200));
         var call = Assert.Single(JSInterop.Invocations["attachRangeReset"]);
         Assert.Equal(150.25, call.Arguments[1]);
         Assert.Equal("OnFormReset", call.Arguments[3]);
@@ -98,7 +98,7 @@ public class RangeInputBaseTests : TestContext
     private void CheckFraction<T>() where T : RangeInputBase
     {
         double? edit = null;
-        var cut = RenderComponent<T>(p => p.Add(x => x.Step, 0.5).Add(x => x.Value, 12.5)
+        var cut = Render<T>(p => p.Add(x => x.Step, 0.5).Add(x => x.Value, 12.5)
             .Add(x => x.ValueChanged, (double value) => edit = value));
         var field = cut.Find("input");
         Assert.Equal("12.5", field.GetAttribute("value"));

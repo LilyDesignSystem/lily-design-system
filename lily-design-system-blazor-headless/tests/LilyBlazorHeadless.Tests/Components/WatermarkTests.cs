@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class WatermarkTests : TestContext
+public class WatermarkTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Watermark>(p => p
+        var cut = Render<Watermark>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".watermark");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class WatermarkTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Watermark>(p => p
+        var cut = Render<Watermark>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".watermark");
@@ -28,7 +28,7 @@ public class WatermarkTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Watermark>(p => p
+        var cut = Render<Watermark>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".watermark");
@@ -38,14 +38,14 @@ public class WatermarkTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<Watermark>();
+        var cut = Render<Watermark>();
         Assert.False(cut.Find(".watermark").HasAttribute("aria-label"));
     }
 
     [Fact]
     public void Renders_the_overlay_and_the_watermark_settings_as_data_attributes()
     {
-        var cut = RenderComponent<Watermark>(p => p.Add(x => x.Text, "Draft").Add(x => x.ImageUrl, "/mark.svg").Add(x => x.Gap, "80px").Add(x => x.Rotate, -30));
+        var cut = Render<Watermark>(p => p.Add(x => x.Text, "Draft").Add(x => x.ImageUrl, "/mark.svg").Add(x => x.Gap, "80px").Add(x => x.Rotate, -30));
         var root = cut.Find(".watermark");
         Assert.Equal("-30", root.GetAttribute("data-rotate"));
         Assert.Equal("80px", root.GetAttribute("data-gap"));
@@ -58,7 +58,7 @@ public class WatermarkTests : TestContext
     [Fact]
     public void Defaults_match_Svelte()
     {
-        var root = RenderComponent<Watermark>().Find(".watermark");
+        var root = Render<Watermark>().Find(".watermark");
         Assert.Equal("-22", root.GetAttribute("data-rotate"));
         Assert.Equal("100px", root.GetAttribute("data-gap"));
     }

@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FileUploadTests : TestContext
+public class FileUploadTests : BunitContext
 {
     public FileUploadTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<FileUpload> Make(Action<ComponentParameterCollectionBuilder<FileUpload>>? more = null) =>
-        RenderComponent<FileUpload>(p =>
+        Render<FileUpload>(p =>
         {
             p.Add(x => x.Label, "Choose");
             more?.Invoke(p);

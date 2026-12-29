@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class GanttChartFeaturesTests : TestContext
+public class GanttChartFeaturesTests : BunitContext
 {
     private static DataGridRow Values(params (string Key, object? Value)[] values)
         => new(values.Select(v => new KeyValuePair<string, object?>(v.Key, v.Value)));
@@ -57,7 +57,7 @@ public class GanttChartFeaturesTests : TestContext
     }
 
     private IRenderedComponent<GanttChart> Render(Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null, IReadOnlyList<GanttTask>? tasks = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Plan");
             p.Add(x => x.Range, Range);
@@ -131,10 +131,10 @@ public class GanttChartFeaturesTests : TestContext
         var tasks = Tasks.ToList();
         var cut = Render(p => p.Add(x => x.SearchValue, "target"), tasks);
         Assert.Empty(Ids(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.TaskLabel, t => t.Id == "a" ? "target" : t.Label));
+        cut.Render(p => p.Add(x => x.TaskLabel, t => t.Id == "a" ? "target" : t.Label));
         Assert.Equal("a", Ids(cut));
         tasks[0] = new GanttTask { Id = "d", Label = "target" };
-        cut.SetParametersAndRender(p => p.Add(x => x.Tasks, tasks));
+        cut.Render(p => p.Add(x => x.Tasks, tasks));
         Assert.Equal("d", Ids(cut));
     }
 
@@ -146,7 +146,7 @@ public class GanttChartFeaturesTests : TestContext
         cut.Find(".gantt-chart-search").Input("docs");
         cut.Find("[data-gantt-export-format='copy']").Click();
         Assert.Equal(3, count);
-        cut.SetParametersAndRender(p => p.Add(x => x.ExportScope, GanttExportScope.Visible));
+        cut.Render(p => p.Add(x => x.ExportScope, GanttExportScope.Visible));
         cut.Find("[data-gantt-export-format='copy']").Click();
         Assert.Equal(1, count);
     }
@@ -165,9 +165,9 @@ public class GanttChartFeaturesTests : TestContext
     {
         var sunday = new GanttRange { Start = "2026-10-04", End = "2026-10-04" };
         var cut = Render(p => p.Add(x => x.Weekends, new[] { 7 }));
-        cut.SetParametersAndRender(p => p.Add(x => x.Range, sunday));
+        cut.Render(p => p.Add(x => x.Range, sunday));
         Assert.Equal(4, cut.FindAll("[data-weekend]").Count);
-        cut.SetParametersAndRender(p => p.Add(x => x.TimeUnit, GanttTimeUnit.Week).Add(x => x.Weekends, new[] { 0 }));
+        cut.Render(p => p.Add(x => x.TimeUnit, GanttTimeUnit.Week).Add(x => x.Weekends, new[] { 0 }));
         Assert.Empty(cut.FindAll("[data-weekend]"));
     }
 
@@ -344,7 +344,7 @@ public class GanttChartFeaturesTests : TestContext
     {
         var edits = new List<GanttFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
+        cut.Render(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "cost", Header = "Cost", Type = DataGridCellType.Number } }));
         Active(cut).KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
         Assert.Equal("Design login Cost: not undone", Status(cut));
@@ -355,7 +355,7 @@ public class GanttChartFeaturesTests : TestContext
     {
         var edits = new List<GanttFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Tasks, new[] { new GanttTask { Id = "other", Label = "Design login", Start = "2026-10-01", End = "2026-10-03", Values = Values(("cost", 5)) } }));
+        cut.Render(p => p.Add(x => x.Tasks, new[] { new GanttTask { Id = "other", Label = "Design login", Start = "2026-10-01", End = "2026-10-03", Values = Values(("cost", 5)) } }));
         Active(cut).KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
     }
@@ -368,7 +368,7 @@ public class GanttChartFeaturesTests : TestContext
             new GanttTask { Id = "a", Label = "A", Start = "2026-10-01", End = "2026-10-02", Critical = true },
             new GanttTask { Id = "b", Label = "B", Start = "2026-10-03", End = "2026-10-04", DependsOn = new[] { "a" } },
         };
-        var cut = RenderComponent<GanttChart>(p =>
+        var cut = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Plan");
             p.Add(x => x.Range, Range);

@@ -5,14 +5,14 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class EditableTests : TestContext
+public class EditableTests : BunitContext
 {
     public EditableTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Editable>(p => p
+        var cut = Render<Editable>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".editable");
         Assert.NotNull(root);
@@ -21,7 +21,7 @@ public class EditableTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Editable>(p => p
+        var cut = Render<Editable>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".editable");
@@ -31,7 +31,7 @@ public class EditableTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Editable>(p => p
+        var cut = Render<Editable>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".editable");
@@ -41,7 +41,7 @@ public class EditableTests : TestContext
     [Fact]
     public void Accessible_name_includes_the_visible_value()
     {
-        var cut = RenderComponent<Editable>(p => p
+        var cut = Render<Editable>(p => p
             .Add(x => x.Label, "Project title")
             .Add(x => x.Value, "Q1 plan")
             .AddChildContent("Q1 plan"));
@@ -51,7 +51,7 @@ public class EditableTests : TestContext
     [Fact]
     public void Accessible_name_is_the_label_when_there_is_no_value()
     {
-        var cut = RenderComponent<Editable>(p => p
+        var cut = Render<Editable>(p => p
             .Add(x => x.Label, "Project title")
             .AddChildContent("body"));
         Assert.Equal("Project title", cut.Find(".editable-button").GetAttribute("aria-label"));
@@ -61,7 +61,7 @@ public class EditableTests : TestContext
     private bool? _editing;
 
     private IRenderedComponent<Editable> Make(string value = "Q1 plan", bool disabled = false) =>
-        RenderComponent<Editable>(p => p
+        Render<Editable>(p => p
             .Add(x => x.Label, "Project title")
             .Add(x => x.Value, value)
             .Add(x => x.Disabled, disabled)

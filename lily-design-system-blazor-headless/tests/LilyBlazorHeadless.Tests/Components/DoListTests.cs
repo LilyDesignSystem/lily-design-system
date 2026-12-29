@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DoListTests : TestContext
+public class DoListTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<DoList>(p => p
+        var cut = Render<DoList>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".do-list");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class DoListTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<DoList>(p => p
+        var cut = Render<DoList>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".do-list");
@@ -28,7 +28,7 @@ public class DoListTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<DoList>(p => p
+        var cut = Render<DoList>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".do-list");

@@ -8,13 +8,13 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 // Keyboard behaviour lives in FileTree.razor.js (see tests/js/file-tree.test.mjs).
 // These tests cover the Razor contract and the JS interop wiring.
-public class FileTreeTests : TestContext
+public class FileTreeTests : BunitContext
 {
     private (IRenderedComponent<FileTree> cut, BunitJSModuleInterop module) Render(Action<ComponentParameterCollectionBuilder<FileTree>>? extra = null)
     {
         var module = JSInterop.SetupModule(FileTree.ModulePath);
         module.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<FileTree>(p =>
+        var cut = Render<FileTree>(p =>
         {
             p.Add(x => x.Label, "Files").AddChildContent("<li role=\"treeitem\">a</li>");
             extra?.Invoke(p);

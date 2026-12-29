@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CookieBannerTests : TestContext
+public class CookieBannerTests : BunitContext
 {
     public CookieBannerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<CookieBanner> Banner(Action<ComponentParameterCollectionBuilder<CookieBanner>>? more = null) =>
-        RenderComponent<CookieBanner>(p =>
+        Render<CookieBanner>(p =>
         {
             p.Add(x => x.Label, "Cookies on Example")
                 .Add(x => x.AcceptLabel, "Accept additional cookies")

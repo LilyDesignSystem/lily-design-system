@@ -6,7 +6,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 // A record list never says "none known" beside an entry (tasks.md P50-T2), in all seven lists.
-public class RecordListConflictTests : TestContext
+public class RecordListConflictTests : BunitContext
 {
     private const string None = "No known allergies";
     private const string Conflict = "The record also says none are known. Check the source.";
@@ -33,7 +33,7 @@ public class RecordListConflictTests : TestContext
 
     private IRenderedComponent<DynamicComponent> Show(
         Type list, string status, string words, string? conflict, RenderFragment? content) =>
-        RenderComponent<DynamicComponent>(p => p.Add(x => x.Type, list).Add(x => x.Parameters, Given(status, words, conflict, content)));
+        Render<DynamicComponent>(p => p.Add(x => x.Type, list).Add(x => x.Parameters, Given(status, words, conflict, content)));
 
     private static Dictionary<string, object> Given(string status, string words, string? conflict, RenderFragment? content)
     {
@@ -49,17 +49,17 @@ public class RecordListConflictTests : TestContext
     {
         var given = Given("none-known", None, Conflict, Item(item));
         given["Label"] = " No\u3000known allergies ";
-        var cut = RenderComponent<DynamicComponent>(p => p.Add(x => x.Type, list).Add(x => x.Parameters, given));
+        var cut = Render<DynamicComponent>(p => p.Add(x => x.Type, list).Add(x => x.Parameters, given));
         string? Name() => cut.Find($"ul.{css}").GetAttribute("aria-label");
         Assert.Equal(Conflict, Name());
         given["ConflictLabel"] = "No known  allergies";
-        cut.SetParametersAndRender(p => p.Add(x => x.Parameters, given));
+        cut.Render(p => p.Add(x => x.Parameters, given));
         Assert.Null(Name());
         Assert.Empty(cut.FindAll($".{css}-status"));
         Assert.Contains("Penicillin", cut.Markup);
         given["Label"] = "\u3000";
         given["ChildContent"] = Item(item, parameter, value);
-        cut.SetParametersAndRender(p => p.Add(x => x.Parameters, given));
+        cut.Render(p => p.Add(x => x.Parameters, given));
         Assert.Equal(None, Name());
     }
 
@@ -113,7 +113,7 @@ public class RecordListConflictTests : TestContext
     {
         var cut = Show(list, "known", "Known", Conflict, Item(item));
         void Again(string status, string words, RenderFragment content) =>
-            cut.SetParametersAndRender(p => p.Add(x => x.Parameters, Given(status, words, Conflict, content)));
+            cut.Render(p => p.Add(x => x.Parameters, Given(status, words, Conflict, content)));
         Assert.Empty(cut.FindAll($".{css}-status"));
         Again("none-known", None, Item(item));
         Assert.Equal(Conflict, cut.Find($".{css}-status").TextContent);
@@ -141,7 +141,7 @@ public class RecordListConflictTests : TestContext
             builder.AddAttribute(2, "Parameters", Given("none-known", None, Conflict, content));
             builder.CloseComponent();
         };
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "allergies")
             .Add(x => x.Heading, "Allergies")
             .Add(x => x.Status, "none-known")
@@ -150,12 +150,12 @@ public class RecordListConflictTests : TestContext
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll(".international-patient-summary-section-status")));
         Assert.Equal(Conflict, cut.Find($".{css}-status").TextContent);
 
-        cut.SetParametersAndRender(p => p.Add(x => x.ChildContent, Listed(Item(item, parameter, value))));
+        cut.Render(p => p.Add(x => x.ChildContent, Listed(Item(item, parameter, value))));
         cut.WaitForAssertion(() => Assert.Equal(None, cut.Find(".international-patient-summary-section-status").TextContent));
 
-        cut.SetParametersAndRender(p => p.Add(x => x.ChildContent, Listed(Item(item, parameter, null)))); // omitted, it would stay withdrawn
+        cut.Render(p => p.Add(x => x.ChildContent, Listed(Item(item, parameter, null)))); // omitted, it would stay withdrawn
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll(".international-patient-summary-section-status")));
-        cut.SetParametersAndRender(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
+        cut.Render(p => p.Add(x => x.ChildContent, (RenderFragment)(_ => { })));
         cut.WaitForAssertion(() => Assert.Equal(None, cut.Find(".international-patient-summary-section-status").TextContent));
     }
 
@@ -163,7 +163,7 @@ public class RecordListConflictTests : TestContext
     public void Explicit_label_survives_conflict_unless_it_repeats_status_label_and_entered_in_error_withdraws_items()
     {
         // Non-null label distinct from StatusLabel is preserved in both normal and conflict states
-        var distinct = RenderComponent<RecordList>(p => p
+        var distinct = Render<RecordList>(p => p
             .Add(x => x.Label, "Allergies")
             .Add(x => x.Status, "none-known")
             .Add(x => x.StatusLabel, None)
@@ -172,7 +172,7 @@ public class RecordListConflictTests : TestContext
         Assert.Equal("Allergies", distinct.Find("ul.record-list").GetAttribute("aria-label"));
 
         // Non-null label identical to StatusLabel is replaced by ConflictLabel on conflict
-        var repeating = RenderComponent<RecordList>(p => p
+        var repeating = Render<RecordList>(p => p
             .Add(x => x.Label, None)
             .Add(x => x.Status, "none-known")
             .Add(x => x.StatusLabel, None)
@@ -181,7 +181,7 @@ public class RecordListConflictTests : TestContext
         Assert.Equal(Conflict, repeating.Find("ul.record-list").GetAttribute("aria-label"));
 
         // Non-null label when not in conflict is preserved
-        var noConflict = RenderComponent<RecordList>(p => p
+        var noConflict = Render<RecordList>(p => p
             .Add(x => x.Label, "Allergies")
             .Add(x => x.Status, "known")
             .Add(x => x.StatusLabel, "Known"));

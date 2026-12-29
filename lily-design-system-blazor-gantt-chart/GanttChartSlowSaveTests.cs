@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class GanttChartSlowSaveTests : TestContext
+public class GanttChartSlowSaveTests : BunitContext
 {
     private static readonly DataGridColumn[] FieldList =
     {
@@ -47,7 +47,7 @@ public class GanttChartSlowSaveTests : TestContext
     private void Mount(Func<GanttFieldEdit, Task>? handler = null)
     {
         var values = new DataGridRow { ["points"] = 3, ["owner"] = "a" };
-        _cut = RenderComponent<GanttChart>(p => p
+        _cut = Render<GanttChart>(p => p
             .Add(x => x.Label, "B")
             .Add(x => x.Range, new GanttRange { Start = "2026-10-01", End = "2026-10-04" })
             .Add(x => x.Tasks, Data(values))
@@ -58,7 +58,7 @@ public class GanttChartSlowSaveTests : TestContext
             {
                 _made.Add(edit);
                 values = new DataGridRow { ["points"] = values["points"], ["owner"] = values["owner"], [edit.FieldId] = edit.Value };
-                _cut.SetParametersAndRender(p => p.Add(x => x.Tasks, Data(values)));
+                _cut.Render(p => p.Add(x => x.Tasks, Data(values)));
             })));
     }
 
@@ -235,7 +235,7 @@ public class GanttChartSlowSaveTests : TestContext
         Button("points").Click();
         Editor.Input("8");
         var data = Data(new DataGridRow { ["points"] = 3, ["owner"] = "b" });
-        _cut.SetParametersAndRender(p => p.Add(x => x.Tasks, data));
+        _cut.Render(p => p.Add(x => x.Tasks, data));
         Editor.Blur(); // Chromium sends one when the editor is drawn anew in another place
         Assert.Empty(_asked);
         await _cut.InvokeAsync(() => where.SetResult(inEditor));
@@ -244,7 +244,7 @@ public class GanttChartSlowSaveTests : TestContext
         if (inEditor) Editor.Blur();
         Assert.Single(_asked);
         // The person is elsewhere, so new data takes the focus from nobody.
-        _cut.SetParametersAndRender(p => p.Add(x => x.Tasks, data));
+        _cut.Render(p => p.Add(x => x.Tasks, data));
         Assert.Single(where.Invocations);
     }
 
@@ -254,12 +254,12 @@ public class GanttChartSlowSaveTests : TestContext
         Mount(_ => Task.CompletedTask);
         Type("8");
         Assert.Equal("Points is now 8", Status);
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, null));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, null));
         Type("9");
         Assert.Equal(2, _made.Count);
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, _ => Task.CompletedTask).Add(x => x.OnFieldEdit, default(EventCallback<GanttFieldEdit>)));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, _ => Task.CompletedTask).Add(x => x.OnFieldEdit, default(EventCallback<GanttFieldEdit>)));
         Assert.NotNull(Button("points"));
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, null));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, null));
         Assert.Null(Button("points"));
     }
 
@@ -341,7 +341,7 @@ public class GanttChartSlowSaveTests : TestContext
         Assert.False(Root.HasAttribute("blazor:onmouseup"));
 
         var released = 0;
-        _cut.SetParametersAndRender(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
+        _cut.Render(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
         Button("points").Click();
         Assert.False(Root.HasAttribute("blazor:onmousedown"));
         Editor.Input("8");
@@ -370,7 +370,7 @@ public class GanttChartSlowSaveTests : TestContext
 
     private void MountDates()
     {
-        _cut = RenderComponent<GanttChart>(p => p
+        _cut = Render<GanttChart>(p => p
             .Add(x => x.Label, "B")
             .Add(x => x.Range, new GanttRange { Start = "2026-10-01", End = "2026-10-04" })
             .Add(x => x.Tasks, new[]

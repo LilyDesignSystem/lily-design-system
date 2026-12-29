@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SkeletonTests : TestContext
+public class SkeletonTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Skeleton>(p => p
+        var cut = Render<Skeleton>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".skeleton");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class SkeletonTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Skeleton>(p => p
+        var cut = Render<Skeleton>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".skeleton");
@@ -28,7 +28,7 @@ public class SkeletonTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Skeleton>(p => p
+        var cut = Render<Skeleton>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".skeleton");
@@ -38,7 +38,7 @@ public class SkeletonTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<Skeleton>();
+        var cut = Render<Skeleton>();
         Assert.False(cut.Find(".skeleton").HasAttribute("aria-label"));
     }
 }

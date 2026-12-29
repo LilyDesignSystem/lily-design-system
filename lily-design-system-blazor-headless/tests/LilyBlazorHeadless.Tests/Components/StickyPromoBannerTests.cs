@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class StickyPromoBannerTests : TestContext
+public class StickyPromoBannerTests : BunitContext
 {
     public StickyPromoBannerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<StickyPromoBanner> Make(Action<ComponentParameterCollectionBuilder<StickyPromoBanner>>? more = null) =>
-        RenderComponent<StickyPromoBanner>(p =>
+        Render<StickyPromoBanner>(p =>
         {
             p.Add(x => x.Label, "Offer").Add(x => x.DismissLabel, "Dismiss");
             more?.Invoke(p);

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ReviewDateTests : TestContext
+public class ReviewDateTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ReviewDate>(p => p
+        var cut = Render<ReviewDate>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".review-date");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ReviewDateTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ReviewDate>(p => p
+        var cut = Render<ReviewDate>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".review-date");
@@ -28,7 +28,7 @@ public class ReviewDateTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ReviewDate>(p => p
+        var cut = Render<ReviewDate>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".review-date");
@@ -38,7 +38,7 @@ public class ReviewDateTests : TestContext
     [Fact]
     public void Renders_a_time_element()
     {
-        var cut = RenderComponent<ReviewDate>(p => p
+        var cut = Render<ReviewDate>(p => p
             .Add(x => x.Label, "Last reviewed")
             .Add(x => x.Datetime, "2026-10-06")
             .AddChildContent("6 October 2026"));
@@ -52,7 +52,7 @@ public class ReviewDateTests : TestContext
     [Fact]
     public void Omits_datetime_when_not_given()
     {
-        var cut = RenderComponent<ReviewDate>(p => p.AddChildContent("soon"));
+        var cut = Render<ReviewDate>(p => p.AddChildContent("soon"));
         Assert.Null(cut.Find("time").GetAttribute("datetime"));
     }
 }

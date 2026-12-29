@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NetPromoterScoreViewTests : TestContext
+public class NetPromoterScoreViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<NetPromoterScoreView>(p => p
+        var cut = Render<NetPromoterScoreView>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".net-promoter-score-view");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class NetPromoterScoreViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<NetPromoterScoreView>(p => p
+        var cut = Render<NetPromoterScoreView>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".net-promoter-score-view");
@@ -28,7 +28,7 @@ public class NetPromoterScoreViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<NetPromoterScoreView>(p => p
+        var cut = Render<NetPromoterScoreView>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".net-promoter-score-view");
@@ -39,8 +39,8 @@ public class NetPromoterScoreViewTests : TestContext
     [Fact]
     public void Value_is_the_text_and_children_win()
     {
-        var cut = RenderComponent<NetPromoterScoreView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
+        var cut = Render<NetPromoterScoreView>(p => p.Add(x => x.Label, "Score").Add(x => x.Value, "42"));
         Assert.Equal("Score\u00a042", cut.Find(".net-promoter-score-view").TextContent);
-        Assert.Equal("Mine", RenderComponent<NetPromoterScoreView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".net-promoter-score-view").TextContent);
+        Assert.Equal("Mine", Render<NetPromoterScoreView>(p => p.Add(x => x.Value, "42").AddChildContent("Mine")).Find(".net-promoter-score-view").TextContent);
     }
 }

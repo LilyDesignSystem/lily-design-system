@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BannerTests : TestContext
+public class BannerTests : BunitContext
 {
     public BannerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Banner> Make(Action<ComponentParameterCollectionBuilder<Banner>>? more = null) =>
-        RenderComponent<Banner>(p =>
+        Render<Banner>(p =>
         {
             p.Add(x => x.Label, "Notice");
             more?.Invoke(p);
@@ -56,14 +56,14 @@ public class BannerTests : TestContext
         button.Click();
         Assert.Equal(1, closed);
         Assert.Empty(cut.FindAll("div"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Type, "error"));
+        cut.Render(p => p.Add(x => x.Type, "error"));
         Assert.Empty(cut.FindAll("div"));
     }
 
     [Fact]
     public void Label_is_optional()
     {
-        var cut = RenderComponent<Banner>();
+        var cut = Render<Banner>();
         Assert.False(cut.Find("div").HasAttribute("aria-label"));
     }
 }

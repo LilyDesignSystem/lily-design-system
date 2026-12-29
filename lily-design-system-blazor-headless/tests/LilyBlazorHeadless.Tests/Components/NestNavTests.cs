@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NestNavTests : TestContext
+public class NestNavTests : BunitContext
 {
     // A script that has not loaded yet: nothing it is asked ever answers.
     private sealed class StillLoading : IJSRuntime
@@ -27,8 +27,8 @@ public class NestNavTests : TestContext
     public async Task Before_the_script_has_loaded_a_new_path_waits_and_disposing_is_safe()
     {
         Services.AddSingleton<IJSRuntime>(new StillLoading());
-        var cut = RenderComponent<NestNav>(p => p.Add(x => x.Label, "Services"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "two" }));
+        var cut = Render<NestNav>(p => p.Add(x => x.Label, "Services"));
+        cut.Render(p => p.Add(x => x.Path, new[] { "two" }));
         Assert.Equal("Services", cut.Find("nav").GetAttribute("aria-label"));
         await cut.Instance.DisposeAsync();
     }
@@ -45,7 +45,7 @@ public class NestNavTests : TestContext
     [Fact]
     public void Renders_the_element_with_base_class_class_hook_and_attributes()
     {
-        var cut = RenderComponent<NestNav>(p => p
+        var cut = Render<NestNav>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value"));
@@ -59,15 +59,15 @@ public class NestNavTests : TestContext
     public async Task Attaches_the_script_sends_a_new_path_once_and_reports_presses()
     {
         IReadOnlyList<string>? reported = null;
-        var cut = RenderComponent<NestNav>(p => p
+        var cut = Render<NestNav>(p => p
             .Add(x => x.Label, "Services")
             .Add(x => x.PathChanged, (IReadOnlyList<string> path) => reported = path));
         Assert.Equal("Services", cut.Find("nav").GetAttribute("aria-label"));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach");
         Assert.DoesNotContain(_handle.Invocations, i => i.Identifier == "update");
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "two" }));
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "two" }));
+        cut.Render(p => p.Add(x => x.Path, new[] { "two" }));
+        cut.Render(p => p.Add(x => x.Path, new[] { "two" }));
         var update = Assert.Single(_handle.Invocations, i => i.Identifier == "update");
         Assert.Equal(new[] { "two" }, Assert.IsType<string[]>(update.Arguments[0]));
 
@@ -85,9 +85,9 @@ public class NestNavTests : TestContext
         var changed = EventCallback.Factory.Create<IReadOnlyList<string>>(this, async path =>
         {
             var next = await answer(path);
-            cut!.SetParametersAndRender(p => p.Add(x => x.Path, next));
+            cut!.Render(p => p.Add(x => x.Path, next));
         });
-        cut = RenderComponent<NestNav>(p => p.Add(x => x.Label, "Services").Add(x => x.PathChanged, changed));
+        cut = Render<NestNav>(p => p.Add(x => x.Label, "Services").Add(x => x.PathChanged, changed));
         return cut;
     }
 
@@ -104,7 +104,7 @@ public class NestNavTests : TestContext
         Assert.Empty(Updates());
 
         // The page's own changes are still sent, also back to a path once pressed.
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        cut.Render(p => p.Add(x => x.Path, new[] { "a" }));
         Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
     }
 
@@ -135,21 +135,21 @@ public class NestNavTests : TestContext
     [Fact]
     public async Task A_press_nobody_listens_for_changes_nothing()
     {
-        var cut = RenderComponent<NestNav>(p => p.Add(x => x.Label, "Services"));
+        var cut = Render<NestNav>(p => p.Add(x => x.Label, "Services"));
         await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        cut.Render(p => p.Add(x => x.Path, new[] { "a" }));
         Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
     }
 
     [Fact]
     public async Task A_page_that_only_listens_keeps_its_later_changes()
     {
-        var cut = RenderComponent<NestNav>(p => p
+        var cut = Render<NestNav>(p => p
             .Add(x => x.Label, "Services")
             .Add(x => x.PathChanged, (IReadOnlyList<string> _) => { }));
         await cut.InvokeAsync(() => cut.Instance.OnPathChange(new[] { "a" }));
         Assert.Empty(Updates());
-        cut.SetParametersAndRender(p => p.Add(x => x.Path, new[] { "a" }));
+        cut.Render(p => p.Add(x => x.Path, new[] { "a" }));
         Assert.Equal(new[] { "a" }, Assert.Single(Updates()));
     }
 }

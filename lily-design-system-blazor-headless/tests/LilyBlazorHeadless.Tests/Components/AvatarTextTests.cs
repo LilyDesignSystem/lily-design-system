@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AvatarTextTests : TestContext
+public class AvatarTextTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AvatarText>(p => p
+        var cut = Render<AvatarText>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".avatar-text");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class AvatarTextTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AvatarText>(p => p
+        var cut = Render<AvatarText>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".avatar-text");
@@ -28,7 +28,7 @@ public class AvatarTextTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AvatarText>(p => p
+        var cut = Render<AvatarText>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".avatar-text");
@@ -38,7 +38,7 @@ public class AvatarTextTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<AvatarText>();
+        var cut = Render<AvatarText>();
         Assert.False(cut.Find(".avatar-text").HasAttribute("aria-label"));
     }
 }

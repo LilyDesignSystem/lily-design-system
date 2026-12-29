@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NederlandIdentiteitskaartNummerInputTests : TestContext
+public class NederlandIdentiteitskaartNummerInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<NederlandIdentiteitskaartNummerInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<NederlandIdentiteitskaartNummerInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".nederland-identiteitskaart-nummer-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class NederlandIdentiteitskaartNummerInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<NederlandIdentiteitskaartNummerInput>(p => p
+        var cut = Render<NederlandIdentiteitskaartNummerInput>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".nederland-identiteitskaart-nummer-input");
@@ -27,7 +27,7 @@ public class NederlandIdentiteitskaartNummerInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<NederlandIdentiteitskaartNummerInput>(p => p
+        var cut = Render<NederlandIdentiteitskaartNummerInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".nederland-identiteitskaart-nummer-input");

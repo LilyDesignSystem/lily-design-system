@@ -12,7 +12,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class KanbanBoardEdgeScrollTests : TestContext
+public class KanbanBoardEdgeScrollTests : BunitContext
 {
     private static readonly IReadOnlyList<KanbanColumn> Columns = new[]
     {
@@ -26,7 +26,7 @@ public class KanbanBoardEdgeScrollTests : TestContext
     };
 
     private IRenderedComponent<KanbanBoard> Render(bool readOnly = false) =>
-        RenderComponent<KanbanBoard>(p => p
+        Render<KanbanBoard>(p => p
             .Add(x => x.Label, "Sprint board")
             .Add(x => x.Columns, Columns)
             .Add(x => x.Cards, Cards)

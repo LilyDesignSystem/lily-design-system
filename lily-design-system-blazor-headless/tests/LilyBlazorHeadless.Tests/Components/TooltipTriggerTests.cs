@@ -5,7 +5,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 // bUnit runs no JavaScript: this checks the calls the component makes. shared/tooltip-trigger.test.ts checks the behaviour.
-public class TooltipTriggerTests : TestContext
+public class TooltipTriggerTests : BunitContext
 {
     [Fact]
     public async Task With_a_trigger_id_it_attaches_the_module_and_releases_it()
@@ -14,7 +14,7 @@ public class TooltipTriggerTests : TestContext
         var module = JSInterop.SetupModule(Tooltip.ModulePath);
         var handle = module.SetupModule("attach", _ => true);
 
-        var cut = RenderComponent<Tooltip>(p => p.Add(c => c.Label, "Save the draft").Add(c => c.TriggerId, "save").Add(c => c.Visible, true));
+        var cut = Render<Tooltip>(p => p.Add(c => c.Label, "Save the draft").Add(c => c.TriggerId, "save").Add(c => c.Visible, true));
         var attach = Assert.Single(module.Invocations, i => i.Identifier == "attach");
         Assert.Equal("save", attach.Arguments[1]);
 
@@ -30,7 +30,7 @@ public class TooltipTriggerTests : TestContext
         var handle = module.SetupModule("attach", _ => true);
         handle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
 
-        var cut = RenderComponent<Tooltip>(p => p.Add(c => c.Label, "Save the draft").Add(c => c.TriggerId, "save"));
+        var cut = Render<Tooltip>(p => p.Add(c => c.Label, "Save the draft").Add(c => c.TriggerId, "save"));
 
         await cut.Instance.DisposeAsync();
     }
@@ -41,7 +41,7 @@ public class TooltipTriggerTests : TestContext
         JSInterop.Mode = JSRuntimeMode.Loose;
         var module = JSInterop.SetupModule(Tooltip.ModulePath);
 
-        RenderComponent<Tooltip>(p => p.Add(c => c.Label, "Save the draft"));
+        Render<Tooltip>(p => p.Add(c => c.Label, "Save the draft"));
 
         Assert.Empty(module.Invocations);
     }
@@ -54,7 +54,7 @@ public class TooltipTriggerTests : TestContext
         module.SetupModule("attach", _ => true);
         var button = new Microsoft.AspNetCore.Components.ElementReference("button");
 
-        RenderComponent<Tooltip>(p => p.Add(c => c.Label, "Save").Add(c => c.TriggerId, "save").Add(c => c.Trigger, () => button));
+        Render<Tooltip>(p => p.Add(c => c.Label, "Save").Add(c => c.TriggerId, "save").Add(c => c.Trigger, () => button));
 
         Assert.Equal(button, Assert.Single(module.Invocations, i => i.Identifier == "attach").Arguments[1]);
     }

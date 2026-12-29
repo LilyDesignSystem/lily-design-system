@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class GovernmentBannerTests : TestContext
+public class GovernmentBannerTests : BunitContext
 {
     public GovernmentBannerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<GovernmentBanner> Make(Action<ComponentParameterCollectionBuilder<GovernmentBanner>>? more = null) =>
-        RenderComponent<GovernmentBanner>(p =>
+        Render<GovernmentBanner>(p =>
         {
             p.Add(x => x.Label, "Official").Add(x => x.HeaderText, "An official site").Add(x => x.ExpandLabel, "How you know");
             more?.Invoke(p);

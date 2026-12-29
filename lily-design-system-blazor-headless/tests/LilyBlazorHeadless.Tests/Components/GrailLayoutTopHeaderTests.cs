@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class GrailLayoutTopHeaderTests : TestContext
+public class GrailLayoutTopHeaderTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<GrailLayoutTopHeader>(p => p
+        var cut = Render<GrailLayoutTopHeader>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".grail-layout-top-header");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class GrailLayoutTopHeaderTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<GrailLayoutTopHeader>(p => p
+        var cut = Render<GrailLayoutTopHeader>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".grail-layout-top-header");
@@ -28,7 +28,7 @@ public class GrailLayoutTopHeaderTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<GrailLayoutTopHeader>(p => p
+        var cut = Render<GrailLayoutTopHeader>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".grail-layout-top-header");

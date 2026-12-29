@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TagInputDivTests : TestContext
+public class TagInputDivTests : BunitContext
 {
     public TagInputDivTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<TagInputDiv> Make(Action<ComponentParameterCollectionBuilder<TagInputDiv>>? more = null) =>
-        RenderComponent<TagInputDiv>(p =>
+        Render<TagInputDiv>(p =>
         {
             p
             .Add(x => x.Label, "Tags");
@@ -111,7 +111,7 @@ public class TagInputDivTests : TestContext
         Assert.False(await cut.InvokeAsync(() => cut.Instance.OnTagAdd("one")));
         Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b")));
         Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a,b")));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false).Add(x => x.Parse, null));
+        cut.Render(p => p.Add(x => x.Disabled, false).Add(x => x.Parse, null));
         Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsAdd("a,b")));
         Assert.Equal("a,b", await cut.InvokeAsync(() => cut.Instance.OnTagsPaste("a,b")));
         Assert.False(Assert.IsType<bool>(Assert.Single(handle.Invocations, i => i.Identifier == "set").Arguments[0]));
@@ -184,7 +184,7 @@ public class TagInputDivTests : TestContext
             .Add(x => x.OnAdd, EventCallback.Factory.Create<string>(this, OnAdd)));
         var adding = cut.InvokeAsync(() => paste ? cut.Instance.OnTagsPaste("a,b") : cut.Instance.OnTagsAdd("a,b"));
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         done.SetResult();
         await adding;
         Assert.Equal(["a"], added);

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TooltipTests : TestContext
+public class TooltipTests : BunitContext
 {
     public TooltipTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Tooltip> Make(Action<ComponentParameterCollectionBuilder<Tooltip>>? more = null) =>
-        RenderComponent<Tooltip>(p =>
+        Render<Tooltip>(p =>
         {
             p.Add(x => x.Label, "Help");
             more?.Invoke(p);
@@ -39,7 +39,7 @@ public class TooltipTests : TestContext
     {
         var cut = Make();
         var before = JSInterop.Invocations.Count;
-        cut.SetParametersAndRender(p => p.Add(x => x.Visible, true));
+        cut.Render(p => p.Add(x => x.Visible, true));
         Assert.Contains(JSInterop.Invocations.Skip(before), i => i.Identifier == "set" && (bool)i.Arguments[0]!);
     }
 

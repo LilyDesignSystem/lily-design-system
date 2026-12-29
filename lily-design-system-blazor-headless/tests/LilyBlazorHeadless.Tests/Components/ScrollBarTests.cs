@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ScrollBarTests : TestContext
+public class ScrollBarTests : BunitContext
 {
     // The first left or right arrow imports the direction module.
     public ScrollBarTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -13,7 +13,7 @@ public class ScrollBarTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".scroll-bar");
         Assert.NotNull(root);
@@ -22,7 +22,7 @@ public class ScrollBarTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".scroll-bar");
@@ -32,7 +32,7 @@ public class ScrollBarTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".scroll-bar");
@@ -40,7 +40,7 @@ public class ScrollBarTests : TestContext
     }
 
     private IRenderedComponent<ScrollBar> Bar(double value, double min = 0, double max = 100, double step = 1, double pageStep = 10) =>
-        RenderComponent<ScrollBar>(p => p
+        Render<ScrollBar>(p => p
             .Add(x => x.Label, "Scroll")
             .Add(x => x.Value, value)
             .Add(x => x.Min, min)
@@ -58,7 +58,7 @@ public class ScrollBarTests : TestContext
     [Fact]
     public void Is_a_focusable_labelled_scrollbar_naming_what_it_scrolls()
     {
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .Add(x => x.Label, "Scroll")
             .Add(x => x.Orientation, "horizontal")
             .Add(x => x.Controls, "messages")
@@ -112,7 +112,7 @@ public class ScrollBarTests : TestContext
     public void A_key_reports_the_new_value_through_ValueChanged()
     {
         double? reported = null;
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .Add(x => x.Label, "Scroll")
             .Add(x => x.Value, 20)
             .Add(x => x.ValueChanged, (double v) => reported = v)
@@ -125,7 +125,7 @@ public class ScrollBarTests : TestContext
     public void Unhandled_key_leaves_the_value_unchanged()
     {
         double? reported = null;
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .Add(x => x.Label, "Scroll")
             .Add(x => x.Value, 20)
             .Add(x => x.ValueChanged, (double v) => reported = v)
@@ -141,7 +141,7 @@ public class ScrollBarTests : TestContext
     {
         // Right-to-left swaps the horizontal arrows (tasks.md P68-T1).
         JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.Headless/direction.js").Setup<bool>("isRtl", _ => true).SetResult(true);
-        var cut = RenderComponent<ScrollBar>(p => p
+        var cut = Render<ScrollBar>(p => p
             .Add(x => x.Label, "Scroll")
             .Add(x => x.Value, 20)
             .Add(x => x.Orientation, "horizontal"));

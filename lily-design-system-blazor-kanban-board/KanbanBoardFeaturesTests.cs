@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class KanbanBoardFeaturesTests : TestContext
+public class KanbanBoardFeaturesTests : BunitContext
 {
     private static readonly IReadOnlyList<KanbanColumn> Columns = new[]
     {
@@ -60,7 +60,7 @@ public class KanbanBoardFeaturesTests : TestContext
     }
 
     private IRenderedComponent<KanbanBoard> Render(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null, IReadOnlyList<KanbanCard>? cards = null)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Board");
             p.Add(x => x.Columns, Columns);
@@ -243,7 +243,7 @@ public class KanbanBoardFeaturesTests : TestContext
     {
         var edits = new List<KanbanFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "points", Header = "Points", Type = DataGridCellType.Number } }));
+        cut.Render(p => p.Add(x => x.Fields, new[] { new DataGridColumn { Id = "points", Header = "Points", Type = DataGridCellType.Number } }));
         Active(cut).KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
         Assert.Equal("Design login Points: not undone", Status(cut));
@@ -254,7 +254,7 @@ public class KanbanBoardFeaturesTests : TestContext
     {
         var edits = new List<KanbanFieldEdit>();
         var cut = EditedTo9(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Cards, new[] { new KanbanCard { Id = "other", ColumnId = "todo", Title = "Design login", Values = Values(("points", 5)) } }));
+        cut.Render(p => p.Add(x => x.Cards, new[] { new KanbanCard { Id = "other", ColumnId = "todo", Title = "Design login", Values = Values(("points", 5)) } }));
         Active(cut).KeyDown(Key("z", ctrl: true));
         Assert.Single(edits);
     }
@@ -283,7 +283,7 @@ public class KanbanBoardFeaturesTests : TestContext
     };
 
     private IRenderedComponent<KanbanBoard> RenderTitles(List<KanbanTitleEdit> edits, bool readOnly = false, bool handler = true)
-        => RenderComponent<KanbanBoard>(p =>
+        => Render<KanbanBoard>(p =>
         {
             p.Add(x => x.Label, "Board");
             p.Add(x => x.Columns, Columns);

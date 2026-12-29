@@ -17,7 +17,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class GanttChartTests : TestContext
+public class GanttChartTests : BunitContext
 {
     private static readonly GanttRange Range = new() { Start = "2026-10-01", End = "2026-10-10" };
 
@@ -69,7 +69,7 @@ public class GanttChartTests : TestContext
         GanttLabels? labels = null,
         EventCallback<(string, string, string)>? onTaskChange = null,
         string? today = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -434,7 +434,7 @@ public class GanttChartTests : TestContext
     [Fact]
     public void Section_8_15_Extra_Attributes_Spread_Onto_Root()
     {
-        var cut = RenderComponent<GanttChart>(p => p
+        var cut = Render<GanttChart>(p => p
             .Add(x => x.Label, "Q4 plan")
             .Add(x => x.Range, Range)
             .Add(x => x.Tasks, Tasks)
@@ -574,7 +574,7 @@ public class GanttChartTests : TestContext
         IReadOnlyList<GanttTask> tasks,
         GanttLabels labels,
         Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -612,7 +612,7 @@ public class GanttChartTests : TestContext
     {
         (string TaskId, int Percent)? captured = null;
         var cut = RenderDefault(labels: Labels with { PercentLabel = "Percent complete" });
-        cut.SetParametersAndRender(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, a => captured = a)));
+        cut.Render(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, a => captured = a)));
 
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "ArrowDown" });
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
@@ -628,7 +628,7 @@ public class GanttChartTests : TestContext
     {
         (string TaskId, int Percent)? captured = null;
         var cut = RenderDefault(labels: Labels with { PercentLabel = "Percent complete" });
-        cut.SetParametersAndRender(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, a => captured = a)));
+        cut.Render(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, a => captured = a)));
 
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
         cut.Find(".gantt-chart-percent-input").Change("250");
@@ -642,7 +642,7 @@ public class GanttChartTests : TestContext
     {
         var raised = false;
         var cut = RenderDefault(labels: Labels);
-        cut.SetParametersAndRender(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, _ => raised = true)));
+        cut.Render(p => p.Add(x => x.OnTaskPercentChange, EventCallback.Factory.Create<(string, int)>(this, _ => raised = true)));
 
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
         await cut.Find("button.gantt-chart-save-button").ClickAsync(new MouseEventArgs());
@@ -762,7 +762,7 @@ public class GanttChartTests : TestContext
         Assert.NotNull(CellIn(cut, 0, 2).QuerySelector(".gantt-chart-bar-handle-end"));
         Assert.Null(Rows(cut)[3].QuerySelector(".gantt-chart-bar-handle"));
 
-        var ro = RenderComponent<GanttChart>(p =>
+        var ro = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -799,7 +799,7 @@ public class GanttChartTests : TestContext
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "s" });
         Assert.Equal("true", Rows(cut)[0].GetAttribute("aria-selected"));
 
-        var g = RenderComponent<GanttChart>(p =>
+        var g = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -821,7 +821,7 @@ public class GanttChartTests : TestContext
         Assert.Equal(("design", "2026-10-02", "2026-10-04"), changes[0]);
 
         var roChanges = new List<(string, string, string)>();
-        var ro = RenderComponent<GanttChart>(p =>
+        var ro = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -836,7 +836,7 @@ public class GanttChartTests : TestContext
     [Fact]
     public void TaskAttributes_Adds_Attributes_To_Each_Tasks_Row()
     {
-        var cut = RenderComponent<GanttChart>(p =>
+        var cut = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -848,7 +848,7 @@ public class GanttChartTests : TestContext
     }
 }
 
-public class GanttChartExtrasTests : TestContext
+public class GanttChartExtrasTests : BunitContext
 {
     private static readonly GanttRange Range = new() { Start = "2026-10-01", End = "2026-10-10" };
 
@@ -892,7 +892,7 @@ public class GanttChartExtrasTests : TestContext
     private IRenderedComponent<GanttChart> Render(
         Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null,
         IReadOnlyList<GanttTask>? tasks = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -1048,7 +1048,7 @@ public class GanttChartExtrasTests : TestContext
     [Fact]
     public void Section_14_23_CollapseAll_And_ExpandAll_Gate_Buttons_That_Collapse_And_Expand_Every_Parent()
     {
-        var cut = RenderComponent<GanttChart>(p =>
+        var cut = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -1067,7 +1067,7 @@ public class GanttChartExtrasTests : TestContext
     public void Section_14_24_No_CollapseAll_Buttons_Without_Labels_Or_Without_Parents()
     {
         Assert.Empty(Render(tasks: WithParent).FindAll(".gantt-chart-collapse-all"));
-        var noParents = RenderComponent<GanttChart>(p =>
+        var noParents = Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4 plan");
             p.Add(x => x.Range, Range);
@@ -1112,7 +1112,7 @@ public class GanttChartExtrasTests : TestContext
 
     private IRenderedComponent<GanttChart> RenderFields(Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null, bool editable = true, List<GanttFieldEdit>? edits = null,
         IReadOnlyList<DataGridColumn>? fields = null, IReadOnlyList<GanttTask>? tasks = null, GanttLabels? labels = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4");
             p.Add(x => x.Range, Range);
@@ -1335,7 +1335,7 @@ public class GanttChartExtrasTests : TestContext
 // §17 weekend shading and dependency arrows (0.6.0)
 // =====================================================================
 
-public class GanttChartWeekendAndArrowTests : TestContext
+public class GanttChartWeekendAndArrowTests : BunitContext
 {
     private static readonly GanttRange Range = new() { Start = "2026-10-01", End = "2026-10-10" };
 
@@ -1365,7 +1365,7 @@ public class GanttChartWeekendAndArrowTests : TestContext
     private const string TwoBars = "{\"w\":400,\"h\":100,\"b\":{\"design\":[0,60,0,20],\"build\":[60,120,20,40]}}";
 
     private IRenderedComponent<GanttChart> Render(Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null, IReadOnlyList<GanttTask>? tasks = null, GanttRange? range = null)
-        => RenderComponent<GanttChart>(p =>
+        => Render<GanttChart>(p =>
         {
             p.Add(x => x.Label, "Q4");
             p.Add(x => x.Range, range ?? Range);

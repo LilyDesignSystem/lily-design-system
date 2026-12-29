@@ -20,7 +20,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class SettingsPickerTests : TestContext
+public class SettingsPickerTests : BunitContext
 {
     private const string FocusIdentifier = "Blazor._internal.domWrapper.focus";
 
@@ -57,7 +57,7 @@ public class SettingsPickerTests : TestContext
         };
 
     private IRenderedComponent<SettingsPicker> Render(Action<ComponentParameterCollectionBuilder<SettingsPicker>>? extra = null, bool content = true)
-        => RenderComponent<SettingsPicker>(p =>
+        => Render<SettingsPicker>(p =>
         {
             p.Add(x => x.Label, "Settings");
             if (content) p.Add(x => x.ChildContent, Content());

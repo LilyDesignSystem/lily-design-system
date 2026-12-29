@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CardTests : TestContext
+public class CardTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Card>(p => p
+        var cut = Render<Card>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".card");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class CardTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Card>(p => p
+        var cut = Render<Card>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".card");
@@ -28,7 +28,7 @@ public class CardTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Card>(p => p
+        var cut = Render<Card>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".card");
@@ -46,7 +46,7 @@ public class CardTests : TestContext
     [InlineData(9, "h3")]
     public void Heading_renders_at_its_level(int level, string tag)
     {
-        var cut = RenderComponent<Card>(p => p.Add(x => x.Heading, "Physiotherapy").Add(x => x.HeadingLevel, level).AddChildContent("<p>10:30</p>"));
+        var cut = Render<Card>(p => p.Add(x => x.Heading, "Physiotherapy").Add(x => x.HeadingLevel, level).AddChildContent("<p>10:30</p>"));
         Assert.Equal("Physiotherapy", cut.Find($".card > {tag}").TextContent);
         Assert.Empty(cut.FindAll(".card a"));
     }
@@ -54,12 +54,12 @@ public class CardTests : TestContext
     [Fact]
     public void Href_makes_the_heading_a_link_and_WholeCardLink_marks_it()
     {
-        var cut = RenderComponent<Card>(p => p.Add(x => x.Heading, "Physiotherapy").Add(x => x.Href, "/a"));
+        var cut = Render<Card>(p => p.Add(x => x.Heading, "Physiotherapy").Add(x => x.Href, "/a"));
         var a = cut.Find(".card > h3 > a");
         Assert.Equal("/a", a.GetAttribute("href"));
         Assert.False(a.HasAttribute("data-lily-card-link"));
-        cut.SetParametersAndRender(p => p.Add(x => x.WholeCardLink, true));
+        cut.Render(p => p.Add(x => x.WholeCardLink, true));
         Assert.True(cut.Find(".card > h3 > a").HasAttribute("data-lily-card-link"));
-        Assert.Empty(RenderComponent<Card>(p => p.AddChildContent("x")).FindAll("h1, h2, h3, h4, h5, h6"));
+        Assert.Empty(Render<Card>(p => p.AddChildContent("x")).FindAll("h1, h2, h3, h4, h5, h6"));
     }
 }

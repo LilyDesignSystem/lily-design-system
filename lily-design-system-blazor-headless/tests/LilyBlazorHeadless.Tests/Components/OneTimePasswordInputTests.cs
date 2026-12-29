@@ -6,10 +6,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class OneTimePasswordInputTests : TestContext
+public class OneTimePasswordInputTests : BunitContext
 {
     private IRenderedComponent<OneTimePasswordInput> Render(Action<ComponentParameterCollectionBuilder<OneTimePasswordInput>>? extra = null, int length = 6)
-        => RenderComponent<OneTimePasswordInput>(p =>
+        => Render<OneTimePasswordInput>(p =>
         {
             p.Add(x => x.Label, "Verification code").Add(x => x.Length, length);
             extra?.Invoke(p);

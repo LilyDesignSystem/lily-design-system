@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MaltaNationalIdentificationNumberInputTests : TestContext
+public class MaltaNationalIdentificationNumberInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<MaltaNationalIdentificationNumberInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<MaltaNationalIdentificationNumberInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".malta-national-identification-number-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class MaltaNationalIdentificationNumberInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<MaltaNationalIdentificationNumberInput>(p => p
+        var cut = Render<MaltaNationalIdentificationNumberInput>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".malta-national-identification-number-input");
@@ -27,7 +27,7 @@ public class MaltaNationalIdentificationNumberInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<MaltaNationalIdentificationNumberInput>(p => p
+        var cut = Render<MaltaNationalIdentificationNumberInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".malta-national-identification-number-input");

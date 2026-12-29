@@ -4,13 +4,13 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PieChartTests : TestContext
+public class PieChartTests : BunitContext
 {
     private const string Svg = "<svg data-testid=\"art\" viewBox=\"0 0 10 10\"><circle r=\"4\" /></svg>";
     private const string Table = "<table><caption>Values</caption><tbody><tr><th scope=\"row\">A</th><td>1</td></tr></tbody></table>";
 
     private IRenderedComponent<PieChart> Render(Action<Bunit.ComponentParameterCollectionBuilder<PieChart>>? extra = null) =>
-        RenderComponent<PieChart>(p => { p.Add(x => x.Label, "Quarterly figures").AddChildContent(Svg); extra?.Invoke(p); });
+        Render<PieChart>(p => { p.Add(x => x.Label, "Quarterly figures").AddChildContent(Svg); extra?.Invoke(p); });
 
     [Fact] public void Renders_figure_with_base_class() => Assert.NotNull(Render().Find("figure.pie-chart"));
     [Fact]
@@ -23,7 +23,7 @@ public class PieChartTests : TestContext
     }
     [Fact]
     public void Omits_aria_label_without_label() =>
-        Assert.Null(RenderComponent<PieChart>(p => p.AddChildContent(Svg)).Find("[role=img]").GetAttribute("aria-label"));
+        Assert.Null(Render<PieChart>(p => p.AddChildContent(Svg)).Find("[role=img]").GetAttribute("aria-label"));
     [Fact] public void Figure_has_no_role() => Assert.Null(Render().Find("figure").GetAttribute("role"));
     [Fact]
     public void Consumer_class_follows_base_class() =>

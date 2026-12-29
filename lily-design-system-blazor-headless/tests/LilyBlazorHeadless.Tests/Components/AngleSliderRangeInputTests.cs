@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AngleSliderRangeInputTests : TestContext
+public class AngleSliderRangeInputTests : BunitContext
 {
     public AngleSliderRangeInputTests()
     {
@@ -17,11 +17,11 @@ public class AngleSliderRangeInputTests : TestContext
     public async Task Reset_updates_the_binding_and_spoken_value_once_even_when_disabled()
     {
         var edits = new List<double>();
-        var cut = RenderComponent<AngleSliderRangeInput>(p => p
+        var cut = Render<AngleSliderRangeInput>(p => p
             .Add(x => x.Value, 187.5).Add(x => x.Step, 15)
             .Add(x => x.ValueChanged, (double value) => edits.Add(value)));
         cut.Find("input").Input("225");
-        cut.SetParametersAndRender(p => p.AddUnmatched("disabled", true).Add(x => x.Max, 170));
+        cut.Render(p => p.AddUnmatched("disabled", true).Add(x => x.Max, 170));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(165));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset(165));
         Assert.Equal("165°", cut.Find("input").GetAttribute("aria-valuetext"));
@@ -42,7 +42,7 @@ public class AngleSliderRangeInputTests : TestContext
     [InlineData(0, 360, 10.4, double.NaN, "10")]
     public void Announces_the_submitted_step(double min, double max, double value, double step, string expected)
     {
-        var field = RenderComponent<AngleSliderRangeInput>(p => p
+        var field = Render<AngleSliderRangeInput>(p => p
             .Add(x => x.Min, min).Add(x => x.Max, max).Add(x => x.Step, step).Add(x => x.Value, value)
             .Add(x => x.ValueTextSuffix, " degrees")).Find("input");
         Assert.Equal(expected, field.GetAttribute("value"));
@@ -55,10 +55,10 @@ public class AngleSliderRangeInputTests : TestContext
     public void Reports_only_enabled_positions()
     {
         var edits = new List<double>();
-        var cut = RenderComponent<AngleSliderRangeInput>(p => p.Add(x => x.Step, 15)
+        var cut = Render<AngleSliderRangeInput>(p => p.Add(x => x.Step, 15)
             .Add(x => x.ValueChanged, (double value) => edits.Add(value)));
         cut.Find("input").Input("188");
-        cut.SetParametersAndRender(p => p.AddUnmatched("disabled", true));
+        cut.Render(p => p.AddUnmatched("disabled", true));
         cut.Find("input").Input("60");
         Assert.Equal(new double[] { 195 }, edits);
     }
@@ -68,7 +68,7 @@ public class AngleSliderRangeInputTests : TestContext
     [InlineData(null)]
     public void A_disabled_attribute_that_is_off_leaves_it_enabled(bool? disabled)
     {
-        var cut = RenderComponent<AngleSliderRangeInput>(p => p
+        var cut = Render<AngleSliderRangeInput>(p => p
             .Add(x => x.AdditionalAttributes, new Dictionary<string, object> { ["disabled"] = disabled! }));
         cut.Find("input").Input("60");
         Assert.Equal("60°", cut.Find("input").GetAttribute("aria-valuetext"));
@@ -79,7 +79,7 @@ public class AngleSliderRangeInputTests : TestContext
     [InlineData(1e30, 1)]
     public void A_scale_too_fine_or_too_large_for_decimal_steps_keeps_the_position(double max, double step)
     {
-        var field = RenderComponent<AngleSliderRangeInput>(p => p
+        var field = Render<AngleSliderRangeInput>(p => p
             .Add(x => x.Max, max).Add(x => x.Step, step).Add(x => x.Value, 0.15)).Find("input");
         Assert.Equal("0.15", field.GetAttribute("aria-valuenow"));
     }
@@ -87,7 +87,7 @@ public class AngleSliderRangeInputTests : TestContext
     [Fact]
     public async Task Disposing_twice_is_safe()
     {
-        var cut = RenderComponent<AngleSliderRangeInput>();
+        var cut = Render<AngleSliderRangeInput>();
         await cut.Instance.DisposeAsync();
         await cut.Instance.DisposeAsync();
         Assert.Single(JSInterop.Invocations["dispose"]);
@@ -96,7 +96,7 @@ public class AngleSliderRangeInputTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AngleSliderRangeInput>(p => { });
+        var cut = Render<AngleSliderRangeInput>();
         var root = cut.Find(".angle-slider-range-input");
         Assert.NotNull(root);
     }
@@ -104,7 +104,7 @@ public class AngleSliderRangeInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AngleSliderRangeInput>(p => p
+        var cut = Render<AngleSliderRangeInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".angle-slider-range-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -113,7 +113,7 @@ public class AngleSliderRangeInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AngleSliderRangeInput>(p => p
+        var cut = Render<AngleSliderRangeInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".angle-slider-range-input");
         Assert.Equal("value", root.GetAttribute("data-test"));

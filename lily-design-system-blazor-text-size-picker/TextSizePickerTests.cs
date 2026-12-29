@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class TextSizePickerTests : TestContext
+public class TextSizePickerTests : BunitContext
 {
     private static readonly string[] Sizes = { "small", "medium", "large", "x-large" };
 
@@ -28,7 +28,7 @@ public class TextSizePickerTests : TestContext
     }
 
     private IRenderedComponent<TextSizePicker> RenderDefault()
-        => RenderComponent<TextSizePicker>(p => p
+        => Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes));
 
@@ -86,7 +86,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public void Section_7_3_AriaLabel_Names_Button_And_Listbox()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Choose text size")
             .Add(x => x.Sizes, Sizes));
 
@@ -101,7 +101,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task Section_7_4_One_Option_Per_Size_Hidden_Input_Carries_Name_And_Value()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.Name, "size"));
@@ -192,7 +192,7 @@ public class TextSizePickerTests : TestContext
             .Select(li => li.TextContent.Trim()).ToList();
         Assert.Equal(new[] { "Small", "Medium", "Large", "X Large" }, labels);
 
-        var cut2 = RenderComponent<TextSizePicker>(p => p
+        var cut2 = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "small", "large" })
             .Add(x => x.SizeLabels,
@@ -333,7 +333,7 @@ public class TextSizePickerTests : TestContext
     public async Task Section_7_13_Enter_Selects_The_Active_Option_Applies_And_Closes()
     {
         var changed = "";
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v)));
@@ -374,7 +374,7 @@ public class TextSizePickerTests : TestContext
     public async Task Section_7_14_Escape_Closes_Without_Changing_The_Value()
     {
         var changed = "";
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v)));
@@ -421,7 +421,7 @@ public class TextSizePickerTests : TestContext
     public async Task Section_7_16_Clicking_An_Option_Selects_And_Closes()
     {
         var valueChanged = "";
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.ValueChanged,
@@ -477,7 +477,7 @@ public class TextSizePickerTests : TestContext
     public async Task Section_7_18_Initial_Value_Prefers_Medium_Then_First()
     {
         var observed = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
@@ -485,7 +485,7 @@ public class TextSizePickerTests : TestContext
         Assert.Equal("medium", observed);
 
         var observed2 = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "compact", "cozy" })
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed2 = v)));
@@ -523,7 +523,7 @@ public class TextSizePickerTests : TestContext
         var without = TextSizePicker.BuildApplyScript("large", storageKey: null);
         Assert.DoesNotContain("localStorage.setItem", without);
 
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.StorageKey, "lily-text-size"));
@@ -539,7 +539,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task Section_7_21_Explicit_Value_Wins()
     {
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.Value, "large")
@@ -566,7 +566,7 @@ public class TextSizePickerTests : TestContext
 
         // The rendered option labels come from the very same function, so
         // consumers can reproduce them without duplicating the rule.
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "x-large", "medium" }));
 
@@ -587,7 +587,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public void Section_7_23_AdditionalAttributes_Spread_Onto_The_Root()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .AddUnmatched("data-testid", "ts"));
@@ -612,7 +612,7 @@ public class TextSizePickerTests : TestContext
             builder.CloseElement();
         };
 
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.ChildContent, custom));
@@ -696,7 +696,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task Section_7_26_A_Repeated_Typeahead_Character_Cycles_Through_Its_Matches()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "d1", "d2", "d3", "m" })
             .Add(x => x.SizeLabels,
@@ -723,7 +723,7 @@ public class TextSizePickerTests : TestContext
 
         // And a buffer of DIFFERING characters refines from the active
         // option instead of cycling (canonical §7.15's second half).
-        var cut2 = RenderComponent<TextSizePicker>(p => p
+        var cut2 = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "d1", "d2", "d3", "m" })
             .Add(x => x.SizeLabels,
@@ -750,7 +750,7 @@ public class TextSizePickerTests : TestContext
     public async Task Section_7_27_PageUp_And_PageDown_Move_The_Cursor_By_Ten_Clamped()
     {
         var many = Enumerable.Range(0, 25).Select(i => $"s{i:D2}").ToArray();
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, many));
         await Task.Yield();
@@ -775,7 +775,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task Section_7_28_An_Empty_List_Opens_Without_AriaActivedescendant()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, System.Array.Empty<string>()));
         await Task.Yield();
@@ -803,7 +803,7 @@ public class TextSizePickerTests : TestContext
     public async Task P96_T40_A_Person_Can_Choose_The_Smallest_Step_And_It_Is_Kept()
     {
         var sizes = TextSizePicker.TextSizeSteps.ToArray();
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, sizes)
             .Add(x => x.StorageKey, "lily-text-size"));
@@ -822,7 +822,7 @@ public class TextSizePickerTests : TestContext
                 && inv.Arguments[0] is string s && s.Contains("localStorage.getItem"))
             .SetResult("tiniest");
         var observed = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
             .Add(x => x.StorageKey, "lily-text-size")
@@ -837,7 +837,7 @@ public class TextSizePickerTests : TestContext
     {
         // Listed smallest first, so the old fallback (Sizes[0]) would have picked "tiniest".
         var observed = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "tiniest", "tinier", "tiny", "smallest", "large" })
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
@@ -850,7 +850,7 @@ public class TextSizePickerTests : TestContext
     public async Task P96_T40_Normal_Is_The_Default_When_The_Scale_Has_No_Medium()
     {
         var observed = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.Reverse().ToArray())
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
@@ -862,7 +862,7 @@ public class TextSizePickerTests : TestContext
     public async Task P96_T40_A_Scale_Of_User_Chosen_Steps_Only_Applies_Nothing()
     {
         var observed = "";
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, new[] { "tiny", "tinier" })
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
@@ -874,7 +874,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public void P96_T40_An_Authors_DefaultValue_Among_The_User_Chosen_Steps_Is_Refused()
     {
-        var error = Assert.Throws<ArgumentOutOfRangeException>(() => RenderComponent<TextSizePicker>(p => p
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
             .Add(x => x.DefaultValue, "tiny")));
@@ -887,7 +887,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task P96_T40_A_Bound_Value_Of_A_User_Chosen_Step_Is_Applied()
     {
-        RenderComponent<TextSizePicker>(p => p
+        Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
             .Add(x => x.Value, "tinier"));
@@ -898,7 +898,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public void P96_T40_The_Step_Names_Come_From_The_Consumer()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
             .Add(x => x.SizeLabels, new Dictionary<string, string>
@@ -1094,7 +1094,7 @@ public class TextSizePickerTests : TestContext
     [Fact]
     public async Task P48_T14b_Stores_Nothing_On_A_First_Visit_Until_A_Choice()
     {
-        var cut = RenderComponent<TextSizePicker>(p => p.Add(x => x.Label, "Text size").Add(x => x.Sizes, Sizes).Add(x => x.StorageKey, "lily-text-size"));
+        var cut = Render<TextSizePicker>(p => p.Add(x => x.Label, "Text size").Add(x => x.Sizes, Sizes).Add(x => x.StorageKey, "lily-text-size"));
         await Task.Yield();
         Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetSizeAsync("large"));
@@ -1103,7 +1103,7 @@ public class TextSizePickerTests : TestContext
 
 }
 
-public class TextSizePickerOpenStateTests : TestContext
+public class TextSizePickerOpenStateTests : BunitContext
 {
     public TextSizePickerOpenStateTests()
     {
@@ -1114,7 +1114,7 @@ public class TextSizePickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<TextSizePicker> Render(Action<ComponentParameterCollectionBuilder<TextSizePicker>>? configure = null)
-        => RenderComponent<TextSizePicker>(p =>
+        => Render<TextSizePicker>(p =>
         {
             p.Add(x => x.Label, "Text size").Add(x => x.Sizes, new[] { "small", "medium", "large" });
             configure?.Invoke(p);
@@ -1150,9 +1150,9 @@ public class TextSizePickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

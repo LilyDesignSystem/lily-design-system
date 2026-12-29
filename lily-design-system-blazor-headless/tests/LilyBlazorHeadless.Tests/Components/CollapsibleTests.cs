@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CollapsibleTests : TestContext
+public class CollapsibleTests : BunitContext
 {
     public CollapsibleTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Collapsible> Make(Action<ComponentParameterCollectionBuilder<Collapsible>>? more = null) =>
-        RenderComponent<Collapsible>(p =>
+        Render<Collapsible>(p =>
         {
             p.Add(x => x.Summary, "More");
             more?.Invoke(p);

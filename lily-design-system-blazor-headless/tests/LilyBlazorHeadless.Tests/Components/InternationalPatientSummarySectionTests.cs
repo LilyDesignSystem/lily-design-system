@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class InternationalPatientSummarySectionTests : TestContext
+public class InternationalPatientSummarySectionTests : BunitContext
 {
     [Fact]
     public void Is_a_section_named_by_its_heading_with_key_code_status_and_required_flag()
     {
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "allergies").Add(x => x.Heading, "Allergies and intolerances")
             .AddChildContent("<p>Peanut</p>"));
         var section = cut.Find("section.international-patient-summary-section");
@@ -30,7 +30,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [InlineData("omitted")]
     public void Shows_the_status_words_for_a_status_that_is_not_known(string status)
     {
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "problems").Add(x => x.Heading, "Problem list")
             .Add(x => x.Status, status).Add(x => x.StatusLabel, "In words"));
         Assert.Equal("In words", cut.Find(".international-patient-summary-section-status").TextContent);
@@ -39,7 +39,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [Fact]
     public void Optional_section_is_not_required_and_uses_the_heading_level_asked_for()
     {
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "results").Add(x => x.Heading, "Results").Add(x => x.HeadingLevel, 3));
         Assert.False(cut.Find("section").HasAttribute("data-required"));
         Assert.Equal("Results", cut.Find("h3").TextContent);
@@ -48,7 +48,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [Fact]
     public void Narrative_sits_in_a_details_open_when_asked()
     {
-        var cut = RenderComponent<InternationalPatientSummarySection>(p => p
+        var cut = Render<InternationalPatientSummarySection>(p => p
             .Add(x => x.Section, "patient-story").Add(x => x.Heading, "Patient story")
             .Add(x => x.Narrative, "<p>Lives alone.</p>")
             .Add(x => x.NarrativeLabel, "Narrative from the document").Add(x => x.NarrativeOpen, true));
@@ -59,7 +59,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     }
 
     private IRenderedComponent<InternationalPatientSummarySection> Unavailable(string? placement)
-        => RenderComponent<InternationalPatientSummarySection>(p =>
+        => Render<InternationalPatientSummarySection>(p =>
         {
             p.Add(x => x.Section, "problems").Add(x => x.Heading, "Problem list")
                 .Add(x => x.Status, "unavailable").Add(x => x.StatusLabel, "In words")
@@ -91,7 +91,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [InlineData("made-up", null, null)]
     public void DataLevel_is_the_sections_level_in_the_IPS_and_Level_overrides_it(string key, string? level, string? expected)
     {
-        var section = RenderComponent<InternationalPatientSummarySection>(p =>
+        var section = Render<InternationalPatientSummarySection>(p =>
         {
             p.Add(x => x.Section, key).Add(x => x.Heading, "Heading");
             if (level is not null) p.Add(x => x.Level, level);
@@ -102,7 +102,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [Fact]
     public void Meta_and_Warning_render_nothing_when_omitted()
     {
-        var section = RenderComponent<InternationalPatientSummarySection>(p =>
+        var section = Render<InternationalPatientSummarySection>(p =>
             p.Add(x => x.Section, "allergies").Add(x => x.Heading, "Allergies")).Find("section");
         Assert.Empty(section.QuerySelectorAll(".international-patient-summary-section-meta"));
         Assert.Empty(section.QuerySelectorAll(".international-patient-summary-section-warning"));
@@ -111,7 +111,7 @@ public class InternationalPatientSummarySectionTests : TestContext
     [Fact]
     public void Meta_then_Warning_sit_after_the_heading_and_status_and_before_the_entries()
     {
-        var section = RenderComponent<InternationalPatientSummarySection>(p =>
+        var section = Render<InternationalPatientSummarySection>(p =>
             p.Add(x => x.Section, "allergies").Add(x => x.Heading, "Allergies")
                 .Add(x => x.Status, "unavailable").Add(x => x.StatusLabel, "In words")
                 .Add(x => x.Warning, "<span>Entries not found</span>")
@@ -147,7 +147,7 @@ public class InternationalPatientSummarySectionTests : TestContext
             b.CloseComponent();
         };
         IRenderedComponent<InternationalPatientSummarySection> mount(bool entry) =>
-            RenderComponent<InternationalPatientSummarySection>(p =>
+            Render<InternationalPatientSummarySection>(p =>
                 p.Add(x => x.Section, "allergies").Add(x => x.Heading, "Allergies")
                     .Add(x => x.Status, "none-known").Add(x => x.StatusLabel, "No known allergies")
                     .Add(x => x.ChildContent, list(entry)));

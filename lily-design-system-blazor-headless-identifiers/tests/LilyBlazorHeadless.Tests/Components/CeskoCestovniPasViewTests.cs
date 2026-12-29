@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CeskoCestovniPasViewTests : TestContext
+public class CeskoCestovniPasViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<CeskoCestovniPasView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<CeskoCestovniPasView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".cesko-cestovni-pas-view");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class CeskoCestovniPasViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<CeskoCestovniPasView>(p => p
+        var cut = Render<CeskoCestovniPasView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".cesko-cestovni-pas-view");
@@ -27,7 +27,7 @@ public class CeskoCestovniPasViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<CeskoCestovniPasView>(p => p
+        var cut = Render<CeskoCestovniPasView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".cesko-cestovni-pas-view");

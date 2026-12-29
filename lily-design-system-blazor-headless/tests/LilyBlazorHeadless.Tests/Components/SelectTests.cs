@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SelectTests : TestContext
+public class SelectTests : BunitContext
 {
     private IRenderedComponent<Select> Make(Action<ComponentParameterCollectionBuilder<Select>>? more = null) =>
-        RenderComponent<Select>(p =>
+        Render<Select>(p =>
         {
             p
             .Add(x => x.Label, "Pick");

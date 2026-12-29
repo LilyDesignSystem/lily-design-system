@@ -13,7 +13,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridLeaveEditorTests : TestContext
+public class DataGridLeaveEditorTests : BunitContext
 {
     private readonly List<DataGridCellEdit> _made = new();
     private IReadOnlyList<string> _selected = Array.Empty<string>();
@@ -30,7 +30,7 @@ public class DataGridLeaveEditorTests : TestContext
     /// <summary>A grid sorted by dose, so an edited dose can move its row.</summary>
     private void Mount()
     {
-        _cut = RenderComponent<DataGrid>(p => p
+        _cut = Render<DataGrid>(p => p
             .Add(x => x.Label, "G")
             .Add(x => x.Columns, new DataGridColumn[]
             {
@@ -53,7 +53,7 @@ public class DataGridLeaveEditorTests : TestContext
                     copy[edit.ColumnId] = edit.Value;
                     return copy;
                 }).ToArray();
-                _cut.SetParametersAndRender(p => p.Add(x => x.Rows, _rows));
+                _cut.Render(p => p.Add(x => x.Rows, _rows));
             })));
     }
 
@@ -180,7 +180,7 @@ public class DataGridLeaveEditorTests : TestContext
         Assert.False(Root.HasAttribute("blazor:onmouseup"));
 
         var released = 0;
-        _cut.SetParametersAndRender(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
+        _cut.Render(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
         Open("9");
         Assert.False(Root.HasAttribute("blazor:onmousedown"));
         Root.MouseUp();

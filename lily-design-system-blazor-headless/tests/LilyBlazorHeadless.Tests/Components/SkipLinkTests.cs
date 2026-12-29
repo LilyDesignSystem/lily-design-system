@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SkipLinkTests : TestContext
+public class SkipLinkTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SkipLink>(p => p
+        var cut = Render<SkipLink>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".skip-link");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class SkipLinkTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SkipLink>(p => p
+        var cut = Render<SkipLink>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".skip-link");
@@ -28,7 +28,7 @@ public class SkipLinkTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SkipLink>(p => p
+        var cut = Render<SkipLink>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".skip-link");

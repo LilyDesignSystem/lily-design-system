@@ -12,7 +12,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class LocalePickerTests : TestContext
+public class LocalePickerTests : BunitContext
 {
     private static readonly string[] LocalesList = { "en", "en_US", "fr", "fr_CA", "ar" };
 
@@ -28,7 +28,7 @@ public class LocalePickerTests : TestContext
     }
 
     private IRenderedComponent<LocalePicker> RenderDefault()
-        => RenderComponent<LocalePicker>(p => p
+        => Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList));
 
@@ -85,7 +85,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public void Section_7_3_AriaLabel_Names_Button_And_Listbox()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Choose language")
             .Add(x => x.Locales, LocalesList));
 
@@ -100,7 +100,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task Section_7_4_One_Option_Per_Locale_Hidden_Input_Carries_Name_And_Value()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.Name, "lang"));
@@ -127,7 +127,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public void Section_7_5_Option_Lang_Is_Bcp47_Hyphen()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "en", "en_US", "zh_Hant_TW" }));
 
@@ -197,7 +197,7 @@ public class LocalePickerTests : TestContext
     public void Section_7_8_Default_Labels_With_Fallback()
     {
         // Consumer labels win over everything.
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "en", "fr" })
             .Add(x => x.LocaleLabels,
@@ -211,7 +211,7 @@ public class LocalePickerTests : TestContext
 
         // Unlabelled: the endonym. For en_US it coincides with the old
         // English-table entry.
-        var cut2 = RenderComponent<LocalePicker>(p => p
+        var cut2 = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "en_US" }));
         Assert.Equal(Locales.LocaleEndonym("en_US"),
@@ -221,7 +221,7 @@ public class LocalePickerTests : TestContext
         // The endonym BEATS the English table: "de" renders "Deutsch",
         // not the table's "German" — the user who needs a language menu
         // is the one who cannot read the page's language.
-        var cut3 = RenderComponent<LocalePicker>(p => p
+        var cut3 = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "de" }));
         var label = cut3.Find(".locale-picker-option").TextContent.Trim();
@@ -353,7 +353,7 @@ public class LocalePickerTests : TestContext
     {
         var changed = "";
         var valueChanged = "";
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v))
@@ -401,7 +401,7 @@ public class LocalePickerTests : TestContext
     public async Task Section_7_15_Escape_Closes_Without_Changing_The_Value()
     {
         var changed = "";
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.OnChange, EventCallback.Factory.Create<string>(this, v => changed = v)));
@@ -425,7 +425,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task Section_7_16_Typeahead_Moves_The_Active_Option_By_Label_Prefix()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.LocaleLabels,
@@ -459,7 +459,7 @@ public class LocalePickerTests : TestContext
     public async Task Section_7_17_Clicking_An_Option_Selects_And_Closes()
     {
         var valueChanged = "";
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.ValueChanged,
@@ -598,7 +598,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task Section_7_27_Explicit_Value_Wins()
     {
-        RenderComponent<LocalePicker>(p => p
+        Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.Value, "fr_CA")
@@ -616,7 +616,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public void Section_7_28_AdditionalAttributes_Spread_Onto_The_Root()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .AddUnmatched("data-testid", "ls"));
@@ -641,7 +641,7 @@ public class LocalePickerTests : TestContext
             builder.CloseElement();
         };
 
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList)
             .Add(x => x.ChildContent, custom));
@@ -725,7 +725,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public void Section_7_31_Lang_Is_Claimed_Only_When_The_Label_Is_The_Endonym()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "cy", "ar" })
             .Add(x => x.LocaleLabels,
@@ -772,7 +772,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task Section_7_32_A_Repeated_Typeahead_Character_Cycles_Through_Its_Matches()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, new[] { "l1", "l2", "l3", "l4" })
             .Add(x => x.LocaleLabels,
@@ -807,7 +807,7 @@ public class LocalePickerTests : TestContext
         var many = System.Linq.Enumerable.Range(0, 25)
             .Select(i => $"x{i:D2}").ToArray();
         var labels = many.ToDictionary(l => l, l => l.ToUpperInvariant());
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, many)
             .Add(x => x.LocaleLabels, (IReadOnlyDictionary<string, string>)labels));
@@ -833,7 +833,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task Section_7_34_An_Empty_List_Opens_Without_AriaActivedescendant()
     {
-        var cut = RenderComponent<LocalePicker>(p => p
+        var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, System.Array.Empty<string>()));
         await Task.Yield();
@@ -1024,7 +1024,7 @@ public class LocalePickerTests : TestContext
     [Fact]
     public async Task P48_T14b_Stores_Nothing_On_A_First_Visit_Until_A_Choice()
     {
-        var cut = RenderComponent<LocalePicker>(p => p.Add(x => x.Label, "Language").Add(x => x.Locales, LocalesList).Add(x => x.StorageKey, "lily-locale"));
+        var cut = Render<LocalePicker>(p => p.Add(x => x.Label, "Language").Add(x => x.Locales, LocalesList).Add(x => x.StorageKey, "lily-locale"));
         await Task.Yield();
         Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetLocaleAsync("fr"));
@@ -1033,7 +1033,7 @@ public class LocalePickerTests : TestContext
 
 }
 
-public class LocalePickerOpenStateTests : TestContext
+public class LocalePickerOpenStateTests : BunitContext
 {
     public LocalePickerOpenStateTests()
     {
@@ -1044,7 +1044,7 @@ public class LocalePickerOpenStateTests : TestContext
     }
 
     private IRenderedComponent<LocalePicker> Render(Action<ComponentParameterCollectionBuilder<LocalePicker>>? configure = null)
-        => RenderComponent<LocalePicker>(p =>
+        => Render<LocalePicker>(p =>
         {
             p.Add(x => x.Label, "Language").Add(x => x.Locales, new[] { "en", "fr", "ar" });
             configure?.Invoke(p);
@@ -1080,9 +1080,9 @@ public class LocalePickerOpenStateTests : TestContext
     public void Parent_Can_Open_And_Close_It_By_Changing_Open()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal("true", Expanded(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("false", Expanded(cut));
     }
 

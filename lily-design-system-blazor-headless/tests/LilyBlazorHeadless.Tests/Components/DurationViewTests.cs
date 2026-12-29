@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DurationViewTests : TestContext
+public class DurationViewTests : BunitContext
 {
     private IRenderedComponent<DurationView> Make(string value, string duration, string? label = null) =>
-        RenderComponent<DurationView>(p =>
+        Render<DurationView>(p =>
         {
             p.Add(x => x.Value, value).Add(x => x.Duration, duration);
             if (label is not null) p.Add(x => x.Label, label);
@@ -46,7 +46,7 @@ public class DurationViewTests : TestContext
     [Fact]
     public void CssClass_and_attributes_pass_through()
     {
-        var root = RenderComponent<DurationView>(p => p.Add(x => x.Value, "5 minutes").Add(x => x.Duration, "PT5M")
+        var root = Render<DurationView>(p => p.Add(x => x.Value, "5 minutes").Add(x => x.Duration, "PT5M")
             .Add(x => x.CssClass, "extra").AddUnmatched("data-test", "v")).Find("time");
         Assert.Contains("extra", root.GetAttribute("class"));
         Assert.Equal("v", root.GetAttribute("data-test"));

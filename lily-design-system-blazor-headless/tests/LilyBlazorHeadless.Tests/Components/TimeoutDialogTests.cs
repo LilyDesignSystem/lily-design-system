@@ -8,7 +8,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // tasks.md P14-T4: the dialog is opened with showModal() through Drawer.razor.js (ModalDialogBase). bUnit mocks the
 // JS, so these tests assert the markup, the open/close state and the module call; the Tab trap and inert page are the
 // browser's part.
-public class TimeoutDialogTests : TestContext
+public class TimeoutDialogTests : BunitContext
 {
     public TimeoutDialogTests()
     {
@@ -16,7 +16,7 @@ public class TimeoutDialogTests : TestContext
     }
 
     private IRenderedComponent<TimeoutDialog> Render(Action<ComponentParameterCollectionBuilder<TimeoutDialog>>? more = null, bool open = true) =>
-        RenderComponent<TimeoutDialog>(p =>
+        Render<TimeoutDialog>(p =>
         {
             p.Add(x => x.Label, "Session timeout").Add(x => x.Open, open).AddChildContent("<button>Inside</button>");
             more?.Invoke(p);
@@ -43,7 +43,7 @@ public class TimeoutDialogTests : TestContext
     [Fact]
     public void Without_a_label_there_is_no_empty_aria_label()
     {
-        Assert.False(RenderComponent<TimeoutDialog>().Find(".timeout-dialog").HasAttribute("aria-label"));
+        Assert.False(Render<TimeoutDialog>().Find(".timeout-dialog").HasAttribute("aria-label"));
     }
 
     [Fact]
@@ -75,8 +75,8 @@ public class TimeoutDialogTests : TestContext
         var cut = Render(p => p.Add(x => x.OpenChanged, (bool v) => changed = v));
         cut.Find("dialog").TriggerEvent("onclose", new EventArgs());
         Assert.Equal(false, changed);
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "open"));
     }
 
@@ -91,7 +91,7 @@ public class TimeoutDialogTests : TestContext
     public void Closing_releases_the_modal_handle()
     {
         var cut = Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "close");
     }
 }

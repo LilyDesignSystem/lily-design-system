@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NewsletterSignupTests : TestContext
+public class NewsletterSignupTests : BunitContext
 {
     private IRenderedComponent<NewsletterSignup> Make(Action<ComponentParameterCollectionBuilder<NewsletterSignup>>? more = null) =>
-        RenderComponent<NewsletterSignup>(p =>
+        Render<NewsletterSignup>(p =>
         {
             p
             .Add(x => x.Label, "Newsletter")

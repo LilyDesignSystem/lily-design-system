@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ContextMenuTests : TestContext
+public class ContextMenuTests : BunitContext
 {
     // The menu is popover="auto"; its JS module (Popover.razor.js) is imported after first render.
     public ContextMenuTests()
@@ -15,7 +15,7 @@ public class ContextMenuTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ContextMenu>(p => p
+        var cut = Render<ContextMenu>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".context-menu");
         Assert.NotNull(root);
@@ -24,7 +24,7 @@ public class ContextMenuTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ContextMenu>(p => p
+        var cut = Render<ContextMenu>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".context-menu");
@@ -34,7 +34,7 @@ public class ContextMenuTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ContextMenu>(p => p
+        var cut = Render<ContextMenu>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".context-menu");
@@ -44,7 +44,7 @@ public class ContextMenuTests : TestContext
     [Fact]
     public void Is_a_labelled_popover_menu()
     {
-        var cut = RenderComponent<ContextMenu>(p => p.Add(x => x.Label, "Actions").AddChildContent("<div role=\"menuitem\">Edit</div>"));
+        var cut = Render<ContextMenu>(p => p.Add(x => x.Label, "Actions").AddChildContent("<div role=\"menuitem\">Edit</div>"));
         var menu = cut.Find(".context-menu");
         Assert.Equal("menu", menu.GetAttribute("role"));
         Assert.Equal("Actions", menu.GetAttribute("aria-label"));
@@ -55,7 +55,7 @@ public class ContextMenuTests : TestContext
     public async Task Light_dismiss_writes_back_to_Open()
     {
         bool? changed = null;
-        var cut = RenderComponent<ContextMenu>(p => p
+        var cut = Render<ContextMenu>(p => p
             .Add(x => x.Label, "Actions").Add(x => x.Open, true)
             .Add(x => x.OpenChanged, (bool v) => changed = v));
         await cut.InvokeAsync(() => cut.Instance.OnPopoverToggle(false));
@@ -65,7 +65,7 @@ public class ContextMenuTests : TestContext
     [Fact]
     public void SubjectLabel_is_a_non_interactive_first_part_that_names_the_menu()
     {
-        var cut = RenderComponent<ContextMenu>(p => p
+        var cut = Render<ContextMenu>(p => p
             .Add(x => x.Label, "Actions")
             .Add(x => x.SubjectLabel, "Ada Lovelace, blood pressure 3 Nov")
             .AddChildContent("<div role=\"menuitem\" tabindex=\"-1\">Edit</div>"));

@@ -5,14 +5,14 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class RepeatableFieldsetTests : TestContext
+public class RepeatableFieldsetTests : BunitContext
 {
     public RepeatableFieldsetTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private sealed class Medicine { public string Name { get; set; } = ""; }
 
     private IRenderedComponent<RepeatableFieldset<Medicine>> Make(List<Medicine> items, int min = 0, int? max = null, Action<IReadOnlyList<Medicine>>? changed = null, bool announce = true) =>
-        RenderComponent<RepeatableFieldset<Medicine>>(p => p
+        Render<RepeatableFieldset<Medicine>>(p => p
             .Add(x => x.Legend, "Medicines")
             .Add(x => x.Items, items)
             .Add(x => x.ItemsChanged, EventCallback.Factory.Create<IReadOnlyList<Medicine>>(this, next => changed?.Invoke(next)))
@@ -40,7 +40,7 @@ public class RepeatableFieldsetTests : TestContext
         var rows = new List<Medicine> { new() { Name = "A" } };
         var changes = 0;
         var cut = Make(rows, max: 2, changed: _ => changes++);
-        cut.SetParametersAndRender(p => p.Add(x => x.NewItem, () =>
+        cut.Render(p => p.Add(x => x.NewItem, () =>
         {
             rows[0] = new Medicine { Name = "B" };
             return new Medicine { Name = "stale" };
@@ -54,7 +54,7 @@ public class RepeatableFieldsetTests : TestContext
     [Fact]
     public void Repeated_blank_values_have_distinct_rows_and_focus_targets()
     {
-        var cut = RenderComponent<RepeatableFieldset<string>>(p => p
+        var cut = Render<RepeatableFieldset<string>>(p => p
             .Add(x => x.Legend, "Rows")
             .Add(x => x.Items, new[] { "", "" })
             .Add(x => x.NewItem, () => "")
@@ -121,7 +121,7 @@ public class RepeatableFieldsetTests : TestContext
         var rows = new List<Medicine> { new() };
         var calls = 0;
         var cut = Make(rows, changed: _ => calls++);
-        cut.SetParametersAndRender(p => p.Add(x => x.NewItem, () =>
+        cut.Render(p => p.Add(x => x.NewItem, () =>
         {
             rows.Clear();
             return new Medicine();
@@ -136,7 +136,7 @@ public class RepeatableFieldsetTests : TestContext
     public void A_row_discarded_by_the_add_callback_is_neither_announced_nor_focused()
     {
         var cut = Make([new()]);
-        cut.SetParametersAndRender(p => p.Add(x => x.OnAdd, (int index) =>
+        cut.Render(p => p.Add(x => x.OnAdd, (int index) =>
             ((List<Medicine>)cut.Instance.Items).RemoveAt(index)));
         cut.Find(".repeatable-fieldset-add").Click();
         Assert.Single(Legends(cut));
@@ -149,7 +149,7 @@ public class RepeatableFieldsetTests : TestContext
     {
         int? added = null;
         var cut = Make([new()], changed: next => ((List<Medicine>)next).Clear());
-        cut.SetParametersAndRender(p => p.Add(x => x.OnAdd, (int index) => added = index));
+        cut.Render(p => p.Add(x => x.OnAdd, (int index) => added = index));
         cut.Find(".repeatable-fieldset-add").Click();
         Assert.Equal(1, added);
         Assert.Empty(JSInterop.Invocations);
@@ -203,7 +203,7 @@ public class RepeatableFieldsetTests : TestContext
     {
         int? added = null, removed = null;
         IReadOnlyList<Medicine> items = new List<Medicine> { new(), new() };
-        var cut = RenderComponent<RepeatableFieldset<Medicine>>(p => p
+        var cut = Render<RepeatableFieldset<Medicine>>(p => p
             .Add(x => x.Legend, "Medicines")
             .Add(x => x.Items, items)
             .Add(x => x.NewItem, () => new Medicine())

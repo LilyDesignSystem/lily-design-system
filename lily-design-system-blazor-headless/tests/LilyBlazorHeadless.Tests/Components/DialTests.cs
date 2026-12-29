@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DialTests : TestContext
+public class DialTests : BunitContext
 {
     // The first left or right arrow imports the direction module.
     public DialTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -13,7 +13,7 @@ public class DialTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Dial>(p => p
+        var cut = Render<Dial>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".dial");
         Assert.NotNull(root);
@@ -22,7 +22,7 @@ public class DialTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Dial>(p => p
+        var cut = Render<Dial>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".dial");
@@ -32,7 +32,7 @@ public class DialTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Dial>(p => p
+        var cut = Render<Dial>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".dial");
@@ -42,7 +42,7 @@ public class DialTests : TestContext
     private double? _reported;
 
     private IRenderedComponent<Dial> Make(double value, double min = 0, double max = 100, double step = 1, bool disabled = false) =>
-        RenderComponent<Dial>(p => p
+        Render<Dial>(p => p
             .Add(x => x.Label, "Volume")
             .Add(x => x.Value, value)
             .Add(x => x.Min, min)
@@ -153,7 +153,7 @@ public class DialTests : TestContext
         Assert.Equal("60", cut.Find(".dial").GetAttribute("aria-valuemax"));
         Press(cut, "ArrowUp");
         Assert.Null(_reported);
-        cut.SetParametersAndRender(p => p.Add(x => x.Min, double.NaN)
+        cut.Render(p => p.Add(x => x.Min, double.NaN)
             .Add(x => x.Max, double.PositiveInfinity).Add(x => x.Value, double.NaN));
         Assert.Equal("0", Now(cut));
         Assert.Equal("100", cut.Find(".dial").GetAttribute("aria-valuemax"));
@@ -165,7 +165,7 @@ public class DialTests : TestContext
         var cut = Make(190, step: -1);
         Press(cut, "ArrowDown");
         Assert.Equal(99, _reported);
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, 0.2).Add(x => x.Step, 0.1));
+        cut.Render(p => p.Add(x => x.Value, 0.2).Add(x => x.Step, 0.1));
         Press(cut, "ArrowUp");
         Assert.Equal("0.3", Now(cut));
         Assert.Equal(0.3, _reported);
@@ -177,7 +177,7 @@ public class DialTests : TestContext
     public void A_passed_tabindex_replaces_the_dials_own(string? given, string? rendered)
     {
         var cut = Make(20);
-        cut.SetParametersAndRender(p => p.Add(x => x.AdditionalAttributes,
+        cut.Render(p => p.Add(x => x.AdditionalAttributes,
             new Dictionary<string, object> { ["tabindex"] = given!, ["aria-disabled"] = null! }));
         Assert.Equal(rendered, cut.Find(".dial").GetAttribute("tabindex"));
         Press(cut, "End");
@@ -188,7 +188,7 @@ public class DialTests : TestContext
     public void Aria_disabled_prevents_keyboard_changes_and_removes_the_tab_stop()
     {
         var cut = Make(20);
-        cut.SetParametersAndRender(p => p.AddUnmatched("aria-disabled", "true"));
+        cut.Render(p => p.AddUnmatched("aria-disabled", "true"));
         Press(cut, "End");
         Assert.Equal("-1", cut.Find(".dial").GetAttribute("tabindex"));
         Assert.Equal("20", Now(cut));

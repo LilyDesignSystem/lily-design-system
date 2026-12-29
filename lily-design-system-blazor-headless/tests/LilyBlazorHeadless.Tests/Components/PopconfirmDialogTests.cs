@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PopconfirmDialogTests : TestContext
+public class PopconfirmDialogTests : BunitContext
 {
     public PopconfirmDialogTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<PopconfirmDialog> Make(Action<ComponentParameterCollectionBuilder<PopconfirmDialog>>? more = null) =>
-        RenderComponent<PopconfirmDialog>(p =>
+        Render<PopconfirmDialog>(p =>
         {
             p
             .Add(x => x.Title, "Delete?")
@@ -73,7 +73,7 @@ public class PopconfirmDialogTests : TestContext
     {
         var cut = Make();
         var handle = JSInterop.Invocations.Count;
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         Assert.Contains(JSInterop.Invocations.Skip(handle), i => i.Identifier == "set" && (bool)i.Arguments[0]!);
     }
 }

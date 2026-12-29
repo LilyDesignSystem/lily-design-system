@@ -4,13 +4,13 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ObservationViewTests : TestContext
+public class ObservationViewTests : BunitContext
 {
     // HC-F4
     [Fact]
     public void Renders_value_unit_flag_and_range_as_parts()
     {
-        var cut = RenderComponent<ObservationView>(p => p
+        var cut = Render<ObservationView>(p => p
             .Add(x => x.Value, "5.9").Add(x => x.Unit, "mmol/L").Add(x => x.Interpretation, "H")
             .Add(x => x.FlagLabel, "High").Add(x => x.Range, "3.5–5.3"));
         var root = cut.Find("span.observation-view");
@@ -28,7 +28,7 @@ public class ObservationViewTests : TestContext
     [InlineData("unavailable", "Result unavailable")]
     public void Missing_results_show_their_words_never_a_blank(string status, string words)
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Status, status).Add(x => x.StatusLabel, words));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Status, status).Add(x => x.StatusLabel, words));
         Assert.Equal(status, cut.Find(".observation-view").GetAttribute("data-status"));
         Assert.Equal(words, cut.Find(".observation-view-status").TextContent);
         Assert.Empty(cut.FindAll(".observation-view-value"));
@@ -38,7 +38,7 @@ public class ObservationViewTests : TestContext
     [Fact]
     public void Interpretation_is_data_and_the_flag_is_only_the_consumers_words()
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "2.1").Add(x => x.Interpretation, "LL").Add(x => x.FlagLabel, "Critically low"));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Value, "2.1").Add(x => x.Interpretation, "LL").Add(x => x.FlagLabel, "Critically low"));
         var root = cut.Find(".observation-view");
         Assert.Equal("LL", root.GetAttribute("data-interpretation"));
         Assert.DoesNotContain("LL", root.TextContent);
@@ -50,7 +50,7 @@ public class ObservationViewTests : TestContext
     [InlineData("corrected", "Corrected")]
     public void Amended_and_corrected_show_the_value_with_their_words(string status, string words)
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.Status, status).Add(x => x.StatusLabel, words));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.Status, status).Add(x => x.StatusLabel, words));
         Assert.Equal("5.9", cut.Find(".observation-view-value").TextContent);
         Assert.Equal(words, cut.Find(".observation-view-status").TextContent);
     }
@@ -60,7 +60,7 @@ public class ObservationViewTests : TestContext
     [InlineData("masked", "Withheld")]
     public void Cancelled_and_masked_show_their_words_instead_of_a_value(string status, string words)
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.Status, status).Add(x => x.StatusLabel, words));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.Status, status).Add(x => x.StatusLabel, words));
         Assert.Empty(cut.FindAll(".observation-view-value"));
         Assert.Equal(words, cut.Find(".observation-view-status").TextContent);
     }
@@ -68,7 +68,7 @@ public class ObservationViewTests : TestContext
     [Fact]
     public void Label_is_hidden_text_not_aria_label()
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Label, "Potassium").Add(x => x.Value, "4.1"));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Label, "Potassium").Add(x => x.Value, "4.1"));
         Assert.Equal("Potassium\u00a0", cut.Find(".screen-reader-span").TextContent);
         Assert.Null(cut.Find(".observation-view").GetAttribute("aria-label"));
     }
@@ -76,7 +76,7 @@ public class ObservationViewTests : TestContext
     [Fact]
     public void Not_applicable_replaces_the_value_with_the_consumers_words()
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "").Add(x => x.Status, "not-applicable").Add(x => x.StatusLabel, "Not applicable"));
+        var cut = Render<ObservationView>(p => p.Add(x => x.Value, "").Add(x => x.Status, "not-applicable").Add(x => x.StatusLabel, "Not applicable"));
         Assert.Equal("not-applicable", cut.Find(".observation-view").GetAttribute("data-status"));
         Assert.Equal("Not applicable", cut.Find(".observation-view-status").TextContent);
         Assert.Empty(cut.FindAll(".observation-view-value"));
@@ -86,7 +86,7 @@ public class ObservationViewTests : TestContext
     [Fact]
     public void Never_infers_an_interpretation_renders_named_ranges_and_keeps_a_superseded_value()
     {
-        var cut = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "4.8").Add(x => x.Range, "3.5–5.3")
+        var cut = Render<ObservationView>(p => p.Add(x => x.Value, "4.8").Add(x => x.Range, "3.5–5.3")
             .Add(x => x.Ranges, new[] { new ObservationRange("Critical", "below 2.5") })
             .Add(x => x.Status, "corrected").Add(x => x.StatusLabel, "Corrected")
             .Add(x => x.PreviousValue, "5.1").Add(x => x.PreviousLabel, "was 5.1 until 3 Nov"));
@@ -107,7 +107,7 @@ public class ObservationViewTests : TestContext
         System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
         try
         {
-            var cut = RenderComponent<ObservationView>(p => p
+            var cut = Render<ObservationView>(p => p
                 .Add(x => x.Value, "5,9")
                 .Add(x => x.MeterValue, 5.9)
                 .Add(x => x.MeterMin, 2)
@@ -130,9 +130,9 @@ public class ObservationViewTests : TestContext
     [Fact]
     public void No_meter_without_a_value_min_and_max_or_for_a_missing_result()
     {
-        var partial = RenderComponent<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.MeterValue, 5.9).Add(x => x.MeterMin, 2));
+        var partial = Render<ObservationView>(p => p.Add(x => x.Value, "5.9").Add(x => x.MeterValue, 5.9).Add(x => x.MeterMin, 2));
         Assert.Empty(partial.FindAll("meter"));
-        var missing = RenderComponent<ObservationView>(p => p
+        var missing = Render<ObservationView>(p => p
             .Add(x => x.Status, "unavailable")
             .Add(x => x.StatusLabel, "Unavailable")
             .Add(x => x.MeterValue, 5.9)
@@ -143,7 +143,7 @@ public class ObservationViewTests : TestContext
 
     // the audit of 2026-11-25, finding 2.
     private IRenderedComponent<ObservationView> Stale(string status, string? words, bool showWithdrawn = false) =>
-        RenderComponent<ObservationView>(p => p
+        Render<ObservationView>(p => p
             .Add(x => x.Value, "5.9").Add(x => x.Unit, "mmol/L").Add(x => x.Interpretation, "HH").Add(x => x.FlagLabel, "Critically high")
             .Add(x => x.Range, "3.5-5.3").Add(x => x.Ranges, [new ObservationRange("Critical", "above 6.5")])
             .Add(x => x.MeterValue, 5.9).Add(x => x.MeterMin, 2).Add(x => x.MeterMax, 8)
@@ -211,9 +211,9 @@ public class ObservationViewTests : TestContext
     {
         var cut = Stale("final", null);
         Assert.Contains("5.9", cut.Markup);
-        cut.SetParametersAndRender(p => p.Add(x => x.Status, "masked").Add(x => x.StatusLabel, "Withheld"));
+        cut.Render(p => p.Add(x => x.Status, "masked").Add(x => x.StatusLabel, "Withheld"));
         AssertNoRecord(cut);
-        cut.SetParametersAndRender(p => p.Add(x => x.Status, "entered-in-error").Add(x => x.StatusLabel, "Entered in error"));
+        cut.Render(p => p.Add(x => x.Status, "entered-in-error").Add(x => x.StatusLabel, "Entered in error"));
         AssertNoRecord(cut);
     }
 }

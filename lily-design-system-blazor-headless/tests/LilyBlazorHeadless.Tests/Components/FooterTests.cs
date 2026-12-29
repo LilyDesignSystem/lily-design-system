@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FooterTests : TestContext
+public class FooterTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Footer>(p => p
+        var cut = Render<Footer>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".footer");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class FooterTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Footer>(p => p
+        var cut = Render<Footer>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".footer");
@@ -28,7 +28,7 @@ public class FooterTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Footer>(p => p
+        var cut = Render<Footer>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".footer");

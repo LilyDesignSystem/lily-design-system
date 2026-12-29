@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AccordionCheckboxTests : TestContext
+public class AccordionCheckboxTests : BunitContext
 {
     public AccordionCheckboxTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
@@ -14,7 +14,7 @@ public class AccordionCheckboxTests : TestContext
     public async Task FormResetRestoresThePanelAndReportsOnlyAnActualChange(bool initial)
     {
         var changes = new List<bool>();
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Label, "More")
             .Add(x => x.Checked, initial)
             .Add(x => x.CheckedChanged, value => changes.Add(value))
@@ -31,7 +31,7 @@ public class AccordionCheckboxTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Checked, false)
             .Add(x => x.Id, "x")
             .AddChildContent("body"));
@@ -42,7 +42,7 @@ public class AccordionCheckboxTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Checked, false)
             .Add(x => x.Id, "x")
             .AddChildContent("body")
@@ -54,7 +54,7 @@ public class AccordionCheckboxTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Checked, false)
             .Add(x => x.Id, "x")
             .AddChildContent("body")
@@ -67,7 +67,7 @@ public class AccordionCheckboxTests : TestContext
     public void Checking_reveals_the_panel_and_reports_once()
     {
         var reports = new List<bool>();
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Label, "More options")
             .Add(x => x.CheckedChanged, v => reports.Add(v))
             .AddChildContent("panel"));
@@ -85,7 +85,7 @@ public class AccordionCheckboxTests : TestContext
     [Fact]
     public void Id_names_the_checkbox_and_the_panel_it_controls()
     {
-        var cut = RenderComponent<AccordionCheckbox>(p => p
+        var cut = Render<AccordionCheckbox>(p => p
             .Add(x => x.Label, "More options")
             .Add(x => x.Id, "extras")
             .AddChildContent("panel"));

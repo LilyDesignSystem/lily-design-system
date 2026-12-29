@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class MarkTests : TestContext
+public class MarkTests : BunitContext
 {
     private IRenderedComponent<Mark> Render(Action<Bunit.ComponentParameterCollectionBuilder<Mark>>? extra = null) =>
-        RenderComponent<Mark>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
+        Render<Mark>(p => { p.AddChildContent("<span data-testid=\"txt\">Hello</span>"); extra?.Invoke(p); });
 
     [Fact] public void Renders_mark_with_base_class() => Assert.NotNull(Render().Find("mark.mark"));
 

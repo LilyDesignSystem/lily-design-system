@@ -6,7 +6,7 @@ using ComponentsPage = LilyBlazorWebExamples.Components.Pages.Components;
 
 namespace LilyBlazorWebExamples.Tests;
 
-public class PageTests : TestContext
+public class PageTests : BunitContext
 {
     // Pages hold components that import a JavaScript module after render; a render test needs none of its answers.
     public PageTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -14,21 +14,21 @@ public class PageTests : TestContext
     [Fact]
     public void Home_renders_h1()
     {
-        var cut = RenderComponent<Home>();
+        var cut = Render<Home>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void Components_renders_h1()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void Components_renders_a_link_per_catalog_entry()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         var links = cut.FindAll("a[href^='/components/']");
         Assert.Equal(ComponentData.Components.Count, links.Count);
     }
@@ -36,7 +36,7 @@ public class PageTests : TestContext
     [Fact]
     public void Components_category_filter_shows_exactly_the_components_in_that_category()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         var expected = ComponentData.Components.Count(c => c.Category == "tables");
 
         cut.Find("#category-filter").Change("tables");
@@ -49,7 +49,7 @@ public class PageTests : TestContext
     [Fact]
     public void Components_purpose_filter_shows_exactly_the_components_with_that_purpose()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         var expected = ComponentData.Components.Count(c => c.Purpose == "navigate");
 
         cut.Find("#purpose-filter").Change("navigate");
@@ -62,7 +62,7 @@ public class PageTests : TestContext
     [Fact]
     public void Components_suffix_filter_shows_exactly_the_slugs_ending_in_that_suffix()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         var expected = ComponentData.Components.Count(c => SuffixPattern.Of(c.Slug) == "list-item");
 
         cut.Find("#suffix-filter").Change("list-item");
@@ -93,7 +93,7 @@ public class PageTests : TestContext
         // Playwright spec's test.skip behaviour).
         if (expectedSlugs.Count == 0) return;
 
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         cut.Find("#category-filter").Change("pickers");
         cut.Find("#suffix-filter").Change("picker-button");
         cut.Find("#search").Input("star");
@@ -114,7 +114,7 @@ public class PageTests : TestContext
     [Fact]
     public void Components_clear_filters_button_only_appears_when_a_filter_is_active()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         Assert.Empty(cut.FindAll("button.button"));
 
         cut.Find("#search").Input("breadcrumb");
@@ -124,7 +124,7 @@ public class PageTests : TestContext
     [Fact]
     public void Components_status_region_reports_filtered_and_total_counts()
     {
-        var cut = RenderComponent<ComponentsPage>();
+        var cut = Render<ComponentsPage>();
         var total = ComponentData.Components.Count;
         var status = cut.Find("[role='status']");
         Assert.Equal($"{total} of {total} components", status.TextContent);
@@ -141,89 +141,89 @@ public class PageTests : TestContext
     [Fact]
     public void ContactForm_renders_h1()
     {
-        var cut = RenderComponent<ContactForm>();
+        var cut = Render<ContactForm>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void Dashboard_renders_h1()
     {
-        var cut = RenderComponent<Dashboard>();
+        var cut = Render<Dashboard>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void DialogFlow_renders_h1()
     {
-        var cut = RenderComponent<DialogFlow>();
+        var cut = Render<DialogFlow>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void FileUploadForm_renders_h1()
     {
-        var cut = RenderComponent<FileUploadForm>();
+        var cut = Render<FileUploadForm>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void NavigationAndMenus_renders_h1()
     {
-        var cut = RenderComponent<NavigationAndMenus>();
+        var cut = Render<NavigationAndMenus>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void PageLayout_renders_h1()
     {
-        var cut = RenderComponent<PageLayout>();
+        var cut = Render<PageLayout>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void RatingAndFeedback_renders_h1()
     {
-        var cut = RenderComponent<RatingAndFeedback>();
+        var cut = Render<RatingAndFeedback>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void SearchAndFilter_renders_h1()
     {
-        var cut = RenderComponent<SearchAndFilter>();
+        var cut = Render<SearchAndFilter>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void SettingsPage_renders_h1()
     {
-        var cut = RenderComponent<SettingsPage>();
+        var cut = Render<SettingsPage>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void TabbedInterface_renders_h1()
     {
-        var cut = RenderComponent<TabbedInterface>();
+        var cut = Render<TabbedInterface>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void TaskManagement_renders_h1()
     {
-        var cut = RenderComponent<TaskManagement>();
+        var cut = Render<TaskManagement>();
         Assert.NotNull(cut.Find("h1"));
     }
 
     [Fact]
     public void TimelineAndCards_renders_h1()
     {
-        var cut = RenderComponent<TimelineAndCards>();
+        var cut = Render<TimelineAndCards>();
         Assert.NotNull(cut.Find("h1"));
     }
 }
 
-public class ComponentDetailPageTests : TestContext
+public class ComponentDetailPageTests : BunitContext
 {
     public static IEnumerable<object[]> AllCatalogSlugs =>
         ComponentData.Components.Select(c => new object[] { c.Slug, c.Name });
@@ -232,7 +232,7 @@ public class ComponentDetailPageTests : TestContext
     [MemberData(nameof(AllCatalogSlugs))]
     public void ComponentDetail_renders_h1_with_component_name_for_each_slug(string slug, string name)
     {
-        var cut = RenderComponent<ComponentDetail>(p => p.Add(x => x.Slug, slug));
+        var cut = Render<ComponentDetail>(p => p.Add(x => x.Slug, slug));
         var h1 = cut.Find("h1");
         Assert.Equal(name, h1.TextContent.Trim());
     }
@@ -241,7 +241,7 @@ public class ComponentDetailPageTests : TestContext
     [MemberData(nameof(AllCatalogSlugs))]
     public void ComponentDetail_renders_back_link_for_each_slug(string slug, string _name)
     {
-        var cut = RenderComponent<ComponentDetail>(p => p.Add(x => x.Slug, slug));
+        var cut = Render<ComponentDetail>(p => p.Add(x => x.Slug, slug));
         var back = cut.Find("a[href='/components']");
         Assert.NotNull(back);
     }

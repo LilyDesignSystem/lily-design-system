@@ -6,12 +6,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FieldTests : TestContext
+public class FieldTests : BunitContext
 {
     public FieldTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Field> Make(Action<ComponentParameterCollectionBuilder<Field>>? more = null) =>
-        RenderComponent<Field>(p =>
+        Render<Field>(p =>
         {
             p.Add(x => x.Label, "Name");
             more?.Invoke(p);
@@ -55,7 +55,7 @@ public class FieldTests : TestContext
         Assert.Equal("n-desc n-error count", cut.Instance.DescribedByIds);
         Assert.True(cut.Find("div").HasAttribute("data-invalid"));
         Assert.Equal(["field-label", "field-description", "input", "field-error"], Order(cut.Find("div")));
-        cut.SetParametersAndRender(p => p.Add(x => x.ErrorPosition, "before"));
+        cut.Render(p => p.Add(x => x.ErrorPosition, "before"));
         Assert.Equal(["field-label", "field-description", "field-error", "input"], Order(cut.Find("div")));
     }
 
@@ -65,9 +65,9 @@ public class FieldTests : TestContext
         var cut = Make(p => p.Add(x => x.Required, true));
         Assert.Equal("true", cut.Find("div").GetAttribute("data-required"));
         Assert.Equal("Name", cut.Find("label").TextContent);
-        cut.SetParametersAndRender(p => p.Add(x => x.RequiredText, "(required)").Add(x => x.OptionalText, "(optional)"));
+        cut.Render(p => p.Add(x => x.RequiredText, "(required)").Add(x => x.OptionalText, "(optional)"));
         Assert.Equal("Name (required)", cut.Find("label").TextContent);
-        cut.SetParametersAndRender(p => p.Add(x => x.Required, false));
+        cut.Render(p => p.Add(x => x.Required, false));
         Assert.Equal("Name (optional)", cut.Find("label").TextContent);
         Assert.False(cut.Find("div").HasAttribute("data-invalid"));
     }
@@ -87,11 +87,11 @@ public class FieldTests : TestContext
     [Fact]
     public void As_fieldset_marks_itself_required_and_invalid_only_when_it_is()
     {
-        var plain = RenderComponent<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")).Find("fieldset");
+        var plain = Render<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")).Find("fieldset");
         Assert.False(plain.HasAttribute("data-required"));
         Assert.False(plain.HasAttribute("data-invalid"));
 
-        var marked = RenderComponent<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")
+        var marked = Render<Field>(p => p.Add(x => x.Label, "Contact").Add(x => x.As, "fieldset")
             .Add(x => x.Required, true).Add(x => x.Error, "Choose one")).Find("fieldset");
         Assert.Equal("true", marked.GetAttribute("data-required"));
         Assert.True(marked.HasAttribute("data-invalid"));
@@ -110,7 +110,7 @@ public class FieldTests : TestContext
         var first = Assert.Single(handle.Invocations, i => i.Identifier == "set");
         Assert.Equal(new object?[] { "medicine", "medicine-desc medicine-error", true }, first.Arguments);
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Error, (string?)null));
+        cut.Render(p => p.Add(x => x.Error, (string?)null));
         var calls = handle.Invocations.Where(i => i.Identifier == "set").ToList();
         Assert.Equal(2, calls.Count);
         Assert.Equal(new object?[] { "medicine", "medicine-desc", false }, calls[1].Arguments);
@@ -126,7 +126,7 @@ public class FieldTests : TestContext
         handle.SetupVoid("set", _ => true);
         var cut = Make(p => p.Add(x => x.InputId, "dose").Add(x => x.Error, "Enter a dose"));
         cut.Render();
-        cut.SetParametersAndRender(p => p.Add(x => x.Label, "Dose"));
+        cut.Render(p => p.Add(x => x.Label, "Dose"));
         Assert.Single(handle.Invocations, i => i.Identifier == "set");
     }
 
@@ -138,7 +138,7 @@ public class FieldTests : TestContext
         Services.AddSingleton<IJSRuntime>(new PendingAttachRuntime(attach.Task));
         var handle = new RecordingHandle();
         var cut = Make(p => p.Add(x => x.InputId, "dose").Add(x => x.Error, "Enter a dose"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Error, (string?)null));
+        cut.Render(p => p.Add(x => x.Error, (string?)null));
         Assert.Empty(handle.Sets);
 
         // Resolve on the renderer's dispatcher, then wait for its queue: the set call causes no render to wait for.

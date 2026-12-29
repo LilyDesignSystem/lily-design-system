@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DetailsTests : TestContext
+public class DetailsTests : BunitContext
 {
     public DetailsTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Details> Make(Action<ComponentParameterCollectionBuilder<Details>>? more = null) =>
-        RenderComponent<Details>(p =>
+        Render<Details>(p =>
         {
             p
             .Add(x => x.Summary, "More");
@@ -58,7 +58,7 @@ public class DetailsTests : TestContext
     {
         var calls = 0;
         var cut = Make(p => p.Add(x => x.OpenChanged, (bool _) => calls++));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
         cut.InvokeAsync(() => cut.Instance.OnDetailsToggle(true));
         Assert.Equal(0, calls);
     }

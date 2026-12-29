@@ -32,7 +32,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DateTimePickerTests : TestContext, IDisposable
+public class DateTimePickerTests : BunitContext, IDisposable
 {
     /// <summary>A fixed "today": 2026-03-15, a Sunday.</summary>
     private static readonly DateTime Today = new(2026, 3, 15, 10, 30, 0);
@@ -85,7 +85,7 @@ public class DateTimePickerTests : TestContext, IDisposable
         string locale = "en-GB",
         string label = "Pick a date",
         DateTimePickerLabels? labels = null)
-        => RenderComponent<DateTimePicker>(p =>
+        => Render<DateTimePicker>(p =>
         {
             p.Add(x => x.Label, label)
              .Add(x => x.Labels, labels ?? Labels)
@@ -1474,13 +1474,13 @@ public class DateTimePickerTests : TestContext, IDisposable
         Field(cut).Input("31/02/2026");
         Field(cut).Blur();
         Assert.Equal((null, null), Sent(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        cut.Render(p => p.Add(x => x.ReadOnly, true));
         Assert.Equal("", cut.Instance.ValidityMessage);
         Assert.False(Field(cut).HasAttribute("aria-invalid"));
         Assert.Equal(("2026-03-01", "Europe/London"), Sent(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, false));
+        cut.Render(p => p.Add(x => x.ReadOnly, false));
         await OpenAsync(cut);
-        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        cut.Render(p => p.Add(x => x.ReadOnly, true));
         await Day(cut, "2026-03-15").ClickAsync(new MouseEventArgs());
         cut.Find(".date-time-picker-time-zone-select").Change("Asia/Tokyo");
         Assert.Equal(("2026-03-01", "Europe/London"), Sent(cut));
@@ -1499,14 +1499,14 @@ public class DateTimePickerTests : TestContext, IDisposable
         await OpenAsync(cut);
         await Day(cut, "2026-03-15").ClickAsync(new MouseEventArgs());
         Assert.False(Dialog(cut).HasAttribute("hidden"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, disabled).Add(x => x.ReadOnly, !disabled));
+        cut.Render(p => p.Add(x => x.Disabled, disabled).Add(x => x.ReadOnly, !disabled));
         Assert.True(Dialog(cut).HasAttribute("hidden"));
         await cut.Find(".date-time-picker-confirm").ClickAsync(new MouseEventArgs());
         await cut.Find(".date-time-picker-clear").ClickAsync(new MouseEventArgs());
         Assert.Null(changed);
         Assert.Equal(disabled, Hidden(cut).HasAttribute("disabled"));
         Assert.Equal("2026-03-01", Hidden(cut).GetAttribute("value"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false).Add(x => x.ReadOnly, false));
+        cut.Render(p => p.Add(x => x.Disabled, false).Add(x => x.ReadOnly, false));
         await OpenAsync(cut);
         await cut.Find(".date-time-picker-confirm").ClickAsync(new MouseEventArgs());
         Assert.Null(changed);
@@ -1523,11 +1523,11 @@ public class DateTimePickerTests : TestContext, IDisposable
         string[] both = ["date-time=2026-12-07", "date-time-time-zone=Europe/London"];
         var cut = Render(p => p.Add(x => x.Value, "2026-12-07").Add(x => x.TimeZone, "Europe/London"), labels: Labels with { TimeZone = "Zone" });
         Assert.Equal(both, Submitted(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         Assert.Empty(Submitted(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Render(p => p.Add(x => x.Disabled, false));
         Assert.Equal(both, Submitted(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.ReadOnly, true));
+        cut.Render(p => p.Add(x => x.ReadOnly, true));
         Assert.Equal(both, Submitted(cut));
     }
 
@@ -1869,14 +1869,14 @@ public class DateTimePickerTests : TestContext, IDisposable
             labels: Labels with { TimeZone = "Time zone" });
         Field(cut).Input("15/03/2026");
         Assert.Equal(("2026-03-15", "Europe/London"), Sent(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Max, "2026-03-10"));
+        cut.Render(p => p.Add(x => x.Max, "2026-03-10"));
         Assert.Equal((null, null), Sent(cut));
         Assert.NotEmpty(cut.Instance.ValidityMessage);
         Assert.False(Field(cut).HasAttribute("aria-invalid"));
         Field(cut).Blur();
         Assert.Equal("true", Field(cut).GetAttribute("aria-invalid"));
         Assert.Equal((null, null), Sent(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Max, "2026-03-31"));
+        cut.Render(p => p.Add(x => x.Max, "2026-03-31"));
         Assert.False(Field(cut).HasAttribute("aria-invalid"));
         Assert.Equal("", cut.Instance.ValidityMessage);
         Assert.Equal(("2026-03-15", "Europe/London"), Sent(cut));

@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PopupTests : TestContext
+public class PopupTests : BunitContext
 {
     public PopupTests()
     {
@@ -14,7 +14,7 @@ public class PopupTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Popup>(p => p
+        var cut = Render<Popup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".popup");
         Assert.NotNull(root);
@@ -23,7 +23,7 @@ public class PopupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Popup>(p => p
+        var cut = Render<Popup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".popup");
@@ -33,7 +33,7 @@ public class PopupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Popup>(p => p
+        var cut = Render<Popup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".popup");
@@ -43,7 +43,7 @@ public class PopupTests : TestContext
     [Fact]
     public void Renders_a_popover_auto_dialog_with_its_id_and_label()
     {
-        var cut = RenderComponent<Popup>(p => p
+        var cut = Render<Popup>(p => p
             .Add(x => x.Label, "Info")
             .Add(x => x.Id, "info")
             .AddChildContent("body"));
@@ -60,7 +60,7 @@ public class PopupTests : TestContext
     {
         var module = JSInterop.SetupModule(Popover.ModulePath);
         module.Mode = JSRuntimeMode.Loose;
-        RenderComponent<Popup>(p => p
+        Render<Popup>(p => p
             .Add(x => x.Label, "Info")
             .Add(x => x.Open, true)
             .AddChildContent("body"));
@@ -72,7 +72,7 @@ public class PopupTests : TestContext
     public async Task Toggle_event_writes_back_to_Open()
     {
         bool? changed = null;
-        var cut = RenderComponent<Popup>(p => p
+        var cut = Render<Popup>(p => p
             .Add(x => x.Label, "Info")
             .Add(x => x.Open, true)
             .Add(x => x.OpenChanged, (bool v) => changed = v)

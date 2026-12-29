@@ -6,10 +6,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class KbdShortcutTests : TestContext
+public class KbdShortcutTests : BunitContext
 {
     private IRenderedComponent<KbdShortcut> Render(string[] keys, Action<ComponentParameterCollectionBuilder<KbdShortcut>>? extra = null)
-        => RenderComponent<KbdShortcut>(p =>
+        => Render<KbdShortcut>(p =>
         {
             p.Add(x => x.Keys, keys);
             extra?.Invoke(p);

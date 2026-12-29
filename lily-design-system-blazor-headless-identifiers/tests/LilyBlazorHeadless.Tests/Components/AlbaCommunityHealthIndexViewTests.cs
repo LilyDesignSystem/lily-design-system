@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AlbaCommunityHealthIndexViewTests : TestContext
+public class AlbaCommunityHealthIndexViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AlbaCommunityHealthIndexView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<AlbaCommunityHealthIndexView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".alba-community-health-index-view");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class AlbaCommunityHealthIndexViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AlbaCommunityHealthIndexView>(p => p
+        var cut = Render<AlbaCommunityHealthIndexView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".alba-community-health-index-view");
@@ -27,7 +27,7 @@ public class AlbaCommunityHealthIndexViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AlbaCommunityHealthIndexView>(p => p
+        var cut = Render<AlbaCommunityHealthIndexView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".alba-community-health-index-view");

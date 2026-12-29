@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ToggleButtonTests : TestContext
+public class ToggleButtonTests : BunitContext
 {
     private IRenderedComponent<ToggleButton> Make(Action<ComponentParameterCollectionBuilder<ToggleButton>>? more = null) =>
-        RenderComponent<ToggleButton>(p =>
+        Render<ToggleButton>(p =>
         {
             p
             .Add(x => x.Label, "Mute");

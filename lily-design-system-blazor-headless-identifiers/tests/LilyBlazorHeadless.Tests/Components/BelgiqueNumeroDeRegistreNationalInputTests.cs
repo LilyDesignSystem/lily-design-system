@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class BelgiqueNumeroDeRegistreNationalInputTests : TestContext
+public class BelgiqueNumeroDeRegistreNationalInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<BelgiqueNumeroDeRegistreNationalInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<BelgiqueNumeroDeRegistreNationalInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".belgique-numero-de-registre-national-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class BelgiqueNumeroDeRegistreNationalInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<BelgiqueNumeroDeRegistreNationalInput>(p => p
+        var cut = Render<BelgiqueNumeroDeRegistreNationalInput>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".belgique-numero-de-registre-national-input");
@@ -27,7 +27,7 @@ public class BelgiqueNumeroDeRegistreNationalInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<BelgiqueNumeroDeRegistreNationalInput>(p => p
+        var cut = Render<BelgiqueNumeroDeRegistreNationalInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".belgique-numero-de-registre-national-input");

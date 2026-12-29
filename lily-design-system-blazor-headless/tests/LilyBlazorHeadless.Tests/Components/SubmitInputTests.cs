@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SubmitInputTests : TestContext
+public class SubmitInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SubmitInput>(p => { });
+        var cut = Render<SubmitInput>();
         var root = cut.Find(".submit-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class SubmitInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SubmitInput>(p => p
+        var cut = Render<SubmitInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".submit-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class SubmitInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SubmitInput>(p => p
+        var cut = Render<SubmitInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".submit-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
@@ -36,9 +36,9 @@ public class SubmitInputTests : TestContext
     [Fact]
     public void Value_is_the_visible_text_and_has_no_default()
     {
-        var cut = RenderComponent<SubmitInput>(p => { });
+        var cut = Render<SubmitInput>();
         Assert.False(cut.Find(".submit-input").HasAttribute("value"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, "Envoyer"));
+        cut.Render(p => p.Add(x => x.Value, "Envoyer"));
         Assert.Equal("Envoyer", cut.Find(".submit-input").GetAttribute("value"));
     }
 }

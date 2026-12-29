@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TreeSelectTests : TestContext
+public class TreeSelectTests : BunitContext
 {
     public TreeSelectTests()
     {
@@ -14,7 +14,7 @@ public class TreeSelectTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<TreeSelect>(p => p
+        var cut = Render<TreeSelect>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".tree-select");
         Assert.NotNull(root);
@@ -23,7 +23,7 @@ public class TreeSelectTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<TreeSelect>(p => p
+        var cut = Render<TreeSelect>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".tree-select");
@@ -33,7 +33,7 @@ public class TreeSelectTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<TreeSelect>(p => p
+        var cut = Render<TreeSelect>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".tree-select");
@@ -43,15 +43,15 @@ public class TreeSelectTests : TestContext
     [Fact]
     public void The_panel_is_a_manual_popover_shown_from_Expanded()
     {
-        var cut = RenderComponent<TreeSelect>(p => p.Add(x => x.Label, "Files"));
+        var cut = Render<TreeSelect>(p => p.Add(x => x.Label, "Files"));
         var panel = cut.Find(".tree-select-panel");
         Assert.Equal("manual", panel.GetAttribute("popover"));
         Assert.False(panel.HasAttribute("hidden"));
         JSInterop.VerifyInvoke("attach", 2);
-        cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
+        cut.Render(p => p.Add(x => x.Expanded, true));
         JSInterop.VerifyInvoke("set", 1);
         Assert.Equal(true, JSInterop.Invocations["set"][0].Arguments[0]);
-        cut.SetParametersAndRender(p => p.Add(x => x.Expanded, true));
+        cut.Render(p => p.Add(x => x.Expanded, true));
         JSInterop.VerifyInvoke("set", 1);
     }
 }

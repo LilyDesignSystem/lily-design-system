@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class EarlyWarningScoreViewTests : TestContext
+public class EarlyWarningScoreViewTests : BunitContext
 {
     [Fact]
     public void Renders_system_score_band_and_escalation()
     {
-        var cut = RenderComponent<EarlyWarningScoreView>(p => p
+        var cut = Render<EarlyWarningScoreView>(p => p
             .Add(x => x.System, "NEWS2").Add(x => x.Score, "7").Add(x => x.Band, "high")
             .Add(x => x.BandLabel, "High").Add(x => x.Escalation, "Urgent response"));
         Assert.Equal("high", cut.Find(".early-warning-score-view").GetAttribute("data-band"));
@@ -23,7 +23,7 @@ public class EarlyWarningScoreViewTests : TestContext
     [Fact]
     public void A_score_alone_shows_only_the_score_with_no_empty_band()
     {
-        var cut = RenderComponent<EarlyWarningScoreView>(p => p.Add(x => x.Score, "3"));
+        var cut = Render<EarlyWarningScoreView>(p => p.Add(x => x.Score, "3"));
         var root = cut.Find(".early-warning-score-view");
         Assert.Null(root.GetAttribute("data-band"));
         Assert.Equal("3", root.TextContent);
@@ -33,7 +33,7 @@ public class EarlyWarningScoreViewTests : TestContext
     [Fact]
     public void A_label_is_read_before_the_score_but_not_shown()
     {
-        var cut = RenderComponent<EarlyWarningScoreView>(p => p.Add(x => x.Score, "3").Add(x => x.Label, "Early warning score"));
+        var cut = Render<EarlyWarningScoreView>(p => p.Add(x => x.Score, "3").Add(x => x.Label, "Early warning score"));
         Assert.Equal("Early warning score\u00a0", cut.Find(".screen-reader-span").TextContent);
         Assert.Equal("Early warning score\u00a03", cut.Find(".early-warning-score-view").TextContent);
     }

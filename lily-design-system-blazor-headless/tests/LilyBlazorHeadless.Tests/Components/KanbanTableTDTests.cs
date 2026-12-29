@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class KanbanTableTDTests : TestContext
+public class KanbanTableTDTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<KanbanTableTD>(p => p
+        var cut = Render<KanbanTableTD>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".kanban-table-td");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class KanbanTableTDTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<KanbanTableTD>(p => p
+        var cut = Render<KanbanTableTD>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".kanban-table-td");
@@ -28,7 +28,7 @@ public class KanbanTableTDTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<KanbanTableTD>(p => p
+        var cut = Render<KanbanTableTD>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".kanban-table-td");
@@ -39,9 +39,9 @@ public class KanbanTableTDTests : TestContext
     [Fact]
     public void Active_cell_is_the_tab_stop()
     {
-        var cut = RenderComponent<KanbanTableTD>(p => p.AddChildContent("x"));
+        var cut = Render<KanbanTableTD>(p => p.AddChildContent("x"));
         Assert.Equal("-1", cut.Find(".kanban-table-td").GetAttribute("tabindex"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Active, true));
+        cut.Render(p => p.Add(x => x.Active, true));
         Assert.Equal("0", cut.Find(".kanban-table-td").GetAttribute("tabindex"));
     }
 
@@ -49,7 +49,7 @@ public class KanbanTableTDTests : TestContext
     [Fact]
     public void Label_is_written_only_when_given()
     {
-        Assert.False(RenderComponent<KanbanTableTD>(p => p.AddChildContent("x")).Find(".kanban-table-td").HasAttribute("aria-label"));
-        Assert.Equal("Name", RenderComponent<KanbanTableTD>(p => p.AddChildContent("x").Add(x => x.Label, "Name")).Find(".kanban-table-td").GetAttribute("aria-label"));
+        Assert.False(Render<KanbanTableTD>(p => p.AddChildContent("x")).Find(".kanban-table-td").HasAttribute("aria-label"));
+        Assert.Equal("Name", Render<KanbanTableTD>(p => p.AddChildContent("x").Add(x => x.Label, "Name")).Find(".kanban-table-td").GetAttribute("aria-label"));
     }
 }

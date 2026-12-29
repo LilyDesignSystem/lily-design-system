@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DropdownMenuTests : TestContext
+public class DropdownMenuTests : BunitContext
 {
     // The menu is popover="auto"; its JS module (Popover.razor.js) is imported after first render.
     public DropdownMenuTests()
@@ -15,7 +15,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p
+        var cut = Render<DropdownMenu>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".dropdown-menu");
         Assert.NotNull(root);
@@ -24,7 +24,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p
+        var cut = Render<DropdownMenu>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".dropdown-menu");
@@ -34,7 +34,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p
+        var cut = Render<DropdownMenu>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".dropdown-menu");
@@ -44,7 +44,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void Trigger_names_the_popover_menu_and_carries_the_label()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "Options").AddChildContent("<div role=\"menuitem\">Edit</div>"));
+        var cut = Render<DropdownMenu>(p => p.Add(x => x.Label, "Options").AddChildContent("<div role=\"menuitem\">Edit</div>"));
         var trigger = cut.Find(".dropdown-menu > button");
         var menu = cut.Find(".dropdown-menu > [role=menu]");
         Assert.Equal("Options", trigger.TextContent);
@@ -63,7 +63,7 @@ public class DropdownMenuTests : TestContext
     public async Task Toggle_event_writes_back_to_Open()
     {
         bool? changed = null;
-        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "Options").Add(x => x.OpenChanged, (bool v) => changed = v));
+        var cut = Render<DropdownMenu>(p => p.Add(x => x.Label, "Options").Add(x => x.OpenChanged, (bool v) => changed = v));
         await cut.InvokeAsync(() => cut.Instance.OnPopoverToggle(true));
         Assert.Equal("true", cut.Find(".dropdown-menu > button").GetAttribute("aria-expanded"));
         Assert.Equal(true, changed);
@@ -72,7 +72,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void Attaches_the_menu_through_the_popover_module_with_the_menu_option()
     {
-        RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "Options"));
+        Render<DropdownMenu>(p => p.Add(x => x.Label, "Options"));
         var import = Assert.Single(JSInterop.Invocations, i => i.Identifier == "import");
         Assert.Equal(Popover.ModulePath, import.Arguments[0]);
     }
@@ -80,7 +80,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void SubjectLabel_is_a_non_interactive_first_part_that_names_the_menu()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p
+        var cut = Render<DropdownMenu>(p => p
             .Add(x => x.Label, "Actions")
             .Add(x => x.SubjectLabel, "Ada Lovelace, blood pressure 3 Nov")
             .AddChildContent("<div role=\"menuitem\" tabindex=\"-1\">Edit</div>"));
@@ -97,7 +97,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void MenuLabel_names_the_menu_apart_from_the_button()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "Language: English").Add(x => x.MenuLabel, "Language"));
+        var cut = Render<DropdownMenu>(p => p.Add(x => x.Label, "Language: English").Add(x => x.MenuLabel, "Language"));
         Assert.Equal("Language: English", cut.Find(".dropdown-menu-trigger").GetAttribute("aria-label"));
         Assert.Equal("Language", cut.Find(".dropdown-menu-popup").GetAttribute("aria-label"));
     }
@@ -105,7 +105,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void Part_attributes_reach_their_elements_and_the_component_keeps_its_own_aria()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p
+        var cut = Render<DropdownMenu>(p => p
             .Add(x => x.Label, "More")
             .Add(x => x.TriggerAttributes, new Dictionary<string, object> { ["class"] = "compact", ["data-size"] = "small", ["disabled"] = true, ["aria-expanded"] = "true" })
             .Add(x => x.PopupAttributes, new Dictionary<string, object> { ["class"] = "below", ["style"] = "position-anchor: --more", ["role"] = "list" }));
@@ -123,7 +123,7 @@ public class DropdownMenuTests : TestContext
     [Fact]
     public void Part_attributes_without_a_class_leave_the_hook_alone()
     {
-        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.TriggerAttributes, new Dictionary<string, object> { ["data-size"] = "small" }));
+        var cut = Render<DropdownMenu>(p => p.Add(x => x.TriggerAttributes, new Dictionary<string, object> { ["data-size"] = "small" }));
         Assert.Equal("dropdown-menu-trigger", cut.Find("button").GetAttribute("class"));
     }
 
@@ -134,9 +134,9 @@ public class DropdownMenuTests : TestContext
         var module = JSInterop.SetupModule(Popover.ModulePath);
         var handle = module.SetupModule("attach", _ => true);
         handle.Mode = JSRuntimeMode.Loose;
-        var cut = RenderComponent<DropdownMenu>(p => p.Add(x => x.Label, "More"));
+        var cut = Render<DropdownMenu>(p => p.Add(x => x.Label, "More"));
         handle.VerifyNotInvoke("setInitialFocus");
-        cut.SetParametersAndRender(p => p.Add(x => x.InitialFocus, "first"));
+        cut.Render(p => p.Add(x => x.InitialFocus, "first"));
         Assert.Equal("first", handle.VerifyInvoke("setInitialFocus").Arguments[0]);
     }
 }

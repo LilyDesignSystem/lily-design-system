@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class CalendarWeekTableTests : TestContext
+public class CalendarWeekTableTests : BunitContext
 {
     public CalendarWeekTableTests()
     {
@@ -12,7 +12,7 @@ public class CalendarWeekTableTests : TestContext
     }
 
     private IRenderedComponent<CalendarWeekTable> Render(Action<Bunit.ComponentParameterCollectionBuilder<CalendarWeekTable>>? extra = null) =>
-        RenderComponent<CalendarWeekTable>(p => { p.Add(x => x.Label, "Week of 6 January 2025").AddChildContent("<tbody><tr><td>1</td></tr></tbody>"); extra?.Invoke(p); });
+        Render<CalendarWeekTable>(p => { p.Add(x => x.Label, "Week of 6 January 2025").AddChildContent("<tbody><tr><td>1</td></tr></tbody>"); extra?.Invoke(p); });
 
     [Fact] public void Renders_a_grid() => Assert.NotNull(Render().Find("[role=grid]"));
     [Fact] public void Renders_as_table_element() => Assert.Equal("TABLE", Render().Find("[role=grid]").TagName);

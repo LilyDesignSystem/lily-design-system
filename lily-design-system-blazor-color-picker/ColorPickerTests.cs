@@ -12,7 +12,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ColorPickerTests : TestContext
+public class ColorPickerTests : BunitContext
 {
     private static readonly ColorPickerLabels Words = new()
     {
@@ -47,7 +47,7 @@ public class ColorPickerTests : TestContext
     private IRenderedComponent<ColorPicker> Render(Action<ComponentParameterCollectionBuilder<ColorPicker>>? more = null, string value = "")
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        return RenderComponent<ColorPicker>(p =>
+        return Render<ColorPicker>(p =>
         {
             p.Add(c => c.Labels, Words)
              .Add(c => c.Value, value)
@@ -58,7 +58,7 @@ public class ColorPickerTests : TestContext
     }
 
     private static IElement Root(IRenderedComponent<ColorPicker> cut) => cut.Find(".color-picker");
-    private static IRefreshableElementCollection<IElement> PaletteRadios(IRenderedComponent<ColorPicker> cut) =>
+    private static IReadOnlyList<IElement> PaletteRadios(IRenderedComponent<ColorPicker> cut) =>
         cut.FindAll(".color-picker-palette input[type=radio]");
     private static IElement Field(IRenderedComponent<ColorPicker> cut, string model, string key) =>
         cut.Find($".color-picker-{model}-{key}");

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class StatusTagTests : TestContext
+public class StatusTagTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<StatusTag>(p => p
+        var cut = Render<StatusTag>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".status-tag");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class StatusTagTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<StatusTag>(p => p
+        var cut = Render<StatusTag>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".status-tag");
@@ -28,7 +28,7 @@ public class StatusTagTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<StatusTag>(p => p
+        var cut = Render<StatusTag>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".status-tag");
@@ -38,7 +38,7 @@ public class StatusTagTests : TestContext
     [Fact]
     public void Is_a_static_label_with_label_as_hidden_text()
     {
-        var cut = RenderComponent<StatusTag>(p => p
+        var cut = Render<StatusTag>(p => p
             .AddChildContent("Done")
             .Add(x => x.Label, "Status:"));
         var root = cut.Find(".status-tag");
@@ -50,7 +50,7 @@ public class StatusTagTests : TestContext
     [Fact]
     public void Renders_Type_as_data_type_default_when_unset_as_Svelte_does()
     {
-        Assert.Equal("default", RenderComponent<StatusTag>(p => p.AddChildContent("Draft")).Find(".status-tag").GetAttribute("data-type"));
-        Assert.Equal("error", RenderComponent<StatusTag>(p => p.AddChildContent("Failed").Add(x => x.Type, "error")).Find(".status-tag").GetAttribute("data-type"));
+        Assert.Equal("default", Render<StatusTag>(p => p.AddChildContent("Draft")).Find(".status-tag").GetAttribute("data-type"));
+        Assert.Equal("error", Render<StatusTag>(p => p.AddChildContent("Failed").Add(x => x.Type, "error")).Find(".status-tag").GetAttribute("data-type"));
     }
 }

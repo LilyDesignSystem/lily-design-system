@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NestListTests : TestContext
+public class NestListTests : BunitContext
 {
     [Fact]
     public void Renders_the_element_with_base_class_class_hook_and_attributes()
     {
-        var cut = RenderComponent<NestList>(p => p
+        var cut = Render<NestList>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra")
             .AddUnmatched("data-test", "value"));
@@ -22,7 +22,7 @@ public class NestListTests : TestContext
     [Fact]
     public void Label_becomes_aria_label()
     {
-        var cut = RenderComponent<NestList>(p => p.Add(x => x.Label, "two"));
+        var cut = Render<NestList>(p => p.Add(x => x.Label, "two"));
         Assert.Equal("two", cut.Find("ol").GetAttribute("aria-label"));
     }
 }

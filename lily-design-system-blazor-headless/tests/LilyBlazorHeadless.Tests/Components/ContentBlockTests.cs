@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ContentBlockTests : TestContext
+public class ContentBlockTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ContentBlock>(p => p
+        var cut = Render<ContentBlock>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".content-block");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class ContentBlockTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ContentBlock>(p => p
+        var cut = Render<ContentBlock>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".content-block");
@@ -28,7 +28,7 @@ public class ContentBlockTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ContentBlock>(p => p
+        var cut = Render<ContentBlock>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".content-block");
@@ -38,7 +38,7 @@ public class ContentBlockTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<ContentBlock>();
+        var cut = Render<ContentBlock>();
         Assert.False(cut.Find(".content-block").HasAttribute("aria-label"));
     }
 
@@ -46,9 +46,9 @@ public class ContentBlockTests : TestContext
     [Fact]
     public void Width_is_data_width()
     {
-        var cut = RenderComponent<ContentBlock>(p => p.AddChildContent("x"));
+        var cut = Render<ContentBlock>(p => p.AddChildContent("x"));
         Assert.Equal("normal", cut.Find(".content-block").GetAttribute("data-width"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Width, "wide"));
+        cut.Render(p => p.Add(x => x.Width, "wide"));
         Assert.Equal("wide", cut.Find(".content-block").GetAttribute("data-width"));
     }
 }

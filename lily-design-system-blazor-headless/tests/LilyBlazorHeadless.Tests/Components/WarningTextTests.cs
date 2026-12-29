@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class WarningTextTests : TestContext
+public class WarningTextTests : BunitContext
 {
     private const string Text = "<span class=\"screen-reader-span\">Warning</span> You can be fined if you do not register.";
 
     private IRenderedComponent<WarningText> Render(Action<Bunit.ComponentParameterCollectionBuilder<WarningText>>? extra = null) =>
-        RenderComponent<WarningText>(p => { p.AddChildContent(Text); extra?.Invoke(p); });
+        Render<WarningText>(p => { p.AddChildContent(Text); extra?.Invoke(p); });
 
     [Fact] public void Renders_div_with_base_class() => Assert.NotNull(Render().Find("div.warning-text"));
 
@@ -40,7 +40,7 @@ public class WarningTextTests : TestContext
     [Fact]
     public void Adds_no_role_and_no_text_of_its_own()
     {
-        var root = RenderComponent<WarningText>().Find(".warning-text");
+        var root = Render<WarningText>().Find(".warning-text");
         Assert.Null(root.GetAttribute("role"));
         Assert.Equal("", root.TextContent);
     }

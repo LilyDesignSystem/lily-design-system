@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PanelTests : TestContext
+public class PanelTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Panel>(p => p
+        var cut = Render<Panel>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".panel");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class PanelTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Panel>(p => p
+        var cut = Render<Panel>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".panel");
@@ -28,7 +28,7 @@ public class PanelTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Panel>(p => p
+        var cut = Render<Panel>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".panel");

@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ActionGroupTests : TestContext
+public class ActionGroupTests : BunitContext
 {
     // The menu is popover="auto"; its JS module (Popover.razor.js) is imported after first render.
     public ActionGroupTests()
@@ -15,7 +15,7 @@ public class ActionGroupTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<ActionGroup>(p => p
+        var cut = Render<ActionGroup>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".action-group");
         Assert.NotNull(root);
@@ -24,7 +24,7 @@ public class ActionGroupTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<ActionGroup>(p => p
+        var cut = Render<ActionGroup>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".action-group");
@@ -34,7 +34,7 @@ public class ActionGroupTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<ActionGroup>(p => p
+        var cut = Render<ActionGroup>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".action-group");
@@ -44,7 +44,7 @@ public class ActionGroupTests : TestContext
     [Fact]
     public void No_overflow_renders_no_trigger_and_no_menu()
     {
-        var cut = RenderComponent<ActionGroup>(p => p.Add(x => x.Label, "Editing").AddChildContent("<button>Bold</button>"));
+        var cut = Render<ActionGroup>(p => p.Add(x => x.Label, "Editing").AddChildContent("<button>Bold</button>"));
         Assert.Empty(cut.FindAll(".action-group-overflow-trigger"));
         Assert.Empty(cut.FindAll(".action-group-overflow-menu"));
         Assert.DoesNotContain(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == Popover.ModulePath);
@@ -53,7 +53,7 @@ public class ActionGroupTests : TestContext
     [Fact]
     public void Overflow_renders_the_trigger_and_its_popover_menu()
     {
-        var cut = RenderComponent<ActionGroup>(p => p
+        var cut = Render<ActionGroup>(p => p
             .Add(x => x.Label, "Editing").Add(x => x.OverflowLabel, "More")
             .Add(x => x.Overflow, "<div role=\"menuitem\">Export</div>"));
         var trigger = cut.Find(".action-group-overflow-trigger");
@@ -73,7 +73,7 @@ public class ActionGroupTests : TestContext
     public async Task Toggle_event_writes_back_to_OverflowOpen()
     {
         bool? changed = null;
-        var cut = RenderComponent<ActionGroup>(p => p
+        var cut = Render<ActionGroup>(p => p
             .Add(x => x.Label, "Editing").Add(x => x.OverflowLabel, "More")
             .Add(x => x.Overflow, "<div role=\"menuitem\">Export</div>")
             .Add(x => x.OverflowOpenChanged, (bool v) => changed = v));

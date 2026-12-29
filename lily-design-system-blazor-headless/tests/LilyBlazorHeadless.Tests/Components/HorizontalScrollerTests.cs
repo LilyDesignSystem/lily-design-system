@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class HorizontalScrollerTests : TestContext
+public class HorizontalScrollerTests : BunitContext
 {
     public HorizontalScrollerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<HorizontalScroller> Make(Action<ComponentParameterCollectionBuilder<HorizontalScroller>>? more = null) =>
-        RenderComponent<HorizontalScroller>(p =>
+        Render<HorizontalScroller>(p =>
         {
             p
             .Add(x => x.Label, "Gallery");

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ImmunizationRecordListTests : TestContext
+public class ImmunizationRecordListTests : BunitContext
 {
     [Fact]
     public void Known_list_is_named_by_its_status_and_holds_its_items()
     {
-        var cut = RenderComponent<ImmunizationRecordList>(p => p
+        var cut = Render<ImmunizationRecordList>(p => p
             .Add(x => x.Status, "known").Add(x => x.StatusLabel, "Immunizations")
             .AddChildContent("<li class=\"immunization-record-list-item\">One record</li>"));
         var list = cut.Find("ul.immunization-record-list");
@@ -26,7 +26,7 @@ public class ImmunizationRecordListTests : TestContext
     [InlineData("omitted", "No immunizations recorded (omitted)")]
     public void Other_statuses_are_the_lists_one_item(string status, string words)
     {
-        var cut = RenderComponent<ImmunizationRecordList>(p => p.Add(x => x.Status, status).Add(x => x.StatusLabel, words));
+        var cut = Render<ImmunizationRecordList>(p => p.Add(x => x.Status, status).Add(x => x.StatusLabel, words));
         var items = cut.FindAll("li");
         Assert.Single(items);
         Assert.Equal("immunization-record-list-status", items[0].ClassName);

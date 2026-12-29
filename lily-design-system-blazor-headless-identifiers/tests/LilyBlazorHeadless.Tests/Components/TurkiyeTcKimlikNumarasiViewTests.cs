@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TurkiyeTcKimlikNumarasiViewTests : TestContext
+public class TurkiyeTcKimlikNumarasiViewTests : BunitContext
 {
     [Fact]
     public void Renders_as_span_with_kebab_base_class()
     {
-        var cut = RenderComponent<TurkiyeTcKimlikNumarasiView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<TurkiyeTcKimlikNumarasiView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".turkiye-tc-kimlik-numarasi-view");
         Assert.Equal("span", root.TagName.ToLowerInvariant());
     }
@@ -17,7 +17,7 @@ public class TurkiyeTcKimlikNumarasiViewTests : TestContext
     [Fact]
     public void Aria_label_is_set_from_Label()
     {
-        var cut = RenderComponent<TurkiyeTcKimlikNumarasiView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<TurkiyeTcKimlikNumarasiView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".turkiye-tc-kimlik-numarasi-view");
         Assert.Equal("Label" + "\u00a0", root.QuerySelector(".screen-reader-span")!.TextContent);
         Assert.False(root.HasAttribute("aria-label"));
@@ -26,7 +26,7 @@ public class TurkiyeTcKimlikNumarasiViewTests : TestContext
     [Fact]
     public void Renders_child_content_as_text()
     {
-        var cut = RenderComponent<TurkiyeTcKimlikNumarasiView>(p => p
+        var cut = Render<TurkiyeTcKimlikNumarasiView>(p => p
             .Add(x => x.Label, "Label")
             .AddChildContent("123456789"));
         var root = cut.Find(".turkiye-tc-kimlik-numarasi-view");
@@ -36,7 +36,7 @@ public class TurkiyeTcKimlikNumarasiViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<TurkiyeTcKimlikNumarasiView>(p => p
+        var cut = Render<TurkiyeTcKimlikNumarasiView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".turkiye-tc-kimlik-numarasi-view");
@@ -46,7 +46,7 @@ public class TurkiyeTcKimlikNumarasiViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<TurkiyeTcKimlikNumarasiView>(p => p
+        var cut = Render<TurkiyeTcKimlikNumarasiView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".turkiye-tc-kimlik-numarasi-view");

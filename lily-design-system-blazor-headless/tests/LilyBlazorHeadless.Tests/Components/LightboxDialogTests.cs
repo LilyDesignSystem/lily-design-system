@@ -8,7 +8,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 
 // LightboxDialog is a <dialog> opened with showModal() through ModalDialogBase's interop, as Sheet is; bUnit has no
 // browser, so these tests assert the interop calls, the buttons and the keys.
-public class LightboxDialogTests : TestContext
+public class LightboxDialogTests : BunitContext
 {
     private const string DirectionPath = "./_content/LilyDesignSystem.Blazor.Headless/direction.js";
     private readonly BunitJSModuleInterop _module;
@@ -22,7 +22,7 @@ public class LightboxDialogTests : TestContext
     }
 
     private IRenderedComponent<LightboxDialog> Open(Action<ComponentParameterCollectionBuilder<LightboxDialog>>? extra = null) =>
-        RenderComponent<LightboxDialog>(p =>
+        Render<LightboxDialog>(p =>
         {
             p.Add(x => x.Label, "Harbour, photo 2 of 3")
                 .Add(x => x.CloseLabel, "Close")
@@ -39,7 +39,7 @@ public class LightboxDialogTests : TestContext
     [Fact]
     public void Renders_nothing_and_calls_no_interop_while_closed()
     {
-        var cut = RenderComponent<LightboxDialog>(p => p.Add(x => x.Label, "L").Add(x => x.CloseLabel, "Close"));
+        var cut = Render<LightboxDialog>(p => p.Add(x => x.Label, "L").Add(x => x.CloseLabel, "Close"));
         Assert.Empty(cut.FindAll("dialog"));
         Assert.Empty(JSInterop.Invocations);
     }

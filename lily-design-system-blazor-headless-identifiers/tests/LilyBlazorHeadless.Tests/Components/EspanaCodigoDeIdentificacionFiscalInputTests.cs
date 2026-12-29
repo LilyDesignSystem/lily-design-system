@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class EspanaCodigoDeIdentificacionFiscalInputTests : TestContext
+public class EspanaCodigoDeIdentificacionFiscalInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<EspanaCodigoDeIdentificacionFiscalInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<EspanaCodigoDeIdentificacionFiscalInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".espana-codigo-de-identificacion-fiscal-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class EspanaCodigoDeIdentificacionFiscalInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<EspanaCodigoDeIdentificacionFiscalInput>(p => p
+        var cut = Render<EspanaCodigoDeIdentificacionFiscalInput>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".espana-codigo-de-identificacion-fiscal-input");
@@ -27,7 +27,7 @@ public class EspanaCodigoDeIdentificacionFiscalInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<EspanaCodigoDeIdentificacionFiscalInput>(p => p
+        var cut = Render<EspanaCodigoDeIdentificacionFiscalInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".espana-codigo-de-identificacion-fiscal-input");

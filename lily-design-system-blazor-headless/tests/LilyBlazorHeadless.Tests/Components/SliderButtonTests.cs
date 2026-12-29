@@ -5,7 +5,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SliderButtonTests : TestContext
+public class SliderButtonTests : BunitContext
 {
     // The first left or right arrow imports the direction module.
     public SliderButtonTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -13,7 +13,7 @@ public class SliderButtonTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SliderButton>(p => p
+        var cut = Render<SliderButton>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".slider-button");
         Assert.NotNull(root);
@@ -22,7 +22,7 @@ public class SliderButtonTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SliderButton>(p => p
+        var cut = Render<SliderButton>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".slider-button");
@@ -32,7 +32,7 @@ public class SliderButtonTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SliderButton>(p => p
+        var cut = Render<SliderButton>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".slider-button");
@@ -42,7 +42,7 @@ public class SliderButtonTests : TestContext
     private int _confirms;
 
     private IRenderedComponent<SliderButton> Make(int step = 10, bool disabled = false) =>
-        RenderComponent<SliderButton>(p => p
+        Render<SliderButton>(p => p
             .Add(x => x.Label, "Confirm order")
             .Add(x => x.Step, step)
             .Add(x => x.Disabled, disabled)
@@ -122,8 +122,8 @@ public class SliderButtonTests : TestContext
     {
         var cut = Make(step: 50);
         Press(cut, "ArrowUp");
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, false));
+        cut.Render(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, false));
         Press(cut, "ArrowUp");
         Assert.Equal(0, _confirms);
         Assert.Equal("50", Now(cut));

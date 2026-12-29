@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FranceNumeroDIdentificationAuRepertoireViewTests : TestContext
+public class FranceNumeroDIdentificationAuRepertoireViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<FranceNumeroDIdentificationAuRepertoireView>(p => p
+        var cut = Render<FranceNumeroDIdentificationAuRepertoireView>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".france-numero-d-identification-au-repertoire-view");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class FranceNumeroDIdentificationAuRepertoireViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<FranceNumeroDIdentificationAuRepertoireView>(p => p
+        var cut = Render<FranceNumeroDIdentificationAuRepertoireView>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".france-numero-d-identification-au-repertoire-view");
@@ -28,7 +28,7 @@ public class FranceNumeroDIdentificationAuRepertoireViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<FranceNumeroDIdentificationAuRepertoireView>(p => p
+        var cut = Render<FranceNumeroDIdentificationAuRepertoireView>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".france-numero-d-identification-au-repertoire-view");

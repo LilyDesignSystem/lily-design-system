@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PinInputDivTests : TestContext
+public class PinInputDivTests : BunitContext
 {
     // The first left or right arrow imports the direction module.
     public PinInputDivTests() => JSInterop.Mode = JSRuntimeMode.Loose;
@@ -16,7 +16,7 @@ public class PinInputDivTests : TestContext
 
     private IRenderedComponent<PinInputDiv> Make(string value = "", int length = 4, bool disabled = false, Func<int, int, string>? digitLabel = null)
     {
-        var cut = RenderComponent<PinInputDiv>(p => p
+        var cut = Render<PinInputDiv>(p => p
             .Add(x => x.Label, "PIN")
             .Add(x => x.Value, value)
             .Add(x => x.Length, length)
@@ -52,14 +52,14 @@ public class PinInputDivTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<PinInputDiv>(p => p.Add(x => x.CssClass, "extra"));
+        var cut = Render<PinInputDiv>(p => p.Add(x => x.CssClass, "extra"));
         Assert.Contains("extra", cut.Find(".pin-input-div").GetAttribute("class"));
     }
 
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<PinInputDiv>(p => p.AddUnmatched("data-test", "value"));
+        var cut = Render<PinInputDiv>(p => p.AddUnmatched("data-test", "value"));
         Assert.Equal("value", cut.Find(".pin-input-div").GetAttribute("data-test"));
     }
 
@@ -171,7 +171,7 @@ public class PinInputDivTests : TestContext
     {
         var cut = Make("1234");
         // Re-render with same length, different Value -> hits _digits.Length == Length && != Value, and _inputs.Length == Length
-        cut.SetParametersAndRender(p => p.Add(x => x.Value, "5678"));
+        cut.Render(p => p.Add(x => x.Value, "5678"));
         Assert.Equal(["5", "6", "7", "8"], Inputs(cut).Select(i => i.GetAttribute("value") ?? ""));
 
         // Multi-char input refused

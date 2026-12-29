@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class TaskListItemTests : TestContext
+public class TaskListItemTests : BunitContext
 {
     public TaskListItemTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<TaskListItem> Make(Action<ComponentParameterCollectionBuilder<TaskListItem>>? more = null) =>
-        RenderComponent<TaskListItem>(p =>
+        Render<TaskListItem>(p =>
         {
             p.Add(x => x.Label, "Write");
             more?.Invoke(p);

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class EmailInputTests : TestContext
+public class EmailInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<EmailInput>(p => { });
+        var cut = Render<EmailInput>();
         var root = cut.Find(".email-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class EmailInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<EmailInput>(p => p
+        var cut = Render<EmailInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".email-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class EmailInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<EmailInput>(p => p
+        var cut = Render<EmailInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".email-input");
         Assert.Equal("value", root.GetAttribute("data-test"));
@@ -35,7 +35,7 @@ public class EmailInputTests : TestContext
     [Fact]
     public void Names_itself_with_aria_label()
     {
-        var cut = RenderComponent<EmailInput>(p => p.Add(x => x.Label, "Name"));
+        var cut = Render<EmailInput>(p => p.Add(x => x.Label, "Name"));
         Assert.Equal("Name", cut.Find("input.email-input").GetAttribute("aria-label"));
     }
 }

@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class QuantityInputDivTests : TestContext
+public class QuantityInputDivTests : BunitContext
 {
     private static readonly QuantityUnit[] TwoUnits =
     [
@@ -13,7 +13,7 @@ public class QuantityInputDivTests : TestContext
     ];
 
     private IRenderedComponent<QuantityInputDiv> Make(IReadOnlyList<QuantityUnit> units, Action<ComponentParameterCollectionBuilder<QuantityInputDiv>>? more = null) =>
-        RenderComponent<QuantityInputDiv>(p =>
+        Render<QuantityInputDiv>(p =>
         {
             p.Add(x => x.Label, "Weight").Add(x => x.MagnitudeLabel, "Amount").Add(x => x.UnitLabel, "Unit").Add(x => x.Units, units);
             more?.Invoke(p);
@@ -63,7 +63,7 @@ public class QuantityInputDivTests : TestContext
     {
         var changes = new List<string>();
         var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "kg").Add(x => x.UnitChanged, changes.Add));
-        cut.SetParametersAndRender(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
+        cut.Render(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
         cut.Find("select").Change("[lb_av]");
         Assert.Empty(changes);
         Assert.Equal("kg", cut.Instance.Unit);
@@ -90,7 +90,7 @@ public class QuantityInputDivTests : TestContext
     {
         var cut = Make(TwoUnits, p => p.Add(x => x.Form, "first").Add(x => x.Name, "mass")
             .Add(x => x.Magnitude, "0").Add(x => x.Unit, "[lb_av]"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Form, "second")
+        cut.Render(p => p.Add(x => x.Form, "second")
             .Add(x => x.Units, new[] { new QuantityUnit("g", "グラム", 0, 1000, 1) }));
         Assert.Empty(cut.FindAll("select"));
         Assert.Equal("second", cut.Find("[name=mass-unit]").GetAttribute("form"));
@@ -106,7 +106,7 @@ public class QuantityInputDivTests : TestContext
     {
         var cut = Make(TwoUnits, p => p.Add(x => x.Unit, "[lb_av]").Add(x => x.Magnitude, "70"));
         Assert.Equal("[lb_av]", cut.Find("option[selected]").GetAttribute("value"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
+        cut.Render(p => p.Add(x => x.Units, new[] { TwoUnits[0], new QuantityUnit("g", "grams") }));
         Assert.Equal("kg", cut.Find("select").GetAttribute("value"));
         Assert.Equal("kg", cut.Find("option[selected]").GetAttribute("value"));
         Assert.Equal("300", cut.Find("input").GetAttribute("max"));
@@ -151,7 +151,7 @@ public class QuantityInputDivTests : TestContext
     public void Typing_the_magnitude_reports_it()
     {
         string? reported = null;
-        var cut = RenderComponent<QuantityInputDiv>(p => p
+        var cut = Render<QuantityInputDiv>(p => p
             .Add(x => x.Label, "Dose")
             .Add(x => x.MagnitudeLabel, "Amount")
             .Add(x => x.Units, new[] { new QuantityUnit("mg", "mg") })

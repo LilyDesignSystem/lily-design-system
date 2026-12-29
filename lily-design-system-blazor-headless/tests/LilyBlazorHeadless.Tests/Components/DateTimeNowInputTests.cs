@@ -4,10 +4,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class DateTimeNowInputTests : TestContext
+public class DateTimeNowInputTests : BunitContext
 {
     private IRenderedComponent<DateTimeNowInput> Labelled(Action<ComponentParameterCollectionBuilder<DateTimeNowInput>>? more = null) =>
-        RenderComponent<DateTimeNowInput>(p =>
+        Render<DateTimeNowInput>(p =>
         {
             p.Add(x => x.Label, "Cita")
              .Add(x => x.DateLabel, "Fecha")
@@ -53,7 +53,7 @@ public class DateTimeNowInputTests : TestContext
     [Fact]
     public void Has_no_English_default_without_labels_the_controls_carry_no_name_or_text()
     {
-        var cut = RenderComponent<DateTimeNowInput>(p => p.Add(x => x.Label, "Cita"));
+        var cut = Render<DateTimeNowInput>(p => p.Add(x => x.Label, "Cita"));
         foreach (var el in cut.FindAll("input, button")) Assert.False(el.HasAttribute("aria-label"));
         Assert.Equal("", cut.Find("button").TextContent.Trim());
         Assert.DoesNotMatch("Date|Time|Now", cut.Markup);

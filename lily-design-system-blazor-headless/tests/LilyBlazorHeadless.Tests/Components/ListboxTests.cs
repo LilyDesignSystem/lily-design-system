@@ -9,12 +9,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ListboxTests : TestContext
+public class ListboxTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".listbox");
         Assert.NotNull(root);
@@ -23,7 +23,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".listbox");
@@ -33,7 +33,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".listbox");
@@ -43,7 +43,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void BaseCssClass_replaces_the_default_class_token_outright()
     {
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.BaseCssClass, "theme-picker-list"));
         var root = cut.Find("ul");
@@ -53,7 +53,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void Default_navigation_is_inert_no_tabindex_or_activedescendant()
     {
-        var cut = RenderComponent<Listbox>(p => p.AddChildContent("body"));
+        var cut = Render<Listbox>(p => p.AddChildContent("body"));
         var root = cut.Find(".listbox");
         Assert.Null(root.GetAttribute("tabindex"));
         Assert.Null(root.GetAttribute("aria-activedescendant"));
@@ -62,7 +62,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void ActiveDescendant_mode_sets_tabindex_and_aria_activedescendant()
     {
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 3)
@@ -81,7 +81,7 @@ public class ListboxTests : TestContext
         // ActiveIndexChanged legitimately never fires — assert via the
         // component's own ActiveIndex property (still 2, not wrapped to 0),
         // not the changed callback.
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Clamp, true)
@@ -97,7 +97,7 @@ public class ListboxTests : TestContext
     public void ArrowDown_wraps_when_Clamp_is_not_set()
     {
         var newIndex = -2;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 3)
@@ -112,7 +112,7 @@ public class ListboxTests : TestContext
     public void Home_and_End_jump_to_the_first_and_last_option()
     {
         var indices = new List<int>();
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 3)
@@ -128,7 +128,7 @@ public class ListboxTests : TestContext
     public void Enter_invokes_OnActivate_with_the_active_index()
     {
         var activated = -1;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 3)
@@ -142,7 +142,7 @@ public class ListboxTests : TestContext
     public void Escape_invokes_OnEscape()
     {
         var escaped = false;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OnEscape, EventCallback.Factory.Create(this, () => escaped = true)));
@@ -154,7 +154,7 @@ public class ListboxTests : TestContext
     public void Tab_invokes_OnTabOut()
     {
         var tabbed = false;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OnTabOut, EventCallback.Factory.Create(this, () => tabbed = true)));
@@ -166,7 +166,7 @@ public class ListboxTests : TestContext
     public void Typeahead_moves_to_the_next_option_starting_with_the_typed_character_only_when_enabled()
     {
         var newIndex = -2;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Typeahead, true)
@@ -182,7 +182,7 @@ public class ListboxTests : TestContext
     public void Typeahead_is_ignored_when_not_enabled()
     {
         var fired = false;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 2)
@@ -197,7 +197,7 @@ public class ListboxTests : TestContext
     public void PageDown_moves_by_PageSize_clamped()
     {
         var newIndex = -2;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Clamp, true)
@@ -212,7 +212,7 @@ public class ListboxTests : TestContext
     [Fact]
     public void Element_exposes_the_rendered_root_for_FocusAsync()
     {
-        var cut = RenderComponent<Listbox>(p => p.AddChildContent("body"));
+        var cut = Render<Listbox>(p => p.AddChildContent("body"));
         Assert.False(string.IsNullOrEmpty(cut.Instance.Element.Id));
     }
 
@@ -220,7 +220,7 @@ public class ListboxTests : TestContext
     public void ArrowUp_PageUp_and_PageDown_move_by_one_and_by_a_page()
     {
         var indices = new List<int>();
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Clamp, true)
@@ -231,9 +231,9 @@ public class ListboxTests : TestContext
             .Add(x => x.ActiveIndexChanged, EventCallback.Factory.Create<int>(this, i => indices.Add(i))));
         var box = cut.Find(".listbox");
         box.KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
-        cut.SetParametersAndRender(p => p.Add(x => x.ActiveIndex, indices[^1]));
+        cut.Render(p => p.Add(x => x.ActiveIndex, indices[^1]));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
-        cut.SetParametersAndRender(p => p.Add(x => x.ActiveIndex, indices[^1]));
+        cut.Render(p => p.Add(x => x.ActiveIndex, indices[^1]));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageUp" });
         Assert.Equal(new[] { 2, 4, 2 }, indices);
     }
@@ -242,7 +242,7 @@ public class ListboxTests : TestContext
     public void Typeahead_with_no_match_leaves_the_active_option()
     {
         var changes = 0;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Typeahead, true)
@@ -267,7 +267,7 @@ public class ListboxTests : TestContext
     public void Option_groups_ArrowDown_crosses_into_the_next_group()
     {
         var newIndex = -2;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent(GroupedMarkup)
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 4)
@@ -285,7 +285,7 @@ public class ListboxTests : TestContext
     public void Option_groups_typeahead_searches_every_group()
     {
         var newIndex = -2;
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent(GroupedMarkup)
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Typeahead, true)
@@ -302,7 +302,7 @@ public class ListboxTests : TestContext
     private (IRenderedComponent<Listbox> cut, List<int> moves) Typeahead(int active = 0, int count = 4)
     {
         var moves = new List<int>();
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Typeahead, true)
@@ -320,7 +320,7 @@ public class ListboxTests : TestContext
     public void No_selection_includes_the_first_match_and_repeated_initials_cycle(string key, string first, string second)
     {
         var (cut, moves) = Typeahead(active: -1, count: 2);
-        cut.SetParametersAndRender(p => p.Add(x => x.OptionLabel, (int i) => i == 0 ? first : second));
+        cut.Render(p => p.Add(x => x.OptionLabel, (int i) => i == 0 ? first : second));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
         Assert.Equal(new[] { 0, 1 }, moves);
@@ -331,7 +331,7 @@ public class ListboxTests : TestContext
     {
         var (cut, moves) = Typeahead(active: 5, count: 3);
         var activated = new List<int>();
-        cut.SetParametersAndRender(p => p.Add(x => x.OnActivate, (int i) => activated.Add(i)));
+        cut.Render(p => p.Add(x => x.OnActivate, (int i) => activated.Add(i)));
         var root = cut.Find(".listbox");
         root.KeyDown(new KeyboardEventArgs { Key = "Enter" });
         root.KeyDown(new KeyboardEventArgs { Key = " " });
@@ -351,7 +351,7 @@ public class ListboxTests : TestContext
     public void First_up_arrow_enters_at_the_end_while_paging_uses_the_supplied_step(string key, int expected)
     {
         var (cut, moves) = Typeahead(active: -1, count: 3);
-        cut.SetParametersAndRender(p => p.Add(x => x.PageSize, 1));
+        cut.Render(p => p.Add(x => x.PageSize, 1));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = key });
         Assert.Equal(new[] { expected }, moves);
     }
@@ -360,7 +360,7 @@ public class ListboxTests : TestContext
     public void Large_page_steps_cannot_overflow_a_clamped_list()
     {
         var (cut, moves) = Typeahead(active: 2);
-        cut.SetParametersAndRender(p => p.Add(x => x.Clamp, true).Add(x => x.PageSize, int.MaxValue));
+        cut.Render(p => p.Add(x => x.Clamp, true).Add(x => x.PageSize, int.MaxValue));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
         Assert.Equal(new[] { 3 }, moves);
     }
@@ -369,7 +369,7 @@ public class ListboxTests : TestContext
     public void Nonpositive_page_size_uses_the_default_ten_options()
     {
         var (cut, moves) = Typeahead();
-        cut.SetParametersAndRender(p => p.Add(x => x.PageSize, 0).Add(x => x.OptionCount, 15));
+        cut.Render(p => p.Add(x => x.PageSize, 0).Add(x => x.OptionCount, 15));
         cut.Find(".listbox").KeyDown(new KeyboardEventArgs { Key = "PageDown" });
         Assert.Equal(new[] { 10 }, moves);
     }
@@ -423,7 +423,7 @@ public class ListboxTests : TestContext
     public void In_roving_focus_mode_the_component_leaves_the_keys_to_the_options()
     {
         var moves = new List<int>();
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .AddChildContent("body")
             .Add(x => x.OptionCount, 3)
             .Add(x => x.ActiveIndex, 0)
@@ -436,7 +436,7 @@ public class ListboxTests : TestContext
     public void ActiveDescendant_handles_out_of_range_index_null_OptionLabel_space_and_unselected_typeahead()
     {
         // ActiveIndex >= OptionCount -> aria-activedescendant is null
-        var cut = RenderComponent<Listbox>(p => p
+        var cut = Render<Listbox>(p => p
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.OptionCount, 2)
             .Add(x => x.OptionId, (int i) => $"opt-{i}")
@@ -451,7 +451,7 @@ public class ListboxTests : TestContext
         // Space activates active option; ActiveIndex == -1 with typeahead anchors at 0
         var activated = -1;
         var moves = new List<int>();
-        var cut2 = RenderComponent<Listbox>(p => p
+        var cut2 = Render<Listbox>(p => p
             .Add(x => x.Navigation, Listbox.ActiveDescendant)
             .Add(x => x.Typeahead, true)
             .Add(x => x.OptionCount, 3)

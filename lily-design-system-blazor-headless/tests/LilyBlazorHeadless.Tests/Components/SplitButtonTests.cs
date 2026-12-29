@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class SplitButtonTests : TestContext
+public class SplitButtonTests : BunitContext
 {
     // The menu is popover="auto"; its JS module (Popover.razor.js) is imported after first render.
     public SplitButtonTests()
@@ -15,7 +15,7 @@ public class SplitButtonTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".split-button");
         Assert.NotNull(root);
@@ -24,7 +24,7 @@ public class SplitButtonTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".split-button");
@@ -34,7 +34,7 @@ public class SplitButtonTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".split-button");
@@ -44,7 +44,7 @@ public class SplitButtonTests : TestContext
     [Fact]
     public void Renders_the_group_primary_trigger_and_popover_menu()
     {
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .Add(x => x.Label, "Save options").Add(x => x.PrimaryLabel, "Save").Add(x => x.MenuLabel, "More save options")
             .AddChildContent("<div role=\"menuitem\">Save as</div>"));
         var root = cut.Find("div.split-button");
@@ -67,7 +67,7 @@ public class SplitButtonTests : TestContext
     public async Task Toggle_event_writes_back_to_MenuOpen()
     {
         bool? changed = null;
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .Add(x => x.Label, "L").Add(x => x.PrimaryLabel, "P").Add(x => x.MenuLabel, "M")
             .Add(x => x.MenuOpenChanged, (bool v) => changed = v));
         await cut.InvokeAsync(() => cut.Instance.OnPopoverToggle(true));
@@ -79,12 +79,12 @@ public class SplitButtonTests : TestContext
     public void Disabled_disables_both_buttons_and_primary_click_fires()
     {
         var clicks = 0;
-        var cut = RenderComponent<SplitButton>(p => p
+        var cut = Render<SplitButton>(p => p
             .Add(x => x.Label, "L").Add(x => x.PrimaryLabel, "P").Add(x => x.MenuLabel, "M")
             .Add(x => x.OnPrimaryClick, () => clicks++));
         cut.Find(".split-button-primary").Click();
         Assert.Equal(1, clicks);
-        cut.SetParametersAndRender(p => p.Add(x => x.Disabled, true));
+        cut.Render(p => p.Add(x => x.Disabled, true));
         Assert.True(cut.Find(".split-button-primary").HasAttribute("disabled"));
         Assert.True(cut.Find(".split-button-menu-trigger").HasAttribute("disabled"));
     }

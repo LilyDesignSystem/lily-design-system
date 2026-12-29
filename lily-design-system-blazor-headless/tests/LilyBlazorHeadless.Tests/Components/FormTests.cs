@@ -5,10 +5,10 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class FormTests : TestContext
+public class FormTests : BunitContext
 {
     private IRenderedComponent<Form> Make(Action<ComponentParameterCollectionBuilder<Form>>? more = null) =>
-        RenderComponent<Form>(p =>
+        Render<Form>(p =>
         {
             p
             .Add(x => x.Label, "Named").AddChildContent("body");

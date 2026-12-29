@@ -5,7 +5,7 @@ using Xunit;
 namespace LilyBlazorHeadless.Tests.Components;
 
 // The keys live in Menu.razor.js (bUnit runs no JavaScript); tests/js/menu-bar.test.mjs tests them.
-public class MenuBarTests : TestContext
+public class MenuBarTests : BunitContext
 {
     private readonly BunitJSModuleInterop _handle;
 
@@ -18,7 +18,7 @@ public class MenuBarTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<MenuBar>(p => p
+        var cut = Render<MenuBar>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".menu-bar");
         Assert.NotNull(root);
@@ -27,7 +27,7 @@ public class MenuBarTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<MenuBar>(p => p
+        var cut = Render<MenuBar>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".menu-bar");
@@ -37,7 +37,7 @@ public class MenuBarTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<MenuBar>(p => p
+        var cut = Render<MenuBar>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".menu-bar");
@@ -47,7 +47,7 @@ public class MenuBarTests : TestContext
     [Fact]
     public void Attaches_the_keyboard_module_to_the_root()
     {
-        RenderComponent<MenuBar>(p => p.AddChildContent("body"));
+        Render<MenuBar>(p => p.AddChildContent("body"));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "import" && (string?)i.Arguments[0] == Menu.ModulePath);
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "attach");
     }
@@ -56,7 +56,7 @@ public class MenuBarTests : TestContext
     public async Task Disposing_releases_the_keys_handle()
     {
         _handle.SetupVoid("dispose").SetVoidResult();
-        var cut = RenderComponent<MenuBar>(p => p.AddChildContent("body"));
+        var cut = Render<MenuBar>(p => p.AddChildContent("body"));
         await cut.Instance.DisposeAsync();
         Assert.Contains(_handle.Invocations, i => i.Identifier == "dispose");
     }

@@ -5,12 +5,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class PageFeedbackTests : TestContext
+public class PageFeedbackTests : BunitContext
 {
     public PageFeedbackTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<PageFeedback> Feedback(Action<ComponentParameterCollectionBuilder<PageFeedback>>? more = null) =>
-        RenderComponent<PageFeedback>(p =>
+        Render<PageFeedback>(p =>
         {
             p.Add(x => x.Label, "Page feedback")
                 .Add(x => x.YesLabel, "Yes")

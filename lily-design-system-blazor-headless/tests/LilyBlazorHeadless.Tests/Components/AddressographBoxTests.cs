@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AddressographBoxTests : TestContext
+public class AddressographBoxTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<AddressographBox>(p => p
+        var cut = Render<AddressographBox>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".addressograph-box");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class AddressographBoxTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<AddressographBox>(p => p
+        var cut = Render<AddressographBox>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".addressograph-box");
@@ -28,7 +28,7 @@ public class AddressographBoxTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<AddressographBox>(p => p
+        var cut = Render<AddressographBox>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".addressograph-box");
@@ -38,7 +38,7 @@ public class AddressographBoxTests : TestContext
     [Fact]
     public void Is_a_named_group_when_labelled()
     {
-        var cut = RenderComponent<AddressographBox>(p => p.Add(x => x.Label, "Story"));
+        var cut = Render<AddressographBox>(p => p.Add(x => x.Label, "Story"));
         var root = cut.Find(".addressograph-box");
         Assert.Equal("group", root.GetAttribute("role"));
         Assert.Equal("Story", root.GetAttribute("aria-label"));
@@ -47,7 +47,7 @@ public class AddressographBoxTests : TestContext
     [Fact]
     public void Has_no_role_without_a_label()
     {
-        var cut = RenderComponent<AddressographBox>();
+        var cut = Render<AddressographBox>();
         Assert.False(cut.Find(".addressograph-box").HasAttribute("role"));
     }
 }

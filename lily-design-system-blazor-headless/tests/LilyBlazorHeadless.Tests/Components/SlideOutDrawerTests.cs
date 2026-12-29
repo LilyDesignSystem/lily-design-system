@@ -9,7 +9,7 @@ namespace LilyBlazorHeadless.Tests.Components;
 // Modality (tasks.md P18-T6): SlideOutDrawer is a <dialog> opened with showModal() through the Drawer.razor.js interop
 // module. bUnit has no browser, so these tests assert the interop calls (open on show, close on hide, which also
 // returns focus); the Tab trap and the inert page are the browser's part.
-public class SlideOutDrawerTests : TestContext
+public class SlideOutDrawerTests : BunitContext
 {
     private readonly BunitJSModuleInterop _module;
     private readonly BunitJSModuleInterop _handle;
@@ -23,7 +23,7 @@ public class SlideOutDrawerTests : TestContext
     }
 
     private IRenderedComponent<SlideOutDrawer> Open(Action<ComponentParameterCollectionBuilder<SlideOutDrawer>>? extra = null) =>
-        RenderComponent<SlideOutDrawer>(p =>
+        Render<SlideOutDrawer>(p =>
         {
             p.Add(x => x.Label, "Panel").Add(x => x.Open, true).AddChildContent("body");
             extra?.Invoke(p);
@@ -53,7 +53,7 @@ public class SlideOutDrawerTests : TestContext
     [Fact]
     public void Renders_nothing_and_calls_no_interop_while_closed()
     {
-        var cut = RenderComponent<SlideOutDrawer>(p => p.Add(x => x.Label, "Panel").AddChildContent("body"));
+        var cut = Render<SlideOutDrawer>(p => p.Add(x => x.Label, "Panel").AddChildContent("body"));
         Assert.Empty(cut.FindAll("dialog"));
         Assert.Empty(JSInterop.Invocations);
     }
@@ -93,7 +93,7 @@ public class SlideOutDrawerTests : TestContext
     public void Closing_calls_close_on_the_handle_which_returns_focus()
     {
         var cut = Open();
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Empty(cut.FindAll("dialog"));
         Assert.Single(_handle.Invocations, i => i.Identifier == "close");
     }

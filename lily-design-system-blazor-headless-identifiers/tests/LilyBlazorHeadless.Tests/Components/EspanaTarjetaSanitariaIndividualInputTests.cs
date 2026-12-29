@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class EspanaTarjetaSanitariaIndividualInputTests : TestContext
+public class EspanaTarjetaSanitariaIndividualInputTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<EspanaTarjetaSanitariaIndividualInput>(p => { });
+        var cut = Render<EspanaTarjetaSanitariaIndividualInput>();
         var root = cut.Find(".espana-tarjeta-sanitaria-individual-input");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class EspanaTarjetaSanitariaIndividualInputTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<EspanaTarjetaSanitariaIndividualInput>(p => p
+        var cut = Render<EspanaTarjetaSanitariaIndividualInput>(p => p
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".espana-tarjeta-sanitaria-individual-input");
         Assert.Contains("extra", root.GetAttribute("class"));
@@ -26,7 +26,7 @@ public class EspanaTarjetaSanitariaIndividualInputTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<EspanaTarjetaSanitariaIndividualInput>(p => p
+        var cut = Render<EspanaTarjetaSanitariaIndividualInput>(p => p
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".espana-tarjeta-sanitaria-individual-input");
         Assert.Equal("value", root.GetAttribute("data-test"));

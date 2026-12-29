@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ContextualHelpTests : TestContext
+public class ContextualHelpTests : BunitContext
 {
     public ContextualHelpTests()
     {
@@ -14,7 +14,7 @@ public class ContextualHelpTests : TestContext
     private IRenderedComponent<ContextualHelp> Render(
         Action<ComponentParameterCollectionBuilder<ContextualHelp>>? more = null,
         string triggerLabel = "?") =>
-        RenderComponent<ContextualHelp>(p =>
+        Render<ContextualHelp>(p =>
         {
             p.Add(x => x.Label, "Help").Add(x => x.TriggerLabel, triggerLabel).AddChildContent("body");
             more?.Invoke(p);

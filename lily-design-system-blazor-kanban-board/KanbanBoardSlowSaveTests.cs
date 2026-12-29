@@ -14,7 +14,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class KanbanBoardSlowSaveTests : TestContext
+public class KanbanBoardSlowSaveTests : BunitContext
 {
     private static readonly DataGridColumn[] FieldList =
     {
@@ -51,7 +51,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     private void Mount(Func<KanbanFieldEdit, Task>? handler = null)
     {
         var values = new DataGridRow { ["points"] = 3, ["owner"] = "a" };
-        _cut = RenderComponent<KanbanBoard>(p => p
+        _cut = Render<KanbanBoard>(p => p
             .Add(x => x.Label, "B")
             .Add(x => x.Columns, new[] { new KanbanColumn { Id = "todo", Title = "To do" } })
             .Add(x => x.Cards, Data(values))
@@ -62,7 +62,7 @@ public class KanbanBoardSlowSaveTests : TestContext
             {
                 _made.Add(edit);
                 values = new DataGridRow { ["points"] = values["points"], ["owner"] = values["owner"], [edit.FieldId] = edit.Value };
-                _cut.SetParametersAndRender(p => p.Add(x => x.Cards, Data(values)));
+                _cut.Render(p => p.Add(x => x.Cards, Data(values)));
             })));
     }
 
@@ -239,7 +239,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Button("points").Click();
         Editor.Input("8");
         var data = Data(new DataGridRow { ["points"] = 3, ["owner"] = "b" });
-        _cut.SetParametersAndRender(p => p.Add(x => x.Cards, data));
+        _cut.Render(p => p.Add(x => x.Cards, data));
         Editor.Blur(); // Chromium sends one when the editor is drawn anew in another place
         Assert.Empty(_asked);
         await _cut.InvokeAsync(() => where.SetResult(inEditor));
@@ -248,7 +248,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         if (inEditor) Editor.Blur();
         Assert.Single(_asked);
         // The person is elsewhere, so new data takes the focus from nobody.
-        _cut.SetParametersAndRender(p => p.Add(x => x.Cards, data));
+        _cut.Render(p => p.Add(x => x.Cards, data));
         Assert.Single(where.Invocations);
     }
 
@@ -258,12 +258,12 @@ public class KanbanBoardSlowSaveTests : TestContext
         Mount(_ => Task.CompletedTask);
         Type("8");
         Assert.Equal("Points is now 8", Status);
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, null));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, null));
         Type("9");
         Assert.Equal(2, _made.Count);
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, _ => Task.CompletedTask).Add(x => x.OnFieldEdit, default(EventCallback<KanbanFieldEdit>)));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, _ => Task.CompletedTask).Add(x => x.OnFieldEdit, default(EventCallback<KanbanFieldEdit>)));
         Assert.NotNull(Button("points"));
-        _cut.SetParametersAndRender(p => p.Add(x => x.FieldEditHandler, null));
+        _cut.Render(p => p.Add(x => x.FieldEditHandler, null));
         Assert.Null(Button("points"));
     }
 
@@ -272,7 +272,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     {
         var asked = new List<KanbanTitleEdit>();
         var made = new List<KanbanTitleEdit>();
-        _cut = RenderComponent<KanbanBoard>(p => p
+        _cut = Render<KanbanBoard>(p => p
             .Add(x => x.Label, "B")
             .Add(x => x.Columns, new[] { new KanbanColumn { Id = "todo", Title = "To do" } })
             .Add(x => x.Cards, Data(new DataGridRow()))
@@ -281,7 +281,7 @@ public class KanbanBoardSlowSaveTests : TestContext
             .Add(x => x.OnTitleEdit, EventCallback.Factory.Create<KanbanTitleEdit>(this, edit =>
             {
                 made.Add(edit);
-                _cut.SetParametersAndRender(p => p.Add(x => x.Cards, Data(new DataGridRow(), edit.Title)));
+                _cut.Render(p => p.Add(x => x.Cards, Data(new DataGridRow(), edit.Title)));
             })));
         IElement Title(int card) => _cut.FindAll(".kanban-board-card-title")[card];
         IElement TitleEditor() => _cut.Find(".kanban-board-title-editor");
@@ -392,7 +392,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.False(Root.HasAttribute("blazor:onmouseup"));
 
         var released = 0;
-        _cut.SetParametersAndRender(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
+        _cut.Render(p => p.AddUnmatched("onmouseup", EventCallback.Factory.Create<MouseEventArgs>(this, () => released++)));
         Button("points").Click();
         Assert.False(Root.HasAttribute("blazor:onmousedown"));
         Editor.Input("8");
@@ -407,7 +407,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     {
         var asked = new List<KanbanTitleEdit>();
         Mount();
-        _cut.SetParametersAndRender(p => p.Add(x => x.TitleEditHandler, edit => { asked.Add(edit); return Task.CompletedTask; }));
+        _cut.Render(p => p.Add(x => x.TitleEditHandler, edit => { asked.Add(edit); return Task.CompletedTask; }));
         _cut.FindAll(".kanban-board-card-title")[0].DoubleClick();
         _cut.Find(".kanban-board-title-editor").Input("Mend it");
         Button("owner").MouseDown();

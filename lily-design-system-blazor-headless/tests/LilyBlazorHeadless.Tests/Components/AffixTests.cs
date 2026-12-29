@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class AffixTests : TestContext
+public class AffixTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Affix>(p => p
+        var cut = Render<Affix>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".affix");
         Assert.NotNull(root);
@@ -18,7 +18,7 @@ public class AffixTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Affix>(p => p
+        var cut = Render<Affix>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".affix");
@@ -28,7 +28,7 @@ public class AffixTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Affix>(p => p
+        var cut = Render<Affix>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".affix");
@@ -38,7 +38,7 @@ public class AffixTests : TestContext
     [Fact]
     public void Never_names_its_root()
     {
-        var cut = RenderComponent<Affix>();
+        var cut = Render<Affix>();
         Assert.False(cut.Find(".affix").HasAttribute("aria-label"));
     }
 }

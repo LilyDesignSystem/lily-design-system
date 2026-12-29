@@ -20,7 +20,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridTests : TestContext
+public class DataGridTests : BunitContext
 {
     private static DataGridRow R(params (string Key, object? Value)[] pairs)
         => new(pairs.Select(p => new KeyValuePair<string, object?>(p.Key, p.Value)));
@@ -66,7 +66,7 @@ public class DataGridTests : TestContext
         IReadOnlyList<DataGridColumn>? columns = null,
         IReadOnlyList<DataGridRow>? rows = null,
         Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null)
-        => RenderComponent<DataGrid>(p =>
+        => Render<DataGrid>(p =>
         {
             p.Add(x => x.Label, "Users");
             p.Add(x => x.Columns, columns ?? Columns);
@@ -300,7 +300,7 @@ public class DataGridTests : TestContext
         var cut = Render(configure: p => p.Add(x => x.Direction, "RTL"));
         cut.Find("[role='separator']").KeyDown(Key(key));
         Assert.Equal(expected, cut.Find("[role='separator']").GetAttribute("aria-valuenow"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Direction, "ltr"));
+        cut.Render(p => p.Add(x => x.Direction, "ltr"));
         cut.Find("[role='separator']").KeyDown(Key(key));
         Assert.Equal("120", cut.Find("[role='separator']").GetAttribute("aria-valuenow"));
     }
@@ -577,13 +577,13 @@ public class DataGridTests : TestContext
         string FirstCell() => Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]);
         Assert.Equal("Bob", FirstCell());
 
-        cut.SetParametersAndRender(p => p.Add(x => x.StorageKey, "lily-key-b"));
+        cut.Render(p => p.Add(x => x.StorageKey, "lily-key-b"));
         Assert.Equal("bob@example.com", FirstCell());
         Assert.All(writes.Where(w => w.Contains("lily-key-b")), w => Assert.Contains("200", w));
         Assert.All(writes.Where(w => w.Contains("lily-key-a")), w => Assert.DoesNotContain("200", w));
 
         // Nothing is saved under this one, so the view on screen stays and is saved.
-        cut.SetParametersAndRender(p => p.Add(x => x.StorageKey, "lily-key-c"));
+        cut.Render(p => p.Add(x => x.StorageKey, "lily-key-c"));
         Assert.Equal("bob@example.com", FirstCell());
         Assert.Contains("lily-key-c", writes.Last());
         Assert.Contains("200", writes.Last());
@@ -696,7 +696,7 @@ public class DataGridTests : TestContext
             p.Add(x => x.SelectionMode, DataGridSelectionMode.Single);
             p.Add(x => x.SelectedChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, v => selected = v));
         });
-        cut.SetParametersAndRender(p => p.Add(x => x.RowId, (row, _) => (string)row["email"]!));
+        cut.Render(p => p.Add(x => x.RowId, (row, _) => (string)row["email"]!));
         cut.Find(".data-table-body input[type='radio']").Click();
         Assert.Equal(new[] { "bob@example.com" }, selected);
     }
@@ -823,7 +823,7 @@ public class DataGridTests : TestContext
             Assert.Empty(cut.FindAll(".data-grid-empty"));
             Assert.True(cut.Find("table").HasAttribute("data-failed"));
             Assert.Equal("1", cut.Find("table").GetAttribute("aria-rowcount"));
-            cut.SetParametersAndRender(p => p.Add(x => x.Failed, (RenderFragment?)null));
+            cut.Render(p => p.Add(x => x.Failed, (RenderFragment?)null));
             Assert.Empty(cut.FindAll("[role=alert]"));
             Assert.False(cut.Find("table").HasAttribute("data-failed"));
         }
@@ -912,11 +912,11 @@ public class DataGridTests : TestContext
         else
         {
             var locked = action == "lock source" ? "a" : "b";
-            cut.SetParametersAndRender(p => p.Add(x => x.Columns, MovableColumns.Select(c => c with { Movable = c.Id != locked }).ToArray()));
+            cut.Render(p => p.Add(x => x.Columns, MovableColumns.Select(c => c with { Movable = c.Id != locked }).ToArray()));
         }
         Header(1).Drop();
         Assert.Empty(orders);
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, MovableColumns));
+        cut.Render(p => p.Add(x => x.Columns, MovableColumns));
         Header(1).DragStart();
         Header(0).Drop();
         Header(2).Drop();
@@ -1048,12 +1048,12 @@ public class DataGridTests : TestContext
         if (locked)
         {
             cut.Find(".data-grid-cell-editor").Input("8");
-            cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Editable = false } }));
+            cut.Render(p => p.Add(x => x.Columns, new[] { column with { Editable = false } }));
             cut.Find(".data-grid-cell-editor").KeyDown(Key("Enter"));
         }
         else
         {
-            cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("dose", 9)) }));
+            cut.Render(p => p.Add(x => x.Rows, new[] { R(("dose", 9)) }));
             cut.Find(".data-grid-cell-editor").Blur();
         }
         Assert.False(parsed);
@@ -1080,7 +1080,7 @@ public class DataGridTests : TestContext
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "F2");
         var pending = Assert.IsType<DataGridPersonEditorContext>(active);
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", new DataGridPerson("c", "Cy"))) }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { R(("p", new DataGridPerson("c", "Cy"))) }));
         await cut.InvokeAsync(() => pending.Commit(null));
         Assert.Empty(edits);
         Assert.Equal("Person changed", Status(cut));
@@ -1106,7 +1106,7 @@ public class DataGridTests : TestContext
         Press(DataCell(cut, 0, 0), "F2");
         var lookup = Assert.IsType<DataGridPersonEditorContext>(pending);
         people.Add(new("b", "Bo"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", people)) }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { R(("p", people)) }));
         await cut.InvokeAsync(() => lookup.Commit(null));
         Assert.Empty(edits);
         Assert.Equal("People changed", Status(cut));
@@ -1152,7 +1152,7 @@ public class DataGridTests : TestContext
         await cut.InvokeAsync(() => lookup.Commit(choice));
         Assert.Single(edits);
         choice.Add(new("c"));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", choice)) }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { R(("p", choice)) }));
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "z", ctrl: true);
         Assert.Single(edits);
@@ -1345,7 +1345,7 @@ public class DataGridTests : TestContext
         });
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "F2");
-        cut.SetParametersAndRender(p => p.Add(x => x.Locale, nextLocale));
+        cut.Render(p => p.Add(x => x.Locale, nextLocale));
         var input = cut.Find("input.data-grid-cell-editor");
         Assert.Equal("text", input.GetAttribute("type"));
         input.KeyDown(Key("Enter"));
@@ -1431,7 +1431,7 @@ public class DataGridTests : TestContext
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "F2");
         cut.Find("input.data-grid-cell-editor").Input("1,234");
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Locale = "en" } }));
+        cut.Render(p => p.Add(x => x.Columns, new[] { column with { Locale = "en" } }));
         cut.Find("input.data-grid-cell-editor").Blur();
         Assert.Equal(1.234, Assert.Single(edits).Value);
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
@@ -1583,7 +1583,7 @@ public class DataGridTests : TestContext
         JSInterop.Setup<double>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("scrollTop ??")).SetResult(3000);
         var cut = Render(rows: ManyRows(200), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(20, 100, 0)));
         await cut.Find(".data-grid-scroll").TriggerEventAsync("onscroll", EventArgs.Empty);
-        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "Row 199"));
+        cut.Render(p => p.Add(x => x.Filter, "Row 199"));
         Assert.Equal("Row 199", Text(Assert.Single(BodyRows(cut)).QuerySelector("[data-col='0']")!));
     }
 
@@ -1871,7 +1871,7 @@ public class DataGridTests : TestContext
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "F2");
         cut.Find("select.data-grid-cell-editor").Change("b");
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { Options = options.Select(o => o with { Disabled = o.Id == "b" }).ToArray() } }));
+        cut.Render(p => p.Add(x => x.Columns, new[] { column with { Options = options.Select(o => o with { Disabled = o.Id == "b" }).ToArray() } }));
         cut.Find("select.data-grid-cell-editor").Blur();
         Assert.Empty(edits);
         Assert.Equal("true", cut.Find("select.data-grid-cell-editor").GetAttribute("aria-invalid"));
@@ -1895,7 +1895,7 @@ public class DataGridTests : TestContext
         Assert.True(cut.Find("option[value='Asia/Tokyo']").HasAttribute("selected"));
         cut.Find("input[type='time']").Input("09:30");
         var updated = remove ? zones.Take(1).ToArray() : zones.Select(o => o with { Disabled = true }).ToArray();
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { column with { TimeZones = updated } }));
+        cut.Render(p => p.Add(x => x.Columns, new[] { column with { TimeZones = updated } }));
         cut.Find(".data-grid-zone-editor").KeyDown(Key("Enter"));
         Assert.Empty(edits);
         var errorId = cut.Find(".data-grid-cell-error").Id;
@@ -1989,10 +1989,10 @@ public class DataGridTests : TestContext
         Assert.True(cut.Find("input[value='lo']").HasAttribute("checked"));
         cut.Find("input[value='off']").Change(true);
         Assert.Empty(edits);
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, new[] { PriorityRadio }));
+        cut.Render(p => p.Add(x => x.Columns, new[] { PriorityRadio }));
         cut.Find("input[value='hi']").Change(true);
         Assert.Equal("hi", Assert.Single(edits).Value);
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", "hi")) }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { R(("p", "hi")) }));
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "z", ctrl: true);
         Assert.Equal(2, edits.Count);
@@ -2426,7 +2426,7 @@ public class DataGridTests : TestContext
         var cut = Render(cols, people, p => p.Add(x => x.RowId, (row, _) => (string)row["id"]!));
         DataCell(cut, 1, 0).FocusIn(new FocusEventArgs());
         Assert.Contains("Bob", Text(Tabbable(cut).Single()));
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { people[2], people[0], people[1] }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { people[2], people[0], people[1] }));
         Assert.Contains("Bob", Text(Tabbable(cut).Single()));
     }
 

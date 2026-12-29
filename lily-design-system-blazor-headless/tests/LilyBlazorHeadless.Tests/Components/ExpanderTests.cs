@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ExpanderTests : TestContext
+public class ExpanderTests : BunitContext
 {
     public ExpanderTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
     private IRenderedComponent<Expander> Make(Action<ComponentParameterCollectionBuilder<Expander>>? more = null) =>
-        RenderComponent<Expander>(p =>
+        Render<Expander>(p =>
         {
             p.Add(x => x.Label, "More");
             more?.Invoke(p);

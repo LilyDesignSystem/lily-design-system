@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTests : TestContext
+public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTests : BunitContext
 {
     [Fact]
     public void Renders_as_text_input_with_kebab_base_class()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input");
         Assert.Equal("input", root.TagName.ToLowerInvariant());
         Assert.Equal("text", root.GetAttribute("type"));
@@ -18,7 +18,7 @@ public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTe
     [Fact]
     public void Autocomplete_is_off()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input");
         Assert.Equal("off", root.GetAttribute("autocomplete"));
     }
@@ -26,7 +26,7 @@ public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTe
     [Fact]
     public void Aria_label_is_set_from_Label()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input");
         Assert.Equal("Label", root.GetAttribute("aria-label"));
     }
@@ -34,7 +34,7 @@ public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTe
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input");
@@ -44,7 +44,7 @@ public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTe
     [Fact]
     public void Required_and_Disabled_pass_through_via_AdditionalAttributes()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("required", "required")
             .AddUnmatched("disabled", "disabled"));
@@ -56,7 +56,7 @@ public class UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInputTe
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
+        var cut = Render<UkrayinaReyestratsiyniyNomerOblikovoyiKartkyPlatnykaPodatkivInput>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input");

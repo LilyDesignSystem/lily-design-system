@@ -6,7 +6,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class WheelPickerTests : TestContext
+public class WheelPickerTests : BunitContext
 {
     public WheelPickerTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
@@ -16,7 +16,7 @@ public class WheelPickerTests : TestContext
     ];
 
     private IRenderedComponent<WheelPicker> Render(Action<ComponentParameterCollectionBuilder<WheelPicker>>? extra = null, string value = "2", List<string>? changes = null, WheelPickerOption[]? options = null) =>
-        RenderComponent<WheelPicker>(p =>
+        Render<WheelPicker>(p =>
         {
             p.Add(x => x.Label, "Month").Add(x => x.Options, options ?? Months).Add(x => x.Value, value);
             p.Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => changes?.Add(v)));

@@ -4,12 +4,12 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class LiechtensteinNationalIdentityCardNumberViewTests : TestContext
+public class LiechtensteinNationalIdentityCardNumberViewTests : BunitContext
 {
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<LiechtensteinNationalIdentityCardNumberView>(p => p.Add(x => x.Label, "Label"));
+        var cut = Render<LiechtensteinNationalIdentityCardNumberView>(p => p.Add(x => x.Label, "Label"));
         var root = cut.Find(".liechtenstein-national-identity-card-number-view");
         Assert.NotNull(root);
     }
@@ -17,7 +17,7 @@ public class LiechtensteinNationalIdentityCardNumberViewTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<LiechtensteinNationalIdentityCardNumberView>(p => p
+        var cut = Render<LiechtensteinNationalIdentityCardNumberView>(p => p
             .Add(x => x.Label, "Label")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".liechtenstein-national-identity-card-number-view");
@@ -27,7 +27,7 @@ public class LiechtensteinNationalIdentityCardNumberViewTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<LiechtensteinNationalIdentityCardNumberView>(p => p
+        var cut = Render<LiechtensteinNationalIdentityCardNumberView>(p => p
             .Add(x => x.Label, "Label")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".liechtenstein-national-identity-card-number-view");

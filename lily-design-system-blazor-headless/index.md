@@ -136,12 +136,12 @@ using Bunit;
 using Xunit;
 using LilyBlazorHeadless.Components;
 
-public class ButtonTests : TestContext
+public class ButtonTests : BunitContext
 {
     [Fact]
     public void Renders_With_Correct_Tag()
     {
-        var cut = RenderComponent<Button>(parameters =>
+        var cut = Render<Button>(parameters =>
             parameters.AddChildContent("Click me"));
         var button = cut.Find("button");
         Assert.NotNull(button);

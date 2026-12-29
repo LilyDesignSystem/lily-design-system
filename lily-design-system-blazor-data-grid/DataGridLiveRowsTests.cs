@@ -11,7 +11,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class DataGridLiveRowsTests : TestContext
+public class DataGridLiveRowsTests : BunitContext
 {
     private static DataGridRow Person(string id, string name, string allergy, int wait) => new() { ["id"] = id, ["name"] = name, ["allergy"] = allergy, ["wait"] = wait };
 
@@ -45,7 +45,7 @@ public class DataGridLiveRowsTests : TestContext
     private void Saved(string view) => JSInterop.Setup<string?>("eval", _ => true).SetResult(view);
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, DataGridColumn[]? columns = null, DataGridLabels? labels = null)
-        => RenderComponent<DataGrid>(p =>
+        => Render<DataGrid>(p =>
         {
             p.Add(x => x.Label, "G");
             p.Add(x => x.Columns, columns ?? Cols());
@@ -80,7 +80,7 @@ public class DataGridLiveRowsTests : TestContext
         var cut = Render();
         cut.FindAll(".data-grid-column-visibility input")[0].Change(false);
         Assert.Equal("Name|Wait", Heads(cut));
-        cut.SetParametersAndRender(p => p.Add(x => x.Columns, Cols(allergyHidable: false)));
+        cut.Render(p => p.Add(x => x.Columns, Cols(allergyHidable: false)));
         Assert.Equal("Name|Allergy|Wait", Heads(cut));
     }
 
@@ -158,7 +158,7 @@ public class DataGridLiveRowsTests : TestContext
             .Add(x => x.SelectedChanged, next => selected = next)
             .Add(x => x.PageSize, 2), labels: new DataGridLabels { SelectAll = "All", SelectAllCount = n => $"Select {n} rows" });
         Assert.Equal("Select 3 rows", SelectAll(cut).GetAttribute("aria-label"));
-        cut.SetParametersAndRender(p => p.Add(x => x.SelectAllScope, DataGridSelectAllScope.Page));
+        cut.Render(p => p.Add(x => x.SelectAllScope, DataGridSelectAllScope.Page));
         Assert.Equal("Select 2 rows", SelectAll(cut).GetAttribute("aria-label"));
         SelectAll(cut).Click();
         Assert.Equal(new[] { "a", "b" }, selected);
@@ -174,17 +174,17 @@ public class DataGridLiveRowsTests : TestContext
             .Last(s => s.Contains("e.indeterminate=")).Contains("e.indeterminate=true");
 
         Assert.False(Mixed());
-        cut.SetParametersAndRender(p => p.Add(x => x.Selected, new[] { "a" }));
+        cut.Render(p => p.Add(x => x.Selected, new[] { "a" }));
         Assert.True(Mixed());
-        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "Ann"));
+        cut.Render(p => p.Add(x => x.Filter, "Ann"));
         Assert.True(SelectAll(cut).HasAttribute("checked"));
         Assert.False(Mixed());
-        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "").Add(x => x.SelectAllScope, DataGridSelectAllScope.Page));
+        cut.Render(p => p.Add(x => x.Filter, "").Add(x => x.SelectAllScope, DataGridSelectAllScope.Page));
         Assert.True(Mixed());
         cut.Find(".data-grid-page-next").Click();
         Assert.False(SelectAll(cut).HasAttribute("checked"));
         Assert.False(Mixed());
-        cut.SetParametersAndRender(p => p.Add(x => x.SelectAllScope, DataGridSelectAllScope.All));
+        cut.Render(p => p.Add(x => x.SelectAllScope, DataGridSelectAllScope.All));
         Assert.True(Mixed());
     }
 
@@ -261,12 +261,12 @@ public class DataGridLiveRowsTests : TestContext
             .Add(x => x.Sort, new DataGridSort("wait", DataGridSortDirection.Ascending)));
         Assert.Equal("Cy|Bo|Ann", Names(cut));
         cut.Find(".data-table-body [data-row='0'][data-col='0']").FocusIn(new FocusEventArgs());
-        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { People[0], People[1], Person("c", "Cy", "Nuts", 99), Person("d", "Di", "None", 1) }));
+        cut.Render(p => p.Add(x => x.Rows, new[] { People[0], People[1], Person("c", "Cy", "Nuts", 99), Person("d", "Di", "None", 1) }));
         Assert.Equal("Cy|Bo|Ann", Names(cut));
         Assert.Contains("99", cut.Find(".data-table-body .data-table-row").TextContent);
         Assert.Equal(new[] { new DataGridPendingRows(1, 1, 0) }, pending);
         var focusCalls = JSInterop.Invocations.Count(i => ((string)i.Arguments[0]!).Contains("focus("));
-        cut.SetParametersAndRender(p => p.Add(x => x.HoldOrder, false));
+        cut.Render(p => p.Add(x => x.HoldOrder, false));
         Assert.Equal("Di|Bo|Ann|Cy", Names(cut));
         Assert.Equal(DataGridPendingRows.None, pending[^1]);
         Assert.Equal(2, pending.Count);

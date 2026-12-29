@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class ComboboxTests : TestContext
+public class ComboboxTests : BunitContext
 {
     public ComboboxTests()
     {
@@ -17,7 +17,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Renders_with_kebab_base_class()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .AddChildContent("body"));
         var root = cut.Find(".combobox");
         Assert.NotNull(root);
@@ -26,7 +26,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void CssClass_is_appended_to_kebab_base_class()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .AddChildContent("body")
             .Add(x => x.CssClass, "extra"));
         var root = cut.Find(".combobox");
@@ -36,7 +36,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void AdditionalAttributes_pass_through_to_root()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .AddChildContent("body")
             .AddUnmatched("data-test", "value"));
         var root = cut.Find(".combobox");
@@ -46,7 +46,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Renders_a_real_text_input_with_combobox_role()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Search")
             .AddChildContent("body"));
         var input = cut.Find("input");
@@ -58,7 +58,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Input_value_reflects_the_Value_parameter()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Value, "car")
             .AddChildContent("body"));
         Assert.Equal("car", cut.Find("input").GetAttribute("value"));
@@ -68,7 +68,7 @@ public class ComboboxTests : TestContext
     public void Typing_invokes_ValueChanged()
     {
         string? changed = null;
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Value, "")
             .Add(x => x.ValueChanged, v => changed = v)
             .AddChildContent("body"));
@@ -79,13 +79,13 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Listbox_is_a_manual_popover_that_follows_the_Open_state()
     {
-        var closed = RenderComponent<Combobox>(p => p
+        var closed = Render<Combobox>(p => p
             .Add(x => x.Open, false)
             .AddChildContent("<div role=\"option\">A</div>"));
         Assert.Equal("manual", closed.Find("[role=listbox]").GetAttribute("popover"));
         Assert.Equal("false", closed.Find("input").GetAttribute("aria-expanded"));
 
-        var open = RenderComponent<Combobox>(p => p
+        var open = Render<Combobox>(p => p
             .Add(x => x.Open, true)
             .AddChildContent("<div role=\"option\">A</div>"));
         Assert.Equal("manual", open.Find("[role=listbox]").GetAttribute("popover"));
@@ -95,7 +95,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Input_aria_controls_references_the_listbox_id()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Open, true)
             .AddChildContent("body"));
         var input = cut.Find("input");
@@ -107,7 +107,7 @@ public class ComboboxTests : TestContext
     public void Escape_closes_the_dropdown_via_OpenChanged()
     {
         bool? changed = null;
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Open, true)
             .Add(x => x.OpenChanged, v => changed = v)
             .AddChildContent("body"));
@@ -121,7 +121,7 @@ public class ComboboxTests : TestContext
         bool? opened = null;
         string? value = null;
         string? selected = null;
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Fruit")
             .Add(x => x.OpenChanged, v => opened = v)
             .Add(x => x.ValueChanged, v => value = v)
@@ -141,13 +141,13 @@ public class ComboboxTests : TestContext
     public void Says_the_consumers_count_and_when_nothing_matches()
     {
         // StatusDelay 0 announces at once; the delay itself is the next test.
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 0)
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 0)
             .Add(x => x.ResultsLabel, n => $"{n} matches").Add(x => x.NoResultsLabel, "No matches"));
         Assert.Equal("4 matches", cut.Find("[role=status]").TextContent);
-        cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, 0));
+        cut.Render(p => p.Add(x => x.ResultCount, 0));
         Assert.Equal("No matches", cut.Find("[role=status]").TextContent);
         // No count (the consumer has not counted yet) says nothing, rather than "No matches".
-        cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, (int?)null));
+        cut.Render(p => p.Add(x => x.ResultCount, (int?)null));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
     }
 
@@ -155,16 +155,16 @@ public class ComboboxTests : TestContext
     [Fact]
     public void The_count_waits_for_StatusDelay_and_the_latest_wins()
     {
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 150)
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4).Add(x => x.StatusDelay, 150)
             .Add(x => x.ResultsLabel, n => $"{n} matches"));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
-        cut.SetParametersAndRender(p => p.Add(x => x.ResultCount, 2));
+        cut.Render(p => p.Add(x => x.ResultCount, 2));
         cut.WaitForAssertion(() => Assert.Equal("2 matches", cut.Find("[role=status]").TextContent));
         // Closing clears it at once.
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
         // The same words again need no new wait.
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, false));
+        cut.Render(p => p.Add(x => x.Open, false));
         Assert.Equal("", cut.Find("[role=status]").TextContent);
     }
 
@@ -172,13 +172,13 @@ public class ComboboxTests : TestContext
     public void A_count_with_no_words_for_it_says_nothing_rather_than_built_english()
     {
         // No words at all: no status region.
-        var none = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4));
+        var none = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4));
         Assert.Empty(none.FindAll("[role=status]"));
         // Words for one case only: the other case says nothing.
-        var some = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 0)
+        var some = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 0)
             .Add(x => x.ResultsLabel, n => $"{n} matches"));
         Assert.Equal("", some.Find("[role=status]").TextContent);
-        var other = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4)
+        var other = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, true).Add(x => x.ResultCount, 4)
             .Add(x => x.NoResultsLabel, "No matches"));
         Assert.Equal("", other.Find("[role=status]").TextContent);
     }
@@ -187,7 +187,7 @@ public class ComboboxTests : TestContext
     public void Escape_on_a_closed_dropdown_changes_nothing()
     {
         var changes = new List<bool>();
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, false)
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").Add(x => x.Open, false)
             .Add(x => x.OpenChanged, v => changes.Add(v)));
         cut.Find("input").KeyDown(new KeyboardEventArgs { Key = "Escape" });
         Assert.Empty(changes);
@@ -199,7 +199,7 @@ public class ComboboxTests : TestContext
         // OnPopoverToggle is a no-op; OnComboboxOpen with same Open is a no-op; non-Escape keydown when open does nothing.
         var openChanges = new List<bool>();
         string? valueChanged = "init";
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Fruit")
             .Add(x => x.Open, true)
             .Add(x => x.Value, "a")
@@ -230,7 +230,7 @@ public class ComboboxTests : TestContext
         var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
         keysHandle.SetupVoid("dispose").SetException(new Microsoft.JSInterop.JSDisconnectedException("gone"));
 
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit"));
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit"));
         await cut.Instance.DisposeAsync();
     }
 
@@ -247,18 +247,18 @@ public class ComboboxTests : TestContext
         var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
         keysHandle.SetupVoid("sync", _ => true).SetVoidResult();
         var open = false;
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Clinic")
             .Add(x => x.Open, open)
             .Add(x => x.OpenChanged, v => open = v));
 
         // Escape, then two arrows, reported in order but each handled a round trip later.
         await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+        cut.Render(p => p.Add(x => x.Open, open));
         await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(false));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+        cut.Render(p => p.Add(x => x.Open, open));
         await cut.InvokeAsync(() => cut.Instance.OnComboboxOpen(true));
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, open));
+        cut.Render(p => p.Add(x => x.Open, open));
 
         Assert.True(open);
         Assert.DoesNotContain(popoverHandle.Invocations, i => i.Identifier == "set");
@@ -275,9 +275,9 @@ public class ComboboxTests : TestContext
         var keysModule = JSInterop.SetupModule(Combobox.ModulePath);
         var keysHandle = keysModule.SetupModule("attachDotNet", _ => true);
         keysHandle.SetupVoid("sync", _ => true).SetVoidResult();
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Clinic").Add(x => x.Open, false));
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Clinic").Add(x => x.Open, false));
 
-        cut.SetParametersAndRender(p => p.Add(x => x.Open, true));
+        cut.Render(p => p.Add(x => x.Open, true));
 
         Assert.Equal("true", cut.Find("input").GetAttribute("aria-expanded"));
         Assert.Single(popoverHandle.Invocations, i => i.Identifier == "set");
@@ -289,7 +289,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void DescribedBy_and_Invalid_reach_the_input_not_the_wrapper()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Person")
             .Add(x => x.DescribedBy, "person-desc person-error")
             .Add(x => x.Invalid, true)
@@ -305,7 +305,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void No_DescribedBy_or_Invalid_renders_neither_attribute()
     {
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").AddChildContent("body"));
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit").AddChildContent("body"));
         var input = cut.Find("input[role=combobox]");
         Assert.False(input.HasAttribute("aria-describedby"));
         Assert.False(input.HasAttribute("aria-invalid"));
@@ -316,7 +316,7 @@ public class ComboboxTests : TestContext
     public async Task With_a_Name_a_hidden_input_sends_Selected_which_typing_clears()
     {
         string? selected = null;
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Medicine")
             .Add(x => x.Name, "medicine")
             .Add(x => x.Form, "prescription")
@@ -342,7 +342,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public async Task A_form_reset_puts_the_text_and_the_selection_back()
     {
-        var cut = RenderComponent<Combobox>(p => p
+        var cut = Render<Combobox>(p => p
             .Add(x => x.Label, "Medicine")
             .Add(x => x.Name, "medicine")
             .Add(x => x.Value, "Amoxicillin")
@@ -361,7 +361,7 @@ public class ComboboxTests : TestContext
     public async Task Reset_closes_an_unnamed_combobox_and_reports_the_close_once()
     {
         var changes = new List<bool>();
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit")
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit")
             .Add(x => x.Open, true).Add(x => x.OpenChanged, open => changes.Add(open)));
         await cut.InvokeAsync(() => cut.Instance.OnFormReset());
         await cut.InvokeAsync(() => cut.Instance.OnFormReset());
@@ -380,7 +380,7 @@ public class ComboboxTests : TestContext
             started.TrySetResult();
             await resume.Task;
         }
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit")
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit")
             .Add(x => x.Value, "Apple").Add(x => x.Selected, "a")
             .Add(x => x.ValueChanged, Microsoft.AspNetCore.Components.EventCallback.Factory.Create<string>(this, Change)));
         cut.Find("input").Input("edited");
@@ -415,7 +415,7 @@ public class ComboboxTests : TestContext
         var chosen = new List<string>();
         var slow = Slow("apple");
         var callback = EventCallback.Factory.Create<string>(this, slow.Callback);
-        var cut = RenderComponent<Combobox>(p =>
+        var cut = Render<Combobox>(p =>
         {
             p.Add(x => x.Label, "Fruit").Add(x => x.OnSelect, v => chosen.Add(v));
             if (selected) p.Add(x => x.SelectedChanged, callback);
@@ -435,7 +435,7 @@ public class ComboboxTests : TestContext
     public async Task A_choice_made_while_the_page_handles_the_close_of_a_reset_is_kept()
     {
         var slow = Slow(false);
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Open, true)
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Open, true)
             .Add(x => x.OpenChanged, EventCallback.Factory.Create<bool>(this, slow.Callback)));
         var pending = cut.InvokeAsync(() => cut.Instance.OnFormReset());
         await slow.Started.WaitAsync(TimeSpan.FromSeconds(5));
@@ -450,7 +450,7 @@ public class ComboboxTests : TestContext
     public async Task A_choice_made_while_the_page_handles_typing_is_kept()
     {
         var slow = Slow("");
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "Apple").Add(x => x.Selected, "a")
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Fruit").Add(x => x.Value, "Apple").Add(x => x.Selected, "a")
             .Add(x => x.SelectedChanged, EventCallback.Factory.Create<string>(this, slow.Callback)));
         var pending = cut.Find("input").InputAsync(new ChangeEventArgs { Value = "pe" });
         await slow.Started.WaitAsync(TimeSpan.FromSeconds(5));
@@ -464,7 +464,7 @@ public class ComboboxTests : TestContext
     [Fact]
     public void Without_a_Name_there_is_no_hidden_input()
     {
-        var cut = RenderComponent<Combobox>(p => p.Add(x => x.Label, "Medicine").AddChildContent("<div role=\"option\">A</div>"));
+        var cut = Render<Combobox>(p => p.Add(x => x.Label, "Medicine").AddChildContent("<div role=\"option\">A</div>"));
         Assert.Empty(cut.FindAll("input[type=hidden]"));
     }
 }

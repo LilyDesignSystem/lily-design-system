@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LilyBlazorHeadless.Tests.Components;
 
-public class NumericRatingScalePickerTests : TestContext
+public class NumericRatingScalePickerTests : BunitContext
 {
     public NumericRatingScalePickerTests()
     {
@@ -17,7 +17,7 @@ public class NumericRatingScalePickerTests : TestContext
     public async Task An_external_form_resets_the_chosen_rating_without_repeating_notifications()
     {
         var changes = new List<string>();
-        var cut = RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
+        var cut = Render<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
             .Add(x => x.Form, "survey").Add(x => x.Value, "4")
             .Add(x => x.ValueChanged, (string v) => changes.Add(v)));
         Assert.Equal("survey", cut.Find("fieldset").GetAttribute("form"));
@@ -32,7 +32,7 @@ public class NumericRatingScalePickerTests : TestContext
     [Fact]
     public void One_point_has_both_descriptions()
     {
-        var cut = RenderComponent<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
+        var cut = Render<NumericRatingScalePicker>(p => p.Add(x => x.Label, "Score")
             .Add(x => x.Min, 0).Add(x => x.Max, 0).Add(x => x.MinLabel, "Low").Add(x => x.MaxLabel, "High"));
         var ids = cut.Find("input").GetAttribute("aria-describedby")!.Split(' ');
         Assert.Equal(["Low", "High"], ids.Select(id => cut.Find("#" + id).TextContent));
@@ -41,7 +41,7 @@ public class NumericRatingScalePickerTests : TestContext
     [Fact]
     public void Is_a_fieldset_with_a_legend_radios_and_described_ends()
     {
-        var cut = RenderComponent<NumericRatingScalePicker>(p => p
+        var cut = Render<NumericRatingScalePicker>(p => p
             .Add(x => x.Label, "How bad is your pain now?").Add(x => x.MinLabel, "No pain").Add(x => x.MaxLabel, "Worst pain imaginable"));
         Assert.Equal("How bad is your pain now?", cut.Find("fieldset legend").TextContent);
         var radios = cut.FindAll("input[type=radio]");
@@ -55,7 +55,7 @@ public class NumericRatingScalePickerTests : TestContext
     public void Choosing_a_radio_reports_the_value()
     {
         string? chosen = null;
-        var cut = RenderComponent<NumericRatingScalePicker>(p => p
+        var cut = Render<NumericRatingScalePicker>(p => p
             .Add(x => x.Label, "Pain").Add(x => x.Min, 1).Add(x => x.Max, 5)
             .Add(x => x.ValueChanged, (string v) => chosen = v));
         Assert.Equal(5, cut.FindAll("input[type=radio]").Count);
