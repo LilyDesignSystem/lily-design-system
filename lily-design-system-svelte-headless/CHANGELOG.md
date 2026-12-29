@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed** `DescriptionList` now uses its optional `label` as the accessible name of the list. An explicit `aria-label` still takes precedence.
+
 ## 0.27.0 — 2026-12-28
 
 - **Fixed:** a `SortableListItem` moved up and pressed again at once no longer loses the key in Firefox, which lays the moved row out late (tasks.md P77-T1).

@@ -12,23 +12,24 @@ A definition list displaying information in key-value format <dl>.
 
 ## Props
 
-| Prop           | Type            | Default | Description                    |
-| -------------- | --------------- | ------- | ------------------------------ |
-| `children`     | slot (required) | —       | `DescriptionListItem` children |
-| `...restProps` | HTML attributes | —       | Spread onto the root `<dl>`    |
+| Prop           | Type            | Default | Description                      |
+| -------------- | --------------- | ------- | -------------------------------- |
+| `label`        | string          | —       | Accessible name via `aria-label` |
+| `children`     | slot (required) | —       | `DescriptionListItem` children   |
+| `...restProps` | HTML attributes | —       | Spread onto the root `<dl>`      |
 
 ## Usage
 
 ```html
-<DescriptionList>
-  <DescriptionListItem
-    term="Date of birth"
-    description="14 January 1990"
-  />
-  <DescriptionListItem
-    term="Address"
-    description="1 Example Road, London"
-  />
+<DescriptionList label="Delivery details">
+  <DescriptionListItem>
+    <dt>Arrival</dt>
+    <dd>Friday</dd>
+  </DescriptionListItem>
+  <DescriptionListItem>
+    <dt>Collection point</dt>
+    <dd>Station entrance</dd>
+  </DescriptionListItem>
 </DescriptionList>
 ```
 
@@ -38,6 +39,7 @@ A definition list displaying information in key-value format <dl>.
 
 ## ARIA
 
+- When supplied, `label` sets `aria-label` on the `<dl>`
 - Native `<dl>` semantics describe a list of associated terms and descriptions
 - Screen readers announce the term/description relationship
 

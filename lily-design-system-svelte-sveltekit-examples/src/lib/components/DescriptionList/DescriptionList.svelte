@@ -6,7 +6,7 @@
     //
     // Props:
     //   className — string, optional. CSS class name.
-    //   label — string, optional. Accepted for API symmetry but not rendered by this component.
+    //   label — string, optional. Accessible name for the list, via aria-label.
     //   children — Snippet, required. The DescriptionListItem children.
     //   ...restProps — additional HTML attributes spread onto the root <dl>.
     //
@@ -20,7 +20,7 @@
     //   - None -- not interactive; any interactive children handle their own keys
     //
     // Accessibility:
-    //   - `label` is not rendered; name the element through restProps (aria-label or aria-labelledby) if it needs one
+    //   - aria-label comes from `label` when given
     //
     // Internationalization:
     //   - No hardcoded user-facing strings
@@ -48,6 +48,7 @@
 <!-- DescriptionList.svelte -->
 <dl
     class={["description-list", className]}
+    aria-label={label}
     {...restProps}
 >
     {@render children?.()}

@@ -11,7 +11,8 @@
 //     text.
 //   accept — optional accepted file types (e.g. ".pdf", "image/*").
 //   multiple — presence-based boolean.
-//   disabled — presence-based boolean.
+//   disabled — disables the button and input, ignores drops and clears the drag indicator.
+//   drop-zone — sets data-drop-zone and accepts file drops when enabled.
 //
 // Fires a bubbling, composed "lily-change" CustomEvent<{ files: FileList
 // | null }> when files are selected — the imperative equivalent of the
@@ -22,7 +23,7 @@
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
 import { applySelfClassName } from "../lib/dom-utils.js";
-import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
+import { applyLiveRegion } from "../lib/live-element.js";
 
 /** The files a drop carries: all of them with `multiple`, else the first. */
 function droppedFiles(files: FileList, multiple: boolean): FileList {
@@ -56,6 +57,7 @@ export class FileUpload extends HTMLElement {
         button.setAttribute("aria-label", label);
         button.textContent = label;
         button.disabled = this.hasAttribute("disabled");
+        input.disabled = button.disabled;
         const accept = this.getAttribute("accept");
         if (accept !== null) input.accept = accept;
         else input.removeAttribute("accept");
@@ -63,10 +65,11 @@ export class FileUpload extends HTMLElement {
         this.#markDropZone();
     }
 
-    /** data-drop-zone on the root while drops are accepted, for the consumer's CSS; no drag state without it. */
+    /** Keep the configured zone while disabled, but clear any drag in progress. */
     #markDropZone(): void {
         this.toggleAttribute("data-drop-zone", this.hasAttribute("drop-zone"));
-        if (!this.hasAttribute("drop-zone")) this.removeAttribute("data-drag-over");
+        if (!this.hasAttribute("drop-zone") || this.hasAttribute("disabled"))
+            this.removeAttribute("data-drag-over");
     }
 
     connectedCallback(): void {
@@ -89,6 +92,7 @@ export class FileUpload extends HTMLElement {
 
         const input = document.createElement("input");
         input.type = "file";
+        input.disabled = disabled;
         const accept = this.getAttribute("accept");
         if (accept !== null) input.accept = accept;
         input.multiple = this.hasAttribute("multiple");
@@ -110,7 +114,7 @@ export class FileUpload extends HTMLElement {
             this.addEventListener("dragover", (event) => {
                 if (
                     !this.hasAttribute("drop-zone") ||
-                    this.hasAttribute("disabled") ||
+                    input.matches(":disabled") ||
                     !event.dataTransfer?.types.includes("Files")
                 )
                     return;
@@ -119,9 +123,9 @@ export class FileUpload extends HTMLElement {
             });
             this.addEventListener("dragleave", () => this.removeAttribute("data-drag-over"));
             this.addEventListener("drop", (event) => {
-                if (!this.hasAttribute("drop-zone") || this.hasAttribute("disabled")) return;
-                event.preventDefault();
                 this.removeAttribute("data-drag-over");
+                if (!this.hasAttribute("drop-zone") || input.matches(":disabled")) return;
+                event.preventDefault();
                 const files = event.dataTransfer?.files;
                 if (!files || files.length === 0) return;
                 this.#report(droppedFiles(files, this.hasAttribute("multiple")));
@@ -137,7 +141,8 @@ export class FileUpload extends HTMLElement {
     };
 
     #onChange = (event: Event): void => {
-        this.#report((event.target as HTMLInputElement).files);
+        const input = event.target as HTMLInputElement;
+        if (!input.matches(":disabled")) this.#report(input.files);
     };
 
     #report(files: FileList | null): void {

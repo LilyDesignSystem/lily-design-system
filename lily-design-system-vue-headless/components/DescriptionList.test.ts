@@ -3,12 +3,12 @@ import { render } from "@testing-library/vue";
 import DescriptionList from "./DescriptionList.vue";
 
 describe("DescriptionList", () => {
-    it("renders with class", () => {
+    it("labels the native description list", () => {
         const { container } = render(DescriptionList, {
             props: { label: "Test" },
             slots: { default: "content" },
         });
-        const el = container.querySelector(".description-list");
-        expect(el).toBeTruthy();
+        const el = container.querySelector("dl.description-list");
+        expect(el?.getAttribute("aria-label")).toBe("Test");
     });
 });

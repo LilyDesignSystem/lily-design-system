@@ -20,7 +20,7 @@
         await expect(term.closest("dl")).toHaveAttribute("aria-label", "Delivery details");
     }}
 >
-    <DescriptionList aria-label="Delivery details"
+    <DescriptionList label="Delivery details"
         ><DescriptionListItem
             ><dt>Arrival</dt>
             <dd>Friday</dd></DescriptionListItem

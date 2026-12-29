@@ -9,6 +9,7 @@
   "interactive": false,
   "status": "beta — implemented and unit-tested in all seven frameworks with an axe-clean demo page; not yet exercised in composed flows",
   "aria": [
+    "When supplied, `label` sets `aria-label` on the `<dl>`",
     "Native `<dl>` semantics describe a list of associated terms and descriptions",
     "Screen readers announce the term/description relationship"
   ],
@@ -16,6 +17,7 @@
     "No keyboard interactions — this is a passive content list"
   ],
   "props": [
+    "`label`: string (optional) (default: —) — Accessible name for the list via `aria-label`",
     "`children`: slot (required) (default: —) — `DescriptionListItem` children",
     "`...restProps`: HTML attributes (default: —) — Spread onto the root `<dl>`"
   ],

@@ -3,9 +3,9 @@ import { render } from "@testing-library/react";
 import DescriptionList from "./DescriptionList";
 
 describe("DescriptionList", () => {
-    it("renders with class", () => {
+    it("labels the native description list", () => {
         const { container } = render(<DescriptionList label="Test">content</DescriptionList>);
-        const el = container.querySelector(".description-list");
-        expect(el).toBeTruthy();
+        const el = container.querySelector("dl.description-list");
+        expect(el?.getAttribute("aria-label")).toBe("Test");
     });
 });

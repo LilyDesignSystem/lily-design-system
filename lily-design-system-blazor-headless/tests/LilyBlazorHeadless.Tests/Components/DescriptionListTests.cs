@@ -7,12 +7,13 @@ namespace LilyBlazorHeadless.Tests.Components;
 public class DescriptionListTests : TestContext
 {
     [Fact]
-    public void Renders_with_kebab_base_class()
+    public void Labels_the_native_description_list()
     {
         var cut = RenderComponent<DescriptionList>(p => p
-            .AddChildContent("body"));
-        var root = cut.Find(".description-list");
-        Assert.NotNull(root);
+            .Add(x => x.Label, "Delivery details")
+            .AddChildContent("<dt>Arrival</dt><dd>Friday</dd>"));
+        var root = cut.Find("dl.description-list");
+        Assert.Equal("Delivery details", root.GetAttribute("aria-label"));
     }
 
     [Fact]

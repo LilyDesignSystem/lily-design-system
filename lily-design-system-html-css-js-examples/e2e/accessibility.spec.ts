@@ -88,6 +88,8 @@ const componentSamples = [
     "button",
     "text-input",
     "data-table",
+    "description-list",
+    "description-list-item",
     "dialog",
     "badge",
     "breadcrumb-nav",

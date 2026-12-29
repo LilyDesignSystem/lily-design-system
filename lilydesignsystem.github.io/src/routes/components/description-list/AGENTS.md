@@ -19,6 +19,7 @@
 
 ## ARIA
 
+- When supplied, `label` sets `aria-label` on the `<dl>`
 - Native `<dl>` semantics describe a list of associated terms and descriptions
 - Screen readers announce the term/description relationship
 
@@ -28,6 +29,7 @@
 
 ## Props
 
+- `label`: string (optional) (default: —) — Accessible name for the list via `aria-label`
 - `children`: slot (required) (default: —) — `DescriptionListItem` children
 - `...restProps`: HTML attributes (default: —) — Spread onto the root `<dl>`
 

@@ -13,5 +13,7 @@ describe("DescriptionList", function () {
         await expect(el).toExist();
         const className = await el.getAttribute("class");
         expect(className).toContain("description-list");
+        // The template leaves the accessible name for the consumer to supply.
+        expect(await el.getAttribute("aria-label")).toBe("");
     });
 });

@@ -5,7 +5,7 @@ A list of terms and their descriptions. Renders a `<dl>` with the `description-l
 ## Props
 
 - `class` — string, optional. CSS class name.
-- `label` — string, optional. Accepted for API symmetry but not rendered by this component.
+- `label` — string, optional. Accessible name for the list, via aria-label.
 - `children` — JSX.Element, required. The DescriptionListItem children.
 - `...restProps` — additional HTML attributes spread onto the root `<dl>`.
 
@@ -30,7 +30,7 @@ A list of terms and their descriptions. Renders a `<dl>` with the `description-l
 
 ## Accessibility
 
-- aria-label comes from `label` when given (the Svelte port accepts but does not render it)
+- aria-label comes from `label` when given
 
 ## Internationalization
 

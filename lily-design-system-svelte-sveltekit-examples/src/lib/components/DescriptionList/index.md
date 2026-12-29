@@ -8,7 +8,7 @@ See [components/description-list/index.md](../../../../../components/description
 
 ## Usage
 
-Group each term and its definitions in the same item. Use `dt` for the term and `dd` for each definition. Use `aria-label` to name the list.
+Group each term and its definitions in the same item. Use `dt` for the term and `dd` for each definition. Use `label` to name the list or `aria-labelledby` to refer to a visible heading.
 
 ```svelte
 <script lang="ts">
@@ -16,7 +16,7 @@ Group each term and its definitions in the same item. Use `dt` for the term and 
   import DescriptionListItem from "../DescriptionListItem/DescriptionListItem.svelte";
 </script>
 
-<DescriptionList aria-label="Delivery details"
+<DescriptionList label="Delivery details"
   ><DescriptionListItem
     ><dt>Arrival</dt>
     <dd>Friday</dd></DescriptionListItem

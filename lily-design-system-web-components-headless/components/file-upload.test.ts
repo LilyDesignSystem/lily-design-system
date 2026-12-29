@@ -15,6 +15,15 @@ function render(html: string): HTMLElement {
     return document.body.firstElementChild as HTMLElement;
 }
 
+function dragFile(host: Element, type: string) {
+    const event = new Event(type, { cancelable: true });
+    Object.defineProperty(event, "dataTransfer", {
+        value: { types: ["Files"], files: [new File(["x"], "scan.pdf")] },
+    });
+    host.dispatchEvent(event);
+    return event.defaultPrevented;
+}
+
 describe("FileUpload", () => {
     test("the custom element itself is the wrapper (self-is-the-wrapper)", () => {
         const host = render('<lily-file-upload label="Upload files"></lily-file-upload>');
@@ -87,10 +96,32 @@ describe("FileUpload", () => {
         expect(handler).toHaveBeenCalledTimes(1);
     });
 
-    test("disabled disables the button", () => {
+    test("disabled disables both the button and file input", () => {
         const host = render('<lily-file-upload label="Upload files" disabled></lily-file-upload>');
 
         expect((host.querySelector("button") as HTMLButtonElement).disabled).toBe(true);
+        expect(host.querySelector("input")!.disabled).toBe(true);
+    });
+
+    test("disabling during a drag clears the highlight and ignores a late selection", () => {
+        const host = render('<lily-file-upload label="Upload" drop-zone></lily-file-upload>');
+        const input = host.querySelector("input")!;
+        const change = vi.fn();
+        host.addEventListener("lily-change", change);
+        expect(dragFile(host, "dragover")).toBe(true);
+        expect(host.hasAttribute("data-drag-over")).toBe(true);
+        host.setAttribute("disabled", "");
+        expect(host.hasAttribute("data-drag-over")).toBe(false);
+        expect(host.hasAttribute("data-drop-zone")).toBe(true);
+        expect(input.disabled).toBe(true);
+        expect(dragFile(host, "dragover")).toBe(false);
+        expect(dragFile(host, "drop")).toBe(false);
+        input.dispatchEvent(new Event("change"));
+        expect(change).not.toHaveBeenCalled();
+        host.removeAttribute("disabled");
+        expect(input.disabled).toBe(false);
+        expect(dragFile(host, "drop")).toBe(true);
+        expect(change).toHaveBeenCalledOnce();
     });
 
     test("a drop zone takes dropped files into the same event and count", () => {
@@ -152,6 +183,20 @@ describe("FileUpload follows its attributes (P50-T28)", () => {
         host.removeAttribute("drop-zone");
         expect(host.hasAttribute("data-drag-over")).toBe(false);
         expect(over()).toBe(false);
+    });
+
+    test("a disabled fieldset also prevents file drops", () => {
+        const fieldset = render(
+            '<fieldset disabled><lily-file-upload label="Upload" drop-zone></lily-file-upload></fieldset>',
+        );
+        const host = fieldset.querySelector("lily-file-upload")!;
+        const change = vi.fn();
+        host.addEventListener("lily-change", change);
+        for (const type of ["dragover", "drop"]) {
+            expect(dragFile(host, type)).toBe(false);
+            expect(host.hasAttribute("data-drag-over")).toBe(false);
+        }
+        expect(change).not.toHaveBeenCalled();
     });
 
     test("the root has data-drop-zone only with drop-zone, as the other catalogs set it (P96-T76)", () => {

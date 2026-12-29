@@ -1,6 +1,6 @@
 # WAI-ARIA assessment of the full catalog — Lily Design System™
 
-_Measured across all 661 components, with the tables generated from the tests ([P25](../tasks.md)). Per-component data: [aria-assessment.tsv](aria-assessment.tsv). Work
+_Measured across the full catalog, with the tables generated from the tests ([P25](../tasks.md)). Per-component data: [aria-assessment.tsv](aria-assessment.tsv). Work
 that follows from it: [tasks.md](../tasks.md) Phase 25._
 
 **Verdict: Lily is not WAI-ARIA compliant, and no component can yet be shown to be.** No screen reader has been used on any component, and most have incomplete keyboard or ARIA test evidence, per the tables below, which `bin/generate-core` keeps current. WAI-ARIA has no certification; this is a
@@ -8,7 +8,7 @@ self-assessment of evidence, not an audit.
 
 ## Result
 
-Each component is in the first band it falls into, so the bands add up to 661.
+Each component appears in the first band that applies to it. The four counts cover the full catalog.
 
 <!-- prettier-ignore-start -->
 <!-- BEGIN generated: bin/generate-core -->
@@ -27,9 +27,9 @@ Each component is in the first band it falls into, so the bands add up to 661.
 | Custom-key cells: the browser's, or another part's        | 390        |
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 3          |
-| ARIA contracts asserted in all eight libraries            | 193 of 577 |
+| ARIA contracts asserted in all eight libraries            | 194 of 578 |
 | End-to-end evidence in Chromium, Firefox and WebKit       | 72 of 674  |
-| No keyboard or ARIA contract at all                       | 82 of 674  |
+| No keyboard or ARIA contract at all                       | 81 of 674  |
 <!-- END generated: bin/generate-core -->
 <!-- prettier-ignore-end -->
 
