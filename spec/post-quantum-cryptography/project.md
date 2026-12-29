@@ -24,9 +24,13 @@ The inventory is [inventory.tsv](inventory.tsv), one row per use. `bin/check-cry
 Since the 2026-12-04 measurement, `registry.npmjs.org` upgraded from TLS 1.2 `X25519` to TLS 1.3 `X25519MLKEM768`,
 and SSH to `codefloe.com` upgraded from `sntrup761x25519-sha512@openssh.com` to `mlkem768x25519-sha256`.
 
-The hosts without a hybrid are their owners' to change. What they carry from this project: public source and public packages, and publishing credentials. Not measured: any hop from the CI runners, .NET's own TLS, and the JDK's handshakes.
+The hosts without a hybrid are their owners' to change. What they carry from this project: public source and public packages, and publishing credentials. Not measured: .NET's own TLS and the JDK's handshakes.
 
 The same hosts measured the same way on 2026-12-29, with no change in any row.
+
+A GitHub runner (Ubuntu 26.04, OpenSSL 3.5.5, workflow `pqc hops`,
+[run 52517006232](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52517006232)) negotiated the same
+on every row.
 
 ## Runtimes
 

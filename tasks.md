@@ -3131,7 +3131,7 @@ PostgreSQL older than 18 to 19 had nothing to change.
 - [x] **P64-T3 Upgrade the JDK.** _(Done 2026-12-29: OpenJDK 27.0.1 lists `X25519MLKEM768` first, the Kotlin build
       passes on it with Gradle 9.9.4 and `--rerun-tasks`, and `mobile.yml` uses Temurin 27. The maintainer's default JDK for
       publishing is theirs to set.)_
-- [ ] **P64-T4 Measure where publishing runs.** Run `bin/check-pqc-hops` on the GitHub runner (a manual workflow or a step in the
+- [ ] **P64-T4 Measure where publishing runs.** (The runner's hops are measured and in `project.md`, 2026-12-29; .NET and JDK handshakes are left.) Run `bin/check-pqc-hops` on the GitHub runner (a manual workflow or a step in the
       publish dry run), and measure .NET's and the JDK's own handshakes. Verify: the results are in `project.md`.
 - [ ] **P64-T5 The Central Portal token and signing key** (maintainer). The token is long-lived and the signature is classical:
       rotate the token yearly and record the OpenPGP key type in `inventory.tsv`. Verify: the row names the key type.
