@@ -307,7 +307,7 @@ function helperCoverage(framework, slug, extPattern) {
     const files = readdirSync(cwd).filter(
         (file) =>
             extPattern.test(file) &&
-            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$|^vitest-setup\.|^test-(act|utils)\.ts$/.test(
+            !/\.(test|spec|bench|config|stories|d)\.|TestHost\.svelte$|^e2e-port\.ts$|^vitest-setup\.|^test-(act|utils)\.ts$|^build\.(js|mjs)$/.test(
                 file,
             ) &&
             (loader || !copies.includes(file)),
@@ -371,6 +371,16 @@ const PACKAGES = [
         key: "alpine-" + slug,
         name: "Alpine " + helperName(slug),
         run: () => helperCoverage("alpine", slug, /\.ts$/),
+    })),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "angular-" + slug,
+        name: "Angular " + helperName(slug),
+        run: () => helperCoverage("angular", slug, /\.ts$/),
+    })),
+    ...[...helperSlugs, "listbox-behavior"].sort().map((slug) => ({
+        key: "nunjucks-" + slug,
+        name: "Nunjucks " + helperName(slug),
+        run: () => helperCoverage("nunjucks", slug, /\.(ts|js)$/),
     })),
 ];
 
@@ -507,8 +517,9 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte, React, Vue, Solid, HTML, Web Components and Alpine helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
-suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
+All web helper suites (Svelte, React, Vue, Solid, Angular, HTML, Web Components, Nunjucks and Alpine) measure their
+top-level runtime source files. The LocaleTranslations suites check their shared loaders directly. Each row has a
+separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 

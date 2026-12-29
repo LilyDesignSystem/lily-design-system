@@ -86,7 +86,7 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | Vue Filter                        | 98.4% (121 of 123)             | 83.0% (112 of 135)      | 93.2% (55 of 59)        | 92.5% (136 of 147)        |
 | Vue GanttChart                    | 97.3% (498 of 512)             | 90.6% (627 of 692)      | 95.0% (171 of 180)      | 95.4% (582 of 610)        |
 | Vue KanbanBoard                   | 94.1% (643 of 683)             | 84.8% (738 of 870)      | 93.2% (205 of 220)      | 92.5% (763 of 825)        |
-| Vue LinkPicker                    | 94.5% (104 of 110)             | 91.2% (83 of 91)        | 93.8% (30 of 32)        | 92.9% (117 of 126)        |
+| Vue LinkPicker                    | 97.3% (107 of 110)             | 92.3% (84 of 91)        | 93.8% (30 of 32)        | 94.4% (119 of 126)        |
 | Vue LocalePicker                  | 93.6% (162 of 173)             | 83.0% (142 of 171)      | 98.0% (49 of 50)        | 91.7% (189 of 206)        |
 | Vue LocaleTranslations            | 100.0% (214 of 214)            | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
 | Vue MarkdownEditor                | 100.0% (66 of 66)              | 84.2% (32 of 38)        | 100.0% (20 of 20)       | 98.7% (74 of 75)          |
@@ -109,7 +109,7 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | Solid GanttChart                  | 98.8% (819 of 829)             | 89.4% (680 of 761)      | 97.7% (381 of 390)      | 97.4% (1,008 of 1,035)    |
 | Solid KanbanBoard                 | 95.4% (1,005 of 1,054)         | 85.2% (837 of 982)      | 95.2% (398 of 418)      | 93.9% (1,208 of 1,286)    |
 | Solid LinkPicker                  | 95.5% (147 of 154)             | 89.1% (106 of 119)      | 96.7% (58 of 60)        | 93.5% (174 of 186)        |
-| Solid LocalePicker                | 95.0% (208 of 219)             | 84.0% (173 of 206)      | 98.8% (81 of 82)        | 93.5% (257 of 275)        |
+| Solid LocalePicker                | 99.5% (218 of 219)             | 87.9% (181 of 206)      | 100.0% (82 of 82)       | 97.1% (267 of 275)        |
 | Solid LocaleTranslations          | 100.0% (214 of 214)            | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
 | Solid MarkdownEditor              | 98.9% (94 of 95)               | 89.8% (88 of 98)        | 100.0% (35 of 35)       | 98.4% (121 of 123)        |
 | Solid MenuPicker                  | 91.1% (113 of 124)             | 83.0% (73 of 88)        | 92.2% (47 of 51)        | 90.3% (140 of 155)        |
@@ -172,13 +172,58 @@ Measured 2026-12-29 by `bin/coverage-report`. The badge in `index.md` shows the 
 | Alpine KanbanBoard                | 97.6% (124 of 127)             | 82.6% (100 of 121)      | 100.0% (45 of 45)       | 95.4% (145 of 152)        |
 | Alpine MarkdownEditor             | 100.0% (36 of 36)              | 93.2% (41 of 44)        | 100.0% (11 of 11)       | 97.5% (39 of 40)          |
 | Alpine OrgEditor                  | 100.0% (39 of 39)              | 93.9% (46 of 49)        | 100.0% (12 of 12)       | 97.7% (43 of 44)          |
-| **All measured packages**         | **97.1%** (109,642 of 112,895) |                         |                         |                           |
+| Angular Calendar                  | 98.3% (577 of 587)             | 87.2% (435 of 499)      | 99.3% (147 of 148)      | 96.5% (658 of 682)        |
+| Angular ColorPicker               | 100.0% (86 of 86)              | 84.0% (42 of 50)        | 100.0% (18 of 18)       | 95.0% (95 of 100)         |
+| Angular DataGrid                  | 97.4% (712 of 731)             | 87.4% (512 of 586)      | 99.1% (222 of 224)      | 95.8% (834 of 871)        |
+| Angular DateTimePicker            | 96.6% (712 of 737)             | 85.5% (558 of 653)      | 97.4% (147 of 151)      | 93.4% (840 of 899)        |
+| Angular Filter                    | 98.6% (137 of 139)             | 78.3% (65 of 83)        | 96.8% (60 of 62)        | 94.0% (157 of 167)        |
+| Angular GanttChart                | 97.8% (534 of 546)             | 86.7% (410 of 473)      | 97.4% (149 of 153)      | 95.7% (607 of 634)        |
+| Angular KanbanBoard               | 94.1% (699 of 743)             | 80.6% (510 of 633)      | 95.5% (192 of 201)      | 92.1% (809 of 878)        |
+| Angular LinkPicker                | 93.4% (99 of 106)              | 83.6% (61 of 73)        | 96.3% (26 of 27)        | 91.9% (113 of 123)        |
+| Angular LocalePicker              | 92.7% (165 of 178)             | 81.4% (114 of 140)      | 92.5% (37 of 40)        | 91.4% (192 of 210)        |
+| Angular LocaleTranslations        | 100.0% (214 of 214)            | 94.8% (217 of 229)      | 100.0% (68 of 68)       | 100.0% (264 of 264)       |
+| Angular MarkdownEditor            | 100.0% (74 of 74)              | 84.6% (22 of 26)        | 100.0% (16 of 16)       | 98.8% (84 of 85)          |
+| Angular MenuPicker                | 89.3% (75 of 84)               | 81.0% (51 of 63)        | 91.7% (22 of 24)        | 88.3% (91 of 103)         |
+| Angular MotionPicker              | 97.0% (130 of 134)             | 93.8% (90 of 96)        | 97.1% (33 of 34)        | 96.8% (150 of 155)        |
+| Angular OrgEditor                 | 100.0% (84 of 84)              | 87.1% (27 of 31)        | 100.0% (17 of 17)       | 98.9% (94 of 95)          |
+| Angular PickerBar                 | 100.0% (61 of 61)              | —                       | 100.0% (2 of 2)         | 100.0% (63 of 63)         |
+| Angular RecordEditor              | 97.7% (252 of 258)             | 89.0% (130 of 146)      | 99.0% (95 of 96)        | 97.0% (293 of 302)        |
+| Angular SearchPicker              | 97.5% (77 of 79)               | 87.2% (41 of 47)        | 95.2% (20 of 21)        | 96.8% (92 of 95)          |
+| Angular SettingsPicker            | 89.3% (75 of 84)               | 81.0% (51 of 63)        | 91.7% (22 of 24)        | 88.3% (91 of 103)         |
+| Angular SharePicker               | 95.7% (135 of 141)             | 87.1% (74 of 85)        | 97.2% (35 of 36)        | 95.1% (154 of 162)        |
+| Angular TextSizePicker            | 98.5% (134 of 136)             | 94.9% (93 of 98)        | 97.2% (35 of 36)        | 98.1% (159 of 162)        |
+| Angular ThemePicker               | 99.0% (190 of 192)             | 94.5% (138 of 146)      | 97.9% (47 of 48)        | 97.8% (220 of 225)        |
+| Angular TimeZonePicker            | 96.2% (127 of 132)             | 84.4% (76 of 90)        | 94.3% (33 of 35)        | 94.2% (146 of 155)        |
+| Nunjucks Calendar                 | 97.2% (855 of 880)             | 85.3% (671 of 787)      | 94.1% (143 of 152)      | 95.5% (966 of 1,012)      |
+| Nunjucks ColorPicker              | 89.7% (226 of 252)             | 71.0% (132 of 186)      | 86.0% (49 of 57)        | 85.3% (267 of 313)        |
+| Nunjucks DataGrid                 | 94.1% (1,250 of 1,328)         | 85.5% (1,140 of 1,333)  | 90.4% (311 of 344)      | 92.3% (1,440 of 1,560)    |
+| Nunjucks DateTimePicker           | 97.3% (1,019 of 1,047)         | 86.0% (809 of 941)      | 94.7% (160 of 169)      | 93.9% (1,190 of 1,267)    |
+| Nunjucks Filter                   | 97.2% (207 of 213)             | 81.2% (177 of 218)      | 90.9% (60 of 66)        | 93.1% (229 of 246)        |
+| Nunjucks GanttChart               | 96.9% (990 of 1,022)           | 82.6% (825 of 999)      | 97.0% (160 of 165)      | 93.3% (1,121 of 1,202)    |
+| Nunjucks KanbanBoard              | 91.2% (1,050 of 1,151)         | 77.2% (930 of 1,204)    | 93.2% (193 of 207)      | 88.4% (1,216 of 1,376)    |
+| Nunjucks LinkPicker               | 82.4% (159 of 193)             | 73.6% (103 of 140)      | 69.0% (29 of 42)        | 78.4% (178 of 227)        |
+| Nunjucks ListboxBehavior          | 87.7% (64 of 73)               | 73.3% (44 of 60)        | 84.6% (11 of 13)        | 85.2% (69 of 81)          |
+| Nunjucks LocalePicker             | 98.8% (238 of 241)             | 86.5% (167 of 193)      | 88.2% (45 of 51)        | 95.8% (275 of 287)        |
+| Nunjucks LocaleTranslations       | 100.0% (266 of 266)            | 95.8% (272 of 284)      | 100.0% (80 of 80)       | 100.0% (327 of 327)       |
+| Nunjucks MarkdownEditor           | 94.2% (129 of 137)             | 81.7% (116 of 142)      | 100.0% (33 of 33)       | 90.5% (152 of 168)        |
+| Nunjucks MenuPicker               | 79.6% (125 of 157)             | 73.1% (79 of 108)       | 73.5% (25 of 34)        | 75.1% (139 of 185)        |
+| Nunjucks MotionPicker             | 97.5% (199 of 204)             | 89.0% (137 of 154)      | 89.1% (41 of 46)        | 95.4% (230 of 241)        |
+| Nunjucks OrgEditor                | 84.4% (276 of 327)             | 74.9% (215 of 287)      | 91.3% (63 of 69)        | 81.9% (312 of 381)        |
+| Nunjucks PickerBar                | 100.0% (17 of 17)              | 100.0% (27 of 27)       | 100.0% (3 of 3)         | 100.0% (19 of 19)         |
+| Nunjucks SearchPicker             | 98.7% (153 of 155)             | 86.7% (85 of 98)        | 90.2% (37 of 41)        | 97.2% (176 of 181)        |
+| Nunjucks SettingsPicker           | 79.6% (125 of 157)             | 73.1% (79 of 108)       | 73.5% (25 of 34)        | 75.1% (139 of 185)        |
+| Nunjucks SharePicker              | 95.9% (234 of 244)             | 82.5% (165 of 200)      | 82.7% (43 of 52)        | 92.5% (270 of 292)        |
+| Nunjucks TextSizePicker           | 98.5% (202 of 205)             | 89.3% (134 of 150)      | 89.4% (42 of 47)        | 96.3% (235 of 244)        |
+| Nunjucks ThemePicker              | 97.6% (362 of 371)             | 83.9% (271 of 323)      | 89.6% (95 of 106)       | 94.2% (420 of 446)        |
+| Nunjucks TimeZonePicker           | 94.8% (255 of 269)             | 81.7% (165 of 202)      | 87.5% (49 of 56)        | 90.9% (291 of 320)        |
+| **All measured packages**         | **96.9%** (122,925 of 126,850) |                         |                         |                           |
 
 Vitest with `@vitest/coverage-v8` measures the shared modules and the source files under each web catalog's `components/`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte, React, Vue, Solid, HTML, Web Components and Alpine helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
-suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
+All web helper suites (Svelte, React, Vue, Solid, Angular, HTML, Web Components, Nunjucks and Alpine) measure their
+top-level runtime source files. The LocaleTranslations suites check their shared loaders directly. Each row has a
+separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses `dotnet test` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 

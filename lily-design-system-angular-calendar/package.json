@@ -34,6 +34,7 @@
     "@lilydesignsystem/angular-headless": "^0.20.0",
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "^31.3.0",
     "ng-packagr": "^22.3.0",
     "rxjs": "^7.8.2",

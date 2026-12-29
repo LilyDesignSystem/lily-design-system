@@ -1099,4 +1099,44 @@ describe("LocalePicker — open state and disabled", () => {
             "false",
         );
     });
+
+    test("focusout inside the picker keeps it open; focusout outside closes it", async () => {
+        render(() => (
+            <LocalePicker
+                label="Language"
+                locales={LOCALES}
+            />
+        ));
+        const button = screen.getByRole("button", { name: "Language" });
+        fireEvent.click(button);
+        await flush();
+        const list = screen.getByRole("listbox", { name: "Language" });
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        // Focus moving to another element inside the root keeps the listbox open.
+        fireEvent.focusOut(list, { relatedTarget: button });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        // Focus leaving the picker closes it (both to another node and to null).
+        fireEvent.focusOut(list, { relatedTarget: document.body });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        fireEvent.click(button);
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        fireEvent.focusOut(list, { relatedTarget: null });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("an unknown locale code falls back to the code itself with no lang attribute", () => {
+        render(() => (
+            <LocalePicker
+                label="Language"
+                locales={["en_US", "not-a-real-locale"]}
+            />
+        ));
+        const opts = document.querySelectorAll(".locale-picker-option");
+        expect(opts[1].textContent?.trim()).toBe("not-a-real-locale");
+        expect(opts[1].getAttribute("lang")).toBeNull();
+    });
 });

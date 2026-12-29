@@ -1363,4 +1363,28 @@ describe("ThemePicker — viewTransition (P32-T4)", () => {
         expect(start).toHaveBeenCalledTimes(1);
         expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
     });
+
+    test("focusout inside the picker keeps it open; focusout outside closes it", async () => {
+        render(() => (
+            <ThemePicker
+                label="Theme"
+                themesUrl={URL_TRAILING}
+                themes={THEMES}
+                defaultValue="light"
+            />
+        ));
+        const button = screen.getByRole("button", { name: "Theme" });
+        fireEvent.click(button);
+        await flush();
+        const list = screen.getByRole("listbox", { name: "Theme" });
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        // Focus moving to another element inside the root keeps the listbox open.
+        fireEvent.focusOut(list, { relatedTarget: button });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        // Focus leaving the picker closes it.
+        fireEvent.focusOut(list, { relatedTarget: document.body });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
 });

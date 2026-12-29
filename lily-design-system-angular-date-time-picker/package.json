@@ -30,6 +30,7 @@
     "@angular/platform-browser-dynamic": "^22.3.4",
     "@lilydesignsystem/angular-headless": "^0.20.0",
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "^31.3.0",
     "ng-packagr": "^22.3.0",
     "rxjs": "^7.8.2",

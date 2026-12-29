@@ -340,11 +340,11 @@ moved to the other matching option and back. Testing candidate confirmation with
 
 [`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/` and the Svelte, React, Vue,
 Solid, Web Components and Blazor headless catalogs. The badge in the repository index uses total covered lines divided by
-total measured lines. The Blazor identifier catalog, all 21 Blazor helpers, all 21 HTML helpers, all 6 Alpine helpers,
-and all 22 Svelte, React, Vue, Solid and Web Components helpers have separate rows.
-The remaining catalogs and other frameworks’ helpers still need floors (P99-T9).
+total measured lines. The Blazor identifier catalog and all 202 helper packages across every framework (Svelte, React,
+Vue, Solid, Angular, HTML, Web Components, Nunjucks, Alpine and Blazor) have separate rows.
+The remaining headless and identifier catalogs still need floors (P99-T9).
 
-Svelte, React, Vue, Solid, HTML, Web Components and Alpine helpers ship runtime files from the package root. The coverage runner lists these files independently
+All web helper packages ship runtime files from the package root. The coverage runner lists these files independently
 of the tests, excludes fixtures, tooling and byte-identical shared modules, and checks for omissions in Vitest’s
 summary. The LocaleTranslations loaders consist of shared modules and a barrel. Their own tests have coverage
 floors, but only the original modules contribute to the overall line count. Filtered helper runs build the

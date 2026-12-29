@@ -342,4 +342,14 @@ describe("LinkPicker — open state and disabled", () => {
         await settle();
         expect(button().getAttribute("aria-expanded")).toBe("false");
     });
+
+    test("ArrowDown and ArrowUp on the button while already open focus first and last links", async () => {
+        make({ open: true });
+        await settle();
+        const links = Array.from(document.querySelectorAll<HTMLElement>(".link-picker-link"));
+        button().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+        expect(document.activeElement).toBe(links[0]);
+        button().dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+        expect(document.activeElement).toBe(links[links.length - 1]);
+    });
 });

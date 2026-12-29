@@ -678,6 +678,14 @@ jobs:
           - web-components-link-picker,web-components-locale-picker,web-components-menu-picker,web-components-motion-picker,web-components-search-picker,web-components-settings-picker
           - web-components-picker-bar,web-components-share-picker,web-components-text-size-picker,web-components-theme-picker,web-components-time-zone-picker
           - alpine-calendar,alpine-data-grid,alpine-gantt-chart,alpine-kanban-board,alpine-markdown-editor,alpine-org-editor
+          - angular-data-grid,angular-calendar,angular-color-picker,angular-filter,angular-kanban-board
+          - angular-gantt-chart,angular-date-time-picker,angular-record-editor,angular-markdown-editor,angular-org-editor,angular-locale-translations
+          - angular-link-picker,angular-locale-picker,angular-menu-picker,angular-motion-picker,angular-search-picker,angular-settings-picker
+          - angular-picker-bar,angular-share-picker,angular-text-size-picker,angular-theme-picker,angular-time-zone-picker
+          - nunjucks-data-grid,nunjucks-calendar,nunjucks-color-picker,nunjucks-filter,nunjucks-kanban-board
+          - nunjucks-gantt-chart,nunjucks-date-time-picker,nunjucks-listbox-behavior,nunjucks-markdown-editor,nunjucks-org-editor,nunjucks-locale-translations
+          - nunjucks-link-picker,nunjucks-locale-picker,nunjucks-menu-picker,nunjucks-motion-picker,nunjucks-search-picker,nunjucks-settings-picker
+          - nunjucks-picker-bar,nunjucks-share-picker,nunjucks-text-size-picker,nunjucks-theme-picker,nunjucks-time-zone-picker
           - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
           - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
           - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker

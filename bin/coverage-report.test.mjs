@@ -23,6 +23,8 @@ const solidHelpers = helpers("solid");
 const htmlHelpers = helpers("html");
 const webComponentsHelpers = helpers("web-components");
 const alpineHelpers = helpers("alpine");
+const angularHelpers = helpers("angular");
+const nunjucksHelpers = helpers("nunjucks");
 
 function fakeCoverlet(root, write) {
     for (const key of ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers])
@@ -62,6 +64,8 @@ function fixture(t) {
         ...htmlHelpers.map((slug) => "lily-design-system-" + slug),
         ...webComponentsHelpers.map((slug) => "lily-design-system-" + slug),
         ...alpineHelpers.map((slug) => "lily-design-system-" + slug),
+        ...angularHelpers.map((slug) => "lily-design-system-" + slug),
+        ...nunjucksHelpers.map((slug) => "lily-design-system-" + slug),
         ...["svelte", "react", "solid", "vue", "web-components"].map(
             (key) => "lily-design-system-" + key + "-headless",
         ),
@@ -84,7 +88,9 @@ function fixture(t) {
         } else if (
             htmlHelpers.includes(short) ||
             webComponentsHelpers.includes(short) ||
-            alpineHelpers.includes(short)
+            alpineHelpers.includes(short) ||
+            angularHelpers.includes(short) ||
+            nunjucksHelpers.includes(short)
         ) {
             write(name + "/package.json", "{}");
             write(name + (name.endsWith("locale-translations") ? "/loader.ts" : "/widget.ts"), "");
@@ -172,6 +178,14 @@ test("CI measures every package in the floor exactly once", () => {
         keys.filter((key) => key.startsWith("alpine-")),
         [...alpineHelpers].sort(),
     );
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("angular-")),
+        [...angularHelpers].sort(),
+    );
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("nunjucks-")),
+        [...nunjucksHelpers].sort(),
+    );
     assert.ok(workflow.includes("contains(matrix.suites, 'blazor-')"));
 });
 
@@ -203,11 +217,17 @@ test("updating the floor never writes a regression, even with a new package", (t
     assert.match(read("coverage-floor.tsv"), /solid-locale-translations\t1\t0\n/);
     assert.match(read("coverage-floor.tsv"), /html-locale-translations\t1\t0\n/);
     assert.match(read("coverage-floor.tsv"), /web-components-locale-translations\t1\t0\n/);
+    assert.match(read("coverage-floor.tsv"), /angular-locale-translations\t1\t0\n/);
+    assert.match(read("coverage-floor.tsv"), /nunjucks-locale-translations\t1\t0\n/);
     const suites = read("coverage-floor.tsv")
         .split("\n")
         .filter((row) => row && !row.startsWith("#"));
-    const unique = suites.length - 6;
-    assert.ok(read("docs/coverage.md").includes(`(${4 * unique} of ${5 * unique})`));
+    const unique = suites.length - 8;
+    assert.ok(
+        read("docs/coverage.md").includes(
+            `(${(4 * unique).toLocaleString("en")} of ${(5 * unique).toLocaleString("en")})`,
+        ),
+    );
     assert.match(read("docs/coverage.md"), /80\.0%/);
     assert.match(read("docs/coverage-badge.svg"), /coverage: 80%/);
 });
