@@ -39,7 +39,7 @@ passed (run 52530424458); the real publish to `next` (run 52533501520) was waiti
 
 Left after it: check the registries with `bin/check-registry-versions --days 0`; promote to `latest` only when the
 maintainer says; export Swift 0.3.1 (P104-T4: the dry run passed, the real one needs a green `bin/ci --full` receipt);
-deploy the docs site (P104-T3); the macOS `swift test + LilyCore coverage` job found no hosted runner (Linux passed);
+the docs site is deployed; the macOS Swift job passed on retry;
 the two MAUI packages stay held.
 
 **P99-T9 remains open.** Next: the 22 React helpers (`bin/list-helper-packages react`): add them to the coverage runner,
@@ -6176,7 +6176,7 @@ deployment remain on hold (P104-T2 through T4).
 - [ ] **P104-T2 (P1) Tag and publish 0.12.0.** After CI is green: tag `v0.12.0`, then run `publish.yml` from `main` with
       `dist_tag` `next` and have the maintainer approve the `production` run (npm and NuGet; the changed versions are those
       in the release commit). Verify with `bin/check-registry-versions --days 0`. Promotion to `latest` is P103-T2.
-- [ ] **P104-T3 (P2) Deploy the docs site.** A `git commit-tree` "deploy:" commit on `github-pages/main`, never a force push.
+- [x] **P104-T3 (P2) Deploy the docs site.** (Done 2026-12-29 from `de2c1350ec`: site commit `2a177e95bb`, run 52537043778.) A `git commit-tree` "deploy:" commit on `github-pages/main`, never a force push.
 - [ ] **P104-T4 (P2) Release Swift 0.3.1.** `make publish-swift TAG=0.3.1` with green CI for `HEAD` (P103-T5); it fixes the
       `LilyUIExamples` compiler crash in 0.3.0.
 - [x] **P104-T5 (P3) Confirm Dependabot is clear.** On 2026-12-28 GitHub reported pull requests 632 and 633
