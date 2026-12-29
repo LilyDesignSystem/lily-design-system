@@ -5878,7 +5878,7 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
 - [ ] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.**
       On 2026-12-29 `bin/coverage-report` measured 51 packages, including the Blazor identifier catalog, all 21 Blazor
       helpers and all 22 Svelte helpers. Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
-      stored dates and times. The fixes preserve native digits in typed input. The suites also cover text rollups and
+      stored dates and times. The fixes preserve native digits in typed input. The suites also cover text roll-ups and
       switching between noon and midnight. Continue with the remaining catalogs and the other frameworks’ helpers.
       Verify that `docs/coverage.md` lists every package and `coverage-floor.tsv` has a row for each.
 - [x] **P99-T10 (P2) `criticalPath`: refuse a `lag` that is not a whole number.** (done 2026-12-24)

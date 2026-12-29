@@ -73,11 +73,11 @@ Many identifiers combine an encoded date of birth, a serial/region segment, a se
 
 ## Canonical reference files
 
-| File                                                   | Role                                                                                                                                                         |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `spec/national-identifiers/national-person-identifiers.tsv`               | One row per identifier type: kebab slug, country endonym/exonym, ISO 3166-1 code, identifier endonym/exonym, Wikipedia link, description, where to find it.  |
-| `AGENTS/countries.tsv`                                 | 253 country rows: ISO alpha-2/alpha-3/numeric, continent, endonym, English exonym, centroid lat/long, area, population. Backs the country half of each name. |
-| `AGENTS/national-personal-identifier-normalization.md` | The naming normalization rule and worked rename tables for slugs, names, and parse functions.                                                                |
+| File                                                        | Role                                                                                                                                                         |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `spec/national-identifiers/national-person-identifiers.tsv` | One row per identifier type: kebab slug, country endonym/exonym, ISO 3166-1 code, identifier endonym/exonym, Wikipedia link, description, where to find it.  |
+| `AGENTS/countries.tsv`                                      | 253 country rows: ISO alpha-2/alpha-3/numeric, continent, endonym, English exonym, centroid lat/long, area, population. Backs the country half of each name. |
+| `AGENTS/national-personal-identifier-normalization.md`      | The naming normalization rule and worked rename tables for slugs, names, and parse functions.                                                                |
 
 These files are committed at the repo root and propagated to all subprojects by `bin/sync` (spec §14.1).
 

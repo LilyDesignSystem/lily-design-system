@@ -30,13 +30,13 @@ The same hosts measured the same way on 2026-12-29, with no change in any row.
 
 ## Runtimes
 
-| Runtime                            | Found                                          | State                                                                                                                           |
-| ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js                            | `engines.node >=26`, CI on 26, 26.15.1 locally | Prefers the hybrid; nothing to change                                                                                           |
-| OpenSSH                            | 10.6p2 locally, default `KexAlgorithms`        | Nothing to change                                                                                                               |
-| .NET                               | 11                                             | TLS is the operating system's; the guidance says macOS has no hybrid. Not measured                                              |
-| JDK (Kotlin builds and publishing) | 27 (CI and the 2026-12-29 local build)        | Its default groups begin with `X25519MLKEM768` (`SSLParameters.getNamedGroups`, OpenJDK 27.0.1); the Gradle 9.9.4 build passes on it |
-| Swift                              | Apple's URLSession and TLS                     | Not measured                                                                                                                    |
+| Runtime                            | Found                                          | State                                                                                                                                |
+| ---------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Node.js                            | `engines.node >=26`, CI on 26, 26.15.1 locally | Prefers the hybrid; nothing to change                                                                                                |
+| OpenSSH                            | 10.6p2 locally, default `KexAlgorithms`        | Nothing to change                                                                                                                    |
+| .NET                               | 11                                             | TLS is the operating system's; the guidance says macOS has no hybrid. Not measured                                                   |
+| JDK (Kotlin builds and publishing) | 27 (CI and the 2026-12-29 local build)         | Its default groups begin with `X25519MLKEM768` (`SSLParameters.getNamedGroups`, OpenJDK 27.0.1); the Gradle 9.9.4 build passes on it |
+| Swift                              | Apple's URLSession and TLS                     | Not measured                                                                                                                         |
 
 ## Rules, applied
 
