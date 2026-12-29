@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Acknowledgement of Country — Lily Design System</title>
+    <link
+      rel="stylesheet"
+      href="/assets/css/app-shell.css"
+    />
+    <script src="/assets/js/theme-boot.js"></script>
+  </head>
+  <body>
+    <a
+      class="skip-link"
+      href="#main-content"
+      >Skip to main content</a
+    >
+
+    <header
+      class="header"
+      aria-label="Site header"
+    >
+      <a
+        href="index.html"
+        data-lily-logo
+      >
+        <svg
+          role="img"
+          aria-label="Example Organisation"
+          viewBox="0 0 160 40"
+          width="160"
+          height="40"
+        >
+          <rect
+            width="40"
+            height="40"
+            rx="8"
+            fill="currentColor"
+          ></rect>
+          <text
+            x="50"
+            y="27"
+            font-size="20"
+            font-family="system-ui, sans-serif"
+            fill="currentColor"
+          >
+            Example Org
+          </text>
+        </svg>
+      </a>
+      <nav
+        class="navigation-menu"
+        aria-label="Main navigation"
+      >
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a
+              href="acknowledgement-of-country.html"
+              aria-current="page"
+              >Acknowledgement of Country</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main
+      id="main-content"
+      class="page-wrapper"
+    >
+      <h1>Acknowledgement of Country</h1>
+      <p>
+        A labelled <code>&lt;aside&gt;</code> with consumer-supplied words and the nation's name
+        wrapped in its own <code>lang</code> attribute. Recipe:
+        <code>recipes/information-callout/acknowledgement-of-country.html</code>.
+      </p>
+
+      <aside
+        class="information-callout"
+        role="note"
+        aria-labelledby="acknowledgement-of-country-heading"
+      >
+        <h2 id="acknowledgement-of-country-heading">Acknowledgement of Country</h2>
+        <p>
+          Example Organisation acknowledges the
+          <span lang="xdk">Gadigal</span> people of the <span lang="xdk">Eora</span> Nation as the
+          Traditional Custodians of the land on which we work, and pays respect to Elders past and
+          present.
+        </p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Example Organisation — HTML CSS JS example page.</p>
+    </footer>
+  </body>
+</html>

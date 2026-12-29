@@ -3068,6 +3068,30 @@ Uses [header](https://lilydesignsystem.com/components/header/), [button](https:/
 </header>
 ```
 
+## Acknowledgement of Country
+
+Uses [information-callout](https://lilydesignsystem.com/components/information-callout/). Tags: accessibility, public-sector, culture, landmark, language. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/information-callout/acknowledgement-of-country.html).
+
+```html
+<!-- An Acknowledgement of Country (tasks.md P95-T2): a labelled <aside> with consumer-supplied words and the nation's
+     name wrapped in its own lang attribute so assistive technology pronounces and identifies the language accurately.
+     Every word here is a placeholder: replace it with your organisation's own approved acknowledgement and the accurate
+     BCP 47 language subtag for the nation or language group named. No dedicated component is needed. -->
+<aside
+  class="information-callout"
+  role="note"
+  aria-labelledby="acknowledgement-of-country-heading"
+>
+  <h2 id="acknowledgement-of-country-heading">Acknowledgement of Country</h2>
+  <p>
+    Example Organisation acknowledges the
+    <span lang="xdk">Gadigal</span> people of the <span lang="xdk">Eora</span> Nation as the
+    Traditional Custodians of the land on which we work, and pays respect to Elders past and
+    present.
+  </p>
+</aside>
+```
+
 ## Inline edit form: add in place, with a full editor beside it
 
 Uses [inline-edit-form](https://lilydesignsystem.com/components/inline-edit-form/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/), [dialog](https://lilydesignsystem.com/components/dialog/). Tags: create, quick add, draft, focus return, dialog. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html).

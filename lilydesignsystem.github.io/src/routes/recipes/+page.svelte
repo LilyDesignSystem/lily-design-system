@@ -3294,6 +3294,30 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/header&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="information-callout-acknowledgement-of-country">
+        <h2 id="information-callout-acknowledgement-of-country">Acknowledgement of Country</h2>
+        <p>Uses <a href="/components/information-callout/">information-callout</a>. Tags: accessibility, public-sector, culture, landmark, language. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/information-callout/acknowledgement-of-country.html">Source</a>.</p>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Acknowledgement of Country markup"><code>&lt;!-- An Acknowledgement of Country (tasks.md P95-T2): a labelled &lt;aside&gt; with consumer-supplied words and the nation&#x27;s
+     name wrapped in its own lang attribute so assistive technology pronounces and identifies the language accurately.
+     Every word here is a placeholder: replace it with your organisation&#x27;s own approved acknowledgement and the accurate
+     BCP 47 language subtag for the nation or language group named. No dedicated component is needed. --&gt;
+&lt;aside
+  class=&quot;information-callout&quot;
+  role=&quot;note&quot;
+  aria-labelledby=&quot;acknowledgement-of-country-heading&quot;
+&gt;
+  &lt;h2 id=&quot;acknowledgement-of-country-heading&quot;&gt;Acknowledgement of Country&lt;/h2&gt;
+  &lt;p&gt;
+    Example Organisation acknowledges the
+    &lt;span lang=&quot;xdk&quot;&gt;Gadigal&lt;/span&gt; people of the &lt;span lang=&quot;xdk&quot;&gt;Eora&lt;/span&gt; Nation as the
+    Traditional Custodians of the land on which we work, and pays respect to Elders past and
+    present.
+  &lt;/p&gt;
+&lt;/aside&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="inline-edit-form-inline-create">
         <h2 id="inline-edit-form-inline-create">Inline edit form: add in place, with a full editor beside it</h2>
         <p>Uses <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>, <a href="/components/dialog/">dialog</a>. Tags: create, quick add, draft, focus return, dialog. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/inline-edit-form/inline-create.html">Source</a>.</p>

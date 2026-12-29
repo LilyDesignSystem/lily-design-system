@@ -68,8 +68,11 @@ generations of a design language, product families, light and dark. Lily has the
 "the NHS England theme in our colours" has to fork a 4,000-line stylesheet.
 
 **Proposal.** Document and test a **brand overlay**: a short stylesheet of at most about twenty custom properties (the
-`--color-*` roles, `--radius-*`, `--lily-font-body-latin`) loaded after any base theme, scoped by `[data-brand="..."]` so it
-composes with `[data-theme]` and the theme-picker. Ship one worked example and a `--check` that an overlay only sets
+`--color-*` roles, `--lily-focus-ring`, `--radius-*`, `--lily-font-body-latin`) loaded after any base theme, scoped by `[data-brand="..."]` so it
+composes with `[data-theme]` and the theme-picker. Ship worked examples ([`brand-overlays/example.css`](../../brand-overlays/example.css) for a full
+brand overlay, and [`brand-overlays/accent-only.css`](../../brand-overlays/accent-only.css) for a three-token accent-only overlay setting
+`--color-primary`, `--color-primary-content` and `--lily-focus-ring` — the shadcn/ui and Radix "pick an accent" choice without a new theme,
+tasks.md P95-T16) and a `--check` (`bin/check-theme --overlay`) that an overlay only sets
 documented tokens and leaves no content pair under 4.5:1. This overlaps the theme generator in
 [daisyui-lessons](../lessons/daisyui/index.md) item 3: build the overlay format first and let the generator emit it.
 

@@ -786,7 +786,7 @@ OVERLAY_COLOUR_PAIRS = [
     ("--lily-on-brand", "--lily-brand"),
 ]
 OVERLAY_TOKENS = {t for pair in OVERLAY_COLOUR_PAIRS for t in pair} | {
-    "--radius-selector", "--radius-field", "--radius-box", "--lily-font-body-latin",
+    "--lily-focus-ring", "--radius-selector", "--radius-field", "--radius-box", "--lily-font-body-latin",
 }
 GENERIC_FAMILIES = ("serif", "sans-serif", "monospace", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace", "cursive", "fantasy")
 
@@ -830,6 +830,11 @@ def overlay_check(paths) -> int:
                 ratio = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
                 if ratio < AA:
                     errors.append(f"{base}: {fg} on {bg} is {ratio:.2f}:1, below 4.5:1")
+        focus_ring = tokens.get("--lily-focus-ring")
+        if focus_ring is not None and parse_color(focus_ring, tokens) is None:
+            errors.append(
+                f"{base}: --lily-focus-ring is not a colour this check can read (use hex, rgb(), hsl(), oklch(), or var() of a token set in this overlay)"
+            )
         font = tokens.get("--lily-font-body-latin")
         if font is not None:
             last = font.split(",")[-1].strip().strip("\"'").lower()

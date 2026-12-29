@@ -1,0 +1,24 @@
+/* ============================================================================
+ * Brand overlay: accent-only (spec/visual-identity, tasks.md P95-T16).
+ *
+ * The smallest useful overlay — the "pick an accent" choice (shadcn/ui, Radix)
+ * without forking or authoring a new theme. It overrides only the primary
+ * accent, its accessible foreground pair, and the keyboard focus ring; every
+ * surface, border, typography and spacing token stays the base theme's own.
+ *
+ * Load it AFTER any base theme stylesheet and set data-brand="accent-only" on
+ * the root element:
+ *
+ *   <html data-theme="light" data-brand="accent-only">
+ *
+ * Verified by `bin/check-theme --overlay`: --color-primary-content on
+ * --color-primary meets WCAG AA (at least 4.5:1; here 8.0:1), and
+ * --lily-focus-ring follows the same colour (or set a distinct high-contrast
+ * colour when your accent is light on a dark base theme).
+ * ========================================================================== */
+
+:root[data-brand="accent-only"] {
+  --color-primary: #0f5c4c;
+  --color-primary-content: #ffffff;
+  --lily-focus-ring: var(--color-primary);
+}

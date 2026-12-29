@@ -38,5 +38,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/information-callout/",
   "markdown": "https://lilydesignsystem.com/components/information-callout.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/information-callout/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/information-callout/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Acknowledgement of Country",
+      "path": "recipes/information-callout/acknowledgement-of-country.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/information-callout/acknowledgement-of-country.html"
+    }
+  ]
 }

@@ -5193,8 +5193,11 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       `united-arab-emirates-aegov-design-system`, `argentina-poncho` and `united-nations`; tokens, provenance headers,
       `references.tsv`, `fonts.tsv` and `identity-changes.tsv` rows, every pair at least 4.5:1 and muted text passing; all
       nine picker catalogs and the site list 74 themes.
-- [ ] P95-T2 An Acknowledgement of Country recipe: a labelled `<aside>`, consumer-supplied words, the nation's name with
-      its own `lang`. Recipe and an HTML example page; no component.
+- [x] P95-T2 An Acknowledgement of Country recipe: a labelled `<aside>`, consumer-supplied words, the nation's name with
+      its own `lang`. Recipe and an HTML example page; no component. _(Done 2026-12-29:
+      `recipes/information-callout/acknowledgement-of-country.html`, listed in `recipes/index.md`, and
+      `lily-design-system-html-css-js-examples/pages/acknowledgement-of-country.html`; verified with
+      `bin/check-recipes` and `bin/generate-api-docs`.)_
 - [ ] P95-T3 A Te Reo Māori label pack, `mi-001`, as an unreviewed draft in every `*-locale-translations` package; ask for
       a native-speaker review.
 - [x] P95-T4 A table in spec/accessibility mapping each region's law or standard (RGAA 4.1, EN 301 549 and the Web
@@ -5230,8 +5233,9 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 - [ ] P95-T14 Editor-family themes, by evidence: One Dark, Catppuccin (Latte, Mocha), Tokyo Night, Solarized (light,
       dark), Gruvbox, Rosé Pine, Night Owl, Ayu; each licence read and each pair checked.
 - [ ] P95-T15 A `--lily-theme-family` so a picker can offer a family's light and dark pair with "follow the system".
-- [ ] P95-T16 A documented accent-only brand overlay (primary, its content pair and the focus ring), the shadcn/ui and Radix
-      "pick an accent" choice without a new theme.
+- [x] P95-T16 A documented accent-only brand overlay (primary, its content pair and the focus ring), the shadcn/ui and Radix
+      "pick an accent" choice without a new theme. _(Done 2026-12-29: `brand-overlays/accent-only.css`, `--lily-focus-ring`
+      support in `bin/check-theme --overlay`, and documentation in `spec/visual-identity/index.md`.)_
 - [x] P95-T17 Home page theme row. Done 2026-12-17: twelve theme buttons in the site's hero (light, dark and ten from
       [lessons/popular-themes](spec/lessons/popular-themes/index.md)); a press applies the theme through the header's
       theme picker, which keeps it, and `aria-pressed` marks the current one.

@@ -97,5 +97,9 @@
       <li><code>children</code>: slot (required) -- callout content to display</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;aside&gt;</code> element</li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/information-callout/acknowledgement-of-country.html">Acknowledgement of Country</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->
