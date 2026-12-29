@@ -1,10 +1,40 @@
 // Exercise the CLI in a small checkout. No dependency installation or real coverage run.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+
+const blazorHelpers = execFileSync("bin/list-helper-packages", ["blazor"], {
+    cwd: new URL("../", import.meta.url),
+    encoding: "utf8",
+})
+    .trim()
+    .split("\n")
+    .map((name) => name.replace(/^lily-design-system-/, ""));
+
+function fakeCoverlet(root, write) {
+    for (const key of ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers])
+        mkdirSync(join(root, "lily-design-system-" + key));
+    write(
+        "bin/dotnet",
+        `#!/bin/sh
+set -eu
+test "$1" = test
+test "$4" = --results-directory
+test "$6" = --
+assembly=$(basename "$2" .Tests.csproj)
+test "$7" = "DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include=[$assembly]*"
+echo "$2" >> ../projects
+cat > "$5/coverage.cobertura.xml" <<EOF
+<coverage lines-covered="4" lines-valid="5" branches-covered="1" branches-valid="2">
+  <packages><package name="$assembly" /></packages>
+</coverage>
+EOF
+`,
+    );
+}
 
 function fixture(t) {
     const root = mkdtempSync(join(tmpdir(), "lily-floor-"));
@@ -66,22 +96,20 @@ test("CI measures every package in the floor exactly once", () => {
         .filter((row) => row && !row.startsWith("#"))
         .map((row) => row.split("\t")[0]);
     assert.deepEqual(groups.sort(), keys.sort());
+    assert.deepEqual(
+        keys.filter((key) => key.startsWith("blazor-")),
+        ["blazor-headless", "blazor-headless-identifiers", ...blazorHelpers].sort(),
+    );
+    assert.ok(workflow.includes("contains(matrix.suites, 'blazor-')"));
 });
 
 test("updating the floor never writes a regression, even with a new package", (t) => {
     const { root, invoke, write, read } = fixture(t);
-    mkdirSync(join(root, "lily-design-system-blazor-headless"));
+    fakeCoverlet(root, write);
     mkdirSync(join(root, "docs"));
     mkdirSync(join(root, "node_modules/.bin"), { recursive: true });
     write("node_modules/.bin/prettier", "#!/bin/sh\ncat\n");
     write("bin/pnpm", '#!/bin/sh\ntest "$1" = build\n');
-    write(
-        "bin/dotnet",
-        `#!/bin/sh
-for dir do :; done
-echo '<coverage lines-covered="4" lines-valid="5" branches-covered="1" branches-valid="2"/>' > "$dir/coverage.cobertura.xml"
-`,
-    );
     const original = "blazor-headless\t1\t0\n";
     write("coverage-floor.tsv", original);
     write("docs/coverage.md", "previous");
@@ -97,6 +125,33 @@ echo '<coverage lines-covered="4" lines-valid="5" branches-covered="1" branches-
     assert.match(read("coverage-floor.tsv"), /web-components-headless\t1\t0\n/);
     assert.match(read("docs/coverage.md"), /80\.0%/);
     assert.match(read("docs/coverage-badge.svg"), /coverage: 80%/);
+});
+
+test("Blazor measures the requested assembly alone, even when helpers reference other projects", (t) => {
+    const { root, run, write, read } = fixture(t);
+    fakeCoverlet(root, write);
+    write("coverage-floor.tsv", "blazor-calendar\t1\t1\n");
+    const result = run("--only", "blazor-calendar");
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(read("projects"), "tests/LilyDesignSystem.Blazor.Calendar.Tests.csproj\n");
+    for (const packages of [
+        "",
+        '<package name="LilyBlazorHeadless" />',
+        '<package name="LilyDesignSystem.Blazor.Calendar" /><package name="LilyBlazorHeadless" />',
+    ]) {
+        write(
+            "bin/dotnet",
+            `#!/bin/sh
+echo '<coverage lines-covered="4" lines-valid="5" branches-covered="1" branches-valid="2">${packages}</coverage>' > "$5/coverage.cobertura.xml"
+`,
+        );
+        const invalid = run("--only", "blazor-calendar");
+        assert.equal(invalid.status, 1);
+        assert.match(
+            invalid.stderr,
+            /expected coverage of LilyDesignSystem\.Blazor\.Calendar alone/,
+        );
+    }
 });
 
 test("invalid filters and conflicting modes never measure or update anything", (t) => {

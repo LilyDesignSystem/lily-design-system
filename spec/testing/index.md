@@ -340,7 +340,14 @@ moved to the other matching option and back. Testing candidate confirmation with
 
 [`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/` and the Svelte, React, Vue,
 Solid, Web Components and Blazor headless catalogs. The badge in the repository index uses total covered lines divided by
-total measured lines. The remaining catalogs and helper packages still need floors (P99-T9).
+total measured lines. The Blazor identifier catalog and all 21 Blazor helpers have separate rows. The remaining
+catalogs and other frameworks’ helpers still need floors (P99-T9).
+
+Each Blazor test project runs with a Coverlet inclusion filter for its own production assembly. The report must
+contain exactly that assembly. This keeps, for example, the calendar’s use of the date/time picker from counting
+the picker twice. The check measures .NET lines and branches. It does not measure JavaScript interop files.
+`bin/coverage-report.test.mjs` compares the Blazor floors with `bin/list-helper-packages blazor` and the complete
+set of floors with the CI matrix.
 
 Run `bin/ci --job coverage-floor` to check all measured packages or append a comma-separated list of keys from
 `coverage-floor.tsv` to check a subset. Each package has separate limits for uncovered lines and branches.

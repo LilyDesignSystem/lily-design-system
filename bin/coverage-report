@@ -133,18 +133,32 @@ function findFile(dir, name) {
     return null;
 }
 
-function coverletCoverage(dir, project) {
+function coverletCoverage(dir, project, assembly) {
     const out = mkdtempSync(join(tmpdir(), "lily-coverage-"));
     try {
         execFileSync(
             "dotnet",
-            ["test", project, "--collect:XPlat Code Coverage", "--results-directory", out],
+            [
+                "test",
+                project,
+                "--collect:XPlat Code Coverage",
+                "--results-directory",
+                out,
+                // Helpers reference other Lily projects. Count each assembly in its own suite.
+                "--",
+                `DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include=[${assembly}]*`,
+            ],
             {
                 cwd: join(top, dir),
                 stdio: ["ignore", "ignore", "inherit"],
             },
         );
-        const xml = readFileSync(findFile(out, "coverage.cobertura.xml"), "utf8");
+        const report = findFile(out, "coverage.cobertura.xml");
+        if (!report) throw new Error(dir + ": no Coverlet report written");
+        const xml = readFileSync(report, "utf8");
+        const packages = [...xml.matchAll(/<package\s[^>]*?\bname="([^"]+)"/g)];
+        if (packages.length !== 1 || packages[0][1] !== assembly)
+            throw new Error(`${dir}: expected coverage of ${assembly} alone`);
         const attr = (n) =>
             Number((xml.match(new RegExp(`<coverage[^>]* ${n}="([^"]+)"`)) || [])[1]);
         return {
@@ -171,6 +185,49 @@ function catalog(key, name, extensions, exclude = []) {
     };
 }
 
+function blazor(key, name, assembly, tests = "tests") {
+    return {
+        key: "blazor-" + key,
+        name: "Blazor " + name,
+        run: () =>
+            coverletCoverage(
+                "lily-design-system-blazor-" + key,
+                `${tests}/${assembly}.Tests.csproj`,
+                assembly,
+            ),
+    };
+}
+
+const blazorHelpers = [
+    "calendar",
+    "color-picker",
+    "data-grid",
+    "date-time-picker",
+    "filter",
+    "gantt-chart",
+    "kanban-board",
+    "link-picker",
+    "locale-picker",
+    "locale-translations",
+    "markdown-editor",
+    "menu-picker",
+    "motion-picker",
+    "org-editor",
+    "picker-bar",
+    "search-picker",
+    "settings-picker",
+    "share-picker",
+    "text-size-picker",
+    "theme-picker",
+    "time-zone-picker",
+].map((slug) => {
+    const name = slug
+        .split("-")
+        .map((word) => word[0].toUpperCase() + word.slice(1))
+        .join("");
+    return blazor(slug, name, "LilyDesignSystem.Blazor." + name);
+});
+
 const PACKAGES = [
     { key: "shared", name: "shared/ (pure modules)", run: () => vitestCoverage("shared") },
     catalog("svelte-headless", "Svelte", "{ts,svelte}"),
@@ -181,15 +238,14 @@ const PACKAGES = [
         "components/test-act.ts",
     ]),
     catalog("web-components-headless", "Web Components", "ts"),
-    {
-        key: "blazor-headless",
-        name: "Blazor headless",
-        run: () =>
-            coverletCoverage(
-                "lily-design-system-blazor-headless",
-                "tests/LilyBlazorHeadless.Tests/LilyBlazorHeadless.Tests.csproj",
-            ),
-    },
+    blazor("headless", "headless", "LilyBlazorHeadless", "tests/LilyBlazorHeadless.Tests"),
+    blazor(
+        "headless-identifiers",
+        "headless identifiers",
+        "LilyBlazorHeadless.Identifiers",
+        "tests/LilyBlazorHeadless.Tests",
+    ),
+    ...blazorHelpers,
 ];
 
 const pct = (m) => (m && m.total ? (100 * m.covered) / m.total : null);
@@ -322,7 +378,8 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with coverlet, which reports lines and branches.
+The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
+Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.
 
 \`coverage-floor.tsv\` records the maximum number of uncovered lines and branches per package. Check a single package
 with \`bin/coverage-report --floor-only --only react-headless\`. After improving coverage, run

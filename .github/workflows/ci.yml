@@ -653,6 +653,10 @@ jobs:
           - react-headless
           - vue-headless,solid-headless
           - web-components-headless
+          - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
+          - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
+          - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker
+          - blazor-share-picker,blazor-text-size-picker,blazor-theme-picker,blazor-time-zone-picker
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -661,7 +665,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-      - if: contains(matrix.suites, 'blazor-headless')
+      - if: contains(matrix.suites, 'blazor-')
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "11.0.x"
