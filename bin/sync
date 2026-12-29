@@ -79,7 +79,8 @@ def tree(root, pattern="*"):
     return sorted(f.relative_to(root) for f in root.rglob(pattern) if f.is_file() and f.name != ".DS_Store")
 
 
-agents = tree(top / "AGENTS")
+# Only repository instructions belong in the copies. Skip local settings such as .claude/settings.local.json.
+agents = [f for f in tree(top / "AGENTS") if not any(part.startswith(".") for part in f.parts)]
 for target in os.environ["AGENTS_TARGETS"].split():
     for f in agents:
         same(top / "AGENTS" / f, top / target / "AGENTS" / f)
@@ -151,7 +152,7 @@ if [ "$mode" = "--check" ]; then
 fi
 
 for implementation in $agents_targets; do
-    rsync -av "$top/AGENTS/" "$top/$implementation/AGENTS/"
+    rsync -av --exclude='.*' "$top/AGENTS/" "$top/$implementation/AGENTS/"
 done
 for themes_dest in $theme_targets; do
     mkdir -p "$top/$themes_dest"

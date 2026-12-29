@@ -19,9 +19,17 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
-## Release handoff — 2026-12-27
+## Release handoff — 2026-12-29
 
-See Phase 102 for the 0.10.0 release and the outstanding package checks. The 17 December notes below are historical.
+See Phase 104 for 0.12.0. The maintainer has kept publishing and deployment on hold while local fixes continue. The 17 December notes below are historical.
+
+P50-T6 now has nine runners, including Blazor, Android Compose and SwiftUI.
+`bin/test-packed-clinical-transitions` also runs the suites against locally built packages.
+Alpine.js ships static clinical snippets and Nunjucks renders these components on the server. Neither has an in-place client update.
+HC-T6 step 3 needs a decision. An unavailable list hides its supplied entries on mobile while the web lists show them.
+
+P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The Svelte calendar uses the new shared event layout. The other calendar ports are next.
+The Svelte template split still needs a maintainer decision.
 
 ## Work in progress handoff — 2026-12-17
 
@@ -1303,6 +1311,31 @@ a task was measured on 2026-10-21; re-measure before closing it.
       selection, column state and windowing into tested pure modules in `shared/` (as `grid-navigation.ts` was), Svelte
       first, then each port.
       Verify: each Svelte component under ~1,000 lines; new `shared/*.test.ts`; all helper suites green.
+      _(2026-12-28, Blazor grid: `GridPipeline.cs` now handles column order, filtering, stable sorting, paging,
+      windowing and scroll-to-reveal. A regression test first reproduced stale selection ids when only `RowId`
+      changed. The grid now refreshes the ids independently of its cell cache. All 417 tests passed. The remaining
+      grid state and editing logic, the Blazor board and chart and the Svelte template decision stay open.)_
+      _(2026-12-29) The Blazor grid now uses `GridState.cs` for sorting, selection and columns and `GridEditing.cs`
+      for drafts, parsing, comparisons and validation. Tests cover select-all scope, delayed callbacks, extreme
+      comparer results, unchanged dates and links, and changes to person lists while editing or undoing.
+      Kanban, Gantt and calendar now share regression tests for typed dates. All 443 grid, 130 board, 167 chart
+      and 113 calendar tests passed.
+      _(2026-12-29)_ Blazor now uses `KanbanLayout.cs` for the board view and windowing and `KanbanMoves.cs`
+      for move rules. The board keeps a tab stop after a search, and notices a reused selection list. A regression
+      test caught double counting during async moves into a strict column in Svelte, Vue, Angular, HTML,
+      Web Components and Blazor. All six now determine which cards fit before starting moves. React and Solid
+      already passed that case.
+      _(2026-12-29)_ Blazor uses `GanttLayout.cs` for the task tree, search, filtering, sibling order and windowing,
+      and `GanttTimeline.cs` for columns, markers, zoom and moves. Search reveals collapsed matches and keeps
+      their ancestors. Visible exports follow the displayed order and all-task exports keep the full tree.
+      Moving an off-chart edge by keyboard could jump to the first column. The fix covers Blazor and all
+      eight web ports. The shared layout passed 23 tests at 100% coverage and the eight web chart suites
+      passed 2,485 tests. Blazor passed 183 chart tests.
+      _(2026-12-29)_ The Svelte calendar uses `shared/calendar-layout.ts` for event placement, agenda days,
+      marked ranges and export rows. Rendering clips long events to the shown days, including month padding.
+      Invalid dates no longer stall the event or agenda loop. Six shared tests passed at 100% coverage, along
+      with the 231 Svelte calendar tests, type check and package build. The other calendar ports and the
+      Svelte template decision remain open.
 - [x] **P12-T12 Themes honour the preference pickers.** None of the 57 themes styles `data-text-size` or `data-motion`;
       _(2026-10-29: every theme carries a pinned "Text size and motion preferences" section (seven `data-text-size` steps in %, `data-motion="reduce"` at 0.01ms), enforced by `bin/check-theme` rules 5 and 13. Open: a Playwright run in an example app showing the change; decide whether the three steps below `normal` (80/90/95%) conflict with the responsive rule that text never shrinks below 1rem)_
       only the docs site's `style.css` maps text size. Add the seven-step size scale and a `data-motion="reduce"` rule
@@ -2337,6 +2370,11 @@ T3, then T4 and T5 together, then T6 to T8.
       lint failed on six `java.time` calls in `MoreScreens.kt` and `PatientScreens.kt` that need API 26 while `minSdk` is
       24, so those screens would crash on Android 7. Fixed the same day with `java.text` (strict, UTC), no new dependency; lint
       has 0 errors, and a test that an impossible date (30 February) or month (13) is still an error fails on a lenient parse.)_
+      _(2026-12-28: the catalog audit on the iPhone 18 Pro (iOS 27.2) and iPhone 17 Pro (iOS 26.1) simulators
+      reports possible clipping of `UISearchBarTextField` at larger Dynamic Type sizes. The original example
+      app also failed on iOS 27.2. Showing the search drawer and shortening the prompt independently failed
+      to clear the report. Separate search field screenshots showed the entire original prompt at both
+      `accessibility3` and `accessibility5` on both simulators. The audit still fails. No exclusions added.)_
 - [x] **P44-T6 Publish through an export repository.** Done 2026-11-23: `bin/publish-swift` and `make publish-swift TAG=…` (subtree split, a never-moved tag, the receipt gate), the `LilyDesignSystem/lily-design-system-swift` repository and tag 0.1.0; a fresh SwiftPM project resolved the tag and built. The GitHub export only: the Codeberg and GitLab mirrors need repositories created there. Original: `make publish-swift` pushes the package subtree to a read-only
       `lily-design-system-swift` repository and tags it; record why in [monorepo-github-pages](spec/monorepo-github-pages/index.md)
       (SwiftPM needs `Package.swift` at a repository root). Ask before the first push.
@@ -2600,6 +2638,23 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       beginning with T1 to T4; published per runtime and package version. Add the conflicting list and the stale reason to the worked
       hazard log, and ids to `spec/healthcare-ui/requirements.md`. Verify: each planted defect fails in each runtime that has the part.
       _(2026-12-09, first part: `shared/clinical-transitions.ts` holds ten transitions, HC-T1 to HC-T10 in the register (a result masked, withdrawn, corrected, replaced by another patient's, and its words gone blank four ways; a list with an entry told none known, and another patient's; an override reason after a new card, after it is no longer offered, and on the same card), each a mounted component given one complete set of props after another, with what it must and must not show in text and attributes. Runners in Svelte (rerender), React (rerender), Vue (reactive props and slot), Solid (a signal) and Web Components (attributes) apply each step through the framework's own update; all pass. Planted defects, each run in all five: a blank label taken for words (HC-T5 fails), no conflict found (HC-T6), the status read once at mount (HC-T1 and HC-T3; Vue and React also HC-T2, Web Components every transition, since its defect stops all updates) and one identity for every card (HC-T8). `bin/generate-clinical-transitions` publishes `spec/healthcare-ui/transitions.md` with each runtime's package and version; its `--check` is in `bin/test`. The worked hazard log's conflicting list (4) and stale reason (5) were already there; their evidence, and that of 2 and 6, now names the transitions. Left: runners for Blazor (a C# reading of the table), Alpine.js, the Nunjucks client script, Swift and Kotlin; and running against the packed packages rather than source. Open when saved: cspell flags "Nunjucks" in `bin/generate-clinical-transitions`, though the word is used throughout the repository; check whether the spell check covers `bin/` before rewording.)_ _(2026-12-17, Angular: `components/clinical-transitions.spec.ts` runs the table with `ComponentRef.setInput`, a prop a step leaves out set back to the input's own default, and a record list through a host whose signal holds the step and its projected entries; all ten pass. Planted defects: a blank label taken for words fails HC-T5, no conflict found HC-T6, the status read once at mount HC-T1 and HC-T2 (the plant froze the missing and withdrawn checks; the preliminary label still read the live status, so HC-T3 passed), and one identity for every card HC-T8. The shared table now reads `step.props["dismissLabel"]`, as Angular's `noPropertyAccessFromIndexSignature` requires. `bin/generate-clinical-transitions` lists six runtimes.)_
+      _(2026-12-28, Blazor: bUnit runs all ten transitions on mounted components with parameter and child content updates.
+      The generator exports the shared table as JSON, reads the Blazor package version and checks the fixture for drift.
+      All ten passed. Four isolated mutations failed as expected. Blank words failed HC-T5, an ignored conflict HC-T6,
+      status frozen on mount HC-T1 through HC-T3, and a constant card identity HC-T8. Seven runtimes now run the table.)_
+      _(2026-12-28, Android: `ClinicalTransitionTest.kt` recomposes one mounted component per case under Robolectric.
+      HC-T6 step 3 failed against the web expectation. The test records the existing mobile behavior for that step
+      pending review. The other steps agree. Four isolated mutations failed as expected. Blank words failed HC-T5,
+      a missed conflict HC-T6, status frozen on mount HC-T1 through HC-T3, and a shared card identity HC-T8.
+      The Android build and `checkNoMaterial` passed. The generator checks the version, runner, case ids and JSON fixture.)_
+      _(2026-12-28, local package checks: `bin/test-packed-clinical-transitions` runs the suites in isolated consumers.
+      All ten tests passed for each of six npm tarballs, the Blazor NuGet package and the Android release AAR with
+      its core JAR, including the Android exception above. These are local builds.)_
+      _(2026-12-28, SwiftUI: all ten XCUITests passed against the local package and an isolated copy of its SwiftPM
+      sources on iOS 27.2. They inspect the accessibility tree and observation style fields, operate the picker
+      and verify the dismissal callback. Four isolated faults failed as expected on iOS 26.1. Blank words failed
+      HC-T5, a missed conflict HC-T6, a frozen status HC-T1 to HC-T3 and a constant card identity HC-T8.
+      SwiftUI shares the HC-T6 step 3 exception with Android. Keep this open pending the decision above.)_
 - [x] **P50-T7 Say which published versions are affected.** Check the distributed packages for T1 to T5, and record affected and fixed
       versions in the changelogs. Verify: from the registry tarballs.
       _(2026-11-25, from the registry's tarballs. Run in Chromium: React 0.13.1 (T2, T3, T4, T5) and Web Components 0.15.1 (T1, T3).
@@ -3793,7 +3848,7 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       lays it out late, and a key pressed before then went to `<body>` (19 of 20 runs). `shared/sortable-focus.ts` now reads
       the button's box after restoring, in Svelte, React, Vue, Solid, Angular and Blazor; with it the Solid app passed 40 of 40. The spec fails in WebKit and Firefox with the restore removed. Left: publish the fix, then drop the Firefox
       `test.fixme` in the Solid app's `e2e/sortable-priorities.spec.ts`, which installs solid-headless from npm.
-- [ ] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
+- [x] **P77-T2 The words to announce a move.** Document a position template paired with `status` (polite) in the
       component docs and every example demo; add the strings to a `sortable` section of the label packs as unreviewed drafts.
       Verify: the example-app spec reads the status after a move.
       Progress 2026-12-10: the SvelteKit `/sortable-priorities` page pairs the list with a polite status line and its spec
@@ -3804,6 +3859,10 @@ From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index
       checks pack keys against them) before 63 draft translations.
       Later the same day: the polite status after a move is in every example app but Solid's (P77-T1), each spec reading
       it. Left: the `sortable` label-pack section.
+      Done 2026-12-28. All 64 packs include `sortable.moveAnnouncement` with the item, one-based position and
+      count. The 63 translations outside English are unreviewed drafts. The TypeScript and Blazor loaders format
+      both numbers and preserve literal text in the item name. All nine npm packages passed their tests and builds,
+      all 18 Blazor tests passed, and both Chromium checks in the SvelteKit sortable priorities example passed.
 - [x] **P77-T3 Move to the top and the bottom.** Optional `moveFirstLabel` and `moveLastLabel` add two buttons, aria-disabled
       at the ends, in every catalog. Verify: tests in every catalog; focus stays on the pressed button.
       Done 2026-12-13: `sortable-list-item-first` before move up and `sortable-list-item-last` after move down, each only
@@ -5491,9 +5550,9 @@ only when two applications write the same code.
       The HTML, Alpine and Nunjucks `field` parts are optional markup the consumer writes; found 2026-12-28 that their
       wrapper never got the documented `data-invalid`, so their shared script sets it now.
       Also fixed 2026-12-28: `go-to-top` and `section-link` had no `href` default in several ports (in React, Vue and
-      Solid an unfocusable `<a>`), and `section-list-item` had no `current` in React, Solid and Nunjucks. Left for a
-      decision: `description-list` renders `label` as `aria-label` everywhere but Svelte. `lily-file-upload` also lacked
-      `data-drop-zone` (fixed).
+      Solid an unfocusable `<a>`), and `section-list-item` had no `current` in React, Solid and Nunjucks.
+      Svelte now renders the `description-list` label (P104-T7). `lily-file-upload` reflects `drop-zone` and clears
+      `data-drag-over` when disabled. Its 12 tests and four Storybook stories passed.
 - [x] P96-T77 (done 2026-12-27) Keystrokes lost when a framework drew between a component's own `input` listener and its
       handler: Solid `Combobox` (first character) and Solid and React `MentionsInput` (`@ad` became `d`), in Chromium and
       WebKit. Typed in real browsers: Svelte, Vue and Angular were right in both components, React in `Combobox`. jsdom
@@ -6015,9 +6074,12 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 - [ ] **P102-T7 Reconcile dependency ranges.** `pnpm deps:check` still flags the TypeScript toolchains, the Eleventy
       Nunjucks alias, Svelte packaging pins and internal dependency ranges. Preserve documented compatibility when
       reconciling them. Check frozen installs and the packed consumers before tightening any public range.
-- [ ] **P102-T8 Check the generated site format.** A broader Prettier check flags the generated ScrollerVideo Svelte page
+- [x] **P102-T8 Check the generated site format.** A broader Prettier check flags the generated ScrollerVideo Svelte page
       outside the normal format scope. Reconcile the generator and formatter before extending the check. Verify with
       `bin/generate-site-pages --check` and the site build.
+      _(2026-12-28: Prettier now leaves the 674 generated detail routes to their generators. Verified the
+      index and chooser stay eligible. A malformed example now fails regeneration before overwriting curated
+      source. Both site generator checks, the golden tests including the wrapped example and `pnpm build` passed.)_
 
 ### 0.10.0 release handoff — 27 December 2026
 
@@ -6058,17 +6120,16 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       corrected in every language and the English page's facts; 63 translations still say "eight frameworks", that Alpine.js
       has no helpers or example app, and name no .NET MAUI, Swift, Kotlin or task skills. A list of those skills needs new
       markup, so it has to be translated at the same time, because `bin/check-site-page-translations` compares structure.)_
-- [ ] **P103-T10 Finish the last stale theme counts.** _(Added 2026-12-28.)_ Themes are 74. The site pages, their
-      translations and most docs are corrected, and `bin/check-counts` now reads the English pages while
-      `bin/check-site-page-translations` holds each translation to its English numbers. Still old, because these files
-      carry a contact address and the tooling refused a rewrite, so they need editing by hand:
-      `INSTALL.md` (the root one); the `compare/lily-design-system-and-dhcw-design-system` route ("against 583", now
-      674; then `bin/extract-site-pages`); `index.md` of the html, svelte, vue and web-components theme pickers and of
-      nunjucks-gantt-chart; `lily-design-system-themes/CITATION.cff`, with the matching line in
-      `bin/sync-special-files` and the package's `INSTALL.md`.
-- [ ] **P103-T11 Translations of the Figma page lag the English.** _(Added 2026-12-28.)_ All 63 translations of
+- [x] **P103-T10 Finish the last stale theme counts.** Updated the install guides, package metadata, picker and
+      Gantt chart documentation, and the DHCW comparison (674 components). `bin/sync-special-files` counts stylesheets in
+      `themes/` for the install guides and citations. Verified 74 with `bin/check-counts`, `bin/sync-special-files --check` and
+      `bin/check-site-page-translations` on 2026-12-28.
+- [x] **P103-T11 Translations of the Figma page lag the English.** _(Added 2026-12-28.)_ All 63 translations of
       `lily-figma` lack the English sentences that say neither import path has been tested, and what was checked
       (Terrazzo and Style Dictionary load the token files). Translate them.
+      On 2026-12-28 the English page and 63 draft translations now distinguish the untested imports from the
+      2026-10-29 parser checks. The historical check makes no claim about today's file count. Verified all 121 Markdown
+      copies, site extraction and the translation check, including two missing tool names in an isolated test.
 - [ ] **P103-T6 Dependencies held back.** The Web Components Solid recipe is on `jsdom` 31 and `vitest` 5.
       `@testing-library/jest-dom` stays on 7 until `vite-plugin-solid` accepts 8. `npm audit` there reports high
       severity findings in the `parse5` under `babel-plugin-jsx-dom-expressions` (a test-time dependency); the
@@ -6083,21 +6144,24 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
 ## Phase 104 — Handoff on 28 December 2026
 
 Done before the handoff: `node-forge` 1.5.0 and current sibling package floors (`fbbb35dab4`), and the 0.12.0 version bumps
-and changelogs (48 packages). The maintainer asked to hand off without further testing or publishing.
+and changelogs (48 packages). The maintainer resumed local verification and fixes on 28 December. Publishing and
+deployment remain on hold (P104-T2 through T4).
 
-- [ ] **P104-T1 (P1) Verify the 0.12.0 release commit.** The full `bin/test` did not finish on it. The first run failed only
-      on a stale `spec/healthcare-ui/transitions.md`, which was regenerated; the rerun was stopped. Check the GitHub CI run
-      on `main` and fix anything red.
+- [x] **P104-T1 (P1) Verify the 0.12.0 release commit.** [GitHub CI](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52374103138)
+      succeeded on `d60b06e8a9` on 2026-12-28. Local checks also exposed two environment dependencies. `bin/sync` now
+      excludes hidden settings under `AGENTS/`, and the pre-push test disables signing only in its scratch repository.
 - [ ] **P104-T2 (P1) Tag and publish 0.12.0.** After CI is green: tag `v0.12.0`, then run `publish.yml` from `main` with
       `dist_tag` `next` and have the maintainer approve the `production` run (npm and NuGet; the changed versions are those
       in the release commit). Verify with `bin/check-registry-versions --days 0`. Promotion to `latest` is P103-T2.
 - [ ] **P104-T3 (P2) Deploy the docs site.** A `git commit-tree` "deploy:" commit on `github-pages/main`, never a force push.
 - [ ] **P104-T4 (P2) Release Swift 0.3.1.** `make publish-swift TAG=0.3.1` with green CI for `HEAD` (P103-T5); it fixes the
       `LilyUIExamples` compiler crash in 0.3.0.
-- [ ] **P104-T5 (P3) Confirm Dependabot is clear.** Pull requests 632 and 633 and alerts 2116 and 2117 should close by
-      themselves now that `main` has `node-forge` 1.5.0.
+- [x] **P104-T5 (P3) Confirm Dependabot is clear.** On 2026-12-28 GitHub reported pull requests 632 and 633
+      closed and alerts 2116 and 2117 fixed. No open alerts or pull requests remained.
 - [ ] **P104-T6 (P3) HTML examples dialog contrast, once in WebKit.** `e2e/accessibility.spec.ts` on
       `component.html?slug=dialog` passed only on retry in the 28 December weekly run. No cause known; the failure message
       now names the element.
-- [ ] **P104-T7 (P3) Decide `description-list`'s `label`.** Every catalog but Svelte renders it as `aria-label`; Svelte
-      accepts it and renders nothing.
+      On 2026-12-28 all 30 local WebKit runs passed with retries disabled. Keep open for the next failure with node details.
+- [x] **P104-T7 (P3) Decide `description-list`'s `label`.** Svelte now renders the optional label as `aria-label`
+      on the native list. A caller's explicit `aria-label` takes precedence. On 2026-12-28, 21 tests passed across
+      nine implementations. The list, item and dialog passed axe in Chromium, Firefox and WebKit.

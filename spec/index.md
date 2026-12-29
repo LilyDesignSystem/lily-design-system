@@ -43,7 +43,7 @@ coding agents.
 - [testing](testing/index.md): Per-framework test suites, Storybook coverage, Playwright helper and example suites, benchmark controls, axe, responsive sweep.
 - [frameworks](frameworks/index.md): The seven framework pairs (plus the unpaired, Web Components catalog), per-framework file shapes and idioms, the copy-pattern.
 - [headless-improvements](headless-improvements/index.md): Research note: what the helpers gained that the `*-headless` libraries should own — table-part props, a grid keyboard primitive, a shared core, unused headless components.
-- [helpers](helpers/index.md): The helper packages (one top-level subproject each): the 11 pickers and `picker-bar`, the grid-like helpers and editors, their contracts, manifests, tooltips, and publish pipeline.
+- [helpers](helpers/index.md): The helper packages (one top-level subproject each): the 11 pickers and `picker-bar`, the [data grid](helpers/index.md#data-grid-contract), the [Kanban board](helpers/index.md#kanban-board-contract), the [Gantt chart](helpers/index.md#gantt-chart-contract), the [calendar](helpers/index.md#calendar-contract), other grid-like helpers and editors, their contracts, manifests, tooltips, and publish pipeline.
 - [record-editor](record-editor/index.md): The record editor helper: the fields of one record in a form, a local draft that returns only what changed, validation, and a modal or side-panel dialog; the 1.0 contract.
 - [link-picker](link-picker/index.md): The link-picker button / disclosure-of-links HTML contract: a home icon opening the page links the app defines; leftmost in `picker-bar`.
 - [menu-picker](menu-picker/index.md): The menu-picker button / disclosure-panel HTML contract: a hamburger icon opening a dropdown of whatever the app provides.
@@ -55,7 +55,7 @@ coding agents.
 - [share-picker](share-picker/index.md): The share-picker button / disclosure-of-links HTML contract, arrow SVG icon, no `aria-haspopup`.
 - [search-picker](search-picker/index.md): The search-picker button / search-form disclosure HTML contract: magnifying-glass icon, ⏎ submit, GET to `/?<text>`.
 - [date-time-picker](date-time-picker/index.md): The date-time-picker field + trigger + APG dialog HTML contract, bare glyph 📅︎ — the one picker that is a form control.
-- [label-packs](label-packs/index.md): The 64 per-locale label packs for the data grid, kanban, calendar, Gantt and filter, their loaders (TypeScript, Nunjucks, Blazor) and the checks.
+- [label-packs](label-packs/index.md): The 64 per-locale label packs for the data grid, kanban, calendar, Gantt, filter and sortable lists, their loaders (TypeScript, Nunjucks, Blazor) and the checks.
 - [zone-names](zone-names/index.md): The Unicode CLDR time zone names, one pack per label-pack locale (64), their loaders in every catalog, and how the pickers use them.
 - [national-identifiers](national-identifiers/index.md): The 188 national personal identifier components, normalization, validation algorithms.
 - [national-identifiers-research-2026-12](national-identifiers-research-2026-12/index.md): Research of 2026-12-17 into national identifiers not yet covered, especially in Asia and Africa: coverage by region, candidates with sources, a priority order.
@@ -70,7 +70,7 @@ coding agents.
 - [llms-json-and-llms-txt](llms-json-and-llms-txt/index.md): The root and docs-site `llms.txt`/`llms.json` AI guidance files, the llms.txt convention, and why the two pairs' links differ.
 - [lessons](lessons/index.md): What Lily took from reviews of other design systems, health records and books, each a topic of planned work and what was declined.
 - [roadmaps-adoption](roadmaps-adoption/index.md): An advisory blueprint for Lily and the Roadmaps apps (2026-12-16), checked against the code: three theme tiers, RecordEditor with Field's hooks, and what is already planned or done.
-- [healthcare-ui](healthcare-ui/index.md): Planned work from research into clinical software (2026-11-13): the clinical view components, a clinical formatting module, patient banner rules and example pages; and what is declined.
+- [healthcare-ui](healthcare-ui/index.md): Clinical view components, formatting, patient banner rules, examples and [state transitions tested in seven web runtimes, Android Compose and SwiftUI](healthcare-ui/transitions.md).
 - [responsive](responsive/index.md): Responsive CSS rules: mobile first, intrinsic sizing before breakpoints, `rem` breakpoints, logical properties, reflow at 320px and 400% zoom; the themes' current state and how each rule is checked.
 - [competitive-position](competitive-position/index.md): Planned work answering COMPARE.md's "where the alternatives are stronger": the matrix, a proven Core tier, native primitives, the registry, DTCG tokens, the screen-reader matrix and a support policy.
 - [visual-identity](visual-identity/index.md): Planned work from a review of visual identity principles (2026-11-01): the identity policy, brand overlays, brand versus content colour, the logo slot, font licences and the icon contract.

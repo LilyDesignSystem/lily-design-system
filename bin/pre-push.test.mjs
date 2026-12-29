@@ -20,6 +20,9 @@ test("pre-push runs bin/ci for monorepo commits and tags, not for exports or del
             encoding: "utf8",
         }).trim();
     git("init", "-q");
+    // The scratch commits and annotated tag must not require the developer's signing key.
+    git("config", "commit.gpgsign", "false");
+    git("config", "tag.gpgsign", "false");
     mkdirSync(join(root, "bin"));
     mkdirSync(join(root, ".githooks"));
     copyFileSync(

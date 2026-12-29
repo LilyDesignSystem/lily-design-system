@@ -11,6 +11,11 @@ highlights.
 
 ## Unreleased
 
+- **Added** sortable list move announcements to all 64 label packs. The 63 translations outside English are unreviewed drafts.
+
+- **Fixed** in Web Components, disabling a file upload clears its drag indicator and prevents late file selections.
+- **Fixed** in Svelte, `DescriptionList` now applies an optional `label` to the native list as `aria-label`.
+
 ## 0.12.0 — 2026-12-28
 
 - **Added** to every Gantt chart that edits dates: a date or progress change can fail. `onTaskChange` may return a promise; the task is `aria-busy` until it settles.
