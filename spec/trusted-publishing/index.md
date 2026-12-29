@@ -76,6 +76,17 @@ enforces the metadata in `bin/test`, in CI, and as the first step of
 `publish.yml`; [docs/releasing.md](../../docs/releasing.md) § Monorepo
 publishing is the procedure.
 
+## Releasing to `latest` (2026-12-29)
+
+`publish.yml` can publish under `next`, but it cannot move a tag afterwards without a further permission, and moving tags by
+hand asks the maintainer to sign in once per package. So:
+
+- A release meant for `latest` is published with `dist_tag` left blank.
+- Versions already on `next` that should be `latest` get a **new patch version**, published straight to `latest` through
+  `publish.yml`: each gets a changelog line saying the code is unchanged. On 2026-12-29 that is 85 packages (0.13.0).
+- No npm token that bypasses two-factor authentication is created for this: npm ends direct publishing for such tokens on
+  2027-02-28 ([changelog](https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/)).
+
 ## Readiness picture (updated 2026-11-30)
 
 | Registry    | Trusted Publishing state                                                                                                  | Status                                                                                                                                                                                                                                                               |
