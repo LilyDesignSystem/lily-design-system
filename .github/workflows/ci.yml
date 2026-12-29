@@ -669,6 +669,15 @@ jobs:
           - solid-gantt-chart,solid-date-time-picker,solid-record-editor,solid-markdown-editor,solid-org-editor,solid-locale-translations
           - solid-link-picker,solid-locale-picker,solid-menu-picker,solid-motion-picker,solid-search-picker,solid-settings-picker
           - solid-picker-bar,solid-share-picker,solid-text-size-picker,solid-theme-picker,solid-time-zone-picker
+          - html-data-grid,html-calendar,html-color-picker,html-filter,html-kanban-board
+          - html-gantt-chart,html-date-time-picker,html-markdown-editor,html-org-editor,html-locale-translations
+          - html-link-picker,html-locale-picker,html-menu-picker,html-motion-picker,html-search-picker,html-settings-picker
+          - html-picker-bar,html-share-picker,html-text-size-picker,html-theme-picker,html-time-zone-picker
+          - web-components-data-grid,web-components-calendar,web-components-color-picker,web-components-filter,web-components-kanban-board
+          - web-components-gantt-chart,web-components-date-time-picker,web-components-record-editor,web-components-markdown-editor,web-components-org-editor,web-components-locale-translations
+          - web-components-link-picker,web-components-locale-picker,web-components-menu-picker,web-components-motion-picker,web-components-search-picker,web-components-settings-picker
+          - web-components-picker-bar,web-components-share-picker,web-components-text-size-picker,web-components-theme-picker,web-components-time-zone-picker
+          - alpine-calendar,alpine-data-grid,alpine-gantt-chart,alpine-kanban-board,alpine-markdown-editor,alpine-org-editor
           - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
           - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
           - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker

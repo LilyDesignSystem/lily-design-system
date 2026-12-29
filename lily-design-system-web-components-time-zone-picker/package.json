@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@lilydesignsystem/web-components-headless": "^0.20.0",
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "^31.3.0",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",

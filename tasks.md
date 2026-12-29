@@ -42,7 +42,7 @@ maintainer says; export Swift 0.3.1 (P104-T4: the dry run passed, the real one n
 the docs site is deployed; the macOS Swift job passed on retry;
 the two MAUI packages stay held.
 
-**P99-T9 remains open.** Next: the remaining helper families (Angular, HTML, Web Components, Nunjucks, Alpine)
+**P99-T9 remains open.** Next: the remaining helper families (Angular, Nunjucks)
 and remaining Vitest catalogs: add them to the coverage runner, its inventory test and the CI matrix together, then
 `bin/coverage-report --update-floor`.
 
@@ -5881,8 +5881,8 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       [spec/healthcare-ui](spec/healthcare-ui/index.md), then make the code, the comment and every port agree. Verify: shared vectors
       for 29, 30 and 31 of a month, run in every language.
 - [ ] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.**
-      On 2026-12-29 `bin/coverage-report` measured 117 packages, including the Blazor identifier catalog, all 21 Blazor
-      helpers, and all 22 Svelte, React, Vue and Solid helpers. Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
+      On 2026-12-29 `bin/coverage-report` measured 166 packages, including the Blazor identifier catalog, all 21 Blazor
+      helpers, all 21 HTML helpers, all 6 Alpine helpers, and all 22 Svelte, React, Vue, Solid and Web Components helpers. Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
       stored dates and times. The fixes preserve native digits in typed input. The suites also cover text roll-ups and
       switching between noon and midnight. Continue with the remaining catalogs and the other frameworks’ helpers.
       Verify that `docs/coverage.md` lists every package and `coverage-floor.tsv` has a row for each.

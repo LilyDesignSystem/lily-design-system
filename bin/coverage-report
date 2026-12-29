@@ -243,6 +243,15 @@ const helperSlugs = [
     "time-zone-picker",
 ];
 
+const alpineHelperSlugs = [
+    "calendar",
+    "data-grid",
+    "gantt-chart",
+    "kanban-board",
+    "markdown-editor",
+    "org-editor",
+];
+
 function helperName(slug) {
     return slug
         .split("-")
@@ -256,6 +265,15 @@ function buildLocalDependency(framework, slug, stack = new Set()) {
     if (built.has(key) || stack.has(key)) return;
     stack.add(key);
     const dir = "lily-design-system-" + key;
+    const manifestPath = join(top, dir, "package.json");
+    const manifest = existsSync(manifestPath)
+        ? JSON.parse(readFileSync(manifestPath, "utf8"))
+        : null;
+    if (manifest?.scripts && !manifest.scripts.build) {
+        built.add(key);
+        stack.delete(key);
+        return;
+    }
     const cwd = ensureInstalled(dir);
     buildLocalDependencies(framework, dir, stack);
     execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
@@ -338,6 +356,21 @@ const PACKAGES = [
         key: "solid-" + slug,
         name: "Solid " + helperName(slug),
         run: () => helperCoverage("solid", slug, /\.(ts|tsx)$/),
+    })),
+    ...helperSlugs.map((slug) => ({
+        key: "html-" + slug,
+        name: "HTML " + helperName(slug),
+        run: () => helperCoverage("html", slug, /\.ts$/),
+    })),
+    ...[...helperSlugs, "record-editor"].sort().map((slug) => ({
+        key: "web-components-" + slug,
+        name: "Web Components " + helperName(slug),
+        run: () => helperCoverage("web-components", slug, /\.ts$/),
+    })),
+    ...alpineHelperSlugs.map((slug) => ({
+        key: "alpine-" + slug,
+        name: "Alpine " + helperName(slug),
+        run: () => helperCoverage("alpine", slug, /\.ts$/),
     })),
 ];
 
@@ -474,7 +507,7 @@ ${table}
 Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
-Svelte, React, Vue and Solid helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
+Svelte, React, Vue, Solid, HTML, Web Components and Alpine helper suites measure their top-level runtime TypeScript, Svelte, Vue and TSX files. The LocaleTranslations
 suites check their shared loaders directly. Each row has a separate floor, and identical copies add no lines to the overall total.
 The Web Components suite also tests its built entry point. Blazor uses \`dotnet test\` with Coverlet.
 Each Blazor suite measures lines and branches in its own assembly, excluding referenced packages.

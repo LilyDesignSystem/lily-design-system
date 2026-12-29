@@ -31,6 +31,7 @@
     "@lilydesignsystem/web-components-date-time-picker": "^0.2.6"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "^31.3.0",
     "tsup": "^9.0.0",
     "typescript": "^5.9.3",

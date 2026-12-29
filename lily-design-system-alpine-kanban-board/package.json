@@ -34,12 +34,13 @@
   },
   "devDependencies": {
     "@types/alpinejs": "^3.17.0",
+    "@typescript/typescript6": "^6.0.2",
+    "@vitest/coverage-v8": "5.1.2",
     "alpinejs": "^3.17.6",
     "jsdom": "^31.3.0",
     "rollup": "^5.2.1",
     "rollup-plugin-dts": "^6.5.1",
     "tsup": "^9.0.0",
-    "@typescript/typescript6": "^6.0.2",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
