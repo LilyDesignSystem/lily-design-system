@@ -31,22 +31,19 @@ HC-T6 step 3 needs a decision. An unavailable list hides its supplied entries on
 P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The eight web calendars and Blazor now share the event placement rules. Alpine.js supports only single-day events.
 The Svelte template split still needs a maintainer decision.
 
-## Local work handoff — 2026-12-29
+## Release handoff — 2026-12-29
 
-Keep the release hold in place. The December 29 work is local. Leave the existing untracked
-`lily-design-system-react-headless/play.log` out of commits.
+Everything is committed and pushed. CI passed on `98093e53bf` (run 52525813161), tagged `v0.13.0`. The publish dry run
+passed (run 52530424458); the real publish to `next` (run 52533501520) was waiting for the maintainer's approval of the
+`production` environment when this was written. It replaces P104-T2's 0.12.0 release.
 
-**P99-T9 remains open.** The coverage runner now includes the 22 Svelte helpers. It builds sibling
-packages for filtered runs and checks that Vitest measured every selected runtime file. The translation
-loader has a package floor. Its shared files count once in the badge. Use
-`bin/ci --job coverage-floor svelte-data-grid,svelte-date-time-picker,svelte-locale-translations`
-for a focused check.
+Left after it: check the registries with `bin/check-registry-versions --days 0`; promote to `latest` only when the
+maintainer says; export Swift 0.3.1 (P104-T4: the dry run passed, the real one needs a green `bin/ci --full` receipt);
+deploy the docs site (P104-T3); the macOS `swift test + LilyCore coverage` job found no hosted runner (Linux passed);
+the two MAUI packages stay held.
 
-Next, use `bin/list-helper-packages react` to inventory the 22 React helpers. Check their runtime
-files and local build dependencies against each package's build script and test aliases. Add the
-packages to the runner, inventory test and CI matrix together. Run `bin/coverage-report --update-floor`,
-review the generated rows and badge, then run `node --test bin/coverage-report.test.mjs` and `bin/test`.
-Keep P99-T9 open until every headless catalog and helper has a verified floor.
+**P99-T9 remains open.** Next: the 22 React helpers (`bin/list-helper-packages react`): add them to the coverage runner,
+its inventory test and the CI matrix together, then `bin/coverage-report --update-floor`.
 
 ## Work in progress handoff — 2026-12-17
 
