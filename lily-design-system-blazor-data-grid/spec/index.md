@@ -16,13 +16,21 @@ behaviour; it ships no CSS and no English.
 ## 2. Composition
 
 `DataGrid` renders `DataTable`, `DataTableHead`, `DataTableBody`, `DataTableFoot`, `DataTableRow`, `DataTableTH` and
-`DataTableTD` from `LilyDesignSystem.Blazor.Headless` (a real dependency, never vendored). `cell-types.ts` and `export-data.ts` are
-byte-for-byte copies of the Svelte modules (pure TypeScript) and ship with their own tests.
+`DataTableTD` from `LilyDesignSystem.Blazor.Headless` (a real dependency, never vendored). `CellTypes.cs` and `ExportData.cs` implement
+the cell and export rules in C#. `GridPipeline.cs` handles column order, filtering, stable sorting, paging, windowing
+and scroll-to-reveal. Replacing `RowId` refreshes the ids from the original row positions without rebuilding formatted cells.
+`GridState.cs` calculates the next sort, selection, column order, widths and pinned offsets. The select-all checkbox
+reflects the rows covered by its current scope, including changes to the filter, page or selection from the parent.
+The grid updates the range anchor and live announcements before awaiting callbacks so a late completion cannot
+restore an older selection anchor or announcement.
+
+`GridEditing.cs` prepares drafts, parses them and compares held values for edits, undo and redo. It snapshots
+person lists in order so an in-place change is detected even when the list instance stays the same.
 
 ## 3. Blazor idioms
 
 - **Parameters.** The five bindable values are a parameter plus a `…Changed` `EventCallback`; unbound, the grid owns the value. Notifications are `EventCallback`s; `ExportHandler` is a `Func` because it must return `false` to stop the save.
-- **Rows and values.** A row is a `DataGridRow` (a dictionary); typed values are records (`DataGridLink`, `DataGridZonedTime`, `DataGridPerson`, `DataGridFile`). A civil date is `"YYYY-MM-DD"` or `DateOnly`.
+- **Rows and values.** A row is a `DataGridRow` (a dictionary); typed values are records (`DataGridLink`, `DataGridZonedTime`, `DataGridPerson`, `DataGridFile`). A civil date can be `"YYYY-MM-DD"`, `DateOnly` or the calendar day of a `DateTime`. The native date editor starts with that day in ISO format. The default parser keeps the original value when the day is unchanged, returns an ISO string for a new day and returns `null` when cleared.
 - **Formatting.** There is no `Intl`: a `Locale` is a .NET culture name, and `NumberFormat`, `DateFormat`, `TimeFormat` are .NET format strings. A time zone shows as its id (.NET has no short zone names). With no locale a value shows as stored.
 - **Numbers typed in the reader's language** (tasks.md P80-T1). With a `Locale` (or a column's own), a number editor is a text box with `inputmode="decimal"` that starts with the locale's decimal sign and reads what is typed with the culture's decimal and group signs, minus sign and native digits (`CellTypes.ParseLocaleNumber`): German "1,5" is 1.5, French "1 234,5" is 1234.5, Hindi "1,23,456.7" is 123456.7, and a "." is a decimal point too unless it sits where the locale's groups go. Without one it is the browser's number box, read as before. Pass a locale wherever people type numbers: the browser's number box follows the browser's language, not the page's, and drops a "1,5" it cannot read.
 - **An open number editor** keeps the input type and locale it started with. Changes to the grid or column locale take effect on the next edit. The built-in parser reads the editor's signed exponent notation (for example, `1.234e-7`) with a decimal point in every locale. Clearing the field yields `null`. A non-finite result keeps the draft open with `aria-invalid`, even on a column with no explicit type. It never enters undo history or triggers an edit callback.

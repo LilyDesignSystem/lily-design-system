@@ -25,6 +25,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
+using Entry = LilyDesignSystem.Blazor.Helpers.GridPipeline.Entry;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
@@ -261,14 +262,7 @@ public partial class DataGrid : ComponentBase
     private double _scrollTop;
     private string? _draggingColumnId;
 
-    /// <summary>The cell the person is editing.</summary>
-    private sealed record Editing(string RowId, string ColumnId, string Draft, string? Zone = null,
-        string? Error = null, bool Invalid = false, string? Locale = null, object? Original = null)
-    {
-        public string InitialDraft { get; } = Draft;
-        public object Session { get; } = new();
-    }
-    private Editing? _editing;
+    private GridEditing.Editing? _editing;
     // One save at a time, so its answer always has a cell to go back to (§8.170).
     private (string Row, string Column)? _saving;
     // What a cell with no editor says when its save failed (a radio choice, an undo).
@@ -283,8 +277,6 @@ public partial class DataGrid : ComponentBase
     private bool _pressed;
     private bool _leftByPress;
 
-    private sealed record Entry(DataGridRow Row, string Id);
-
     // Derived data, rebuilt by Recompute().
     private IReadOnlyList<DataGridColumn> _resolved = Array.Empty<DataGridColumn>();
     private IReadOnlyList<Entry> _entries = Array.Empty<Entry>();
@@ -296,6 +288,7 @@ public partial class DataGrid : ComponentBase
     private IReadOnlyList<DataGridRow>? _resolvedFromRows;
     private IReadOnlyList<DataGridColumn>? _resolvedFromColumns;
     private string? _resolvedFromLocale;
+    private Func<DataGridRow, int, string>? _indexedBy;
     private List<string[]> _searchIndex = new();
     private IReadOnlyList<DataGridColumn> _filterable = Array.Empty<DataGridColumn>();
     private EditHistory _history = EditHistory.Empty;
@@ -316,9 +309,10 @@ public partial class DataGrid : ComponentBase
     /// <summary>Whether <c>Rows</c> is one page of a larger set already, so nothing is cut from it.</summary>
     private bool OnePage => Server && TotalRows is not null;
     private int Total => OnePage ? TotalRows!.Value : _sorted.Count;
-    private int PageCount => PageSize is { } size && size > 0 ? Math.Max(1, (int)Math.Ceiling(Total / (double)size)) : 1;
-    private int ClampedPage => Math.Min(Math.Max(Page, 1), PageCount);
-    private int PageStart => PageSize is { } size && size > 0 ? (ClampedPage - 1) * size : 0;
+    private GridPipeline.PagePlan Plan => GridPipeline.PlanPage(Total, Page, PageSize);
+    private int PageCount => Plan.Count;
+    private int ClampedPage => Plan.Page;
+    private int PageStart => Plan.Start;
     /// <summary>Where this page starts in <c>_sorted</c>: at the first, when the rows are one page already.</summary>
     private int SliceStart => OnePage ? 0 : PageStart;
     // A grid whose rows could not be loaded shows none of them, whatever Rows still holds.
@@ -327,7 +321,9 @@ public partial class DataGrid : ComponentBase
     private int ActiveCol => Math.Max(0, Math.Min(_focusedCol, LastCol));
     private bool Indexed => PageSize is not null || Virtualize is not null || OnePage;
     private int? RowCount => Failed is not null && (RowCountUnknown || Indexed) ? 1 : RowCountUnknown ? -1 : Indexed ? Total + 1 : null;
-    private HashSet<string> SelectedSet => new(Selected);
+    private HashSet<string> _selectedIds = new();
+    private GridState.Coverage _selectionCoverage;
+    private Dictionary<string, long> _pinnedOffsets = new();
     private bool HasExportButtons => Labels.Copy is not null || Labels.ExportCsv is not null || Labels.ExportTsv is not null || Labels.ExportExcel is not null;
     private IReadOnlyList<DataGridColumn> HidableColumns => _resolved.Where(c => c.Hidable).ToList();
 
@@ -337,12 +333,11 @@ public partial class DataGrid : ComponentBase
 
     protected override void OnParametersSet()
     {
+        // A parameter change can replace the table (Scroll) or the checkbox (SelectionMode).
+        _indeterminateDirty = true;
         Recompute();
         AnnounceAnswer();
     }
-
-    private static object? RawValue(DataGridColumn column, DataGridRow row)
-        => column.Accessor is not null ? column.Accessor(row) : row.TryGetValue(column.Id, out var value) ? value : null;
 
     private static string FormatRaw(DataGridColumn column, DataGridRow row, object? value)
         => column.Format is not null ? column.Format(value, row) : value?.ToString() ?? "";
@@ -353,7 +348,7 @@ public partial class DataGrid : ComponentBase
         var perRow = _cellCache.GetValue(row, _ => new Dictionary<string, DataGridCellContext>());
         if (!perRow.TryGetValue(column.Id, out var ctx))
         {
-            var value = RawValue(column, row);
+            var value = CellTypes.Raw(column, row);
             ctx = new DataGridCellContext(value, FormatRaw(column, row, value), row, column);
             perRow[column.Id] = ctx;
         }
@@ -363,15 +358,20 @@ public partial class DataGrid : ComponentBase
     private void Recompute()
     {
         // Resolve the columns (type defaults, rollup and formula results) only when their inputs changed.
-        if (!ReferenceEquals(_resolvedFromColumns, Columns) || !ReferenceEquals(_resolvedFromRows, Rows) || _resolvedFromLocale != Locale)
+        var rowsChanged = !ReferenceEquals(_resolvedFromRows, Rows);
+        if (rowsChanged || _indexedBy != RowId)
+        {
+            _entries = Rows.Select((row, index) => new Entry(row,
+                RowId is null ? index.ToString(CultureInfo.InvariantCulture) : RowId(row, index))).ToList();
+            _indexedBy = RowId;
+        }
+        if (rowsChanged || !ReferenceEquals(_resolvedFromColumns, Columns) || _resolvedFromLocale != Locale)
         {
             _resolved = Columns.Select(c => CellTypes.Resolve(c, Locale, Rows)).ToList();
             _resolvedFromColumns = Columns;
             _resolvedFromRows = Rows;
             _resolvedFromLocale = Locale;
             _cellCache = new();
-            var rowId = RowId ?? ((_, index) => index.ToString(CultureInfo.InvariantCulture));
-            _entries = Rows.Select((row, index) => new Entry(row, rowId(row, index))).ToList();
             var filterable = _resolved.Where(c => c.Filterable).ToList();
             _filterable = filterable;
             _searchIndex = _entries.Select(entry => filterable.Select(column =>
@@ -381,29 +381,14 @@ public partial class DataGrid : ComponentBase
             }).ToArray()).ToList();
         }
 
-        // Columns in display order: those named in ColumnOrder first, the rest after in their own order.
-        var order = ColumnOrder;
-        if (order.Count == 0) _ordered = _resolved;
-        else
-        {
-            int Rank(string id) { var i = order.ToList().IndexOf(id); return i == -1 ? order.Count : i; }
-            _ordered = _resolved.Select((c, i) => (c, i)).OrderBy(x => Rank(x.c.Id)).ThenBy(x => x.i).Select(x => x.c).ToList();
-        }
+        _ordered = GridPipeline.OrderColumns(_resolved, ColumnOrder);
         // A hidden column is drawn anyway while nothing on screen could bring it back (P100-T1).
         _visible = Labels.ColumnVisibility is null
             ? _ordered
             : _ordered.Where(c => !(c.Hidable && _hiddenColumnIds.Contains(c.Id))).ToList();
 
-        var terms = SearchText.Terms(Filter);
-        var only = FilterField.Length > 0 ? _filterable.ToList().FindIndex(c => c.Id == FilterField) : -1;
-        _filtered = Server || (terms.Count == 0 && RowFilter is null)
-            ? _entries
-            : _entries.Where((entry, i) =>
-                (RowFilter is null || RowFilter(entry.Row)) &&
-                (terms.Count == 0 || (only >= 0
-                    ? SearchText.MatchesFolded(_searchIndex[i][only], terms)
-                    : terms.All(term => _searchIndex[i].Any(value => value.Contains(term, StringComparison.Ordinal)))))).ToList();
-
+        _pinnedOffsets = GridState.PinnedOffsets(_visible, WidthFor);
+        _filtered = Server ? _entries : GridPipeline.FilterEntries(_entries, _searchIndex, _filterable, Filter, FilterField, RowFilter);
         _sorted = SortRows(_filtered);
         _pending = DataGridPendingRows.None;
         // A server's new order is an answer to what the person asked for, so it is never held back.
@@ -412,10 +397,11 @@ public partial class DataGrid : ComponentBase
         else _held = null;
 
         _pageEntries = PageSize is { } size && size > 0 && !OnePage ? _sorted.Skip(SliceStart).Take(size).ToList() : _sorted;
+        RefreshSelection();
         // The roving position follows its record by id; a record that has left the page leaves it where it is, clamped.
         if (_focusedRowId is not null)
         {
-            var index = _pageEntries.ToList().FindIndex(e => e.Id == _focusedRowId);
+            var index = GridState.IndexOf(_pageEntries, _focusedRowId);
             if (index >= 0 && index != _focusedRow)
             {
                 _focusedRow = index;
@@ -424,32 +410,8 @@ public partial class DataGrid : ComponentBase
         }
     }
 
-    /// <summary>The rows in the current sort.</summary>
     private IReadOnlyList<Entry> SortRows(IReadOnlyList<Entry> list)
-    {
-        if (Server) return list;
-        if (Sort.Direction != DataGridSortDirection.None && Sort.ColumnId.Length > 0 && _resolved.FirstOrDefault(c => c.Id == Sort.ColumnId) is { } column)
-        {
-            var dir = Sort.Direction == DataGridSortDirection.Ascending ? 1 : -1;
-            // Read each sort key once, not twice per comparison; missing values sort last in both directions.
-            var keyed = list.Select((entry, i) => (entry, i, key: CellFor(column, entry.Row).Value)).ToList();
-            keyed.Sort((a, b) =>
-            {
-                if (ReferenceEquals(a.key, b.key)) return a.i.CompareTo(b.i);
-                var aMissing = IsMissing(a.key);
-                var bMissing = IsMissing(b.key);
-                if (aMissing || bMissing)
-                {
-                    if (aMissing && bMissing) return a.i.CompareTo(b.i);
-                    return (aMissing ? 1 : -1) * (Nulls == DataGridNulls.First ? -1 : 1);
-                }
-                var result = CellTypes.CompareValues(column, a.key, b.key, Locale) * dir;
-                return result != 0 ? result : a.i.CompareTo(b.i); // a stable sort
-            });
-            return keyed.Select(k => k.entry).ToList();
-        }
-        return list;
-    }
+        => Server ? list : GridPipeline.SortRows(list, _resolved, Sort, Nulls, Locale, CellFor);
 
     /// <summary>The sorted column, when it is hidden and so has no header to say what orders the rows (P100-T3).</summary>
     private string? HiddenSortText
@@ -499,22 +461,16 @@ public partial class DataGrid : ComponentBase
     private async Task ToggleSortAsync(DataGridColumn column)
     {
         if (!column.Sortable) return;
-        var next = Sort.ColumnId != column.Id
-            ? new DataGridSort(column.Id, DataGridSortDirection.Ascending)
-            : Sort.Direction == DataGridSortDirection.Ascending
-                ? new DataGridSort(column.Id, DataGridSortDirection.Descending)
-                : Sort.Direction == DataGridSortDirection.Descending
-                    ? DataGridSort.None
-                    : new DataGridSort(column.Id, DataGridSortDirection.Ascending);
+        var next = GridState.NextSort(Sort, column.Id);
         Sort = next;
         Recompute();
-        await SortChanged.InvokeAsync(next);
         Announce(Labels.SortAnnouncement?.Invoke(column.Header, next.Direction));
+        await SortChanged.InvokeAsync(next);
         await PersistAsync();
     }
 
     /// <summary>A value the cell treats as missing: null or an empty string.</summary>
-    private static bool IsMissing(object? value) => value is null || value is string { Length: 0 };
+    private static bool IsMissing(object? value) => GridPipeline.IsMissing(value);
 
     private string? EmptyTextFor(DataGridColumn column) => column.EmptyValue ?? EmptyValue;
 
@@ -576,91 +532,61 @@ public partial class DataGrid : ComponentBase
     // Selection
     // -------------------------------------------------------------------
 
-    private bool IsSelected(string id) => Selected.Contains(id);
+    private bool IsSelected(string id) => _selectedIds.Contains(id);
     // The rows the select-all checkbox covers: every page of what the filter leaves, or this page.
     private IReadOnlyList<Entry> SelectAllEntries => SelectAllScope == DataGridSelectAllScope.Page ? _pageEntries : _sorted;
     private string? SelectAllName => Labels.SelectAllCount?.Invoke(SelectAllEntries.Count) ?? Labels.SelectAll;
-    private bool AllSelected
+    private bool AllSelected => _selectionCoverage.All;
+
+    private void RefreshSelection()
     {
-        get
-        {
-            var set = SelectedSet;
-            return SelectAllEntries.Count > 0 && SelectAllEntries.All(e => set.Contains(e.Id));
-        }
-    }
-    private bool SomeSelected
-    {
-        get
-        {
-            var set = SelectedSet;
-            return !AllSelected && SelectAllEntries.Any(e => set.Contains(e.Id));
-        }
+        _selectedIds = Selected.ToHashSet();
+        var coverage = SelectionMode == DataGridSelectionMode.Multiple
+            ? GridState.SelectionCoverage(_selectedIds, SelectAllEntries)
+            : default;
+        _indeterminateDirty |= coverage.Mixed != _selectionCoverage.Mixed;
+        _selectionCoverage = coverage;
     }
 
-    private async Task SetSelectedAsync(IReadOnlyList<string> next)
+    private Task SetSelectedAsync(IReadOnlyList<string> next)
     {
         Selected = next;
-        _indeterminateDirty = true;
-        await SelectedChanged.InvokeAsync(next);
-        if (Labels.SelectionAnnouncementWithHidden is { } withHidden)
-        {
-            var chosen = next.ToHashSet();
-            var shown = _sorted.Select(e => e.Id).ToHashSet();
-            Announce(withHidden(next.Count, _entries.Count(e => chosen.Contains(e.Id) && !shown.Contains(e.Id))));
-        }
-        else Announce(Labels.SelectionAnnouncement?.Invoke(next.Count));
+        RefreshSelection();
+        // A slow callback must not overwrite a later selection's announcement.
+        Announce(Labels.SelectionAnnouncementWithHidden is { } withHidden
+            ? withHidden(next.Count, GridState.HiddenSelectionCount(_selectedIds, _entries, _sorted))
+            : Labels.SelectionAnnouncement?.Invoke(next.Count));
+        return SelectedChanged.InvokeAsync(next);
     }
 
-    /// <summary><paramref name="index"/> is the row's position in the sorted entries: <c>SliceStart</c> plus its place on the page.</summary>
     /// <summary>The row is found by its record: the click can come after a saved edit has moved it.</summary>
     private Task ToggleRowAsync(string id, bool shift, bool ctrlOrMeta)
     {
-        var index = _sorted.ToList().FindIndex(e => e.Id == id);
+        var index = GridState.IndexOf(_sorted, id);
         return index < 0 ? Task.CompletedTask : ToggleRowAsync(index, shift, ctrlOrMeta);
     }
 
-    private async Task ToggleRowAsync(int index, bool shift = false, bool ctrlOrMeta = false)
+    /// <summary><paramref name="index"/> is the row's position in the sorted entries: <c>SliceStart</c> plus its place on the page.</summary>
+    private Task ToggleRowAsync(int index, bool shift = false, bool ctrlOrMeta = false)
     {
-        var id = _sorted[index].Id;
-        if (SelectionMode == DataGridSelectionMode.Single)
-        {
-            await SetSelectedAsync(IsSelected(id) ? Array.Empty<string>() : new[] { id });
-        }
-        else if (SelectionMode == DataGridSelectionMode.Multiple)
-        {
-            var anchor = shift && _anchorId is not null ? _sorted.Select(e => e.Id).ToList().IndexOf(_anchorId) : -1;
-            if (anchor >= 0)
-            {
-                var (start, end) = anchor < index ? (anchor, index) : (index, anchor);
-                var range = _sorted.Skip(start).Take(end - start + 1).Select(e => e.Id);
-                await SetSelectedAsync(Selected.Union(range).ToList());
-            }
-            else if (ctrlOrMeta)
-            {
-                await SetSelectedAsync(IsSelected(id) ? Selected.Where(x => x != id).ToList() : Selected.Append(id).ToList());
-            }
-            else
-            {
-                await SetSelectedAsync(IsSelected(id) && Selected.Count == 1 ? Array.Empty<string>() : new[] { id });
-            }
-        }
-        _anchorId = id;
+        var next = GridState.NextSelection(SelectionMode, Selected, _sorted, index, _anchorId, shift, ctrlOrMeta);
+        if (next is null) return Task.CompletedTask;
+        _anchorId = _sorted[index].Id;
+        return SetSelectedAsync(next);
     }
 
-    /// <summary>Selects or clears the rows the checkbox covers; a selected row outside them (hidden by a filter, or on another page) is left as it was (P100-T2).</summary>
-    private async Task ToggleSelectAllAsync()
+    private Task ToggleSelectAllAsync()
     {
-        var covered = SelectAllEntries.Select(e => e.Id).ToList();
-        var others = Selected.Except(covered).ToList();
-        await SetSelectedAsync(AllSelected ? others : others.Concat(covered).ToList());
+        // The browser clears the indeterminate property on click, even if a parent restores the selection.
+        _indeterminateDirty = true;
+        return SetSelectedAsync(GridState.NextSelectAll(Selected, SelectAllEntries, AllSelected));
     }
 
     // -------------------------------------------------------------------
     // Column resize (keyboard), visibility, pagination
     // -------------------------------------------------------------------
 
-    private const int MinColumnWidth = 40;
-    private const int ResizeStep = 16;
+    private const int MinColumnWidth = GridState.MinColumnWidth;
 
     private int? WidthFor(DataGridColumn column) => _columnWidths.TryGetValue(column.Id, out var w) ? w : column.Width;
 
@@ -673,14 +599,7 @@ public partial class DataGrid : ComponentBase
         if (_columnWidths.TryGetValue(column.Id, out var chosen)) parts.Add($"min-width:{chosen}px");
         var align = column.Align switch { DataGridAlign.Start => "start", DataGridAlign.Center => "center", DataGridAlign.End => "end", _ => null };
         if (align is not null) parts.Add($"text-align:{align}");
-        // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
-        if (column.Pinned != DataGridPinned.None)
-        {
-            var i = _visible.ToList().FindIndex(c => c.Id == column.Id);
-            var before = (column.Pinned == DataGridPinned.Start ? _visible.Take(i) : _visible.Skip(i + 1)).Where(c => c.Pinned == column.Pinned).ToList();
-            var widths = before.Select(WidthFor).ToList();
-            if (widths.All(w => w is not null)) parts.Add($"--data-grid-pinned-offset:{widths.Sum(w => (long)(w ?? 0))}px");
-        }
+        if (_pinnedOffsets.TryGetValue(column.Id, out var offset)) parts.Add($"--data-grid-pinned-offset:{offset}px");
         return parts.Count > 0 ? string.Join(";", parts) : null;
     }
 
@@ -689,7 +608,7 @@ public partial class DataGrid : ComponentBase
     {
         var column = _resolved.FirstOrDefault(c => c.Id == columnId);
         if (column is null) return null;
-        return CellTypes.AggregateValues(kind, _sorted.Select(e => column.Accessor is not null ? column.Accessor(e.Row) : e.Row.TryGetValue(column.Id, out var v) ? v : null).ToList());
+        return CellTypes.AggregateValues(kind, _sorted.Select(e => CellTypes.Raw(column, e.Row)).ToList());
     }
 
     private static string? AlignName(DataGridColumn column)
@@ -709,9 +628,8 @@ public partial class DataGrid : ComponentBase
     {
         var key = GridMotion.LogicalKey(args.Key, Rtl);
         if (key is not ("ArrowRight" or "ArrowLeft")) return;
-        long current = WidthFor(column) ?? 120;
-        var delta = key == "ArrowRight" ? ResizeStep : -ResizeStep;
-        _columnWidths[column.Id] = (int)Math.Clamp(current + delta, MinColumnWidth, int.MaxValue);
+        _columnWidths[column.Id] = GridState.Resize(WidthFor(column), key == "ArrowRight");
+        _pinnedOffsets = GridState.PinnedOffsets(_visible, WidthFor);
         await PersistAsync();
     }
 
@@ -728,8 +646,8 @@ public partial class DataGrid : ComponentBase
         if (target == ClampedPage) return;
         Page = target;
         Recompute();
-        await PageChanged.InvokeAsync(target);
         Announce(Labels.PageAnnouncement?.Invoke(target, PageCount));
+        await PageChanged.InvokeAsync(target);
     }
 
     // -------------------------------------------------------------------
@@ -739,22 +657,14 @@ public partial class DataGrid : ComponentBase
     /// <summary>Move <paramref name="columnId"/> to sit at <paramref name="toVisibleIndex"/> among the visible columns. Returns whether it moved.</summary>
     private async Task<bool> MoveColumnAsync(string columnId, int toVisibleIndex)
     {
-        var ids = _visible.Select(c => c.Id).ToList();
-        var from = ids.IndexOf(columnId);
-        var to = Math.Min(Math.Max(toVisibleIndex, 0), ids.Count - 1);
-        if (from == -1 || from == to) return false;
-        ids.RemoveAt(from);
-        ids.Insert(to, columnId);
-        // Hidden columns keep their places in the full order; visible ones are re-sequenced around them.
-        var visibleSet = ids.ToHashSet();
-        var next = 0;
-        var order = _ordered.Select(c => visibleSet.Contains(c.Id) ? ids[next++] : c.Id).ToList();
-        ColumnOrder = order;
-        Recompute();
-        await ColumnOrderChanged.InvokeAsync(order);
-        await PersistAsync();
+        var move = GridState.MoveColumn(_visible, _ordered, columnId, toVisibleIndex);
+        if (move is null) return false;
         var column = _resolved.First(c => c.Id == columnId);
-        Announce(Labels.ColumnMoveAnnouncement?.Invoke(column.Header, to + 1, ids.Count));
+        ColumnOrder = move.Order;
+        Recompute();
+        Announce(Labels.ColumnMoveAnnouncement?.Invoke(column.Header, move.Position, move.Count));
+        await ColumnOrderChanged.InvokeAsync(move.Order);
+        await PersistAsync();
         return true;
     }
 
@@ -776,33 +686,8 @@ public partial class DataGrid : ComponentBase
     // Windowing (virtualize)
     // -------------------------------------------------------------------
 
-    private sealed record RenderItem(bool Spacer, int Index, int Rows);
-
-    private IReadOnlyList<RenderItem> RenderItems()
-    {
-        var total = ShownRows;
-        if (Virtualize is not { RowHeight: > 0, Height: > 0 } v)
-            return Enumerable.Range(0, total).Select(i => new RenderItem(false, i, 0)).ToList();
-        // A new filter can shrink the page before the browser reports the new scroll offset.
-        var last = Math.Max(0, (double)total * v.RowHeight - v.Height);
-        var top = double.IsFinite(_scrollTop) ? Math.Clamp(_scrollTop, 0, last) : 0;
-        var overscan = Math.Max(0, v.Overscan);
-        var start = (int)Math.Max(0, Math.Floor(top / v.RowHeight) - overscan);
-        var end = (int)Math.Min(total, Math.Ceiling((top + v.Height) / v.RowHeight) + overscan);
-        var indices = new SortedSet<int>();
-        for (var i = start; i < end; i++) indices.Add(i);
-        if (ActiveRow >= 0 && ActiveRow < total) indices.Add(ActiveRow);
-        var items = new List<RenderItem>();
-        var previous = -1;
-        foreach (var index in indices)
-        {
-            if (index - previous > 1) items.Add(new RenderItem(true, previous, index - previous - 1));
-            items.Add(new RenderItem(false, index, 0));
-            previous = index;
-        }
-        if (total - 1 - previous > 0) items.Add(new RenderItem(true, previous, total - 1 - previous));
-        return items;
-    }
+    private IReadOnlyList<GridPipeline.RenderItem> RenderItems()
+        => GridPipeline.WindowItems(ShownRows, Virtualize, _scrollTop, ActiveRow);
 
     private async Task OnScrollAsync()
     {
@@ -819,11 +704,7 @@ public partial class DataGrid : ComponentBase
 
     private void RevealRow(int index)
     {
-        if (Virtualize is not { RowHeight: > 0, Height: > 0 } v || index < 0) return;
-        var top = (double)index * v.RowHeight;
-        var next = _scrollTop;
-        if (top < _scrollTop) next = top;
-        else if (top + v.RowHeight > _scrollTop + v.Height) next = top + v.RowHeight - v.Height;
+        var next = GridPipeline.ScrollToReveal(index, _scrollTop, Virtualize);
         if (next == _scrollTop) return;
         _scrollTop = next;
         _scrollToPending = next;
@@ -843,8 +724,7 @@ public partial class DataGrid : ComponentBase
         {
             if (ExportScope != DataGridExportScope.Selected) return _sorted;
             // What the person chose, also when a filter hides some of it (P100-T2).
-            var set = SelectedSet;
-            return SortRows(_entries.Where(e => set.Contains(e.Id)).ToList());
+            return SortRows(_entries.Where(e => IsSelected(e.Id)).ToList());
         }
     }
 
@@ -945,98 +825,16 @@ public partial class DataGrid : ComponentBase
     // Cell editing
     // -------------------------------------------------------------------
 
-    /// <summary>The value the row holds: a formula column holds its expression, not the result the cell shows.</summary>
-    private static object? HeldValue(DataGridColumn column, DataGridRow row)
-        => column.Type == DataGridCellType.Formula && column.Source is not null ? column.Source(row) : RawValue(column, row);
-
-    /// <summary>A cell the person can edit through the grid's edit model (not a rollup, a file cell with its own widgets, or a person cell with no editor).</summary>
-    private static bool IsEditable(DataGridColumn column)
-    {
-        if (!column.Editable) return false;
-        if (column.Type is DataGridCellType.Rollup or DataGridCellType.File) return false;
-        if (column.Type == DataGridCellType.Person && column.PersonEditor is null) return false;
-        return true;
-    }
-
-    /// <summary><c>EditOnType</c> (P80-T3): an editable column whose editor is the plain text field.</summary>
-    private static bool OpensOnType(DataGridColumn column)
-        => column.EditOnType && IsEditable(column)
-            && column.Editor is DataGridEditor.Default or DataGridEditor.Text
-            && column.Type is DataGridCellType.None or DataGridCellType.Text;
+    private static bool IsEditable(DataGridColumn column) => GridEditing.IsEditable(column);
 
     private void StartEdit(Entry entry, DataGridColumn column, string? typed = null)
     {
         if (!IsEditable(column) || column.Type == DataGridCellType.Radio || WaitsForSave()) return;
         _saveError = null;
         _editorLeft = _pressed = _leftByPress = false;
-        // A formula's editor shows the expression the row holds, not the result.
-        var raw = HeldValue(column, entry.Row);
-        if (column.Type == DataGridCellType.TimeZone)
-        {
-            var zoned = raw as DataGridZonedTime;
-            _editing = new Editing(entry.Id, column.Id, zoned?.Time ?? "", zoned?.TimeZone ?? column.TimeZones?.FirstOrDefault(option => !option.Disabled)?.Id ?? "", Original: raw);
-        }
-        else
-        {
-            var numberLocale = column.Locale ?? Locale;
-            var text = column.Type == DataGridCellType.Link ? CellTypes.LinkParts(raw)?.Href ?? ""
-                : raw is null ? ""
-                // P80-T1: a number in a locale starts with the locale's decimal sign, so it reads back as it was.
-                : column.Editor == DataGridEditor.Number && !string.IsNullOrEmpty(numberLocale) && raw is double or float or decimal or int or long or short
-                    ? CellTypes.NumberDraft(raw, numberLocale)
-                : Convert.ToString(raw, CultureInfo.InvariantCulture) ?? "";
-            _editing = new Editing(entry.Id, column.Id, typed ?? text, Locale: numberLocale, Original: raw);
-        }
+        _editing = GridEditing.Begin(entry, column, Locale, typed);
         _caretAtEnd = typed is not null;
         _focusEditorPending = true;
-    }
-
-    private static object? ParseDraft(DataGridColumn column, DataGridRow row, Editing edit)
-    {
-        var draft = edit.Draft;
-        if (column.Parse is not null) return column.Parse(draft, row);
-        // A native time input can add or omit zero seconds without changing the time.
-        if ((column.Type == DataGridCellType.TimeZone || column.Editor == DataGridEditor.Time)
-            && CellTypes.IsCivilTime(draft) && CellTypes.IsCivilTime(edit.InitialDraft)
-            && (draft == edit.InitialDraft + ":00" || edit.InitialDraft == draft + ":00"))
-            draft = edit.InitialDraft;
-        if (column.Type == DataGridCellType.TimeZone) return draft.Length == 0 ? null : new DataGridZonedTime(draft, edit.Zone ?? "");
-        var editor = column.Editor;
-        if (editor == DataGridEditor.Number)
-        {
-            if (draft.Trim().Length == 0) return null;
-            // A single's shortest decimal string can denote a different double. Keep the stored
-            // number and its precision when the editor still contains the original text.
-            if (draft == edit.InitialDraft && CellTypes.AsNumber(edit.Original) is not null) return edit.Original;
-            return CellTypes.ParseLocaleNumber(draft, edit.Locale);
-        }
-        if (editor is DataGridEditor.Date or DataGridEditor.Time or DataGridEditor.Select) return draft.Length == 0 ? null : draft;
-        return draft;
-    }
-
-    /// <summary>Two link values with the same address and label are the same edit.</summary>
-    private static bool SameValue(object? a, object? b)
-    {
-        if (a is null || b is null) return a is null && b is null;
-        // Adjacent long and decimal values can round to the same double. An edit, conflict
-        // check or undo must compare the original numbers before accepting that match.
-        if (CellTypes.AsNumber(a) is { } x && CellTypes.AsNumber(b) is { } y)
-        {
-            if (a is not (float or double) && b is not (float or double))
-                return Convert.ToDecimal(a, CultureInfo.InvariantCulture) == Convert.ToDecimal(b, CultureInfo.InvariantCulture);
-            if (x != y) return false;
-            if (a is float or double && b is float or double) return true;
-            var exact = Convert.ToDecimal(a is float or double ? b : a, CultureInfo.InvariantCulture);
-            // The equal double is within the range of the exact operand, hence fits Int128.
-            if (double.IsInteger(x)) return decimal.IsInteger(exact) && (Int128)x == (Int128)exact;
-            // Match the shortest round-trip text the number editor displays (for example 0.1).
-            return decimal.TryParse(x.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture, out var displayed)
-                && displayed == exact;
-        }
-        if (a is string || b is string) return Equals(a, b);
-        if (CellTypes.LinkParts(a) is { } la && CellTypes.LinkParts(b) is { } lb && a is DataGridLink && b is DataGridLink) return la == lb;
-        if (a is IConvertible && b is IConvertible && a.GetType() == b.GetType()) return Equals(a, b);
-        return Equals(a, b);
     }
 
     /// <summary>Whether an edit has to wait for the save under way; says which one it waits for.</summary>
@@ -1097,18 +895,9 @@ public partial class DataGrid : ComponentBase
     {
         if (WaitsForSave()) return false;
         var message = column.Validate?.Invoke(value, entry.Row);
-        var previous = HeldValue(column, entry.Row);
-        var changed = !SameValue(value, previous);
-        var unavailable = changed && (column.Type switch
-        {
-            DataGridCellType.Select or DataGridCellType.Radio => column.Options?.Any(o => o.Id == value as string && o.Disabled) == true,
-            DataGridCellType.TimeZone when value is DataGridZonedTime zoned && column.TimeZones is { } zones
-                => !zones.Any(o => o.Id == zoned.TimeZone && !o.Disabled),
-            _ => false,
-        });
-        var invalidType = CellTypes.IsInvalidForType(column, value)
-            || (column.Editor == DataGridEditor.Number && column.Parse is null && value is double number && !double.IsFinite(number));
-        if (message is not null || invalidType || unavailable)
+        var previous = GridEditing.HeldValue(column, entry.Row);
+        var changed = !GridEditing.SameValue(value, previous);
+        if (message is not null || GridEditing.IsInvalidEdit(column, value, changed))
         {
             var text = message ?? Labels.InvalidValue?.Invoke(column.Header, TypeName(column) ?? "") ?? "";
             if (_editing is not null) _editing = _editing with { Error = text.Length > 0 ? text : null, Invalid = true };
@@ -1116,11 +905,12 @@ public partial class DataGrid : ComponentBase
             return false;
         }
         var edit = new DataGridCellEdit(entry.Id, entry.Row, column.Id, value, previous);
+        var record = changed ? new EditRecord(entry.Id, column.Id, GridEditing.Snapshot(value), GridEditing.Snapshot(previous)) : null;
         if (changed && !await SaveAsync(edit, column)) return false;
         _editing = null;
-        if (changed)
+        if (record is not null)
         {
-            _history = _history.Record(new EditRecord(entry.Id, column.Id, value, previous));
+            _history = _history.Record(record);
             await OnCellEdit.InvokeAsync(edit);
             Announce(Labels.EditAnnouncement?.Invoke(column.Header, column.Format is not null ? column.Format(value, entry.Row) : Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""));
         }
@@ -1173,12 +963,12 @@ public partial class DataGrid : ComponentBase
             CancelEdit();
             return;
         }
-        if (!SameValue(current.Original, HeldValue(column, entry.Row)))
+        if (!GridEditing.SameValue(current.Original, GridEditing.HeldValue(column, entry.Row)))
         {
             CancelEdit(conflict: true);
             return;
         }
-        var value = session is null ? ParseDraft(column, entry.Row, current) : choice;
+        var value = session is null ? GridEditing.ParseDraft(column, entry.Row, current) : choice;
         if (await CommitValueAsync(entry, column, value)) FocusAfterEdit();
     }
 
@@ -1298,7 +1088,7 @@ public partial class DataGrid : ComponentBase
     /// </summary>
     private void OnCellFocusIn(string id, int col)
     {
-        var row = _pageEntries.ToList().FindIndex(e => e.Id == id);
+        var row = GridState.IndexOf(_pageEntries, id);
         if (row >= 0) OnCellFocusIn(row, col);
     }
 
@@ -1358,7 +1148,7 @@ public partial class DataGrid : ComponentBase
         {
             var composing = args.IsComposing || args.Key == "Process";
             var (entry, column) = CurrentCell();
-            if (entry is not null && column is not null && OpensOnType(column)
+            if (entry is not null && column is not null && GridEditing.OpensOnType(column)
                 && (composing || (!args.AltKey && Typeahead.IsKey(args.Key, args.CtrlKey, args.AltKey, args.MetaKey))))
             {
                 StartEdit(entry, column, composing ? "" : args.Key);
@@ -1427,7 +1217,7 @@ public partial class DataGrid : ComponentBase
         // Never over a later change (P80-T2): the cell must still hold what the step left, and its column still be editable
         // (P98-T5), or the step is dropped from both stacks.
         if (entry is not null && column is not null
-            && !(IsEditable(column) && SameValue(HeldValue(column, entry.Row), action == "undo" ? record.Value : record.Previous)))
+            && !(IsEditable(column) && GridEditing.SameValue(GridEditing.HeldValue(column, entry.Row), action == "undo" ? record.Value : record.Previous)))
         {
             _history = action == "undo" ? _history with { Undo = step.History.Undo } : _history with { Redo = step.History.Redo };
             Announce(Labels.UndoSkipped?.Invoke(column.Header));
@@ -1438,8 +1228,8 @@ public partial class DataGrid : ComponentBase
             _history = step.History;
             return;
         }
-        var restored = action == "undo" ? record.Previous : record.Value;
-        var replaced = action == "undo" ? record.Value : record.Previous;
+        var restored = GridEditing.Snapshot(action == "undo" ? record.Previous : record.Value);
+        var replaced = GridEditing.Snapshot(action == "undo" ? record.Value : record.Previous);
         var edit = new DataGridCellEdit(entry.Id, entry.Row, column.Id, restored, replaced);
         // A step whose save failed is still there to try again.
         if (!await SaveAsync(edit, column)) return;
@@ -1571,7 +1361,7 @@ public partial class DataGrid : ComponentBase
             if (_indeterminateDirty && SelectionMode == DataGridSelectionMode.Multiple)
             {
                 _indeterminateDirty = false;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(_gridId + "-select-all")});if(e)e.indeterminate={(SomeSelected ? "true" : "false")};}})()");
+                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(_gridId + "-select-all")});if(e)e.indeterminate={(_selectionCoverage.Mixed ? "true" : "false")};}})()");
             }
         }
         catch

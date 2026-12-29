@@ -687,6 +687,20 @@ public class DataGridTests : TestContext
         Assert.Equal(new[] { "bob@example.com" }, selected.ToArray());
     }
 
+    [Fact]
+    public void Section_8_17_Replacing_Only_RowId_Updates_Selection()
+    {
+        IReadOnlyList<string> selected = Array.Empty<string>();
+        var cut = Render(configure: p =>
+        {
+            p.Add(x => x.SelectionMode, DataGridSelectionMode.Single);
+            p.Add(x => x.SelectedChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, v => selected = v));
+        });
+        cut.SetParametersAndRender(p => p.Add(x => x.RowId, (row, _) => (string)row["email"]!));
+        cut.Find(".data-table-body input[type='radio']").Click();
+        Assert.Equal(new[] { "bob@example.com" }, selected);
+    }
+
     // ---- Hot path (§8.18) ----
 
     [Fact]
@@ -1070,6 +1084,91 @@ public class DataGridTests : TestContext
         await cut.InvokeAsync(() => pending.Commit(null));
         Assert.Empty(edits);
         Assert.Equal("Person changed", Status(cut));
+    }
+
+    [Fact]
+    public async Task A_Pending_Person_Editor_Detects_Changes_Inside_The_Original_List()
+    {
+        var edits = new List<DataGridCellEdit>();
+        DataGridPersonEditorContext? pending = null;
+        var column = new DataGridColumn
+        {
+            Id = "p",
+            Header = "People",
+            Type = DataGridCellType.Person,
+            Editable = true,
+            PersonEditor = context => builder => { pending = context; builder.AddContent(0, "Pick"); },
+        };
+        var people = new List<DataGridPerson> { new("a", "Ann") };
+        var cut = RenderEdit(edits, new DataGridLabels { EditConflict = h => $"{h} changed" },
+            [column], [R(("p", people))]);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        var lookup = Assert.IsType<DataGridPersonEditorContext>(pending);
+        people.Add(new("b", "Bo"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", people)) }));
+        await cut.InvokeAsync(() => lookup.Commit(null));
+        Assert.Empty(edits);
+        Assert.Equal("People changed", Status(cut));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Typed_dates_start_with_the_civil_day_and_keep_the_original_when_unchanged(bool includesTime)
+    {
+        var edits = new List<DataGridCellEdit>();
+        var column = new DataGridColumn { Id = "day", Header = "Day", Type = DataGridCellType.Date, Editable = true };
+        object value = includesTime ? new DateTime(2024, 2, 29, 23, 30, 0, DateTimeKind.Utc) : new DateOnly(2024, 2, 29);
+        var cut = RenderEdit(edits, columns: [column], rows: [R(("day", value))]);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        var input = cut.Find("input.data-grid-cell-editor");
+        Assert.Equal("2024-02-29", input.GetAttribute("value"));
+        input.KeyDown(Key("Enter"));
+        Assert.Empty(edits);
+        Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
+    }
+
+    [Fact]
+    public async Task Undo_skips_a_person_list_changed_in_place_after_the_edit()
+    {
+        var edits = new List<DataGridCellEdit>();
+        DataGridPersonEditorContext? pending = null;
+        var column = new DataGridColumn
+        {
+            Id = "p",
+            Header = "People",
+            Type = DataGridCellType.Person,
+            Editable = true,
+            PersonEditor = context => builder => { pending = context; builder.AddContent(0, "Pick"); },
+        };
+        var cut = RenderEdit(edits, new DataGridLabels { UndoSkipped = h => $"{h} changed" },
+            [column], [R(("p", new DataGridPerson("a")))]);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        var choice = new List<DataGridPerson> { new("b") };
+        var lookup = Assert.IsType<DataGridPersonEditorContext>(pending);
+        await cut.InvokeAsync(() => lookup.Commit(choice));
+        Assert.Single(edits);
+        choice.Add(new("c"));
+        cut.SetParametersAndRender(p => p.Add(x => x.Rows, new[] { R(("p", choice)) }));
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "z", ctrl: true);
+        Assert.Single(edits);
+        Assert.Equal("People changed", Status(cut));
+    }
+
+    [Fact]
+    public void Accepting_an_unlabelled_link_record_unchanged_does_not_write_a_string()
+    {
+        var edits = new List<DataGridCellEdit>();
+        var column = new DataGridColumn { Id = "link", Header = "Link", Type = DataGridCellType.Link, Editable = true };
+        var cut = RenderEdit(edits, columns: [column], rows: [R(("link", new DataGridLink("/docs")))]);
+        DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
+        Press(DataCell(cut, 0, 0), "F2");
+        cut.Find("input.data-grid-cell-editor").KeyDown(Key("Enter"));
+        Assert.Empty(edits);
     }
 
     [Fact]

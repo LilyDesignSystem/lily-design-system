@@ -4,8 +4,7 @@
 // (lily-design-system-svelte-helpers/lily-design-system-svelte-gantt-chart),
 // translated to this catalog's own idioms. Civil-date arithmetic reuses
 // the sibling DateTimePicker package's own public static helpers
-// (ParseIsoDate/FormatIsoDate/AddDays/DaysInMonth/CivilDate) rather than
-// re-deriving UTC/epoch-day math from scratch — see spec/index.md §6.
+// (FormatIsoDate/AddDays/DaysInMonth/CivilDate). See spec/index.md §6.
 
 using System;
 using System.Collections.Generic;
@@ -19,12 +18,12 @@ using Microsoft.JSInterop;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
-/// <summary>What an export holds: every task, or only the visible ones (those not under a collapsed parent).</summary>
+/// <summary>What an export holds: every task, or only the visible ones.</summary>
 public enum GanttExportScope
 {
     /// <summary>Every task.</summary>
     All,
-    /// <summary>Leaves out the tasks under a collapsed parent.</summary>
+    /// <summary>Rows shown after search, filtering and collapse, including ancestors.</summary>
     Visible,
 }
 
@@ -94,7 +93,7 @@ public sealed record GanttMarker
     public string? Label { get; init; }
 }
 
-/// <summary>Column granularity. A static rendering choice, not an interactive zoom control.</summary>
+/// <summary>Column granularity, also used by the zoom controls.</summary>
 public enum GanttTimeUnit
 {
     Day,
@@ -277,7 +276,7 @@ public partial class GanttChart : ComponentBase
     /// <summary>Consumer's own working calendar; a column is <c>data-non-working</c> when every day in it is non-working.</summary>
     [Parameter] public Func<string, bool>? IsNonWorking { get; set; }
 
-    /// <summary>Weekdays to shade (0 = Sunday … 6 = Saturday), for example <c>[0, 6]</c> or <c>[5, 6]</c>. Never defaulted: the weekend is the consumer's locale. Marks day columns <c>data-weekend</c> on the header and every cell; week and month columns are not marked. Shading itself is CSS.</summary>
+    /// <summary>Weekdays to shade (0 or 7 = Sunday, 6 = Saturday), for example <c>[0, 6]</c> or <c>[5, 6]</c>. Never defaulted: the weekend is the consumer's locale. Marks day columns <c>data-weekend</c> on the header and every cell; week and month columns are not marked. Shading itself is CSS.</summary>
     [Parameter] public IReadOnlyList<int>? Weekends { get; set; }
 
     /// <summary>Draw an arrow from each predecessor's bar to its dependent task's, by the dependency's type. An <c>aria-hidden</c> SVG overlay measured from the rendered cells (one JS call per change); the dependencies stay available as text through <c>Labels.DependencySummary</c>. Drawn only between rendered rows.</summary>
@@ -328,6 +327,15 @@ public partial class GanttChart : ComponentBase
     [Parameter] public string SearchValue { get; set; } = "";
     [Parameter] public EventCallback<string> SearchValueChanged { get; set; }
 
+    /// <summary>Replaces the label and field text used for search.</summary>
+    [Parameter] public Func<GanttTask, string>? SearchText { get; set; }
+
+    /// <summary>A task must pass this predicate and the search. Its ancestors remain visible.</summary>
+    [Parameter] public Func<GanttTask, bool>? Filter { get; set; }
+
+    /// <summary>Orders siblings, preserving the input order for ties.</summary>
+    [Parameter] public Comparison<GanttTask>? Compare { get; set; }
+
     /// <summary>The reading direction, "ltr" (default) or "rtl": in right-to-left the horizontal arrow keys swap. Blazor cannot read the DOM's <c>dir</c> without JS interop, so the consumer says.</summary>
     [Parameter] public string? Direction { get; set; }
 
@@ -371,7 +379,7 @@ public partial class GanttChart : ComponentBase
     private readonly string _baseId = $"gantt-chart-{Interlocked.Increment(ref _uid)}";
 
     private string _statusMessage = "";
-    private HashSet<string> _collapsed => new(CollapsedTaskIds);
+    private HashSet<string> _collapsed = new();
     private int _focusedRow;
     private int _focusedCol;
 
@@ -418,78 +426,15 @@ public partial class GanttChart : ComponentBase
     public static string AddDays(string iso, int days) => DateTimePicker.AddDays(iso, days);
 
     /// <summary>The last day of the calendar month <paramref name="iso"/> falls in, UTC-safe.</summary>
-    public static string EndOfMonth(string iso)
-    {
-        var parsed = DateTimePicker.ParseIsoDate(iso);
-        if (parsed is not { } date) return iso;
-        var lastDay = DateTimePicker.DaysInMonth(date.Year, date.Month);
-        return DateTimePicker.FormatIsoDate(new CivilDate(date.Year, date.Month, lastDay));
-    }
+    public static string EndOfMonth(string iso) => GanttTimeline.EndOfMonth(iso);
 
     /// <summary>Generate the fixed set of columns a range/timeUnit pair produces.</summary>
     public static IReadOnlyList<GanttColumn> GenerateColumns(GanttRange range, GanttTimeUnit timeUnit)
-    {
-        var columns = new List<GanttColumn>();
-        var cursor = range.Start;
-        var guard = 0;
-        while (CompareIso(cursor, range.End) <= 0 && guard < 10000)
-        {
-            guard += 1;
-            string periodEnd = timeUnit switch
-            {
-                GanttTimeUnit.Day => cursor,
-                GanttTimeUnit.Week => AddDays(cursor, 6),
-                _ => EndOfMonth(cursor),
-            };
-            if (CompareIso(periodEnd, range.End) > 0) periodEnd = range.End;
-            columns.Add(new GanttColumn { Start = cursor, End = periodEnd });
-            cursor = AddDays(periodEnd, 1);
-        }
-        return columns;
-    }
-
-    private static bool RangesOverlap(string aStart, string aEnd, string bStart, string bEnd)
-        => CompareIso(aStart, bEnd) <= 0 && CompareIso(bStart, aEnd) <= 0;
+        => GanttTimeline.GenerateColumns(range, timeUnit);
 
     /// <summary>Depth-first flatten of the parentId tree, skipping collapsed subtrees.</summary>
     public static IReadOnlyList<GanttFlatRow> FlattenTasks(IReadOnlyList<GanttTask> tasks, IReadOnlySet<string> collapsed)
-    {
-        var childrenOf = new Dictionary<string, List<GanttTask>>();
-        var roots = new List<GanttTask>();
-        var ids = tasks.Select(t => t.Id).ToHashSet();
-        foreach (var task in tasks)
-        {
-            // A task whose ParentId names no task is a top-level row, not dropped.
-            if (task.ParentId is null || !ids.Contains(task.ParentId))
-            {
-                roots.Add(task);
-            }
-            else
-            {
-                if (!childrenOf.TryGetValue(task.ParentId, out var list))
-                {
-                    list = new List<GanttTask>();
-                    childrenOf[task.ParentId] = list;
-                }
-                list.Add(task);
-            }
-        }
-
-        var rows = new List<GanttFlatRow>();
-
-        void Walk(IReadOnlyList<GanttTask> siblings, int depth)
-        {
-            foreach (var task in siblings)
-            {
-                var kids = childrenOf.TryGetValue(task.Id, out var list) ? list : new List<GanttTask>();
-                rows.Add(new GanttFlatRow { Task = task, Depth = depth, HasChildren = kids.Count > 0 });
-                if (kids.Count > 0 && !collapsed.Contains(task.Id)) Walk(kids, depth + 1);
-            }
-        }
-
-        Walk(roots, 0);
-        return rows;
-    }
+        => new GanttLayout(tasks).Flatten(collapsed);
 
     /// <summary>A parent's start/end are derived (min start / max end of descendants), never its own data.</summary>
     public static GanttDateRange EffectiveRange(GanttTask task, IReadOnlyList<GanttTask> allTasks)
@@ -502,70 +447,32 @@ public partial class GanttChart : ComponentBase
     /// read as a leaf.
     /// </summary>
     public static IReadOnlyDictionary<string, GanttDateRange> EffectiveRanges(IReadOnlyList<GanttTask> tasks)
+        => new GanttLayout(tasks).Ranges;
+
+    private GanttLayout _layout = null!;
+    private IReadOnlyDictionary<string, GanttTask> TaskById => _layout.ById;
+    private IReadOnlyList<GanttFlatRow> Rows { get; set; } = [];
+    private IReadOnlyList<GanttFlatRow> ExportRows => ExportScope == GanttExportScope.Visible ? Rows : _layout.AllRows;
+    private IReadOnlyList<GanttColumn> Columns { get; set; } = [];
+    private IReadOnlyList<GanttTimeline.ColumnInfo> ColumnInfo { get; set; } = [];
+
+    private void RefreshColumns()
     {
-        var childrenOf = new Dictionary<string, List<GanttTask>>();
-        foreach (var task in tasks)
-        {
-            if (task.ParentId is null) continue;
-            if (!childrenOf.TryGetValue(task.ParentId, out var list))
-            {
-                list = new List<GanttTask>();
-                childrenOf[task.ParentId] = list;
-            }
-            list.Add(task);
-        }
-        var ranges = new Dictionary<string, GanttDateRange>();
-        var onWalk = new HashSet<string>();
-        GanttDateRange Visit(GanttTask task)
-        {
-            if (ranges.TryGetValue(task.Id, out var known)) return known;
-            if (!childrenOf.TryGetValue(task.Id, out var children) || onWalk.Contains(task.Id))
-                return new GanttDateRange(task.Start ?? "", task.End ?? "");
-            onWalk.Add(task.Id);
-            var start = "";
-            var end = "";
-            foreach (var child in children)
-            {
-                var r = Visit(child);
-                if (r.Start == "") continue; // an unscheduled child does not shape its parent's span
-                if (start == "" || CompareIso(r.Start, start) < 0) start = r.Start;
-                if (end == "" || CompareIso(r.End, end) > 0) end = r.End;
-            }
-            onWalk.Remove(task.Id);
-            var range = new GanttDateRange(start, end);
-            ranges[task.Id] = range;
-            return range;
-        }
-        foreach (var task in tasks) ranges[task.Id] = Visit(task);
-        return ranges;
+        Columns = GenerateColumns(Range, TimeUnit);
+        ColumnInfo = GanttTimeline.Describe(Columns, TimeUnit, Today, Weekends, IsNonWorking, Markers);
+        _focusedCol = ActiveCol;
     }
 
-    // -------------------------------------------------------------------
-    // Derived data.
-    // -------------------------------------------------------------------
+    private bool Narrowing => Filter is not null || !string.IsNullOrWhiteSpace(SearchValue);
 
-    // Columns, rows and the task lookup are built once per change of their inputs, not once per access.
-    private (string Start, string End, GanttTimeUnit Unit)? _columnsKey;
-    private IReadOnlyList<GanttColumn> _columns = Array.Empty<GanttColumn>();
-
-    private IReadOnlyList<GanttColumn> Columns
+    private int RefreshRows()
     {
-        get
-        {
-            var key = (Range.Start, Range.End, TimeUnit);
-            if (_columnsKey != key)
-            {
-                _columnsKey = key;
-                _columns = GenerateColumns(Range, TimeUnit);
-            }
-            return _columns;
-        }
+        _collapsed = new(CollapsedTaskIds);
+        (Rows, var matches) = _layout.VisibleRows(_collapsed, SearchValue, SearchText ?? TaskSearchText, Filter);
+        _focusedRow = ActiveRow;
+        return matches;
     }
 
-    private IReadOnlyList<GanttTask>? _rowsTasks;
-    private IReadOnlyList<string>? _rowsCollapsed;
-    private IReadOnlyList<GanttFlatRow> _rows = Array.Empty<GanttFlatRow>();
-    private string? _rowsSearch;
     private EditHistory _fieldHistory = EditHistory.Empty;
     private Typeahead.State _typeahead = new("", 0);
     private bool Rtl => string.Equals(Direction, "rtl", StringComparison.OrdinalIgnoreCase);
@@ -574,58 +481,18 @@ public partial class GanttChart : ComponentBase
     private string TaskSearchText(GanttTask task)
         => string.Join(" ", new[] { ResolveTaskLabel(task) }.Concat(ResolvedFields.Select(f => TypedFields.Text(f, task.Values))));
 
-    private bool MatchesSearch(GanttTask task) => SearchText.Matches(TaskSearchText(task), SearchValue);
-
     private async Task SetSearchAsync(string value)
     {
         SearchValue = value;
-        await SearchValueChanged.InvokeAsync(SearchValue);
-        var matched = Tasks.Count(MatchesSearch);
+        var matched = RefreshRows();
         Announce(Labels.SearchAnnouncement?.Invoke(matched, Tasks.Count));
+        await SearchValueChanged.InvokeAsync(value);
     }
 
     private async Task OnSearchKeyDownAsync(KeyboardEventArgs args)
     {
         if (args.Key == "Escape" && SearchValue.Length > 0) await SetSearchAsync("");
     }
-
-    private IReadOnlyList<GanttFlatRow> Rows
-    {
-        get
-        {
-            if (!ReferenceEquals(_rowsTasks, Tasks) || !ReferenceEquals(_rowsCollapsed, CollapsedTaskIds) || _rowsSearch != SearchValue)
-            {
-                _rowsTasks = Tasks;
-                _rowsCollapsed = CollapsedTaskIds;
-                _rowsSearch = SearchValue;
-                var flat = FlattenTasks(Tasks, _collapsed);
-                _rows = SearchValue.Trim().Length == 0 ? flat : flat.Where(r => MatchesSearch(r.Task)).ToList();
-            }
-            return _rows;
-        }
-    }
-
-    private IReadOnlyList<GanttTask>? _taskByIdSource;
-    private Dictionary<string, GanttTask> _taskById = new();
-
-    private Dictionary<string, GanttTask> TaskById
-    {
-        get
-        {
-            if (!ReferenceEquals(_taskByIdSource, Tasks))
-            {
-                _taskByIdSource = Tasks;
-                _taskById = new Dictionary<string, GanttTask>();
-                foreach (var t in Tasks) _taskById.TryAdd(t.Id, t);
-            }
-            return _taskById;
-        }
-    }
-
-    private static GanttDateRange RangeFor(GanttTask task, bool hasChildren, IReadOnlyDictionary<string, GanttDateRange> ranges)
-        => hasChildren
-            ? (ranges.TryGetValue(task.Id, out var range) ? range : new GanttDateRange("", ""))
-            : new GanttDateRange(task.Start ?? "", task.End ?? "");
 
     // The roving cursor, clamped to the cells that exist now: collapsing a
     // parent can remove the row it named, and the grid must never leave the
@@ -662,16 +529,8 @@ public partial class GanttChart : ComponentBase
 
     internal string BaselineId(string taskId) => $"{_baseId}-baseline-{taskId}";
 
-    private static int VarianceDays(GanttBaseline baseline, string currentEnd)
-    {
-        if (string.IsNullOrEmpty(currentEnd)) return 0;
-        var a = DateTimePicker.ParseIsoDate(baseline.End);
-        var b = DateTimePicker.ParseIsoDate(currentEnd);
-        return a is { } x && b is { } y ? (int)(DateTimePicker.ToEpochDay(y) - DateTimePicker.ToEpochDay(x)) : 0;
-    }
-
     private static bool HasBaseline(GanttTask task, GanttColumn column)
-        => task.Baseline is { } b && RangesOverlap(column.Start, column.End, b.Start, b.End);
+        => task.Baseline is { } b && GanttTimeline.RangesOverlap(column.Start, column.End, b.Start, b.End);
 
     /// <summary>The ids a cell is described by: the dependency summary, then the baseline summary.</summary>
     private string? DescribedBy(GanttTask task, bool hasDeps)
@@ -695,24 +554,7 @@ public partial class GanttChart : ComponentBase
     // Typed fields, inline editing, export.
     // -------------------------------------------------------------------
 
-    // Type defaults (format, compare, export value) resolved once per Fields / Locale change, never per task or keystroke.
-    private IReadOnlyList<DataGridColumn>? _fieldsSource;
-    private string? _localeSource;
-    private IReadOnlyList<DataGridColumn> _resolvedFields = Array.Empty<DataGridColumn>();
-
-    private IReadOnlyList<DataGridColumn> ResolvedFields
-    {
-        get
-        {
-            if (!ReferenceEquals(_fieldsSource, Fields) || _localeSource != Locale)
-            {
-                _fieldsSource = Fields;
-                _localeSource = Locale;
-                _resolvedFields = TypedFields.Resolve(Fields, Locale);
-            }
-            return _resolvedFields;
-        }
-    }
+    private IReadOnlyList<DataGridColumn> ResolvedFields { get; set; } = [];
 
     private bool CanEditFields => OnFieldEdit.HasDelegate || FieldEditHandler is not null;
 
@@ -896,13 +738,7 @@ public partial class GanttChart : ComponentBase
         await CommitFieldEditAsync(true);
     }
 
-    private IReadOnlyList<GanttTask> ExportTasks()
-        => (ExportScope == GanttExportScope.Visible ? Rows : FlattenTasks(Tasks, new HashSet<string>()).Where(r => MatchesSearch(r.Task)).ToList()).Select(r => r.Task).ToList();
-
     private bool HasExportButtons => Labels.ExportHeaders is not null && (Labels.Copy is not null || Labels.ExportCsv is not null || Labels.ExportTsv is not null || Labels.ExportExcel is not null);
-
-    private static object? ExportDate(string? iso)
-        => !string.IsNullOrEmpty(iso) && DateOnly.TryParseExact(iso, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d) ? d : null;
 
     private async Task RunCopyAsync()
     {
@@ -928,7 +764,6 @@ public partial class GanttChart : ComponentBase
     {
         if (Labels.ExportHeaders is not { } h) return null;
         var fields = TypedFields.Exportable(ResolvedFields);
-        var ranges = EffectiveRanges(Tasks);
         var headers = new List<string> { h.Task, h.Start, h.End };
         if (h.PercentComplete is not null) headers.Add(h.PercentComplete);
         if (h.Parent is not null) headers.Add(h.Parent);
@@ -936,12 +771,12 @@ public partial class GanttChart : ComponentBase
         if (h.BaselineStart is not null) headers.Add(h.BaselineStart);
         if (h.BaselineEnd is not null) headers.Add(h.BaselineEnd);
         foreach (var f in fields) headers.Add(f.Header);
-        var hasChildren = Tasks.Where(t => t.ParentId is not null && TaskById.ContainsKey(t.ParentId)).Select(t => t.ParentId!).ToHashSet();
         var rows = new List<IReadOnlyList<object?>>();
-        foreach (var task in ExportTasks())
+        foreach (var row in ExportRows)
         {
-            var span = hasChildren.Contains(task.Id) ? (ranges.TryGetValue(task.Id, out var r) ? r : new GanttDateRange("", "")) : new GanttDateRange(task.Start ?? "", task.End ?? "");
-            var cells = new List<object?> { ResolveTaskLabel(task), ExportDate(span.Start), ExportDate(span.End) };
+            var task = row.Task;
+            var span = _layout.Ranges[task.Id];
+            var cells = new List<object?> { ResolveTaskLabel(task), GanttTimeline.Parse(span.Start), GanttTimeline.Parse(span.End) };
             if (h.PercentComplete is not null) cells.Add(task.PercentComplete);
             if (h.Parent is not null) cells.Add(task.ParentId is not null && TaskById.TryGetValue(task.ParentId, out var parent) ? ResolveTaskLabel(parent) : null);
             if (h.DependsOn is not null)
@@ -949,8 +784,8 @@ public partial class GanttChart : ComponentBase
                 var ids = (task.DependsOn ?? Array.Empty<string>()).Concat((task.Dependencies ?? Array.Empty<GanttDependency>()).Select(d => d.Id));
                 cells.Add(string.Join("; ", ids.Select(id => TaskById.TryGetValue(id, out var predecessor) ? ResolveTaskLabel(predecessor) : id)));
             }
-            if (h.BaselineStart is not null) cells.Add(ExportDate(task.Baseline?.Start));
-            if (h.BaselineEnd is not null) cells.Add(ExportDate(task.Baseline?.End));
+            if (h.BaselineStart is not null) cells.Add(GanttTimeline.Parse(task.Baseline?.Start));
+            if (h.BaselineEnd is not null) cells.Add(GanttTimeline.Parse(task.Baseline?.End));
             foreach (var f in fields) cells.Add(TypedFields.ExportCell(f, task.Values));
             rows.Add(cells);
         }
@@ -994,40 +829,10 @@ public partial class GanttChart : ComponentBase
     private double? _scrollToPending;
     private string ScrollId => $"{_baseId}-scroll";
 
-    /// <summary>The row indices to render, with spacer heights for the rows left out (everything without <c>Virtualize</c>).</summary>
-    private List<(int Row, int SpacerRows)> RenderItems(int rowCount)
-    {
-        var items = new List<(int, int)>();
-        if (Virtualize is not { } v)
-        {
-            for (var i = 0; i < rowCount; i++) items.Add((i, 0));
-            return items;
-        }
-        var start = Math.Max(0, (int)Math.Floor(_scrollTop / v.RowHeight) - v.Overscan);
-        var end = Math.Min(rowCount, (int)Math.Ceiling((_scrollTop + v.Height) / v.RowHeight) + v.Overscan);
-        var indices = new SortedSet<int>();
-        for (var i = start; i < end; i++) indices.Add(i);
-        // The roving tab stop's row always renders, so the grid never leaves the tab order.
-        if (rowCount > 0) indices.Add(Math.Min(_focusedRow, rowCount - 1));
-        var previous = -1;
-        foreach (var index in indices)
-        {
-            if (index - previous > 1) items.Add((-1, index - previous - 1));
-            items.Add((index, 0));
-            previous = index;
-        }
-        if (rowCount - 1 - previous > 0) items.Add((-1, rowCount - 1 - previous));
-        return items;
-    }
-
     /// <summary>Bring a row into the scroll area (a virtualized chart renders only what is in view).</summary>
     private void RevealRow(int rowIndex)
     {
-        if (Virtualize is not { } v) return;
-        double top = rowIndex * v.RowHeight;
-        var next = _scrollTop;
-        if (top < _scrollTop) next = top;
-        else if (top + v.RowHeight > _scrollTop + v.Height) next = top + v.RowHeight - v.Height;
+        var next = GanttLayout.ScrollToReveal(rowIndex, _scrollTop, Virtualize);
         if (next == _scrollTop) return;
         _scrollTop = next;
         _scrollToPending = next;
@@ -1050,28 +855,19 @@ public partial class GanttChart : ComponentBase
     // Hierarchy.
     // -------------------------------------------------------------------
 
-    /// <summary>Every task that has children (the ones a collapse button applies to).</summary>
-    private List<string> ParentIds
-        => Tasks.Where(t => t.ParentId is not null).Select(t => t.ParentId!).Distinct().Where(id => TaskById.ContainsKey(id)).ToList();
+    private Task SetAllCollapsedAsync(bool value)
+        => SetCollapsedAsync(value ? _layout.ParentIds.ToList() : []);
 
-    private async Task SetAllCollapsedAsync(bool value)
-    {
-        CollapsedTaskIds = value ? ParentIds : new List<string>();
-        _focusedRow = ActiveRow;
-        await CollapsedTaskIdsChanged.InvokeAsync(CollapsedTaskIds);
-    }
-
-    private async Task ToggleCollapseAsync(string taskId)
-    {
-        CollapsedTaskIds = CollapsedTaskIds.Contains(taskId)
+    private Task ToggleCollapseAsync(string taskId)
+        => SetCollapsedAsync(_collapsed.Contains(taskId)
             ? CollapsedTaskIds.Where(id => id != taskId).ToList()
-            : CollapsedTaskIds.Append(taskId).ToList();
-        await CollapsedTaskIdsChanged.InvokeAsync(CollapsedTaskIds);
-        // Unlike grid-cell/move-menu focus, no explicit refocus is needed:
-        // the collapse button is a plain <button> click target, so the
-        // browser already keeps focus on it through the re-render. The
-        // stored cursor is kept on a row that still exists.
-        _focusedRow = ActiveRow;
+            : CollapsedTaskIds.Append(taskId).ToList());
+
+    private Task SetCollapsedAsync(IReadOnlyList<string> ids)
+    {
+        CollapsedTaskIds = ids;
+        RefreshRows();
+        return CollapsedTaskIdsChanged.InvokeAsync(ids);
     }
 
     /// <summary>The cursor follows focus however it arrives — a click, or a consumer's own focus().</summary>
@@ -1130,7 +926,7 @@ public partial class GanttChart : ComponentBase
     private async Task SaveEditAsync(GanttTask task)
     {
         if (string.IsNullOrEmpty(_editStart) || string.IsNullOrEmpty(_editEnd)) return;
-        var (start, end) = CompareIso(_editStart, _editEnd) <= 0 ? (_editStart, _editEnd) : (_editEnd, _editStart);
+        var (start, end) = GanttTimeline.OrderedRange(_editStart, _editEnd);
         int? percent = null;
         if (!string.IsNullOrEmpty(Labels.PercentLabel)
             && double.TryParse(_editPercent, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var raw))
@@ -1169,15 +965,11 @@ public partial class GanttChart : ComponentBase
 
     // ---- Zoom ----
 
-    private static readonly GanttTimeUnit[] ZoomOrder = { GanttTimeUnit.Month, GanttTimeUnit.Week, GanttTimeUnit.Day };
-
-    private int ZoomIndex => Array.IndexOf(ZoomOrder, TimeUnit);
-
     private async Task ZoomAsync(int delta)
     {
-        var next = ZoomIndex + delta;
-        if (next < 0 || next >= ZoomOrder.Length) return;
-        TimeUnit = ZoomOrder[next];
+        if (GanttTimeline.ZoomStep(TimeUnit, delta) is not { } next) return;
+        TimeUnit = next;
+        RefreshColumns();
         await TimeUnitChanged.InvokeAsync(TimeUnit);
         Announce(Labels.ZoomAnnouncement?.Invoke(TimeUnit));
     }
@@ -1192,61 +984,10 @@ public partial class GanttChart : ComponentBase
 
     // ---- Keyboard shift / resize (Alt+Arrow) ----
 
-    private int ColumnIndexOf(string isoDate)
-    {
-        var columns = Columns;
-        for (var i = 0; i < columns.Count; i++)
-        {
-            if (RangesOverlap(columns[i].Start, columns[i].End, isoDate, isoDate)) return i;
-        }
-        return -1;
-    }
-
     private async Task ShiftTaskAsync(GanttTask task, int delta, bool endOnly)
     {
-        if (string.IsNullOrEmpty(task.Start) || string.IsNullOrEmpty(task.End)) return; // an unscheduled task has nothing to shift
-        var columns = Columns;
-        if (endOnly)
-        {
-            var i = ColumnIndexOf(task.End) + delta;
-            if (i >= 0 && i < columns.Count && CompareIso(task.Start, columns[i].End) <= 0)
-                await ApplyChangeAsync(task, task.Start, columns[i].End);
-            return;
-        }
-        var j = ColumnIndexOf(task.Start) + delta;
-        if (j < 0 || j >= columns.Count) return;
-        var startEpoch = DateTimePicker.ToEpochDay(DateTimePicker.ParseIsoDate(task.Start) ?? default);
-        var endEpoch = DateTimePicker.ToEpochDay(DateTimePicker.ParseIsoDate(task.End) ?? default);
-        await ApplyChangeAsync(task, columns[j].Start, AddDays(columns[j].Start, (int)(endEpoch - startEpoch)));
-    }
-
-    // Same simplification as KanbanBoard's OnColumnDragOver: Blazor cannot
-    // combine a plain @ondragover handler with an @ondragover:preventDefault
-    // modifier on the same component tag (RZ10010), so default is prevented
-    // unconditionally via the modifier alone — harmless, since OnCellDropAsync
-    // only acts when it can resolve a real dragged GanttTask.
-
-    private IReadOnlyList<GanttMarker> MarkersIn(GanttColumn column)
-        => Markers.Where(m => RangesOverlap(column.Start, column.End, m.Date, m.Date)).ToList();
-
-    private static string? MarkerKinds(IReadOnlyList<GanttMarker> markers)
-        => markers.Count == 0 ? null : string.Join(" ", markers.Select(m => m.Kind ?? "marker"));
-
-    private bool IsWeekendColumn(GanttColumn column)
-    {
-        if (Weekends is not { Count: > 0 } || column.Start != column.End) return false;
-        var day = DateTimePicker.ParseIsoDate(column.Start);
-        return day is { } d && Weekends.Contains(Helpers.DependencyArrowGeometry.WeekdayOfEpochDay((long)DateTimePicker.ToEpochDay(d)));
-    }
-
-    private bool IsNonWorkingColumn(GanttColumn column)
-    {
-        if (IsNonWorking is null) return false;
-        for (var d = column.Start; CompareIso(d, column.End) <= 0; d = AddDays(d, 1))
-        {
-            if (!IsNonWorking(d)) return false;
-        }
-        return true;
+        if (GanttTimeline.ShiftedRange(task, Columns, delta, endOnly) is { } range)
+            await ApplyChangeAsync(task, range.Start, range.End);
     }
 
     private async Task OnCellDropAsync(GanttColumn column, DragEventArgs _)
@@ -1257,20 +998,8 @@ public partial class GanttChart : ComponentBase
         var task = taskId is not null && TaskById.TryGetValue(taskId, out var dropped) ? dropped : null;
         var edge = _resizingEdge;
         _resizingEdge = null;
-        if (task is null || string.IsNullOrEmpty(task.Start) || string.IsNullOrEmpty(task.End)) return;
-        if (edge is not null)
-        {
-            // Resizing moves one edge to the dropped column; the other stays, and the range cannot invert.
-            var newStart = edge == "start" ? column.Start : task.Start;
-            var newEnd = edge == "end" ? column.End : task.End;
-            if (CompareIso(newStart, newEnd) <= 0 && (newStart != task.Start || newEnd != task.End))
-                await ApplyChangeAsync(task, newStart, newEnd);
-            return;
-        }
-        var startEpoch = DateTimePicker.ToEpochDay(DateTimePicker.ParseIsoDate(task.Start) ?? default);
-        var endEpoch = DateTimePicker.ToEpochDay(DateTimePicker.ParseIsoDate(task.End) ?? default);
-        var duration = (int)(endEpoch - startEpoch);
-        await ApplyChangeAsync(task, column.Start, AddDays(column.Start, duration));
+        if (task is not null && GanttTimeline.DroppedRange(task, column, edge) is { } range)
+            await ApplyChangeAsync(task, range.Start, range.End);
     }
 
     // -------------------------------------------------------------------
@@ -1343,7 +1072,10 @@ public partial class GanttChart : ComponentBase
         // KeyboardEventArgs carries no event-target info, so while the
         // edit region is open, keyboard ownership belongs to its two
         // composed DateTimePicker instances and the Save/Cancel buttons.
-        if (_editingTaskId is not null || _fieldEditing is not null) return;
+        // A filter can hide an open draft. Its editor no longer receives keys.
+        if (_editingTaskId is { } id && CanEdit && Rows.Any(r => r.Task.Id == id)) return;
+        if (_fieldEditing is { } edit && Rows.Any(r => r.Task.Id == edit.TaskId)
+            && ResolvedFields.Any(f => f.Id == edit.FieldId)) return;
 
         var rows = Rows;
         var columns = Columns;
@@ -1448,9 +1180,12 @@ public partial class GanttChart : ComponentBase
     protected override void OnParametersSet()
     {
         _saves.KeepEditor(_fieldEditing is not null);
-        // A new Tasks can remove the row the cursor named.
-        _focusedRow = ActiveRow;
-        _focusedCol = ActiveCol;
+        // Rebinding may change a list in place or supply a new formatter or predicate.
+        // Local scroll, focus and draft events reuse this snapshot.
+        ResolvedFields = TypedFields.Resolve(Fields, Locale);
+        _layout = new GanttLayout(Tasks, Compare);
+        RefreshRows();
+        RefreshColumns();
     }
 
     /// <summary>Measure each rendered row's bar (first and last in-range cell) in one call and rebuild the arrows when they changed.</summary>

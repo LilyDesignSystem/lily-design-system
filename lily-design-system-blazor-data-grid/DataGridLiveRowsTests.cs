@@ -5,6 +5,7 @@ using System.Linq;
 using AngleSharp.Dom;
 using Bunit;
 using LilyDesignSystem.Blazor.Helpers;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Xunit;
 
@@ -162,6 +163,78 @@ public class DataGridLiveRowsTests : TestContext
         SelectAll(cut).Click();
         Assert.Equal(new[] { "a", "b" }, selected);
         Assert.True(SelectAll(cut).HasAttribute("checked"));
+    }
+
+    [Fact]
+    public void SelectAll_Mixed_State_Follows_External_Selection_Filters_And_Pages()
+    {
+        var cut = Render(p => p.Add(x => x.SelectionMode, DataGridSelectionMode.Multiple)
+            .Add(x => x.PageSize, 2));
+        bool Mixed() => JSInterop.Invocations.SelectMany(i => i.Arguments).OfType<string>()
+            .Last(s => s.Contains("e.indeterminate=")).Contains("e.indeterminate=true");
+
+        Assert.False(Mixed());
+        cut.SetParametersAndRender(p => p.Add(x => x.Selected, new[] { "a" }));
+        Assert.True(Mixed());
+        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "Ann"));
+        Assert.True(SelectAll(cut).HasAttribute("checked"));
+        Assert.False(Mixed());
+        cut.SetParametersAndRender(p => p.Add(x => x.Filter, "").Add(x => x.SelectAllScope, DataGridSelectAllScope.Page));
+        Assert.True(Mixed());
+        cut.Find(".data-grid-page-next").Click();
+        Assert.False(SelectAll(cut).HasAttribute("checked"));
+        Assert.False(Mixed());
+        cut.SetParametersAndRender(p => p.Add(x => x.SelectAllScope, DataGridSelectAllScope.All));
+        Assert.True(Mixed());
+    }
+
+    [Fact]
+    public async Task Shift_Uses_The_Last_Click_Even_When_Selection_Callbacks_Finish_Out_Of_Order()
+    {
+        var first = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var changes = new List<IReadOnlyList<string>>();
+        var cut = Render(p => p.Add(x => x.SelectionMode, DataGridSelectionMode.Multiple)
+            .Add(x => x.SelectedChanged, EventCallback.Factory.Create<IReadOnlyList<string>>(this, next =>
+            {
+                changes.Add(next);
+                return changes.Count == 1 ? first.Task : Task.CompletedTask;
+            })));
+        IElement Row(int i) => cut.FindAll(".data-table-body input[type=checkbox]")[i];
+        var pending = Row(0).ClickAsync(new MouseEventArgs());
+        cut.WaitForAssertion(() => Assert.Single(changes));
+        await Row(1).ClickAsync(new MouseEventArgs());
+        first.SetResult();
+        await pending;
+        await Row(2).ClickAsync(new MouseEventArgs { ShiftKey = true });
+        Assert.Equal(new[] { "b", "c" }, changes.Last());
+    }
+
+    [Theory]
+    [InlineData(true, "Name Descending")]
+    [InlineData(false, "Page 3")]
+    public async Task A_late_callback_cannot_announce_an_older_sort_or_page(bool sort, string expected)
+    {
+        var first = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var calls = 0;
+        Task Changed() => ++calls == 1 ? first.Task : Task.CompletedTask;
+        var cut = Render(p => p.Add(x => x.PageSize, 1)
+            .Add(x => x.SortChanged, EventCallback.Factory.Create<DataGridSort>(this, Changed))
+            .Add(x => x.PageChanged, EventCallback.Factory.Create<int>(this, Changed)),
+            labels: new DataGridLabels
+            {
+                SortAnnouncement = (header, direction) => $"{header} {direction}",
+                PageAnnouncement = (page, _) => $"Page {page}",
+            });
+        IElement Button() => sort
+            ? cut.FindAll(".data-grid-sort-button").Single(b => b.TextContent.Trim() == "Name")
+            : cut.Find(".data-grid-page-next");
+        var pending = Button().ClickAsync(new MouseEventArgs());
+        cut.WaitForAssertion(() => Assert.Equal(1, calls));
+        await Button().ClickAsync(new MouseEventArgs());
+        first.SetResult();
+        await pending;
+        Assert.Equal(2, calls);
+        Assert.Equal(expected, cut.Find(".data-grid-status").TextContent);
     }
 
     [Fact]

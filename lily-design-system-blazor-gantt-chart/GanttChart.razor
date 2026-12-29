@@ -36,19 +36,19 @@
 *@
 
 <div id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" @onmousedown="OnPress" @onmouseup="OnPressEnd" @onmouseleave="OnPressEnd" @oncontextmenu="OnPressEnd" @ondragstart="OnPressEnd" @attributes="AdditionalAttributes">
-    @{ var parentIds = ParentIds; var collapsedNow = _collapsed; }
+    @{ var parentIds = _layout.ParentIds; var collapsedNow = _collapsed; }
     @if (parentIds.Count > 0 && (Labels.ExpandAll is not null || Labels.CollapseAll is not null))
     {
         <div class="gantt-chart-collapse-all" role="group" aria-label="@Label">
             @if (Labels.ExpandAll is not null)
             {
                 <button type="button" class="gantt-chart-expand-all-button"
-                        disabled="@(CollapsedTaskIds.Count == 0)" @onclick="@(() => SetAllCollapsedAsync(false))">@Labels.ExpandAll</button>
+                        disabled="@(Narrowing || CollapsedTaskIds.Count == 0)" @onclick="@(() => SetAllCollapsedAsync(false))">@Labels.ExpandAll</button>
             }
             @if (Labels.CollapseAll is not null)
             {
                 <button type="button" class="gantt-chart-collapse-all-button"
-                        disabled="@(parentIds.All(id => collapsedNow.Contains(id)))" @onclick="@(() => SetAllCollapsedAsync(true))">@Labels.CollapseAll</button>
+                        disabled="@(Narrowing || parentIds.All(id => collapsedNow.Contains(id)))" @onclick="@(() => SetAllCollapsedAsync(true))">@Labels.CollapseAll</button>
             }
         </div>
     }
@@ -63,34 +63,33 @@
             @if (Labels.ZoomOut is not null)
             {
                 <button type="button" class="gantt-chart-zoom-out-button" aria-label="@Labels.ZoomOut"
-                        disabled="@(ZoomIndex <= 0)" @onclick="@(() => ZoomAsync(-1))">&#8722;</button>
+                        disabled="@(GanttTimeline.ZoomStep(TimeUnit, -1) is null)" @onclick="@(() => ZoomAsync(-1))">&#8722;</button>
             }
             @if (Labels.ZoomIn is not null)
             {
                 <button type="button" class="gantt-chart-zoom-in-button" aria-label="@Labels.ZoomIn"
-                        disabled="@(ZoomIndex >= ZoomOrder.Length - 1)" @onclick="@(() => ZoomAsync(1))">+</button>
+                        disabled="@(GanttTimeline.ZoomStep(TimeUnit, 1) is null)" @onclick="@(() => ZoomAsync(1))">+</button>
             }
         </div>
     }
     @if (HasExportButtons)
     {
-        var exportTasks = ExportTasks();
         <div class="gantt-chart-export" role="group" aria-label="@Labels.Export">
             @if (Labels.Copy is not null)
             {
-                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="copy" disabled="@(exportTasks.Count == 0)" @onclick="RunCopyAsync">@Labels.Copy</button>
+                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="copy" disabled="@(ExportRows.Count == 0)" @onclick="RunCopyAsync">@Labels.Copy</button>
             }
             @if (Labels.ExportCsv is not null)
             {
-                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="csv" disabled="@(exportTasks.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Csv))">@Labels.ExportCsv</button>
+                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="csv" disabled="@(ExportRows.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Csv))">@Labels.ExportCsv</button>
             }
             @if (Labels.ExportTsv is not null)
             {
-                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="tsv" disabled="@(exportTasks.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Tsv))">@Labels.ExportTsv</button>
+                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="tsv" disabled="@(ExportRows.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Tsv))">@Labels.ExportTsv</button>
             }
             @if (Labels.ExportExcel is not null)
             {
-                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="xlsx" disabled="@(exportTasks.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Xlsx))">@Labels.ExportExcel</button>
+                <button type="button" class="gantt-chart-export-button" data-gantt-export-format="xlsx" disabled="@(ExportRows.Count == 0)" @onclick="@(() => RunExportAsync(DataGridExportFormat.Xlsx))">@Labels.ExportExcel</button>
             }
         </div>
     }
@@ -111,17 +110,16 @@
                 {
                     <GanttTableTH scope="col" data-field="@f.Id">@f.Header</GanttTableTH>
                 }
-                @foreach (var column in Columns)
+                @foreach (var info in ColumnInfo)
                 {
-                    var isColumnToday = Today is not null && RangesOverlap(column.Start, column.End, Today, Today);
-                    var columnMarkers = MarkersIn(column);
+                    var column = info.Column;
                     <GanttTableTH scope="col"
-                                  data-today="@(isColumnToday ? "" : null)"
-                                  data-non-working="@(IsNonWorkingColumn(column) ? "" : null)"
-                                  data-weekend="@(IsWeekendColumn(column) ? "" : null)"
-                                  data-marker="@MarkerKinds(columnMarkers)">
+                                  data-today="@(info.Today ? "" : null)"
+                                  data-non-working="@(info.NonWorking ? "" : null)"
+                                  data-weekend="@(info.Weekend ? "" : null)"
+                                  data-marker="@info.MarkerKinds">
                         @(Labels.ColumnLabel?.Invoke(column.Start, column.End, TimeUnit) ?? column.Start)
-                        @foreach (var marker in columnMarkers)
+                        @foreach (var marker in info.Markers)
                         {
                             @if (!string.IsNullOrEmpty(marker.Label))
                             {
@@ -136,9 +134,8 @@
             @{
                 var rows = Rows;
                 var columns = Columns;
-                var ranges = EffectiveRanges(Tasks);
             }
-            @foreach (var item in RenderItems(rows.Count))
+            @foreach (var item in GanttLayout.WindowRows(rows.Count, Virtualize, _scrollTop, ActiveRow))
             {
                 if (item.Row < 0)
                 {
@@ -148,7 +145,7 @@
                 var rowIndex = item.Row;
                 var row = rows[rowIndex];
                 var rowNum = rowIndex;
-                var range = RangeFor(row.Task, row.HasChildren, ranges);
+                var range = _layout.Ranges[row.Task.Id];
                 var deps = PredecessorLabels(row.Task);
                 <GanttTableTr data-task-type="@row.Task.Type"
                               data-critical="@(row.Task.Critical ? "" : null)"
@@ -166,9 +163,10 @@
                         @if (row.HasChildren && Labels.CollapseButton is not null)
                         {
                             var collapsibleTask = row.Task;
-                            var isCollapsed = _collapsed.Contains(collapsibleTask.Id);
+                            var isCollapsed = rowIndex + 1 >= rows.Count || rows[rowIndex + 1].Depth <= row.Depth;
                             <button type="button"
                                     class="gantt-chart-collapse-button"
+                                    disabled="@Narrowing"
                                     aria-expanded="@(!isCollapsed ? "true" : "false")"
                                     aria-label="@Labels.CollapseButton(collapsibleTask, isCollapsed)"
                                     @onclick="@(() => ToggleCollapseAsync(collapsibleTask.Id))">
@@ -193,7 +191,7 @@
                         @if (row.Task.Baseline is not null && Labels.BaselineSummary is not null)
                         {
                             <span id="@BaselineId(row.Task.Id)" class="gantt-chart-baseline-summary" hidden>
-                                @Labels.BaselineSummary(ResolveTaskLabel(row.Task), row.Task.Baseline, VarianceDays(row.Task.Baseline, range.End))
+                                @Labels.BaselineSummary(ResolveTaskLabel(row.Task), row.Task.Baseline, GanttTimeline.VarianceDays(row.Task.Baseline, range.End))
                             </span>
                         }
                     </GanttTableTH>
@@ -266,11 +264,11 @@
                     @for (var colIndex = 0; colIndex < columns.Count; colIndex++)
                     {
                         var colNum = colIndex;
-                        var column = columns[colNum];
-                        var inRange = range.Start != "" && range.End != "" && RangesOverlap(column.Start, column.End, range.Start, range.End);
+                        var info = ColumnInfo[colNum];
+                        var column = info.Column;
+                        var inRange = range.Start != "" && range.End != "" && GanttTimeline.RangesOverlap(column.Start, column.End, range.Start, range.End);
                         var isMilestone = inRange && range.Start == range.End;
-                        var isCellToday = Today is not null && RangesOverlap(column.Start, column.End, Today, Today);
-                        var isLeadingCell = inRange && RangesOverlap(column.Start, column.End, range.Start, range.Start);
+                        var isLeadingCell = inRange && GanttTimeline.RangesOverlap(column.Start, column.End, range.Start, range.Start);
                         var hasDescribedBy = deps.Count > 0 && Labels.DependencySummary is not null;
                         var isActiveCell = ActiveRow == rowNum && ActiveCol == colNum;
                         var currentTask = row.Task;
@@ -282,10 +280,10 @@
                                       tabindex="@(isActiveCell ? "0" : "-1")"
                                       data-in-range="@(inRange ? "" : null)"
                                       data-milestone="@(isMilestone ? "" : null)"
-                                      data-today="@(isCellToday ? "" : null)"
-                                      data-non-working="@(IsNonWorkingColumn(column) ? "" : null)"
-                                      data-weekend="@(IsWeekendColumn(column) ? "" : null)"
-                                      data-marker="@(MarkersIn(column).Count > 0 ? "" : null)"
+                                      data-today="@(info.Today ? "" : null)"
+                                      data-non-working="@(info.NonWorking ? "" : null)"
+                                      data-weekend="@(info.Weekend ? "" : null)"
+                                      data-marker="@(info.Markers.Count > 0 ? "" : null)"
                                       aria-describedby="@DescribedBy(currentTask, hasDescribedBy)"
                                       data-baseline="@(HasBaseline(currentTask, column) ? "" : null)"
                                       @ondragover:preventDefault="true"
@@ -306,7 +304,7 @@
                                               @ondragstart:stopPropagation="true"></span>
                                     }</span>
                             }
-                            @if (!hasChildrenForCell && !Readonly && inRange && RangesOverlap(column.Start, column.End, range.End, range.End))
+                            @if (!hasChildrenForCell && !Readonly && inRange && GanttTimeline.RangesOverlap(column.Start, column.End, range.End, range.End))
                             {
                                 <span class="gantt-chart-bar-handle gantt-chart-bar-handle-end"
                                       draggable="true"

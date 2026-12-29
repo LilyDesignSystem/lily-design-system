@@ -28,7 +28,7 @@
     components themselves. See CHANGELOG.md for the full reasoning.
 *@
 
-@{ var layout = BuildLayout(); var cols = Cols; }
+@{ var layout = LayoutForRender(); var cols = layout.Columns; }
 <div @ref="_rootRef" id="@RootId" class="@RootClass" data-readonly="@(Readonly ? "" : null)" data-field-layout="@(FieldLayout == "compact" ? "compact" : null)" @onmousedown="OnPress" @onmouseup="OnPressEnd" @onmouseleave="OnPressEnd" @oncontextmenu="OnPressEnd" @ondragstart="OnPressEnd" @attributes="AdditionalAttributes">
     @if (Labels.Search is not null)
     {
@@ -88,7 +88,7 @@
         }
         <KanbanTableHead>
             <KanbanTableRow>
-                @{ var byColumnHead = AllByColumn; var shownHead = CardsByColumn; }
+                @{ var byColumnHead = layout.AllByColumn; var shownHead = layout.ByColumn; }
                 @foreach (var column in cols)
                 {
                     var count = byColumnHead.TryGetValue(column.Id, out var headList) ? headList.Count : 0;
@@ -142,7 +142,7 @@
             </KanbanTableRow>
         </KanbanTableHead>
         <KanbanTableBody role="rowgroup">
-            @foreach (var item in RenderItems(layout))
+            @foreach (var item in layout.Window(_focusedRow, _scrollTop, Virtualize))
             {
                 if (item.Slot is null)
                 {
@@ -166,7 +166,7 @@
                             <span class="kanban-board-lane-title">@lane.Title</span>
                             @if (Labels.LaneCount is not null)
                             {
-                                <span class="kanban-board-lane-count">@Labels.LaneCount(lane, LaneCardCount(layout, lane.Id))</span>
+                                <span class="kanban-board-lane-count">@Labels.LaneCount(lane, layout.LaneCardCount(lane.Id))</span>
                             }
                         </th>
                     </KanbanTableRow>
@@ -178,7 +178,7 @@
                     {
                         var col = colIndex;
                         var column = cols[col];
-                        var card = CardAt(layout, col, row);
+                        var card = layout.CardAt(col, row);
                         var isActive = _focusedRow == row && _focusedCol == col;
                         <KanbanTableTD id="@CellId(row, col)"
                                        role="gridcell"
@@ -360,26 +360,27 @@
                                 }
                                 @if (_openCardId == currentCard.Id)
                                 {
+                                    var targets = Moves.Targets(currentCard, cols);
                                     <Listbox @ref="_listComponent"
                                              Label="@(Labels.MoveMenuLabel ?? ResolveCardLabel(currentCard))"
                                              BaseCssClass="kanban-board-move-list"
                                              Navigation="@Listbox.ActiveDescendant"
                                              Clamp="true"
-                                             OptionCount="@MoveTargets(currentCard).Count"
+                                             OptionCount="@targets.Count"
                                              OptionId="@MoveOptionId"
                                              @bind-ActiveIndex="_moveActiveIndex"
-                                             OnActivate="@(i => MoveCardAsync(currentCard, MoveTargets(currentCard)[i]))"
+                                             OnActivate="@(i => MoveCardAsync(currentCard, targets[i]))"
                                              OnEscape="@(() => CloseMoveMenuAsync())"
                                              OnTabOut="@(() => CloseMoveMenuAsync(false))">
-                                        @for (var i = 0; i < MoveTargets(currentCard).Count; i++)
+                                        @for (var i = 0; i < targets.Count; i++)
                                         {
                                             var destinationIndex = i;
-                                            var destination = MoveTargets(currentCard)[destinationIndex];
+                                            var destination = targets[destinationIndex];
                                             <li class="kanban-board-move-option"
                                                 id="@MoveOptionId(destinationIndex)"
                                                 role="option"
                                                 aria-selected="@(destination.Id == currentCard.ColumnId ? "true" : "false")"
-                                                aria-disabled="@(IsRefused(currentCard, destination) ? "true" : null)"
+                                                aria-disabled="@(Moves.Refused(currentCard, destination, layout.AllByColumn[destination.Id].Count) ? "true" : null)"
                                                 data-active="@(destinationIndex == _moveActiveIndex ? "" : null)"
                                                 @onclick="@(() => MoveCardAsync(currentCard, destination))">
                                                 @destination.Title
@@ -399,7 +400,7 @@
         </KanbanTableBody>
         @if (ColumnFooter is not null)
         {
-            var allFoot = AllByColumn;
+            var allFoot = layout.AllByColumn;
             <tfoot class="kanban-table-foot">
                 <tr class="kanban-table-row">
                     @foreach (var column in cols)

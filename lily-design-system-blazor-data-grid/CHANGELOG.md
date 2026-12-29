@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Descending sort now reverses custom comparers that return `int.MinValue`.
+- Changing `RowId` refreshes row identities. Select-all now tracks the current filter, page and selection, and delayed callbacks no longer reset the Shift-click anchor or repeat older announcements.
+- Pending person edits and undo detect changes made inside the original list. Date editors display the calendar day of `DateOnly` and `DateTime` values and preserve unchanged values. Accepting an unchanged link keeps its record even without a label.
+
 ## 0.12.1 — 2026-12-28
 
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).

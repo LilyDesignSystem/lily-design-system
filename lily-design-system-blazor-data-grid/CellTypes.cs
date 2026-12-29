@@ -348,7 +348,7 @@ public static class CellTypes
         _ => v => IsEmpty(v) ? "" : v!.ToString() ?? "",
     };
 
-    private static object? Raw(DataGridColumn column, DataGridRow row)
+    internal static object? Raw(DataGridColumn column, DataGridRow row)
         => column.Accessor is not null ? column.Accessor(row) : row.TryGetValue(column.Id, out var v) ? v : null;
 
     private static DataGridColumn WithTypeDefaults(DataGridColumn column, string? gridLocale)
@@ -382,9 +382,10 @@ public static class CellTypes
                     ExportValue = c.ExportValue ?? (row => LinkLabel(Raw(column, row))),
                     Parse = c.Parse ?? ((draft, row) =>
                     {
-                        var previous = LinkParts(Raw(column, row));
+                        var previous = Raw(column, row) as DataGridLink;
                         var href = draft.Trim();
                         if (href.Length == 0) return null;
+                        if (previous?.Href == href) return previous;
                         return previous is not null && (previous.Label is not null || previous.External) ? previous with { Href = href } : href;
                     }),
                 };

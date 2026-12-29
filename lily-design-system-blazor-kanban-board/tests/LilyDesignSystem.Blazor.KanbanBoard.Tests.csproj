@@ -29,7 +29,9 @@
   <ItemGroup>
     <Compile Include="..\KanbanLabelPackTests.cs" />
     <Compile Include="..\..\lily-design-system-blazor-data-grid\PackFilesTests.cs" />
+    <Compile Include="..\..\shared\TypedFieldsTests.cs" />
     <Compile Include="..\KanbanBoardTests.cs" />
+    <Compile Include="..\KanbanLayoutTests.cs" />
     <Compile Include="..\KanbanBoardFeaturesTests.cs" />
     <Compile Include="..\KanbanBoardSlowSaveTests.cs" />
     <Compile Include="..\KanbanBoardEdgeScrollTests.cs" />

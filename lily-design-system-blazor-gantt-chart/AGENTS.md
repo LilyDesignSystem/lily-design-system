@@ -24,7 +24,10 @@ Ported from the canonical
 | --------------------- | ------------------------------------------------------------------------------------ |
 | `spec/index.md`       | Specification-driven contract (canonical for this port).                             |
 | `GanttChart.razor`    | Razor markup.                                                                        |
-| `GanttChart.razor.cs` | C# code-behind (partial class) — types, pure date-math helpers, state, behaviour.    |
+| `GanttChart.razor.cs` | C# code-behind with public types, component state and event handlers.                |
+| `GanttLayout.cs`      | Task ranges, row hierarchy, search, filtering, sibling order and virtual rows.       |
+| `GanttTimeline.cs`    | Civil dates, time-axis columns, working days, markers, zoom and task moves.          |
+| `GanttLayoutTests.cs` | Direct tests of both layout modules.                                                 |
 | `GanttChartTests.cs`  | bUnit + xUnit spec: pure-helper unit tests plus one or more `[Fact]`s per §8 clause. |
 | `index.md`            | User guide.                                                                          |
 
@@ -68,7 +71,7 @@ construction). A task's `[Start, End]` marks every overlapping column
 `data-milestone`. `task.ParentId` builds a tree flattened with
 collapse/expand; a parent's own range is derived (min/max of
 descendants), never its own data. `task.DependsOn` is text data via
-`aria-describedby`, never a rendered arrow. Enter/Space on a focused
+`aria-describedby`. Optional arrows supplement the text. Enter/Space on a focused
 non-parent row opens an inline edit region with two composed
 `DateTimePicker` instances (gated on `Labels.DateTimePickerLabels`);
 Save calls `OnTaskChange`, Cancel discards. Native HTML5 drag-and-drop

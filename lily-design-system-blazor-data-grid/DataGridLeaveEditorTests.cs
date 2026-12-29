@@ -104,7 +104,7 @@ public class DataGridLeaveEditorTests : TestContext
     }
 
     [Fact]
-    public void Section_8_176_A_Focus_Event_From_A_Cell_As_It_Was_Drawn_Before_Its_Row_Moved_Is_Its_Records()
+    public async Task Section_8_176_A_Focus_Event_From_A_Cell_As_It_Was_Drawn_Before_Its_Row_Moved_Is_Its_Records()
     {
         Mount();
         Open("9");
@@ -112,7 +112,7 @@ public class DataGridLeaveEditorTests : TestContext
         var asDrawn = _cut.FindComponents<DataTableTD>().First(td => td.Markup.Contains("data-grid-cell-editor")).Instance;
         var focusIn = (EventCallback<FocusEventArgs>)asDrawn.AdditionalAttributes!["onfocusin"];
         Editor.KeyDown(Key("Enter"));
-        _cut.InvokeAsync(() => focusIn.InvokeAsync(new FocusEventArgs())).GetAwaiter().GetResult();
+        await _cut.InvokeAsync(() => focusIn.InvokeAsync(new FocusEventArgs()));
         _cut.Render();
         Assert.Equal("0", Cell(2, 2).GetAttribute("tabindex"));
         Assert.Equal("-1", Cell(0, 2).GetAttribute("tabindex"));

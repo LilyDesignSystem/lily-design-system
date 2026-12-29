@@ -72,7 +72,7 @@ catalog's label-presence-gates-control convention.
 
 ## Weekend shading and dependency arrows (0.6.0)
 
-- **`weekends`** (weekdays, 0 = Sunday … 6 = Saturday, never defaulted) marks day columns `data-weekend` on the header and every cell; the 74 `themes/` tint them. Week and month columns are not marked.
+- **`weekends`** (weekdays, 0 or 7 = Sunday, 1 = Monday … 6 = Saturday, never defaulted) marks day columns `data-weekend` on the header and every cell; the 74 `themes/` tint them. Week and month columns are not marked.
 - **`dependencyArrows`** draws an `aria-hidden` SVG arrow (`.gantt-chart-dependency-arrow`, `data-from`, `data-to`, `data-dependency-type`) per dependency by its type (`e2s`, `s2s`, `s2e`, `e2e`), measured from the rendered cells; the text description (`labels.dependencySummary`) remains. See spec §17.
 
 ## Keyboard
@@ -98,12 +98,10 @@ from the DOM outright when toggled.
 
 ## Dependencies
 
-`GanttTask.DependsOn` is data, not a rendered arrow: every cell in the
-dependent task's row carries `aria-describedby`, pointing at a hidden
-text node built from `Labels.DependencySummary`. Rendering an actual
-dependency line is a documented non-goal — see `spec/index.md §9`;
-every accessibility source consulted treats the arrow itself as
-unsolved industry-wide, not something uniquely skipped here.
+Supply `Labels.DependencySummary` to describe predecessors to screen
+readers. Each cell in the task row references the summary through
+`aria-describedby`. You can also turn on `DependencyArrows` to draw
+connections between rendered rows.
 
 ## Styling
 
@@ -130,7 +128,10 @@ See [`spec/index.md`](./spec/index.md).
 
 ## Search, copy, keyboard, validation and undo (0.7.0)
 
-- Added search: `Labels.Search` renders a field and `SearchValue` (bindable) keeps the tasks whose label and field text contain every typed word, in any order, ignoring case and diacritics; Escape clears it; `Labels.SearchAnnouncement`. The field carries the headless `search-input` class (written by hand, not composed).
+- `Labels.Search` names the search field. Bind `SearchValue` to search labels and typed field text. Every word must appear, in any order, ignoring case and diacritics. Supply `SearchText` to replace the default text. Escape clears the query.
+- `Filter` and search must both pass. Results include ancestors and temporarily ignore saved collapse. `Labels.SearchAnnouncement` counts direct matches. Parent dates still include all descendants.
+- `Compare` orders siblings and preserves the input order for ties. Keyboard navigation, copy and export follow that order. `GanttExportScope.All` includes the whole hierarchy by default. Choose `GanttExportScope.Visible` for the current results, including rows outside the virtual viewport.
+
 - Added copy to the clipboard: `Labels.Copy` (needs `ExportHeaders`), `Labels.CopyAnnouncement`, `Labels.CopyFailed`, `OnCopy`, `CopyHandler` (return `false` to take over).
 - Added PageUp / PageDown, type-ahead on task labels, and right-to-left arrow keys through the `Direction` parameter (Blazor cannot read the DOM's `dir` without JS interop, so the consumer says). Movement uses the new public `GridMotion` from the data-grid package.
 - Added field `Validate` messages (`Labels.EditRefused`, `aria-invalid` on the open editor, cleared when the person types) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) through `OnFieldEdit`, with `Labels.FieldUndoAnnouncement` / `FieldRedoAnnouncement`.

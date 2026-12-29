@@ -32,6 +32,9 @@
     <Compile Include="..\..\shared\PatternTester.cs" />
     <Compile Include="..\ExportDataTests.cs" />
     <Compile Include="..\GridModulesTests.cs" />
+    <Compile Include="..\GridPipelineTests.cs" />
+    <Compile Include="..\GridStateTests.cs" />
+    <Compile Include="..\GridEditingTests.cs" />
     <Compile Include="..\DataGridFeaturesTests.cs" />
     <Compile Include="..\DataGridLiveRowsTests.cs" />
     <Compile Include="..\DataGridServerTests.cs" />

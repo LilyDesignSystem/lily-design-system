@@ -1061,6 +1061,55 @@ public class KanbanBoardInteractionTests : TestContext
     }
 
     [Fact]
+    public async Task An_async_group_move_counts_each_card_once_against_a_strict_limit()
+    {
+        var save = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var started = new List<string>();
+        var cards = Cards.Take(3).Append(new KanbanCard { Id = "c5", Title = "Five", ColumnId = "todo" }).ToArray();
+        var cut = RenderComponent<KanbanBoard>(p => p.Add(x => x.Label, "Board")
+            .Add(x => x.Cards, cards)
+            .Add(x => x.Columns, StrictColumns(3))
+            .Add(x => x.Selectable, true)
+            .Add(x => x.Selected, new[] { "c1", "c2", "c5" })
+            .Add(x => x.MoveHandler, (id, _, _) => { started.Add(id); return save.Task; }));
+        CardCell(cut, "c1").FocusIn(new FocusEventArgs());
+        var pending = Tabbable(cut).KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight", AltKey = true });
+        try
+        {
+            cut.WaitForAssertion(() => Assert.NotEmpty(started));
+            Assert.Equal(new[] { "c1", "c2" }, started);
+            Assert.Equal(2, cut.FindAll("[data-pending]").Count);
+            Assert.Equal("0", CardCell(cut, "c5").GetAttribute("data-col"));
+        }
+        finally
+        {
+            save.SetResult();
+            await pending;
+        }
+    }
+
+    [Fact]
+    public void Reusing_a_selection_list_after_changing_it_refreshes_the_selected_cells()
+    {
+        var selected = new List<string> { "c1" };
+        var cut = RenderV4(p => p.Add(x => x.Selectable, true).Add(x => x.Selected, selected));
+        Assert.Equal("true", CardCell(cut, "c1").GetAttribute("aria-selected"));
+        selected[0] = "c2";
+        cut.SetParametersAndRender(p => p.Add(x => x.Selected, selected));
+        Assert.False(CardCell(cut, "c1").HasAttribute("data-selected"));
+        Assert.Equal("true", CardCell(cut, "c2").GetAttribute("aria-selected"));
+    }
+
+    [Fact]
+    public void Searching_from_a_later_row_keeps_a_tab_stop_among_the_results()
+    {
+        var cut = RenderV4(p => p.Add(x => x.Labels, BaseLabels with { Search = "Search" }));
+        CardCell(cut, "c2").FocusIn(new FocusEventArgs());
+        cut.Find("input[type=search]").Input("One");
+        Assert.Equal("c1", Assert.Single(cut.FindAll(".kanban-table-td[tabindex='0']")).GetAttribute("data-card-id"));
+    }
+
+    [Fact]
     public void Undoable_Ctrl_Z_Moves_The_Card_Back()
     {
         var moves = new List<(string, string)>();

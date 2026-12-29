@@ -207,11 +207,13 @@ internal static class TypedFields
         var value = Value(f, values);
         if (value is null) return "";
         if (f.Type == DataGridCellType.Link) return CellTypes.LinkParts(value)?.Href ?? "";
+        if (EditorOf(f) == DataGridEditor.Date && CellTypes.CivilDateOf(value) is { } day)
+            return day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
         return Invariant(value);
     }
 
     /// <summary>The value an editor's draft stands for.</summary>
-    internal static object? Parse(DataGridColumn f, string draft, DataGridRow? values)
+    private static object? Parse(DataGridColumn f, string draft, DataGridRow? values, object? previous)
     {
         if (f.Parse is not null) return f.Parse(draft, values ?? new DataGridRow());
         var kind = EditorOf(f);
@@ -220,6 +222,9 @@ internal static class TypedFields
             if (draft.Trim().Length == 0) return null;
             return double.TryParse(draft, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) ? n : double.NaN;
         }
+        // A date input only edits the calendar day. Preserve the stored type and time when that day is unchanged.
+        if (kind == DataGridEditor.Date && previous is DateOnly or DateTime && CellTypes.CivilDateOf(previous) == CellTypes.CivilDateOf(draft))
+            return previous;
         if (kind is DataGridEditor.Date or DataGridEditor.Time or DataGridEditor.Select) return draft.Length == 0 ? null : draft;
         return draft;
     }
@@ -248,10 +253,10 @@ internal static class TypedFields
 
     internal static FieldEditOutcome Evaluate(DataGridColumn f, DataGridRow? values, string draft)
     {
-        var value = Parse(f, draft, values);
+        var previous = Value(f, values);
+        var value = Parse(f, draft, values, previous);
         if (CellTypes.IsInvalidForType(f, value)) return new FieldEditOutcome(true);
         if (f.Validate?.Invoke(value, values ?? new DataGridRow()) is { } message) return new FieldEditOutcome(true, Message: message);
-        var previous = Value(f, values);
         return new FieldEditOutcome(false, value, previous, !SameValue(value, previous), TextOf(f, value, values));
     }
 

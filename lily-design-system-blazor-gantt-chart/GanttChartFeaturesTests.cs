@@ -35,6 +35,7 @@ public class GanttChartFeaturesTests : TestContext
     private static readonly GanttLabels Labels = new()
     {
         ColumnLabel = (start, _, _) => start,
+        CollapseButton = (task, collapsed) => (collapsed ? "Expand " : "Collapse ") + task.Label,
         Search = "Search tasks",
         SearchAnnouncement = (m, t) => $"{m} of {t} tasks",
         Copy = "Copy",
@@ -69,6 +70,116 @@ public class GanttChartFeaturesTests : TestContext
     private static IElement Active(IRenderedComponent<GanttChart> cut) => cut.Find(".gantt-table-td[tabindex='0']");
     private static KeyboardEventArgs Key(string key, bool ctrl = false, bool shift = false) => new() { Key = key, CtrlKey = ctrl, ShiftKey = shift };
     private static string Ids(IRenderedComponent<GanttChart> cut) => string.Join("|", cut.FindAll("[data-task-id]").Where(e => e.TagName == "TR").Select(e => e.GetAttribute("data-task-id")));
+
+    [Fact]
+    public void Search_Reveals_Ancestors_And_Restores_Collapse_On_Escape()
+    {
+        var tasks = new[] { Tasks[0], new GanttTask { Id = "d", Label = "Café", ParentId = "a" }, Tasks[2] };
+        var cut = Render(p => p.Add(x => x.CollapsedTaskIds, new[] { "a" }), tasks);
+        Assert.Equal("a|c", Ids(cut));
+        cut.Find(".gantt-chart-search").Input("cafe");
+        Assert.Equal("a|d", Ids(cut));
+        var toggle = cut.Find(".gantt-chart-collapse-button");
+        Assert.Equal("true", toggle.GetAttribute("aria-expanded"));
+        Assert.True(toggle.HasAttribute("disabled"));
+        Assert.Equal("1 of 3 tasks", Status(cut));
+        cut.Find(".gantt-chart-search").KeyDown(Key("Escape"));
+        Assert.Equal("a|c", Ids(cut));
+        Assert.Equal("false", cut.Find(".gantt-chart-collapse-button").GetAttribute("aria-expanded"));
+    }
+
+    [Fact]
+    public void Filter_Search_And_Sibling_Order_Agree_With_Keyboard_And_Visible_Copy()
+    {
+        var tasks = new[] { Tasks[0], new GanttTask { Id = "d", Label = "Child", ParentId = "a" }, Tasks[1], Tasks[2] };
+        string? text = null;
+        var cut = Render(p => p
+            .Add(x => x.Compare, (a, b) => string.CompareOrdinal(b.Id, a.Id))
+            .Add(x => x.Filter, t => t.Id != "b")
+            .Add(x => x.SearchText, t => t.Id == "a" ? "" : "Málaga")
+            .Add(x => x.ExportScope, GanttExportScope.Visible)
+            .Add(x => x.CopyHandler, c => { text = c.Text; return false; }), tasks);
+        cut.Find(".gantt-chart-search").Input("malaga");
+        Assert.Equal("c|a|d", Ids(cut));
+        Assert.Equal("2 of 4 tasks", Status(cut));
+        Active(cut).KeyDown(Key("ArrowDown"));
+        Assert.Equal("a", Active(cut).Closest("tr")!.GetAttribute("data-task-id"));
+        cut.Find("[data-gantt-export-format='copy']").Click();
+        Assert.Equal(new[] { "Task", "Write docs", "Design login", "Child" },
+            text!.Split("\r\n", StringSplitOptions.RemoveEmptyEntries).Select(line => line.Split('\t')[0]));
+    }
+
+    [Fact]
+    public void Search_Clamps_The_Keyboard_Cursor_And_A_Hidden_Draft_Does_Not_Intercept_Keys()
+    {
+        var cut = Render(p => p.Add(x => x.Fields, Fields).Add(x => x.FieldEditHandler, _ => Task.CompletedTask));
+        Active(cut).KeyDown(Key("PageDown"));
+        cut.Find("[data-task-id='a'] .gantt-chart-field-button").Click();
+        cut.Find("input.gantt-chart-field-editor").Input("42");
+        cut.Find(".gantt-chart-search").Input("docs");
+        Assert.Empty(cut.FindAll(".gantt-chart-field-editor"));
+        Active(cut).KeyDown(Key("ArrowRight"));
+        Assert.Equal("1", Active(cut).GetAttribute("data-col"));
+        cut.Find(".gantt-chart-search").KeyDown(Key("Escape"));
+        Assert.Equal("42", cut.Find("input.gantt-chart-field-editor").GetAttribute("value"));
+        Assert.Equal("0", Active(cut).GetAttribute("data-row"));
+    }
+
+    [Fact]
+    public void Search_Refreshes_When_Labels_Or_A_Reused_Task_List_Change()
+    {
+        var tasks = Tasks.ToList();
+        var cut = Render(p => p.Add(x => x.SearchValue, "target"), tasks);
+        Assert.Empty(Ids(cut));
+        cut.SetParametersAndRender(p => p.Add(x => x.TaskLabel, t => t.Id == "a" ? "target" : t.Label));
+        Assert.Equal("a", Ids(cut));
+        tasks[0] = new GanttTask { Id = "d", Label = "target" };
+        cut.SetParametersAndRender(p => p.Add(x => x.Tasks, tasks));
+        Assert.Equal("d", Ids(cut));
+    }
+
+    [Fact]
+    public void Copy_All_Includes_Tasks_Outside_Search_And_Visible_Respects_Search()
+    {
+        var count = 0;
+        var cut = Render(p => p.Add(x => x.CopyHandler, copy => { count = copy.RowCount; return false; }));
+        cut.Find(".gantt-chart-search").Input("docs");
+        cut.Find("[data-gantt-export-format='copy']").Click();
+        Assert.Equal(3, count);
+        cut.SetParametersAndRender(p => p.Add(x => x.ExportScope, GanttExportScope.Visible));
+        cut.Find("[data-gantt-export-format='copy']").Click();
+        Assert.Equal(1, count);
+    }
+
+    [Fact]
+    public void Working_Calendar_Is_Evaluated_Once_Per_Day_Across_All_Rows()
+    {
+        var calls = 0;
+        var cut = Render(p => p.Add(x => x.IsNonWorking, _ => { calls++; return true; }));
+        Assert.Equal(10, calls);
+        Assert.Equal(40, cut.FindAll("[data-non-working]").Count);
+    }
+
+    [Fact]
+    public void Sunday_Seven_Marks_Days_Only_Even_With_A_Single_Day_Week()
+    {
+        var sunday = new GanttRange { Start = "2026-10-04", End = "2026-10-04" };
+        var cut = Render(p => p.Add(x => x.Weekends, new[] { 7 }));
+        cut.SetParametersAndRender(p => p.Add(x => x.Range, sunday));
+        Assert.Equal(4, cut.FindAll("[data-weekend]").Count);
+        cut.SetParametersAndRender(p => p.Add(x => x.TimeUnit, GanttTimeUnit.Week).Add(x => x.Weekends, new[] { 0 }));
+        Assert.Empty(cut.FindAll("[data-weekend]"));
+    }
+
+    [Theory]
+    [InlineData(GanttTimeUnit.Day)]
+    [InlineData(GanttTimeUnit.Week)]
+    [InlineData(GanttTimeUnit.Month)]
+    public void Last_Civil_Day_Is_A_Valid_Column(GanttTimeUnit unit)
+    {
+        var last = new GanttRange { Start = "9999-12-31", End = "9999-12-31" };
+        Assert.Equal(last.End, Assert.Single(GanttChart.GenerateColumns(last, unit)).End);
+    }
 
     [Fact]
     public void Section_14_100_Every_Search_Word_Must_Appear_Ignoring_Case_And_Diacritics()

@@ -84,14 +84,14 @@ public class KanbanBoardSlowSaveTests : TestContext
         Editor.KeyDown(Key("Enter"));
     }
 
-    private void Answer(Action<TaskCompletionSource> how)
+    private async Task AnswerAsync(Action<TaskCompletionSource> how)
     {
-        _cut.InvokeAsync(() => how(_server)).GetAwaiter().GetResult();
+        await _cut.InvokeAsync(() => how(_server));
         _cut.WaitForState(() => _cut.FindAll("[aria-busy]").Count == 0);
     }
 
     [Fact]
-    public void P89_T1b_The_Field_Is_Busy_And_Its_Editor_Open_Until_The_Save_Settles()
+    public async Task P89_T1b_The_Field_Is_Busy_And_Its_Editor_Open_Until_The_Save_Settles()
     {
         Mount();
         Type("8");
@@ -101,7 +101,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.Equal("Saving Points", Status);
         Assert.Empty(_made); // nothing says it is made yet
         var before = FocusMoves;
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.False(IsOpen);
         Assert.Equal("8", Button("points").TextContent);
         Assert.Equal("Points is now 8", Status);
@@ -110,11 +110,11 @@ public class KanbanBoardSlowSaveTests : TestContext
     }
 
     [Fact]
-    public void P89_T1b_A_Failed_Save_Keeps_The_Draft_And_Says_So_And_Can_Be_Tried_Again()
+    public async Task P89_T1b_A_Failed_Save_Keeps_The_Draft_And_Says_So_And_Can_Be_Tried_Again()
     {
         Mount();
         Type("8");
-        Answer(s => s.SetException(new HttpRequestException("Connection refused")));
+        await AnswerAsync(s => s.SetException(new HttpRequestException("Connection refused")));
         Assert.Equal("8", Editor.GetAttribute("value"));
         Assert.False(Editor.HasAttribute("readonly"));
         Assert.Equal("true", Editor.GetAttribute("aria-invalid"));
@@ -122,7 +122,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.Equal("Points was not saved", Status);
         Editor.KeyDown(Key("Enter"));
         Assert.Equal("Saving Points", Status);
-        Answer(s => s.SetException(new DataGridSaveException("Taken by another ward")));
+        await AnswerAsync(s => s.SetException(new DataGridSaveException("Taken by another ward")));
         Assert.Equal("Taken by another ward", ShownError);
         Assert.Equal("Points: Taken by another ward", Status);
         Editor.Input("9");
@@ -130,7 +130,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.False(Editor.HasAttribute("aria-invalid"));
         // A request that times out is a cancelled task, not a save.
         Editor.KeyDown(Key("Enter"));
-        Answer(s => s.SetCanceled());
+        await AnswerAsync(s => s.SetCanceled());
         Assert.Equal("Points was not saved", Status);
         Assert.Empty(_made);
         Editor.KeyDown(Key("Escape"));
@@ -141,7 +141,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     }
 
     [Fact]
-    public void P89_T1b_One_Save_At_A_Time()
+    public async Task P89_T1b_One_Save_At_A_Time()
     {
         Mount();
         Type("8");
@@ -151,7 +151,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Button("owner").Click();
         Assert.Single(_asked);
         Assert.NotNull(Field("points").QuerySelector("input"));
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         // A select cannot be read-only, so a choice made while it is saved is put back.
         Button("owner").Click();
         Editor.Change("b");
@@ -159,60 +159,60 @@ public class KanbanBoardSlowSaveTests : TestContext
         Editor.Change("a");
         Assert.Equal(1, Scripts("e.value=\"b\""));
         Assert.Equal(2, _asked.Count);
-        Answer(s => s.SetException(new InvalidOperationException("x")));
+        await AnswerAsync(s => s.SetException(new InvalidOperationException("x")));
         Assert.Equal("b", Editor.GetAttribute("value"));
         Assert.Equal("true", Editor.GetAttribute("aria-invalid"));
         Assert.Equal("Owner was not saved", _cut.Find("#" + Editor.GetAttribute("aria-describedby")).TextContent);
         Editor.KeyDown(Key("Enter"));
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.Equal("Bo", Button("owner").TextContent);
         Assert.Equal("Owner is now Bo", Status); // the option's words, not its id (P89-T1d)
         Undo();
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.Equal("Owner back to Ann", Status);
     }
 
     [Fact]
-    public void P89_T1b_The_Focus_Is_Not_Brought_Back_When_The_Person_Has_Moved_On()
+    public async Task P89_T1b_The_Focus_Is_Not_Brought_Back_When_The_Person_Has_Moved_On()
     {
         Mount();
         Type("8");
         Editor.Blur();
         var before = FocusMoves;
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.False(IsOpen);
         Assert.Equal(before, FocusMoves);
         Type("7"); // the next editor starts afresh
         before = FocusMoves;
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         _cut.WaitForAssertion(() => Assert.True(FocusMoves > before));
         Type("9");
         before = FocusMoves;
         Editor.Blur();
         Editor.Focus(); // and came back to it
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         _cut.WaitForAssertion(() => Assert.True(FocusMoves > before));
     }
 
     [Fact]
-    public void P89_T1b_An_Undo_That_Fails_Leaves_The_Value_And_Is_Still_There()
+    public async Task P89_T1b_An_Undo_That_Fails_Leaves_The_Value_And_Is_Still_There()
     {
         Mount();
         Type("8");
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Undo();
         Undo(); // waits for the first
         Button("owner").Click(); // so does an editor
         Assert.False(IsOpen);
         Assert.Equal(2, _asked.Count);
         Assert.Equal("true", Field("points").GetAttribute("aria-busy"));
-        Answer(s => s.SetException(new InvalidOperationException("x")));
+        await AnswerAsync(s => s.SetException(new InvalidOperationException("x")));
         Assert.Equal("8", Button("points").TextContent);
         Assert.Equal("Points was not saved", Field("points").QuerySelector(".kanban-board-field-error")!.TextContent);
         Assert.Single(_made);
         Undo();
         Assert.Null(ShownError);
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.Equal("3", Button("points").TextContent);
         Assert.Equal("Points back to 3", Status);
         Assert.Equal(new object?[] { 8d, 3, 3 }, _asked.Select(e => e.Value).ToArray());
@@ -232,7 +232,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public void P89_T1b_New_Data_While_Typing_Commits_Only_When_The_Person_Has_Left(bool inEditor)
+    public async Task P89_T1b_New_Data_While_Typing_Commits_Only_When_The_Person_Has_Left(bool inEditor)
     {
         var where = JSInterop.Setup<bool>("eval", i => i.Arguments[0] is string js && js.EndsWith("return !!e&&d.activeElement===e;})()"));
         Mount();
@@ -242,7 +242,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         _cut.SetParametersAndRender(p => p.Add(x => x.Cards, data));
         Editor.Blur(); // Chromium sends one when the editor is drawn anew in another place
         Assert.Empty(_asked);
-        _cut.InvokeAsync(() => where.SetResult(inEditor)).GetAwaiter().GetResult();
+        await _cut.InvokeAsync(() => where.SetResult(inEditor));
         _cut.WaitForAssertion(() => Assert.Equal(inEditor ? 0 : 1, _asked.Count));
         Assert.Equal("8", Editor.GetAttribute("value"));
         if (inEditor) Editor.Blur();
@@ -268,7 +268,7 @@ public class KanbanBoardSlowSaveTests : TestContext
     }
 
     [Fact]
-    public void P89_T1b_A_Title_Waits_For_Its_Save_Too()
+    public async Task P89_T1b_A_Title_Waits_For_Its_Save_Too()
     {
         var asked = new List<KanbanTitleEdit>();
         var made = new List<KanbanTitleEdit>();
@@ -297,7 +297,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         Assert.Equal("true", TitleEditor().GetAttribute("aria-busy"));
         Assert.True(TitleEditor().HasAttribute("readonly"));
         Assert.Equal("Saving T", Status);
-        Answer(s => s.SetException(new InvalidOperationException("x")));
+        await AnswerAsync(s => s.SetException(new InvalidOperationException("x")));
         Assert.Equal("Mend it", TitleEditor().GetAttribute("value"));
         Assert.Equal("true", TitleEditor().GetAttribute("aria-invalid"));
         Assert.Equal("T was not saved", _cut.Find("#" + TitleEditor().GetAttribute("aria-describedby")).TextContent);
@@ -307,7 +307,7 @@ public class KanbanBoardSlowSaveTests : TestContext
         TitleEditor().KeyDown(Key("Enter"));
         TitleEditor().Blur();
         var before = FocusMoves;
-        Answer(s => s.SetResult());
+        await AnswerAsync(s => s.SetResult());
         Assert.Equal("T is now Mend", Status);
         Assert.Equal("Mend", Title(0).TextContent.Trim());
         Assert.Equal("Mend", Assert.Single(made).Title);

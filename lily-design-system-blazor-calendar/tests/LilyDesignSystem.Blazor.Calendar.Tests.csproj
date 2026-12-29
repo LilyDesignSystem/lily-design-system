@@ -29,6 +29,7 @@
   <ItemGroup>
     <Compile Include="..\CalendarLabelPackTests.cs" />
     <Compile Include="..\..\lily-design-system-blazor-data-grid\PackFilesTests.cs" />
+    <Compile Include="..\..\shared\TypedFieldsTests.cs" />
     <Compile Include="..\CalendarViewTests.cs" />
     <Compile Include="..\CalendarViewFeaturesTests.cs" />
     <Compile Include="..\CalendarViewSlowSaveTests.cs" />

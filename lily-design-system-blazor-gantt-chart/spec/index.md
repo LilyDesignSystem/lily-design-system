@@ -26,11 +26,10 @@ as a data value, a today-column data flag, finish-to-start dependency
 data exposed via `aria-describedby`, APG grid roving-tabindex keyboard
 navigation, and `aria-live` change announcements.
 
-Out of scope (v1 non-goals — see §9): dependency-arrow rendering,
-virtualization, critical-path calculation, dependency types beyond
-finish-to-start, interactive zoom-level switching, weekend/holiday
-shading, resource/assignee columns. Same reasoning as the canonical
-Svelte spec §2.
+The chart also supports zoom, calendar shading, typed dependencies,
+optional dependency arrows, virtual rows, search, filtering, sibling
+order, typed fields and export. Critical path calculation is available
+as a separate helper.
 
 ## 3. Composition
 
@@ -138,18 +137,18 @@ collapsed)`.
 
 ## 6. Behaviour
 
-**Time axis.** `Range`/`TimeUnit` generate a fixed set of columns — one
-per day, per 7-day week, or per calendar month — using civil-date
-arithmetic backed by `DateOnly` (via the sibling `DateTimePicker`
-package's own public static helpers: `ParseIsoDate`, `FormatIsoDate`,
-`AddDays`, `DaysInMonth`, the `CivilDate` type), never local-midnight
-`DateTime` construction — `DateOnly` has no time zone attached at all,
-so it cannot reproduce a DST-boundary bug by construction. This
-package's own `EndOfMonth`/`GenerateColumns`/`FlattenTasks`/
-`EffectiveRange`/`CompareIso`/`AddDays` are public static methods on
-`GanttChart`, mirroring the canonical Svelte reference's own exported
-pure functions one-for-one, for direct unit testing without rendering
-the component.
+**Time axis.** [GanttTimeline.cs](../GanttTimeline.cs) builds day,
+seven-day and calendar-month columns using `DateOnly` and the sibling
+`DateTimePicker` formatting and month helpers. Endpoints must be valid
+`yyyy-MM-dd` civil dates. Invalid or reversed ranges produce no columns.
+The last column ends at the range boundary, including `9999-12-31`.
+A chart has at most 10,000 columns. Headers and cells share the marker,
+today, weekend and non-working flags computed for each column.
+
+The public static methods on `GanttChart` remain available for callers.
+[GanttLayout.cs](../GanttLayout.cs) computes the tree, date spans,
+ordered rows and the window around the scroll position. A parameter
+update refreshes the chart even when the caller reuses a list.
 
 **Task bars.** A task's `[Start, End]` range is tested for overlap
 against every column; overlapping cells carry `data-in-range`. A
@@ -164,12 +163,18 @@ rendering with a `Depth` used for indentation. A parent row's
 and rendered read-only — parent rows are not directly editable. A
 `<button class="gantt-chart-collapse-button" aria-expanded>` toggles a
 parent's children; collapsing removes descendant rows from the DOM
-outright.
+outright. While search or a filter determines which rows appear, the
+collapse controls are disabled. `aria-expanded` reports whether a
+child appears, and the saved collapse choices survive clearing the filter.
 
-**Dependencies.** `task.DependsOn` is data, not a rendered arrow: every
-cell in the dependent task's row carries `aria-describedby` pointing at
-a generated, hidden text node built from `Labels.DependencySummary`. No
-dependency line is drawn — see §9.
+**Dependencies.** Each dependent task's cells reference its hidden
+`Labels.DependencySummary` through `aria-describedby` when supplied.
+Optional dependency arrows are described in §17.
+
+**Keyboard moves.** Alt+Arrow shifts a leaf task by its start column
+and preserves its duration. Alt+Shift+Arrow moves its end. Both the
+original edge and target must have columns. A move that would invert
+the range or exceed the last civil day leaves the task unchanged.
 
 **Date/duration edit — keyboard.** Enter/Space on a focused (non-parent)
 row opens an inline edit region for that task with two composed
@@ -183,7 +188,7 @@ reschedules a task's bar; supplementary, never the only path.
 **Announcements.** A single `gantt-chart-status` `aria-live="polite"`
 region announces successful edits via `Labels.DateAnnouncement`.
 
-**Keyboard.** While the edit region is open, the grid-level keydown
+**Keyboard.** Filtering out an editor preserves its draft and lets the remaining rows receive grid keys. While the edit region is visible, the grid-level keydown
 handler stands down — Blazor's `KeyboardEventArgs` carries no
 event-target information, so it cannot distinguish "key pressed on the
 cell" from "key pressed inside the two composed `DateTimePicker`s or
@@ -266,12 +271,7 @@ roving-tabindex column index.
 
 Blazor deviation: Escape does not cancel the edit region. Blazor's `KeyboardEventArgs` cannot tell whether a date picker already used the key to close its own dialog, so cancelling on it would discard the edit along with the dialog. Cancel remains the way out.
 
-## 9. Non-goals and deviations from the Svelte reference
-
-Non-goals: dependency-arrow rendering, virtualization, critical-path
-calculation, dependency types beyond finish-to-start, interactive
-zoom-level switching, weekend/holiday shading, resource/assignee
-columns — see §2.
+## 9. Deviations from the Svelte reference
 
 Deviations: (1) `GanttTableTD`'s `role="grid"` bug and its override
 (§3); (2) the grid-level keydown handler stands down entirely while the
@@ -315,8 +315,9 @@ Ported from the Svelte canonical (its spec "Unscheduled tasks and collapse-all",
 The data grid's cell types and export, applied to tasks; ported from the Svelte canonical with these Blazor idioms.
 
 - **Typed fields**: `Fields` is a list of `DataGridColumn` (the data grid's own record: `Id`, `Header`, `Type`, `Options`, `NumberFormat`, `DateFormat`, `TimeFormat`, `Parse`, `Validate`, `Exportable`, `ExportValue`, `Editable`, …), read from `task.Values[id]` (a `DataGridRow`). `Type` fills in the field's `Format`, `Compare` and `ExportValue` through the data grid's `CellTypes.Resolve`, once per `Fields` / `Locale` change. With no `Locale` a value shows as stored. A field shows as a column between the task name and the timeline as a `.gantt-chart-field-field`-style element holding its header (`.gantt-chart-field-field-name`) and its value; a read-only task omits empty fields.
+- **Date fields** use the calendar day of a `DateOnly` or `DateTime` for the native input, in `yyyy-MM-dd` format. The default parser keeps the stored value when the day is unchanged. Changing the day returns an ISO date string and clearing it returns `null`. A field's own `Parse` takes precedence.
 - **Inline editing**: a field edits in place when its `Editable` is set, `OnFieldEdit` has a handler, the chart is not `Readonly`. `Text`, `Number`, `Link`, `Date`, `Time`, `Select` and `Radio` fields edit; the others display and export only. The value becomes a `.gantt-chart-field-button` (`tabindex="-1"` in the board and chart; named by the header plus the value); clicking it, or F2 on the card (first editable field), opens `.gantt-chart-field-editor` (an `<input>` of the type, or a `<select>` of `Options`). **Enter** commits, **Escape** cancels, blur commits; the editor owns its keys (they never reach the grid), and an input method's composing keys (`"Process"`) never commit or cancel. A value that does not fit the type, or that `Validate` refuses, is refused: the editor stays open and `Labels.EditInvalid` is announced. An unchanged value reports nothing. **Blazor deviation:** Tab does not move to the next field's editor (a keydown handler cannot decide `preventDefault` per event); it moves on normally and the blur commits. `OnFieldEdit` receives a `GanttFieldEdit` (`TaskId`, `FieldId`, `Value`, `Previous`); `Labels.EditAnnouncement(title, header, text)`.
-- **Export**: `Labels.ExportCsv` / `ExportTsv` / `ExportExcel` each gate a `.gantt-chart-export-button` (`data-gantt-export-format`) inside a `.gantt-chart-export` group named by `Labels.Export`; none renders without `Labels.ExportHeaders` (a `GanttExportHeaders`; there is no English header). One row per task in hierarchy order: label, start and end (a parent's derived span; real dates in Excel), then — when named — progress, parent, depends-on, baseline start and end, then every field with `Exportable`. `ExportScope`: `All` (default) or `Visible` (leaves out the tasks under a collapsed parent). `ExportFilename` is the base name. `OnExport` is raised with the `DataGridExport`; `ExportHandler` returning `false` takes over the download; otherwise the file is saved and `Labels.ExportAnnouncement` is announced.
+- **Export**: `Labels.ExportCsv` / `ExportTsv` / `ExportExcel` each gate a `.gantt-chart-export-button` (`data-gantt-export-format`) inside a `.gantt-chart-export` group named by `Labels.Export`; none renders without `Labels.ExportHeaders` (a `GanttExportHeaders`; there is no English header). One row per task in hierarchy order: label, start and end (a parent's derived span; real dates in Excel), then — when named — progress, parent, depends-on, baseline start and end, then every field with `Exportable`. `ExportScope` defaults to `All`. Use `Visible` to respect search, filtering and collapse. `ExportFilename` is the base name. `OnExport` is raised with the `DataGridExport`; `ExportHandler` returning `false` takes over the download; otherwise the file is saved and `Labels.ExportAnnouncement` is announced.
 - **Virtualization**: `Virtualize` (a `GanttVirtualize(RowHeight, Height, Overscan)`) renders only the task rows in view inside a `.gantt-chart-scroll` area, between `.gantt-chart-spacer` rows; the roving tab stop's row always renders; `aria-rowcount` / `aria-rowindex` are set.
 - **Dependency**: the package references `LilyDesignSystem.Blazor.DataGrid` (for `DataGridColumn`, `CellTypes`, `ExportData`, `DataGridExport`) rather than copying its sources; `TypedFields.cs` is the small internal helper that reads, formats, parses and exports one field.
 
@@ -324,9 +325,9 @@ The data grid's cell types and export, applied to tasks; ported from the Svelte 
 
 Tests §17.1–§17.11. In Blazor the parameters are `Weekends` (`IReadOnlyList<int>`) and `DependencyArrows`; the arrows are measured with **one** `eval` call per change (the first and last in-range cell of each row, returned as JSON) and the paths are computed in C# (`DependencyArrowGeometry.Path`, a line-for-line port of the Svelte `dependencyPath`, tested against the same expected strings). The overlay is rebuilt only when the measured JSON changes, so it cannot loop. Typed dependencies come from `GanttTask.Dependencies`; plain `DependsOn` ids are `e2s`.
 
-- **Weekend shading**: `weekends` is a list of weekdays (0 = Sunday … 6 = Saturday), for example `[0, 6]` or `[5, 6]`. A **day** column whose date falls on one gets `data-weekend` on its header and on every body cell
+- **Weekend shading**: `weekends` is a list of weekdays (0 or 7 = Sunday, 1 = Monday … 6 = Saturday), for example `[0, 6]` or `[5, 6]`. A **day** column whose date falls on one gets `data-weekend` on its header and on every body cell
   (week and month columns are never marked: a column is not a day). It is never defaulted — the weekend is the consumer's locale — and it combines with `isNonWorking` (a holiday on a weekday is `data-non-working`;
-  both attributes can sit on one cell). The weekday is computed from the epoch day (`weekdayOfEpochDay`), never from the browser's time zone. Shading is CSS: the 63 `themes/` tint `[data-weekend]` cells.
+  both attributes can sit on one cell). The weekday comes from `DateOnly.DayOfWeek`. Shading is CSS: the 63 `themes/` tint `[data-weekend]` cells.
 - **Dependency arrows**: `dependencyArrows` draws one `<path class="gantt-chart-dependency-arrow" data-from data-to data-dependency-type>` per dependency in an `<svg class="gantt-chart-dependency-arrows" aria-hidden="true">`
   laid over the scroll area (`position:absolute; pointer-events:none` — the structural inline style; the scroll area becomes `position:relative`). Edges follow the type: `e2s` predecessor end → dependent start, `s2s`,
   `s2e`, `e2e` likewise. The path is orthogonal and always arrives horizontally, with an arrowhead marker; when the dependent starts too close to the predecessor's end it goes round through the row gap
@@ -337,7 +338,10 @@ Tests §17.1–§17.11. In Blazor the parameters are `Weekends` (`IReadOnlyList<
 
 ## Search, copy, keyboard, validation and undo (0.7.0)
 
-- Added search: `Labels.Search` renders a field and `SearchValue` (bindable) keeps the tasks whose label and field text contain every typed word, in any order, ignoring case and diacritics; Escape clears it; `Labels.SearchAnnouncement`. The field carries the headless `search-input` class (written by hand, not composed).
+- `Labels.Search` names the search field. Bind `SearchValue` to search labels and typed field text. Every word must appear, in any order, ignoring case and diacritics. Supply `SearchText` to replace the default text. Escape clears the query.
+- `Filter` and search must both pass. Results include ancestors and temporarily ignore saved collapse. `Labels.SearchAnnouncement` counts direct matches. Parent dates still include all descendants.
+- `Compare` orders siblings and preserves the input order for ties. Keyboard navigation, copy and export follow that order. `GanttExportScope.All` includes the whole hierarchy by default. Choose `GanttExportScope.Visible` for the current results, including rows outside the virtual viewport.
+
 - Added copy to the clipboard: `Labels.Copy` (needs `ExportHeaders`), `Labels.CopyAnnouncement`, `Labels.CopyFailed`, `OnCopy`, `CopyHandler` (return `false` to take over).
 - Added PageUp / PageDown, type-ahead on task labels, and right-to-left arrow keys through the `Direction` parameter (Blazor cannot read the DOM's `dir` without JS interop, so the consumer says). Movement uses the new public `GridMotion` from the data-grid package.
 - Added field `Validate` messages (`Labels.EditRefused`, `aria-invalid` on the open editor, cleared when the person types) and undo / redo of field edits (Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z / Ctrl+Y) through `OnFieldEdit`, with `Labels.FieldUndoAnnouncement` / `FieldRedoAnnouncement`.

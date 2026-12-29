@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Moving selected cards into a column with a strict work-in-progress limit now fills the remaining spaces even when the first move is still saving.
+- Searching or collapsing rows keeps a keyboard tab stop on the board when rows remain. Changing a selection list in place updates which cards are selected.
+
+- Native date fields open on the stored day for `DateOnly` and `DateTime`. Leaving that day unchanged preserves the original value without reporting an edit.
+
 ## 0.10.0 — 2026-12-27
 
 - **Added:** a save that can fail. `FieldEditHandler` and `TitleEditHandler` save an edit; the field or title is `aria-busy` and its editor stays open until its task ends, and a task that faults or is cancelled keeps the draft and shows `Labels.SaveFailed` (`Labels.SaveTitleFailed` for a title), or your own reason from a `DataGridSaveException`. `OnFieldEdit` or `OnTitleEdit` is raised once the save has succeeded, and `Labels.SavingEdit` or `Labels.SavingTitle` is announced meanwhile. All 64 label packs have the words (unreviewed drafts except English) (tasks.md P89-T1b).

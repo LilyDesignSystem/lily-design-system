@@ -29,7 +29,9 @@
   <ItemGroup>
     <Compile Include="..\GanttLabelPackTests.cs" />
     <Compile Include="..\..\lily-design-system-blazor-data-grid\PackFilesTests.cs" />
+    <Compile Include="..\..\shared\TypedFieldsTests.cs" />
     <Compile Include="..\GanttChartTests.cs" />
+    <Compile Include="..\GanttLayoutTests.cs" />
     <Compile Include="..\GanttChartFeaturesTests.cs" />
     <Compile Include="..\GanttChartSlowSaveTests.cs" />
     <Compile Include="..\CriticalPathTests.cs" />

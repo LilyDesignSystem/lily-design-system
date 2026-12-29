@@ -18,6 +18,8 @@ using LilyBlazorHeadless.Components;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.JSInterop;
+using Layout = LilyDesignSystem.Blazor.Helpers.KanbanLayout;
+using UndoStep = LilyDesignSystem.Blazor.Helpers.KanbanMoves.UndoStep;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
@@ -556,54 +558,21 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private bool IsPending(string cardId) => _optimistic.ContainsKey(cardId);
 
-    /// <summary>Columns in display order: those named in <c>ColumnOrder</c> first, the rest after in their own order.</summary>
-    private IReadOnlyList<KanbanColumn> Cols
-    {
-        get
-        {
-            if (ColumnOrder.Count == 0) return Columns;
-            var order = ColumnOrder.ToList();
-            int Rank(string id) { var i = order.IndexOf(id); return i < 0 ? order.Count : i; }
-            return Columns.Select((c, i) => (c, i)).OrderBy(x => Rank(x.c.Id)).ThenBy(x => x.i).Select(x => x.c).ToList();
-        }
-    }
+    private IReadOnlyList<KanbanColumn> Cols => Layout.OrderColumns(Columns, ColumnOrder);
 
-    private string ColumnOf(KanbanCard card) => _optimistic.TryGetValue(card.Id, out var moved) ? moved : card.ColumnId;
+    private string ColumnOf(KanbanCard card) => Layout.ColumnOf(card, _optimistic);
+    private bool HasLanes => Lanes is { Count: > 0 };
+    private string LaneOf(KanbanCard card) => Layout.LaneOf(card, Lanes);
 
-    /// <summary>Every card per column, optimistic moves applied (counts and WIP limits use this).</summary>
-    private IReadOnlyDictionary<string, List<KanbanCard>> AllByColumn
-    {
-        get
-        {
-            var map = new Dictionary<string, List<KanbanCard>>();
-            foreach (var column in Cols) map[column.Id] = new List<KanbanCard>();
-            foreach (var card in Cards)
-            {
-                var columnId = _optimistic.TryGetValue(card.Id, out var moved) ? moved : card.ColumnId;
-                if (map.TryGetValue(columnId, out var list)) list.Add(card);
-            }
-            return map;
-        }
-    }
+    private Layout BuildLayout() => new(Cols, Cards, _optimistic, Lanes, CollapsedColumns, CollapsedLanes,
+        Labels.EmptyColumn is not null, Filter, SearchValue, CardSearchText, Compare);
 
-    /// <summary>What the grid shows: the filtered, searched, sorted view.</summary>
-    private IReadOnlyDictionary<string, List<KanbanCard>> CardsByColumn
+    private Layout LayoutForRender()
     {
-        get
-        {
-            var query = SearchValue ?? "";
-            var searching = query.Trim().Length > 0;
-            var map = new Dictionary<string, List<KanbanCard>>();
-            foreach (var (id, list) in AllByColumn)
-            {
-                IEnumerable<KanbanCard> shown = Filter is null ? list : list.Where(Filter);
-                if (searching) shown = shown.Where(c => global::LilyDesignSystem.Blazor.Helpers.SearchText.Matches(CardSearchText(c), query));
-                var result = shown.ToList();
-                if (Compare is not null) result = result.OrderBy(c => c, Comparer<KanbanCard>.Create(Compare)).ToList();
-                map[id] = result;
-            }
-            return map;
-        }
+        // A search or collapse can shrink the board without a parent parameter update.
+        var layout = BuildLayout();
+        (_focusedRow, _focusedCol) = layout.Clamp(_focusedRow, _focusedCol);
+        return layout;
     }
 
     /// <summary>What a search looks in: the consumer's <c>SearchText</c>, else the label, subtitle, badges and every field's text.</summary>
@@ -616,9 +585,9 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private async Task SetSearchAsync(string value)
     {
         SearchValue = value;
-        await SearchValueChanged.InvokeAsync(SearchValue);
         var matched = Cards.Count(c => global::LilyDesignSystem.Blazor.Helpers.SearchText.Matches(CardSearchText(c), value));
         Announce(Labels.SearchAnnouncement?.Invoke(matched, Cards.Count));
+        await SearchValueChanged.InvokeAsync(value);
     }
 
     private async Task OnSearchKeyDownAsync(KeyboardEventArgs args)
@@ -629,123 +598,15 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private bool IsEmptyColumn(KanbanColumn column, IReadOnlyDictionary<string, List<KanbanCard>> shown)
         => !IsCollapsed(column.Id) && (shown.TryGetValue(column.Id, out var list) ? list.Count : 0) == 0;
 
-    /// <summary>One slot of the body: a lane header, or a row (its place across the board and within its lane).</summary>
-    private sealed record Slot(KanbanLane? Lane, int RowIndex, string LaneId, int LaneRow, int SlotIndex);
-
-    private sealed class Layout
-    {
-        public required IReadOnlyDictionary<string, List<KanbanCard>> ByColumn { get; init; }
-        public required Dictionary<(string Column, string Lane), List<KanbanCard>> Cell { get; init; }
-        public required List<Slot> Slots { get; init; }
-        public required List<Slot> Rows { get; init; }
-        /// <summary>Row index → slot index, so a row does not scan <c>Slots</c> to find itself.</summary>
-        public required Dictionary<int, int> SlotIndexByRow { get; init; }
-        public int MaxRows => Rows.Count;
-    }
-
-    private bool HasLanes => Lanes is { Count: > 0 };
-
-    private string LaneOf(KanbanCard card) => HasLanes ? (card.LaneId ?? Lanes![0].Id) : "";
-
-    /// <summary>Rows: one band per lane (a single anonymous band without <c>Lanes</c>).</summary>
-    private Layout BuildLayout()
-    {
-        var byColumn = CardsByColumn;
-        var cell = new Dictionary<(string, string), List<KanbanCard>>();
-        foreach (var (colId, list) in byColumn)
-        {
-            foreach (var card in list)
-            {
-                var key = (colId, LaneOf(card));
-                if (!cell.TryGetValue(key, out var group)) cell[key] = group = new List<KanbanCard>();
-                group.Add(card);
-            }
-        }
-        var slots = new List<Slot>();
-        var rows = new List<Slot>();
-        var bands = HasLanes ? Lanes! : new[] { new KanbanLane { Id = "", Title = "" } };
-        var rowIndex = 0;
-        foreach (var lane in bands)
-        {
-            if (HasLanes) slots.Add(new Slot(lane, -1, lane.Id, -1, slots.Count));
-            // A collapsed lane keeps its header and shows no card rows.
-            if (HasLanes && IsLaneCollapsed(lane.Id)) continue;
-            var n = 0;
-            foreach (var column in Cols)
-            {
-                if (IsCollapsed(column.Id)) continue;
-                n = Math.Max(n, cell.TryGetValue((column.Id, lane.Id), out var list) ? list.Count : 0);
-            }
-            // A lane keeps at least one row so a card can be dropped into it; without lanes a row exists for an
-            // empty column's message even when no column has a card to show.
-            if (HasLanes) n = Math.Max(n, 1);
-            else if (n == 0 && Labels.EmptyColumn is not null && Cols.Any(c => IsEmptyColumn(c, byColumn))) n = 1;
-            for (var laneRow = 0; laneRow < n; laneRow++)
-            {
-                var slot = new Slot(null, rowIndex++, lane.Id, laneRow, slots.Count);
-                slots.Add(slot);
-                rows.Add(slot);
-            }
-        }
-        var slotIndexByRow = new Dictionary<int, int>();
-        foreach (var slot in rows) slotIndexByRow[slot.RowIndex] = slot.SlotIndex;
-        return new Layout { ByColumn = byColumn, Cell = cell, Slots = slots, Rows = rows, SlotIndexByRow = slotIndexByRow };
-    }
-
-    private KanbanCard? CardAt(Layout layout, int colIndex, int rowIndex)
-    {
-        var cols = Cols;
-        if (colIndex < 0 || colIndex >= cols.Count) return null;
-        if (rowIndex < 0 || rowIndex >= layout.Rows.Count) return null;
-        var column = cols[colIndex];
-        if (IsCollapsed(column.Id)) return null;
-        var slot = layout.Rows[rowIndex];
-        return layout.Cell.TryGetValue((column.Id, slot.LaneId), out var list) && slot.LaneRow < list.Count ? list[slot.LaneRow] : null;
-    }
-
     // ---- Windowing (Virtualize) ----
 
     private double _scrollTop;
     private double? _scrollToPending;
     private string ScrollId => $"{_baseId}-scroll";
 
-    /// <summary>The slots to render, with spacer heights for the rows left out (everything without <c>Virtualize</c>).</summary>
-    private List<(Slot? Slot, int SpacerRows)> RenderItems(Layout layout)
-    {
-        var items = new List<(Slot?, int)>();
-        if (Virtualize is not { } v)
-        {
-            foreach (var slot in layout.Slots) items.Add((slot, 0));
-            return items;
-        }
-        var start = Math.Max(0, (int)Math.Floor(_scrollTop / v.RowHeight) - v.Overscan);
-        var end = Math.Min(layout.Slots.Count, (int)Math.Ceiling((_scrollTop + v.Height) / v.RowHeight) + v.Overscan);
-        var indices = new SortedSet<int>();
-        for (var i = start; i < end; i++) indices.Add(i);
-        // The roving tab stop's row always renders, so the grid never leaves the tab order.
-        var active = layout.SlotIndexByRow.TryGetValue(Math.Min(_focusedRow, layout.MaxRows - 1), out var activeSlot) ? activeSlot : -1;
-        if (active >= 0) indices.Add(active);
-        var previous = -1;
-        foreach (var index in indices)
-        {
-            if (index - previous > 1) items.Add((null, index - previous - 1));
-            items.Add((layout.Slots[index], 0));
-            previous = index;
-        }
-        if (layout.Slots.Count - 1 - previous > 0) items.Add((null, layout.Slots.Count - 1 - previous));
-        return items;
-    }
-
-    /// <summary>Bring a row into the scroll area (a virtualized board renders only what is in view).</summary>
     private void RevealRow(int rowIndex, Layout layout)
     {
-        if (Virtualize is not { } v) return;
-        var slotIndex = layout.SlotIndexByRow.TryGetValue(rowIndex, out var found) ? found : -1;
-        if (slotIndex < 0) return;
-        double top = slotIndex * v.RowHeight;
-        var next = _scrollTop;
-        if (top < _scrollTop) next = top;
-        else if (top + v.RowHeight > _scrollTop + v.Height) next = top + v.RowHeight - v.Height;
+        var next = layout.RevealOffset(rowIndex, _scrollTop, Virtualize);
         if (next == _scrollTop) return;
         _scrollTop = next;
         _scrollToPending = next;
@@ -775,10 +636,6 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             : CollapsedLanes.Append(lane.Id).ToList();
         await CollapsedLanesChanged.InvokeAsync(CollapsedLanes);
     }
-
-    /// <summary>Every card in a lane (the search/filter view still applies).</summary>
-    private int LaneCardCount(Layout layout, string laneId)
-        => Cols.Sum(column => layout.Cell.TryGetValue((column.Id, laneId), out var list) ? list.Count : 0);
 
     private async Task ToggleCollapsedAsync(KanbanColumn column)
     {
@@ -1085,7 +942,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private List<KanbanCard> ExportCards(Layout layout)
     {
         var cards = new List<KanbanCard>();
-        foreach (var column in Cols)
+        foreach (var column in layout.Columns)
         {
             if (!layout.ByColumn.TryGetValue(column.Id, out var list)) continue;
             foreach (var card in list)
@@ -1178,42 +1035,19 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     // Move menu (keyboard + pointer share this).
     // -------------------------------------------------------------------
 
-    /// <summary>Choosing the card's own column is not a move: the menu just closes.</summary>
-    private bool IsRefused(KanbanCard card, KanbanColumn toColumn, int extra = 0, string? toLaneId = null)
+    private KanbanMoves Moves => new(Lanes, AllowLaneChange, AllowedColumns, CanMove, CanMoveToLane);
+
+    private int CountForLimit(KanbanColumn column)
+        => column.StrictLimit && column.WipLimit is not null ? Cards.Count(c => ColumnOf(c) == column.Id) : 0;
+
+    private bool IsRefused(KanbanCard card, KanbanColumn column, int extra = 0, string? laneId = null)
+        => Moves.Refused(card, column, CountForLimit(column), extra, laneId);
+
+    private IReadOnlyList<IReadOnlyList<UndoStep>> _undoStack = [];
+
+    private void RecordUndo(IReadOnlyList<UndoStep> group)
     {
-        var laneChange = HasLanes && toLaneId is not null && toLaneId != LaneOf(card);
-        if (laneChange && !AllowLaneChange) return true;
-        var sameColumn = toColumn.Id == card.ColumnId;
-        if (sameColumn && !laneChange) return false;
-        if (!sameColumn && AllowedColumns is not null && !AllowedColumns(card).Contains(toColumn.Id)) return true;
-        if (CanMove is not null && !CanMove(card, toColumn)) return true;
-        if (CanMoveToLane is not null)
-        {
-            var toLane = HasLanes ? Lanes!.FirstOrDefault(l => l.Id == (toLaneId ?? LaneOf(card))) : null;
-            if (!CanMoveToLane(card, toColumn, toLane)) return true;
-        }
-        return !sameColumn && toColumn.StrictLimit
-            && toColumn.WipLimit is { } limit
-            && (AllByColumn.TryGetValue(toColumn.Id, out var list) ? list.Count : 0) + extra >= limit;
-    }
-
-    /// <summary>The columns the move menu offers for <paramref name="card"/>: its own, and the ones it may move to.</summary>
-    private IReadOnlyList<KanbanColumn> MoveTargets(KanbanCard card)
-    {
-        if (AllowedColumns is null) return Cols;
-        var allowed = AllowedColumns(card);
-        return Cols.Where(c => c.Id == card.ColumnId || allowed.Contains(c.Id)).ToList();
-    }
-
-    private sealed record UndoStep(string CardId, string FromColumnId, string ToColumnId);
-
-    private readonly List<List<UndoStep>> _undoStack = new();
-
-    private void RecordUndo(List<UndoStep> group)
-    {
-        if (!Undoable || group.Count == 0) return;
-        _undoStack.Add(group);
-        if (_undoStack.Count > 50) _undoStack.RemoveAt(0);
+        if (Undoable) _undoStack = KanbanMoves.PushUndo(_undoStack, group);
     }
 
     /// <summary>The move announcement: with the landing place when the move names one and MoveAnnouncementAt is given.</summary>
@@ -1270,24 +1104,14 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     // ---- Selection: several cards move together ----
 
-    // The selected ids as a set, rebuilt only when the list changes (a render asks once per cell).
-    private IReadOnlyList<string>? _selectedSource;
     private HashSet<string> _selectedSet = new();
+    private bool IsSelected(string cardId) => _selectedSet.Contains(cardId);
 
-    private bool IsSelected(string cardId)
-    {
-        if (!ReferenceEquals(_selectedSource, Selected))
-        {
-            _selectedSource = Selected;
-            _selectedSet = new HashSet<string>(Selected);
-        }
-        return _selectedSet.Contains(cardId);
-    }
-
-    private async Task SetSelectionAsync(IReadOnlyList<string> next)
+    private Task SetSelectionAsync(IReadOnlyList<string> next)
     {
         Selected = next;
-        await SelectedChanged.InvokeAsync(next);
+        _selectedSet = next.ToHashSet();
+        return SelectedChanged.InvokeAsync(next);
     }
 
     private async Task ToggleSelectedAsync(string cardId)
@@ -1302,40 +1126,21 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     /// <summary>The cards that move when <paramref name="card"/> moves: the whole selection when it is in it, else just that card.</summary>
     private IReadOnlyList<KanbanCard> MovingGroup(KanbanCard card)
-    {
-        if (!Selectable || !IsSelected(card.Id) || Selected.Count < 2) return new[] { card };
-        return Cards.Where(c => IsSelected(c.Id)).ToList();
-    }
+        => KanbanMoves.MovingGroup(card, Cards, _selectedSet, Selectable);
 
     private async Task MoveGroupAsync(IReadOnlyList<KanbanCard> group, KanbanColumn toColumn)
     {
-        var moved = new List<UndoStep>();
-        var admitted = 0;
-        var runs = new List<Task<bool>>();
-        foreach (var member in group)
-        {
-            if (member.Locked || IsPending(member.Id) || ColumnOf(member) == toColumn.Id) continue;
-            if (IsRefused(member, toColumn, admitted))
-            {
-                Announce(Labels.MoveBlocked?.Invoke(ResolveCardLabel(member), toColumn.Title));
-                continue;
-            }
-            admitted++;
-            var from = member.ColumnId;
-            runs.Add(RunGroupMemberAsync(member, toColumn, from, moved));
-        }
-        if (runs.Count == 0) return;
-        Announce(Labels.MoveManyAnnouncement?.Invoke(runs.Count, toColumn.Title));
-        await SetSelectionAsync(Array.Empty<string>());
-        await Task.WhenAll(runs);
-        RecordUndo(moved);
-    }
+        var (admitted, blocked) = Moves.PlanGroup(group, toColumn, CountForLimit(toColumn), _optimistic);
+        foreach (var member in blocked)
+            Announce(Labels.MoveBlocked?.Invoke(ResolveCardLabel(member), toColumn.Title));
+        if (admitted.Count == 0) return;
 
-    private async Task<bool> RunGroupMemberAsync(KanbanCard member, KanbanColumn toColumn, string from, List<UndoStep> moved)
-    {
-        var ok = await RunMoveAsync(member, toColumn, null, null, true);
-        if (ok) moved.Add(new UndoStep(member.Id, from, toColumn.Id));
-        return ok;
+        var runs = admitted.Select(card => RunMoveAsync(card, toColumn, null, silent: true)).ToArray();
+        Announce(Labels.MoveManyAnnouncement?.Invoke(runs.Length, toColumn.Title));
+        await SetSelectionAsync(Array.Empty<string>());
+        var saved = await Task.WhenAll(runs);
+        RecordUndo(admitted.Where((_, i) => saved[i])
+            .Select(card => new UndoStep(card.Id, card.ColumnId, toColumn.Id)).ToArray());
     }
 
     // ---- Undo ----
@@ -1346,7 +1151,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         while (_undoStack.Count > 0)
         {
             var group = _undoStack[^1];
-            _undoStack.RemoveAt(_undoStack.Count - 1);
+            _undoStack = _undoStack.Take(_undoStack.Count - 1).ToArray();
             var live = group
                 .Select(m => (Step: m, Card: Cards.FirstOrDefault(c => c.Id == m.CardId)))
                 .Where(x => x.Card is not null && ColumnOf(x.Card) == x.Step.ToColumnId && !x.Card.Locked)
@@ -1400,7 +1205,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (Readonly || card.Locked) return;
         _openCardId = card.Id;
         var currentIndex = -1;
-        var targets = MoveTargets(card);
+        var targets = Moves.Targets(card, Cols);
         for (var i = 0; i < targets.Count; i++)
         {
             if (targets[i].Id == card.ColumnId) { currentIndex = i; break; }
@@ -1528,16 +1333,12 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private async Task<bool> MoveColumnToAsync(string columnId, int toIndex)
     {
-        var ids = Cols.Select(c => c.Id).ToList();
-        var from = ids.IndexOf(columnId);
-        var to = Math.Min(Math.Max(toIndex, 0), ids.Count - 1);
-        if (from == -1 || from == to) return false;
-        ids.RemoveAt(from);
-        ids.Insert(to, columnId);
-        ColumnOrder = ids;
-        await ColumnOrderChanged.InvokeAsync(ids);
-        var column = Columns.FirstOrDefault(c => c.Id == columnId);
-        if (column is not null) Announce(Labels.ColumnMoveAnnouncement?.Invoke(column.Title, to + 1, ids.Count));
+        var columns = Cols;
+        if (KanbanMoves.Reorder(columns, columnId, toIndex) is not { } move) return false;
+        ColumnOrder = move.Ids;
+        var column = columns.First(c => c.Id == columnId);
+        Announce(Labels.ColumnMoveAnnouncement?.Invoke(column.Title, move.To + 1, move.Ids.Length));
+        await ColumnOrderChanged.InvokeAsync(move.Ids);
         return true;
     }
 
@@ -1575,8 +1376,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private void MoveFocus(int row, int col, Layout layout)
     {
-        _focusedCol = Math.Min(Math.Max(col, 0), Math.Max(Cols.Count - 1, 0));
-        _focusedRow = Math.Min(Math.Max(row, 0), Math.Max(layout.MaxRows - 1, 0));
+        (_focusedRow, _focusedCol) = layout.Clamp(row, col);
         RevealRow(_focusedRow, layout);
         // Deferred to OnAfterRenderAsync (mirrors DateTimePicker's
         // _focusCursorAfterRender): the JS-eval focus call must run AFTER
@@ -1594,37 +1394,17 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         _focusedCol = col;
     }
 
-    /// <summary>
-    /// Clamp the roving cursor to the cells that exist now: a move can shrink
-    /// the board, and a cursor left on a vanished row would take the grid out
-    /// of the tab order altogether.
-    /// </summary>
     protected override void OnParametersSet()
     {
         _saves.KeepEditor(_fieldEditing is not null || _titleEditing is not null);
-        var maxRows = BuildLayout().MaxRows;
-        _focusedRow = Math.Min(Math.Max(_focusedRow, 0), Math.Max(maxRows - 1, 0));
-        _focusedCol = Math.Min(Math.Max(_focusedCol, 0), Math.Max(Cols.Count - 1, 0));
-    }
-
-    /// <summary>A card's (row, column) in the grid as it renders now, or null.</summary>
-    private (int Row, int Col)? PositionOf(string cardId)
-    {
-        var layout = BuildLayout();
-        for (var row = 0; row < layout.Rows.Count; row++)
-        {
-            for (var col = 0; col < Cols.Count; col++)
-            {
-                if (CardAt(layout, col, row)?.Id == cardId) return (row, col);
-            }
-        }
-        return null;
+        // A parent may have mutated its list in place.
+        _selectedSet = Selected.ToHashSet();
     }
 
     private async Task ReorderCardAsync(int delta, Layout layout)
     {
         if (Readonly) return;
-        var card = CardAt(layout, _focusedCol, _focusedRow);
+        var card = layout.CardAt(_focusedCol, _focusedRow);
         if (card is null || card.Locked) return;
         var slot = _focusedRow < layout.Rows.Count ? layout.Rows[_focusedRow] : null;
         var total = slot is not null && layout.Cell.TryGetValue((card.ColumnId, slot.LaneId), out var list) ? list.Count : 0;
@@ -1686,7 +1466,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
         var layout = BuildLayout();
         var maxRows = layout.MaxRows;
-        var columnCount = Cols.Count;
+        var columnCount = layout.Columns.Count;
         var ctrlOrMeta = args.CtrlKey || args.MetaKey;
 
         var logical = GridMotion.LogicalKey(args.Key, Rtl);
@@ -1713,7 +1493,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         {
             // Alt+Shift+ArrowLeft/Right: move this cell's column (the keyboard twin of dragging its header).
             var to = _focusedCol + (logical == "ArrowLeft" ? -1 : 1);
-            if (_focusedCol >= 0 && _focusedCol < Cols.Count && await MoveColumnToAsync(Cols[_focusedCol].Id, to))
+            if (_focusedCol >= 0 && _focusedCol < columnCount && await MoveColumnToAsync(layout.Columns[_focusedCol].Id, to))
             {
                 _focusedCol = to;
                 _focusCellPending = true;
@@ -1724,7 +1504,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (args.Key == "F2" && CanEditTitles)
         {
             // F2 with title editing on: rename the card (its fields are edited by clicking them or Tab from the title).
-            var renameCard = CardAt(layout, _focusedCol, _focusedRow);
+            var renameCard = layout.CardAt(_focusedCol, _focusedRow);
             if (renameCard is not null && IsTitleEditable(renameCard))
             {
                 StartTitleEdit(renameCard);
@@ -1735,7 +1515,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (args.Key == "F2" && CanEditFields)
         {
             // F2: edit the card's first editable field (the keyboard twin of clicking its value).
-            var editCard = CardAt(layout, _focusedCol, _focusedRow);
+            var editCard = layout.CardAt(_focusedCol, _focusedRow);
             var first = editCard is null ? null : ResolvedFields.FirstOrDefault(f => IsFieldEditable(f, editCard));
             if (editCard is not null && first is not null) StartFieldEdit(editCard, first);
             return;
@@ -1743,7 +1523,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
         if (Selectable && !ctrlOrMeta && !args.AltKey && (args.Key == "x" || args.Key == "X"))
         {
-            var target = CardAt(layout, _focusedCol, _focusedRow);
+            var target = layout.CardAt(_focusedCol, _focusedRow);
             if (target is not null && !Readonly) await ToggleSelectedAsync(target.Id);
             return;
         }
@@ -1751,11 +1531,11 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         if (args.AltKey && (logical == "ArrowLeft" || logical == "ArrowRight"))
         {
             // Alt+ArrowLeft/Right: move the card to the neighbouring column (the keyboard twin of dragging it there).
-            var movingCard = CardAt(layout, _focusedCol, _focusedRow);
+            var movingCard = layout.CardAt(_focusedCol, _focusedRow);
             var neighbour = _focusedCol + (logical == "ArrowLeft" ? -1 : 1);
-            if (movingCard is not null && neighbour >= 0 && neighbour < Cols.Count)
+            if (movingCard is not null && neighbour >= 0 && neighbour < columnCount)
             {
-                await MoveCardAsync(movingCard, Cols[neighbour]);
+                await MoveCardAsync(movingCard, layout.Columns[neighbour]);
             }
             return;
         }
@@ -1777,7 +1557,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             {
                 var state = Typeahead.Next(_typeahead, args.Key, now);
                 var labelsInColumn = Enumerable.Range(0, maxRows)
-                    .Select(r => CardAt(layout, _focusedCol, r) is { } c ? ResolveCardLabel(c) : "").ToList();
+                    .Select(r => layout.CardAt(_focusedCol, r) is { } c ? ResolveCardLabel(c) : "").ToList();
                 var hit = Typeahead.FindMatch(labelsInColumn, _focusedRow, state.Prefix);
                 if (hit != -1)
                 {
@@ -1800,7 +1580,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
             case "Enter":
             case " ":
                 {
-                    var card = CardAt(layout, _focusedCol, _focusedRow);
+                    var card = layout.CardAt(_focusedCol, _focusedRow);
                     if (card is not null) OpenMoveMenu(card);
                     break;
                 }
@@ -1869,7 +1649,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         // focus lands on its move button, or on its cell when it has none.
         if (_focusCardPendingId is { } pendingCardId)
         {
-            var position = PositionOf(pendingCardId);
+            var position = BuildLayout().PositionOf(pendingCardId);
             if (position is null)
             {
                 _focusCardPendingId = null; // the card is gone; nothing to follow
