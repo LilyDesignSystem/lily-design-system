@@ -316,7 +316,7 @@ SSR coverage:
   inspects the raw HTML response (no JS), and checks
   `<html lang="fr" dir="ltr">` appears before `Routes` activates.
 - **Snapshot** — capture the rendered HTML from
-  `RenderComponent<LocalePicker>` and assert that the listbox is
+  `Render<LocalePicker>` and assert that the listbox is
   `hidden`, that one `<li role="option">` per locale is present with
   its own `lang`, and that exactly one carries
   `aria-selected="true"`.

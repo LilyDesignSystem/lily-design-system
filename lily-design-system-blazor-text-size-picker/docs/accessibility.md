@@ -344,7 +344,7 @@ unless you have measured the trade-off.
 [Fact]
 public void Has_Accessible_Name_And_Listbox_Wiring()
 {
-    var cut = RenderComponent<TextSizePicker>(p => p
+    var cut = Render<TextSizePicker>(p => p
         .Add(x => x.Label, "Text size")
         .Add(x => x.Sizes, new[] { "small", "medium", "large" }));
 

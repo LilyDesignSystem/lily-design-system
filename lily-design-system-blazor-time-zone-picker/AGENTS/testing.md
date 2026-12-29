@@ -9,7 +9,7 @@ per-helper acceptance criteria live in the helper's own
 
 - [xUnit](https://xunit.net/) — test runner + assertion library.
 - [bUnit](https://bunit.dev/) — Blazor component testing.
-  `TestContext`, `RenderComponent<T>`, `ComponentParameter`,
+  `BunitContext`, `Render<T>`, `ComponentParameterCollectionBuilder`,
   `JSInterop` mocking.
 - Plain `dotnet test` to run.
 
@@ -37,7 +37,7 @@ in a single `*.Tests.csproj`. The minimum csproj:
 
 ## Standard test class
 
-Every test class derives from `Bunit.TestContext`:
+Every test class derives from `Bunit.BunitContext`:
 
 ```csharp
 using Bunit;
@@ -48,7 +48,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerTests : TestContext
+public class ThemePickerTests : BunitContext
 {
     public ThemePickerTests()
     {
@@ -72,7 +72,7 @@ shape covers the catalog.
 [Fact]
 public void Section_7_1_Renders_Button_And_Listbox()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, "/assets/themes/")
         .Add(x => x.Themes, new[] { "light", "dark" }));
@@ -96,7 +96,7 @@ differ (`Label` + `Sizes`, no URL):
 [Fact]
 public void Section_7_1_Renders_Button_And_Listbox()
 {
-    var cut = RenderComponent<TimeZonePicker>(p => p
+    var cut = Render<TimeZonePicker>(p => p
         .Add(x => x.Label, "Time zone")
         .Add(x => x.Sizes, new[] { "small", "medium" }));
 
@@ -134,7 +134,7 @@ when the handler awaits interop you then assert on.
 A full open-move-select cycle:
 
 ```csharp
-var cut = RenderComponent<ThemePicker>(p => p
+var cut = Render<ThemePicker>(p => p
     .Add(x => x.Label, "Theme")
     .Add(x => x.ThemesUrl, "/assets/themes/")
     .Add(x => x.Themes, new[] { "light", "dark", "abyss" }));
@@ -191,7 +191,7 @@ wire the callback explicitly:
 
 ```csharp
 var captured = "";
-var cut = RenderComponent<ThemePicker>(p => p
+var cut = Render<ThemePicker>(p => p
     .Add(x => x.Label, "Theme")
     .Add(x => x.ThemesUrl, "/t/")
     .Add(x => x.Themes, new[] { "light", "dark" })
@@ -224,7 +224,7 @@ Assert.True(sawDark);
 
 The helpers build their own JS snippets via internal static
 `Build*Script` methods so each script is unit-testable in isolation
-without a `TestContext`.
+without a `BunitContext`.
 
 ## RenderFragment<TContext> tests
 
@@ -242,7 +242,7 @@ RenderFragment<ThemePickerContext> custom = ctx => builder =>
     builder.CloseElement();
 };
 
-var cut = RenderComponent<ThemePicker>(p => p
+var cut = Render<ThemePicker>(p => p
     .Add(x => x.Label, "Theme")
     .Add(x => x.ThemesUrl, "/t/")
     .Add(x => x.Themes, new[] { "light", "dark" })
@@ -260,7 +260,7 @@ Assert.Equal(2, cut.FindAll("li[role='option']").Count);  // options untouched
 untouched.
 
 For more readable tests, bUnit also accepts inline Razor via
-`RenderComponent` with markup, but the `RenderFragment` builder
+`Render` with markup, but the `RenderFragment` builder
 form keeps the test self-contained without an extra .razor file.
 
 ## SSR / prerender sanity
@@ -292,7 +292,7 @@ spec, a test must follow.
 
 ## Don't
 
-- Don't mock Blazor's render tree — use bUnit's `RenderComponent`.
+- Don't mock Blazor's render tree — use bUnit's `Render`.
 - Don't mock `JSRuntime` by hand — use `bUnit.JSInterop`.
 - Don't use snapshot tests for HTML; assert specific attributes and
   text. Snapshots invite drift; targeted asserts catch regressions.
@@ -305,7 +305,7 @@ spec, a test must follow.
 ## Async lifecycle tests
 
 `OnAfterRenderAsync` is the key lifecycle hook for the helpers.
-bUnit runs it as part of the render pipeline; after `RenderComponent`
+bUnit runs it as part of the render pipeline; after `Render`
 returns, the first render has happened but async continuations
 inside `OnAfterRenderAsync` may still be pending. `await Task.Yield()`
 flushes the message loop and lets those continuations land:
@@ -314,7 +314,7 @@ flushes the message loop and lets those continuations land:
 [Fact]
 public async Task Section_7_7_Interop_Fires_With_Constructed_Href()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, "/assets/themes/")
         .Add(x => x.Themes, new[] { "light" }));

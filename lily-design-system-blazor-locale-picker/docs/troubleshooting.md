@@ -271,7 +271,7 @@ Separate fields will drift apart the moment one is used.
 
 ## "`IJSRuntime` is null in tests"
 
-bUnit needs the interop registered. Use `TestContext` and relax strict
+bUnit needs the interop registered. Use `BunitContext` and relax strict
 mode:
 
 ```csharp
@@ -290,7 +290,7 @@ The `string[]?` setup is the `navigator.languages` probe; without it a
 completed when the assertion runs. Yield first:
 
 ```csharp
-var cut = RenderComponent<LocalePicker>(/* … */);
+var cut = Render<LocalePicker>(/* … */);
 await Task.Yield();
 Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval");
 ```

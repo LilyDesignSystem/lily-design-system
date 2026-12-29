@@ -175,20 +175,20 @@ app.UseStaticFiles(new StaticFileOptions
 
 ## "IJSRuntime is null in tests"
 
-bUnit's `TestContext` auto-injects a mock `IJSRuntime`. If your
-tests get `null`, you forgot to derive from `Bunit.TestContext`:
+bUnit's `BunitContext` auto-injects a mock `IJSRuntime`. If your
+tests get `null`, you forgot to derive from `Bunit.BunitContext`:
 
 ```csharp
-public class ThemePickerTests : TestContext { /* … */ }
+public class ThemePickerTests : BunitContext { /* … */ }
 ```
 
 ## "JSInterop.Invocations is empty after first render"
 
 The `OnAfterRenderAsync` continuations may not have settled. Add
-`await Task.Yield()` after `RenderComponent`:
+`await Task.Yield()` after `Render`:
 
 ```csharp
-var cut = RenderComponent<ThemePicker>(...);
+var cut = Render<ThemePicker>(...);
 await Task.Yield();
 // JSInterop.Invocations is populated now.
 ```

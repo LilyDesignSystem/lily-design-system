@@ -231,7 +231,7 @@ The bUnit suite runs in a synthetic interactive context, so it
 doesn't directly exercise the static-SSR path. To test:
 
 - **Markup determinism**: assert that
-  `RenderComponent<ThemePicker>(...)` produces the expected button
+  `Render<ThemePicker>(...)` produces the expected button
   and closed listbox for a given `Value` parameter. The same markup
   is what static SSR would emit.
 - **No-throw on first render**: catch any exception during the

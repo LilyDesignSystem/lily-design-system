@@ -19,7 +19,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class ThemePickerTests : TestContext
+public class ThemePickerTests : BunitContext
 {
     private static readonly string[] Themes = { "light", "dark", "abyss" };
     private const string UrlTrailing = "/assets/themes/";
@@ -45,7 +45,7 @@ covers the `FocusAsync` interop the open / close lifecycle issues.
 [Fact]
 public void Section_7_1_Renders_Button_Controlling_A_Listbox()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, UrlTrailing)
         .Add(x => x.Themes, Themes));
@@ -64,14 +64,14 @@ public void Section_7_1_Renders_Button_Controlling_A_Listbox()
 ## Async waits
 
 bUnit pumps the render queue synchronously, but `OnAfterRenderAsync`
-continuations may still be pending after `RenderComponent` returns.
+continuations may still be pending after `Render` returns.
 `await Task.Yield()` flushes the message loop and lets those land:
 
 ```csharp
 [Fact]
 public async Task Section_7_19_Interop_Fires_With_Constructed_Href()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, UrlTrailing)
         .Add(x => x.Themes, Themes));
@@ -92,7 +92,7 @@ callback explicitly:
 
 ```csharp
 var captured = "";
-var cut = RenderComponent<ThemePicker>(p => p
+var cut = Render<ThemePicker>(p => p
     .Add(x => x.Label, "Theme")
     .Add(x => x.ThemesUrl, UrlTrailing)
     .Add(x => x.Themes, Themes)
@@ -173,7 +173,7 @@ Assert.True(sawDark);
 
 ## Pure-helper tests
 
-`NormaliseThemesUrl` and `ThemeHref` are pure — no `RenderComponent`
+`NormaliseThemesUrl` and `ThemeHref` are pure — no `Render`
 needed:
 
 ```csharp
@@ -218,7 +218,7 @@ public async Task Section_7_24_ChildContent_Replaces_The_Glyph_And_Receives_Cont
         builder.CloseElement();
     };
 
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, UrlTrailing)
         .Add(x => x.Themes, Themes)
@@ -246,7 +246,7 @@ without an extra .razor file.
 [Fact]
 public void Section_7_23_AdditionalAttributes_Spread_Onto_The_Root()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, UrlTrailing)
         .Add(x => x.Themes, Themes)
@@ -322,7 +322,7 @@ Two behaviours exist only because of Blazor's event model
 
 ## Don't
 
-- Don't mock Blazor's render tree — use bUnit's `RenderComponent`.
+- Don't mock Blazor's render tree — use bUnit's `Render`.
 - Don't mock `JSRuntime` by hand — use `bUnit.JSInterop`.
 - Don't use snapshot tests for HTML; assert specific attributes and
   text.

@@ -151,7 +151,7 @@ the locale-picker's `docs/ssr.md` for the recipe.
 [Fact]
 public void Has_No_Hardcoded_English_In_Markup()
 {
-    var cut = RenderComponent<LocalePicker>(p => p
+    var cut = Render<LocalePicker>(p => p
         .Add(x => x.Label, "Langue")
         .Add(x => x.Locales, new[] { "en", "fr" }));
 

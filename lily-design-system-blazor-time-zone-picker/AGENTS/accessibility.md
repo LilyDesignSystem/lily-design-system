@@ -207,7 +207,7 @@ bUnit + xUnit is enough for ARIA-attribute assertions:
 [Fact]
 public void Has_Aria_Label()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, "/t/")
         .Add(x => x.Themes, new[] { "light" }));

@@ -19,7 +19,7 @@ using Xunit;
 
 namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
-public class LocalePickerTests : TestContext
+public class LocalePickerTests : BunitContext
 {
     public LocalePickerTests()
     {
@@ -39,7 +39,7 @@ lifecycle performs, so focus moves never block a render.
 ## Pure-helper tests
 
 `Bcp47LocaleTag`, `IsRtlLocale`, `LocaleName`, and
-`MatchNavigatorLanguage` are pure — no `RenderComponent` needed:
+`MatchNavigatorLanguage` are pure — no `Render` needed:
 
 ```csharp
 [Fact]
@@ -66,7 +66,7 @@ public void Section_7_21_Rtl_Detection()
 [Fact]
 public void Section_7_1_Renders_Button_Controlling_A_Listbox()
 {
-    var cut = RenderComponent<LocalePicker>(p => p
+    var cut = Render<LocalePicker>(p => p
         .Add(x => x.Label, "Language")
         .Add(x => x.Locales, new[] { "en", "fr" }));
 
@@ -95,7 +95,7 @@ placeholder any more — index 0 is the first entry in `Locales`:
 [Fact]
 public void Section_7_5_Option_Lang_Is_Bcp47_Hyphen()
 {
-    var cut = RenderComponent<LocalePicker>(p => p
+    var cut = Render<LocalePicker>(p => p
         .Add(x => x.Label, "L")
         .Add(x => x.Locales, new[] { "en", "fr_CA" }));
 
@@ -191,7 +191,7 @@ public void Section_7_25_StorageKey_Embedded_In_Apply_Script()
 
 ```csharp
 var captured = "";
-var cut = RenderComponent<LocalePicker>(p => p
+var cut = Render<LocalePicker>(p => p
     .Add(x => x.Label, "L")
     .Add(x => x.Locales, new[] { "en", "fr", "ar" })
     .Add(x => x.ValueChanged,
@@ -230,7 +230,7 @@ RenderFragment<LocalePickerContext> custom = ctx => builder =>
     builder.CloseElement();
 };
 
-var cut = RenderComponent<LocalePicker>(p => p
+var cut = Render<LocalePicker>(p => p
     .Add(x => x.Label, "L")
     .Add(x => x.Locales, new[] { "en", "fr" })
     .Add(x => x.ChildContent, custom));
@@ -289,7 +289,7 @@ public void Section_7_19_Bcp47_EnUs() { … }
 
 ## Don't
 
-- Don't mock Blazor's render tree — use bUnit's `RenderComponent`.
+- Don't mock Blazor's render tree — use bUnit's `Render`.
 - Don't mock `JSRuntime` by hand — use `bUnit.JSInterop`.
 - Don't use snapshot tests for HTML; assert specific attributes and
   text.

@@ -284,7 +284,7 @@ unless you have measured the trade-off.
 [Fact]
 public void Has_Accessible_Name_And_Listbox_Wiring()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, "/t/")
         .Add(x => x.Themes, new[] { "light", "dark" }));

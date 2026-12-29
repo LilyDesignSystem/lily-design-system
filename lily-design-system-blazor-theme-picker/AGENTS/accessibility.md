@@ -174,7 +174,7 @@ transitions on the `data-theme` swap.
 [Fact]
 public void Section_7_3_AriaLabel_Names_Button_And_Listbox()
 {
-    var cut = RenderComponent<ThemePicker>(p => p
+    var cut = Render<ThemePicker>(p => p
         .Add(x => x.Label, "Theme")
         .Add(x => x.ThemesUrl, "/t/")
         .Add(x => x.Themes, new[] { "light", "dark" }));
