@@ -145,9 +145,48 @@ public class GridModulesTests
     }
 
     [Theory]
+    [InlineData("٢٠٢٦")]
+    [InlineData("2026-٠٣")]
+    [InlineData("2026-03\n")]
+    [InlineData("2026\n")]
+    [InlineData("0000-03")]
+    public void Invalid_partial_dates_are_displayed_as_written(string text)
+    {
+        var column = CellTypes.Resolve(new DataGridColumn { Id = "date", Header = "Date", Type = DataGridCellType.PartialDate }, "en-GB", System.Array.Empty<DataGridRow>());
+        Assert.False(CellTypes.IsPartialCivilDate(text));
+        Assert.True(CellTypes.IsInvalidForType(column, text));
+        Assert.Equal(text, column.Format!(text, new DataGridRow()));
+    }
+
+    [Theory]
+    [InlineData("٠٩:٣٠")]
+    [InlineData("09:30:０１")]
+    [InlineData("09:30\n")]
+    [InlineData("24:00")]
+    [InlineData("12:60")]
+    [InlineData("23:59:60")]
+    public void Invalid_stored_times_have_no_zoned_sort_key(string text)
+    {
+        Assert.False(CellTypes.IsCivilTime(text));
+        Assert.Null(CellTypes.ZonedMinutes(new DataGridZonedTime(text, "UTC")));
+    }
+
+    [Fact]
+    public void Rollups_use_ordinal_text_extremes_and_ignore_missing_values()
+    {
+        object?[] text = { null, "β", "a", "", "Z" };
+        Assert.Equal("Z", CellTypes.AggregateValues(DataGridAggregate.Min, text));
+        Assert.Equal("β", CellTypes.AggregateValues(DataGridAggregate.Max, text));
+        Assert.Null(CellTypes.AggregateValues(DataGridAggregate.Min, new object?[] { true, null }));
+        object?[] numbers = { (short)-2, (byte)1, 3u, null };
+        Assert.Equal(2d, CellTypes.AggregateValues(DataGridAggregate.Sum, numbers));
+    }
+
+    [Theory]
     [InlineData("+24:00")]
     [InlineData("-00:60")]
     [InlineData("+2399")]
+    [InlineData("Unknown/Zone")]
     public void Impossible_Offsets_Are_Not_Zones(string zone)
     {
         Assert.False(CellTypes.IsValidTimeZone(zone));

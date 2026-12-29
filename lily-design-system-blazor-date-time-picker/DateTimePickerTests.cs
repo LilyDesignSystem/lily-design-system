@@ -159,6 +159,25 @@ public class DateTimePickerTests : TestContext, IDisposable
     }
 
     [Fact]
+    public void Section_7_1_Rejects_Year_Zero_Before_Calendar_Arithmetic()
+    {
+        Assert.Null(DateTimePicker.ParseIsoDate("0000-01-01"));
+        Assert.Null(DateTimePicker.ParseDateInput("0000-01-01", "en-GB"));
+        Assert.Equal(new CivilDate(1, 1, 1), DateTimePicker.ParseIsoDate("0001-01-01"));
+    }
+
+    [Theory]
+    [InlineData("٢٠٢٦-٠٣-١٥", "٠٩:٣٠")]
+    [InlineData("2026-０３-15", "09:３０")]
+    public void Section_7_91_Native_Digits_Are_Normalized_For_Typed_Input_Only(string date, string time)
+    {
+        Assert.Null(DateTimePicker.ParseIsoDate(date));
+        Assert.Null(DateTimePicker.ParseIsoTime(time));
+        Assert.Equal("2026-03-15", DateTimePicker.ParseDateInput(date, "en-GB"));
+        Assert.Equal("09:30", DateTimePicker.ParseTimeInput(time));
+    }
+
+    [Fact]
     public void Section_7_1_DaysInMonth_Handles_Leap_Years()
     {
         Assert.Equal(29, DateTimePicker.DaysInMonth(2024, 2));
@@ -832,6 +851,28 @@ public class DateTimePickerTests : TestContext, IDisposable
         Assert.Null(changed);
         await cut.Find("button.date-time-picker-confirm").ClickAsync(new MouseEventArgs());
         Assert.Equal("2026-03-20T09:30", changed);
+    }
+
+    [Theory]
+    [InlineData("09:30", "0", "pm", "12:45")]
+    [InlineData("21:30", "12", "am", "00:45")]
+    public async Task Section_7_44_Changing_The_Day_Period_Keeps_The_Selected_Hour_And_Minute(
+        string initial, string hour, string meridiem, string expected)
+    {
+        string? changed = null;
+        var cut = Render(p => p
+            .Add(x => x.Mode, DateTimeMode.Time)
+            .Add(x => x.Value, initial)
+            .Add(x => x.Hour12, true)
+            .Add(x => x.MinuteStep, 15)
+            .Add(x => x.OnChange, v => changed = v), locale: "en-US", labels: TimeLabels);
+        await OpenAsync(cut);
+        await cut.Find(".date-time-picker-hour").ChangeAsync(new ChangeEventArgs { Value = hour });
+        await cut.Find(".date-time-picker-minute").ChangeAsync(new ChangeEventArgs { Value = "45" });
+        await cut.Find(".date-time-picker-meridiem").ChangeAsync(new ChangeEventArgs { Value = meridiem });
+        Assert.Null(changed);
+        await cut.Find("button.date-time-picker-confirm").ClickAsync(new MouseEventArgs());
+        Assert.Equal(expected, changed);
     }
 
     [Fact]

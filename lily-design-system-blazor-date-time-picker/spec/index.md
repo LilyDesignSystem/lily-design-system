@@ -843,8 +843,10 @@ feature set forward unchanged.
 
 ## 9. Blazor deviations from the canonical Svelte implementation
 
-Each of these is forced by the framework or by .NET, not chosen.
+Stored ISO dates and times use ASCII digits. The typed-input parsers normalize native digits first (§7.91–§7.92).
 
+- **Year range.** Blazor accepts years 0001 through 9999, the range of `DateOnly`.
+  `ParseIsoDate` returns `null` for year 0000 before looking up the month length.
 - **The Tab focus trap is genuine JS, not a Razor handler.** Whether Tab's
   default action should be prevented depends on `document.activeElement`
   at the instant of the keypress — knowable only synchronously in the

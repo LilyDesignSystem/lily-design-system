@@ -50,15 +50,11 @@ public static class CellTypes
 
     /// <summary>A civil date <c>YYYY-MM-DD</c> that exists on the calendar.</summary>
     public static bool IsCivilDate(string? text)
-        => text is { Length: 10 } && Regex.IsMatch(text, @"^\d{4}-\d{2}-\d{2}$") && DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
+        => text is { Length: 10 } && Regex.IsMatch(text, @"^[0-9]{4}-[0-9]{2}-[0-9]{2}\z") && DateOnly.TryParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 
     /// <summary>A civil time <c>HH:mm</c> or <c>HH:mm:ss</c>, 24-hour.</summary>
     public static bool IsCivilTime(string? text)
-    {
-        if (text is null) return false;
-        var m = Regex.Match(text, @"^(\d{2}):(\d{2})(?::(\d{2}))?$");
-        return m.Success && int.Parse(m.Groups[1].Value) < 24 && int.Parse(m.Groups[2].Value) < 60 && (!m.Groups[3].Success || int.Parse(m.Groups[3].Value) < 60);
-    }
+        => text is not null && Regex.IsMatch(text, @"^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9])?\z");
 
     /// <summary>A civil date from a string, <see cref="DateOnly"/> or <see cref="DateTime"/>; null when it is none of those.</summary>
     public static DateOnly? CivilDateOf(object? value) => value switch
@@ -300,8 +296,10 @@ public static class CellTypes
     public static bool IsPartialCivilDate(object? value)
     {
         if (value is not string s) return false;
-        if (Regex.IsMatch(s, @"^\d{4}$")) return true;
-        if (Regex.IsMatch(s, @"^\d{4}-\d{2}$")) return int.Parse(s.AsSpan(5, 2), CultureInfo.InvariantCulture) is >= 1 and <= 12;
+        // A partial date must stay within DateOnly's range when the grid formats it.
+        if (s.Length is 4 or 7)
+            return !s.StartsWith("0000", StringComparison.Ordinal)
+                && Regex.IsMatch(s, @"^[0-9]{4}(?:-(?:0[1-9]|1[0-2]))?\z");
         return IsCivilDate(s);
     }
 

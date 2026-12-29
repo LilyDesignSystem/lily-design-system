@@ -1614,8 +1614,9 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // do their own date maths without reaching for a zoned DateTime.
     // -------------------------------------------------------------------
 
-    private static readonly Regex IsoDateRegex = new(@"^(\d{4})-(\d{2})-(\d{2})$", RegexOptions.Compiled);
-    private static readonly Regex IsoTimeRegex = new(@"^(\d{2}):(\d{2})$", RegexOptions.Compiled);
+    // Stored ISO values use ASCII digits. Typed input passes through NormalizeDigits first.
+    private static readonly Regex IsoDateRegex = new(@"^([0-9]{4})-([0-9]{2})-([0-9]{2})$", RegexOptions.Compiled);
+    private static readonly Regex IsoTimeRegex = new(@"^([0-9]{2}):([0-9]{2})$", RegexOptions.Compiled);
     private static readonly Regex TimeWithMeridiemRegex = new(@"^(\d{1,2})[:.]?(\d{2})\s*([ap])\.?m\.?$", RegexOptions.Compiled);
     private static readonly Regex TimePlainRegex = new(@"^(\d{1,2})[:.]?(\d{2})$", RegexOptions.Compiled);
     private static readonly int UnixEpochDayNumber = new DateOnly(1970, 1, 1).DayNumber;
@@ -1643,7 +1644,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         var year = int.Parse(match.Groups[1].Value, CultureInfo.InvariantCulture);
         var month = int.Parse(match.Groups[2].Value, CultureInfo.InvariantCulture);
         var day = int.Parse(match.Groups[3].Value, CultureInfo.InvariantCulture);
-        if (month is < 1 or > 12) return null;
+        if (year < 1 || month is < 1 or > 12) return null;
         if (day < 1 || day > DaysInMonth(year, month)) return null;
         return new CivilDate(year, month, day);
     }
