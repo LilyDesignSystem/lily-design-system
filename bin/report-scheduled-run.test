@@ -22,12 +22,13 @@ const value = (name) => args[args.indexOf(name) + 1];
 if (value("-R") !== "o/r") process.exit(9);
 const command = args.slice(0, 2).join(" ");
 if (command === "issue list") {
-    const app = args.includes("--app") ? value("--app") : undefined;
-    console.log(JSON.stringify(issues.filter((i) => i.open && (!app || i.app === app))));
+    // As GitHub does: an issue a workflow opens is authored by "app/github-actions", and --app finds none.
+    const found = args.includes("--app") ? [] : issues.filter((i) => i.open);
+    console.log(JSON.stringify(found.map((i) => ({ ...i, author: { login: i.app } }))));
 } else if (command === "run view") {
     console.log(JSON.stringify({ jobs: [{ name: "Vue", conclusion: "success" }, { name: "Angular", conclusion: "failure" }] }));
 } else if (command === "issue create") {
-    issues.push({ number: issues.length + 1, title: value("--title"), open: true, app: "github-actions", notes: [value("--body")] });
+    issues.push({ number: issues.length + 1, title: value("--title"), open: true, app: "app/github-actions", notes: [value("--body")] });
 } else {
     const issue = issues.find((i) => String(i.number) === args[2]);
     issue.notes.push(value(command === "issue close" ? "--comment" : "--body"));
@@ -71,6 +72,17 @@ try {
         issues().map((issue) => issue.open),
         [true, false, true],
         "a green run closes its own workflow's issue only",
+    );
+
+    const twins = issues().concat(
+        [4, 5].map((number) => ({ number, title: "Scheduled run failing: twin", open: true, app: "app/github-actions", notes: [] })),
+    );
+    fs.writeFileSync(store, JSON.stringify(twins));
+    assert.equal(report("twin", "success", "16"), 0);
+    assert.deepEqual(
+        issues().slice(-2).map((issue) => issue.open),
+        [false, false],
+        "a green run closes every issue its workflow opened",
     );
 
     assert.equal(report("weekly", "failure", "not-a-run"), 2);

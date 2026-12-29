@@ -30,9 +30,11 @@ if (!failed && conclusion !== "success") {
 
 const title = `Scheduled run failing: ${workflow}`;
 const url = `https://github.com/${repository}/actions/runs/${run}`;
-const open = JSON.parse(
-    gh("issue", "list", "--state", "open", "--app", "github-actions", "--limit", "200", "--json", "number,title"),
-).find((issue) => issue.title === title);
+// `gh issue list --app github-actions` asks for author "app/github-actions", which matches nothing, so list every open
+// issue and read its author.
+const open = JSON.parse(gh("issue", "list", "--state", "open", "--limit", "200", "--json", "number,title,author"))
+    .filter((issue) => issue.title === title && issue.author.login === "app/github-actions")
+    .map((issue) => issue.number);
 
 if (failed) {
     const jobs = JSON.parse(gh("run", "view", run, "--json", "jobs")).jobs.filter(
@@ -45,12 +47,12 @@ if (failed) {
         "",
         "This issue closes itself after a run that passes.",
     ].join("\n");
-    if (open) gh("issue", "comment", String(open.number), "--body", body);
+    if (open.length) gh("issue", "comment", String(open[0]), "--body", body);
     else gh("issue", "create", "--title", title, "--body", body);
-    console.log(`${workflow}: ${conclusion}; ${open ? `added to issue ${open.number}` : "opened an issue"}`);
-} else if (open) {
-    gh("issue", "close", String(open.number), "--comment", `[This run](${url}) passed.`);
-    console.log(`${workflow}: passed; closed issue ${open.number}`);
+    console.log(`${workflow}: ${conclusion}; ${open.length ? `added to issue ${open[0]}` : "opened an issue"}`);
+} else if (open.length) {
+    for (const number of open) gh("issue", "close", String(number), "--comment", `[This run](${url}) passed.`);
+    console.log(`${workflow}: passed; closed issue ${open.join(", ")}`);
 } else {
     console.log(`${workflow}: passed; no issue was open`);
 }
