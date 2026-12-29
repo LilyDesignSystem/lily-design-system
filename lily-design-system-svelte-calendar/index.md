@@ -74,15 +74,17 @@ when at least one view-switcher label is supplied.
 
 ## Behaviour
 
-- **Three view periods**: week (7 days), a rolling four-week window
-  (28 days), and a padded calendar month (42 days; leading/trailing
-  adjacent-month days carry `data-outside-period`).
+- **View periods** include a day, a week, four rolling weeks, a
+  padded month grid (42 days) and the month's agenda. Adjacent-month
+  days in the grid carry `data-outside-period`.
 - **Navigation**: previous/next step by the current view's own
   length; today (when the `today` prop is supplied) jumps to it
   without changing view.
 - **Events**: `date` for a single day, or `start`/`end` for a
   multi-day range; placed into each covered day's `day` snippet.
-  This package owns placement only, never event-card visual design.
+  Use valid ISO dates in chronological order. The calendar skips
+  invalid spans. Long events appear on every covered day in view
+  and keep their original dates in exports.
 - **Keyboard**: the same WAI-ARIA APG calendar grid model
   `date-time-picker`'s own dialog already implements — arrow keys,
   `Home`/`End`, `PageUp`/`PageDown` — including re-paging when the

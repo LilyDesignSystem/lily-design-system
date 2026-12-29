@@ -31,6 +31,7 @@
         toClipboardText,
         type ExportFormat,
     } from "./export-data";
+    import { agendaDates, eventsForExport, placeEvents, rangesByDay } from "./calendar-layout";
     import { civilDateToDate } from "./cell-types";
     import { highlightSegments, matchesSearch } from "./search-text";
     import { isRtl, logicalKey } from "./direction";
@@ -357,26 +358,11 @@
         return day.year !== anchor.year || day.month !== anchor.month;
     }
 
-    /** Map each event to every ISO date it covers (its own `date`, or every day in `[start, end]`). */
+    const calendarDates = { parseIsoDate, addDays };
+
+    /** Map each dated event to every ISO date it covers, including both endpoints. */
     export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[]> {
-        const map = new Map<string, CalendarEvent[]>();
-        const add = (isoDate: string, event: CalendarEvent) => {
-            const list = map.get(isoDate);
-            if (list) list.push(event);
-            else map.set(isoDate, [event]);
-        };
-        for (const event of events) {
-            if (event.date) {
-                add(event.date, event);
-            } else if (event.start && event.end) {
-                let cursor = event.start;
-                while (cursor <= event.end) {
-                    add(cursor, event);
-                    cursor = addDays(cursor, 1);
-                }
-            }
-        }
-        return map;
+        return placeEvents(events, calendarDates);
     }
 </script>
 
@@ -492,18 +478,24 @@
         const message = labels?.searchAnnouncement?.(matched, allEvents.length);
         if (message) statusMessage = message;
     });
-    const eventMap = $derived.by(() => eventsByDay(events));
-
-    // Agenda: the days of the shown month that have events (all of them with `agendaEmptyDays`).
-    const agendaDays = $derived.by(() => {
-        if (view !== "agenda") return [] as string[];
-        const [start, end] = periodRange("agenda", anchorDate, firstDayOfWeek);
-        const out: string[] = [];
-        for (let d = start; d <= end; d = addDays(d, 1)) {
-            if (agendaEmptyDays || (eventMap.get(d)?.length ?? 0) > 0) out.push(d);
-        }
-        return out;
+    const period = $derived.by(() => {
+        const [start, end] = periodRange(view, anchorDate, firstDayOfWeek);
+        return { start, end };
     });
+    const periodStart = $derived(period.start);
+    const periodEnd = $derived(period.end);
+    // Include the grid's padding, while agenda and period exports cover the month itself.
+    const eventMap = $derived.by(() => {
+        if (view === "agenda") return placeEvents(events, calendarDates, period);
+        if (!flatDays.length) return new Map<string, CalendarEvent[]>();
+        return placeEvents(events, calendarDates, {
+            start: flatDays[0],
+            end: flatDays[flatDays.length - 1],
+        });
+    });
+    const agendaDays = $derived(
+        view === "agenda" ? agendaDates(period, calendarDates, eventMap, agendaEmptyDays) : [],
+    );
 
     // Keep the roving-tabindex cursor inside the currently visible days
     // whenever the period changes from outside (a prop change, not our
@@ -595,18 +587,9 @@
         !!shownRange && isoDate >= shownRange.start && isoDate <= shownRange.end;
 
     // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
-    const rangesByDay = $derived.by(() => {
-        const map = new Map<string, CalendarRange[]>();
-        if (ranges.length === 0) return map;
-        const shown = view === "agenda" ? agendaDays : flatDays;
-        for (const d of shown) {
-            const hit = ranges.filter((r) => d >= r.start && d <= r.end);
-            if (hit.length > 0) map.set(d, hit);
-        }
-        return map;
-    });
+    const markedDays = $derived(rangesByDay(view === "agenda" ? agendaDays : flatDays, ranges));
     const NO_RANGES: CalendarRange[] = [];
-    const rangesFor = (isoDate: string) => rangesByDay.get(isoDate) ?? NO_RANGES;
+    const rangesFor = (isoDate: string) => markedDays.get(isoDate) ?? NO_RANGES;
     const selectedDateSet = $derived(new Set(selectedDates));
     const eventById = $derived(new Map(events.map((e) => [e.id, e])));
 
@@ -940,25 +923,9 @@
         }
     }
 
-    /** The first and last day an event covers. */
-    const eventSpan = (calendarEvent: CalendarEvent): { start: string; end: string } | null =>
-        calendarEvent.date
-            ? { start: calendarEvent.date, end: calendarEvent.date }
-            : calendarEvent.start && calendarEvent.end
-              ? { start: calendarEvent.start, end: calendarEvent.end }
-              : null;
-
-    const exportEvents = $derived.by(() => {
-        const dated = events.filter((e) => eventSpan(e) !== null);
-        const kept =
-            exportScope === "all"
-                ? dated
-                : dated.filter((e) => {
-                      const span = eventSpan(e)!;
-                      return span.start <= periodEnd && span.end >= periodStart;
-                  });
-        return kept.sort((a, b) => eventSpan(a)!.start.localeCompare(eventSpan(b)!.start));
-    });
+    const exportEvents = $derived(
+        eventsForExport(events, calendarDates, exportScope === "all" ? undefined : period),
+    );
     const hasExportButtons = $derived(
         !!labels?.exportHeaders &&
             !!(labels.copy || labels.exportCsv || labels.exportTsv || labels.exportExcel),
@@ -977,8 +944,7 @@
         const h = labels?.exportHeaders;
         if (!h) return;
         const headers = [h.title, h.start, h.end, ...exportFieldList.map((f) => f.header)];
-        const body = exportEvents.map((calendarEvent) => {
-            const span = eventSpan(calendarEvent)!;
+        const body = exportEvents.map(({ event: calendarEvent, span }) => {
             return [
                 eventTitle(calendarEvent),
                 civilDateToDate(span.start),
@@ -1038,9 +1004,6 @@
         const calendarEvent = id ? eventById.get(id) : undefined;
         if (calendarEvent) moveEventTo(calendarEvent, isoDate);
     }
-
-    const periodStart = $derived(periodRange(view, anchorDate, firstDayOfWeek)[0]);
-    const periodEnd = $derived(periodRange(view, anchorDate, firstDayOfWeek)[1]);
 
     // The period is announced whenever it changes, whatever changed it: Previous / Next / Today, a view switch, a keyboard move
     // across the edge, or the consumer setting `anchorDate` or `view`. The first render says nothing.

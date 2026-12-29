@@ -517,8 +517,15 @@ topic's own "Spec-driven" principle — the numbered contract below
 matches [the package's own `spec/index.md`](../../lily-design-system-svelte-data-grid/spec/index.md),
 which is canonical. It shipped in `svelte-helpers` first, the same
 workflow `motion-picker`, `date-time-picker`, and `picker-bar` each
-followed; porting it to the other six catalogs is open work, not
-started.
+followed.
+
+Blazor implements the row and column calculations in [GridPipeline.cs](../../lily-design-system-blazor-data-grid/GridPipeline.cs).
+Changing `RowId` refreshes row identities independently of the formatted cell cache. Sorting, filtering and paging
+continue to use the original row positions. [GridState.cs](../../lily-design-system-blazor-data-grid/GridState.cs)
+handles the single sort key, selection ranges, select-all scope and column moves, widths and pinned offsets.
+[GridEditing.cs](../../lily-design-system-blazor-data-grid/GridEditing.cs) handles drafts, parsing, type checks and
+value comparisons. An unchanged date retains its .NET value. A pending lookup or undo detects changes to the
+contents of a person list. The component owns focus, persistence, callbacks and live announcements.
 
 An interactive layer over the headless `DataTable` family. The
 headless `DataTable`/`DataTableHead`/`DataTableBody`/`DataTableFoot`/
@@ -593,6 +600,12 @@ already established (one cell `tabindex="0"` at a time, via
 `KanbanTableTD`'s own `active`-prop shape) rather than inventing a
 second grid-navigation implementation.
 
+A strict work-in-progress limit applies to a whole group using the space available before moves start.
+For example, with one card already in a column limited to three, two eligible cards can move there even
+if both saves are asynchronous. Each pending card counts once. Blazor implements the board calculations
+in [KanbanLayout.cs](../../lily-design-system-blazor-kanban-board/KanbanLayout.cs) and the selection,
+move and undo rules in [KanbanMoves.cs](../../lily-design-system-blazor-kanban-board/KanbanMoves.cs).
+
 The one genuinely new design problem here — and the reason this
 contract needed its own research pass rather than a copy of
 `data-grid`'s — is that **card movement is drag-and-drop by
@@ -657,6 +670,13 @@ here first, before the package existed, per this topic's own
 above for the false-negative headless-infrastructure claim this
 Status line originally repeated too, now corrected.
 
+[The shared layout module](../../shared/gantt-chart-layout.ts) supplies the hierarchy, search, timeline and
+keyboard moves for the eight web ports. A keyboard move needs a column for the edge being moved and one
+for its destination. In Blazor, [GanttLayout.cs](../../lily-design-system-blazor-gantt-chart/GanttLayout.cs)
+handles the task tree, filtering, sibling order and row windowing.
+[GanttTimeline.cs](../../lily-design-system-blazor-gantt-chart/GanttTimeline.cs) handles civil dates,
+column flags, zoom and moves. See the [Blazor contract](../../lily-design-system-blazor-gantt-chart/spec/index.md#6-behaviour).
+
 An interactive layer over the headless `GanttTable` family. The
 headless `GanttTable`/`GanttTableThead`/`GanttTableTbody`/
 `GanttTableTfoot`/`GanttTableTr`/`GanttTableTH`/`GanttTableTD` already
@@ -720,11 +740,13 @@ accessibility documentation before writing the table above:
 
 ## calendar contract
 
-**Status: implemented in `svelte-helpers` only (2026-09-22), as
-`@lilydesignsystem/svelte-calendar`.** Documented here first,
-before the package existed, per this topic's own "Spec-driven"
-principle — the same workflow `data-grid`, `kanban-board`, and
-`gantt-chart` followed. The other seven catalogs do not port it yet.
+[Svelte](../../lily-design-system-svelte-calendar/spec/index.md) defines the contract. React, Vue,
+Solid, Angular, HTML, Web Components, Nunjucks and Blazor have calendar ports.
+[Alpine.js](../../lily-design-system-alpine-calendar/spec/index.md) implements a subset.
+
+Svelte uses [calendar-layout.ts](../../shared/calendar-layout.ts) for event placement, agenda days,
+marked ranges and exports. The grid includes adjacent-month padding in its event lookup.
+The agenda and period export cover the month itself.
 
 A read/browse surface over the headless `CalendarTable` family —
 `CalendarTable`/`CalendarTableHead`/`CalendarTableBody`/
@@ -831,6 +853,8 @@ Idioms: React and Vue/Angular/HTML/Web Components keep Svelte's names (`onFieldE
 stands in for "a listener is attached", which an output or an element cannot report). **Nunjucks** passes `fields`, `locale`, `editableFields`, `exportFilename`, `exportScope` and label _templates_ (`{count}`, `{format}`,
 `{filename}`, `{card}` / `{task}`, `{field}`, `{value}`) through the macro and the root's `data-lily-*-config` attribute; functions go to the client (`fieldHooks`, `onFieldEdit`, `onExport`); the calendar's data is client-side already, so its fields are client options. **Blazor** takes fields as the data grid's own
 `DataGridColumn`s (a field's `Editable` opts it in), shares `CellTypes`, `ExportData` and `DataGridExport` through a real `ProjectReference` to `LilyDesignSystem.Blazor.DataGrid`, and keeps a small internal `TypedFields.cs`.
+The three helpers run [the same date editor tests](../../shared/TypedFieldsTests.cs). The native input receives the
+calendar day as `yyyy-MM-dd`. The built-in parser preserves an unchanged `DateOnly` or `DateTime`, including the stored time.
 Each package's `spec/index.md` has the full clauses (kanban §8.95–§8.109, gantt §14.25–§14.40, calendar §8.69–§8.82).
 
 ## Differences from the headless library
@@ -914,7 +938,7 @@ Each package's `spec/index.md` has the full clauses (kanban §8.95–§8.109, ga
 - [lily-design-system-svelte-headless/components/Listbox/Listbox.svelte](../../lily-design-system-svelte-headless/components/Listbox/Listbox.svelte) — extended 2026-09-21 with `navigation="active-descendant"` mode so the preference helpers could compose it
 - [lily-design-system-svelte-headless/components/IconButton/IconButton.svelte](../../lily-design-system-svelte-headless/components/IconButton/IconButton.svelte) — extended 2026-09-21 with `baseClass` and a bindable `ref` for the same reason
 - [lily-design-system-svelte-headless/CHANGELOG.md](../../lily-design-system-svelte-headless/CHANGELOG.md) — the Unreleased entry documenting both extensions
-- [lily-design-system-svelte-data-grid/](../../lily-design-system-svelte-data-grid/) — data-grid contract (canonical spec; implemented only here so far)
+- [lily-design-system-svelte-data-grid/](../../lily-design-system-svelte-data-grid/) — data-grid contract and reference implementation
 - [lily-design-system-svelte-headless/components/CalendarTable/CalendarTable.svelte](../../lily-design-system-svelte-headless/components/CalendarTable/CalendarTable.svelte) — the headless `role="grid"` container the calendar contract composes rather than duplicates
 - [lily-design-system-svelte-headless/components/CalendarTableTD/CalendarTableTD.svelte](../../lily-design-system-svelte-headless/components/CalendarTableTD/CalendarTableTD.svelte) — the `selected`/`today` cell shape and roving-tabindex model the calendar contract reuses
 - [lily-design-system-svelte-date-time-picker/](../../lily-design-system-svelte-date-time-picker/) — the sibling helper the calendar contract composes for civil-date arithmetic and the WAI-ARIA APG calendar keyboard model, both confirmed present in its own source

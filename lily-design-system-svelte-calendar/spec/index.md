@@ -224,6 +224,14 @@ in `[start, end]` inclusive for multi-day events) and passed to the
 `day` snippet for that cell — `calendar` owns placement only,
 never visual event-card design (see §9).
 
+[The layout module](../calendar-layout.ts) indexes events only for
+days in the grid, including adjacent-month padding, or the agenda
+month. The public `eventsByDay(events)` helper still returns every
+covered date. Incomplete, reversed or invalid spans are skipped in
+placement and export. An invalid agenda anchor yields no days.
+Period export includes each overlapping event once with its original
+dates, excluding events that appear only in the padding.
+
 ## 7. Accessibility
 
 - WAI-ARIA APG Grid pattern via `CalendarTable`'s own `role="grid"`.

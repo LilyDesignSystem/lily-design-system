@@ -94,6 +94,15 @@ describe("CalendarView — pure period helpers", () => {
         expect(periodRange("four-week", "2026-01-06", 1)).toEqual(["2026-01-05", "2026-02-01"]);
     });
 
+    test("invalid dates are ignored and the last supported day terminates a span", () => {
+        const map = eventsByDay([
+            { id: "invalid", start: "2026-02-30", end: "2026-03-03" },
+            { id: "reversed", start: "2026-03-05", end: "2026-03-03" },
+            { id: "last", start: "9999-12-30", end: "9999-12-31" },
+        ]);
+        expect([...map.keys()]).toEqual(["9999-12-30", "9999-12-31"]);
+    });
+
     test("eventsByDay places a single-day event on exactly one date and a multi-day event on every date in its inclusive range", () => {
         const map = eventsByDay(EVENTS);
         expect(map.get("2026-01-06")?.map((e) => e.id)).toEqual(["e1"]);
@@ -864,6 +873,25 @@ describe("CalendarView — agenda view (§8.64–§8.68)", () => {
         );
         expect(items[0].querySelector("time")!.getAttribute("datetime")).toBe("2026-01-06");
         expect(document.querySelector(".calendar-view-table")).toBeNull();
+    });
+
+    test("a long event includes the padded month cells but only real month days in the agenda", async () => {
+        const events = [{ id: "long", start: "1900-01-01", end: "2100-12-31", title: "Long" }];
+        const { rerender } = render(CalendarView, {
+            props: { ...agendaProps, view: "month", events },
+        });
+        expect(dayCells().filter((cell) => cell.textContent?.includes("Long"))).toHaveLength(42);
+        await rerender({ ...agendaProps, events });
+        expect(document.querySelectorAll(".calendar-view-agenda-day")).toHaveLength(31);
+        await rerender({ ...agendaProps, anchorDate: "2028-02-15", events });
+        expect(document.querySelectorAll(".calendar-view-agenda-day")).toHaveLength(29);
+    });
+
+    test("an invalid agenda anchor has no dates to enumerate", () => {
+        render(CalendarView, {
+            props: { ...agendaProps, anchorDate: "2026-02-30", agendaEmptyDays: true },
+        });
+        expect(document.querySelectorAll(".calendar-view-agenda-day")).toHaveLength(0);
     });
 
     test("§8.65 agendaEmptyDays lists every day of the month", () => {

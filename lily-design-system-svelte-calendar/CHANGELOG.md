@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Invalid dates can no longer stall event placement or agenda rendering. The calendar expands long events only over displayed days and keeps their original start and end dates in exports.
+
 ## 0.9.1 — 2026-12-28
 
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).
