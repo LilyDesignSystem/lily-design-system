@@ -26,7 +26,7 @@ document. Every source was read on 2026-12-17 with plain web fetches and searche
 
 ## Coverage today, by region
 
-The 94 types use 81 country and territory codes in `AGENTS/national-person-identifiers.tsv` (the United Kingdom and its four nations count separately; the topic page counts 77 countries). The identifier logic
+The 94 types use 81 country and territory codes in `spec/national-identifiers/national-person-identifiers.tsv` (the United Kingdom and its four nations count separately; the topic page counts 77 countries). The identifier logic
 packages in `~/git/publicprojects-io/identifiers` hold the same 94 (one slug differs: the package is
 `ukrayina-rnokpp`, the component `ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv`).
 

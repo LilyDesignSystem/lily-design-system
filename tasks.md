@@ -31,6 +31,23 @@ HC-T6 step 3 needs a decision. An unavailable list hides its supplied entries on
 P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The eight web calendars and Blazor now share the event placement rules. Alpine.js supports only single-day events.
 The Svelte template split still needs a maintainer decision.
 
+## Local work handoff — 2026-12-29
+
+Keep the release hold in place. The December 29 work is local. Leave the existing untracked
+`lily-design-system-react-headless/play.log` out of commits.
+
+**P99-T9 remains open.** The coverage runner now includes the 22 Svelte helpers. It builds sibling
+packages for filtered runs and checks that Vitest measured every selected runtime file. The translation
+loader has a package floor. Its shared files count once in the badge. Use
+`bin/ci --job coverage-floor svelte-data-grid,svelte-date-time-picker,svelte-locale-translations`
+for a focused check.
+
+Next, use `bin/list-helper-packages react` to inventory the 22 React helpers. Check their runtime
+files and local build dependencies against each package's build script and test aliases. Add the
+packages to the runner, inventory test and CI matrix together. Run `bin/coverage-report --update-floor`,
+review the generated rows and badge, then run `node --test bin/coverage-report.test.mjs` and `bin/test`.
+Keep P99-T9 open until every headless catalog and helper has a verified floor.
+
 ## Work in progress handoff — 2026-12-17
 
 Nothing is half-edited: every change is committed and pushed to GitHub, GitLab and the codefloe.com mirror.
@@ -475,7 +492,7 @@ text-size,motion,share,date-time}-picker version` → `0.1.0` for all
 - [x] **P8-T13 Twelve more national personal identifiers** (24 new
       components: 12 types × `-input`/`-view`), researched and sourced
       2026-09-22, extending the existing 46-type / 92-component catalog
-      (`AGENTS/national-person-identifiers.tsv`) past its current
+      (`spec/national-identifiers/national-person-identifiers.tsv`) past its current
       Europe + Australia + United States coverage into Asia, the
       Americas, and Africa — several are literally a government health
       insurance identifier, matching this task's own trigger. All twelve
@@ -518,7 +535,7 @@ text-size,motion,share,date-time}-picker version` → `0.1.0` for all
   Scope, per the binding AGENTS.md rule ("Svelte subprojects are
   canonical; implement there first, then port to the other
   frameworks"):
-  - [x] Add all 12 rows to `AGENTS/national-person-identifiers.tsv`
+  - [x] Add all 12 rows to `spec/national-identifiers/national-person-identifiers.tsv`
         (`bin/sync` propagates it).
   - [x] Scaffold all 24 slugs into the catalog via `bin/new-component`
         (catalog row, docs dir, CSS hook, all 7 headless implementations +
@@ -617,7 +634,7 @@ autocomplete="off">` / `<span aria-label="…">`), plus real
   identical native forms.
 
   Scope, following P8-T13's exact proven workflow:
-  - [x] Add all 12 rows to `AGENTS/national-person-identifiers.tsv`
+  - [x] Add all 12 rows to `spec/national-identifiers/national-person-identifiers.tsv`
         (`bin/sync` propagates it).
   - [x] Scaffold all 24 slugs via `bin/new-component` into the 7
         catalogs it supports (React, Vue, Angular, HTML, Blazor, Nunjucks,
@@ -2250,7 +2267,7 @@ Kotlin UI is written. Order: T1 and T2 first (decisions), then T4 and T3 (logic)
 - [ ] **P43-T4 Identifier validation, written for the first time.** Corrected 2026-11-22: there
       are no validators to move. The 94 web identifier inputs validate nothing beyond the browser: 5 carry an HTML `pattern`
       (Ireland IHI, France NIR, UK NHS number, Northern Ireland H&C number, US SSN), the rest none, and no catalog computes a check
-      digit. `AGENTS/national-person-identifiers.tsv` describes one in prose for 63 identifiers (Modulus-11, Modulus-97, Luhn,
+      digit. `spec/national-identifiers/national-person-identifiers.tsv` describes one in prose for 63 identifiers (Modulus-11, Modulus-97, Luhn,
       Verhoeff and others). Writing them is correctness-critical (a wrong validator rejects a real patient's number), so decide
       first: whether inputs validate at all or only format; and for each identifier, the authoritative algorithm source and
       official test numbers. Then, in `shared/identifiers.ts` with vectors (valid and invalid official examples), one identifier
@@ -3111,9 +3128,9 @@ PostgreSQL older than 18 to 19 had nothing to change.
       with its test in `bin/test`: unlisted API calls and dependencies, stale rows, pinned or weakened TLS, and claims.)_
 - [x] **P64-T2 Measure the hops.** _(Done 2026-12-04: `bin/check-pqc-hops`; npm and services.gradle.org negotiate TLS 1.2,
       github.com and www.nuget.org TLS 1.3 without the hybrid; the others have a post-quantum hybrid.)_
-- [ ] **P64-T3 Upgrade the JDK.** Temurin 25+36 does not offer `X25519MLKEM768`. Maintainer's machine and any publishing runner:
-      a JDK with JEP 527 (JDK 27, or a 25 update that has it), once Gradle and the Android plugin support it.
-      Verify: `SSLParameters.getNamedGroups()` lists `X25519MLKEM768`, and the Kotlin build and tests pass.
+- [x] **P64-T3 Upgrade the JDK.** _(Done 2026-12-29: OpenJDK 27.0.1 lists `X25519MLKEM768` first, the Kotlin build
+      passes on it with Gradle 9.9.4 and `--rerun-tasks`, and `mobile.yml` uses Temurin 27. The maintainer's default JDK for
+      publishing is theirs to set.)_
 - [ ] **P64-T4 Measure where publishing runs.** Run `bin/check-pqc-hops` on the GitHub runner (a manual workflow or a step in the
       publish dry run), and measure .NET's and the JDK's own handshakes. Verify: the results are in `project.md`.
 - [ ] **P64-T5 The Central Portal token and signing key** (maintainer). The token is long-lived and the signature is classical:
@@ -5791,7 +5808,7 @@ impact on release integrity, form data safety, data correctness, keyboard access
 
 ## Phase 99 — Audit of 22 December 2026 (2026-12-22)
 
-From [docs/audits/2026-12-22.md](docs/audits/2026-12-22.md), audited at `7d0437b440`. Do P99-T1 and P99-T2 first, then finish the open
+From `git show 936f449115:docs/audits/2026-12-22.md`, audited at `7d0437b440`. Do P99-T1 and P99-T2 first, then finish the open
 P0 and P1 items of Phase 98, whose state was rechecked the same day.
 
 - [x] **P99-T1 (P0) Publish the rest of release 0.9.1 to npm.** Done 2026-12-23: the maintainer added the trusted publishers and
@@ -5859,8 +5876,8 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       [spec/healthcare-ui](spec/healthcare-ui/index.md), then make the code, the comment and every port agree. Verify: shared vectors
       for 29, 30 and 31 of a month, run in every language.
 - [ ] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.**
-      On 2026-12-29 `bin/coverage-report` measured 29 packages, including the Blazor identifier catalog and all 21 Blazor
-      helpers. Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
+      On 2026-12-29 `bin/coverage-report` measured 51 packages, including the Blazor identifier catalog, all 21 Blazor
+      helpers and all 22 Svelte helpers. Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
       stored dates and times. The fixes preserve native digits in typed input. The suites also cover text rollups and
       switching between noon and midnight. Continue with the remaining catalogs and the other frameworks’ helpers.
       Verify that `docs/coverage.md` lists every package and `coverage-floor.tsv` has a row for each.
@@ -5995,7 +6012,7 @@ a row-number strip, reasons for a failed copy.
 
 ## Phase 101 — December audit and regression review (2026-12-27)
 
-From the [26 December audit](docs/audits/2026-12-26.md) and a review of changes from 13–26 December.
+From the 26 December audit (`git show 936f449115:docs/audits/2026-12-26.md`) and a review of changes from 13–26 December.
 Commit IDs identify where a behavior changed. The audit also covers older defects.
 
 - [x] **P101-T1 (P0) Fail incomplete dependency scans.** A missing scanner can produce a green weekly audit and close a tracking issue.
@@ -6173,3 +6190,23 @@ deployment remain on hold (P104-T2 through T4).
 - [x] **P104-T7 (P3) Decide `description-list`'s `label`.** Svelte now renders the optional label as `aria-label`
       on the native list. A caller's explicit `aria-label` takes precedence. On 2026-12-28, 21 tests passed across
       nine implementations. The list, item and dialog passed axe in Chromium, Firefox and WebKit.
+
+## Phase 105 — Audits of 22, 25 and 26 December closed (2026-12-29)
+
+The three reports left in `docs/audits/` are deleted from the tree and kept in history: `git show 936f449115:docs/audits/<date>.md`. Checked
+against the source on 2026-12-29: the 22 December findings are Phase 99 (open: T8, T9, T14), the 26 December findings are
+Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). These are what was left, in priority order.
+
+- [ ] **P105-T1 (P1) Give the grid's column resize handle a size in every theme.** `data-grid-resize-handle` is an empty
+      `<span>` that no theme styles, so it is 0px wide and a pointer cannot grab it. Add a shared theme section: at least
+      24px wide, a visible line, `cursor: col-resize`, the focus ring, mirrored by logical properties. Verify: a browser test
+      drags the handle with a reference theme in Chromium, Firefox and WebKit, left to right and right to left.
+- [x] **P105-T2 (P1) Close the "scheduled run failing" issue after a green run.** `gh issue list --app github-actions`
+      matches nothing, so each failure opened a new issue and none closed (#630, #631). The script now reads each issue's
+      author. Verified with `bin/report-scheduled-run.test`.
+- [ ] **P105-T3 (P3) Sort skipped wall times the same way everywhere.** A time the clocks skip takes the offset found at
+      the wall time, so it sorts before 01:59 in Paris and after 03:00 in New York (`wallOffsetMinutes`,
+      `shared/cell-types.ts`). Move it forward in every zone, as `Temporal`'s `compatible` rule does. Verify: shared
+      vectors for both zones.
+
+Already tracked elsewhere: coverage floors (P99-T9) and the AngleSharp advisory in the Blazor test projects (P102-T2).

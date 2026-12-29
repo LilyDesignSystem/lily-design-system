@@ -983,7 +983,7 @@ order:
 - **Measure coverage everywhere**, with floors that only rise.
 - Later: lag checks, export edge cases, Blazor warnings, two development dependencies.
 
-Findings: [docs/audits/2026-12-22.md](docs/audits/2026-12-22.md). Tasks:
+Findings: `git show 936f449115:docs/audits/2026-12-22.md`. Tasks:
 [tasks.md](tasks.md#phase-99--audit-of-22-december-2026-2026-12-22).
 
 Status (2026-12-22): assessed; nothing built.

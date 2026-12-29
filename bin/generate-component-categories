@@ -17,7 +17,7 @@
 // component's subject matter that this script can't actually verify.
 //
 // Run after any change to components.tsv, a component's HTML tag, or
-// AGENTS/national-person-identifiers.tsv. bin/test checks the output
+// spec/national-identifiers/national-person-identifiers.tsv. bin/test checks the output
 // isn't stale (row count matches components.tsv, no empty columns).
 
 const fs = require("fs");
@@ -32,7 +32,7 @@ const components = read("components.tsv")
   .map((l) => l.split("\t")[0]);
 
 const nationalBases = new Set(
-  read("AGENTS/national-person-identifiers.tsv")
+  read("spec/national-identifiers/national-person-identifiers.tsv")
     .split("\n")
     .slice(1)
     .filter((l) => l.trim())

@@ -19,7 +19,7 @@ is not a default (an internal parser that needs a fixed locale, say) goes in bin
 reason; an allow-list entry that no longer matches fails, so the list stays honest.
 
 It also prints the coverage tables the audit asked for: national identifier types by region (from
-AGENTS/national-person-identifiers.tsv) and the label packs (shared/label-packs/).
+spec/national-identifiers/national-person-identifiers.tsv) and the label packs (shared/label-packs/).
 
 Usage:
   bin/check-worldwide          check and print the tables
@@ -111,7 +111,7 @@ REGION = {
 
 
 def identifier_table():
-    rows = open(os.path.join(TOP, "AGENTS", "national-person-identifiers.tsv"), encoding="utf-8").read().splitlines()
+    rows = open(os.path.join(TOP, "spec", "national-identifiers", "national-person-identifiers.tsv"), encoding="utf-8").read().splitlines()
     counts, countries = {}, {}
     for row in rows[1:]:
         cols = row.split("\t")

@@ -86,7 +86,7 @@ publishing is the procedure.
 
 On 2026-12-22, 39 of the 202 npm packages were at the repository's version: 152 were behind and 11 had never been published. The
 publish run of 2026-12-20 failed with `ENEEDAUTH` for packages with no trusted publisher
-([docs/audits/2026-12-22.md](../../docs/audits/2026-12-22.md), tasks.md P99-T1). A package needs one publish before npm lets it have a
+(`git show 936f449115:docs/audits/2026-12-22.md`, tasks.md P99-T1). A package needs one publish before npm lets it have a
 trusted publisher, so each new package needs a first publish by the maintainer.
 
 On 2026-12-23 all 202 npm packages were at the repository's version. The maintainer added every missing trusted publisher and made the

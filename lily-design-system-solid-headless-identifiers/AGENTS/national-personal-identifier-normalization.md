@@ -1,6 +1,6 @@
 # National person identifiers normalization
 
-Read file national-person-identifiers.tsv
+Read file spec/national-identifiers/national-person-identifiers.tsv (at the repository root)
 
 Rename national identifier from "country code + identifier abbreviation" to
 "country endonym snake case + identifier name snake case" for consistency
