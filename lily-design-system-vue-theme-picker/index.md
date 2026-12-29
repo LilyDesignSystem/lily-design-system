@@ -40,8 +40,7 @@ opinionated widget. This one splits the contract cleanly:
 
 The result is a small reusable widget that works in any Vue 3 host
 (Nuxt 3, plain Vite + Vue, Astro Vue islands, Storybook) and against
-any theme catalog — Lily™'s 63 ready-to-use themes, NHS-aligned
-themes, or your own bespoke set.
+any theme catalog — Lily™'s 74 ready-to-use themes or your own set.
 
 The component is a direct port of the Svelte canonical
 `@lilydesignsystem/svelte-theme-picker`. APIs and behaviour match;

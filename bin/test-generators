@@ -32,6 +32,28 @@ run() { # name, command...
     diff -r "$golden" "$work" | head -20 || true
     fail=1
   fi
+  if [ "$name" = generate-site-pages ]; then
+    # Model a curated page. A wrapped source literal must fail before the example is lost (P102-T8).
+    local page="$work/lilydesignsystem.github.io/src/routes/components/button/+page.svelte"
+    node -e '
+      const fs = require("node:fs"), page = process.argv[1];
+      const source = fs.readFileSync(page, "utf8").replace(/  \/\/ Rendered from components\/slug\/index\.md.*\n/, "");
+      fs.writeFileSync(page, source);
+    ' "$page"
+    cp "$page" "$work/curated"
+    LILY_ROOT="$work" "$@" >/dev/null
+    cmp "$page" "$work/curated"
+    node -e '
+      const fs = require("node:fs"), page = process.argv[1];
+      fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace("svelteSource: string = ", "svelteSource: string =\n    "));
+    ' "$page"
+    cp "$page" "$work/wrapped"
+    if LILY_ROOT="$work" "$@" >"$work/error" 2>&1 || ! grep -q "cannot read svelteSource" "$work/error"; then
+      echo "FAIL $name: a wrapped Svelte example must be diagnosed"
+      fail=1
+    fi
+    cmp "$page" "$work/wrapped"
+  fi
   rm -rf "$work"
 }
 run generate-api-docs "$top/bin/generate-api-docs"

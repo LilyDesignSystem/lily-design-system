@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: There's nae maintained Lily Figma library or plugin. The design tokens o the 74 reference themes are publishit in DTCG format an can be importit intae Figma the day wi an existin community plugin.
+Description: We havena tried importin Lily’s design tokens intae Figma wi Tokens Studio or intae Penpot.
 
 # Nae maintained Figma library — here's whit exists insteid
 
-This page uised tae say “comin soon.” It disnae onie mair, because naebody wis biggin it. Here is the honest state, an a real path that wirks the day.
+We havena tried importin Lily’s design tokens intae Figma wi Tokens Studio or intae Penpot.
 
 ## Whit disnae exist
 
@@ -14,13 +14,13 @@ There is nae official Lily component library in Figma, an nae maintained Figma p
 
 ## Whit exists the day
 
-Ilka ane o the 74 reference themes haes its ain design-token primitives — colour, radius, size, border — publishit in [DTCG 2025.10 format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) at [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). That format is exactly whit modern token tooling reads. Ye can pull a Lily theme's palette intae Figma yersel, richt noo, wi nae plugin frae this project:
+Ilka ane o the 74 reference themes haes its ain design-token primitives — colour, radius, size, border — publishit in [DTCG 2025.10 format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) at [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Install the community [Tokens Studio for Figma](https://tokens.studio/) plugin (or Figma's ain Variables import, whaur yer plan supports DTCG import).
 2. Import `themes/tokens/{theme-slug}.json` for whichever theme ye want — for example `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio creates Figma variables frae the DTCG values, which ye can then apply tae yer ain components.
+3. Check the colours an sizes ye imported against the values in the JSON file.
 
-This gies ye Lily's colour an shape tokens in Figma. It disnae gie ye Lily's actual components as Figma components — naebody haes biggit that, an this page willnae pretend itherwise.
+2026-10-29 — Terrazzo an Style Dictionary 5 loaded the token files we had then wi nae errors or warnins. The files dinna hae ready-made Figma components.
 
 ## Is a real Figma library plannit?
 

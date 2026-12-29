@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nėra prižiūrimos „Lily“ „Figma“ bibliotekos ar įskiepio. 74 etalonų temų dizaino žetonai paskelbti DTCG formatu ir šiandien gali būti importuoti į „Figma“ esamu bendruomenės įskiepiu.
+Description: Nebandėme importuoti „Lily“ dizaino žetonų į „Figma“ per „Tokens Studio“ ar į „Penpot“.
 
 # Nėra prižiūrimos „Figma“ bibliotekos — štai kas yra vietoj jos
 
-Šiame puslapyje anksčiau buvo parašyta „netrukus“. Dabar nebe, nes niekas to nekūrė. Štai sąžiningas būvis ir tikras kelias, veikiantis šiandien.
+Nebandėme importuoti „Lily“ dizaino žetonų į „Figma“ per „Tokens Studio“ ar į „Penpot“.
 
 ## Ko nėra
 
@@ -14,13 +14,13 @@ Nėra oficialios „Lily“ komponentų bibliotekos „Figma“ ir nėra priži�
 
 ## Kas yra šiandien
 
-Kiekviena iš 74 etalonų temų turi savo dizaino žetonų pagrindus — spalvą, spindulį, dydį, rėmelį — paskelbtus [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) adresu [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tas formatas yra būtent tai, ką skaito šiuolaikiniai žetonų įrankiai. „Lily“ temos paletę į „Figma“ galite įtraukti patys, dabar pat, be jokio šio projekto įskiepio:
+Kiekviena iš 74 etalonų temų turi savo dizaino žetonų pagrindus — spalvą, spindulį, dydį, rėmelį — paskelbtus [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) adresu [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Įdiekite bendruomenės [Tokens Studio for Figma](https://tokens.studio/) įskiepį (arba pačios „Figma“ Variables importą, jei jūsų planas palaiko DTCG importą).
 2. Importuokite `themes/tokens/{theme-slug}.json` norimai temai — pavyzdžiui `united-kingdom-national-health-service-england-for-patients.json`.
-3. „Tokens Studio“ sukuria „Figma“ kintamuosius iš DTCG reikšmių, kuriuos paskui galite taikyti savo komponentams.
+3. Palyginkite importuotas spalvas ir matmenis su JSON faile pateiktomis reikšmėmis.
 
-Tai suteikia „Lily“ spalvų ir formų žetonus „Figma“. Tai nesuteikia tikrų „Lily“ komponentų kaip „Figma“ komponentų — to niekas nesukūrė, ir šis puslapis nesimuliuos kitaip.
+2026-10-29 — „Terrazzo“ ir „Style Dictionary 5“ įkėlė tuo metu turėtus žetonų failus be klaidų ar įspėjimų. Failuose nėra paruoštų „Figma“ komponentų.
 
 ## Ar planuojama tikra „Figma“ biblioteka?
 

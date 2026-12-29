@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: 유지보수되는 Lily Figma 라이브러리나 플러그인은 없습니다. 74개 참조 테마의 디자인 토큰은 DTCG 형식으로 공개되어 있으며, 기존 커뮤니티 플러그인으로 지금 바로 Figma에 가져올 수 있습니다.
+Description: Tokens Studio를 통해 Lily 디자인 토큰을 Figma로 가져오는 방법과 Penpot으로 가져오는 방법은 모두 테스트하지 않았습니다.
 
 # 유지보수되는 Figma 라이브러리는 없습니다 — 대신 있는 것
 
-이 페이지에는 예전에 "곧 제공"이라고 적혀 있었습니다. 만드는 사람이 없었으므로 더는 그렇게 적지 않습니다. 정직한 현황과 오늘 쓸 수 있는 실제 방법을 안내합니다.
+Tokens Studio를 통해 Lily 디자인 토큰을 Figma로 가져오는 방법과 Penpot으로 가져오는 방법은 모두 테스트하지 않았습니다.
 
 ## 없는 것
 
@@ -14,13 +14,13 @@ Figma에는 공식 Lily 컴포넌트 라이브러리가 없고, 유지보수되�
 
 ## 지금 있는 것
 
-74개 참조 테마는 각각 디자인 토큰 기본값 — 색, 모서리 반경, 크기, 테두리 — 을 다음 형식으로 공개합니다: [DTCG 2025.10 형식](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 위치: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). 이 형식은 최신 토큰 도구가 그대로 읽는 형식입니다. 이 프로젝트의 플러그인 없이도 지금 바로 Lily 테마의 팔레트를 Figma로 가져올 수 있습니다:
+74개 참조 테마는 각각 디자인 토큰 기본값 — 색, 모서리 반경, 크기, 테두리 — 을 다음 형식으로 공개합니다: [DTCG 2025.10 형식](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 위치: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. 커뮤니티 [Tokens Studio for Figma](https://tokens.studio/) 플러그인을 설치하세요(요금제가 DTCG 가져오기를 지원하면 Figma 자체의 Variables 가져오기도 됩니다).
 2. 가져올 것: `themes/tokens/{theme-slug}.json` (원하는 테마의 것) — 예를 들어 `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio는 DTCG 값으로 Figma 변수를 만들고, 이를 자신의 컴포넌트에 적용할 수 있습니다.
+3. 가져온 색상과 크기를 JSON 파일의 값과 비교하세요.
 
-이렇게 하면 Lily의 색과 모양 토큰을 Figma에서 쓸 수 있습니다. Lily의 실제 컴포넌트를 Figma 컴포넌트로 얻는 것은 아닙니다 — 그것을 만든 사람은 없으며, 이 페이지도 그런 척하지 않겠습니다.
+2026-10-29 — Terrazzo와 Style Dictionary 5에서 당시의 토큰 파일을 오류나 경고 없이 불러왔습니다. 파일에는 바로 사용할 수 있는 Figma 컴포넌트가 들어 있지 않습니다.
 
 ## 실제 Figma 라이브러리 계획이 있나요?
 

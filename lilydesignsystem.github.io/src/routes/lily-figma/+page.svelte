@@ -2,16 +2,15 @@
   <title>Lily + Figma — Lily Design System</title>
   <meta
     name="description"
-    content="There is no maintained Lily Figma library or plugin. The 74 reference themes' design tokens are published in DTCG format and can be imported into Figma today with an existing community plugin."
+    content="Lily publishes design tokens for 74 themes in DTCG format. Imports into Figma and Penpot are untested."
   />
 </svelte:head>
 
 <section class="page-intro">
   <h1>No maintained Figma library — here's what exists instead</h1>
   <p class="page-intro-tagline">
-    This page used to say "coming soon." It doesn't anymore, because nobody
-    was building it. Here is the honest state, and a real path that works
-    today.
+    We haven't tested importing Lily's design tokens into Figma through
+    Tokens Studio or into Penpot.
   </p>
 </section>
 
@@ -43,8 +42,7 @@
     com.lilydesignsystem extensions key, which other tools
     ignore: the two fluid spacing tokens are plain rem dimensions holding
     their 1rem floor, and their clamp() parameters ride in the extension, so a
-    design tool sees a fixed 1rem gap. You can try to pull a Lily theme's
-    palette into Figma yourself, with no plugin from this project:
+    design tool sees a fixed 1rem gap. To try a theme in Figma, follow these steps.
   </p>
   <ol>
     <li>
@@ -59,20 +57,14 @@
       <code>united-kingdom-national-health-service-england-for-patients.json</code>.
     </li>
     <li>
-      Tokens Studio should create Figma variables from the DTCG values, which
-      you can then apply to your own components. Penpot, the open-source
-      design tool, imports token JSON natively and is a second path.
+      Compare the imported colours and dimensions with the values in the JSON file.
     </li>
   </ol>
   <p>
-    Neither path has been tested: nobody has yet imported these files into
-    Figma through Tokens Studio or into Penpot and checked the result, so
-    treat the steps above as untested. What was checked, on 2026-10-29, is
-    that two token tools load the files with no errors or warnings: Terrazzo
-    reads all 74 and the resolver, and Style Dictionary 5 reads all 74. Even when the import works,
-    it gets you Lily's colours and shape tokens, not Lily's actual components
-    as Figma components — nobody has built that, and this page will not
-    pretend otherwise.
+    On 2026-10-29, Terrazzo and Style Dictionary 5 loaded the token files
+    available at the time without errors or warnings. Terrazzo also read the
+    resolver. The files contain colour and shape tokens. They don't include
+    ready-made Figma components.
   </p>
 
   <h2>Is a real Figma library planned?</h2>

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nincs karbantartott Lily Figma-könyvtár vagy -bővítmény. A 74 referenciatéma tervezési tokenjei DTCG formátumban vannak közzétéve, és ma egy meglévő közösségi bővítménnyel importálhatók a Figmába.
+Description: Nem teszteltük a Lily dizájntokenjeinek importálását sem a Figmába a Tokens Studio segítségével, sem a Penpotba.
 
 # Nincs karbantartott Figma-könyvtár — ez van helyette
 
-Ezen az oldalon régen az állt: „hamarosan”. Ma már nem áll, mert senki sem építette. Itt a őszinte helyzet, és egy valódi út, amely ma működik.
+Nem teszteltük a Lily dizájntokenjeinek importálását sem a Figmába a Tokens Studio segítségével, sem a Penpotba.
 
 ## Ami nincs
 
@@ -14,13 +14,13 @@ Nincs hivatalos Lily komponenskönyvtár a Figmában, és nincs karbantartott Fi
 
 ## Ami ma van
 
-Az 74 referenciatéma mindegyikének megvannak a tervezési token-alapelemei — szín, sugár, méret, szegély — közzétéve [DTCG 2025.10 formátumban](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) itt: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ez a formátum pontosan az, amit a modern tokeneszközök olvasnak. Egy Lily-téma palettáját magad is behúzhatod a Figmába, most azonnal, ettől a projekttől származó bővítmény nélkül:
+Az 74 referenciatéma mindegyikének megvannak a tervezési token-alapelemei — szín, sugár, méret, szegély — közzétéve [DTCG 2025.10 formátumban](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) itt: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Telepítsd a közösségi [Tokens Studio for Figma](https://tokens.studio/) bővítményt (vagy a Figma saját Variables-importját, ha a csomagod támogatja a DTCG-importot).
 2. Importáld a `themes/tokens/{theme-slug}.json` fájlt a kívánt témához — például `united-kingdom-national-health-service-england-for-patients.json`.
-3. A Tokens Studio Figma-változókat hoz létre a DTCG-értékekből, amelyeket aztán a saját komponenseidre alkalmazhatsz.
+3. Hasonlítsd össze az importált színeket és méreteket a JSON-fájlban szereplő értékekkel.
 
-Ez megadja a Lily szín- és formatokenjeit a Figmában. Nem adja meg a Lily tényleges komponenseit Figma-komponensekként — senki sem építette meg, és ez az oldal nem fog úgy tenni, mintha mást állítana.
+2026-10-29 — A Terrazzo és a Style Dictionary 5 hiba és figyelmeztetés nélkül betöltötte az akkor elérhető tokenfájlokat. A fájlok nem tartalmaznak kész Figma-komponenseket.
 
 ## Tervben van egy valódi Figma-könyvtár?
 

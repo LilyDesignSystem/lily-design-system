@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Chan eil leabharlann no plugan Figma Lily gan cumail suas. Tha tòcain dealbhaidh nan 74 ùrlar-tùsais air am foillseachadh ann am fòrmat DTCG agus faodar an toirt a-steach dha Figma an-diugh le plugan coimhearsnachd a tha ann mu thràth.
+Description: Cha do rinn sinn deuchainn air comharran dealbhaidh Lily a thoirt a-steach gu Figma tro Tokens Studio no gu Penpot.
 
 # Chan eil leabharlann Figma ga cumail suas — seo na tha ann na àite
 
-Bhiodh an duilleag seo ag ràdh “a’ tighinn a dh’aithghearr.” Chan eil tuilleadh, oir cha robh duine ga thogail. Seo an staid onarach, agus slighe fhìor a dh’obraicheas an-diugh.
+Cha do rinn sinn deuchainn air comharran dealbhaidh Lily a thoirt a-steach gu Figma tro Tokens Studio no gu Penpot.
 
 ## Na nach eil ann
 
@@ -14,13 +14,13 @@ Chan eil leabharlann cho-phàirtean Lily oifigeil ann am Figma, agus chan eil pl
 
 ## Na tha ann an-diugh
 
-Tha bun-chlachan tòcain dealbhaidh aig gach ùrlar dhe na 74 ùrlar-tùsais — dath, radius, meud, iomall — air am foillseachadh ann am [fòrmat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aig [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ’S e sin an fhòrmat a leughas innealan tòcan ùr-nodha. Faodaidh tu pailet ùrlair Lily a tharraing a-steach dha Figma thu fhèin, an-dràsta fhèin, gun phlugan sam bith on phròiseact seo:
+Tha bun-chlachan tòcain dealbhaidh aig gach ùrlar dhe na 74 ùrlar-tùsais — dath, radius, meud, iomall — air am foillseachadh ann am [fòrmat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aig [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Stàlaich am plugan coimhearsnachd [Tokens Studio for Figma](https://tokens.studio/) (no ion-phortadh Variables Figma fhèin, far a bheil do phlana a’ cur taic ri ion-phortadh DTCG).
 2. Ion-phortaich `themes/tokens/{theme-slug}.json` airson ge bith dè an ùrlar a tha thu ag iarraidh — mar eisimpleir `united-kingdom-national-health-service-england-for-patients.json`.
-3. Cruthaichidh Tokens Studio caochladairean Figma bho luachan DTCG, as urrainn dhut an cur an sàs air na co-phàirtean agad fhèin.
+3. Dèan coimeas eadar na dathan is na tomhasan a thug thu a-steach agus na luachan san fhaidhle JSON.
 
-Bheir seo dathan is tòcain cumadh Lily dhut ann am Figma. Chan eil e a’ toirt dhut fìor cho-phàirtean Lily mar cho-phàirtean Figma — cha do thog duine sin, agus chan eil an duilleag seo a’ leigeil oirre a chaochladh.
+2026-10-29 — Luchdaich Terrazzo agus Style Dictionary 5 faidhlichean nan comharran a bha rim faighinn aig an àm gun mhearachdan no rabhaidhean. Chan eil co-phàirtean Figma deiseil sna faidhlichean.
 
 ## A bheil leabharlann Figma fhìor san amharc?
 

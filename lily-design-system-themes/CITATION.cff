@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-themes'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is the 63 reference theme stylesheets, packaged for npm.
+  This is the npm package containing 74 reference theme stylesheets.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-themes directory

@@ -2,11 +2,11 @@
 
 Title: Lily Design System and DHCW Design System — Lily Design System
 
-Description: DHCW is a small, styled NHS Wales design system in private beta; Lily is a large unstyled component catalog in nine frameworks, with NHS Wales themes.
+Description: DHCW is a small, styled NHS Wales design system in private beta; Lily is a large unstyled component catalog in ten frameworks, with NHS Wales themes.
 
 # Lily Design System and DHCW Design System
 
-The DHCW Design System is a small, finished, styled NHS Wales system of 28 components in private beta, whereas Lily Design System is a 674-component unstyled catalog in nine frameworks that treats the NHS Wales look as one of 74 themes. This matters because the first gives a Welsh health service a ready visual identity and official standing but only HTML and Nunjucks, while the second gives breadth and framework choice but no organisation behind it and no outside accessibility audit. Choose DHCW if you build an NHS Wales service in plain HTML or Nunjucks and want its look and page templates, and choose Lily if you need a framework other than those or components DHCW does not have.
+The DHCW Design System is a small, finished, styled NHS Wales system of 28 components in private beta, whereas Lily Design System is a 674-component unstyled catalog in ten frameworks that treats the NHS Wales look as one of 74 themes. This matters because the first gives a Welsh health service a ready visual identity and official standing but only HTML and Nunjucks, while the second gives breadth and framework choice but no organisation behind it and no outside accessibility audit. Choose DHCW if you build an NHS Wales service in plain HTML or Nunjucks and want its look and page templates, and choose Lily if you need a framework other than those or components DHCW does not have.
 
 ## Who is behind it, and how mature it is
 
@@ -16,11 +16,11 @@ Lily has one maintainer. Its own MAINTAINERS.md says "The bus factor of this pro
 
 Neither site is old. DHCW's is weeks old and in private beta, so expect its components, colours and wording to change. The site itself has small inconsistencies, for example a summary-list example that shows "Change" links without the visually hidden text its own guidance asks for. Lily's maturity is a different problem: a lot of surface, written quickly, tested mostly by its own automated checks.
 
-## What you install: HTML and Nunjucks, or eight framework libraries
+## What you install with each system
 
 DHCW documents each component as HTML with an `nhsw-` class prefix and as a Nunjucks macro, for example `nhswHeader` and `nhswDateInput`. Its colour tokens are Sass variables named `$nhswales-*`. Its site-navigation overflow variant needs a script called `nhsw-behaviours.js`. Lily adopted the idea as an overflow mode of its navigation menu, with links that simply wrap when scripts are off. The pages I read name no npm package, no version and no source repository, so I cannot tell you how a team installs and updates it. The terms of use do say that "The code in the design system is available under the MIT licence."
 
-Lily's catalog is implemented as headless libraries for HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks and Web Components (as custom elements, with a handful of components excluded by architecture), plus an Alpine.js set of markup snippets and one plugin. The same component names and class hooks appear in each. If your service is in React, Angular or Blazor, DHCW gives you markup to translate by hand, whereas Lily gives you a component. The cost is more moving parts: Lily has many packages, and its components ship no CSS at all.
+Lily's catalog is implemented as headless libraries for HTML, Svelte, React, Solid, Vue, Angular, Blazor, Nunjucks and Web Components (as custom elements, with a handful of components excluded by architecture), plus an Alpine.js set of markup snippets and one plugin. The same component names and class hooks appear in each. If your service is in React, Angular or Blazor, DHCW gives you markup to translate by hand, whereas Lily gives you a component. The cost is more moving parts: Lily has many packages, and its components ship no CSS at all.
 
 ## Styled out of the box, or unstyled with a theme
 
@@ -28,7 +28,7 @@ DHCW is a styled system. It gives you navy `#1B365D` buttons, a link colour of `
 
 Lily's components carry no colour, font or spacing, so the page looks like nothing until you add CSS. It ships 74 reference theme stylesheets, two of which are NHS Wales themes (for patients and for practitioners). Those themes took their link, hover, visited and active colours from the DHCW site after the 23 October 2026 beta, with the navy, gold rail and yellow focus alongside. They are an independent implementation against Lily's class hooks, not DHCW code, and not endorsed by it. If you want the DHCW look on Lily, the theme gives you a head start, but DHCW's own CSS is the authority and a theme can lag it.
 
-## Scope: 28 components against 583
+## Scope: 28 components against 674
 
 DHCW lists 28 components, from action link and back link through date input, file upload, header, summary list, tabs and warning callouts. That is a deliberately small set for forms and content pages. It also documents a patient header (a section with its own `nhsw-patient-header` classes). Lily has no single patient-header component; since 2026-10-29 it documents a patient banner as a composition of a labelled section, a description list and the national identifier view components, with the rule that no field is truncated or hidden at a narrow width. Its date input guidance is adapted from the GOV.UK Design System, and says "Never automatically move users between the day, month and year fields."
 
@@ -68,7 +68,7 @@ DHCW's terms of use say its code is under the MIT licence. Its content, such as 
 - [Lily MAINTAINERS.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/MAINTAINERS.md)
 - [Lily components.tsv](https://github.com/lilydesignsystem/lily-design-system/blob/main/components.tsv)
 - [Lily comparisons.tsv](https://github.com/lilydesignsystem/lily-design-system/blob/main/compare/compare.tsv)
-- [Lily spec: DHCW lessons](https://github.com/lilydesignsystem/lily-design-system/blob/main/spec/dhcw-design-system-lessons/index.md)
+- [Lily spec: DHCW lessons](https://github.com/lilydesignsystem/lily-design-system/blob/main/spec/lessons/dhcw-design-system/index.md)
 - [Lily spec: internationalization](https://github.com/lilydesignsystem/lily-design-system/blob/main/spec/internationalization/index.md)
 - [Lily AGENTS/theme.md](https://github.com/lilydesignsystem/lily-design-system/blob/main/AGENTS/theme.md)
 - [Lily NHS Wales patients theme](https://github.com/lilydesignsystem/lily-design-system/blob/main/themes/united-kingdom-national-health-service-wales-for-patients.css)

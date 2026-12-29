@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Et gëtt keng ënnerhale Lily-Figma-Bibliothéik oder -Plugin. D'Design-Tokens vun de 74 Referenzthemen ginn am DTCG-Format verëffentlecht a kënnen haut mat engem bestehende Communautéits-Plugin a Figma importéiert ginn.
+Description: Mir hunn den Import vun den Design-Tokene vu Lily weder a Figma iwwer Tokens Studio nach a Penpot getest.
 
 # Keng ënnerhale Figma-Bibliothéik — dat gëtt et amplaz
 
-Dës Säit huet fréier „bal do“ gesot. Et steet net méi do, well keen dru gebaut huet. Hei ass de éierleche Stand an e richtege Wee, dee vun haut un funktionéiert.
+Mir hunn den Import vun den Design-Tokene vu Lily weder a Figma iwwer Tokens Studio nach a Penpot getest.
 
 ## Wat et net gëtt
 
@@ -14,13 +14,13 @@ Et gëtt keng offiziell Lily-Komponentebibliothéik a Figma a kee ënnerhale Fig
 
 ## Wat et haut gëtt
 
-All vun de 74 Referenzthemen huet seng Design-Token-Primitiven — Faarf, Radius, Gréisst, Rand — verëffentlecht am [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dat Format ass genee dat, wat modern Token-Tools liesen. Dir kënnt d'Palette vun engem Lily-Thema selwer, direkt elo, a Figma zéien, ouni Plugin vun dësem Projet:
+All vun de 74 Referenzthemen huet seng Design-Token-Primitiven — Faarf, Radius, Gréisst, Rand — verëffentlecht am [DTCG-2025.10-Format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) op [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Installéiert de Communautéits- [Tokens Studio for Figma](https://tokens.studio/) -Plugin (oder dem Figma säin eegenen Variables-Import, wou Äre Plang den DTCG-Import ënnerstëtzt).
 2. Importéiert `themes/tokens/{theme-slug}.json` fir dat Thema, dat Dir wëllt — zum Beispill `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio erstellt Figma-Variabelen aus den DTCG-Wäerter, déi Dir dann op Är eege Komponente kënnt uwenden.
+3. Vergläich déi importéiert Faarwen a Moosse mat de Wäerter am JSON-Fichier.
 
-Dat gëtt Iech d'Faarf- a Form-Tokens vu Lily a Figma. Et gëtt Iech net déi eigentlech Komponente vu Lily als Figma-Komponenten — keen huet dat gebaut, an dës Säit wäert net esou dinn, als wier et anescht.
+2026-10-29 — Terrazzo a Style Dictionary 5 hunn déi deemoleg Token-Fichieren ouni Feeler oder Warnunge gelueden. D’Fichieren enthalen keng fäerdeg Figma-Komponenten.
 
 ## Ass eng richteg Figma-Bibliothéik geplangt?
 

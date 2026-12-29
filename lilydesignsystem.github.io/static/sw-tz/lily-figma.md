@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Hakuna maktaba wala programu jalizi ya Figma ya Lily inayotunzwa. Tokeni za usanifu za mandhari 74 ya marejeo zimechapishwa katika muundo wa DTCG na zinaweza kuingizwa kwenye Figma leo kwa programu jalizi ya jamii iliyopo.
+Description: Hatujajaribu kuingiza tokeni za usanifu za Lily katika Figma kupitia Tokens Studio wala katika Penpot.
 
 # Hakuna maktaba ya Figma inayotunzwa — hiki ndicho kilichopo badala yake
 
-Ukurasa huu ulikuwa ukisema "inakuja hivi karibuni." Haisemi tena, kwa sababu hakuna aliyekuwa akiijenga. Hali halisi ni hii, na njia halisi inayofanya kazi leo.
+Hatujajaribu kuingiza tokeni za usanifu za Lily katika Figma kupitia Tokens Studio wala katika Penpot.
 
 ## Kisichokuwepo
 
@@ -14,13 +14,13 @@ Hakuna maktaba rasmi ya vipengele vya Lily kwenye Figma, wala programu jalizi ya
 
 ## Kilichopo leo
 
-Kila moja ya mandhari 74 ya marejeo ina tokeni zake za msingi za usanifu — rangi, kipenyo cha pembe, ukubwa, mpaka — zilizochapishwa katika [muundo wa DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) katika [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Muundo huo ndio hasa zana za kisasa za tokeni husoma. Unaweza kuvuta palette ya mandhari ya Lily kwenye Figma mwenyewe, sasa hivi, bila programu jalizi kutoka kwa mradi huu:
+Kila moja ya mandhari 74 ya marejeo ina tokeni zake za msingi za usanifu — rangi, kipenyo cha pembe, ukubwa, mpaka — zilizochapishwa katika [muundo wa DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) katika [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Sakinisha programu jalizi ya jamii [Tokens Studio for Figma](https://tokens.studio/) (au uingizaji wa Variables wa Figma wenyewe, ikiwa mpango wako unaunga mkono uingizaji wa DTCG).
 2. Ingiza `themes/tokens/{theme-slug}.json` kwa mandhari yoyote unayotaka — kwa mfano `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio huunda vigeu vya Figma kutoka kwenye thamani za DTCG, ambavyo kisha unaweza kuvitumia kwenye vipengele vyako mwenyewe.
+3. Linganisha rangi na vipimo ulivyoingiza na thamani zilizo kwenye faili ya JSON.
 
-Hili hukupa rangi na tokeni za umbo za Lily kwenye Figma. Halikupi vipengele halisi vya Lily kama vipengele vya Figma — hakuna aliyewahi kuvijenga, na ukurasa huu hautajifanya vinginevyo.
+2026-10-29 — Terrazzo na Style Dictionary 5 zilisoma faili za tokeni zilizopatikana wakati huo bila hitilafu wala maonyo. Faili hizo hazina vipengele vya Figma vilivyo tayari kutumika.
 
 ## Je, maktaba halisi ya Figma imepangwa?
 

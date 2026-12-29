@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ez dago mantentzen den Lily Figma liburutegirik edo plugin-ik. 74 erreferentzia-gaien diseinu-tokenak DTCG formatuan argitaratuta daude eta gaur egun Figma-ra inporta daitezke dagoen komunitate-plugin batekin.
+Description: Ez dugu probatu Lilyren diseinu-tokenak Figmara Tokens Studio bidez inportatzen, ezta Penpotera inportatzen ere.
 
 # Ez dago mantentzen den Figma liburutegirik — hau da horren ordez dagoena
 
-Orri honek “laster” esaten zuen. Jada ez, inork ez zuelako eraikitzen. Hona egoera zintzoa, eta gaur funtzionatzen duen benetako bide bat.
+Ez dugu probatu Lilyren diseinu-tokenak Figmara Tokens Studio bidez inportatzen, ezta Penpotera inportatzen ere.
 
 ## Zer ez dagoen
 
@@ -14,13 +14,13 @@ Ez dago Lily osagai-liburutegi ofizialik Figma-n, eta ez dago mantentzen den Fig
 
 ## Zer dagoen gaur
 
-74 erreferentzia-gaietako bakoitzak bere diseinu-token primitiboak ditu — kolorea, erradioa, tamaina, ertza — honetan argitaratuta: [DTCG 2025.10 formatua](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) hemen: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Formatu hori da token-tresna modernoek irakurtzen dutena. Lily gai baten paleta Figma-ra eraman dezakezu zuk zeuk, orain bertan, proiektu honen plugin-ik gabe:
+74 erreferentzia-gaietako bakoitzak bere diseinu-token primitiboak ditu — kolorea, erradioa, tamaina, ertza — honetan argitaratuta: [DTCG 2025.10 formatua](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) hemen: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Instalatu komunitateko [Tokens Studio for Figma](https://tokens.studio/) plugin-a (edo Figma-ren Variables inportazioa propioa, zure planak DTCG inportazioa onartzen duen tokian).
 2. Inportatu `themes/tokens/{theme-slug}.json` nahi duzun gairako — adibidez `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio-k Figma aldagaiak sortzen ditu DTCG balioetatik, gero zure osagaietan aplika ditzakezunak.
+3. Alderatu inportatutako koloreak eta neurriak JSON fitxategiko balioekin.
 
-Honek Lilyren kolore- eta forma-tokenak ematen dizkizu Figma-n. Ez dizkizu ematen Lilyren benetako osagaiak Figma osagai gisa — inork ez du hori eraiki, eta orri honek ez du kontrakoa itxuratuko.
+2026-10-29 — Terrazzok eta Style Dictionary 5ek orduko token-fitxategiak kargatu zituzten, akatsik eta abisurik gabe. Fitxategiek ez dakarte erabiltzeko prest dagoen Figma osagairik.
 
 ## Figma liburutegi erreal bat planeatuta dago?
 

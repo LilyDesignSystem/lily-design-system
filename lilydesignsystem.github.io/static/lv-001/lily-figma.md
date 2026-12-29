@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nav uzturētas Lily Figma bibliotēkas vai spraudņa. 74 atsauces motīvu dizaina tokeni ir publicēti DTCG formātā, un tos var importēt Figma jau šodien ar esošu kopienas spraudni.
+Description: Neesam pārbaudījuši Lily dizaina marķieru importēšanu Figma vidē ar Tokens Studio vai Penpot vidē.
 
 # Nav uzturētas Figma bibliotēkas — lūk, kas pastāv tās vietā
 
-Šī lapa agrāk teica „drīzumā”. Vairs neteic, jo neviens to neveidoja. Lūk, godīgais stāvoklis un reāls ceļš, kas darbojas šodien.
+Neesam pārbaudījuši Lily dizaina marķieru importēšanu Figma vidē ar Tokens Studio vai Penpot vidē.
 
 ## Kā nav
 
@@ -14,13 +14,13 @@ Nav oficiālas Lily komponenšu bibliotēkas Figma un nav uzturēta Figma spraud
 
 ## Kas ir šodien
 
-Katram no 74 atsauces motīviem ir savi dizaina tokenu pamatelementi — krāsa, rādiuss, izmērs, apmale — publicēti [DTCG 2025.10 formātā](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) vietnē [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Šis formāts ir tieši tas, ko lasa mūsdienu tokenu rīki. Lily motīva paleti varat ievilkt Figma pats, tūlīt, bez šī projekta spraudņa:
+Katram no 74 atsauces motīviem ir savi dizaina tokenu pamatelementi — krāsa, rādiuss, izmērs, apmale — publicēti [DTCG 2025.10 formātā](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) vietnē [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Instalējiet kopienas [Tokens Studio for Figma](https://tokens.studio/) spraudni (vai paša Figma Variables importu, ja jūsu plāns atbalsta DTCG importu).
 2. Importējiet `themes/tokens/{theme-slug}.json` vēlamajam motīvam — piemēram, `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio no DTCG vērtībām izveido Figma mainīgos, ko pēc tam varat piemērot saviem komponentiem.
+3. Salīdziniet importētās krāsas un izmērus ar vērtībām JSON failā.
 
-Tas dod jums Lily krāsu un formu tokenus Figma. Tas nedod jums Lily patiesās komponentes kā Figma komponentes — neviens to nav izveidojis, un šī lapa neizlikīsies citādi.
+2026-10-29 — Terrazzo un Style Dictionary 5 ielādēja tobrīd pieejamos marķieru failus bez kļūdām vai brīdinājumiem. Failos nav gatavu Figma komponentu.
 
 ## Vai ir plānota īsta Figma bibliotēka?
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Tiada pustaka atau pemalam Figma Lily yang diselenggara. Token reka bentuk bagi 74 tema rujukan diterbitkan dalam format DTCG dan boleh diimport ke Figma hari ini dengan pemalam komuniti sedia ada.
+Description: Kami belum menguji import token reka bentuk Lily ke dalam Figma melalui Tokens Studio atau ke dalam Penpot.
 
 # Tiada pustaka Figma yang diselenggara — inilah yang wujud sebagai gantinya
 
-Halaman ini dahulu menyatakan “akan datang.” Sekarang tidak lagi, kerana tiada sesiapa yang membinanya. Inilah keadaan jujur, dan laluan sebenar yang berfungsi hari ini.
+Kami belum menguji import token reka bentuk Lily ke dalam Figma melalui Tokens Studio atau ke dalam Penpot.
 
 ## Apa yang tidak wujud
 
@@ -14,13 +14,13 @@ Tiada pustaka komponen Lily rasmi di Figma, dan tiada pemalam Figma yang diselen
 
 ## Apa yang wujud hari ini
 
-Setiap satu daripada 74 tema rujukan mempunyai primitif token reka bentuknya sendiri — warna, jejari, saiz, sempadan — diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Format itulah yang dibaca alat token moden. Anda boleh menarik palet tema Lily ke Figma sendiri, sekarang juga, tanpa pemalam daripada projek ini:
+Setiap satu daripada 74 tema rujukan mempunyai primitif token reka bentuknya sendiri — warna, jejari, saiz, sempadan — diterbitkan dalam [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) di [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Pasang pemalam komuniti [Tokens Studio for Figma](https://tokens.studio/) (atau import Variables Figma sendiri, di mana pelan anda menyokong import DTCG).
 2. Import `themes/tokens/{theme-slug}.json` untuk tema mana pun yang anda mahu — contohnya `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio mencipta pemboleh ubah Figma daripada nilai DTCG, yang kemudiannya boleh anda gunakan pada komponen anda sendiri.
+3. Bandingkan warna dan dimensi yang diimport dengan nilai dalam fail JSON.
 
-Ini memberi anda warna dan token bentuk Lily dalam Figma. Ia tidak memberi anda komponen sebenar Lily sebagai komponen Figma — tiada sesiapa yang membinanya, dan halaman ini tidak akan berpura-pura sebaliknya.
+2026-10-29 — Terrazzo dan Style Dictionary 5 memuatkan fail token yang tersedia ketika itu tanpa ralat atau amaran. Fail tersebut tidak mengandungi komponen Figma yang siap digunakan.
 
 ## Adakah pustaka Figma sebenar dirancang?
 

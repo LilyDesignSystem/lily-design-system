@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: कवनो अनुरक्षित Lily Figma लाइब्रेरी भा प्लगइन नइखे। 74 संदर्भ थीम के डिजाइन टोकन DTCG प्रारूप में प्रकाशित बाड़ें आ आज मौजूद समुदाय प्लगइन से Figma में आयात हो सकेलें।
+Description: हमनी का Tokens Studio से Figma में भा Penpot में Lily के डिजाइन टोकन इम्पोर्ट क के नइखीं देखले।
 
 # कवनो अनुरक्षित Figma लाइब्रेरी नइखे — एकरा बदले जवन बा
 
-ई पन्ना पहिले "जल्दिए आ रहल बा" कहत रहे। अब ना कहेला, काहे कि केहू एकरा के बनावत ना रहे। इहाँ ईमानदार स्थिति बा, आ एगो असली रास्ता जे आज काम करेला।
+हमनी का Tokens Studio से Figma में भा Penpot में Lily के डिजाइन टोकन इम्पोर्ट क के नइखीं देखले।
 
 ## जवन नइखे
 
@@ -14,13 +14,13 @@ Figma में कवनो आधिकारिक Lily घटक लाइ�
 
 ## जवन आज बा
 
-74 संदर्भ थीम में से हर एक के आपन डिजाइन-टोकन आधार तत्व बाड़ें — रंग, त्रिज्या, आकार, किनारा — एहमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) इहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। उ प्रारूप ठीक उहे ह जवन आधुनिक टोकन उपकरण पढ़ेलें। रउआ Lily थीम के पैलेट खुद, अबहिएं, एह परियोजना के कवनो प्लगइन के बिना Figma में खींच सकीले:
+74 संदर्भ थीम में से हर एक के आपन डिजाइन-टोकन आधार तत्व बाड़ें — रंग, त्रिज्या, आकार, किनारा — एहमें प्रकाशित [DTCG 2025.10 प्रारूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) इहाँ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)।
 
 1. समुदाय के [Tokens Studio for Figma](https://tokens.studio/) प्लगइन स्थापित करीं (भा Figma के आपन Variables आयात, जहाँ रउआ के योजना DTCG आयात के समर्थन करेला)।
 2. आयात करीं `themes/tokens/{theme-slug}.json` जवन थीम चाहीं ओकरा खातिर — उदाहरण खातिर `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG मान से Figma चर बनावेला, जवना के रउआ फेर आपन घटक पर लागू कर सकीले।
+3. इम्पोर्ट भइल रंग आ माप के मिलान JSON फाइल से करीं।
 
-ई रउआ के Figma में Lily के रंग आ आकार टोकन देला। ई रउआ के Lily के असली घटक Figma घटक के रूप में ना देला — केहू एकरा के नइखे बनइले, आ ई पन्ना ना देखाई कि अउरी कुछ बा।
+2026-10-29 — Terrazzo आ Style Dictionary 5 ओह समय के टोकन फाइल सभ बिना कवनो गलती भा चेतावनी के लोड कइलें। एह फाइल सभ में Figma के बनल-बनावल कंपोनेंट नइखे।
 
 ## का असली Figma लाइब्रेरी योजना में बा?
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: M'hemmx librerija jew plugin Figma ta' Lily miżmum. It-tokens tad-disinn tas-74 tema ta' referenza huma ppubblikati fil-format DTCG u jistgħu jiġu importati f'Figma llum b'plugin eżistenti tal-komunità.
+Description: Ma ttestjajniex l-importazzjoni tat-tokens tad-disinn ta’ Lily f’Figma permezz ta’ Tokens Studio jew f’Penpot.
 
 # L-ebda librerija Figma miżmuma — hawn dak li jeżisti minflok
 
-Din il-paġna kienet tgħid "dalwaqt". Ma tgħidx iktar, għax ħadd ma kien qed jibniha. Hawn l-istat onest, u triq vera li taħdem illum.
+Ma ttestjajniex l-importazzjoni tat-tokens tad-disinn ta’ Lily f’Figma permezz ta’ Tokens Studio jew f’Penpot.
 
 ## X'ma jeżistix
 
@@ -14,13 +14,13 @@ M'hemmx librerija uffiċjali ta' komponenti ta' Lily f'Figma, u l-ebda plugin Fi
 
 ## X'jeżisti llum
 
-Kull waħda mis-74 tema ta' referenza għandha l-primittivi tat-tokens tad-disinn tagħha — kulur, raġġ, daqs, bordura — ippubblikati fil- [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) f' [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Dak il-format huwa eżattament dak li jaqraw l-għodod moderni tat-tokens. Tista' ġġib il-palett ta' tema ta' Lily f'Figma int stess, issa, mingħajr plugin minn dan il-proġett:
+Kull waħda mis-74 tema ta' referenza għandha l-primittivi tat-tokens tad-disinn tagħha — kulur, raġġ, daqs, bordura — ippubblikati fil- [format DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) f' [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Installa l-plugin tal-komunità [Tokens Studio for Figma](https://tokens.studio/) (jew l-importazzjoni Variables ta' Figma stess, fejn il-pjan tiegħek jappoġġja l-importazzjoni DTCG).
 2. Importa `themes/tokens/{theme-slug}.json` għat-tema li trid — pereżempju `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio joħloq varjabbli Figma mill-valuri DTCG, li mbagħad tista' tapplika għall-komponenti tiegħek stess.
+3. Qabbel il-kuluri u d-dimensjonijiet importati mal-valuri fil-fajl JSON.
 
-Dan jagħtik it-tokens tal-kulur u tal-forma ta' Lily f'Figma. Ma jagħtikx il-komponenti attwali ta' Lily bħala komponenti Figma — ħadd ma bniha, u din il-paġna mhix se tagħmel kif għamlet.
+2026-10-29 — Terrazzo u Style Dictionary 5 qraw il-fajls tat-tokens disponibbli dak iż-żmien mingħajr żbalji jew twissijiet. Il-fajls ma fihomx komponenti ta’ Figma lesti għall-użu.
 
 ## Hemm librerija Figma vera ppjanata?
 

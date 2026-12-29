@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Δεν υπάρχει συντηρούμενη βιβλιοθήκη ή πρόσθετο Figma για τη Lily. Τα design tokens των 74 θεμάτων αναφοράς δημοσιεύονται σε μορφή DTCG και μπορούν να εισαχθούν στο Figma σήμερα με ένα υπάρχον πρόσθετο της κοινότητας.
+Description: Δεν έχουμε δοκιμάσει την εισαγωγή των διακριτικών σχεδίασης του Lily ούτε στο Figma μέσω του Tokens Studio ούτε στο Penpot.
 
 # Καμία συντηρούμενη βιβλιοθήκη Figma — δείτε τι υπάρχει αντί γι' αυτήν
 
-Αυτή η σελίδα έγραφε κάποτε «σύντομα». Δεν το γράφει πια, επειδή κανείς δεν την έφτιαχνε. Να η ειλικρινής κατάσταση και μια πραγματική διαδρομή που δουλεύει σήμερα.
+Δεν έχουμε δοκιμάσει την εισαγωγή των διακριτικών σχεδίασης του Lily ούτε στο Figma μέσω του Tokens Studio ούτε στο Penpot.
 
 ## Τι δεν υπάρχει
 
@@ -14,13 +14,13 @@ Description: Δεν υπάρχει συντηρούμενη βιβλιοθήκη
 
 ## Τι υπάρχει σήμερα
 
-Καθένα από τα 74 θέματα αναφοράς έχει τα βασικά design tokens του — χρώμα, ακτίνα, μέγεθος, περίγραμμα — δημοσιευμένα σε [μορφή DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) στο [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Αυτή η μορφή είναι ακριβώς αυτό που διαβάζουν τα σύγχρονα εργαλεία tokens. Μπορείτε να φέρετε μόνοι σας την παλέτα ενός θέματος Lily στο Figma, αυτή τη στιγμή, χωρίς πρόσθετο από αυτό το έργο:
+Καθένα από τα 74 θέματα αναφοράς έχει τα βασικά design tokens του — χρώμα, ακτίνα, μέγεθος, περίγραμμα — δημοσιευμένα σε [μορφή DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) στο [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Εγκαταστήστε το πρόσθετο της κοινότητας [Tokens Studio for Figma](https://tokens.studio/) (ή τη δική του εισαγωγή Variables του Figma, όπου το πλάνο σας υποστηρίζει εισαγωγή DTCG).
 2. Εισαγάγετε το `themes/tokens/{theme-slug}.json` για όποιο θέμα θέλετε — για παράδειγμα `united-kingdom-national-health-service-england-for-patients.json`.
-3. Το Tokens Studio δημιουργεί μεταβλητές Figma από τις τιμές DTCG, τις οποίες μπορείτε μετά να εφαρμόσετε στα δικά σας στοιχεία.
+3. Συγκρίνετε τα χρώματα και τις διαστάσεις που εισαγάγατε με τις τιμές στο αρχείο JSON.
 
-Αυτό σας δίνει τα tokens χρώματος και σχήματος της Lily στο Figma. Δεν σας δίνει τα πραγματικά στοιχεία της Lily ως στοιχεία Figma — κανείς δεν το έχει φτιάξει, και αυτή η σελίδα δεν θα προσποιηθεί το αντίθετο.
+2026-10-29 — Το Terrazzo και το Style Dictionary 5 φόρτωσαν τα τότε διαθέσιμα αρχεία διακριτικών χωρίς σφάλματα ή προειδοποιήσεις. Τα αρχεία δεν περιέχουν έτοιμα στοιχεία Figma.
 
 ## Σχεδιάζεται πραγματική βιβλιοθήκη Figma;
 

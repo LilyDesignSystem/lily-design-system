@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ບໍ່ມີໄລບຣາຣີ ຫຼືປລັກອິນ Lily Figma ທີ່ຖືກບຳລຸງຮັກສາ. ໂທເຄັນການອອກແບບຂອງ 74 ຮູບແບບສີສັນອ້າງອີງຖືກເຜີຍແຜ່ໃນຮູບແບບ DTCG ແລະນຳເຂົ້າ Figma ໄດ້ມື້ນີ້ດ້ວຍປລັກອິນຊຸມຊົນທີ່ມີຢູ່.
+Description: ພວກເຮົາຍັງບໍ່ໄດ້ທົດສອບການນຳເຂົ້າໂທເຄັນການອອກແບບຂອງ Lily ໄປຍັງ Figma ຜ່ານ Tokens Studio ຫຼືໄປຍັງ Penpot.
 
 # ບໍ່ມີໄລບຣາຣີ Figma ທີ່ຖືກບຳລຸງຮັກສາ — ນີ້ແມ່ນສິ່ງທີ່ມີແທນ
 
-ໜ້ານີ້ເຄີຍເວົ້າວ່າ “ໃກ້ຈະມາ”. ມັນບໍ່ເວົ້າແລ້ວ, ເພາະບໍ່ມີໃຜກຳລັງສ້າງມັນ. ນີ້ແມ່ນສະຖານະທີ່ຊື່ສັດ, ແລະເສັ້ນທາງຈິງທີ່ເຮັດວຽກມື້ນີ້.
+ພວກເຮົາຍັງບໍ່ໄດ້ທົດສອບການນຳເຂົ້າໂທເຄັນການອອກແບບຂອງ Lily ໄປຍັງ Figma ຜ່ານ Tokens Studio ຫຼືໄປຍັງ Penpot.
 
 ## ສິ່ງທີ່ບໍ່ມີ
 
@@ -14,13 +14,13 @@ Description: ບໍ່ມີໄລບຣາຣີ ຫຼືປລັກອິນ
 
 ## ສິ່ງທີ່ມີມື້ນີ້
 
-ແຕ່ລະຮູບແບບສີສັນອ້າງອີງທັງ 74 ມີ primitive ໂທເຄັນການອອກແບບຂອງຕົນເອງ — ສີ, ລັດສະໝີ, ຂະໜາດ, ຂອບ — ເຜີຍແຜ່ໃນ [ຮູບແບບ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ທີ່ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ຮູບແບບນັ້ນແມ່ນສິ່ງທີ່ເຄື່ອງມືໂທເຄັນທັນສະໄໝອ່ານ. ທ່ານສາມາດດຶງຊຸດສີຂອງຮູບແບບສີສັນ Lily ເຂົ້າ Figma ເອງ, ດຽວນີ້, ໂດຍບໍ່ມີປລັກອິນຈາກໂຄງການນີ້:
+ແຕ່ລະຮູບແບບສີສັນອ້າງອີງທັງ 74 ມີ primitive ໂທເຄັນການອອກແບບຂອງຕົນເອງ — ສີ, ລັດສະໝີ, ຂະໜາດ, ຂອບ — ເຜີຍແຜ່ໃນ [ຮູບແບບ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ທີ່ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. ຕິດຕັ້ງ [Tokens Studio for Figma](https://tokens.studio/) ປລັກອິນຊຸມຊົນ (ຫຼືການນຳເຂົ້າ Variables ຂອງ Figma ເອງ, ບ່ອນທີ່ແຜນຂອງທ່ານຮອງຮັບການນຳເຂົ້າ DTCG).
 2. ນຳເຂົ້າ `themes/tokens/{theme-slug}.json` ສຳລັບຮູບແບບສີສັນໃດທີ່ທ່ານຕ້ອງການ — ຕົວຢ່າງ `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio ສ້າງຕົວແປ Figma ຈາກຄ່າ DTCG, ເຊິ່ງທ່ານນຳໄປໃຊ້ກັບອົງປະກອບຂອງທ່ານເອງໄດ້.
+3. ປຽບທຽບສີ ແລະ ຂະໜາດທີ່ນຳເຂົ້າກັບຄ່າໃນໄຟລ໌ JSON.
 
-ນີ້ໃຫ້ສີ ແລະໂທເຄັນຮູບຮ່າງຂອງ Lily ໃນ Figma. ມັນບໍ່ໃຫ້ອົງປະກອບຈິງຂອງ Lily ເປັນອົງປະກອບ Figma — ບໍ່ມີໃຜສ້າງ, ແລະໜ້ານີ້ຈະບໍ່ທຳທ່າເປັນຢ່າງອື່ນ.
+2026-10-29 — Terrazzo ແລະ Style Dictionary 5 ໂຫຼດໄຟລ໌ໂທເຄັນທີ່ມີໃນເວລານັ້ນໄດ້ໂດຍບໍ່ມີຂໍ້ຜິດພາດ ຫຼື ຄຳເຕືອນ. ໄຟລ໌ເຫຼົ່ານີ້ບໍ່ມີສ່ວນປະກອບ Figma ທີ່ພ້ອມໃຊ້.
 
 ## ມີແຜນສຳລັບໄລບຣາຣີ Figma ຈິງບໍ?
 

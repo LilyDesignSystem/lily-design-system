@@ -34,9 +34,13 @@ ORG = "https://github.com/LilyDesignSystem"
 SITE = "lilydesignsystem.github.io"
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+THEME_COUNT = sum(name.endswith(".css") for name in os.listdir(os.path.join(ROOT, "themes")))
+
+
 def _catalog_counts():
     """The catalog's size from components-categories.tsv, so no description here can go stale (tasks.md P37-T5)."""
-    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "components-categories.tsv")
+    path = os.path.join(ROOT, "components-categories.tsv")
     rows = [line.split("\t") for line in open(path, encoding="utf-8").read().splitlines() if line.strip()]
     national = sum(1 for r in rows if len(r) > 2 and r[2] == "national")
     return len(rows), len(rows) - national, national
@@ -234,7 +238,7 @@ def describe(name):
     if kind == "site":
         return "the Lily Design System documentation website"
     if kind == "themes":
-        return "the 63 reference theme stylesheets, packaged for npm"
+        return f"the npm package containing {THEME_COUNT} reference theme stylesheets"
     if kind == "swift":
         return ("the Swift package for SwiftUI apps on iPhone and iPad: a first slice of the catalog "
                 "(LilyUI, LilyIdentifiers, LilyThemes, LilyUIExamples) on rules in LilyCore")
@@ -436,7 +440,7 @@ The components ship semantic HTML, ARIA, focus management, and keyboard
 behaviour — and **no CSS**. Style them through the kebab-case class hook on each
 root element. See the canonical
 [css-style-sheet-template.css]({CANONICAL}/blob/main/css-style-sheet-template.css)
-for a hook per component, and the 45 ready-made stylesheets in
+for a hook per component, and the {THEME_COUNT} ready-made stylesheets in
 [themes/]({CANONICAL}/tree/main/themes).
 """
         elif name in PUBLISHED_NUGET:
@@ -454,7 +458,7 @@ components ship semantic HTML, ARIA, focus management, and keyboard
 behaviour — and **no CSS**. Style them through the kebab-case class hook on each
 root element. See the canonical
 [css-style-sheet-template.css]({CANONICAL}/blob/main/css-style-sheet-template.css)
-for a hook per component, and the 45 ready-made stylesheets in
+for a hook per component, and the {THEME_COUNT} ready-made stylesheets in
 [themes/]({CANONICAL}/tree/main/themes).
 """
         else:
@@ -477,7 +481,7 @@ anywhere. No dependency, no build step.
 The components ship no CSS. Style them through the kebab-case class hook on each
 root element. See the canonical
 [css-style-sheet-template.css]({CANONICAL}/blob/main/css-style-sheet-template.css)
-for a hook per component, and the 45 ready-made stylesheets in
+for a hook per component, and the {THEME_COUNT} ready-made stylesheets in
 [themes/]({CANONICAL}/tree/main/themes).
 """
     elif kind == "helpers":

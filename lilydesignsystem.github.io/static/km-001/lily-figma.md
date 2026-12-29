@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: គ្មានបណ្ណាល័យ ឬ plugin Lily Figma ដែលត្រូវបានថែទាំទេ។ តូខឹនរចនានៃស្បែកយោងទាំង ៧៤ ត្រូវបានបោះពុម្ពក្នុងទ្រង់ទ្រាយ DTCG ហើយអាចនាំចូល Figma បានថ្ងៃនេះជាមួយ plugin សហគមន៍ដែលមានស្រាប់។
+Description: យើងមិនទាន់បានសាកល្បងនាំចូលថូខឹនរចនារបស់ Lily ទៅក្នុង Figma តាមរយៈ Tokens Studio ឬទៅក្នុង Penpot ទេ។
 
 # គ្មានបណ្ណាល័យ Figma ដែលថែទាំ — នេះជាអ្វីដែលមានជំនួស
 
-ទំព័រនេះធ្លាប់និយាយថា “នឹងមកដល់ឆាប់ៗនេះ”។ វាមិននិយាយទៀតទេ ព្រោះគ្មាននរណាកំពុងសាងសង់វា។ នេះជាស្ថានភាពស្មោះត្រង់ និងផ្លូវពិតប្រាកដដែលដំណើរការថ្ងៃនេះ។
+យើងមិនទាន់បានសាកល្បងនាំចូលថូខឹនរចនារបស់ Lily ទៅក្នុង Figma តាមរយៈ Tokens Studio ឬទៅក្នុង Penpot ទេ។
 
 ## អ្វីដែលមិនមាន
 
@@ -14,13 +14,13 @@ Description: គ្មានបណ្ណាល័យ ឬ plugin Lily Figma ដ�
 
 ## អ្វីដែលមានថ្ងៃនេះ
 
-ស្បែកយោងទាំង ៧៤ នីមួយៗមានធាតុដើមតូខឹនរចនារបស់ខ្លួន — ពណ៌ កាំ ទំហំ ស៊ុម — បោះពុម្ពក្នុង [ទ្រង់ទ្រាយ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) នៅ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)។ ទ្រង់ទ្រាយនោះគឺជាអ្វីដែលឧបករណ៍តូខឹនទំនើបអាន។ អ្នកអាចទាញក្បាលពណ៌ស្បែក Lily ចូល Figma ដោយខ្លួនឯង ឥឡូវនេះ ដោយគ្មាន plugin ពីគម្រោងនេះ៖
+ស្បែកយោងទាំង ៧៤ នីមួយៗមានធាតុដើមតូខឹនរចនារបស់ខ្លួន — ពណ៌ កាំ ទំហំ ស៊ុម — បោះពុម្ពក្នុង [ទ្រង់ទ្រាយ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) នៅ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)។
 
 1. ដំឡើង [Tokens Studio for Figma](https://tokens.studio/) plugin សហគមន៍ (ឬការនាំចូល Variables របស់ Figma ផ្ទាល់ កន្លែងដែលផែនការរបស់អ្នកគាំទ្រការនាំចូល DTCG)។
 2. នាំចូល `themes/tokens/{theme-slug}.json` សម្រាប់ស្បែកណាដែលអ្នកចង់បាន — ឧទាហរណ៍ `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio បង្កើតអថេរ Figma ពីតម្លៃ DTCG ដែលអ្នកអាចអនុវត្តលើសមាសភាគផ្ទាល់ខ្លួនរបស់អ្នក។
+3. ប្រៀបធៀបពណ៌ និងទំហំដែលបាននាំចូលជាមួយតម្លៃក្នុងឯកសារ JSON។
 
-នេះផ្តល់ឱ្យអ្នកនូវតូខឹនពណ៌ និងរូបរាងរបស់ Lily ក្នុង Figma។ វាមិនផ្តល់ឱ្យអ្នកនូវសមាសភាគពិតប្រាកដរបស់ Lily ជាសមាសភាគ Figma ទេ — គ្មាននរណាបានសាងសង់វា ហើយទំព័រនេះនឹងមិនធ្វើពុតជាផ្សេងទេ។
+2026-10-29 — Terrazzo និង Style Dictionary 5 បានផ្ទុកឯកសារថូខឹនដែលមាននៅពេលនោះដោយគ្មានកំហុស ឬការព្រមាន។ ឯកសារទាំងនេះមិនមានសមាសភាគ Figma ដែលត្រៀមរួចជាស្រេចសម្រាប់ប្រើទេ។
 
 ## តើមានផែនការសម្រាប់បណ្ណាល័យ Figma ពិតប្រាកដទេ?
 

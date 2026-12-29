@@ -42,8 +42,7 @@ opinionated widget. This one splits the contract cleanly:
 
 The result is a small reusable widget that works in any Svelte 5 host
 (SvelteKit, plain Vite, Astro, Storybook) and against any theme
-catalog — Lily™'s 41 DaisyUI-inspired themes, NHS-aligned themes, or
-your own bespoke set.
+catalog — Lily™'s 74 reference themes or your own set.
 
 ## Install
 
@@ -361,7 +360,7 @@ names other themes for the two schemes. Its value is `"system"`
 (`SYSTEM_THEME`), and that, not the theme it applied, is what is kept,
 so the next visit follows the device again. With `systemLabel` and
 nothing kept, the picker starts there. The line is drawn by the theme
-on `.theme-picker-option-system`; all 63 `themes/` draw it.
+on `.theme-picker-option-system`; all 74 `themes/` draw it.
 
 ## Props
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Підтримуваної бібліотеки чи плагіна Lily для Figma не існує. Дизайн-токени 74 еталонних тем опубліковано у форматі DTCG, і їх можна імпортувати у Figma вже сьогодні за допомогою наявного плагіна спільноти.
+Description: Ми не перевіряли імпорт дизайн-токенів Lily ані у Figma через Tokens Studio, ані в Penpot.
 
 # Підтримуваної бібліотеки Figma немає — ось що є натомість
 
-Раніше ця сторінка казала «незабаром». Тепер ні, бо ніхто цього не будував. Ось чесний стан справ і реальний шлях, що працює вже сьогодні.
+Ми не перевіряли імпорт дизайн-токенів Lily ані у Figma через Tokens Studio, ані в Penpot.
 
 ## Чого не існує
 
@@ -14,13 +14,13 @@ Description: Підтримуваної бібліотеки чи плагіна
 
 ## Що є сьогодні
 
-Кожна з 74 еталонних тем має власні примітиви дизайн-токенів — колір, радіус, розмір, межа — опубліковані у [форматі DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) за адресою [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Саме цей формат читають сучасні інструменти токенів. Ви можете завантажити палітру теми Lily у Figma самостійно, просто зараз, без плагіна від цього проєкту:
+Кожна з 74 еталонних тем має власні примітиви дизайн-токенів — колір, радіус, розмір, межа — опубліковані у [форматі DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) за адресою [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Встановіть плагін спільноти [Tokens Studio for Figma](https://tokens.studio/) (або власний імпорт Variables у Figma, якщо ваш план підтримує імпорт DTCG).
 2. Імпортуйте `themes/tokens/{theme-slug}.json` для будь-якої обраної теми — наприклад `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio створює змінні Figma зі значень DTCG, які ви потім можете застосувати до власних компонентів.
+3. Порівняйте імпортовані кольори й розміри зі значеннями у файлі JSON.
 
-Це дає вам кольори та токени форми Lily у Figma. Це не дає вам справжніх компонентів Lily як компонентів Figma — ніхто цього не створив, і ця сторінка не вдаватиме протилежного.
+2026-10-29 — Terrazzo і Style Dictionary 5 завантажили доступні на той час файли токенів без помилок і попереджень. Файли не містять готових компонентів Figma.
 
 ## Чи планується справжня бібліотека Figma?
 

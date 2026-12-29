@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ਕੋਈ ਸਾਂਭੀ ਹੋਈ Lily Figma ਲਾਇਬ੍ਰੇਰੀ ਜਾਂ ਪਲੱਗਇਨ ਨਹੀਂ ਹੈ। 74 ਹਵਾਲਾ ਥੀਮਾਂ ਦੇ ਡਿਜ਼ਾਈਨ ਟੋਕਨ DTCG ਫਾਰਮੈਟ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ ਹਨ ਅਤੇ ਅੱਜ ਮੌਜੂਦਾ ਕਮਿਊਨਿਟੀ ਪਲੱਗਇਨ ਨਾਲ Figma ਵਿੱਚ ਆਯਾਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+Description: ਅਸੀਂ Tokens Studio ਰਾਹੀਂ Figma ਵਿੱਚ ਜਾਂ ਸਿੱਧੇ Penpot ਵਿੱਚ Lily ਦੇ ਡਿਜ਼ਾਈਨ ਟੋਕਨ ਆਯਾਤ ਕਰਨ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ।
 
 # ਕੋਈ ਸਾਂਭੀ ਹੋਈ Figma ਲਾਇਬ੍ਰੇਰੀ ਨਹੀਂ — ਇਸਦੀ ਥਾਂ ਕੀ ਮੌਜੂਦ ਹੈ
 
-ਇਹ ਪੰਨਾ ਪਹਿਲਾਂ "ਜਲਦ ਆ ਰਿਹਾ ਹੈ" ਕਹਿੰਦਾ ਸੀ। ਹੁਣ ਨਹੀਂ ਕਹਿੰਦਾ, ਕਿਉਂਕਿ ਕੋਈ ਇਸਨੂੰ ਬਣਾ ਨਹੀਂ ਰਿਹਾ ਸੀ। ਇਹ ਇਮਾਨਦਾਰ ਹਾਲਤ ਹੈ, ਅਤੇ ਇੱਕ ਅਸਲੀ ਰਾਹ ਜੋ ਅੱਜ ਕੰਮ ਕਰਦਾ ਹੈ।
+ਅਸੀਂ Tokens Studio ਰਾਹੀਂ Figma ਵਿੱਚ ਜਾਂ ਸਿੱਧੇ Penpot ਵਿੱਚ Lily ਦੇ ਡਿਜ਼ਾਈਨ ਟੋਕਨ ਆਯਾਤ ਕਰਨ ਦੀ ਜਾਂਚ ਨਹੀਂ ਕੀਤੀ।
 
 ## ਜੋ ਮੌਜੂਦ ਨਹੀਂ ਹੈ
 
@@ -14,13 +14,13 @@ Figma ਵਿੱਚ ਕੋਈ ਅਧਿਕਾਰਤ Lily ਕੰਪੋਨੈਂਟ
 
 ## ਅੱਜ ਕੀ ਮੌਜੂਦ ਹੈ
 
-74 ਹਵਾਲਾ ਥੀਮਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਦੇ ਆਪਣੇ ਡਿਜ਼ਾਈਨ-ਟੋਕਨ ਮੂਲ ਤੱਤ ਹਨ — ਰੰਗ, ਅਰਧ-ਵਿਆਸ, ਆਕਾਰ, ਬਾਰਡਰ — ਇਸ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ [DTCG 2025.10 ਫਾਰਮੈਟ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ਇੱਥੇ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। ਉਹ ਫਾਰਮੈਟ ਬਿਲਕੁਲ ਉਹੀ ਹੈ ਜੋ ਆਧੁਨਿਕ ਟੋਕਨ ਟੂਲ ਪੜ੍ਹਦੇ ਹਨ। ਤੁਸੀਂ Lily ਥੀਮ ਦਾ ਪੈਲੇਟ ਆਪ ਹੀ, ਹੁਣੇ, ਇਸ ਪ੍ਰੋਜੈਕਟ ਦੇ ਕਿਸੇ ਪਲੱਗਇਨ ਤੋਂ ਬਿਨਾਂ Figma ਵਿੱਚ ਖਿੱਚ ਸਕਦੇ ਹੋ:
+74 ਹਵਾਲਾ ਥੀਮਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਦੇ ਆਪਣੇ ਡਿਜ਼ਾਈਨ-ਟੋਕਨ ਮੂਲ ਤੱਤ ਹਨ — ਰੰਗ, ਅਰਧ-ਵਿਆਸ, ਆਕਾਰ, ਬਾਰਡਰ — ਇਸ ਵਿੱਚ ਪ੍ਰਕਾਸ਼ਿਤ [DTCG 2025.10 ਫਾਰਮੈਟ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ਇੱਥੇ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)।
 
 1. ਕਮਿਊਨਿਟੀ [Tokens Studio for Figma](https://tokens.studio/) ਪਲੱਗਇਨ ਇੰਸਟਾਲ ਕਰੋ (ਜਾਂ Figma ਦਾ ਆਪਣਾ Variables ਆਯਾਤ, ਜਿੱਥੇ ਤੁਹਾਡੀ ਯੋਜਨਾ DTCG ਆਯਾਤ ਨੂੰ ਸਹਾਰਾ ਦਿੰਦੀ ਹੈ)।
 2. ਆਯਾਤ ਕਰੋ `themes/tokens/{theme-slug}.json` ਜਿਹੜੇ ਥੀਮ ਲਈ ਚਾਹੋ — ਉਦਾਹਰਨ ਲਈ `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG ਮੁੱਲਾਂ ਤੋਂ Figma ਵੇਰੀਏਬਲ ਬਣਾਉਂਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਨੂੰ ਫਿਰ ਤੁਸੀਂ ਆਪਣੇ ਕੰਪੋਨੈਂਟਾਂ ਉੱਤੇ ਲਾਗੂ ਕਰ ਸਕਦੇ ਹੋ।
+3. ਆਯਾਤ ਕੀਤੇ ਰੰਗਾਂ ਅਤੇ ਮਾਪਾਂ ਦੀ ਤੁਲਨਾ JSON ਫ਼ਾਈਲ ਵਿਚਲੇ ਮੁੱਲਾਂ ਨਾਲ ਕਰੋ।
 
-ਇਹ ਤੁਹਾਨੂੰ Figma ਵਿੱਚ Lily ਦੇ ਰੰਗ ਅਤੇ ਆਕਾਰ ਟੋਕਨ ਦਿੰਦਾ ਹੈ। ਇਹ ਤੁਹਾਨੂੰ Lily ਦੇ ਅਸਲੀ ਕੰਪੋਨੈਂਟ Figma ਕੰਪੋਨੈਂਟਾਂ ਵਜੋਂ ਨਹੀਂ ਦਿੰਦਾ — ਇਹ ਕਿਸੇ ਨੇ ਨਹੀਂ ਬਣਾਇਆ, ਅਤੇ ਇਹ ਪੰਨਾ ਹੋਰ ਕੁਝ ਹੋਣ ਦਾ ਦਿਖਾਵਾ ਨਹੀਂ ਕਰੇਗਾ।
+2026-10-29 — Terrazzo ਅਤੇ Style Dictionary 5 ਨੇ ਉਸ ਵੇਲੇ ਉਪਲਬਧ ਟੋਕਨ ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਕਿਸੇ ਗ਼ਲਤੀ ਜਾਂ ਚਿਤਾਵਨੀ ਦੇ ਲੋਡ ਕੀਤੀਆਂ। ਇਨ੍ਹਾਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ Figma ਲਈ ਤਿਆਰ ਭਾਗ ਨਹੀਂ ਹਨ।
 
 ## ਕੀ ਇੱਕ ਅਸਲੀ Figma ਲਾਇਬ੍ਰੇਰੀ ਦੀ ਯੋਜਨਾ ਹੈ?
 

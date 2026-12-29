@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ne postoji održavana Lily biblioteka ni dodatak za Figmu. Dizajnerski tokeni 74 referentnih tema objavljeni su u DTCG formatu i danas se mogu uvesti u Figmu postojećim dodatkom zajednice.
+Description: Nismo testirali uvoz dizajnerskih tokena sustava Lily u Figmu putem dodatka Tokens Studio ni u Penpot.
 
 # Nema održavane biblioteke za Figmu — evo što postoji umjesto nje
 
-Ova je stranica nekad pisala „uskoro“. Više ne piše, jer to nitko nije gradio. Evo poštenog stanja i stvarnog puta koji radi danas.
+Nismo testirali uvoz dizajnerskih tokena sustava Lily u Figmu putem dodatka Tokens Studio ni u Penpot.
 
 ## Što ne postoji
 
@@ -14,13 +14,13 @@ Ne postoji službena biblioteka Lily komponenti u Figmi niti održavani dodatak 
 
 ## Što postoji danas
 
-Svaka od 74 referentnih tema ima svoje primitive dizajnerskih tokena — boja, polumjer, veličina, obrub — objavljene u [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Taj je format točno ono što suvremeni alati za tokene čitaju. Paletu Lily teme možete sami uvesti u Figmu, odmah, bez ikakvog dodatka iz ovog projekta:
+Svaka od 74 referentnih tema ima svoje primitive dizajnerskih tokena — boja, polumjer, veličina, obrub — objavljene u [DTCG 2025.10 formatu](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Instalirajte dodatak zajednice [Tokens Studio for Figma](https://tokens.studio/) (ili Figmin vlastiti uvoz Variables, ako vaš plan podržava uvoz DTCG-a).
 2. Uvezite `themes/tokens/{theme-slug}.json` za temu koju želite — na primjer `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio stvara Figma varijable iz DTCG vrijednosti, koje zatim možete primijeniti na vlastite komponente.
+3. Usporedite uvezene boje i dimenzije s vrijednostima u datoteci JSON.
 
-Time dobivate Lilyne tokene boja i oblika u Figmi. Ne dobivate Lilyne stvarne komponente kao Figma komponente — to nitko nije izgradio, a ova stranica neće glumiti suprotno.
+2026-10-29 — Terrazzo i Style Dictionary 5 učitali su tada dostupne datoteke tokena bez pogrešaka i upozorenja. Datoteke ne sadrže gotove komponente za Figmu.
 
 ## Planira li se prava biblioteka za Figmu?
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Neexistuje udržovaná knihovna ani plugin Lily pro Figmu. Designové tokeny 74 referenčních témat jsou publikovány ve formátu DTCG a lze je dnes importovat do Figmy stávajícím pluginem komunity.
+Description: Import návrhových tokenů Lily do Figmy přes Tokens Studio ani do Penpotu jsme netestovali.
 
 # Žádná udržovaná knihovna Figmy — tady je, co existuje místo ní
 
-Tato stránka dříve říkala „již brzy“. Už neříká, protože to nikdo nestavěl. Tady je upřímný stav a skutečná cesta, která funguje dnes.
+Import návrhových tokenů Lily do Figmy přes Tokens Studio ani do Penpotu jsme netestovali.
 
 ## Co neexistuje
 
@@ -14,13 +14,13 @@ Neexistuje oficiální knihovna komponent Lily ve Figmě ani udržovaný plugin 
 
 ## Co existuje dnes
 
-Každé z 74 referenčních témat má své primitivní designové tokeny — barvu, poloměr, velikost, ohraničení — publikované ve [formátu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tento formát je přesně to, co moderní nástroje pro tokeny čtou. Paletu tématu Lily si můžete do Figmy stáhnout sami, hned teď, bez pluginu z tohoto projektu:
+Každé z 74 referenčních témat má své primitivní designové tokeny — barvu, poloměr, velikost, ohraničení — publikované ve [formátu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Nainstalujte plugin komunity [Tokens Studio for Figma](https://tokens.studio/) (nebo vlastní import Variables ve Figmě, pokud váš tarif podporuje import DTCG).
 2. Importujte `themes/tokens/{theme-slug}.json` pro téma, které chcete — například `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio vytvoří z hodnot DTCG proměnné Figmy, které pak můžete použít na vlastní komponenty.
+3. Porovnejte importované barvy a rozměry s hodnotami v souboru JSON.
 
-Tím získáte barevné tokeny a tokeny tvarů Lily ve Figmě. Nezískáte skutečné komponenty Lily jako komponenty Figmy — nikdo je nepostavil a tato stránka nebude předstírat opak.
+2026-10-29 — Terrazzo a Style Dictionary 5 načetly tehdejší soubory tokenů bez chyb a varování. Soubory neobsahují hotové komponenty pro Figmu.
 
 ## Plánuje se skutečná knihovna Figmy?
 

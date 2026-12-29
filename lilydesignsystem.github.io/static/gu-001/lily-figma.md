@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: જાળવાતી Lily Figma લાઇબ્રેરી કે પ્લગઇન નથી. 74 સંદર્ભ થીમના ડિઝાઇન ટોકન DTCG ફૉર્મેટમાં પ્રકાશિત છે અને આજે હાલના સમુદાય પ્લગઇનથી Figma માં આયાત કરી શકાય છે.
+Description: અમે Tokens Studio મારફતે Figma માં કે Penpot માં Lily ના ડિઝાઇન ટોકન આયાત કરવાની ચકાસણી કરી નથી.
 
 # કોઈ જાળવાતી Figma લાઇબ્રેરી નથી — તેના બદલે આ છે
 
-આ પૃષ્ઠ પહેલાં "જલદી આવે છે" કહેતું. હવે નથી કહેતું, કારણ કે કોઈ તેને બનાવતું ન હતું. આ પ્રામાણિક સ્થિતિ છે, અને આજે કામ કરતો સાચો માર્ગ.
+અમે Tokens Studio મારફતે Figma માં કે Penpot માં Lily ના ડિઝાઇન ટોકન આયાત કરવાની ચકાસણી કરી નથી.
 
 ## જે અસ્તિત્વમાં નથી
 
@@ -14,13 +14,13 @@ Figma માં કોઈ સત્તાવાર Lily ઘટક લાઇબ�
 
 ## આજે જે અસ્તિત્વમાં છે
 
-74 સંદર્ભ થીમમાંથી દરેકના પોતાના ડિઝાઇન-ટોકન મૂળભૂત ઘટકો છે — રંગ, ત્રિજ્યા, કદ, કિનારી — આમાં પ્રકાશિત [DTCG 2025.10 ફૉર્મેટ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) અહીં [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). એ ફૉર્મેટ બરાબર એ જ છે જે આધુનિક ટોકન સાધનો વાંચે છે. તમે Lily થીમની પૅલેટ જાતે, હમણાં જ, આ પ્રોજેક્ટના કોઈ પ્લગઇન વિના Figma માં ખેંચી શકો:
+74 સંદર્ભ થીમમાંથી દરેકના પોતાના ડિઝાઇન-ટોકન મૂળભૂત ઘટકો છે — રંગ, ત્રિજ્યા, કદ, કિનારી — આમાં પ્રકાશિત [DTCG 2025.10 ફૉર્મેટ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) અહીં [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. સમુદાયનું [Tokens Studio for Figma](https://tokens.studio/) પ્લગઇન ઇન્સ્ટૉલ કરો (અથવા Figma નું પોતાનું Variables આયાત, જ્યાં તમારી યોજના DTCG આયાતને ટેકો આપે).
 2. આયાત કરો `themes/tokens/{theme-slug}.json` તમને જોઈતી થીમ માટે — ઉદાહરણ તરીકે `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG મૂલ્યોમાંથી Figma ચલ બનાવે છે, જેને તમે પછી તમારા પોતાના ઘટકો પર લાગુ કરી શકો.
+3. આયાત કરેલા રંગો અને માપની સરખામણી JSON ફાઇલનાં મૂલ્યો સાથે કરો.
 
-આ તમને Figma માં Lily ના રંગ અને આકાર ટોકન આપે છે. તે તમને Lily ના સાચા ઘટકો Figma ઘટકો તરીકે આપતું નથી — એ કોઈએ બનાવ્યું નથી, અને આ પૃષ્ઠ અલગ હોવાનો દેખાવ કરશે નહીં.
+2026-10-29 — Terrazzo અને Style Dictionary 5 એ તે સમયે ઉપલબ્ધ ટોકન ફાઇલો કોઈ ભૂલ કે ચેતવણી વિના લોડ કરી હતી. ફાઇલોમાં Figma માટે તૈયાર ઘટકો નથી.
 
 ## શું સાચી Figma લાઇબ્રેરી આયોજિત છે?
 

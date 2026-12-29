@@ -18,7 +18,7 @@ components ship semantic HTML, ARIA, focus management, and keyboard
 behaviour — and **no CSS**. Style them through the kebab-case class hook on each
 root element. See the canonical
 [css-style-sheet-template.css](https://github.com/LilyDesignSystem/lily-design-system/blob/main/css-style-sheet-template.css)
-for a hook per component, and the 45 ready-made stylesheets in
+for a hook per component, and the 74 ready-made stylesheets in
 [themes/](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes).
 
 ## License

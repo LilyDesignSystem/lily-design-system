@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: אין ספריית Figma או תוסף של Lily שמתוחזקים. אסימוני העיצוב של 74 ערכות הייחוס מפורסמים בפורמט DTCG וניתן לייבא אותם ל-Figma כבר היום עם תוסף קהילתי קיים.
+Description: לא בדקנו ייבוא של אסימוני העיצוב של Lily ל־Figma באמצעות Tokens Studio או ל־Penpot.
 
 # אין ספריית Figma מתוחזקת — הנה מה שקיים במקומה
 
-עמוד זה נהג לומר “בקרוב”. הוא כבר לא אומר זאת, כי איש לא בנה את זה. הנה המצב הכן, ונתיב אמיתי שעובד כבר היום.
+לא בדקנו ייבוא של אסימוני העיצוב של Lily ל־Figma באמצעות Tokens Studio או ל־Penpot.
 
 ## מה שלא קיים
 
@@ -14,13 +14,13 @@ Description: אין ספריית Figma או תוסף של Lily שמתוחזקי�
 
 ## מה שקיים היום
 
-לכל אחת מ-74 ערכות הייחוס יש פרימיטיבים משלה של אסימוני עיצוב — צבע, רדיוס, גודל, מסגרת — שמפורסמים ב [פורמט DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ב- [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). זה בדיוק הפורמט שכלי אסימונים מודרניים קוראים. אפשר למשוך את פלטת ערכת הנושא של Lily אל Figma בעצמכם, ממש עכשיו, ללא תוסף מהפרויקט הזה:
+לכל אחת מ-74 ערכות הייחוס יש פרימיטיבים משלה של אסימוני עיצוב — צבע, רדיוס, גודל, מסגרת — שמפורסמים ב [פורמט DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ב- [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. התקינו את תוסף הקהילה [Tokens Studio for Figma](https://tokens.studio/) (או את ייבוא ה-Variables של Figma עצמה, היכן שהתוכנית שלכם תומכת בייבוא DTCG).
 2. ייבאו את `themes/tokens/{theme-slug}.json` עבור ערכת הנושא שתרצו — לדוגמה `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio יוצר משתני Figma מערכי ה-DTCG, שאותם תוכלו להחיל על הרכיבים שלכם.
+3. השוו את הצבעים והמידות שייבאתם לערכים בקובץ JSON.
 
-זה נותן לכם את אסימוני הצבע והצורה של Lily ב-Figma. זה לא נותן לכם את הרכיבים האמיתיים של Lily כרכיבי Figma — איש לא בנה זאת, והעמוד הזה לא יעמיד פנים אחרת.
+2026-10-29 — Terrazzo ו־Style Dictionary 5 טענו את קובצי האסימונים שהיו זמינים אז ללא שגיאות או אזהרות. הקבצים אינם כוללים רכיבי Figma מוכנים לשימוש.
 
 ## האם מתוכננת ספריית Figma אמיתית?
 

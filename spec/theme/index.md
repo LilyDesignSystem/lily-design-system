@@ -203,10 +203,9 @@ any drift between the two — the CSS block is generated output, so edit
 the JSON. `--extract` exists for bootstrapping/backfill. Only the
 primitives are token-sourced; the derived `--lily-*` layer
 (`var()`/`color-mix()` over these) and the component body remain CSS,
-because they are shared logic rather than per-theme data. The DTCG
-format is what design tooling (Figma Variables, Style Dictionary,
-Tokens Studio, Terrazzo, Penpot) can consume — the bridge the `lily-figma` decision
-(plan P5-T5) builds on.
+because they are shared logic rather than per-theme data. The `lily-figma` page
+(plan P5-T5) describes how to try these files in a design tool. Imports
+into Figma through Tokens Studio and into Penpot remain untested.
 
 ### Strict 2025.10 (plan P16-T6)
 
@@ -240,14 +239,13 @@ is a dependency-free validator of the 2025.10 rules for those types:
 known `$` keys only, names without `{ } .`, colour spaces and component
 ranges, dimension units, aliases that resolve with matching types,
 reverse-domain `$extensions` keys, Lily's own extension shape, and the
-Resolver's structure and references. On 2026-10-29 two real parsers
-were also run once over the files, outside the repo: Terrazzo
-(`@terrazzo/parser` 2.10.0) loaded all 65 files and the resolver (57
-permutations) with no errors or warnings, and Style Dictionary 5.7.1
-(`usesDtcg`) formatted all 65 with no warnings, now emitting `1rem` for
-the fluid tokens where it used to emit `[object Object]`. Neither tool
-rejected the old `fluidDimension` type, so the in-repo check is the
-stricter gate.
+Resolver's structure and references. On 2026-10-29, Terrazzo
+(`@terrazzo/parser` 2.10.0) loaded the theme files available at the time
+and the resolver without errors or warnings. Style Dictionary 5.7.1
+(`usesDtcg`) formatted those files without warnings and emitted `1rem`
+for the fluid tokens where it previously emitted `[object Object]`.
+Both tools accepted the old `fluidDimension` type, so the in-repo check
+is stricter.
 
 ## Dark / high-contrast coverage matrix (audited 2026-08-27)
 

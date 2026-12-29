@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ylläpidettyä Lilyn Figma-kirjastoa tai -lisäosaa ei ole. 74 viiteteeman suunnittelutokenit julkaistaan DTCG-muodossa, ja ne voi tuoda Figmaan jo tänään olemassa olevalla yhteisön lisäosalla.
+Description: Emme ole testanneet Lilyn suunnittelutokenien tuontia Figmaan Tokens Studion kautta emmekä Penpotiin.
 
 # Ei ylläpidettyä Figma-kirjastoa — tässä on mitä sen sijaan on
 
-Tällä sivulla luki ennen "tulossa pian." Enää ei lue, koska kukaan ei sitä rakentanut. Tässä on rehellinen tilanne ja todellinen tie, joka toimii tänään.
+Emme ole testanneet Lilyn suunnittelutokenien tuontia Figmaan Tokens Studion kautta emmekä Penpotiin.
 
 ## Mitä ei ole
 
@@ -14,13 +14,13 @@ Figmassa ei ole virallista Lily-komponenttikirjastoa eikä ylläpidettyä Figma-
 
 ## Mitä on tänään
 
-Jokaisella 74 viiteteemasta on suunnittelutokenien perusosat — väri, säde, koko, reunus — julkaistuna [DTCG 2025.10 -muodossa](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) osoitteessa [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Tuo muoto on täsmälleen se, mitä nykyaikaiset tokenityökalut lukevat. Voit vetää Lily-teeman paletin Figmaan itse, heti, ilman tämän projektin lisäosaa:
+Jokaisella 74 viiteteemasta on suunnittelutokenien perusosat — väri, säde, koko, reunus — julkaistuna [DTCG 2025.10 -muodossa](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) osoitteessa [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Asenna yhteisön [Tokens Studio for Figma](https://tokens.studio/) -lisäosa (tai Figman oma Variables-tuonti, jos tilauksesi tukee DTCG-tuontia).
 2. Tuo `themes/tokens/{theme-slug}.json` haluamallesi teemalle — esimerkiksi `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio luo Figma-muuttujat DTCG-arvoista, ja ne voit sitten soveltaa omiin komponentteihisi.
+3. Vertaa tuotuja värejä ja mittoja JSON-tiedoston arvoihin.
 
-Tämä tuo Lilyn väri- ja muototokenit Figmaan. Se ei tuo Lilyn varsinaisia komponentteja Figma-komponentteina — kukaan ei ole rakentanut sitä, eikä tämä sivu teeskentele muuta.
+2026-10-29 — Terrazzo ja Style Dictionary 5 latasivat tuolloin käytössä olleet tiedostot ilman virheitä tai varoituksia. Tiedostot eivät sisällä valmiita Figma-komponentteja.
 
 ## Onko oikeaa Figma-kirjastoa suunnitteilla?
 

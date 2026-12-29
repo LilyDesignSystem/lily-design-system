@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: 冇維護中嘅 Lily Figma 函式庫或外掛。74 個參考主題嘅設計令牌以 DTCG 格式發佈,今日已經可以用現有嘅社群外掛匯入 Figma。
+Description: 我哋未試過經 Tokens Studio 將 Lily 嘅設計令牌匯入 Figma，亦未試過匯入 Penpot。
 
 # 冇維護中嘅 Figma 函式庫 — 而家有嘅係咁
 
-呢頁以前寫「即將推出」。而家唔再咁寫,因為冇人喺度建。以下係誠實嘅狀況,同一條今日已經行得通嘅真實路徑。
+我哋未試過經 Tokens Studio 將 Lily 嘅設計令牌匯入 Figma，亦未試過匯入 Penpot。
 
 ## 冇嘅嘢
 
@@ -14,13 +14,13 @@ Figma 入面冇官方嘅 Lily 元件庫,亦冇維護中嘅 Figma 外掛。好好
 
 ## 而家有嘅嘢
 
-74 個參考主題每一個都有自己嘅設計令牌原語 — 顏色、圓角、大細、邊框 — 以 [DTCG 2025.10 格式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 發佈於 [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。呢個格式正正係現代令牌工具讀取嘅格式。你可以自己將 Lily 主題嘅配色拉入 Figma,即刻就得,唔需要呢個項目提供任何外掛:
+74 個參考主題每一個都有自己嘅設計令牌原語 — 顏色、圓角、大細、邊框 — 以 [DTCG 2025.10 格式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 發佈於 [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。
 
 1. 安裝社群嘅 [Tokens Studio for Figma](https://tokens.studio/) 外掛(或者 Figma 自己嘅 Variables 匯入,只要你嘅方案支援 DTCG 匯入)。
 2. 匯入 `themes/tokens/{theme-slug}.json` 你想要嘅任何主題 — 例如 `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio 會由 DTCG 值建立 Figma 變數,之後你可以套用到自己嘅元件。
+3. 將匯入嘅顏色同尺寸逐一對照 JSON 檔案入面嘅數值。
 
-咁樣你就喺 Figma 入面有 Lily 嘅顏色同形狀令牌。但唔會畀你 Lily 嘅真實元件作為 Figma 元件 — 冇人建過,而呢頁亦唔會扮成咁樣。
+2026-10-29 — Terrazzo 同 Style Dictionary 5 載入當時嘅令牌檔案時，冇出現錯誤或者警告。檔案入面冇現成嘅 Figma 元件。
 
 ## 有計劃做真正嘅 Figma 函式庫嗎?
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ni vzdrževane knjižnice ali vtičnika Lily za Figmo. Oblikovalski žetoni 74 referenčnih tem so objavljeni v formatu DTCG in jih je mogoče danes uvoziti v Figmo z obstoječim vtičnikom skupnosti.
+Description: Uvoza oblikovnih žetonov Lily v Figmo prek orodja Tokens Studio ali v Penpot še nismo preizkusili.
 
 # Ni vzdrževane knjižnice za Figmo — tukaj je, kaj obstaja namesto nje
 
-Ta stran je prej pisala „kmalu“. Zdaj ne več, ker tega nihče ni gradil. Tukaj je pošteno stanje in resnična pot, ki deluje danes.
+Uvoza oblikovnih žetonov Lily v Figmo prek orodja Tokens Studio ali v Penpot še nismo preizkusili.
 
 ## Česa ni
 
@@ -14,13 +14,13 @@ Ni uradne knjižnice komponent Lily v Figmi in ni vzdrževanega vtičnika za Fig
 
 ## Kaj obstaja danes
 
-Vsaka od 74 referenčnih tem ima svoje osnovne oblikovalske žetone — barvo, polmer, velikost, obrobo — objavljene v [formatu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Ta format je natanko tisto, kar berejo sodobna orodja za žetone. Paleto teme Lily lahko v Figmo povlečete sami, takoj, brez vtičnika iz tega projekta:
+Vsaka od 74 referenčnih tem ima svoje osnovne oblikovalske žetone — barvo, polmer, velikost, obrobo — objavljene v [formatu DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) na [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Namestite vtičnik skupnosti [Tokens Studio for Figma](https://tokens.studio/) (ali Figmin lastni uvoz Variables, kjer vaš paket podpira uvoz DTCG).
 2. Uvozite `themes/tokens/{theme-slug}.json` za temo, ki jo želite — na primer `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio iz vrednosti DTCG ustvari spremenljivke Figme, ki jih nato lahko uporabite za svoje komponente.
+3. Primerjajte uvožene barve in mere z vrednostmi v datoteki JSON.
 
-S tem dobite Lilyjine žetone barv in oblik v Figmi. Ne dobite pa pravih komponent Lily kot komponent Figme — tega nihče ni zgradil in ta stran ne bo pretvarjala drugače.
+2026-10-29 — Terrazzo in Style Dictionary 5 sta takrat razpoložljive datoteke žetonov naložila brez napak ali opozoril. Datoteke ne vsebujejo že pripravljenih komponent za Figmo.
 
 ## Ali je načrtovana prava knjižnica za Figmo?
 

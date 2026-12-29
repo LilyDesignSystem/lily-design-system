@@ -8,6 +8,7 @@
 //                  like aria-label may differ);
 //   * code       — every <pre> block byte-identical (code samples are not translated);
 //   * metadata   — a title and a description comment;
+//   * Figma     — keep the named import paths and token parsers in the visible page text;
 //   * numbers    — a translation states no number of 20 or more that the English page does not, whatever script its
 //                  digits are in (a stale theme or component count);
 //   * not-English — most of a page's longer text nodes must differ from the English (a copied file is
@@ -111,6 +112,15 @@ for (const lang of [...langs].sort()) {
     if (isExtra) extraCount++;
     const en = read(path.join(pagesDir, slug, "en.html"));
     const tr = read(file);
+    if (slug === "lily-figma") {
+      // A translation can keep every tag while dropping the paragraph about what was tested (P103-T11).
+      const visible = (html) => html.replace(/<!--[\s\S]*?-->|<[^>]+>/g, " ").replace(/\s+/g, " ");
+      const source = visible(en);
+      const translation = visible(tr);
+      for (const tool of ["Tokens Studio", "Penpot", "Terrazzo", "Style Dictionary"]) {
+        if (source.includes(tool) && !translation.includes(tool)) err(`${label}: missing ${tool} from the import or parser notes`);
+      }
+    }
     if (!/<!--\s*title:\s*\S/.test(tr)) err(`${label}: no title comment`);
     if (!/<!--\s*description:/.test(tr)) err(`${label}: no description comment`);
     const a = tokens(en);

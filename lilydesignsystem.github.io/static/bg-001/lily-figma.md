@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Няма поддържана библиотека или плъгин на Lily за Figma. Дизайн токените на 74-те референтни теми се публикуват във формат DTCG и могат да се импортират във Figma днес със съществуващ плъгин на общността.
+Description: Не сме тествали импортирането на дизайн токени на Lily във Figma чрез Tokens Studio или в Penpot.
 
 # Няма поддържана библиотека за Figma — ето какво съществува вместо нея
 
-Тази страница казваше „очаквайте скоро“. Вече не го казва, защото никой не я правеше. Ето честното състояние и един реален път, който работи днес.
+Не сме тествали импортирането на дизайн токени на Lily във Figma чрез Tokens Studio или в Penpot.
 
 ## Какво не съществува
 
@@ -14,13 +14,13 @@ Description: Няма поддържана библиотека или плъг�
 
 ## Какво съществува днес
 
-Всяка от 74-те референтни теми има свои примитиви на дизайн токени — цвят, радиус, размер, рамка — публикувани във [формат DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) на [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Този формат е точно това, което четат съвременните инструменти за токени. Можете сами да изтеглите палитрата на тема на Lily във Figma, още сега, без плъгин от този проект:
+Всяка от 74-те референтни теми има свои примитиви на дизайн токени — цвят, радиус, размер, рамка — публикувани във [формат DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) на [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Инсталирайте плъгина на общността [Tokens Studio for Figma](https://tokens.studio/) (или собствения импорт на Variables във Figma, където вашият план поддържа импорт на DTCG).
 2. Импортирайте `themes/tokens/{theme-slug}.json` за темата, която искате — например `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio създава променливи във Figma от DTCG стойностите, които после можете да приложите към собствените си компоненти.
+3. Сравнете импортираните цветове и размери със стойностите в JSON файла.
 
-Това ви дава токените за цвят и форма на Lily във Figma. Не ви дава реалните компоненти на Lily като компоненти във Figma — никой не го е направил и тази страница няма да се преструва на друго.
+2026-10-29 — Terrazzo и Style Dictionary 5 заредиха тогавашните файлове с токени без грешки или предупреждения. Файловете не съдържат готови компоненти за Figma.
 
 ## Планира ли се истинска библиотека за Figma?
 

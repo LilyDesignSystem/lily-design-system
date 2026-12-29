@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: রক্ষণাবেক্ষণ করা কোনো Lily Figma লাইব্রেরি বা প্লাগইন নেই। ৭৪টি রেফারেন্স থিমের ডিজাইন টোকেন DTCG ফরম্যাটে প্রকাশিত এবং আজই বিদ্যমান কমিউনিটি প্লাগইন দিয়ে Figma-তে আমদানি করা যায়।
+Description: Tokens Studio দিয়ে Figma-তে বা সরাসরি Penpot-এ Lily-র ডিজাইন টোকেন আমদানি করে আমরা পরীক্ষা করিনি।
 
 # রক্ষণাবেক্ষণ করা কোনো Figma লাইব্রেরি নেই — এর বদলে যা আছে
 
-এই পাতায় আগে লেখা ছিল "শীঘ্রই আসছে।" এখন আর নেই, কারণ কেউ এটি বানাচ্ছিল না। এই হলো সৎ অবস্থা, আর আজই কাজ করা একটি প্রকৃত পথ।
+Tokens Studio দিয়ে Figma-তে বা সরাসরি Penpot-এ Lily-র ডিজাইন টোকেন আমদানি করে আমরা পরীক্ষা করিনি।
 
 ## যা নেই
 
@@ -14,13 +14,13 @@ Figma-তে কোনো অফিসিয়াল Lily কম্পোনে
 
 ## আজ যা আছে
 
-৭৪টি রেফারেন্স থিমের প্রতিটির নিজস্ব ডিজাইন-টোকেন আদিম উপাদান আছে — রং, ব্যাসার্ধ, আকার, সীমানা — প্রকাশিত [DTCG 2025.10 ফরম্যাটে](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) এখানে [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)। সেই ফরম্যাটই আধুনিক টোকেন টুল ঠিক যা পড়ে। আপনি এই প্রকল্পের কোনো প্লাগইন ছাড়াই নিজে, এখনই, একটি Lily থিমের প্যালেট Figma-তে টেনে আনতে পারেন:
+৭৪টি রেফারেন্স থিমের প্রতিটির নিজস্ব ডিজাইন-টোকেন আদিম উপাদান আছে — রং, ব্যাসার্ধ, আকার, সীমানা — প্রকাশিত [DTCG 2025.10 ফরম্যাটে](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) এখানে [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)।
 
 1. কমিউনিটি [Tokens Studio for Figma](https://tokens.studio/) প্লাগইন ইনস্টল করুন (অথবা Figma-র নিজস্ব Variables আমদানি, যেখানে আপনার প্ল্যান DTCG আমদানি সমর্থন করে)।
 2. আমদানি করুন `themes/tokens/{theme-slug}.json` আপনার পছন্দের থিমের জন্য — যেমন `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG মান থেকে Figma ভ্যারিয়েবল তৈরি করে, যা আপনি পরে নিজের কম্পোনেন্টে প্রয়োগ করতে পারেন।
+3. আমদানি করা রং ও মাপ JSON ফাইলের মানের সঙ্গে মিলিয়ে দেখুন।
 
-এটি আপনাকে Figma-তে Lily-র রং ও আকৃতির টোকেন দেয়। এটি Lily-র প্রকৃত কম্পোনেন্টগুলোকে Figma কম্পোনেন্ট হিসেবে দেয় না — কেউ তা বানায়নি, আর এই পাতা অন্যথা ভান করবে না।
+2026-10-29 — Terrazzo ও Style Dictionary 5 কোনো ত্রুটি বা সতর্কতা ছাড়াই তখনকার টোকেন ফাইলগুলো লোড করেছিল। এই ফাইলগুলোতে Figma-র তৈরি কম্পোনেন্ট নেই।
 
 ## প্রকৃত Figma লাইব্রেরি কি পরিকল্পিত?
 

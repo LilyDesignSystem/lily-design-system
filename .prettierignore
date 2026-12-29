@@ -8,6 +8,10 @@ build
 pnpm-lock.yaml
 # Generated or synced files: edit the source (see AGENTS/lily.md "Generated files").
 lilydesignsystem.github.io/static
+# bin/generate-site-pages and bin/generate-api-docs own the component detail pages.
+# Their checks require single-line JSON literals and exact region markers. Keep the chooser hand-authored.
+lilydesignsystem.github.io/src/routes/components/*/+page.svelte
+!lilydesignsystem.github.io/src/routes/components/choose/+page.svelte
 **/component-demos.ts
 **/component-examples*
 themes

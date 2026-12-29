@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: کوئی برقرار رکھی جانے والی Lily Figma لائبریری یا پلگ ان نہیں ہے۔ 74 حوالہ تھیموں کے ڈیزائن ٹوکن DTCG فارمیٹ میں شائع ہیں اور آج موجودہ کمیونٹی پلگ ان سے Figma میں درآمد کیے جا سکتے ہیں۔
+Description: ہم نے Lily کے ڈیزائن ٹوکنز کو Tokens Studio کے ذریعے Figma میں یا براہِ راست Penpot میں درآمد کرنے کی جانچ نہیں کی۔
 
 # کوئی برقرار رکھی جانے والی Figma لائبریری نہیں — اس کی جگہ جو ہے
 
-یہ صفحہ پہلے "جلد آ رہا ہے" کہتا تھا۔ اب نہیں کہتا، کیونکہ کوئی اسے بنا نہیں رہا تھا۔ یہ ہے دیانت دار صورتِ حال، اور ایک حقیقی راستہ جو آج کام کرتا ہے۔
+ہم نے Lily کے ڈیزائن ٹوکنز کو Tokens Studio کے ذریعے Figma میں یا براہِ راست Penpot میں درآمد کرنے کی جانچ نہیں کی۔
 
 ## جو موجود نہیں
 
@@ -14,13 +14,13 @@ Figma میں کوئی سرکاری Lily جزو لائبریری نہیں ہے، 
 
 ## جو آج موجود ہے
 
-74 حوالہ تھیموں میں سے ہر ایک کے اپنے ڈیزائن ٹوکن بنیادی عناصر ہیں — رنگ، رداس، سائز، کنارہ — اس میں شائع [DTCG 2025.10 فارمیٹ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) یہاں [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)۔ وہ فارمیٹ بالکل وہی ہے جو جدید ٹوکن ٹولز پڑھتے ہیں۔ آپ Lily تھیم کا پیلیٹ خود، ابھی، اس منصوبے کے کسی پلگ ان کے بغیر Figma میں کھینچ سکتے ہیں:
+74 حوالہ تھیموں میں سے ہر ایک کے اپنے ڈیزائن ٹوکن بنیادی عناصر ہیں — رنگ، رداس، سائز، کنارہ — اس میں شائع [DTCG 2025.10 فارمیٹ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) یہاں [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)۔
 
 1. کمیونٹی [Tokens Studio for Figma](https://tokens.studio/) پلگ ان انسٹال کریں (یا Figma کی اپنی Variables درآمد، جہاں آپ کا پلان DTCG درآمد کو سپورٹ کرتا ہو)۔
 2. درآمد کریں `themes/tokens/{theme-slug}.json` اپنی پسند کی تھیم کے لیے — مثلاً `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG قدروں سے Figma متغیرات بناتا ہے، جنہیں آپ پھر اپنے اجزاء پر لاگو کر سکتے ہیں۔
+3. درآمد کردہ رنگوں اور پیمائشوں کا موازنہ JSON فائل میں موجود قدروں سے کریں۔
 
-یہ آپ کو Figma میں Lily کے رنگ اور شکل کے ٹوکن دیتا ہے۔ یہ آپ کو Lily کے حقیقی اجزاء Figma اجزاء کے طور پر نہیں دیتا — کسی نے اسے نہیں بنایا، اور یہ صفحہ اس کے برعکس ہونے کا دکھاوا نہیں کرے گا۔
+2026-10-29 — Terrazzo اور Style Dictionary 5 نے اُس وقت دستیاب ٹوکن فائلیں کسی خرابی یا تنبیہ کے بغیر لوڈ کیں۔ ان فائلوں میں Figma کے تیار شدہ اجزا شامل نہیں ہیں۔
 
 ## کیا حقیقی Figma لائبریری کا منصوبہ ہے؟
 

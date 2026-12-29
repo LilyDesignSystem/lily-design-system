@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ไม่มีไลบรารีหรือปลั๊กอิน Figma ของ Lily ที่มีผู้ดูแลอยู่ โทเค็นการออกแบบของธีมอ้างอิง 74 ธีมเผยแพร่ในรูปแบบ DTCG และนำเข้า Figma ได้ทันทีด้วยปลั๊กอินของชุมชนที่มีอยู่
+Description: เรายังไม่ได้ทดสอบการนำเข้าโทเค็นการออกแบบของ Lily ไปยัง Figma ผ่าน Tokens Studio หรือไปยัง Penpot
 
 # ไม่มีไลบรารี Figma ที่มีผู้ดูแล — นี่คือสิ่งที่มีแทน
 
-หน้านี้เคยเขียนว่า "เร็ว ๆ นี้" ตอนนี้ไม่ได้เขียนแล้ว เพราะไม่มีใครกำลังสร้างมัน นี่คือสถานะที่ตรงไปตรงมา และเส้นทางจริงที่ใช้ได้ในวันนี้
+เรายังไม่ได้ทดสอบการนำเข้าโทเค็นการออกแบบของ Lily ไปยัง Figma ผ่าน Tokens Studio หรือไปยัง Penpot
 
 ## สิ่งที่ไม่มี
 
@@ -14,13 +14,13 @@ Description: ไม่มีไลบรารีหรือปลั๊กอ�
 
 ## สิ่งที่มีในวันนี้
 
-ธีมอ้างอิงทั้ง 74 ธีมมีโทเค็นพื้นฐานการออกแบบของตัวเอง — สี รัศมีมุม ขนาด เส้นขอบ — เผยแพร่ใน [รูปแบบ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ที่ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)รูปแบบนั้นคือสิ่งที่เครื่องมือโทเค็นสมัยใหม่อ่านได้พอดี คุณดึงจานสีของธีม Lily เข้า Figma ได้เองตอนนี้เลย โดยไม่ต้องใช้ปลั๊กอินจากโครงการนี้:
+ธีมอ้างอิงทั้ง 74 ธีมมีโทเค็นพื้นฐานการออกแบบของตัวเอง — สี รัศมีมุม ขนาด เส้นขอบ — เผยแพร่ใน [รูปแบบ DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ที่ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)
 
 1. ติดตั้งปลั๊กอินของชุมชน [Tokens Studio for Figma](https://tokens.studio/) (หรือการนำเข้า Variables ของ Figma เอง หากแผนของคุณรองรับการนำเข้า DTCG)
 2. นำเข้า `themes/tokens/{theme-slug}.json` สำหรับธีมที่คุณต้องการ — ตัวอย่างเช่น `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio สร้างตัวแปร Figma จากค่า DTCG ซึ่งคุณนำไปใช้กับคอมโพเนนต์ของคุณเองได้
+3. เปรียบเทียบสีและขนาดที่นำเข้ากับค่าในไฟล์ JSON
 
-วิธีนี้ให้โทเค็นสีและรูปทรงของ Lily ใน Figma แต่ไม่ได้ให้คอมโพเนนต์จริงของ Lily ในรูปคอมโพเนนต์ Figma — ยังไม่มีใครสร้างขึ้น และหน้านี้จะไม่แกล้งว่ามี
+2026-10-29 — Terrazzo และ Style Dictionary 5 โหลดไฟล์โทเค็นที่มีอยู่ในขณะนั้นได้โดยไม่มีข้อผิดพลาดหรือคำเตือน ไฟล์เหล่านี้ไม่มีคอมโพเนนต์ Figma สำเร็จรูป
 
 ## มีแผนทำไลบรารี Figma จริงไหม?
 

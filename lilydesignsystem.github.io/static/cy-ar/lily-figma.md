@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nid oes llyfrgell na ategyn Lily Figma a gynhelir. Mae tocynnau dylunio'r 74 thema gyfeirio wedi'u cyhoeddi mewn fformat DTCG a gellir eu mewnforio i Figma heddiw gydag ategyn cymunedol sy'n bodoli eisoes.
+Description: Nid ydym wedi profi mewnforio tocynnau dylunio Lily i Figma drwy Tokens Studio nac i Penpot.
 
 # Dim llyfrgell Figma a gynhelir — dyma'r hyn sy'n bodoli yn ei le
 
-Roedd y dudalen hon yn arfer dweud "yn dod yn fuan." Nid yw'n dweud hynny mwyach, oherwydd nid oedd neb yn ei hadeiladu. Dyma'r cyflwr gonest, a llwybr go iawn sy'n gweithio heddiw.
+Nid ydym wedi profi mewnforio tocynnau dylunio Lily i Figma drwy Tokens Studio nac i Penpot.
 
 ## Yr hyn nad yw'n bodoli
 
@@ -14,13 +14,13 @@ Nid oes llyfrgell gydrannau Lily swyddogol yn Figma, ac nid oes ategyn Figma a g
 
 ## Yr hyn sy'n bodoli heddiw
 
-Mae gan bob un o'r 74 thema gyfeirio ei gyntefigion tocynnau dylunio — lliw, radiws, maint, border — wedi'u cyhoeddi yn [fformat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) yn [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Y fformat hwnnw yw'r union beth y mae offer tocynnau modern yn ei ddarllen. Gallwch dynnu palet thema Lily i Figma eich hun, nawr, heb unrhyw ategyn gan y prosiect hwn:
+Mae gan bob un o'r 74 thema gyfeirio ei gyntefigion tocynnau dylunio — lliw, radiws, maint, border — wedi'u cyhoeddi yn [fformat DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) yn [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Gosodwch yr ategyn cymunedol [Tokens Studio for Figma](https://tokens.studio/) (neu fewnforio Variables Figma ei hun, lle mae eich cynllun yn cefnogi mewnforio DTCG).
 2. Mewnforiwch `themes/tokens/{theme-slug}.json` ar gyfer pa bynnag thema a fynnwch — er enghraifft `united-kingdom-national-health-service-england-for-patients.json`.
-3. Mae Tokens Studio yn creu newidynnau Figma o'r gwerthoedd DTCG, y gallwch wedyn eu cymhwyso i'ch cydrannau eich hun.
+3. Cymharwch y lliwiau a'r dimensiynau a fewnforiwyd â'r gwerthoedd yn y ffeil JSON.
 
-Mae hyn yn rhoi tocynnau lliw a siâp Lily i chi yn Figma. Nid yw'n rhoi cydrannau gwirioneddol Lily i chi fel cydrannau Figma — nid oes neb wedi adeiladu hynny, ac ni fydd y dudalen hon yn esgus fel arall.
+2026-10-29 — Llwythodd Terrazzo a Style Dictionary 5 y ffeiliau tocynnau a oedd ar gael bryd hynny heb wallau na rhybuddion. Nid yw'r ffeiliau'n cynnwys cydrannau Figma parod.
 
 ## A gynlluniwyd llyfrgell Figma go iawn?
 

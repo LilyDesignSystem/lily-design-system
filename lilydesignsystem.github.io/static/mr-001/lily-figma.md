@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: देखभाल केलेली Lily Figma लायब्ररी किंवा प्लगइन नाही. 74 संदर्भ थीमचे डिझाइन टोकन DTCG स्वरूपात प्रकाशित आहेत आणि आज विद्यमान समुदाय प्लगइनने Figma मध्ये आयात करता येतात.
+Description: आम्ही Tokens Studio द्वारे Figma मध्ये किंवा थेट Penpot मध्ये Lily चे डिझाइन टोकन आयात करून पाहिलेले नाहीत.
 
 # देखभाल केलेली Figma लायब्ररी नाही — त्याऐवजी हे आहे
 
-हे पृष्ठ आधी "लवकरच येत आहे" म्हणत असे. आता म्हणत नाही, कारण कोणीही ते बनवत नव्हते. ही प्रामाणिक स्थिती आहे, आणि आज चालणारा खरा मार्ग.
+आम्ही Tokens Studio द्वारे Figma मध्ये किंवा थेट Penpot मध्ये Lily चे डिझाइन टोकन आयात करून पाहिलेले नाहीत.
 
 ## जे अस्तित्वात नाही
 
@@ -14,13 +14,13 @@ Figma मध्ये अधिकृत Lily घटक लायब्ररी
 
 ## आज जे अस्तित्वात आहे
 
-74 संदर्भ थीमपैकी प्रत्येकाचे स्वतःचे डिझाइन-टोकन मूलभूत घटक आहेत — रंग, त्रिज्या, आकार, किनार — यात प्रकाशित [DTCG 2025.10 स्वरूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) येथे [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ते स्वरूप आधुनिक टोकन साधने नेमके तेच वाचतात. तुम्ही Lily थीमचा पॅलेट स्वतः, आत्ता, या प्रकल्पाच्या कोणत्याही प्लगइनशिवाय Figma मध्ये ओढू शकता:
+74 संदर्भ थीमपैकी प्रत्येकाचे स्वतःचे डिझाइन-टोकन मूलभूत घटक आहेत — रंग, त्रिज्या, आकार, किनार — यात प्रकाशित [DTCG 2025.10 स्वरूप](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) येथे [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. समुदायाचे [Tokens Studio for Figma](https://tokens.studio/) प्लगइन स्थापित करा (किंवा Figma चे स्वतःचे Variables आयात, जिथे तुमची योजना DTCG आयातीला समर्थन देते).
 2. आयात करा `themes/tokens/{theme-slug}.json` तुम्हाला हवी त्या थीमसाठी — उदाहरणार्थ `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG मूल्यांमधून Figma चल बनवते, जे तुम्ही नंतर तुमच्या स्वतःच्या घटकांना लागू करू शकता.
+3. आयात केलेले रंग आणि मापे JSON फाइलमधील मूल्यांशी जुळतात का ते तपासा.
 
-यामुळे तुम्हाला Figma मध्ये Lily चे रंग आणि आकार टोकन मिळतात. ते तुम्हाला Lily चे खरे घटक Figma घटक म्हणून देत नाही — ते कोणीही बनवलेले नाही, आणि हे पृष्ठ वेगळे असल्याचे भासवणार नाही.
+2026-10-29 — Terrazzo आणि Style Dictionary 5 यांनी त्या वेळी उपलब्ध असलेल्या टोकन फाइल कोणत्याही त्रुटी किंवा इशाऱ्याशिवाय लोड केल्या. या फाइलमध्ये Figma साठी तयार घटक नाहीत.
 
 ## खरी Figma लायब्ररी नियोजित आहे का?
 

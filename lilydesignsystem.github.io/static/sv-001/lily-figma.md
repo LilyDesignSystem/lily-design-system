@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Det finns inget underhållet Lily-Figma-bibliotek eller -plugin. De 74 referenstemanas designtokens publiceras i DTCG-format och kan importeras till Figma redan i dag med ett befintligt community-plugin.
+Description: Vi har varken testat att importera Lilys designtokens till Figma via Tokens Studio eller till Penpot.
 
 # Inget underhållet Figma-bibliotek — det här finns i stället
 
-Den här sidan brukade säga "kommer snart." Det gör den inte längre, eftersom ingen byggde det. Här är det ärliga läget, och en verklig väg som fungerar i dag.
+Vi har varken testat att importera Lilys designtokens till Figma via Tokens Studio eller till Penpot.
 
 ## Det som inte finns
 
@@ -14,13 +14,13 @@ Det finns inget officiellt Lily-komponentbibliotek i Figma och inget underhålle
 
 ## Det som finns i dag
 
-Vart och ett av de 74 referensteman har sina designtoken-primitiver — färg, radie, storlek, kantlinje — publicerade i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Det formatet är precis vad moderna tokenverktyg läser. Du kan själv dra in ett Lily-temas palett i Figma, just nu, utan något plugin från det här projektet:
+Vart och ett av de 74 referensteman har sina designtoken-primitiver — färg, radie, storlek, kantlinje — publicerade i [DTCG 2025.10-format](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) på [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Installera community-pluginet [Tokens Studio for Figma](https://tokens.studio/) (eller Figmas egen Variables-import, där din plan stöder DTCG-import).
 2. Importera `themes/tokens/{theme-slug}.json` för det tema du vill ha — till exempel `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio skapar Figma-variabler från DTCG-värdena, som du sedan kan tillämpa på dina egna komponenter.
+3. Jämför de importerade färgerna och måtten med värdena i JSON-filen.
 
-Det ger dig Lilys färg- och formtokens i Figma. Det ger dig inte Lilys faktiska komponenter som Figma-komponenter — ingen har byggt det, och den här sidan låtsas inte annat.
+2026-10-29 — Terrazzo och Style Dictionary 5 läste in de tokenfiler som fanns då utan fel eller varningar. Filerna innehåller inga färdiga Figma-komponenter.
 
 ## Är ett riktigt Figma-bibliotek planerat?
 

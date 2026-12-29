@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Níl aon leabharlann ná breiseán Figma Lily á chothabháil. Foilsítear comharthaí dearaidh na 74 téama tagartha i bhformáid DTCG agus is féidir iad a iompórtáil isteach i Figma inniu le breiseán pobail atá ann cheana.
+Description: Níor thástálamar iompórtáil chomharthaí dearaidh Lily isteach in Figma trí Tokens Studio ná isteach in Penpot.
 
 # Níl aon leabharlann Figma á cothabháil — seo an méid atá ann ina háit
 
-Deireadh an leathanach seo "ag teacht go luath." Ní deir a thuilleadh, mar ní raibh aon duine á thógáil. Seo an staid ionraic, agus fíorbhealach a oibríonn inniu.
+Níor thástálamar iompórtáil chomharthaí dearaidh Lily isteach in Figma trí Tokens Studio ná isteach in Penpot.
 
 ## An méid nach bhfuil ann
 
@@ -14,13 +14,13 @@ Níl aon leabharlann oifigiúil comhpháirteanna Lily i Figma ann, ná breiseán
 
 ## An méid atá ann inniu
 
-Tá primitíveacha comharthaí dearaidh ag gach ceann de na 74 téama tagartha — dath, ga, méid, teorainn — foilsithe i [bhformáid DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ag [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Is é an fhormáid sin go díreach an rud a léann uirlisí comharthaí nua-aimseartha. Is féidir leat pailéad téama Lily a tharraingt isteach i Figma tú féin, anois díreach, gan breiseán ón tionscadal seo:
+Tá primitíveacha comharthaí dearaidh ag gach ceann de na 74 téama tagartha — dath, ga, méid, teorainn — foilsithe i [bhformáid DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ag [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Suiteáil an breiseán pobail [Tokens Studio for Figma](https://tokens.studio/) (nó iompórtáil Variables Figma féin, nuair a thacaíonn do phlean le hiompórtáil DTCG).
 2. Iompórtáil `themes/tokens/{theme-slug}.json` don téama atá uait — mar shampla `united-kingdom-national-health-service-england-for-patients.json`.
-3. Cruthaíonn Tokens Studio athróga Figma ó luachanna DTCG, ar féidir leat iad a chur i bhfeidhm ar do chomhpháirteanna féin.
+3. Cuir na dathanna agus na toisí a d’iompórtáil tú i gcomparáid leis na luachanna sa chomhad JSON.
 
-Tugann sé seo comharthaí datha agus cruth Lily duit i Figma. Ní thugann sé fíorchomhpháirteanna Lily duit mar chomhpháirteanna Figma — níor thóg aon duine é sin, agus ní ligfidh an leathanach seo air a mhalairt.
+2026-10-29 — Lódáil Terrazzo agus Style Dictionary 5 na comhaid chomharthaí a bhí ar fáil ag an am gan earráidí ná rabhaidh. Níl comhpháirteanna réamhdhéanta Figma sna comhaid.
 
 ## An bhfuil fíorleabharlann Figma beartaithe?
 

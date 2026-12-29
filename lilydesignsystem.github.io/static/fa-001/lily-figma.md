@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: هیچ کتابخانه یا افزونه Figma نگهداری‌شده‌ای برای Lily وجود ندارد. توکن‌های طراحی ۷۴ تم مرجع با قالب DTCG منتشر شده‌اند و امروز با یک افزونه موجود جامعه می‌توان آن‌ها را در Figma وارد کرد.
+Description: وارد کردن توکن‌های طراحی Lily به Figma از طریق Tokens Studio یا به Penpot را آزمایش نکرده‌ایم.
 
 # هیچ کتابخانه Figma نگهداری‌شده‌ای نیست — این است آنچه به‌جایش وجود دارد
 
-این صفحه پیش‌تر می‌گفت «به‌زودی». دیگر نمی‌گوید، چون هیچ‌کس آن را نمی‌ساخت. این وضعیت صادقانه است، و راهی واقعی که امروز کار می‌کند.
+وارد کردن توکن‌های طراحی Lily به Figma از طریق Tokens Studio یا به Penpot را آزمایش نکرده‌ایم.
 
 ## آنچه وجود ندارد
 
@@ -14,13 +14,13 @@ Description: هیچ کتابخانه یا افزونه Figma نگهداری‌ش
 
 ## آنچه امروز وجود دارد
 
-هر یک از ۷۴ تم مرجع اولیه‌های توکن طراحی خودش را دارد — رنگ، شعاع، اندازه، حاشیه — منتشرشده به [قالب DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) در [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). آن قالب دقیقاً همان است که ابزارهای نوین توکن می‌خوانند. می‌توانید پالت یک تم Lily را خودتان، همین حالا، بدون هیچ افزونه‌ای از این پروژه به Figma بکشید:
+هر یک از ۷۴ تم مرجع اولیه‌های توکن طراحی خودش را دارد — رنگ، شعاع، اندازه، حاشیه — منتشرشده به [قالب DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) در [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. افزونه جامعه [Tokens Studio for Figma](https://tokens.studio/) را نصب کنید (یا واردکردن Variables خود Figma، جایی که طرح شما واردکردن DTCG را پشتیبانی کند).
 2. وارد کنید `themes/tokens/{theme-slug}.json` برای تمی که می‌خواهید — برای نمونه `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio از مقدارهای DTCG متغیرهای Figma می‌سازد، که می‌توانید سپس بر مؤلفه‌های خودتان اعمال کنید.
+3. رنگ‌ها و ابعاد واردشده را با مقادیر فایل JSON مقایسه کنید.
 
-این توکن‌های رنگ و شکل Lily را در Figma به شما می‌دهد. مؤلفه‌های واقعی Lily را به‌صورت مؤلفه‌های Figma به شما نمی‌دهد — کسی آن را نساخته، و این صفحه وانمود نخواهد کرد غیر از این است.
+2026-10-29 — Terrazzo و Style Dictionary 5 فایل‌های توکن موجود در آن زمان را بدون خطا یا هشدار بارگذاری کردند. این فایل‌ها حاوی مؤلفه‌های آمادهٔ Figma نیستند.
 
 ## آیا کتابخانه واقعی Figma برنامه‌ریزی شده است؟
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Hooldatavat Lily Figma teeki ega pistikprogrammi pole. 74 viiteteema disainitokenid avaldatakse DTCG vormingus ja need saab täna olemasoleva kogukonna pistikprogrammiga Figmasse importida.
+Description: Me pole katsetanud Lily disainitokenite importimist Figma rakendusse Tokens Studio kaudu ega Penpoti.
 
 # Hooldatavat Figma teeki pole — siin on, mis selle asemel on
 
-Sellel lehel oli varem "tulekul." Enam ei ole, sest keegi ei ehitanud seda. Siin on aus seis ja päris tee, mis töötab täna.
+Me pole katsetanud Lily disainitokenite importimist Figma rakendusse Tokens Studio kaudu ega Penpoti.
 
 ## Mida ei ole
 
@@ -14,13 +14,13 @@ Figmas pole ametlikku Lily komponenditeeki ega hooldatavat Figma pistikprogrammi
 
 ## Mis on täna
 
-Igal 74 viiteteemal on oma disainitokeni algelemendid — värv, raadius, suurus, ääris — avaldatud [DTCG 2025.10 vormingus](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aadressil [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). See vorming on täpselt see, mida kaasaegsed tokenitööriistad loevad. Sa saad Lily teema paleti ise Figmasse tuua, kohe praegu, ilma selle projekti pistikprogrammita:
+Igal 74 viiteteemal on oma disainitokeni algelemendid — värv, raadius, suurus, ääris — avaldatud [DTCG 2025.10 vormingus](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) aadressil [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Paigalda kogukonna [Tokens Studio for Figma](https://tokens.studio/) pistikprogramm (või Figma enda Variables'i import, kui su pakett toetab DTCG importi).
 2. Impordi `themes/tokens/{theme-slug}.json` soovitud teema jaoks — näiteks `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio loob DTCG väärtustest Figma muutujad, mida saad seejärel oma komponentidele rakendada.
+3. Võrdle imporditud värve ja mõõtmeid JSON-faili väärtustega.
 
-See toob Figmasse Lily värvi- ja kujutokenid. See ei too Lily tegelikke komponente Figma komponentidena — keegi pole seda ehitanud ja see leht ei teeskle teisiti.
+2026-10-29 — Terrazzo ja Style Dictionary 5 laadisid tollased failid vigade ja hoiatusteta. Failid ei sisalda valmis Figma komponente.
 
 ## Kas päris Figma teek on plaanis?
 

@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Ekkert viðhaldið Lily Figma-safn eða viðbót er til. Hönnunargildi 74 viðmiðunarþema eru gefin út á DTCG-sniði og hægt er að flytja þau inn í Figma í dag með fyrirliggjandi samfélagsviðbót.
+Description: Við höfum hvorki prófað að flytja hönnunartóka Lily inn í Figma með Tokens Studio né inn í Penpot.
 
 # Ekkert viðhaldið Figma-safn — hér er það sem er til í staðinn
 
-Þessi síða sagði áður „væntanlegt“. Það gerir hún ekki lengur, því enginn var að byggja það. Hér er heiðarleg staðan og raunveruleg leið sem virkar í dag.
+Við höfum hvorki prófað að flytja hönnunartóka Lily inn í Figma með Tokens Studio né inn í Penpot.
 
 ## Það sem er ekki til
 
@@ -14,13 +14,13 @@ Ekkert opinbert Lily íhlutasafn er til í Figma og engin viðhaldin Figma-viðb
 
 ## Það sem er til í dag
 
-Hvert þeirra 74 viðmiðunarþema hefur sín eigin hönnunargildi — litur, radíus, stærð, rammi — gefin út á [DTCG 2025.10 sniði](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) á [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). Það snið er nákvæmlega það sem nútíma gildatól lesa. Þú getur dregið litaspjald Lily-þema inn í Figma sjálf(ur), núna strax, án viðbótar frá þessu verkefni:
+Hvert þeirra 74 viðmiðunarþema hefur sín eigin hönnunargildi — litur, radíus, stærð, rammi — gefin út á [DTCG 2025.10 sniði](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) á [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Settu upp samfélagsviðbótina [Tokens Studio for Figma](https://tokens.studio/) (eða Variables-innflutning Figma sjálfs, þar sem áskriftin þín styður DTCG-innflutning).
 2. Fluttu inn `themes/tokens/{theme-slug}.json` fyrir hvaða þema sem þú vilt — til dæmis `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio býr til Figma-breytur úr DTCG-gildunum, sem þú getur svo beitt á þína eigin íhluti.
+3. Berðu innfluttu litina og málin saman við gildin í JSON-skránni.
 
-Þetta gefur þér liti og formgildi Lily í Figma. Það gefur þér ekki raunverulega íhluti Lily sem Figma-íhluti — enginn hefur byggt það og þessi síða mun ekki þykjast annað.
+2026-10-29 — Terrazzo og Style Dictionary 5 lásu tókaskrárnar sem þá voru tiltækar án villna eða viðvarana. Skrárnar innihalda enga tilbúna Figma-íhluti.
 
 ## Er raunverulegt Figma-safn á dagskrá?
 

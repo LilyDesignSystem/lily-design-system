@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: Nyns eus lyverva po plugin Lily Figma gwithys. Tokenys dyllans an 74 tebel kehevelys yw dyllys yn furv DTCG hag a yll bos enporthys dhe Figma hedhyw gans plugin kemmynedh a-bresens.
+Description: Ny wrussyn previ enporthya tokenys dyllans Lily dhe Figma dre Tokens Studio na dhe Penpot.
 
 # Nyns eus lyverva Figma gwithys — omma yw an pyth a eus yn le
 
-An folen ma a leveras “a-dhesempis”. Nyns usi lemmyn, drefen na ylli den vyth hy dhrehevel. Omma yw an stat onest, ha fordh gwir a ober hedhyw.
+Ny wrussyn previ enporthya tokenys dyllans Lily dhe Figma dre Tokens Studio na dhe Penpot.
 
 ## An pyth na eus
 
@@ -14,13 +14,13 @@ Nyns eus lyverva darnow Lily ofisek yn Figma, na plugin Figma gwithys. Drehevel 
 
 ## An pyth a eus hedhyw
 
-Pub onan a'n 74 tebel kehevelys a'n jeves y elvennow tokenys dyllans y honan — liw, radius, myns, bord — dyllys yn [furv DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) orth [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). An furv na yw an pyth a red toulys tokenys a-wedh. Ty a yll tennya palet tebel Lily dhe Figma dha honan, lemmyn, heb plugin dhiworth an raglen ma:
+Pub onan a'n 74 tebel kehevelys a'n jeves y elvennow tokenys dyllans y honan — liw, radius, myns, bord — dyllys yn [furv DTCG 2025.10](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) orth [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. Stallewgh an [Tokens Studio for Figma](https://tokens.studio/) plugin kemmynedh (po enporth Variables Figma y honan, le may skoodh dha dhrasnow enporth DTCG).
 2. Enporthewgh `themes/tokens/{theme-slug}.json` rag pynag tebel a vynnowgh — rag ensampel `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio a wra variablow Figma dhiworth gwerthow DTCG, a yllowgh devnydhya war dha dharnow dha honan.
+3. Kehevel orth an valyow y’n restren JSON an livyow hag an musuryow enporthys.
 
-Henna a re dhis tokenys liw ha furv Lily yn Figma. Ny re dhis darnow gwir Lily avel darnow Figma — ny wrug den vyth hy dhrehevel, ha ny wra an folen ma gwul fenten arall.
+2026-10-29 — Terrazzo ha Style Dictionary 5 a redyas restrow tokenys an termyn na heb gwall na gwarnyans. Nyns eus darnow Figma parys y’n restrow.
 
 ## A eus towl rag lyverva Figma gwir?
 

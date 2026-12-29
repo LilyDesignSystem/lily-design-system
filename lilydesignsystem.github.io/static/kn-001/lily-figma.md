@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: ನಿರ್ವಹಿಸಲ್ಪಡುವ Lily Figma ಲೈಬ್ರರಿ ಅಥವಾ ಪ್ಲಗಿನ್ ಇಲ್ಲ. 74 ಉಲ್ಲೇಖ ಥೀಮ್‌ಗಳ ವಿನ್ಯಾಸ ಟೋಕನ್‌ಗಳು DTCG ಸ್ವರೂಪದಲ್ಲಿ ಪ್ರಕಟವಾಗಿವೆ ಮತ್ತು ಇಂದು ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಸಮುದಾಯ ಪ್ಲಗಿನ್‌ನೊಂದಿಗೆ Figma ಗೆ ಆಮದು ಮಾಡಬಹುದು.
+Description: Tokens Studio ಮೂಲಕ Figma ಗೆ ಅಥವಾ ನೇರವಾಗಿ Penpot ಗೆ Lily ವಿನ್ಯಾಸ ಟೋಕನ್‌ಗಳನ್ನು ಆಮದು ಮಾಡುವುದನ್ನು ನಾವು ಪರೀಕ್ಷಿಸಿಲ್ಲ.
 
 # ನಿರ್ವಹಿಸಲ್ಪಡುವ Figma ಲೈಬ್ರರಿ ಇಲ್ಲ — ಬದಲಿಗೆ ಇರುವುದು ಇದು
 
-ಈ ಪುಟ “ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ” ಎಂದು ಹೇಳುತ್ತಿತ್ತು. ಈಗ ಹೇಳುವುದಿಲ್ಲ, ಏಕೆಂದರೆ ಯಾರೂ ಅದನ್ನು ನಿರ್ಮಿಸುತ್ತಿರಲಿಲ್ಲ. ಇದು ಪ್ರಾಮಾಣಿಕ ಸ್ಥಿತಿ, ಮತ್ತು ಇಂದು ಕೆಲಸ ಮಾಡುವ ನಿಜವಾದ ಮಾರ್ಗ.
+Tokens Studio ಮೂಲಕ Figma ಗೆ ಅಥವಾ ನೇರವಾಗಿ Penpot ಗೆ Lily ವಿನ್ಯಾಸ ಟೋಕನ್‌ಗಳನ್ನು ಆಮದು ಮಾಡುವುದನ್ನು ನಾವು ಪರೀಕ್ಷಿಸಿಲ್ಲ.
 
 ## ಇಲ್ಲದಿರುವುದು
 
@@ -14,13 +14,13 @@ Figma ದಲ್ಲಿ ಅಧಿಕೃತ Lily ಘಟಕ ಲೈಬ್ರರಿ �
 
 ## ಇಂದು ಇರುವುದು
 
-74 ಉಲ್ಲೇಖ ಥೀಮ್‌ಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದೂ ತನ್ನದೇ ವಿನ್ಯಾಸ-ಟೋಕನ್ ಪ್ರಾಥಮಿಕಗಳನ್ನು ಹೊಂದಿದೆ — ಬಣ್ಣ, ತ್ರಿಜ್ಯ, ಗಾತ್ರ, ಅಂಚು — ಇದರಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ [DTCG 2025.10 ಸ್ವರೂಪ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ಇಲ್ಲಿ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens). ಆ ಸ್ವರೂಪವನ್ನೇ ಆಧುನಿಕ ಟೋಕನ್ ಸಾಧನಗಳು ಓದುತ್ತವೆ. ನೀವು Lily ಥೀಮ್‌ನ ಪ್ಯಾಲೆಟ್ ಅನ್ನು ನೀವೇ, ಈಗಲೇ, ಈ ಯೋಜನೆಯ ಯಾವುದೇ ಪ್ಲಗಿನ್ ಇಲ್ಲದೆ Figma ಗೆ ಎಳೆಯಬಹುದು:
+74 ಉಲ್ಲೇಖ ಥೀಮ್‌ಗಳಲ್ಲಿ ಪ್ರತಿಯೊಂದೂ ತನ್ನದೇ ವಿನ್ಯಾಸ-ಟೋಕನ್ ಪ್ರಾಥಮಿಕಗಳನ್ನು ಹೊಂದಿದೆ — ಬಣ್ಣ, ತ್ರಿಜ್ಯ, ಗಾತ್ರ, ಅಂಚು — ಇದರಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗಿದೆ [DTCG 2025.10 ಸ್ವರೂಪ](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) ಇಲ್ಲಿ [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens).
 
 1. ಸಮುದಾಯದ ಅನ್ನು ಸ್ಥಾಪಿಸಿ [Tokens Studio for Figma](https://tokens.studio/) ಪ್ಲಗಿನ್ (ಅಥವಾ Figma ದ ಸ್ವಂತ Variables ಆಮದು, ನಿಮ್ಮ ಯೋಜನೆ DTCG ಆಮದನ್ನು ಬೆಂಬಲಿಸುವಲ್ಲಿ).
 2. ಆಮದು ಮಾಡಿ `themes/tokens/{theme-slug}.json` ನಿಮಗೆ ಬೇಕಾದ ಯಾವುದೇ ಥೀಮ್‌ಗಾಗಿ — ಉದಾಹರಣೆಗೆ `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio DTCG ಮೌಲ್ಯಗಳಿಂದ Figma ವೇರಿಯಬಲ್‌ಗಳನ್ನು ರಚಿಸುತ್ತದೆ, ಅವನ್ನು ನೀವು ನಿಮ್ಮದೇ ಘಟಕಗಳಿಗೆ ಅನ್ವಯಿಸಬಹುದು.
+3. ಆಮದು ಮಾಡಿದ ಬಣ್ಣಗಳು ಮತ್ತು ಅಳತೆಗಳನ್ನು JSON ಫೈಲ್‌ನಲ್ಲಿನ ಮೌಲ್ಯಗಳೊಂದಿಗೆ ಹೋಲಿಸಿ.
 
-ಇದು Figma ದಲ್ಲಿ Lily ಯ ಬಣ್ಣ ಮತ್ತು ಆಕಾರ ಟೋಕನ್‌ಗಳನ್ನು ನೀಡುತ್ತದೆ. ಇದು Lily ಯ ನಿಜವಾದ ಘಟಕಗಳನ್ನು Figma ಘಟಕಗಳಾಗಿ ನೀಡುವುದಿಲ್ಲ — ಯಾರೂ ಅದನ್ನು ನಿರ್ಮಿಸಿಲ್ಲ, ಮತ್ತು ಈ ಪುಟ ಬೇರೆಯಾಗಿ ನಟಿಸುವುದಿಲ್ಲ.
+2026-10-29 — Terrazzo ಮತ್ತು Style Dictionary 5 ಆ ಸಮಯದಲ್ಲಿ ಲಭ್ಯವಿದ್ದ ಟೋಕನ್ ಫೈಲ್‌ಗಳನ್ನು ಯಾವುದೇ ದೋಷ ಅಥವಾ ಎಚ್ಚರಿಕೆಯಿಲ್ಲದೆ ಲೋಡ್ ಮಾಡಿದವು. ಈ ಫೈಲ್‌ಗಳಲ್ಲಿ ಸಿದ್ಧ Figma ಘಟಕಗಳಿಲ್ಲ.
 
 ## ನಿಜವಾದ Figma ಲೈಬ್ರರಿ ಯೋಜಿತವೇ?
 

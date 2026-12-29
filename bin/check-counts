@@ -38,9 +38,9 @@ const RULES = [
     { name: "national identifier components", want: national, re: /(\d+) national (?:personal )?identifier(?:s\b| components)|\d+ core and (\d+) national/g },
     // components.tsv's own size, "(674 rows" or "holds exactly 674 rows", and a whole-catalog fraction, "674/674 as markup".
     { name: "components.tsv rows", want: components, re: /components\.tsv[^\n]{0,40}?\b(\d+) rows|\b\d+\/(\d+) (?:components|as markup)/g },
-    { name: "themes", want: themes, re: /(\d+) (?:ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) (?:root )?`themes\/`/g },
-    // The site pages' other wordings for themes.
-    { name: "themes", want: themes, only: /src\/lib\/pages\//, re: /(\d+) (?:ready-made|plain) (?:themes\b|stylesheets)/g },
+    { name: "themes", want: themes, re: /(\d+) (?:ready-made |ready-to-use |standalone )?(?:reference )?(?:theme(?:s\b| stylesheets)|stylesheets)|(\d+) (?:root )?`themes\/`/g },
+    // The site pages' other wording for themes.
+    { name: "themes", want: themes, only: /src\/lib\/pages\//, re: /(\d+) plain (?:themes\b|stylesheets)/g },
     { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
     { name: "helper packages", want: helpers, re: /(\d+) (?:top-level )?helper packages/g },
 ];
@@ -55,6 +55,10 @@ const files = [
     "index.md",
     "INSTALL.md",
     "COMPARE.md",
+    "lily-design-system-themes/INSTALL.md",
+    "lily-design-system-themes/CITATION.cff",
+    "lily-design-system-nunjucks-gantt-chart/index.md",
+    ...fs.readdirSync(top).filter((dir) => /^lily-design-system-.*-theme-picker$/.test(dir)).map((dir) => dir + "/index.md"),
     "spec/architecture/index.md",
     "spec/frameworks/index.md",
     "spec/components/index.md",

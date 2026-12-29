@@ -2,11 +2,11 @@
 
 Title: Lily + Figma — Lily Design System
 
-Description: メンテナンスされている Lily の Figma ライブラリやプラグインはありません。74 の参照テーマのデザイントークンは DTCG 形式で公開されており、既存のコミュニティプラグインを使って今すぐ Figma に取り込めます。
+Description: Lily のデザイントークンを Tokens Studio 経由で Figma にインポートする方法も、Penpot にインポートする方法も未検証です。
 
 # メンテナンスされている Figma ライブラリはありません — 代わりにあるもの
 
-このページには以前「近日公開」と書かれていました。作っている人がいなかったので、もう書いていません。ここでは正直な現状と、今日から使える現実的な方法をご紹介します。
+Lily のデザイントークンを Tokens Studio 経由で Figma にインポートする方法も、Penpot にインポートする方法も未検証です。
 
 ## 存在しないもの
 
@@ -14,13 +14,13 @@ Figma に公式の Lily コンポーネントライブラリはなく、メン�
 
 ## 今あるもの
 
-74 の参照テーマにはそれぞれ、デザイントークンの基本要素 — 色、角丸、サイズ、境界線 — があり、次の形式で公開されています: [DTCG 2025.10 形式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 場所: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。この形式は、現代のトークンツールがそのまま読み込めるものです。このプロジェクトのプラグインを使わなくても、今すぐ自分で Lily のテーマのパレットを Figma に取り込めます:
+74 の参照テーマにはそれぞれ、デザイントークンの基本要素 — 色、角丸、サイズ、境界線 — があり、次の形式で公開されています: [DTCG 2025.10 形式](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) 場所: [`themes/tokens/*.json`](https://github.com/LilyDesignSystem/lily-design-system/tree/main/themes/tokens)。
 
 1. コミュニティの [Tokens Studio for Figma](https://tokens.studio/) プラグインをインストールします(プランが DTCG のインポートに対応している場合は、Figma 自身の Variables インポートでも構いません)。
 2. インポートするもの: `themes/tokens/{theme-slug}.json` (使いたいテーマのもの)— たとえば `united-kingdom-national-health-service-england-for-patients.json`.
-3. Tokens Studio は DTCG の値から Figma の変数を作成するので、それを自分のコンポーネントに適用できます。
+3. インポートした色と寸法を JSON ファイルの値と照合してください。
 
-これで Lily の色と形のトークンを Figma に取り込めます。Lily の実際のコンポーネントを Figma のコンポーネントとして得られるわけではありません — それを作った人はおらず、このページもそうは言いません。
+2026-10-29 — 当時のトークンファイルは Terrazzo と Style Dictionary 5 でエラーや警告なしに読み込めました。ファイルに既成の Figma コンポーネントは含まれていません。
 
 ## 本格的な Figma ライブラリの計画はありますか?
 

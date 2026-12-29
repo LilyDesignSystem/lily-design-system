@@ -49,9 +49,8 @@ opinionated widget. This one splits the contract cleanly:
 
 The result is a small reusable widget that works in any HTML host
 (static HTML, Eleventy, Astro, Hugo, plain Vite, any framework that
-emits HTML) and against any theme catalog — Lily™'s 63 reference
-themes (DaisyUI-inspired, NHS-aligned, and public-sector / vendor
-reference themes), or your own bespoke set.
+emits HTML) and against any theme catalog — Lily™'s 74 reference themes
+(including DaisyUI-inspired and NHS-aligned themes), or your own bespoke set.
 
 The element is a direct port of the Svelte canonical
 `@lilydesignsystem/svelte-theme-picker`. APIs and behaviour match;
