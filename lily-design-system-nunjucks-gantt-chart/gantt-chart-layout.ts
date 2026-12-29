@@ -312,14 +312,15 @@ export function shiftedRange(
     endOnly: boolean,
 ): DateRange | null {
     if (!task.start || !task.end) return null;
+    const origin = columnIndexOf(columns, endOnly ? task.end : task.start);
+    if (origin < 0) return null;
+    const target = columns[origin + delta];
+    if (!target) return null;
     if (endOnly) {
-        const target = columns[columnIndexOf(columns, task.end) + delta];
-        return target && compareISO(task.start, target.end) <= 0
+        return compareISO(task.start, target.end) <= 0
             ? { start: task.start, end: target.end }
             : null;
     }
-    const target = columns[columnIndexOf(columns, task.start) + delta];
-    if (!target) return null;
     const duration = parseISOToEpochDay(task.end) - parseISOToEpochDay(task.start);
     return { start: target.start, end: addDays(target.start, duration) };
 }

@@ -248,6 +248,17 @@ describe("zoom and edits", () => {
         expect(shiftedRange({ id: "u" }, days, 1, false)).toBeNull();
     });
 
+    test("moving an off-chart edge cannot wrap it to the first column", () => {
+        const early = { ...task, start: "2026-02-28" };
+        const late = { ...task, start: "2026-03-01", end: "2026-03-11" };
+        expect(shiftedRange(early, days, 1, false)).toBeNull();
+        expect(shiftedRange(late, days, 1, true)).toBeNull();
+        expect(shiftedRange(early, days, 1, true)).toEqual({
+            start: early.start,
+            end: "2026-03-06",
+        });
+    });
+
     test("a drop moves the bar, or one edge without inverting", () => {
         const column = days[6]; // 03-07
         expect(droppedRange(task, column, null)).toEqual({

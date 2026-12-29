@@ -427,7 +427,7 @@ Tests §14.1–§14.17.
 - **Drag-resize**: a leaf task's bar has start and end handles (`.gantt-chart-bar-handle-start/-end`); dropping one on a column moves that edge,
   the other stays, and a range that would invert is ignored. None when read-only.
 - **Selection**: `selectedTaskId` (bindable) and `onTaskSelect`; a click on a row or the `s` key selects, again deselects; `aria-selected`, `data-selected`.
-- **Alt+ArrowLeft/Right** shifts a leaf task by one column keeping its duration; **Alt+Shift+Arrow** moves only its end (the keyboard twins of dragging).
+- **Alt+ArrowLeft/Right** shifts a leaf task by one column keeping its duration; **Alt+Shift+Arrow** moves only its end (the keyboard twins of dragging). A move needs both the original edge and its target on the time axis. The opposite edge can lie outside the chart.
 - **`taskAttrs(task)`**: extra attributes on each task's row.
 
 ## 15. Unscheduled tasks and collapse-all (0.4.0, 2026-10-16)

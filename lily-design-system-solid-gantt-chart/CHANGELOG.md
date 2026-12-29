@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- Alt+Arrow and Alt+Shift+Arrow leave the task unchanged when the edge being moved falls outside the chart. Previously a rightward move could jump to the first column.
+
 ## 0.3.0 — 2026-12-28
 
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).
