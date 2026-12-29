@@ -197,6 +197,30 @@ test("filtered Svelte helpers build local dependencies once and measure only shi
     assert.match(missing.stderr, /coverage omitted dates\.ts/);
 });
 
+test("transitive local helper dependencies build in topological order", (t) => {
+    const { run, write, read } = fixture(t);
+    write(
+        "lily-design-system-svelte-picker-bar/package.json",
+        JSON.stringify({
+            dependencies: { "@lilydesignsystem/svelte-link-picker": "*" },
+        }),
+    );
+    write(
+        "lily-design-system-svelte-link-picker/package.json",
+        JSON.stringify({
+            peerDependencies: { "@lilydesignsystem/svelte-headless": "*" },
+        }),
+    );
+    write("bin/pnpm", '#!/bin/sh\ntest "$1" = build || exit 1\nbasename "$PWD" >> ../built\n');
+    write("coverage-floor.tsv", "svelte-picker-bar\t1\t0\n");
+    const result = run("--only", "svelte-picker-bar");
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(read("built").trim().split("\n"), [
+        "lily-design-system-svelte-headless",
+        "lily-design-system-svelte-link-picker",
+    ]);
+});
+
 test("Blazor measures the requested assembly alone, even when helpers reference other projects", (t) => {
     const { root, run, write, read } = fixture(t);
     fakeCoverlet(root, write);

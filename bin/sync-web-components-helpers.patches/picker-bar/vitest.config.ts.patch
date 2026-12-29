@@ -56,5 +56,5 @@
 +                    import.meta.url,
 +                ),
              ),
-         },
-     },
+             "@lilydesignsystem/web-components-time-zone-picker": fileURLToPath(
+                 new URL(

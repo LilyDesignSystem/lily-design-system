@@ -57,6 +57,12 @@ export default defineConfig({
                     import.meta.url,
                 ),
             ),
+            "@lilydesignsystem/angular-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-angular-time-zone-picker/dist/fesm2022/lilydesignsystem-angular-time-zone-picker.mjs",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

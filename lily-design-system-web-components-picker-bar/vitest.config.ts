@@ -53,6 +53,12 @@ export default defineConfig({
                     import.meta.url,
                 ),
             ),
+            "@lilydesignsystem/web-components-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-web-components-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

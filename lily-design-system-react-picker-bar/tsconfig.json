@@ -32,6 +32,9 @@
       "@lilydesignsystem/react-theme-picker": [
         "../lily-design-system-react-theme-picker/dist/index.d.ts"
       ],
+      "@lilydesignsystem/react-time-zone-picker": [
+        "../lily-design-system-react-time-zone-picker/dist/index.d.ts"
+      ],
       "react": ["./node_modules/@types/react/index.d.ts"]
     }
   },

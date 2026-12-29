@@ -39,6 +39,12 @@ export default defineConfig({
             "@lilydesignsystem/vue-theme-picker": fileURLToPath(
                 new URL("../lily-design-system-vue-theme-picker/dist/index.js", import.meta.url),
             ),
+            "@lilydesignsystem/vue-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-vue-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

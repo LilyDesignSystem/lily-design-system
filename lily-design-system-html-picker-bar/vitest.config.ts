@@ -38,6 +38,12 @@ export default defineConfig({
             "@lilydesignsystem/html-theme-picker": fileURLToPath(
                 new URL("../lily-design-system-html-theme-picker/dist/index.js", import.meta.url),
             ),
+            "@lilydesignsystem/html-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-html-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

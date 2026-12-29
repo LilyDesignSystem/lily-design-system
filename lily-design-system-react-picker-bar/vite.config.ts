@@ -41,6 +41,12 @@ export default defineConfig({
             "@lilydesignsystem/react-theme-picker": fileURLToPath(
                 new URL("../lily-design-system-react-theme-picker/dist/index.js", import.meta.url),
             ),
+            "@lilydesignsystem/react-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-react-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

@@ -54,6 +54,12 @@ export default defineConfig({
                     import.meta.url,
                 ),
             ),
+            "@lilydesignsystem/nunjucks-time-zone-picker": fileURLToPath(
+                new URL(
+                    "../lily-design-system-nunjucks-time-zone-picker/dist/index.js",
+                    import.meta.url,
+                ),
+            ),
         },
     },
     test: {

@@ -57,6 +57,14 @@ function validCounts(metric) {
     );
 }
 
+function ensureInstalled(dir) {
+    const cwd = join(top, dir);
+    if (!existsSync(join(cwd, "node_modules"))) {
+        execFileSync("pnpm", ["install", "--frozen-lockfile"], { cwd, stdio: "inherit" });
+    }
+    return cwd;
+}
+
 function ensureVitest(dir) {
     const cwd = join(top, dir);
     if (!existsSync(join(cwd, "node_modules", "@vitest", "coverage-v8"))) {
@@ -243,24 +251,37 @@ function helperName(slug) {
 }
 
 const built = new Set();
-function buildSvelteDependency(slug) {
-    if (built.has(slug)) return;
-    const cwd = ensureVitest("lily-design-system-svelte-" + slug);
+function buildLocalDependency(framework, slug, stack = new Set()) {
+    const key = `${framework}-${slug}`;
+    if (built.has(key) || stack.has(key)) return;
+    stack.add(key);
+    const dir = "lily-design-system-" + key;
+    const cwd = ensureInstalled(dir);
+    buildLocalDependencies(framework, dir, stack);
     execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
-    built.add(slug);
+    built.add(key);
+    stack.delete(key);
+}
+
+function buildLocalDependencies(framework, dir, stack = new Set()) {
+    const manifestPath = join(top, dir, "package.json");
+    if (!existsSync(manifestPath)) return;
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    const prefix = `@lilydesignsystem/${framework}-`;
+    for (const section of [manifest.peerDependencies, manifest.dependencies]) {
+        for (const dep of Object.keys(section ?? {})) {
+            if (dep.startsWith(prefix)) {
+                buildLocalDependency(framework, dep.slice(prefix.length), stack);
+            }
+        }
+    }
 }
 
 function svelteHelperCoverage(slug) {
     const dir = "lily-design-system-svelte-" + slug;
     const cwd = join(top, dir);
     // The test aliases point at sibling dist/ files, including on a filtered run in a clean checkout.
-    const manifest = JSON.parse(readFileSync(join(cwd, "package.json"), "utf8"));
-    if (manifest.peerDependencies?.["@lilydesignsystem/svelte-headless"])
-        buildSvelteDependency("headless");
-    const prefix = "@lilydesignsystem/svelte-";
-    for (const dep of Object.keys(manifest.dependencies ?? {})) {
-        if (dep.startsWith(prefix)) buildSvelteDependency(dep.slice(prefix.length));
-    }
+    buildLocalDependencies("svelte", dir);
 
     // Mirror the flat runtime file selection in the helpers' build.js.
     const copies = sharedCopies(dir, "");

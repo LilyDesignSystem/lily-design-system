@@ -31,6 +31,9 @@
       ],
       "@lilydesignsystem/web-components-theme-picker": [
         "../lily-design-system-web-components-theme-picker/dist/index.d.ts"
+      ],
+      "@lilydesignsystem/web-components-time-zone-picker": [
+        "../lily-design-system-web-components-time-zone-picker/dist/index.d.ts"
       ]
     }
   },

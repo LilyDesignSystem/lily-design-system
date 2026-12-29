@@ -41,6 +41,9 @@
       "@lilydesignsystem/angular-theme-picker": [
         "../lily-design-system-angular-theme-picker/dist/types/lilydesignsystem-angular-theme-picker.d.ts"
       ],
+      "@lilydesignsystem/angular-time-zone-picker": [
+        "../lily-design-system-angular-time-zone-picker/dist/types/lilydesignsystem-angular-time-zone-picker.d.ts"
+      ],
       "@angular/*": ["./node_modules/@angular/*"],
       "rxjs": ["./node_modules/rxjs"],
       "rxjs/*": ["./node_modules/rxjs/*"]
