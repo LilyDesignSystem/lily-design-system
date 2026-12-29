@@ -13,14 +13,14 @@
     "build-storybook": "storybook build"
   },
   "devDependencies": {
-    "@storybook/html-vite": "^11.1.0",
+    "@storybook/html-vite": "^11.1.1",
     "@types/node": "^26.6.12",
     "@wdio/cli": "^10.2.0",
     "@wdio/local-runner": "^10.2.0",
     "@wdio/mocha-framework": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
     "chromedriver": "^159.0.4",
-    "storybook": "^11.1.0",
+    "storybook": "^11.1.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "wdio-chromedriver-service": "^8.1.1"

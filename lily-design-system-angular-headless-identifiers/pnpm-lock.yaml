@@ -55,8 +55,8 @@ importers:
         specifier: ^22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))(rxjs@7.8.2)
       '@storybook/angular':
-        specifier: ^11.1.0
-        version: 11.1.0(b06dc45d1db8b53ff24f7fab1a06f214)
+        specifier: ^11.1.1
+        version: 11.1.1(8aab12af47bbeb5aa57264efd83c4f93)
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -76,8 +76,8 @@ importers:
         specifier: ^7.8.2
         version: 7.8.2
       storybook:
-        specifier: ^11.1.0
-        version: 11.1.0(react@19.3.1)
+        specifier: ^11.1.1
+        version: 11.1.1(react@19.3.1)
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -2506,8 +2506,8 @@ packages:
     resolution: {integrity: sha512-LvEHB+wu25VS6KQXfxQUZJqok/V3ZhflymXdAlBptY3a4r/RQXRJwEF5gG75yceepuYUsfZd4e04fyXqHt8jHQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0, npm: ^6.11.0 || ^7.5.6 || >=8.0.0, yarn: '>= 1.13.0'}
 
-  '@storybook/angular@11.1.0':
-    resolution: {integrity: sha512-KNvmoNlMU2/Nexxiq6YUT9ysqA7j9f+1lNJdoyaQNvC5yjO+dEhy/KKSPUpfQkYt0vuoKBcBBDooqtDR7+ZsdQ==}
+  '@storybook/angular@11.1.1':
+    resolution: {integrity: sha512-/eEkycn5tiiZv6tt7e30MM9QOvja6RUE56kPzs6PCEbxXZbcug9pgG/WnL6mRt3C3mfsBQxJo6BJ3YI8dRS7xA==}
     peerDependencies:
       '@angular-devkit/architect': '>=0.2100.0 < 0.2300.0'
       '@angular-devkit/build-angular': '>=21.0.0 < 23.0.0'
@@ -2521,7 +2521,7 @@ packages:
       '@angular/platform-browser': '>=21.0.0 < 23.0.0'
       '@angular/platform-browser-dynamic': '>=21.0.0 < 23.0.0'
       rxjs: ^6.5.3 || ^7.4.0
-      storybook: ^11.1.0
+      storybook: ^11.1.1
       typescript: ^5.9.0 || ^6.0.0 || ^7.0.0
       zone.js: '>=0.14.0'
     peerDependenciesMeta:
@@ -2532,19 +2532,19 @@ packages:
       zone.js:
         optional: true
 
-  '@storybook/builder-webpack5@11.1.0':
-    resolution: {integrity: sha512-CPJdGTtnFzpkEQnc23Ki2dM7m9Ai8FIiZE+FL/Q2Y1fYr4n1uEaxm7PcByHcSu5wPgx7fzefjusK3+uUsyUr4g==}
+  '@storybook/builder-webpack5@11.1.1':
+    resolution: {integrity: sha512-mEdAqbH997a66aQ/uAACjVZtdxkSy8BmmokeiqaDr5Dr+iXBoEHB/bD3MAMX4n3r6YeXOIIgvyr7exiPqUtEig==}
     peerDependencies:
-      storybook: ^11.1.0
+      storybook: ^11.1.1
       typescript: '*'
     peerDependenciesMeta:
       typescript:
         optional: true
 
-  '@storybook/core-webpack@11.1.0':
-    resolution: {integrity: sha512-q/3+eM4gP7+kbWROEMhQ/Hv+DEP0lLicoonbuFgRq3NEbEm1/iLSLcNG59LsaQxstTZbFwEO0gWNeVN5mroqXg==}
+  '@storybook/core-webpack@11.1.1':
+    resolution: {integrity: sha512-L972Hiy02A1vvoDmsk650vmr/O7WlxNVxYbFcShTd3xWY0z29pQ+bjVV1J8eeSSzulGWIbLAtR6z6f7JWQWSQg==}
     peerDependencies:
-      storybook: ^11.1.0
+      storybook: ^11.1.1
 
   '@storybook/global@5.0.0':
     resolution: {integrity: sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ==}
@@ -4808,8 +4808,8 @@ packages:
     resolution: {integrity: sha512-eCPu1qRxPVkl5605OTWF8Wz40b4Mf45NY5LQmVPQ599knfs5QhASUm9GbJ5BDMDOXgrnh0wyEdvzmL//YMlw0A==}
     engines: {node: '>=18'}
 
-  storybook@11.1.0:
-    resolution: {integrity: sha512-uQBtP89iLSgt19M29nQKYcBltWRjmmqIlxB0MwV4hoiqscyMNBoamHQl9Fp0CkGURIc0Vg8KEb7S8qkCOtBrlg==}
+  storybook@11.1.1:
+    resolution: {integrity: sha512-+VqtArBOd7PExYEFR+yvqz9V1ayyMK889BlDMGpT4gOFOuuIxmg/Aq2dOVdx5sLhhcWOPM75NY+puEc38WqcXA==}
     hasBin: true
     peerDependencies:
       '@types/react': ^18.0.0 || ^19.0.0
@@ -7480,7 +7480,7 @@ snapshots:
     transitivePeerDependencies:
       - chokidar
 
-  '@storybook/angular@11.1.0(b06dc45d1db8b53ff24f7fab1a06f214)':
+  '@storybook/angular@11.1.1(8aab12af47bbeb5aa57264efd83c4f93)':
     dependencies:
       '@angular-devkit/architect': 0.2203.2(chokidar@6.0.0)
       '@angular-devkit/build-angular': 22.3.2(bdb04debafc33e83c7257687c1ed5ba7)
@@ -7491,9 +7491,9 @@ snapshots:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)
       '@angular/platform-browser': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))
       '@angular/platform-browser-dynamic': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/compiler@22.3.4)(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)(zone.js@0.16.4)))
-      '@storybook/builder-webpack5': 11.1.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.1.0(react@19.3.1))(typescript@6.0.3)
+      '@storybook/builder-webpack5': 11.1.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.1.1(react@19.3.1))(typescript@6.0.3)
       rxjs: 7.8.2
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.1(react@19.3.1)
       telejson: 9.0.0
       ts-dedent: 2.3.0
       tsconfig-paths-webpack-plugin: 4.2.0
@@ -7522,9 +7522,9 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@storybook/builder-webpack5@11.1.0(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.1.0(react@19.3.1))(typescript@6.0.3)':
+  '@storybook/builder-webpack5@11.1.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(storybook@11.1.1(react@19.3.1))(typescript@6.0.3)':
     dependencies:
-      '@storybook/core-webpack': 11.1.0(storybook@11.1.0(react@19.3.1))
+      '@storybook/core-webpack': 11.1.1(storybook@11.1.1(react@19.3.1))
       case-sensitive-paths-webpack-plugin: 2.4.0
       cjs-module-lexer: 1.4.3
       css-loader: 7.1.5(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
@@ -7532,7 +7532,7 @@ snapshots:
       fork-ts-checker-webpack-plugin: 9.2.0(typescript@6.0.3)(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       html-webpack-plugin: 5.6.8(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       magic-string: 1.4.5
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.1(react@19.3.1)
       style-loader: 4.0.0(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       terser-webpack-plugin: 5.6.1(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       verkit: 0.5.0
@@ -7562,9 +7562,9 @@ snapshots:
       - uglify-js
       - webpack-cli
 
-  '@storybook/core-webpack@11.1.0(storybook@11.1.0(react@19.3.1))':
+  '@storybook/core-webpack@11.1.1(storybook@11.1.1(react@19.3.1))':
     dependencies:
-      storybook: 11.1.0(react@19.3.1)
+      storybook: 11.1.1(react@19.3.1)
       ts-dedent: 2.3.0
 
   '@storybook/global@5.0.0': {}
@@ -9888,7 +9888,7 @@ snapshots:
 
   stdin-discarder@0.3.2: {}
 
-  storybook@11.1.0(react@19.3.1):
+  storybook@11.1.1(react@19.3.1):
     dependencies:
       '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)

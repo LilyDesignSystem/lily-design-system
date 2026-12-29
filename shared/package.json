@@ -14,8 +14,8 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.2.0",
-    "@stryker-mutator/vitest-runner": "10.2.0",
+    "@stryker-mutator/core": "10.3.0",
+    "@stryker-mutator/vitest-runner": "10.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "fast-check": "5.0.1",
     "jsdom": "^31.3.0",
