@@ -73,7 +73,7 @@ function ensureVitest(dir) {
     return cwd;
 }
 
-function vitestCoverage(dir, include, exclude = [], duplicates = []) {
+function vitestCoverage(dir, include, exclude = [], duplicates = [], extraArgs = []) {
     const cwd = ensureVitest(dir);
     // The Web Components entry-point tests import the real package bundle.
     if (dir === "lily-design-system-web-components-headless") {
@@ -82,6 +82,7 @@ function vitestCoverage(dir, include, exclude = [], duplicates = []) {
     const args = [
         "vitest",
         "run",
+        ...extraArgs,
         "--coverage",
         "--coverage.reporter=json-summary",
         "--coverage.reportsDirectory=reports/coverage",
@@ -114,7 +115,12 @@ function vitestCoverage(dir, include, exclude = [], duplicates = []) {
     if (!existsSync(report)) fail(dir + ": no coverage summary written");
     const summary = JSON.parse(readFileSync(report, "utf8"));
     if (!summary?.total) fail(dir + ": missing coverage totals");
-    const required = dir === "shared" ? sharedSources(cwd) : Array.isArray(include) ? include : [];
+    const required =
+        dir === "shared"
+            ? sharedSources(cwd)
+            : Array.isArray(include)
+              ? include.filter((file) => !/[*?]/.test(file))
+              : [];
     const missing = required.filter((file) => !summary[join(cwd, file)]);
     if (missing.length) fail(dir + " coverage omitted " + missing.join(", "));
     const { total, ...files } = summary;
@@ -193,16 +199,30 @@ function coverletCoverage(dir, project, assembly) {
     }
 }
 
-function catalog(key, name, extensions, exclude = []) {
+function catalog(key, name, extensions, exclude = [], extraArgs = []) {
+    const dir = "lily-design-system-" + key;
+    const isIdentifiers = key.endsWith("-headless-identifiers");
+    const label = isIdentifiers ? name + " headless identifiers" : name + " headless";
+    return {
+        key,
+        name: label,
+        run: () =>
+            vitestCoverage(
+                dir,
+                "components/**/*." + extensions,
+                [...sharedCopies(dir), ...exclude],
+                [],
+                extraArgs,
+            ),
+    };
+}
+
+function scriptCatalog(key, name, include, exclude = []) {
     const dir = "lily-design-system-" + key;
     return {
         key,
-        name: name + " headless",
-        run: () =>
-            vitestCoverage(dir, "components/**/*." + extensions, [
-                ...sharedCopies(dir),
-                ...exclude,
-            ]),
+        name,
+        run: () => vitestCoverage(dir, include, exclude),
     };
 }
 
@@ -326,6 +346,25 @@ const PACKAGES = [
         "components/test-act.ts",
     ]),
     catalog("web-components-headless", "Web Components", "ts"),
+    catalog("angular-headless", "Angular", "ts", [], ["--project=unit"]),
+    scriptCatalog(
+        "nunjucks-headless",
+        "Nunjucks headless",
+        ["index.js", "components/**/*.js"],
+        ["components/**/*.test.js", "vitest.config.js"],
+    ),
+    scriptCatalog("alpine-headless", "Alpine headless", "*.js", ["vitest.config.js", "*.test.js"]),
+    catalog("svelte-headless-identifiers", "Svelte", "{ts,svelte}"),
+    catalog("react-headless-identifiers", "React", "{ts,tsx}"),
+    catalog("vue-headless-identifiers", "Vue", "{ts,vue}"),
+    catalog("solid-headless-identifiers", "Solid", "{ts,tsx}", [
+        "components/test-utils.ts",
+        "components/test-act.ts",
+    ]),
+    catalog("web-components-headless-identifiers", "Web Components", "ts"),
+    catalog("angular-headless-identifiers", "Angular", "ts", [], ["--project=unit"]),
+    scriptCatalog("nunjucks-headless-identifiers", "Nunjucks headless identifiers", "index.js"),
+    scriptCatalog("alpine-headless-identifiers", "Alpine headless identifiers", "index.js"),
     blazor("headless", "headless", "LilyBlazorHeadless", "tests/LilyBlazorHeadless.Tests"),
     blazor(
         "headless-identifiers",
@@ -514,7 +553,9 @@ Measured ${date} by \`bin/coverage-report\`. The badge in \`index.md\` shows the
 
 ${table}
 
-Vitest with \`@vitest/coverage-v8\` measures the shared modules and the source files under each web catalog's \`components/\`.
+Vitest with \`@vitest/coverage-v8\` measures the shared modules, every Vitest headless and identifier catalog, and all
+web helper packages. HTML headless (\`lily-design-system-html-headless\` and
+\`lily-design-system-html-headless-identifiers\`) ships static HTML snippets verified by WebdriverIO rather than Vitest.
 Each shared module is counted once. The runner includes modules even when no test imports them and checks each
 source against the shared coverage summary. Catalog copies stay in the measurement if they differ from the original.
 All web helper suites (Svelte, React, Vue, Solid, Angular, HTML, Web Components, Nunjucks and Alpine) measure their

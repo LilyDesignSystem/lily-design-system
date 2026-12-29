@@ -653,6 +653,10 @@ jobs:
           - react-headless
           - vue-headless,solid-headless
           - web-components-headless
+          - angular-headless
+          - nunjucks-headless,alpine-headless,nunjucks-headless-identifiers,alpine-headless-identifiers
+          - svelte-headless-identifiers,react-headless-identifiers,vue-headless-identifiers
+          - solid-headless-identifiers,web-components-headless-identifiers,angular-headless-identifiers
           - svelte-data-grid,svelte-calendar,svelte-color-picker,svelte-filter,svelte-kanban-board
           - svelte-gantt-chart,svelte-date-time-picker,svelte-record-editor,svelte-markdown-editor,svelte-org-editor,svelte-locale-translations
           - svelte-link-picker,svelte-locale-picker,svelte-menu-picker,svelte-motion-picker,svelte-search-picker,svelte-settings-picker

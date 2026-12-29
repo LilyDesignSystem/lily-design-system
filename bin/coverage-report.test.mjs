@@ -66,12 +66,25 @@ function fixture(t) {
         ...alpineHelpers.map((slug) => "lily-design-system-" + slug),
         ...angularHelpers.map((slug) => "lily-design-system-" + slug),
         ...nunjucksHelpers.map((slug) => "lily-design-system-" + slug),
-        ...["svelte", "react", "solid", "vue", "web-components"].map(
-            (key) => "lily-design-system-" + key + "-headless",
-        ),
+        ...[
+            "svelte",
+            "react",
+            "solid",
+            "vue",
+            "web-components",
+            "angular",
+            "nunjucks",
+            "alpine",
+        ].flatMap((key) => [
+            "lily-design-system-" + key + "-headless",
+            "lily-design-system-" + key + "-headless-identifiers",
+        ]),
     ]) {
         for (const dir of ["components", "node_modules/@vitest/coverage-v8", "node_modules/.bin"])
             mkdirSync(join(root, name, dir), { recursive: true });
+        if (name.endsWith("-headless") || name.endsWith("-headless-identifiers")) {
+            write(name + "/index.js", "");
+        }
         const short = name.replace(/^lily-design-system-/, "");
         if (svelteHelpers.includes(short)) {
             write(name + "/package.json", "{}");
@@ -104,7 +117,7 @@ fs.appendFileSync("../args", JSON.stringify(args) + "\\n");
 const dir = args.find(a => a.startsWith("--coverage.reportsDirectory=")).split("=")[1];
 fs.mkdirSync(dir, { recursive: true });
 const summary = JSON.parse(fs.readFileSync("../summary.json", "utf8"));
-const source = ["Widget.svelte", "Widget.tsx", "Widget.vue", "widget.ts", "loader.ts"].find(file => fs.existsSync(file));
+const source = ["Widget.svelte", "Widget.tsx", "Widget.vue", "widget.ts", "loader.ts", "index.js"].find(file => fs.existsSync(file));
 if (source) {
     summary[require("node:path").resolve(source)] = summary["component.ts"];
     delete summary["component.ts"];
@@ -152,19 +165,19 @@ test("CI measures every package in the floor exactly once", () => {
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("svelte-")),
-        ["svelte-headless", ...svelteHelpers].sort(),
+        ["svelte-headless", "svelte-headless-identifiers", ...svelteHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("react-")),
-        ["react-headless", ...reactHelpers].sort(),
+        ["react-headless", "react-headless-identifiers", ...reactHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("vue-")),
-        ["vue-headless", ...vueHelpers].sort(),
+        ["vue-headless", "vue-headless-identifiers", ...vueHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("solid-")),
-        ["solid-headless", ...solidHelpers].sort(),
+        ["solid-headless", "solid-headless-identifiers", ...solidHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("html-")),
@@ -172,19 +185,23 @@ test("CI measures every package in the floor exactly once", () => {
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("web-components-")),
-        ["web-components-headless", ...webComponentsHelpers].sort(),
+        [
+            "web-components-headless",
+            "web-components-headless-identifiers",
+            ...webComponentsHelpers,
+        ].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("alpine-")),
-        [...alpineHelpers].sort(),
+        ["alpine-headless", "alpine-headless-identifiers", ...alpineHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("angular-")),
-        [...angularHelpers].sort(),
+        ["angular-headless", "angular-headless-identifiers", ...angularHelpers].sort(),
     );
     assert.deepEqual(
         keys.filter((key) => key.startsWith("nunjucks-")),
-        [...nunjucksHelpers].sort(),
+        ["nunjucks-headless", "nunjucks-headless-identifiers", ...nunjucksHelpers].sort(),
     );
     assert.ok(workflow.includes("contains(matrix.suites, 'blazor-')"));
 });

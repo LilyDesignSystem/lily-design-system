@@ -7,6 +7,17 @@ react-headless	34	176
 vue-headless	78	183
 solid-headless	128	246
 web-components-headless	183	922
+angular-headless	49	97
+nunjucks-headless	535	843
+alpine-headless	795	1137
+svelte-headless-identifiers	0	0
+react-headless-identifiers	94	94
+vue-headless-identifiers	116	28
+solid-headless-identifiers	94	94
+web-components-headless-identifiers	186	93
+angular-headless-identifiers	37	27
+nunjucks-headless-identifiers	10	2
+alpine-headless-identifiers	7	2
 blazor-headless	0	0
 blazor-headless-identifiers	5	206
 blazor-calendar	80	163
@@ -104,7 +115,7 @@ solid-filter	2	27
 solid-gantt-chart	10	81
 solid-kanban-board	49	145
 solid-link-picker	7	13
-solid-locale-picker	1	25
+solid-locale-picker	1	24
 solid-locale-translations	0	12
 solid-markdown-editor	1	10
 solid-menu-picker	11	15
@@ -114,7 +125,7 @@ solid-picker-bar	0	2
 solid-record-editor	11	45
 solid-search-picker	1	9
 solid-settings-picker	11	15
-solid-share-picker	5	13
+solid-share-picker	5	12
 solid-text-size-picker	2	13
 solid-theme-picker	1	13
 solid-time-zone-picker	16	30

@@ -1129,6 +1129,8 @@ describe("LocalePicker — open state and disabled", () => {
     });
 
     test("an unknown locale code falls back to the code itself with no lang attribute", () => {
+        expect(isRtlLocale("")).toBe(false);
+        expect(localeName("not-a-real-locale")).toBe("not-a-real-locale");
         render(() => (
             <LocalePicker
                 label="Language"

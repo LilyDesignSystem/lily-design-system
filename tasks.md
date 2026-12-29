@@ -42,10 +42,21 @@ maintainer says; export Swift 0.3.1 (P104-T4: the dry run passed, the real one n
 the docs site is deployed; the macOS Swift job passed on retry;
 the two MAUI packages stay held.
 
-**P99-T9 remains open.** All 202 helper packages across every framework are now floored (210 packages total). Next: the
-remaining 11 Vitest headless and identifier catalogs (`angular-headless`, `nunjucks-headless`, `alpine-headless`, and
-the 8 Vitest `*-headless-identifiers` packages): add them to the coverage runner, its inventory test and the CI matrix
-together, then `bin/coverage-report --update-floor`.
+**P99-T9 is complete (2026-12-29).** All 221 packages (`shared/`, all 18 Vitest/Blazor headless and identifier catalogs,
+and all 202 helper packages across every framework) are measured and floored in `coverage-floor.tsv`, `docs/coverage.md`,
+and `.github/workflows/ci.yml` (96.0% line coverage overall; `html-headless` and `html-headless-identifiers` are static
+HTML snippets verified by WebdriverIO rather than Vitest).
+
+**Remaining work for the next session:**
+
+- **Release / maintainer-gated:** Check registries with `bin/check-registry-versions --days 0` after the `0.13.0` `next`
+  publish completes; promote to `latest` when ready; export Swift 0.3.1 (`P104-T4` after green `bin/ci --full`); decide
+  `HC-T6` step 3 (mobile vs. web unavailable list entries), `P12-T11` (Svelte DataGrid template split), `P96-T59`
+  (compositions package), and `P99-T8` (`ageParts` end-of-month clinical rule).
+- **Ready backlog (no maintainer decision needed):** `P95-T3` (Te Reo Māori `mi-001` draft label pack), `P95-T14`
+  (editor-family themes), `P95-T15` (`--lily-theme-family` light/dark pair support), `P88-T6c` (Solid per-column width
+  store and React resize measurement), `P74-T1` / `P102` (remaining dependency migrations), and human-assisted checks
+  (`P103-T4` NestNav assistive-tech focus check, `P39-T3` IME browser exercise, screen-reader matrix sessions).
 
 ## Work in progress handoff — 2026-12-17
 
@@ -5881,13 +5892,14 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Born 29 February 2008, on 28 February 2026 it is 17 years. Advice: choose the rule, write it in
       [spec/healthcare-ui](spec/healthcare-ui/index.md), then make the code, the comment and every port agree. Verify: shared vectors
       for 29, 30 and 31 of a month, run in every language.
-- [ ] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.**
-      On 2026-12-29 `bin/coverage-report` measured 210 packages, including the Blazor identifier catalog and all 202
-      helper packages across every framework (Svelte, React, Vue, Solid, Angular, HTML, Web Components, Nunjucks, Alpine
-      and Blazor). Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
+- [x] **P99-T9 (P1) Measure coverage in every headless catalog and helper package.** (done 2026-12-29)
+      On 2026-12-29 `bin/coverage-report` measured all 221 packages: `shared/`, all 18 Vitest/Blazor headless and
+      identifier catalogs (Svelte, React, Vue, Solid, Angular, Web Components, Nunjucks, Alpine and Blazor), and all
+      202 helper packages across every framework (96.0% overall line coverage; `html-headless` and
+      `html-headless-identifiers` are static HTML snippets verified by WebdriverIO). Each Blazor report covers one assembly. Tests for DataGrid and DateTimePicker exposed exceptions on malformed
       stored dates and times. The fixes preserve native digits in typed input. The suites also cover text roll-ups and
-      switching between noon and midnight. Continue with the remaining catalogs and the other frameworks’ helpers.
-      Verify that `docs/coverage.md` lists every package and `coverage-floor.tsv` has a row for each.
+      switching between noon and midnight. `docs/coverage.md` lists all 221 packages and `coverage-floor.tsv` has a row
+      for each, verified against `.github/workflows/ci.yml` by `bin/coverage-report.test.mjs`.
 - [x] **P99-T10 (P2) `criticalPath`: refuse a `lag` that is not a whole number.** (done 2026-12-24)
       `"2"` gives a finish in the year 7571, `NaN` is ignored, and 1.5 differs between calendar and working days. Raise a
       `RangeError`; no fallback. Verify: tests for a string, `NaN`, `Infinity` and a fraction, in both lag units.

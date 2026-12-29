@@ -338,11 +338,11 @@ moved to the other matching option and back. Testing candidate confirmation with
 
 ## Test coverage (tasks.md P39-T5 and P99-T9)
 
-[`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/` and the Svelte, React, Vue,
-Solid, Web Components and Blazor headless catalogs. The badge in the repository index uses total covered lines divided by
-total measured lines. The Blazor identifier catalog and all 202 helper packages across every framework (Svelte, React,
-Vue, Solid, Angular, HTML, Web Components, Nunjucks, Alpine and Blazor) have separate rows.
-The remaining headless and identifier catalogs still need floors (P99-T9).
+[`docs/coverage.md`](../../docs/coverage.md) lists measured lines and branches for `shared/`, every Vitest and Blazor
+headless and identifier catalog (Svelte, React, Vue, Solid, Angular, Web Components, Nunjucks, Alpine and Blazor), and
+all 202 helper packages across every framework — 221 packages in total (P99-T9). The badge in the repository index uses
+total covered lines divided by total measured lines. HTML headless (`lily-design-system-html-headless` and
+`lily-design-system-html-headless-identifiers`) ships static HTML snippets verified by WebdriverIO rather than Vitest.
 
 All web helper packages ship runtime files from the package root. The coverage runner lists these files independently
 of the tests, excludes fixtures, tooling and byte-identical shared modules, and checks for omissions in Vitest’s
