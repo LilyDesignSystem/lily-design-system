@@ -335,6 +335,8 @@ Tests §8.63–§8.83. The consumer's list of what was still missing; a card edi
   is `aria-multiselectable`). `selected` is bindable and `onSelectionChange` reports it. Moving any selected card (menu, Alt+Arrow, drop) moves the whole selection:
   `onMove` is called once per card, locked and refused cards stay behind (each announced through `moveBlocked`), a hard WIP limit admits only as many as fit, and
   `messages.moveManyAnnouncement(count, column)` is announced once. The selection clears after the move.
+  The board checks the group against the space available before calling `onMove` for the first card. Each admitted card takes one space,
+  including while its asynchronous move is pending.
 - **Undo**: `undoable` keeps the last 50 successful moves (a selection move is one step; a rejected async move is never recorded). Ctrl/Cmd+Z, or the button `messages.undo`
   gates (disabled while there is nothing to undo), moves the step's cards back to the columns they came from through `onMove`; a card that is no longer where the move left it is skipped,
   and an undo is not itself undoable. `messages.undoAnnouncement(card, column)` / `messages.undoManyAnnouncement(count)`.

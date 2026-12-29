@@ -1134,6 +1134,21 @@ describe("KanbanBoard — multi-select, undo, column reordering, swimlanes, drag
         expect(onSelectionChange).toHaveBeenLastCalledWith([]);
     });
 
+    test("an async group move counts each card once against a strict limit", async () => {
+        const columns = [
+            { id: "todo", title: "To Do" },
+            { id: "doing", title: "In Progress", wipLimit: 3, strictLimit: true },
+        ];
+        const cards = [...CARDS.slice(0, 3), { id: "c5", columnId: "todo", title: "Five" }];
+        const selected = ["c1", "c2", "c5"];
+        const move = vi.fn(async (_id: string) => {});
+        render(KanbanBoard, {
+            props: { ...base, cards, columns, selected, selectable: true, onMove: move },
+        });
+        await fireEvent.keyDown(cell("c1"), { key: "ArrowRight", altKey: true });
+        expect(move.mock.calls.map(([id]) => id)).toEqual(["c1", "c2"]);
+    });
+
     test("§8.66 a hard WIP limit admits only as many selected cards as fit; the rest are refused and announced", async () => {
         const onMove = vi.fn();
         const cols = [

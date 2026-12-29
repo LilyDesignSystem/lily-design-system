@@ -703,7 +703,7 @@
          const result = this.#moveHandler
              ? toLaneId !== undefined
                  ? this.#moveHandler(card.id, toColumn.id, toIndex, toLaneId)
-@@ -2005,6 +1983,59 @@
+@@ -2008,6 +1986,59 @@
          }
      }
 
@@ -763,7 +763,7 @@
      #moveCard(card: KanbanCard, toColumn: KanbanColumn, toIndex?: number, toLaneId?: string): void {
          if (this.readonly || card.locked || card.id in this.#optimistic) return;
          const group = this.#movingGroup(card);
-@@ -2041,123 +2072,156 @@
+@@ -2044,123 +2075,156 @@
          return undefined;
      }
 
@@ -1020,7 +1020,7 @@
          if (card.locked) {
              event.preventDefault();
              return;
-@@ -2176,9 +2240,9 @@
+@@ -2179,9 +2243,9 @@
              event.dataTransfer.setDragImage(preview, 0, 0);
              setTimeout(() => preview.remove(), 0);
          }
@@ -1032,7 +1032,7 @@
          this.#draggingCardId = null;
          this.#dropBlocked = false;
          this.querySelectorAll("[data-drop-blocked]").forEach((el) =>
-@@ -2190,7 +2254,7 @@
+@@ -2193,7 +2257,7 @@
          this.querySelectorAll("[data-drop-target]").forEach((el) =>
              el.removeAttribute("data-drop-target"),
          );
@@ -1041,7 +1041,7 @@
 
      // ---- Column reordering ----
 
-@@ -2218,19 +2282,13 @@
+@@ -2221,19 +2285,13 @@
          return true;
      }
 
@@ -1063,7 +1063,7 @@
          const blocked =
              !!card &&
              this.#isRefused(
-@@ -2240,7 +2298,6 @@
+@@ -2243,7 +2301,6 @@
                  this.#lanes && this.#lanes.length > 0 && overSlot ? overSlot.laneId : undefined,
              );
          this.#dropBlocked = blocked;
@@ -1071,7 +1071,7 @@
          this.querySelectorAll("[data-drop-target], [data-drop-blocked]").forEach((el) => {
              el.removeAttribute("data-drop-target");
              el.removeAttribute("data-drop-blocked");
-@@ -2253,13 +2310,12 @@
+@@ -2256,13 +2313,12 @@
          }
          event.preventDefault();
          if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
@@ -1087,7 +1087,7 @@
          this.#dropBlocked = false;
          this.querySelectorAll("[data-drop-target], [data-drop-blocked]").forEach((el) => {
              el.removeAttribute("data-drop-target");
-@@ -2301,13 +2357,6 @@
+@@ -2304,13 +2360,6 @@
              const from = shown.findIndex((c) => c.id === card.id);
              if (overCard && from >= 0 && from !== dropIndex) {
                  this.#onReorder?.(card.id, dropIndex);
@@ -1101,7 +1101,7 @@
                  this.#announce(
                      this.#labels.reorderAnnouncement?.(
                          this.#cardLabel(card),
-@@ -2319,44 +2368,49 @@
+@@ -2322,44 +2371,49 @@
              return;
          }
          this.#moveCard(card, column, overCard ? dropIndex : undefined, dropLane);
@@ -1177,7 +1177,7 @@
 
      #reorderCard(delta: 1 | -1, layout: Layout): void {
          if (this.readonly) return;
-@@ -2372,26 +2426,15 @@
+@@ -2375,26 +2429,15 @@
          const toIndex = laneRow + delta;
          if (toIndex < 0 || toIndex >= total) return;
          this.#onReorder?.(card.id, toIndex);
@@ -1207,7 +1207,7 @@
          if (!cell) return;
          const layout = this.#layout();
          const maxRows = layout.maxRows;
-@@ -2498,10 +2541,10 @@
+@@ -2501,10 +2544,10 @@
              !event.altKey &&
              (event.key === "x" || event.key === "X")
          ) {
@@ -1221,7 +1221,7 @@
              }
              return;
          }
-@@ -2546,9 +2589,11 @@
+@@ -2549,9 +2592,11 @@
              default:
                  break;
          }
@@ -1235,7 +1235,7 @@
 
      /**
       * A redraw replaces the content, which would send focus to the page. Note the control that has it; the function
-@@ -2585,35 +2630,10 @@
+@@ -2588,35 +2633,10 @@
      #render(): void {
          if (!this.isConnected) return;
 
@@ -1274,7 +1274,7 @@
 
          const layout = this.#layout();
          const cardsByColumn = layout.cardsByColumn;
-@@ -2627,7 +2647,39 @@
+@@ -2630,7 +2650,39 @@
          }
          const maxRows = layout.maxRows;
          const hasLanes = !!this.#lanes && this.#lanes.length > 0;
@@ -1314,7 +1314,7 @@
 
          if (this.#labels.search) {
              if (this.#showSearchLabel) {
-@@ -2659,24 +2711,15 @@
+@@ -2662,24 +2714,15 @@
              root.appendChild(input);
          }
 
@@ -1342,7 +1342,7 @@
              if (this.#movableColumns) {
                  th.setAttribute("draggable", "true");
                  th.addEventListener("dragstart", (event) => {
-@@ -2734,10 +2777,10 @@
+@@ -2737,10 +2780,10 @@
                  th.appendChild(span);
              }
              if (overLimit && this.#labels.overLimit) {
@@ -1357,7 +1357,7 @@
              }
              if (this.#labels.addCard && !this.readonly) {
                  const add = document.createElement("button");
-@@ -2758,13 +2801,11 @@
+@@ -2761,13 +2804,11 @@
                  th.appendChild(add);
              }
              headRow.appendChild(th);
@@ -1372,7 +1372,7 @@
          const windowIdx = this.#windowIndices(layout);
          this.#windowSig = windowIdx.join(",");
          const rowHeight = this.#virtualize?.rowHeight ?? 0;
-@@ -2786,7 +2827,6 @@
+@@ -2789,7 +2830,6 @@
              const item = layout.slots[slotIndex];
              if (item.kind === "lane") {
                  const laneRow = document.createElement("tr");
@@ -1380,7 +1380,7 @@
                  laneRow.setAttribute("data-lane-row", "");
                  const laneTh = document.createElement("th");
                  laneTh.className = "kanban-board-lane";
-@@ -2827,22 +2867,18 @@
+@@ -2830,22 +2870,18 @@
              }
              const rowIndex = item.rowIndex;
              const tr = document.createElement("tr");
@@ -1407,7 +1407,7 @@
                  if (column.accent) td.setAttribute("data-accent", column.accent);
                  if (card?.locked) td.setAttribute("data-locked", "");
                  if (card && this.#selectable && selectedSet.has(card.id)) {
-@@ -2874,15 +2910,15 @@
+@@ -2877,15 +2913,15 @@
                  ) {
                      td.setAttribute("data-empty", "");
                  }
@@ -1427,7 +1427,7 @@
                  );
                  if (card && this.#cardAttrs) {
                      for (const [name, value] of Object.entries(this.#cardAttrs(card)))
-@@ -2890,8 +2926,9 @@
+@@ -2893,8 +2929,9 @@
                  }
 
                  if (card) {
@@ -1439,7 +1439,7 @@
                      const editingThisTitle = this.#editingTitle?.cardId === card.id;
                      if (
                          !this.readonly &&
-@@ -2899,27 +2936,27 @@
+@@ -2902,27 +2939,27 @@
                          card.draggable !== false &&
                          !editingThisTitle
                      )
@@ -1478,7 +1478,7 @@
                              event.stopPropagation();
                              if (event.isComposing || event.keyCode === 229) return;
                              if (event.key === "Enter") {
-@@ -2934,19 +2971,19 @@
+@@ -2937,19 +2974,19 @@
                                  if (cardId) this.#focusCard(cardId);
                              }
                          });
@@ -1502,7 +1502,7 @@
                              this.renderCard({
                                  card,
                                  label: this.#cardLabel(card),
-@@ -2959,15 +2996,15 @@
+@@ -2962,15 +2999,15 @@
                          link.className = "kanban-board-card-link";
                          link.href = card.href;
                          this.#fillTitle(link, card);
@@ -1524,7 +1524,7 @@
                      if (!this.renderCard) {
                          if (card.subtitle) {
                              const sub = document.createElement("span");
-@@ -3007,21 +3044,57 @@
+@@ -3010,21 +3047,57 @@
                      // Gated on labels.moveButton: an unnamed button is worse than
                      // none, and Enter/Space on the cell opens the menu either way.
                      if (this.#labels.moveButton && !this.readonly && !card.locked) {
@@ -1593,7 +1593,7 @@
                  }
 
                  if (
-@@ -3039,7 +3112,6 @@
+@@ -3042,7 +3115,6 @@
                  tr.appendChild(td);
                  this.#cellEls.set(`${rowIndex}-${colIndex}`, td);
              });
@@ -1601,7 +1601,7 @@
              tbody.appendChild(tr);
          }
          if (this.#virtualize && layout.slots.length - 1 - previousIdx > 0)
-@@ -3047,12 +3119,10 @@
+@@ -3050,12 +3122,10 @@
          table.appendChild(tbody);
          if (this.renderColumnFooter) {
              const tfoot = document.createElement("tfoot");
@@ -1615,7 +1615,7 @@
                  if (column.accent) fcell.setAttribute("data-accent", column.accent);
                  const cardsAll = allByColumn.get(column.id) ?? [];
                  fcell.appendChild(
-@@ -3126,9 +3196,12 @@
+@@ -3129,9 +3199,12 @@
          this.#replacing = true;
          this.replaceChildren(root);
          this.#replacing = false;

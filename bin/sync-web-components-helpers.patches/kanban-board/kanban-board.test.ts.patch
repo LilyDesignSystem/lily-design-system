@@ -596,7 +596,7 @@
          ).toEqual(["To Do", "In Progress"]);
          document.body.replaceChildren();
          const onMove = vi.fn();
-@@ -935,7 +912,6 @@
+@@ -953,7 +930,6 @@
          };
          focusCell("c1");
          press(cell("c1"), "ArrowRight", { altKey: true });
@@ -604,7 +604,7 @@
          await new Promise((r) => setTimeout(r, 0));
          press(tabbableCells()[0], "z", { ctrlKey: true });
          await new Promise((r) => setTimeout(r, 0));
-@@ -955,7 +931,7 @@
+@@ -973,7 +949,7 @@
          focusCell("c1");
          press(cell("c1"), "ArrowRight", { altKey: true, shiftKey: true });
          expect(orders.at(-1)).toEqual(["doing", "todo", "done"]);
@@ -613,7 +613,7 @@
      });
 
      test("§8.67 lanes: lane header rows, cards grouped by laneId", () => {
-@@ -1315,7 +1291,8 @@
+@@ -1333,7 +1309,8 @@
          const editor = document.querySelector<HTMLElement>(".kanban-board-field-editor")!;
          expect(editor).not.toBeNull();
          await fireEvent.keyDown(editor, { key: "ArrowDown" });

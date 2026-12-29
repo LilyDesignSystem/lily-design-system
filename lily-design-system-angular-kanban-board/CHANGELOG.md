@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Moving selected cards into a column with a strict work-in-progress limit now fills the remaining spaces even when the first move is still saving.
+
 ## 0.9.1 — 2026-12-28
 
 - **Fixed:** .xlsx export: a sheet that would be named `History` is named `Sheet1`. Excel keeps that name for itself (tasks.md P65-T24).

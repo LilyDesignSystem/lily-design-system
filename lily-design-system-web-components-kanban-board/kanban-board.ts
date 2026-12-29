@@ -1918,16 +1918,19 @@ export class KanbanBoard extends HTMLElement {
 
     async #moveGroup(group: KanbanCard[], toColumn: KanbanColumn): Promise<void> {
         const moved: UndoStep[] = [];
-        let admitted = 0;
-        const runs: Promise<boolean>[] = [];
+        // Decide who fits before any optimistic move changes the destination count.
+        const admitted: KanbanCard[] = [];
         for (const member of group) {
             if (member.locked || member.id in this.#optimistic || member.columnId === toColumn.id)
                 continue;
-            if (this.#isRefused(member, toColumn, admitted)) {
+            if (this.#isRefused(member, toColumn, admitted.length)) {
                 this.#announce(this.#labels.moveBlocked?.(this.#cardLabel(member), toColumn.title));
                 continue;
             }
-            admitted += 1;
+            admitted.push(member);
+        }
+        const runs: Promise<boolean>[] = [];
+        for (const member of admitted) {
             const from = member.columnId;
             runs.push(
                 this.#runMove(member, toColumn, undefined, undefined, true).then((ok) => {

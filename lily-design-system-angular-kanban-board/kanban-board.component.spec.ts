@@ -960,6 +960,21 @@ describe("KanbanBoard — 0.4.0 (§8.63–§8.83)", () => {
         expect(f.componentInstance.selected()).toEqual(["c1", "c2"]);
     });
 
+    test("an async group move counts each card once against a strict limit", async () => {
+        const columns = [
+            { id: "todo", title: "To Do" },
+            { id: "doing", title: "In Progress", wipLimit: 3, strictLimit: true },
+        ];
+        const cards = [...CARDS.slice(0, 3), { id: "c5", columnId: "todo", title: "Five" }];
+        const selected = ["c1", "c2", "c5"];
+        const move = vi.fn(async (_event: KanbanMoveEvent) => {});
+        const f = mount({ cards, columns, selected, selectable: true, moveHandler: move });
+        focusCell(f, "c1");
+        press(f, cardEl(f, "c1"), "ArrowRight", { altKey: true });
+        await flush();
+        expect(move.mock.calls.map(([event]) => event.cardId)).toEqual(["c1", "c2"]);
+    });
+
     test("§8.64 moving a selected card moves the whole selection and announces once", async () => {
         const f = mount({
             selectable: true,

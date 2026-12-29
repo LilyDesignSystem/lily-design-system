@@ -1111,15 +1111,18 @@
 
     async function moveGroup(group: KanbanCard[], toColumn: KanbanColumn): Promise<void> {
         const moved: { cardId: string; fromColumnId: string; toColumnId: string }[] = [];
-        let admitted = 0;
-        const runs: Promise<boolean>[] = [];
+        // Decide who fits before any optimistic move changes the destination count.
+        const admitted: KanbanCard[] = [];
         for (const member of group) {
             if (member.locked || isPending(member.id) || member.columnId === toColumn.id) continue;
-            if (isRefused(member, toColumn, admitted)) {
+            if (isRefused(member, toColumn, admitted.length)) {
                 announce(labels.moveBlocked?.(cardLabel(member), toColumn.title));
                 continue;
             }
-            admitted += 1;
+            admitted.push(member);
+        }
+        const runs: Promise<boolean>[] = [];
+        for (const member of admitted) {
             const from = member.columnId;
             runs.push(
                 runMove(member, toColumn, undefined, undefined, true).then((ok) => {
