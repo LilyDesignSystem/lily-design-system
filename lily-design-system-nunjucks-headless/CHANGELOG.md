@@ -7,6 +7,10 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.19.1 — 2026-12-29
+
+- The code is unchanged from 0.19.0. Released straight to npm `latest`.
+
 ## 0.19.0 — 2026-12-28
 
 - **Added:** `current` on the `sectionListItem` macro (`data-current`) (tasks.md P96-T76).

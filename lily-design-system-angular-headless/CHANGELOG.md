@@ -7,6 +7,10 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+## 0.23.1 — 2026-12-29
+
+- The code is unchanged from 0.23.0. Released straight to npm `latest`.
+
 ## 0.23.0 — 2026-12-28
 
 - **Fixed:** `SectionLink` links to `#top`, not `#`, when no `href` is given, as the other catalogs do (tasks.md P96-T76).

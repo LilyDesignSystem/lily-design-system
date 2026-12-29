@@ -1,6 +1,6 @@
 {
   "name": "@lilydesignsystem/nunjucks-gantt-chart",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "engines": {
     "node": ">=26"
   },

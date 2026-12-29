@@ -5,6 +5,10 @@ system, with its reasoning.
 
 ## Unreleased
 
+## 0.10.1 — 2026-12-29
+
+- The code is unchanged from 0.10.0. Released straight to npm `latest`.
+
 ## 0.10.0 — 2026-12-29
 
 - **Added** `sortableMessages(pack)` and `sortable.moveAnnouncement` for a polite status after a move in all 64 packs (P77-T2). The 63 translations outside English are unreviewed drafts.

@@ -5,6 +5,10 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+## 0.2.3 — 2026-12-29
+
+- The code is unchanged from 0.2.2. Released straight to npm `latest`.
+
 ## 0.2.2 — 2026-12-27
 
 - **Added:** a development warning when `labels` is passed: the prop is now `messages`. It used to land on the root element in silence.

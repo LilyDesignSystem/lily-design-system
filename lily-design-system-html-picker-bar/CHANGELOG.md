@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.12.2 — 2026-12-29
+
+- The code is unchanged from 0.12.1. Released straight to npm `latest`.
+
 ## 0.12.1 — 2026-12-27
 
 - **Fixed:** Changing the list of themes, locales or sizes updates the existing picker and preserves focus.

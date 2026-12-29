@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.2.6 — 2026-12-29
+
+- The code is unchanged from 0.2.5. Released straight to npm `latest`.
+
 ## 0.2.5 — 2026-12-27
 
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.

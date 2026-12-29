@@ -6,6 +6,10 @@ All notable changes to this package. Format follows
 
 ## Unreleased
 
+## 0.4.3 — 2026-12-29
+
+- The code is unchanged from 0.4.2. Released straight to npm `latest`.
+
 ## 0.4.2 — 2026-12-27
 
 - **Fixed:** Keyboard navigation now leaves browser shortcuts and input method composition alone. Alt+Down still opens the picker from the field.

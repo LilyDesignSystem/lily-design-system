@@ -6,6 +6,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.8.3 — 2026-12-29
+
+- The code is unchanged from 0.8.2. Released straight to npm `latest`.
+
 ## 0.8.2 — 2026-12-29
 
 - Event placement now expands long events only over the displayed days. Invalid dates no longer stall event or agenda rendering. Exports skip invalid spans and preserve the original dates of overlapping events.

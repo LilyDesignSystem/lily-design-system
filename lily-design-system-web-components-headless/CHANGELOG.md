@@ -15,6 +15,10 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+## 0.23.2 — 2026-12-29
+
+- The code is unchanged from 0.23.1. Released straight to npm `latest`.
+
 ## 0.23.1 — 2026-12-29
 
 - **Fixed:** disabling a `lily-file-upload` also disables its input, clears the drag indicator and ignores late file selections.
