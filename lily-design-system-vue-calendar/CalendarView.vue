@@ -11,6 +11,12 @@ import {
     weekdayOf,
 } from "@lilydesignsystem/vue-date-time-picker";
 import type { ExportFormat } from "./export-data";
+import {
+    eventsForExport,
+    layoutEvents,
+    placeEvents,
+    rangesByDay as groupRanges,
+} from "./calendar-layout";
 import type { FieldDef } from "./typed-fields";
 
 /**
@@ -286,26 +292,11 @@ export function isOutsidePeriod(view: CalendarView, isoDate: string, anchorDate:
     return d.year !== anchor.year || d.month !== anchor.month;
 }
 
+const calendarDates = { parseIsoDate, addDays };
+
 /** Map each event to every ISO date it covers. */
 export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[]> {
-    const map = new Map<string, CalendarEvent[]>();
-    const add = (isoDate: string, event: CalendarEvent) => {
-        const list = map.get(isoDate);
-        if (list) list.push(event);
-        else map.set(isoDate, [event]);
-    };
-    for (const event of events) {
-        if (event.date) {
-            add(event.date, event);
-        } else if (event.start && event.end) {
-            let cursor = event.start;
-            while (cursor <= event.end) {
-                add(cursor, event);
-                cursor = addDays(cursor, 1);
-            }
-        }
-    }
-    return map;
+    return placeEvents(events, calendarDates);
 }
 </script>
 
@@ -485,7 +476,20 @@ const events = computed(() => {
             : props.events;
     return props.eventCompare ? [...narrowed].sort(props.eventCompare) : narrowed;
 });
-const eventMap = computed(() => eventsByDay(events.value));
+const period = computed(() => {
+    const [start, end] = periodRange(view.value, anchorDate.value, firstDayOfWeek.value);
+    return { start, end };
+});
+const layout = computed(() =>
+    layoutEvents(
+        events.value,
+        calendarDates,
+        period.value,
+        view.value === "agenda" ? null : flatDays.value,
+        props.agendaEmptyDays,
+    ),
+);
+const eventMap = computed(() => layout.value.eventMap);
 const eventById = computed(() => new Map(props.events.map((e) => [e.id, e])));
 // Announce how many events match after the search changes (not on the first render).
 watch(search, () => {
@@ -495,15 +499,7 @@ watch(search, () => {
 const selectedDateSet = computed(() => new Set(selectedDates.value));
 
 // Agenda: the days of the shown month that have events (all of them with `agendaEmptyDays`).
-const agendaDays = computed(() => {
-    if (view.value !== "agenda") return [] as string[];
-    const [start, end] = periodRange("agenda", anchorDate.value, firstDayOfWeek.value);
-    const out: string[] = [];
-    for (let d = start; d <= end; d = addDays(d, 1)) {
-        if (props.agendaEmptyDays || (eventMap.value.get(d)?.length ?? 0) > 0) out.push(d);
-    }
-    return out;
-});
+const agendaDays = computed(() => layout.value.agendaDays);
 
 // Keep the roving-tabindex cursor inside the visible days whenever the period
 // changes from outside (a prop change, not our own keyboard navigation).
@@ -945,25 +941,13 @@ function onFieldEditorKeydown(event: KeyboardEvent): void {
     }
 }
 
-/** The first and last day an event covers. */
-const eventSpan = (calendarEvent: CalendarEvent): { start: string; end: string } | null =>
-    calendarEvent.date
-        ? { start: calendarEvent.date, end: calendarEvent.date }
-        : calendarEvent.start && calendarEvent.end
-          ? { start: calendarEvent.start, end: calendarEvent.end }
-          : null;
-
-const exportEvents = computed(() => {
-    const dated = events.value.filter((e) => eventSpan(e) !== null);
-    const kept =
-        props.exportScope === "all"
-            ? dated
-            : dated.filter((e) => {
-                  const span = eventSpan(e)!;
-                  return span.start <= periodEnd.value && span.end >= periodStart.value;
-              });
-    return kept.sort((a, b) => eventSpan(a)!.start.localeCompare(eventSpan(b)!.start));
-});
+const exportEvents = computed(() =>
+    eventsForExport(
+        events.value,
+        calendarDates,
+        props.exportScope === "all" ? undefined : period.value,
+    ),
+);
 const hasExportButtons = computed(
     () =>
         !!props.labels?.exportHeaders &&
@@ -992,8 +976,7 @@ function runExport(format: ExportFormat | "copy"): void {
     const h = props.labels?.exportHeaders;
     if (!h) return;
     const headers = [h.title, h.start, h.end, ...exportFieldList.value.map((f) => f.header)];
-    const body = exportEvents.value.map((calendarEvent) => {
-        const span = eventSpan(calendarEvent)!;
+    const body = exportEvents.value.map(({ event: calendarEvent, span }) => {
         return [
             eventTitle(calendarEvent),
             civilDateToDate(span.start),
@@ -1054,12 +1037,8 @@ function onDayDrop(isoDate: string, event: DragEvent): void {
     if (calendarEvent) moveEventTo(calendarEvent, isoDate);
 }
 
-const periodStart = computed(
-    () => periodRange(view.value, anchorDate.value, firstDayOfWeek.value)[0],
-);
-const periodEnd = computed(
-    () => periodRange(view.value, anchorDate.value, firstDayOfWeek.value)[1],
-);
+const periodStart = computed(() => period.value.start);
+const periodEnd = computed(() => period.value.end);
 
 // minDate / maxDate bound navigation as well as picking.
 const atMinLimit = computed(() => !!props.minDate && periodStart.value <= props.minDate);
@@ -1292,15 +1271,9 @@ const weekdays = computed(() =>
 );
 
 // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
-const rangesByDay = computed(() => {
-    const map = new Map<string, CalendarRange[]>();
-    if (props.ranges.length === 0) return map;
-    for (const d of view.value === "agenda" ? agendaDays.value : flatDays.value) {
-        const hit = props.ranges.filter((r) => d >= r.start && d <= r.end);
-        if (hit.length > 0) map.set(d, hit);
-    }
-    return map;
-});
+const rangesByDay = computed(() =>
+    groupRanges(view.value === "agenda" ? agendaDays.value : flatDays.value, props.ranges),
+);
 const NO_RANGES: CalendarRange[] = [];
 /** The labels of the ranges a day is in, joined for a cell's description; undefined when none has one. */
 const rangeLabelsOf = (dayRanges: CalendarRange[]): string | undefined => {

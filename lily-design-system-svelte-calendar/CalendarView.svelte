@@ -31,7 +31,7 @@
         toClipboardText,
         type ExportFormat,
     } from "./export-data";
-    import { agendaDates, eventsForExport, placeEvents, rangesByDay } from "./calendar-layout";
+    import { eventsForExport, layoutEvents, placeEvents, rangesByDay } from "./calendar-layout";
     import { civilDateToDate } from "./cell-types";
     import { highlightSegments, matchesSearch } from "./search-text";
     import { isRtl, logicalKey } from "./direction";
@@ -485,16 +485,14 @@
     const periodStart = $derived(period.start);
     const periodEnd = $derived(period.end);
     // Include the grid's padding, while agenda and period exports cover the month itself.
-    const eventMap = $derived.by(() => {
-        if (view === "agenda") return placeEvents(events, calendarDates, period);
-        if (!flatDays.length) return new Map<string, CalendarEvent[]>();
-        return placeEvents(events, calendarDates, {
-            start: flatDays[0],
-            end: flatDays[flatDays.length - 1],
-        });
-    });
-    const agendaDays = $derived(
-        view === "agenda" ? agendaDates(period, calendarDates, eventMap, agendaEmptyDays) : [],
+    const { eventMap, agendaDays } = $derived(
+        layoutEvents(
+            events,
+            calendarDates,
+            period,
+            view === "agenda" ? null : flatDays,
+            agendaEmptyDays,
+        ),
     );
 
     // Keep the roving-tabindex cursor inside the currently visible days

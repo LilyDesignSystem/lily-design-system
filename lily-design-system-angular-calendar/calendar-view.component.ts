@@ -48,6 +48,12 @@ import {
 } from "./export-data";
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
+import {
+    eventsForExport,
+    layoutEvents,
+    placeEvents,
+    rangesByDay as groupRanges,
+} from "./calendar-layout";
 import { isRtl, logicalKey } from "./direction";
 import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
@@ -296,26 +302,11 @@ export function isOutsidePeriod(
     return d.year !== anchor.year || d.month !== anchor.month;
 }
 
+const calendarDates = { parseIsoDate, addDays };
+
 /** Map each event to every ISO date it covers. */
 export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[]> {
-    const map = new Map<string, CalendarEvent[]>();
-    const add = (isoDate: string, event: CalendarEvent) => {
-        const list = map.get(isoDate);
-        if (list) list.push(event);
-        else map.set(isoDate, [event]);
-    };
-    for (const event of events) {
-        if (event.date) {
-            add(event.date, event);
-        } else if (event.start && event.end) {
-            let cursor = event.start;
-            while (cursor <= event.end) {
-                add(cursor, event);
-                cursor = addDays(cursor, 1);
-            }
-        }
-    }
-    return map;
+    return placeEvents(events, calendarDates);
 }
 
 /** A field, and what it says when its save failed with no editor open (an undo). */
@@ -839,41 +830,37 @@ export class CalendarView implements AfterViewChecked {
         const compare = this.eventCompare();
         return compare ? [...narrowed].sort(compare) : narrowed;
     });
-    private readonly eventMap = computed(() => eventsByDay(this.shownEvents()));
+    private readonly period = computed(() => {
+        const [start, end] = periodRange(this.shownView(), this.anchorDate(), this.firstDay());
+        return { start, end };
+    });
+    private readonly layout = computed(() =>
+        layoutEvents(
+            this.shownEvents(),
+            calendarDates,
+            this.period(),
+            this.shownView() === "agenda" ? null : this.flatDays(),
+            this.agendaEmptyDays(),
+        ),
+    );
+    private readonly eventMap = computed(() => this.layout().eventMap);
     private readonly eventById = computed(() => new Map(this.events().map((e) => [e.id, e])));
     private readonly selectedDateSet = computed(() => new Set(this.selectedDates()));
     // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
-    private readonly rangesByDay = computed(() => {
-        const map = new Map<string, CalendarRange[]>();
-        const ranges = this.ranges();
-        if (ranges.length === 0) return map;
-        for (const d of this.shownView() === "agenda" ? this.agendaDays() : this.flatDays()) {
-            const hit = ranges.filter((r) => d >= r.start && d <= r.end);
-            if (hit.length > 0) map.set(d, hit);
-        }
-        return map;
-    });
-    // Agenda: the days of the shown month that have events (all of them with `agendaEmptyDays`).
-    protected readonly agendaDays = computed(() => {
-        if (this.shownView() !== "agenda") return [] as string[];
-        const [start, end] = periodRange("agenda", this.anchorDate(), this.firstDay());
-        const out: string[] = [];
-        for (let d = start; d <= end; d = addDays(d, 1)) {
-            if (this.agendaEmptyDays() || this.eventsFor(d).length > 0) out.push(d);
-        }
-        return out;
-    });
+    private readonly rangesByDay = computed(() =>
+        groupRanges(
+            this.shownView() === "agenda" ? this.agendaDays() : this.flatDays(),
+            this.ranges(),
+        ),
+    );
+    protected readonly agendaDays = computed(() => this.layout().agendaDays);
     protected readonly weekdays = computed(() =>
         this.shownView() === "day"
             ? [weekdayOf(this.anchorDate())]
             : Array.from({ length: 7 }, (_, i) => (this.firstDay() + i) % 7),
     );
-    protected readonly periodStart = computed(
-        () => periodRange(this.shownView(), this.anchorDate(), this.firstDay())[0],
-    );
-    protected readonly periodEnd = computed(
-        () => periodRange(this.shownView(), this.anchorDate(), this.firstDay())[1],
-    );
+    protected readonly periodStart = computed(() => this.period().start);
+    protected readonly periodEnd = computed(() => this.period().end);
 
     /** The roving cursor, kept inside the visible days when the period changes from outside. */
     protected readonly effectiveCursor = computed(() => {
@@ -1326,30 +1313,13 @@ export class CalendarView implements AfterViewChecked {
         }
     }
 
-    /** The first and last day an event covers. */
-    private eventSpan(calendarEvent: CalendarEvent): { start: string; end: string } | null {
-        return calendarEvent.date
-            ? { start: calendarEvent.date, end: calendarEvent.date }
-            : calendarEvent.start && calendarEvent.end
-              ? { start: calendarEvent.start, end: calendarEvent.end }
-              : null;
-    }
-
-    protected readonly exportEvents = computed(() => {
-        const dated = this.shownEvents().filter((e) => this.eventSpan(e) !== null);
-        const periodStart = this.periodStart();
-        const periodEnd = this.periodEnd();
-        const kept =
-            this.exportScope() === "all"
-                ? dated
-                : dated.filter((e) => {
-                      const span = this.eventSpan(e)!;
-                      return span.start <= periodEnd && span.end >= periodStart;
-                  });
-        return kept.sort((a, b) =>
-            this.eventSpan(a)!.start.localeCompare(this.eventSpan(b)!.start),
-        );
-    });
+    protected readonly exportEvents = computed(() =>
+        eventsForExport(
+            this.shownEvents(),
+            calendarDates,
+            this.exportScope() === "all" ? undefined : this.period(),
+        ),
+    );
     protected readonly hasExportButtons = computed(() => {
         const l = this.labels();
         return !!l.exportHeaders && !!(l.copy || l.exportCsv || l.exportTsv || l.exportExcel);
@@ -1372,8 +1342,7 @@ export class CalendarView implements AfterViewChecked {
         if (!h) return;
         const fields = exportableFields(this.resolvedFields());
         const headers = [h.title, h.start, h.end, ...fields.map((f) => f.header)];
-        const body = this.exportEvents().map((calendarEvent) => {
-            const span = this.eventSpan(calendarEvent)!;
+        const body = this.exportEvents().map(({ event: calendarEvent, span }) => {
             return [
                 this.titleOf(calendarEvent),
                 civilDateToDate(span.start),

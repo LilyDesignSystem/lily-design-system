@@ -43,6 +43,12 @@ import {
 } from "./export-data.js";
 import { civilDateToDate } from "./cell-types.js";
 import { highlightSegments, matchesSearch } from "./search-text.js";
+import {
+    eventsForExport,
+    layoutEvents,
+    placeEvents,
+    rangesByDay as groupRanges,
+} from "./calendar-layout.js";
 import { isRtl, logicalKey } from "./direction.js";
 import { createEditPress } from "./edit-press.js";
 import { warnMissingProp } from "./dev-warning.js";
@@ -322,26 +328,11 @@ export function isOutsidePeriod(
     return d.year !== anchor.year || d.month !== anchor.month;
 }
 
+const calendarDates = { parseIsoDate, addDays };
+
 /** Map each event to every ISO date it covers. */
 export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[]> {
-    const map = new Map<string, CalendarEvent[]>();
-    const add = (isoDate: string, event: CalendarEvent) => {
-        const list = map.get(isoDate);
-        if (list) list.push(event);
-        else map.set(isoDate, [event]);
-    };
-    for (const event of events) {
-        if (event.date) {
-            add(event.date, event);
-        } else if (event.start && event.end) {
-            let cursor = event.start;
-            while (cursor <= event.end) {
-                add(cursor, event);
-                cursor = addDays(cursor, 1);
-            }
-        }
-    }
-    return map;
+    return placeEvents(events, calendarDates);
 }
 
 const VIEWS: CalendarViewMode[] = ["day", "week", "four-week", "month", "agenda"];
@@ -442,7 +433,7 @@ export class CalendarView extends HTMLElement {
     static #uid = 0;
     readonly #instanceId = `calendar-view-${++CalendarView.#uid}`;
     /** The events that touch the shown period, kept from the last render for export. */
-    #exportEvents: CalendarEvent[] = [];
+    #exportEvents: ReturnType<typeof eventsForExport<CalendarEvent>> = [];
     static readonly #MOVE_KEYS = new Set([
         "ArrowLeft",
         "ArrowRight",
@@ -1581,15 +1572,6 @@ export class CalendarView extends HTMLElement {
         return span;
     }
 
-    /** The first and last day an event covers. */
-    #eventSpan(calendarEvent: CalendarEvent): { start: string; end: string } | null {
-        return calendarEvent.date
-            ? { start: calendarEvent.date, end: calendarEvent.date }
-            : calendarEvent.start && calendarEvent.end
-              ? { start: calendarEvent.start, end: calendarEvent.end }
-              : null;
-    }
-
     async #finishCopy(table: { headers: string[]; rows: unknown[][] }): Promise<void> {
         const text = toClipboardText(table);
         const copied = { text, rowCount: table.rows.length };
@@ -1608,8 +1590,7 @@ export class CalendarView extends HTMLElement {
         if (!h) return;
         const fields = exportableFields(this.#resolved());
         const headers = [h.title, h.start, h.end, ...fields.map((f) => f.header)];
-        const body = this.#exportEvents.map((calendarEvent) => {
-            const span = this.#eventSpan(calendarEvent)!;
+        const body = this.#exportEvents.map(({ event: calendarEvent, span }) => {
             return [
                 this.#eventTitle(calendarEvent),
                 civilDateToDate(span.start),
@@ -1990,11 +1971,18 @@ export class CalendarView extends HTMLElement {
         const cursor = this.#effectiveCursor(flatDays);
         this.#cursor = cursor;
         const shownEvents = this.#shownEvents();
-        const eventMap = eventsByDay(shownEvents);
+        const [pStart, pEnd] = periodRange(view, anchorDate, firstDay);
+        const period = { start: pStart, end: pEnd };
+        const { eventMap, agendaDays } = layoutEvents(
+            shownEvents,
+            calendarDates,
+            period,
+            view === "agenda" ? null : flatDays,
+            this.agendaEmptyDays,
+        );
         // The period is announced whenever it changes, whatever changed it: Previous / Next / Today, a view switch, a keyboard move
         // across the edge, or the consumer setting `anchor-date` or `view`. The first render says nothing.
         {
-            const [pStart, pEnd] = periodRange(view, anchorDate, firstDay);
             const key = `${view}|${pStart}|${pEnd}`;
             if (
                 this.#announcedPeriod !== undefined &&
@@ -2006,36 +1994,14 @@ export class CalendarView extends HTMLElement {
             this.#announcedPeriod = key;
         }
         // The marked ranges per visible day, found once per render rather than once per cell.
-        const rangesByDay = new Map<string, CalendarRange[]>();
-        if (this.#ranges.length > 0) {
-            const shown =
-                view === "agenda"
-                    ? (() => {
-                          const [aStart, aEnd] = periodRange("agenda", anchorDate, firstDay);
-                          const out: string[] = [];
-                          for (let d = aStart; d <= aEnd; d = addDays(d, 1)) out.push(d);
-                          return out;
-                      })()
-                    : flatDays;
-            for (const d of shown) {
-                const hit = this.#ranges.filter((r) => d >= r.start && d <= r.end);
-                if (hit.length > 0) rangesByDay.set(d, hit);
-            }
-        }
+        const rangesByDay = groupRanges(view === "agenda" ? agendaDays : flatDays, this.#ranges);
         const NO_RANGES: CalendarRange[] = [];
         const selectedDateSet = new Set(this.#selectedDates);
-        {
-            const dated = shownEvents.filter((e) => this.#eventSpan(e) !== null);
-            const [pStart, pEnd] = periodRange(view, anchorDate, firstDay);
-            this.#exportEvents = (
-                this.#exportScope === "all"
-                    ? dated.slice()
-                    : dated.filter((e) => {
-                          const span = this.#eventSpan(e)!;
-                          return span.start <= pEnd && span.end >= pStart;
-                      })
-            ).sort((a, b) => this.#eventSpan(a)!.start.localeCompare(this.#eventSpan(b)!.start));
-        }
+        this.#exportEvents = eventsForExport(
+            shownEvents,
+            calendarDates,
+            this.#exportScope === "all" ? undefined : period,
+        );
 
         const root = document.createElement("div");
         root.className = `calendar-view ${this.getAttribute("class") ?? ""}`.trim();
@@ -2161,16 +2127,12 @@ export class CalendarView extends HTMLElement {
 
         if (view === "agenda") {
             // The agenda is a plain list of days, not a grid: ordinary tab stops, no roving cursor.
-            const [agendaStart, agendaEnd] = periodRange("agenda", anchorDate, firstDay);
             const list = document.createElement("ol");
             list.className = "calendar-view-agenda";
             list.setAttribute("aria-label", this.label);
-            let count = 0;
             const cap = this.maxEvents;
-            for (let d = agendaStart; d <= agendaEnd; d = addDays(d, 1)) {
+            for (const d of agendaDays) {
                 const dayEvents = eventMap.get(d) ?? [];
-                if (!this.agendaEmptyDays && dayEvents.length === 0) continue;
-                count += 1;
                 const weekday = weekdayOf(d);
                 const isToday = !!this.today && d === this.today;
                 const dayRanges = rangesByDay.get(d) ?? NO_RANGES;
@@ -2230,7 +2192,7 @@ export class CalendarView extends HTMLElement {
                 list.appendChild(li);
             }
             root.appendChild(list);
-            if (count === 0 && labels.agendaEmpty) {
+            if (agendaDays.length === 0 && labels.agendaEmpty) {
                 const empty = document.createElement("p");
                 empty.className = "calendar-view-agenda-empty";
                 empty.textContent = labels.agendaEmpty;

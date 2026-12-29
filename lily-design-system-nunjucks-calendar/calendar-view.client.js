@@ -37,6 +37,12 @@ import {
     toClipboardText,
 } from "./export-data";
 import { highlightSegments, matchesSearch as wordsMatch } from "./search-text";
+import {
+    eventsForExport,
+    layoutEvents,
+    placeEvents,
+    rangesByDay as groupRanges,
+} from "./calendar-layout";
 import { isRtl, logicalKey } from "./direction";
 import { createEditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
@@ -127,26 +133,16 @@ export function isOutsidePeriod(view, isoDate, anchorDate) {
     return d.year !== anchor.year || d.month !== anchor.month;
 }
 
-/** Map each event to every ISO date it covers. */
+const calendarDates = { parseIsoDate, addDays };
+
+/**
+ * Map each event to every ISO date it covers, keeping the caller's event fields.
+ * @template {{ date?: string, start?: string, end?: string }} E
+ * @param {readonly E[]} events
+ * @returns {Map<string, E[]>}
+ */
 export function eventsByDay(events) {
-    const map = new Map();
-    const add = (isoDate, event) => {
-        const list = map.get(isoDate);
-        if (list) list.push(event);
-        else map.set(isoDate, [event]);
-    };
-    for (const event of events) {
-        if (event.date) {
-            add(event.date, event);
-        } else if (event.start && event.end) {
-            let cursor = event.start;
-            while (cursor <= event.end) {
-                add(cursor, event);
-                cursor = addDays(cursor, 1);
-            }
-        }
-    }
-    return map;
+    return placeEvents(events, calendarDates);
 }
 
 /**
@@ -839,22 +835,13 @@ export function initCalendarView(root, opts = {}) {
         return span;
     }
 
-    const eventSpan = (event) =>
-        event.date
-            ? { start: event.date, end: event.date }
-            : event.start && event.end
-              ? { start: event.start, end: event.end }
-              : null;
-
-    /** The events an export holds: those that touch the shown period (or every one), dated ones only, by start date. */
     function exportEvents() {
-        const dated = shownEvents().filter((e) => eventSpan(e) !== null);
-        const [pStart, pEnd] = periodRange(view(), anchorDate(), firstDay());
-        const kept =
-            opts.exportScope === "all"
-                ? dated
-                : dated.filter((e) => eventSpan(e).start <= pEnd && eventSpan(e).end >= pStart);
-        return kept.sort((a, b) => eventSpan(a).start.localeCompare(eventSpan(b).start));
+        const [start, end] = periodRange(view(), anchorDate(), firstDay());
+        return eventsForExport(
+            shownEvents(),
+            calendarDates,
+            opts.exportScope === "all" ? undefined : { start, end },
+        );
     }
 
     function syncExport() {
@@ -891,8 +878,7 @@ export function initCalendarView(root, opts = {}) {
         if (!h) return;
         const fields = exportableFields(fieldList());
         const headers = [h.title, h.start, h.end, ...fields.map((f) => f.header)];
-        const body = exportEvents().map((event) => {
-            const span = eventSpan(event);
+        const body = exportEvents().map(({ event, span }) => {
             return [
                 eventTitle(event),
                 civilDateToDate(span.start),
@@ -980,7 +966,7 @@ export function initCalendarView(root, opts = {}) {
     }
 
     /** The agenda: a plain list of the month's days that have events, in place of the grid. */
-    function renderAgenda(anchor, eventMap) {
+    function renderAgenda(agendaDays, eventMap, markedDays) {
         const restoreFocus = keepFocus();
         replacing = true;
         root.querySelectorAll("[data-lily-calendar-view-agenda]").forEach((el) => el.remove());
@@ -996,17 +982,13 @@ export function initCalendarView(root, opts = {}) {
                 table.getAttribute("aria-label") ||
                 "",
         );
-        const [start, end] = periodRange("agenda", anchor, firstDay());
         const cap = maxEvents();
         const todayIso = today();
-        let count = 0;
-        for (let d = start; d <= end; d = addDays(d, 1)) {
+        for (const d of agendaDays) {
             const dayEvents = eventMap.get(d) || [];
-            if (!agendaEmptyDays() && dayEvents.length === 0) continue;
-            count += 1;
             const weekday = weekdayOf(d);
             const isToday = !!todayIso && d === todayIso;
-            const dayRanges = ranges.filter((r) => d >= r.start && d <= r.end);
+            const dayRanges = markedDays.get(d) ?? [];
             const li = document.createElement("li");
             li.className = "calendar-view-agenda-day";
             li.setAttribute("data-date", d);
@@ -1071,7 +1053,11 @@ export function initCalendarView(root, opts = {}) {
             list.appendChild(li);
         }
         holder.appendChild(list);
-        if (count === 0 && typeof labels.agendaEmpty === "string" && labels.agendaEmpty) {
+        if (
+            agendaDays.length === 0 &&
+            typeof labels.agendaEmpty === "string" &&
+            labels.agendaEmpty
+        ) {
             const empty = document.createElement("p");
             empty.className = "calendar-view-agenda-empty";
             empty.textContent = labels.agendaEmpty;
@@ -1088,7 +1074,15 @@ export function initCalendarView(root, opts = {}) {
         const days = periodDays(v, anchor, firstDay());
         const flat = days.flat();
         cursor = effectiveCursor(flat);
-        const eventMap = eventsByDay(shownEvents());
+        const [start, end] = periodRange(v, anchor, firstDay());
+        const { eventMap, agendaDays } = layoutEvents(
+            shownEvents(),
+            calendarDates,
+            { start, end },
+            v === "agenda" ? null : flat,
+            agendaEmptyDays(),
+        );
+        const markedDays = groupRanges(v === "agenda" ? agendaDays : flat, ranges);
         for (const [day, list] of eventMap) eventMap.set(day, sortedDay(list));
         const selected = attr("selected-date");
         const todayIso = today();
@@ -1115,10 +1109,9 @@ export function initCalendarView(root, opts = {}) {
         if (v === "agenda") {
             const titleAgenda = root.querySelector("[data-lily-calendar-view-title]");
             if (titleAgenda && typeof labels.periodTitle === "function") {
-                const [a, b] = periodRange(v, anchor, firstDay());
-                titleAgenda.textContent = labels.periodTitle(v, a, b, anchor);
+                titleAgenda.textContent = labels.periodTitle(v, start, end, anchor);
             }
-            renderAgenda(anchor, eventMap);
+            renderAgenda(agendaDays, eventMap, markedDays);
             return;
         }
 
@@ -1136,8 +1129,7 @@ export function initCalendarView(root, opts = {}) {
         // Period title (the macro renders the placeholder when `showPeriodTitle` is set).
         const titleEl = root.querySelector("[data-lily-calendar-view-title]");
         if (titleEl && typeof labels.periodTitle === "function") {
-            const [titleStart, titleEnd] = periodRange(v, anchor, firstDay());
-            titleEl.textContent = labels.periodTitle(v, titleStart, titleEnd, anchor);
+            titleEl.textContent = labels.periodTitle(v, start, end, anchor);
         }
         for (let i = 0; i < (v === "day" ? 1 : 7); i++) {
             const weekday = v === "day" ? weekdayOf(anchor) : (firstDay() + i) % 7;
@@ -1191,7 +1183,7 @@ export function initCalendarView(root, opts = {}) {
                         ? selectedDates.includes(d)
                         : selectionMode() === "single" && selected === d;
                 const inRange = !!range && d >= range.start && d <= range.end;
-                const dayRanges = ranges.filter((r) => d >= r.start && d <= r.end);
+                const dayRanges = markedDays.get(d) ?? [];
                 const td = document.createElement("td");
                 td.className = "calendar-table-td";
                 td.setAttribute("role", "gridcell");

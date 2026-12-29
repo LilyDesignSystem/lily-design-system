@@ -113,6 +113,14 @@ describe("CalendarView — pure period helpers", () => {
         expect(periodRange("week", "2026-01-06", 1)).toEqual(["2026-01-05", "2026-01-11"]);
         expect(periodRange("four-week", "2026-01-06", 1)).toEqual(["2026-01-05", "2026-02-01"]);
     });
+    test("event lookup rejects impossible dates and includes the final civil day", () => {
+        const events = eventsByDay([
+            { id: "invalid", start: "2026-02-30", end: "2026-03-03" },
+            { id: "last", start: "9999-12-30", end: "9999-12-31" },
+        ]);
+        expect([...events.keys()]).toEqual(["9999-12-30", "9999-12-31"]);
+    });
+
     test("eventsByDay places a multi-day event on every date in its inclusive range", () => {
         const map = eventsByDay(EVENTS);
         expect(map.get("2026-01-06")?.map((e) => e.id)).toEqual(["e1"]);

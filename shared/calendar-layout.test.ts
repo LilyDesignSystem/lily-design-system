@@ -3,6 +3,7 @@ import {
     agendaDates,
     eventSpan,
     eventsForExport,
+    layoutEvents,
     placeEvents,
     rangesByDay,
 } from "./calendar-layout";
@@ -21,6 +22,23 @@ const span = { start: "1990-01-01", end: "2099-12-31" };
 const single = { date: middle };
 
 describe("calendar event layout", () => {
+    test("grid padding is included only in the grid, and an empty grid indexes nothing", () => {
+        const month = { start: middle, end: middle };
+        const grid = layoutEvents([span], dates, month, [first, middle, last], true);
+        expect([...grid.eventMap.keys()]).toEqual([first, middle, last]);
+        expect(grid.agendaDays).toEqual([]);
+        const agenda = layoutEvents([span], dates, month, null, false);
+        expect(agenda.agendaDays).toEqual([middle]);
+        expect([...agenda.eventMap.keys()]).toEqual([middle]);
+        expect(layoutEvents([span], dates, month, [], false).eventMap.size).toBe(0);
+    });
+
+    test("a lenient picker cannot introduce non-ISO map keys", () => {
+        const lenient = { ...dates, parseIsoDate: () => true };
+        expect(eventSpan({ date: " 2026-01-02" }, lenient)).toBeNull();
+        expect(eventSpan({ start: first, end: "2026-01-03 " }, lenient)).toBeNull();
+    });
+
     test("clips before stepping and preserves event order and identity", () => {
         const addDays = vi.fn(dates.addDays);
         const map = placeEvents(

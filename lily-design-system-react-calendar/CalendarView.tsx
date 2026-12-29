@@ -30,6 +30,12 @@ import {
 } from "./export-data";
 import { civilDateToDate } from "./cell-types";
 import { highlightSegments, matchesSearch } from "./search-text";
+import {
+    eventsForExport,
+    layoutEvents,
+    placeEvents,
+    rangesByDay as groupRanges,
+} from "./calendar-layout";
 import { isRtl, logicalKey } from "./direction";
 import { createEditPress, type EditPress } from "./edit-press";
 import { warnMissingProp } from "./dev-warning";
@@ -363,26 +369,11 @@ export function isOutsidePeriod(view: CalendarView, isoDate: string, anchorDate:
     return d.year !== anchor.year || d.month !== anchor.month;
 }
 
+const calendarDates = { parseIsoDate, addDays };
+
 /** Map each event to every ISO date it covers. */
 export function eventsByDay(events: CalendarEvent[]): Map<string, CalendarEvent[]> {
-    const map = new Map<string, CalendarEvent[]>();
-    const add = (isoDate: string, event: CalendarEvent) => {
-        const list = map.get(isoDate);
-        if (list) list.push(event);
-        else map.set(isoDate, [event]);
-    };
-    for (const event of events) {
-        if (event.date) {
-            add(event.date, event);
-        } else if (event.start && event.end) {
-            let cursor = event.start;
-            while (cursor <= event.end) {
-                add(cursor, event);
-                cursor = addDays(cursor, 1);
-            }
-        }
-    }
-    return map;
+    return placeEvents(events, calendarDates);
 }
 
 /** Controlled-or-default state: a prop wins when given. */
@@ -509,8 +500,11 @@ export function CalendarView({
     const focusPending = React.useRef(false);
 
     const firstDayOfWeek = firstDayOfWeekFor(locale);
-    const days = periodDays(view, anchorDate, firstDayOfWeek);
-    const flatDays = days.flat();
+    const days = React.useMemo(
+        () => periodDays(view, anchorDate, firstDayOfWeek),
+        [view, anchorDate, firstDayOfWeek],
+    );
+    const flatDays = React.useMemo(() => days.flat(), [days]);
     // Type defaults (format, compare, export value) resolved once per `eventFields` / `locale` change, never per event or keystroke.
     const resolvedFields = React.useMemo(
         () => resolveFields(eventFields, locale),
@@ -549,16 +543,18 @@ export function CalendarView({
         if (message) setStatusMessage(message);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [search]);
-    const eventMap = React.useMemo(() => eventsByDay(events), [events]);
-
-    // Agenda: the days of the shown month that have events (all of them with `agendaEmptyDays`).
-    const agendaDays: string[] = [];
-    if (view === "agenda") {
-        const [start, end] = periodRange("agenda", anchorDate, firstDayOfWeek);
-        for (let d = start; d <= end; d = addDays(d, 1)) {
-            if (agendaEmptyDays || (eventMap.get(d)?.length ?? 0) > 0) agendaDays.push(d);
-        }
-    }
+    const [periodStart, periodEnd] = periodRange(view, anchorDate, firstDayOfWeek);
+    const { eventMap, agendaDays } = React.useMemo(
+        () =>
+            layoutEvents(
+                events,
+                calendarDates,
+                { start: periodStart, end: periodEnd },
+                view === "agenda" ? null : flatDays,
+                agendaEmptyDays,
+            ),
+        [events, periodStart, periodEnd, view, flatDays, agendaEmptyDays],
+    );
 
     // Keep the roving cursor inside the visible days when the period changes
     // from outside (a prop change, not our own keyboard navigation).
@@ -683,16 +679,10 @@ export function CalendarView({
         weekendDays?.some((day) => day % 7 === weekday) ?? false;
 
     // The marked ranges per visible day, found once per `ranges` / period change rather than once per cell per render.
-    const rangesByDay = React.useMemo(() => {
-        const map = new Map<string, CalendarRange[]>();
-        if (ranges.length === 0) return map;
-        const shown = view === "agenda" ? agendaDays : flatDays;
-        for (const d of shown) {
-            const hit = ranges.filter((r) => d >= r.start && d <= r.end);
-            if (hit.length > 0) map.set(d, hit);
-        }
-        return map;
-    }, [ranges, view, agendaDays.join(","), flatDays.join(",")]);
+    const rangesByDay = React.useMemo(
+        () => groupRanges(view === "agenda" ? agendaDays : flatDays, ranges),
+        [ranges, view, agendaDays, flatDays],
+    );
     const NO_RANGES: CalendarRange[] = [];
     const rangesFor = (isoDate: string) => rangesByDay.get(isoDate) ?? NO_RANGES;
     const selectedDateSet = React.useMemo(() => new Set(selectedDates), [selectedDates]);
@@ -720,8 +710,6 @@ export function CalendarView({
     }
 
     // minDate / maxDate bound navigation as well as picking.
-    const periodStart = periodRange(view, anchorDate, firstDayOfWeek)[0];
-    const periodEnd = periodRange(view, anchorDate, firstDayOfWeek)[1];
     const atMinLimit = !!minDate && periodStart <= minDate;
     const atMaxLimit = !!maxDate && periodEnd >= maxDate;
     const todayOutOfRange =
@@ -1309,25 +1297,15 @@ export function CalendarView({
         }
     }
 
-    /** The first and last day an event covers. */
-    const eventSpan = (calendarEvent: CalendarEvent): { start: string; end: string } | null =>
-        calendarEvent.date
-            ? { start: calendarEvent.date, end: calendarEvent.date }
-            : calendarEvent.start && calendarEvent.end
-              ? { start: calendarEvent.start, end: calendarEvent.end }
-              : null;
-
-    const exportEvents = (() => {
-        const dated = events.filter((e) => eventSpan(e) !== null);
-        const kept =
-            exportScope === "all"
-                ? dated
-                : dated.filter((e) => {
-                      const span = eventSpan(e)!;
-                      return span.start <= periodEnd && span.end >= periodStart;
-                  });
-        return kept.sort((a, b) => eventSpan(a)!.start.localeCompare(eventSpan(b)!.start));
-    })();
+    const exportEvents = React.useMemo(
+        () =>
+            eventsForExport(
+                events,
+                calendarDates,
+                exportScope === "all" ? undefined : { start: periodStart, end: periodEnd },
+            ),
+        [events, exportScope, periodStart, periodEnd],
+    );
     const hasExportButtons =
         !!labels?.exportHeaders &&
         !!(labels.copy || labels.exportCsv || labels.exportTsv || labels.exportExcel);
@@ -1345,8 +1323,7 @@ export function CalendarView({
         const h = labels?.exportHeaders;
         if (!h) return;
         const headers = [h.title, h.start, h.end, ...exportFieldList.map((f) => f.header)];
-        const body = exportEvents.map((calendarEvent) => {
-            const span = eventSpan(calendarEvent)!;
+        const body = exportEvents.map(({ event: calendarEvent, span }) => {
             return [
                 eventTitle(calendarEvent),
                 civilDateToDate(span.start),
