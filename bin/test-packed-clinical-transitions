@@ -1,0 +1,189 @@
+#!/usr/bin/env node
+// P50-T6. Exercise local packages in isolated consumers, using the existing test dependencies.
+// Usage: bin/test-packed-clinical-transitions [svelte react vue solid angular web-components blazor android swift]
+// Requires installed npm peers and test tools, a restored Blazor solution cached Android build dependencies,
+// and Xcode with an iPhone simulator for SwiftUI.
+"use strict";
+
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const root = path.resolve(__dirname, "..");
+const frameworks = ["svelte", "react", "vue", "solid", "angular", "web-components", "blazor", "android", "swift"];
+const selected = process.argv.slice(2);
+const read = (file) => fs.readFileSync(file, "utf8");
+
+function consumerTest(source, name, framework) {
+    if (framework === "web-components") {
+        if (!source.includes('import "./index.js";')) throw new Error("Missing custom element registration");
+        return source.replace('import "./index.js";', `import "${name}";`);
+    }
+    // Keep the test body identical, substituting only its component imports. An unexpected local import
+    // fails to resolve because the consumer has no component sources.
+    const imports = [];
+    const body = source.replace(/^import (?:\{ )?(DecisionSupportCard|ObservationView|RecordList)(?: \})? from "\.\/[^"]+";\n/gm,
+        (_, component) => {
+            imports.push(component);
+            return "";
+        });
+    if (new Set(imports).size !== 3) throw new Error(`${framework}: expected all three component imports`);
+    return `import { ${imports.join(", ")} } from "${name}";\n${body}`;
+}
+
+function verifyBlazor(temp) {
+    const catalog = path.join(root, "lily-design-system-blazor-headless");
+    const project = path.join(catalog, "src/LilyBlazorHeadless/LilyBlazorHeadless.csproj");
+    const tests = path.join(catalog, "tests/LilyBlazorHeadless.Tests");
+    const name = read(project).match(/<PackageId>([^<]+)<\/PackageId>/)[1];
+    const version = read(project).match(/<Version>([^<]+)<\/Version>/)[1];
+    const feed = path.join(temp, "feed");
+    const consumer = path.join(temp, "blazor");
+    fs.mkdirSync(feed);
+    fs.mkdirSync(consumer);
+    // A private feed and empty package cache prevent a previously installed package of this same version
+    // from masking a broken local build. Only reuse third-party packages in the restored test graph.
+    const assets = JSON.parse(read(path.join(tests, "obj/project.assets.json")));
+    for (const [id, lib] of Object.entries(assets.libraries)) {
+        if (lib.type !== "package" || id.startsWith(name + "/")) continue;
+        const file = id.toLowerCase().replace("/", ".") + ".nupkg";
+        const source = Object.keys(assets.packageFolders).map((dir) => path.join(dir, lib.path, file)).find(fs.existsSync);
+        if (!source) throw new Error(`Missing cached dependency: ${id}`);
+        fs.copyFileSync(source, path.join(feed, file));
+    }
+    const dotnet = (...args) => execFileSync("dotnet", args, { cwd: consumer, stdio: "inherit" });
+    dotnet("pack", project, "--no-restore", "-o", feed);
+    const csproj = read(path.join(tests, "LilyBlazorHeadless.Tests.csproj"))
+        .replace(/<ProjectReference [^>]*\/>/, `<PackageReference Include="${name}" Version="[${version}]" />`)
+        .replace(/<Compile [^>]*PatternTester\.cs[^>]*\/>/, "");
+    if (csproj.includes("<ProjectReference") || !csproj.includes(`Include="${name}"`))
+        throw new Error("Expected a single Blazor library reference");
+    fs.writeFileSync(path.join(consumer, "Consumer.csproj"), csproj);
+    fs.copyFileSync(path.join(tests, "ClinicalTransitionTests.cs"), path.join(consumer, "ClinicalTransitionTests.cs"));
+    fs.copyFileSync(path.join(tests, "clinical-transitions.json"), path.join(consumer, "clinical-transitions.json"));
+    dotnet("restore", "--source", feed, "--packages", path.join(temp, "packages"));
+    dotnet("test", "--no-restore");
+    console.log(`Packed clinical transitions passed: ${name}@${version}`);
+}
+
+function verifyAndroid(temp) {
+    const catalog = path.join(root, "lily-design-system-kotlin");
+    const consumer = path.join(temp, "android");
+    const gradle = (cwd, ...args) => execFileSync(path.join(catalog, "gradlew"), ["--offline", "--max-workers=3", ...args], { cwd, stdio: "inherit" });
+    gradle(catalog, ":lily-core:jvmJar", ":lily-compose:bundleReleaseAar");
+    const version = read(path.join(catalog, "gradle.properties")).match(/^lilyVersion=(\S+)/m)[1];
+    const copy = (file, dest = file) => {
+        fs.mkdirSync(path.dirname(path.join(consumer, dest)), { recursive: true });
+        fs.copyFileSync(path.join(catalog, file), path.join(consumer, dest));
+    };
+    copy("gradle/libs.versions.toml");
+    copy("gradle.properties");
+    copy("lily-compose/build/outputs/aar/lily-compose-release.aar", "compose.aar");
+    copy(`lily-core/build/libs/lily-core-jvm-${version}.jar`, "core.jar");
+    for (const file of ["src/test/resources/clinical-transitions.json", "src/test/kotlin/io/github/lilydesignsystem/compose/ClinicalTransitionTest.kt"])
+        copy("lily-compose/" + file, file);
+    // Keep the same SDK, compiler, Compose BOM and test dependencies, with no library sources or subprojects.
+    const settings = read(path.join(catalog, "settings.gradle.kts")).split("rootProject.name")[0];
+    const build = read(path.join(catalog, "lily-compose/build.gradle.kts"))
+        .replace(/namespace = "[^"]+"/, 'namespace = "com.lilydesignsystem.clinicalconsumer"')
+        .replace('api(project(":lily-core"))', 'testImplementation(files("compose.aar", "core.jar"))');
+    if (!build.includes('files("compose.aar", "core.jar")')) throw new Error("Expected a Compose dependency on lily-core");
+    fs.writeFileSync(path.join(consumer, "settings.gradle.kts"), settings);
+    fs.writeFileSync(path.join(consumer, "build.gradle.kts"), build);
+    gradle(consumer, "testDebugUnitTest", "--tests", "*ClinicalTransitionTest");
+    console.log(`Packed clinical transitions passed: lily-compose@${version}`);
+}
+
+function verifySwift(temp) {
+    // SwiftPM exports the source tree. Keep the example app's relative package reference, without
+    // bringing across any build products, Xcode caches or user settings from the checkout.
+    const pkg = "lily-design-system-swift";
+    const app = pkg + "-examples";
+    const project = "LilyExamples.xcodeproj";
+    for (const file of [pkg + "/Package.swift", pkg + "/Sources", pkg + "/Tests",
+        app + "/" + project + "/project.pbxproj", app + "/LilyExamples", app + "/LilyExamplesUITests"]) {
+        fs.cpSync(path.join(root, file), path.join(temp, file), { recursive: true });
+    }
+    const xcrun = (...args) => JSON.parse(execFileSync("xcrun", args, { encoding: "utf8" }));
+    let destination = process.env.LILY_IOS_DESTINATION;
+    if (!destination) {
+        const { devices } = xcrun("simctl", "list", "devices", "available", "--json");
+        const phones = Object.values(devices).flat().filter((device) => device.name.startsWith("iPhone"));
+        const phone = phones.find((device) => device.state === "Booted") ?? phones.at(-1);
+        if (!phone) throw new Error("SwiftUI tests need an installed iPhone simulator");
+        destination = "platform=iOS Simulator,id=" + phone.udid;
+    }
+    const result = path.join(temp, "ClinicalTransitions.xcresult");
+    execFileSync("xcodebuild", ["-project", project, "-scheme", "LilyExamples", "-destination", destination,
+        "-derivedDataPath", path.join(temp, "DerivedData"), "-resultBundlePath", result,
+        "-parallel-testing-enabled", "NO", "-jobs", "4", "-only-testing:LilyExamplesUITests/ClinicalTransitionTests", "test"],
+        { cwd: path.join(temp, app), stdio: "inherit" });
+    const summary = xcrun("xcresulttool", "get", "test-results", "summary", "--path", result);
+    const count = JSON.parse(read(path.join(temp, app, "LilyExamplesUITests/clinical-transitions.json"))).length;
+    if (!count || summary.passedTests !== count) throw new Error(`SwiftUI: expected ${count} passing tests, got ${summary.passedTests}`);
+    console.log(`Clinical transitions passed: LilyUI (local SwiftPM source, ${count} tests)`);
+}
+
+function verify(framework, temp) {
+    if (framework === "swift") return verifySwift(temp);
+    if (framework === "android") return verifyAndroid(temp);
+    if (framework === "blazor") return verifyBlazor(temp);
+    const catalog = path.join(root, `lily-design-system-${framework}-headless`);
+    const { name, version, devDependencies } = JSON.parse(read(path.join(catalog, "package.json")));
+    const work = path.join(temp, framework);
+    const consumer = path.join(work, "consumer");
+    const installed = path.join(consumer, "node_modules", name);
+    fs.mkdirSync(installed, { recursive: true });
+    fs.symlinkSync(path.join(catalog, "node_modules"), path.join(work, "node_modules"), "dir");
+    // Solid's plugin discovers packages which need the browser runtime from the consumer manifest.
+    fs.writeFileSync(path.join(consumer, "package.json"), JSON.stringify({
+        private: true, type: "module", dependencies: { [name]: version }, devDependencies,
+    }));
+    console.log(`\nBuilding ${name}@${version}`);
+    execFileSync("pnpm", ["run", "build"], { cwd: catalog, stdio: "inherit" });
+    const from = framework === "angular" ? path.join(catalog, "dist") : catalog;
+    const [packed] = JSON.parse(execFileSync("npm",
+        ["pack", "--offline", "--ignore-scripts", "--json", "--pack-destination", work, "--cache", path.join(temp, "cache")],
+        { cwd: from, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 }));
+    if (packed.name !== name || packed.version !== version) throw new Error(`Wrong package: ${packed.id}`);
+    execFileSync("tar", ["-xzf", path.join(work, packed.filename), "--strip-components=1", "-C", installed]);
+
+    const copy = (file) => fs.copyFileSync(path.join(catalog, file), path.join(consumer, file));
+    for (const file of fs.readdirSync(catalog)) {
+        if (/^(?:vite(?:st)?\.config|vitest-setup|svelte\.config)\.[jt]s$|^tsconfig(?:\.spec)?\.json$/.test(file)) copy(file);
+    }
+    const args = ["run", "--maxWorkers", "1"];
+    if (framework === "svelte" || framework === "solid") {
+        // The consumer's Vite plugin compiles the .svelte or JSX sources exported by these packages.
+        const config = framework === "svelte" ? "vite.config.js" : "vitest.config.ts";
+        const inline = framework === "solid" ? [name, "@solidjs/testing-library", "@solidjs/web", "solid-js"] : [name];
+        fs.writeFileSync(path.join(consumer, "consumer.config.js"), [
+            `import config from "./${config}";`,
+            `config.test.server = { deps: { inline: ${JSON.stringify(inline)} } };`,
+            "export default config;",
+        ].join("\n"));
+        args.push("--config", "consumer.config.js");
+    }
+    fs.mkdirSync(path.join(consumer, "components"));
+    const directory = framework === "web-components" ? "." : "components";
+    const tests = fs.readdirSync(path.join(catalog, directory)).filter((file) => /^clinical-transitions\.(test|spec)\.tsx?$/.test(file));
+    if (tests.length !== 1) throw new Error(`${name}: expected one transition suite`);
+    const runner = path.join(directory, tests[0]);
+    const source = read(path.join(catalog, runner));
+    fs.writeFileSync(path.join(consumer, runner), consumerTest(source, name, framework));
+    fs.copyFileSync(path.join(root, "shared/clinical-transitions.ts"), path.join(consumer, "clinical-transitions.ts"));
+    if (framework === "angular") copy("components/dev-warning.ts"); // afterEach resets the test's warning cache
+    args.push(runner);
+    if (framework === "angular") args.push("--project", "unit");
+    execFileSync(path.join(catalog, "node_modules/.bin/vitest"), args, { cwd: consumer, stdio: "inherit" });
+    console.log(`Packed clinical transitions passed: ${packed.id}`);
+}
+
+for (const name of selected) if (!frameworks.includes(name)) throw new Error(`Unknown framework: ${name}`);
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), "lily-packed-clinical-"));
+try {
+    for (const framework of selected.length ? selected : frameworks) verify(framework, temp);
+} finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+}

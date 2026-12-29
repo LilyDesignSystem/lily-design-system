@@ -23,7 +23,7 @@ final class AccessibilityAuditTests: XCTestCase {
         return false
     }
 
-    private func launch(textSize: String? = nil) -> XCUIApplication {
+    @MainActor private func launch(textSize: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
         app.launch()

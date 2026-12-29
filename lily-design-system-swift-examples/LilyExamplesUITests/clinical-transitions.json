@@ -1,0 +1,451 @@
+[
+  {
+    "id": "HC-T1",
+    "rules": ["HC-C16", "HC-C12"],
+    "finding": "P50-T1",
+    "component": "observation-view",
+    "title": "a result shown, then masked, then permitted again",
+    "steps": [
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "final"
+        },
+        "expect": { "shows": ["Potassium", "7.1", "Critical"] }
+      },
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "masked",
+          "statusLabel": "Withheld"
+        },
+        "expect": {
+          "shows": ["Potassium", "Withheld"],
+          "hides": ["7.1", "Critical", "3.5", "mmol"],
+          "absent": ["meter", "del", "[data-interpretation]"]
+        }
+      },
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "final"
+        },
+        "expect": { "shows": ["7.1", "Critical"], "hides": ["Withheld"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T2",
+    "rules": ["HC-C16", "HC-C13"],
+    "finding": "P50-T1",
+    "component": "observation-view",
+    "title": "a result shown, then entered in error",
+    "steps": [
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "final"
+        },
+        "expect": { "shows": ["7.1"] }
+      },
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "entered-in-error",
+          "statusLabel": "Entered in error"
+        },
+        "expect": {
+          "shows": ["Entered in error"],
+          "hides": ["7.1", "Critical", "3.5", "mmol"],
+          "absent": ["meter", "del", "[data-interpretation]"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "HC-T3",
+    "rules": ["HC-C16"],
+    "finding": "P50-T1",
+    "component": "observation-view",
+    "title": "a preliminary result corrected, then final",
+    "steps": [
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": "Preliminary"
+        },
+        "expect": { "shows": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "140",
+          "unit": "mmol/L",
+          "status": "corrected",
+          "statusLabel": "Corrected",
+          "previousValue": "150",
+          "previousLabel": "Was"
+        },
+        "expect": { "shows": ["140", "Corrected", "150"], "hides": ["Preliminary"] }
+      },
+      {
+        "props": { "label": "Sodium", "value": "140", "unit": "mmol/L", "status": "final" },
+        "expect": { "shows": ["140"], "hides": ["150", "Corrected", "Was"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T4",
+    "rules": ["HC-C16"],
+    "finding": "P50-T1",
+    "component": "observation-view",
+    "title": "one patient's result replaced by another's",
+    "steps": [
+      {
+        "props": {
+          "label": "Potassium",
+          "value": "7.1",
+          "unit": "mmol/L",
+          "interpretation": "HH",
+          "flagLabel": "Critical",
+          "range": "3.5–5.3",
+          "meterValue": 7.1,
+          "meterMin": 2,
+          "meterMax": 8,
+          "status": "final"
+        },
+        "expect": { "shows": ["Potassium", "7.1"] }
+      },
+      {
+        "props": { "label": "Glucose", "value": "5.2", "unit": "mmol/L", "status": "final" },
+        "expect": {
+          "shows": ["Glucose", "5.2"],
+          "hides": ["Potassium", "7.1", "Critical", "3.5"],
+          "absent": ["meter", "del", "[data-interpretation]"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "HC-T5",
+    "rules": ["HC-C14"],
+    "finding": "P50-T4",
+    "component": "observation-view",
+    "title": "a preliminary result whose words go blank and come back",
+    "steps": [
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": "Preliminary"
+        },
+        "expect": { "shows": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": ""
+        },
+        "expect": { "shows": ["Sodium"], "hides": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": "   "
+        },
+        "expect": { "shows": ["Sodium"], "hides": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": " "
+        },
+        "expect": { "shows": ["Sodium"], "hides": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": "​"
+        },
+        "expect": { "shows": ["Sodium"], "hides": ["150", "Preliminary"] }
+      },
+      {
+        "props": {
+          "label": "Sodium",
+          "value": "150",
+          "unit": "mmol/L",
+          "status": "preliminary",
+          "statusLabel": "Preliminary"
+        },
+        "expect": { "shows": ["150", "Preliminary"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T6",
+    "rules": ["HC-C17"],
+    "finding": "P50-T2",
+    "component": "record-list",
+    "title": "a list with an entry that is then said to have none known, unavailable, and known again",
+    "steps": [
+      {
+        "props": {
+          "status": "known",
+          "statusLabel": "Allergies recorded",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Penicillin" }],
+        "expect": { "shows": ["Penicillin"] }
+      },
+      {
+        "props": {
+          "status": "none-known",
+          "statusLabel": "None known",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Penicillin" }],
+        "expect": {
+          "shows": ["Penicillin", "Conflicting record: check the allergies"],
+          "hides": ["None known"]
+        }
+      },
+      {
+        "props": {
+          "status": "unavailable",
+          "statusLabel": "Could not be loaded",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Penicillin" }],
+        "expect": { "shows": ["Penicillin"], "hides": ["None known"] }
+      },
+      {
+        "props": {
+          "status": "known",
+          "statusLabel": "Allergies recorded",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Penicillin" }],
+        "expect": { "shows": ["Penicillin"], "hides": ["None known", "Conflicting record"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T7",
+    "rules": ["HC-C17"],
+    "finding": "P50-T2",
+    "component": "record-list",
+    "title": "one patient's entry, then another patient with none known, then an entry entered in error",
+    "steps": [
+      {
+        "props": {
+          "status": "known",
+          "statusLabel": "Allergies recorded",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Penicillin" }],
+        "expect": { "shows": ["Penicillin"] }
+      },
+      {
+        "props": {
+          "status": "none-known",
+          "statusLabel": "None known",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [],
+        "expect": { "shows": ["None known"], "hides": ["Penicillin", "Conflicting record"] }
+      },
+      {
+        "props": {
+          "status": "none-known",
+          "statusLabel": "None known",
+          "conflictLabel": "Conflicting record: check the allergies"
+        },
+        "entries": [{ "text": "Latex", "state": "entered-in-error" }],
+        "expect": { "shows": ["None known", "Latex"], "hides": ["Conflicting record"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T8",
+    "rules": ["HC-C15"],
+    "finding": "P50-T3",
+    "component": "decision-support-card",
+    "title": "a reason chosen, then a new card: the reason is cleared and a dismissal is refused",
+    "steps": [
+      {
+        "props": {
+          "cardId": "patient-1/card-1",
+          "summary": "Penicillin allergy recorded",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [
+            { "code": "reason-a", "display": "Allergy checked with the patient" },
+            { "code": "reason-b", "display": "Not relevant to this patient" }
+          ],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "choose": "reason-a" },
+        "expect": { "chosen": "reason-a" }
+      },
+      {
+        "props": {
+          "cardId": "patient-2/card-1",
+          "summary": "Renal dose check",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [
+            { "code": "reason-a", "display": "Allergy checked with the patient" },
+            { "code": "reason-b", "display": "Not relevant to this patient" }
+          ],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "dismiss": true },
+        "expect": { "chosen": "", "dismissed": null, "hides": ["Penicillin allergy recorded"] }
+      }
+    ]
+  },
+  {
+    "id": "HC-T9",
+    "rules": ["HC-C15"],
+    "finding": "P50-T3",
+    "component": "decision-support-card",
+    "title": "a reason chosen, then no longer offered",
+    "steps": [
+      {
+        "props": {
+          "cardId": "patient-1/card-1",
+          "summary": "Penicillin allergy recorded",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [
+            { "code": "reason-a", "display": "Allergy checked with the patient" },
+            { "code": "reason-b", "display": "Not relevant to this patient" }
+          ],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "choose": "reason-a" },
+        "expect": { "chosen": "reason-a" }
+      },
+      {
+        "props": {
+          "cardId": "patient-1/card-1",
+          "summary": "Penicillin allergy recorded",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [{ "code": "reason-b", "display": "Not relevant to this patient" }],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "dismiss": true },
+        "expect": { "chosen": "", "dismissed": null }
+      }
+    ]
+  },
+  {
+    "id": "HC-T10",
+    "rules": ["HC-C15"],
+    "finding": "P50-T3",
+    "component": "decision-support-card",
+    "title": "a reason chosen, then the same card's reasons given again: it is kept and sent",
+    "steps": [
+      {
+        "props": {
+          "cardId": "patient-1/card-1",
+          "summary": "Penicillin allergy recorded",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [
+            { "code": "reason-a", "display": "Allergy checked with the patient" },
+            { "code": "reason-b", "display": "Not relevant to this patient" }
+          ],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "choose": "reason-a" },
+        "expect": { "chosen": "reason-a" }
+      },
+      {
+        "props": {
+          "cardId": "patient-1/card-1",
+          "summary": "Penicillin allergy recorded",
+          "indicator": "critical",
+          "indicatorLabel": "Critical",
+          "sourceLabel": "Allergy service",
+          "dismissLabel": "Dismiss",
+          "overrideReasons": [
+            { "code": "reason-a", "display": "Allergy checked with the patient" },
+            { "code": "reason-b", "display": "Not relevant to this patient" }
+          ],
+          "overrideReasonLabel": "Reason for dismissing"
+        },
+        "act": { "dismiss": true },
+        "expect": { "chosen": "reason-a", "dismissed": "reason-a" }
+      }
+    ]
+  }
+]

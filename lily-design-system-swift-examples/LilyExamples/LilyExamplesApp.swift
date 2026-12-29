@@ -8,7 +8,17 @@ import SwiftUI
 @main
 struct LilyExamplesApp: App {
     var body: some Scene {
-        WindowGroup { CatalogScreen() }
+        WindowGroup {
+            #if DEBUG
+            if let input = ProcessInfo.processInfo.environment["LILY_CLINICAL_STEPS"] {
+                ClinicalTransitionHost(input: input)
+            } else {
+                CatalogScreen()
+            }
+            #else
+            CatalogScreen()
+            #endif
+        }
     }
 }
 

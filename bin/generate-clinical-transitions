@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The clinical state transitions, published per runtime and package version (tasks.md P50-T6): writes
 // spec/healthcare-ui/transitions.md from shared/clinical-transitions.ts, the one table every runner reads, and from each
-// runner's package.json.
+// runner's package manifest. Blazor, Android and SwiftUI read generated JSON copies in their test projects.
 //
 //   bin/generate-clinical-transitions          write the page
 //   bin/generate-clinical-transitions --check  exit 1 when the page is stale, a runner is missing, or a runner's package does
@@ -26,8 +26,6 @@ const RUNNERS = [
     ["Angular", "lily-design-system-angular-headless", "components/clinical-transitions.spec.ts", "setInput, or a host's signal"],
     ["Web Components", "lily-design-system-web-components-headless", "clinical-transitions.test.ts", "attributes set and removed"],
 ];
-// Runtimes with these components whose runner is still to come.
-const NOT_YET = "Blazor, Alpine.js, the Nunjucks client script, Swift and Kotlin";
 
 const words = (value) => {
     if (typeof value !== "string") return JSON.stringify(value);
@@ -69,6 +67,56 @@ async function main() {
             problems.push(`${pkg}/clinical-transitions.ts differs from shared/; run bin/sync-shared-modules`);
         return `| ${runtime} | \`${manifest.name}\` | ${manifest.version} | [\`${runner}\`](../../${pkg}/${runner}) | ${how} |`;
     });
+    const blazor = "lily-design-system-blazor-headless";
+    const tests = "tests/LilyBlazorHeadless.Tests";
+    const runner = `${tests}/ClinicalTransitionTests.cs`;
+    if (!fs.existsSync(path.join(top, blazor, runner))) problems.push(`${blazor}/${runner} is missing`);
+    const project = fs.readFileSync(path.join(top, blazor, "src/LilyBlazorHeadless/LilyBlazorHeadless.csproj"), "utf8");
+    const id = project.match(/<PackageId>([^<]+)<\/PackageId>/)?.[1];
+    const version = project.match(/<Version>([^<]+)<\/Version>/)?.[1];
+    if (!id || !version) problems.push("Missing Blazor package id or version");
+    rows.push(`| Blazor | \`${id}\` | ${version} | [\`${runner}\`](../../${blazor}/${runner}) | bUnit parameter and child content updates |`);
+
+    const android = "lily-design-system-kotlin";
+    const compose = "lily-compose/src/test";
+    const kotlinRunner = `${compose}/kotlin/io/github/lilydesignsystem/compose/ClinicalTransitionTest.kt`;
+    const gradle = fs.readFileSync(path.join(top, android, "build.gradle.kts"), "utf8");
+    const group = gradle.match(/^group = "([^"]+)"/m)?.[1];
+    const properties = fs.readFileSync(path.join(top, android, "gradle.properties"), "utf8");
+    const kotlinVersion = properties.match(/^lilyVersion=(\S+)/m)?.[1];
+    if (!group || !kotlinVersion) problems.push("Missing Android Maven group or version");
+    const swift = "lily-design-system-swift-examples";
+    const uiTests = "LilyExamplesUITests";
+    const swiftRunner = `${uiTests}/ClinicalTransitionTests.swift`;
+    const manifest = fs.readFileSync(path.join(top, "lily-design-system-swift/Package.swift"), "utf8");
+    if (!manifest.includes('.library(name: "LilyUI"')) problems.push("Missing SwiftPM LilyUI product");
+    if (!fs.existsSync(path.join(top, swift, "LilyExamples/ClinicalTransitionHost.swift"))) problems.push("Missing SwiftUI test host");
+    for (const runner of [`${android}/${kotlinRunner}`, `${swift}/${swiftRunner}`]) {
+        const file = path.join(top, runner);
+        if (!fs.existsSync(file)) {
+            problems.push(`${runner} is missing`);
+            continue;
+        }
+        const source = fs.readFileSync(file, "utf8");
+        for (const { id } of TRANSITIONS)
+            if (!source.includes(`runTransition("${id}")`)) problems.push(`${runner} has no test for ${id}`);
+    }
+    rows.push(`| Android (Kotlin) | \`${group}:lily-compose\` | ${kotlinVersion} | [\`${kotlinRunner}\`](../../${android}/${kotlinRunner}) | Compose recomposition under Robolectric |`);
+    rows.push(`| SwiftUI (iOS) | \`LilyUI\` | local SwiftPM source (untagged) | [\`${swiftRunner}\`](../../${swift}/${swiftRunner}) | SwiftUI state updates under XCUITest |`);
+
+    const fixtures = [
+        path.join(top, blazor, tests, "clinical-transitions.json"),
+        path.join(top, android, compose, "resources/clinical-transitions.json"),
+        path.join(top, swift, uiTests, "clinical-transitions.json"),
+    ];
+    const json = execFileSync(path.join(top, "node_modules/.bin/prettier"), ["--stdin-filepath", fixtures[0]], {
+        input: JSON.stringify(TRANSITIONS),
+        encoding: "utf8",
+    });
+    for (const fixture of fixtures) {
+        if (check && (!fs.existsSync(fixture) || fs.readFileSync(fixture, "utf8") !== json))
+            problems.push(`${path.relative(top, fixture)} is stale; run bin/generate-clinical-transitions`);
+    }
     const lines = [
         "# Clinical state transitions",
         "",
@@ -79,14 +127,33 @@ async function main() {
         "list told it has none known while it holds an entry, an override reason kept for the next alert, a blank label taken for",
         "words. Each transition below is one mounted component given one complete set of props after another; a prop a step does not",
         "name is removed. The same table, [`shared/clinical-transitions.ts`](../../shared/clinical-transitions.ts), is run in each",
-        "runtime through that framework's own update, and checked the same way. Each id is in the",
+        "runtime through that framework's own update. The mobile exception is described below. Each id is in the",
         "[requirements register](requirements.md#clinical-state-transitions).",
         "",
         "## Where it runs",
         "",
-        "Run as each package's own tests, from source, at the version shown. Each runner was shown to fail with a planted defect for",
+        "The source suites run as part of each package's tests. To check the packages themselves, run",
+        "[`bin/test-packed-clinical-transitions`](../../bin/test-packed-clinical-transitions) after installing the test dependencies.",
+        "It builds the libraries locally and runs the same tests in temporary consumers. It accepts one or more of",
+        "`svelte`, `react`, `vue`, `solid`, `angular`, `web-components`, `blazor`, `android` and `swift`. With no arguments it runs all nine.",
+        "The npm checks use the public exports from tarballs. Blazor uses a private local NuGet feed with a fresh cache.",
+        "Android uses the release AAR and the JVM core JAR. Swift uses a copy of the local SwiftPM package in an iOS",
+        "simulator on macOS. Set `LILY_IOS_DESTINATION` to select a specific iPhone simulator.",
+        "SwiftPM versions come from export tags. These results cover the working tree only. No package is published.",
+        "",
+        "Each source runner was shown to fail with a planted defect for",
         "each rule: a blank label taken for words (HC-C14), no conflict found (HC-C17), the status read once at mount (HC-C16) and one",
-        `identity for every card (HC-C15). Not yet run: ${NOT_YET}.`,
+        "identity for every card (HC-C15).",
+        "",
+        "**Mobile exception for HC-T6, step 3.** The shared step expects the supplied entry to remain visible when",
+        "the list becomes unavailable. Compose and SwiftUI show the status alone. Both tests check that the entry and conflict",
+        "message are absent and that the entry returns when the list becomes known again. This difference is open for review.",
+        "The Android tests read text and accessibility descriptions, inspect strikethrough and meter rendering, and",
+        "exercise radio selection and dismissal. HTML attributes have no direct equivalent in Compose.",
+        "The iOS tests read accessibility snapshots and observation style inputs and operate the reason picker and dismiss button.",
+        "",
+        "Alpine.js ships static snippets for these components. Nunjucks renders fresh HTML on the server. Neither package",
+        "provides a client update for these three components, so neither is counted as a mounted runner.",
         "",
         "| Runtime | Package | Version | Runner | Each step applied by |",
         "| ------- | ------- | ------- | ------ | -------------------- |",
@@ -113,12 +180,16 @@ async function main() {
             console.error(problems.join("\n"));
             process.exit(1);
         }
-        console.log(`generate-clinical-transitions: ${TRANSITIONS.length} transitions, ${RUNNERS.length} runtimes, current`);
+        console.log(`generate-clinical-transitions: ${TRANSITIONS.length} transitions, ${rows.length} runtimes, current`);
         return;
     }
     if (problems.length) {
         console.error(problems.join("\n"));
         process.exit(1);
+    }
+    for (const fixture of fixtures) {
+        fs.mkdirSync(path.dirname(fixture), { recursive: true });
+        fs.writeFileSync(fixture, json);
     }
     fs.writeFileSync(out, text);
     console.log(`wrote ${path.relative(top, out)}`);

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Check the evidence rules without inspecting the full catalog."""
 from pathlib import Path
-import re
 import runpy
 import unittest
 
@@ -14,6 +13,8 @@ class EvidenceTests(unittest.TestCase):
         for prefix in ["", "@MainActor ", "@MainActor\n"]:
             with self.subTest(prefix=prefix):
                 self.assertEqual(citations("// HC-C10\n" + prefix + "@Test func contents() {}"), {"HC-C10"})
+                self.assertEqual(citations("// HC-T1\n" + prefix + "func testMasked() throws {}"), {"HC-T1"})
+        self.assertEqual(citations("// HC-T1\nfunc testHelper(value: String) {}"), set())
         self.assertEqual(citations("// HC-C10\n@MainActor func helper() {}\n@Test func other() {}"), set())
 
     def test_runtime_and_file_patterns_cover_the_catalogs(self):
@@ -21,14 +22,16 @@ class EvidenceTests(unittest.TestCase):
             ("React", "lily-design-system-react-headless/ssr-tests/summary.ssr.tsx"),
             ("Svelte", "lily-design-system-svelte-headless/ssr-tests/summary.ssr.ts"),
             ("Blazor", "lily-design-system-blazor-headless/tests/js/combobox.test.mjs"),
+            ("Swift", "lily-design-system-swift-examples/LilyExamplesUITests/ClinicalTransitionTests.swift"),
             ("MAUI", "lily-design-system-maui/tests/SummaryTests.cs"),
             ("HTML", "lily-design-system-html-headless/components/summary.test.js"),
             ("Alpine", "lily-design-system-alpine-headless/components/summary.test.js"),
         ]:
             with self.subTest(path=path):
                 self.assertRegex(path, checker["TEST_FILE"])
-                self.assertEqual([runtime for runtime, pat in checker["RUNTIMES"] if re.search(pat, path)], [name])
+                self.assertEqual([runtime for runtime, pat in checker["RUNTIMES"] if checker["belongs_to_runtime"](runtime, pat, path)], [name])
         self.assertNotRegex("components/summary.ts", checker["TEST_FILE"])
+        self.assertFalse(checker["belongs_to_runtime"]("Swift", "-swift", "lily-design-system-swift-examples/CopyTests.swift"))
 
 
 if __name__ == "__main__":

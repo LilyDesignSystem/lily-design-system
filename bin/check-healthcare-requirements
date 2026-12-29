@@ -30,7 +30,7 @@ ID = re.compile(r"^HC-[A-Z]\d+$")
 CITATION = re.compile(r"\bHC-[A-Z]\d+\b")
 TEST_FILE = re.compile(r"(\.(?:test|spec|ssr)\.(?:tsx?|m?js)|Tests\.cs|Tests\.swift|Test\.kt)$")
 NAMED = re.compile(r"""\b(?:test|it|describe)\b(?:\.\w+)*\s*(?:\((?:[^()"'`]|\([^()]*\)|"[^"]*"|'[^']*'|`[^`]*`)*?\)\s*)?\(\s*(["'`])((?:(?!\1).)*)\1""", re.S)
-TEST_LINE = re.compile(r"^\s*(?:(?:@MainActor\s+)?@Test\b|\[(?:Fact|Theory)\b|(?:test|it|describe)\b)")
+TEST_LINE = re.compile(r"^\s*(?:(?:@MainActor\s+)?(?:@Test\b|func\s+test\w*\s*\(\s*\))|\[(?:Fact|Theory)\b|(?:test|it|describe)\b)")
 # One column per runtime whose tests may cite an id, and the paths that belong to it.
 RUNTIMES = [
     ("Shared", r"^shared/"),
@@ -44,7 +44,7 @@ RUNTIMES = [
     ("HTML", r"-html-headless"),
     ("Alpine", r"-alpine-headless"),
     ("Blazor", r"-blazor-"),
-    ("Swift", r"-swift/"),
+    ("Swift", r"-swift(?:-examples)?/"),
     ("Kotlin", r"-kotlin/"),
     ("MAUI", r"-maui/"),
     ("Browser", r"/e2e/"),
@@ -72,6 +72,13 @@ def citations(text, script=False):
         elif line.strip():
             pending = set()
     return cited
+
+
+def belongs_to_runtime(name, pattern, path):
+    # Web example apps copy catalog tests. The iOS app hosts the original SwiftUI XCTest suite.
+    if "-examples/" in path and name != "Browser" and not path.startswith("lily-design-system-swift-examples/LilyExamplesUITests/"):
+        return False
+    return bool(re.search(pattern, path))
 
 
 def table(where, ids):
@@ -134,9 +141,8 @@ def main() -> int:
         for cited in sorted(set(CITATION.findall(text))):
             if cited not in seen:
                 errors.append(f"{path} cites {cited}, which the register does not have")
-        # An example app's copy of a catalog's test is not another runtime's.
         for name, pattern in RUNTIMES:
-            if re.search(pattern, path) and not (name != "Browser" and "-examples/" in path):
+            if belongs_to_runtime(name, pattern, path):
                 # shared/ tests copied into a package are the shared test, not the package's own.
                 copied = name not in ("Shared", "Browser") and (TOP / "shared" / Path(path).name.replace(".spec.ts", ".test.ts")).exists()
                 for cited in () if copied else citations(text):

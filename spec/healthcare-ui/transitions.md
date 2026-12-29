@@ -7,23 +7,45 @@
 list told it has none known while it holds an entry, an override reason kept for the next alert, a blank label taken for
 words. Each transition below is one mounted component given one complete set of props after another; a prop a step does not
 name is removed. The same table, [`shared/clinical-transitions.ts`](../../shared/clinical-transitions.ts), is run in each
-runtime through that framework's own update, and checked the same way. Each id is in the
+runtime through that framework's own update. The mobile exception is described below. Each id is in the
 [requirements register](requirements.md#clinical-state-transitions).
 
 ## Where it runs
 
-Run as each package's own tests, from source, at the version shown. Each runner was shown to fail with a planted defect for
-each rule: a blank label taken for words (HC-C14), no conflict found (HC-C17), the status read once at mount (HC-C16) and one
-identity for every card (HC-C15). Not yet run: Blazor, Alpine.js, the Nunjucks client script, Swift and Kotlin.
+The source suites run as part of each package's tests. To check the packages themselves, run
+[`bin/test-packed-clinical-transitions`](../../bin/test-packed-clinical-transitions) after installing the test dependencies.
+It builds the libraries locally and runs the same tests in temporary consumers. It accepts one or more of
+`svelte`, `react`, `vue`, `solid`, `angular`, `web-components`, `blazor`, `android` and `swift`. With no arguments it runs all nine.
+The npm checks use the public exports from tarballs. Blazor uses a private local NuGet feed with a fresh cache.
+Android uses the release AAR and the JVM core JAR. Swift uses a copy of the local SwiftPM package in an iOS
+simulator on macOS. Set `LILY_IOS_DESTINATION` to select a specific iPhone simulator.
+SwiftPM versions come from export tags. These results cover the working tree only. No package is published.
 
-| Runtime        | Package                                     | Version | Runner                                                                                                                         | Each step applied by         |
-| -------------- | ------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
-| Svelte         | `@lilydesignsystem/svelte-headless`         | 0.27.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)  | rerender with new props      |
-| React          | `@lilydesignsystem/react-headless`          | 0.21.0  | [`components/clinical-transitions.test.tsx`](../../lily-design-system-react-headless/components/clinical-transitions.test.tsx) | rerender with new props      |
-| Vue            | `@lilydesignsystem/vue-headless`            | 0.21.0  | [`components/clinical-transitions.test.ts`](../../lily-design-system-vue-headless/components/clinical-transitions.test.ts)     | reactive props and slot      |
-| Solid          | `@lilydesignsystem/solid-headless`          | 0.12.0  | [`components/clinical-transitions.test.tsx`](../../lily-design-system-solid-headless/components/clinical-transitions.test.tsx) | a signal holding the props   |
-| Angular        | `@lilydesignsystem/angular-headless`        | 0.23.0  | [`components/clinical-transitions.spec.ts`](../../lily-design-system-angular-headless/components/clinical-transitions.spec.ts) | setInput, or a host's signal |
-| Web Components | `@lilydesignsystem/web-components-headless` | 0.23.0  | [`clinical-transitions.test.ts`](../../lily-design-system-web-components-headless/clinical-transitions.test.ts)                | attributes set and removed   |
+Each source runner was shown to fail with a planted defect for
+each rule: a blank label taken for words (HC-C14), no conflict found (HC-C17), the status read once at mount (HC-C16) and one
+identity for every card (HC-C15).
+
+**Mobile exception for HC-T6, step 3.** The shared step expects the supplied entry to remain visible when
+the list becomes unavailable. Compose and SwiftUI show the status alone. Both tests check that the entry and conflict
+message are absent and that the entry returns when the list becomes known again. This difference is open for review.
+The Android tests read text and accessibility descriptions, inspect strikethrough and meter rendering, and
+exercise radio selection and dismissal. HTML attributes have no direct equivalent in Compose.
+The iOS tests read accessibility snapshots and observation style inputs and operate the reason picker and dismiss button.
+
+Alpine.js ships static snippets for these components. Nunjucks renders fresh HTML on the server. Neither package
+provides a client update for these three components, so neither is counted as a mounted runner.
+
+| Runtime          | Package                                     | Version                         | Runner                                                                                                                                                                                                                   | Each step applied by                      |
+| ---------------- | ------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Svelte           | `@lilydesignsystem/svelte-headless`         | 0.27.0                          | [`components/clinical-transitions.test.ts`](../../lily-design-system-svelte-headless/components/clinical-transitions.test.ts)                                                                                            | rerender with new props                   |
+| React            | `@lilydesignsystem/react-headless`          | 0.21.0                          | [`components/clinical-transitions.test.tsx`](../../lily-design-system-react-headless/components/clinical-transitions.test.tsx)                                                                                           | rerender with new props                   |
+| Vue              | `@lilydesignsystem/vue-headless`            | 0.21.0                          | [`components/clinical-transitions.test.ts`](../../lily-design-system-vue-headless/components/clinical-transitions.test.ts)                                                                                               | reactive props and slot                   |
+| Solid            | `@lilydesignsystem/solid-headless`          | 0.12.0                          | [`components/clinical-transitions.test.tsx`](../../lily-design-system-solid-headless/components/clinical-transitions.test.tsx)                                                                                           | a signal holding the props                |
+| Angular          | `@lilydesignsystem/angular-headless`        | 0.23.0                          | [`components/clinical-transitions.spec.ts`](../../lily-design-system-angular-headless/components/clinical-transitions.spec.ts)                                                                                           | setInput, or a host's signal              |
+| Web Components   | `@lilydesignsystem/web-components-headless` | 0.23.0                          | [`clinical-transitions.test.ts`](../../lily-design-system-web-components-headless/clinical-transitions.test.ts)                                                                                                          | attributes set and removed                |
+| Blazor           | `LilyDesignSystem.Blazor.Headless`          | 0.19.0                          | [`tests/LilyBlazorHeadless.Tests/ClinicalTransitionTests.cs`](../../lily-design-system-blazor-headless/tests/LilyBlazorHeadless.Tests/ClinicalTransitionTests.cs)                                                        | bUnit parameter and child content updates |
+| Android (Kotlin) | `com.lilydesignsystem:lily-compose`         | 0.1.0                           | [`lily-compose/src/test/kotlin/io/github/lilydesignsystem/compose/ClinicalTransitionTest.kt`](../../lily-design-system-kotlin/lily-compose/src/test/kotlin/io/github/lilydesignsystem/compose/ClinicalTransitionTest.kt) | Compose recomposition under Robolectric   |
+| SwiftUI (iOS)    | `LilyUI`                                    | local SwiftPM source (untagged) | [`LilyExamplesUITests/ClinicalTransitionTests.swift`](../../lily-design-system-swift-examples/LilyExamplesUITests/ClinicalTransitionTests.swift)                                                                         | SwiftUI state updates under XCUITest      |
 
 ## Transitions
 

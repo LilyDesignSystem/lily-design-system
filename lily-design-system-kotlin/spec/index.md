@@ -19,6 +19,13 @@ criteria. Tasks: [tasks.md Phase 45](../../tasks.md#phase-45--android-kotlin-202
 - [ ] An "Android" section in each shipped component's `components/{slug}/AGENTS.md`.
 - [ ] Published to Maven Central (P45-T6; needs approval).
 
+## Clinical transitions
+
+The [Compose runner](../lily-compose/src/test/kotlin/io/github/lilydesignsystem/compose/ClinicalTransitionTest.kt) updates
+one composition per case under Robolectric. The [shared cases](../../spec/healthcare-ui/transitions.md) include one
+open difference. In HC-T6 step 3 the mobile list shows only its unavailable status while web lists retain supplied entries.
+Run `./gradlew :lily-compose:testDebugUnitTest --tests '*ClinicalTransitionTest'` to check the ten cases.
+
 ## Decisions
 
 - **Foundation only.** Compose has an unstyled layer, so `lily-compose` is headless in the web's sense; the look comes from

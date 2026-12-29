@@ -186,6 +186,13 @@ labels the specification does not supply). Its needs, against Phase 27 (tasks [P
 (tested, checked, guide, untested, declined) and the tests that cite it, for an adopter's clinical safety case.
 `bin/check-healthcare-requirements` (in `bin/test`) keeps the register and the tests in step.
 
+The [clinical transition tests](transitions.md) apply a sequence of updates to one mounted component in seven web
+runtimes, Android Compose and SwiftUI. Blazor (bUnit), Android (Robolectric) and iOS (XCUITest) read JSON copies of the steps from
+`shared/clinical-transitions.ts`. HC-T6 step 3 differs on Android and iOS. An unavailable list shows the status alone,
+while web lists also show the supplied entry. This difference is open for review.
+Run `bin/generate-clinical-transitions` after changing the table or a runner’s package version. Its `--check`
+mode verifies all three JSON fixtures, the TypeScript copies and the published table.
+
 ## Adopter guide
 
 [docs/patterns/healthcare/index.md](../../docs/patterns/healthcare/index.md): what Lily does and does not do, alert tiering,
