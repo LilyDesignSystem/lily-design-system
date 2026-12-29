@@ -195,12 +195,25 @@ describe("time zones", () => {
         expect(zonedUtcTime({ time, timeZone }, date)).toBe(utc);
     });
 
-    // What a skipped time should give is undecided (tasks.md P65-T23): this pins only that it does not fail.
-    test("a time the clocks skipped still reads as a time of day", () => {
-        expect(zonedUtcTime({ time: "02:30", timeZone: "America/New_York" }, "2026-03-08")).toMatch(
-            /^\d\d:\d\d$/,
-        );
-    });
+    // P105-T3: a skipped wall time moves forward by the gap in every zone (Temporal's `compatible` rule),
+    // so it sorts after the transition in both positive-offset (Paris) and negative-offset (New York) zones.
+    test.each([
+        ["Europe/Paris", "2026-03-29", "01:59", "02:30", "03:00", "03:30", "01:30"],
+        ["America/New_York", "2026-03-08", "01:59", "02:30", "03:00", "03:30", "07:30"],
+        ["Australia/Sydney", "2026-10-04", "01:59", "02:30", "03:00", "03:30", "16:30"],
+    ])(
+        "skipped wall time in %s on %s moves forward past %s to match %s (%s UTC)",
+        (timeZone, date, before, skipped, after, shifted, utc) => {
+            const beforeM = zonedMinutes({ time: before, timeZone }, date)!;
+            const afterM = zonedMinutes({ time: after, timeZone }, date)!;
+            const skippedM = zonedMinutes({ time: skipped, timeZone }, date)!;
+            const shiftedM = zonedMinutes({ time: shifted, timeZone }, date)!;
+            expect(beforeM).toBeLessThan(afterM);
+            expect(skippedM).toBeGreaterThan(afterM);
+            expect(skippedM).toBe(shiftedM);
+            expect(zonedUtcTime({ time: skipped, timeZone }, date)).toBe(utc);
+        },
+    );
 });
 
 describe("people and files", () => {

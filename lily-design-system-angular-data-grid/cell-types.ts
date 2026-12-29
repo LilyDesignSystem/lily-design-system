@@ -315,7 +315,8 @@ export function zonedMinutes(value: unknown, referenceDate?: string): number | n
 /**
  * The offset in force when the zone's clocks showed `wall` (a local date and time read as UTC). The offsets a day either
  * side are tried, and one counts only if it is the offset at the instant it gives. A time the clocks showed twice is the
- * first of the two. A time they skipped names no instant, and takes the offset found at `wall` itself.
+ * first of the two. A time they skipped names no instant, and moves forward by the gap using the offset before the jump
+ * (the same rule as Temporal's `compatible` disambiguation).
  */
 function wallOffsetMinutes(timeZone: string, wall: number): number | null {
     const near = [-86_400_000, 0, 86_400_000].map((step) =>
@@ -326,8 +327,8 @@ function wallOffsetMinutes(timeZone: string, wall: number): number | null {
     const real = [...new Set(offsets)].filter(
         (o) => zoneOffsetMinutes(timeZone, wall - o * 60000) === o,
     );
-    // The larger offset is the earlier instant.
-    return real.length ? Math.max(...real) : offsets[1];
+    // The larger offset is the earlier instant; for a skipped wall time, offsets[0] is the pre-transition offset.
+    return real.length ? Math.max(...real) : offsets[0];
 }
 
 /** A zoned time as the UTC time of day (`HH:mm`) at a reference date. Null without a valid reference date or value. */

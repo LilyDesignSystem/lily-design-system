@@ -6203,9 +6203,11 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
 - [x] **P105-T2 (P1) Close the "scheduled run failing" issue after a green run.** `gh issue list --app github-actions`
       matches nothing, so each failure opened a new issue and none closed (#630, #631). The script now reads each issue's
       author. Verified with `bin/report-scheduled-run.test`.
-- [ ] **P105-T3 (P3) Sort skipped wall times the same way everywhere.** A time the clocks skip takes the offset found at
+- [x] **P105-T3 (P3) Sort skipped wall times the same way everywhere.** (done 2026-12-29) A time the clocks skip takes the offset found at
       the wall time, so it sorts before 01:59 in Paris and after 03:00 in New York (`wallOffsetMinutes`,
       `shared/cell-types.ts`). Move it forward in every zone, as `Temporal`'s `compatible` rule does. Verify: shared
-      vectors for both zones.
+      vectors for both zones. _(2026-12-29: `wallOffsetMinutes` now uses `offsets[0]` — the pre-transition offset — for
+      skipped wall times, synced to all helper copies via `bin/sync-shared-modules`, and verified with shared vectors for
+      `Europe/Paris`, `America/New_York`, and `Australia/Sydney` in `shared/cell-types.test.ts` with 100% shared coverage.)_
 
 Already tracked elsewhere: coverage floors (P99-T9) and the AngleSharp advisory in the Blazor test projects (P102-T2).
