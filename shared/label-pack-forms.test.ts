@@ -1,5 +1,6 @@
 // The form components' words from a pack (the Roadmaps tracker, "helpers keyed by component props", 2026-12-16).
-/// <reference types="vite/client" />
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
     characterCounterMessages,
@@ -17,10 +18,10 @@ import cy from "./label-packs/cy-001.json";
 import en from "./label-packs/en-001.json";
 import fr from "./label-packs/fr-001.json";
 
-const packs = import.meta.glob<LabelPack>("./label-packs/*.json", {
-    eager: true,
-    import: "default",
-});
+const dir = join(import.meta.dirname, "label-packs");
+const packs = readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => JSON.parse(readFileSync(join(dir, file), "utf8")) as LabelPack);
 
 describe("fieldMessages, recordEditorMessages, recordEditorDialogMessages", () => {
     it("read the pack's forms section in each language", () => {
@@ -50,8 +51,8 @@ describe("fieldMessages, recordEditorMessages, recordEditorDialogMessages", () =
     });
 
     it("every one of the 64 packs has all nine words", () => {
-        expect(Object.keys(packs)).toHaveLength(64);
-        for (const pack of Object.values(packs)) {
+        expect(packs).toHaveLength(64);
+        for (const pack of packs) {
             expect(Object.keys(fieldMessages(pack))).toHaveLength(3);
             expect(Object.keys(recordEditorMessages(pack))).toHaveLength(3);
             expect(recordEditorDialogMessages(pack).closeLabel).toBeTruthy();
@@ -129,7 +130,7 @@ describe("dateFieldMessages, comboboxMessages, fileUploadMessages, passwordToggl
     });
 
     it("every one of the 64 packs has them all, and a count is shown in full", () => {
-        for (const pack of Object.values(packs)) {
+        for (const pack of packs) {
             expect(Object.keys(dateFieldMessages(pack)), pack.locale).toHaveLength(3);
             expect(Object.keys(paginationMessages(pack)), pack.locale).toHaveLength(3);
             expect(passwordToggleMessages(pack).toggleLabel, pack.locale).toBeTruthy();
