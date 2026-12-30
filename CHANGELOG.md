@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (themes):** `components.css` once and a small `{theme}/theme.css` for 68 themes: a theme change downloads about 0.8 KB in place of 62 KB, and a section of a page can wear another theme. The full theme files are unchanged.
+
 - **Added (example):** patient flags in the `/patient-banner` example and pattern: each with its instruction as visible text, an expired one marked in words.
 
 - **Added:** `timeoutDialogMessages(pack)` in the label packs: the heading, message and two button names of a session-timeout warning, 64 languages, unreviewed drafts except English.

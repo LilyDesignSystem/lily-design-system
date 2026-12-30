@@ -81,9 +81,10 @@ for target in os.environ["AGENTS_TARGETS"].split():
         same(top / "AGENTS" / f, top / target / "AGENTS" / f)
 for line in os.environ["THEME_TARGETS"].split():
     target = top / line
-    for f in tree(top / "themes"):
+    themes = [f for f in tree(top / "themes") if f.parts[0] != "shared"]  # a source, not a stylesheet to serve
+    for f in themes:
         same(top / "themes" / f, target / f)
-    for f in set(tree(target)) - set(tree(top / "themes")):
+    for f in set(tree(target)) - set(themes):
         problems.append(f"not in themes/: {(target / f).relative_to(top)}")
 site = top / "lilydesignsystem.github.io/static/assets/themes"
 css = [f for f in tree(top / "themes", "*.css") if len(f.parts) == 1]
@@ -151,7 +152,7 @@ for implementation in $agents_targets; do
 done
 for themes_dest in $theme_targets; do
     mkdir -p "$top/$themes_dest"
-    rsync -a --delete "$top/themes/" "$top/$themes_dest/"
+    rsync -a --delete --exclude=/shared "$top/themes/" "$top/$themes_dest/"
 done
 
 # The docs site loads the same themes at runtime (static/assets/themes/, via

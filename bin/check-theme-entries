@@ -18,7 +18,9 @@
 //   8. lily-design-system-themes/entry-sizes.tsv is stale: a row missing or extra, a byte count different, or a gzip
 //      size more than 3% off (zlib may differ across Node releases and OSes while raw bytes are exact);
 //   9. the sizes block in lily-design-system-themes/index.md differs from the table;
-//  10. the package does not export every entry (./{theme}/{entry}.css), entries.json and the table.
+//  10. the package does not export every entry (./{theme}/{entry}.css), entries.json and the table;
+//  11. components.css or a {theme}/theme.css (sheets.js) cannot be built, does not parse, is over its size limit, or is
+//      not exported.
 //
 // Fix 8 and 9 with bin/generate-theme-entries; never edit an entry, the table or the block by hand.
 //
@@ -39,6 +41,8 @@ const sizesFile = arg("--sizes", gen.TSV);
 const combinedFile = arg("--combined", gen.COMBINED);
 const readmeFile = arg("--readme", gen.README);
 const packageFile = arg("--package", path.join(gen.PKG, "package.json"));
+const SHEET_LIMIT = 30000; // gzip bytes of components.css; 26,800 on 2026-12-30
+const THEME_LIMIT = 4000; // gzip bytes of a {theme}/theme.css; the largest was 3,605
 const PAIRS = [
     ["light", "dark"],
     ["united-kingdom-national-health-service-wales-dhcw-design-system", "united-kingdom-national-health-service-wales-dhcw-design-system-dark"],
@@ -126,12 +130,29 @@ const PAIRS = [
         }
     }
 
+    // 11. The shared component sheet and the small theme files (sheets.js, tasks.md P22-T13).
+    const { sheets } = await import(path.join(gen.PKG, "sheets.js"));
+    const shared = JSON.parse(fs.readFileSync(path.join(gen.top, "themes", "shared", "themes.json"), "utf-8"));
+    try {
+        const files = sheets((slug) => fs.readFileSync(path.join(gen.top, "themes", slug + ".css"), "utf-8"), shared);
+        for (const [name, text] of files) {
+            if (!name.endsWith(".css")) continue;
+            if (lib.serialize(lib.parseCss(text)) !== text) failures.push(name + ": does not parse back to itself");
+            const limit = name === "components.css" ? SHEET_LIMIT : THEME_LIMIT;
+            if (gen.gzipSize(text) > limit) failures.push(name + ": " + gen.gzipSize(text) + " gzip bytes, over its " + limit);
+        }
+    } catch (e) {
+        failures.push("sheets.js: " + e.message);
+    }
+
     // 10. The exports.
     const pkg = JSON.parse(fs.readFileSync(packageFile, "utf-8"));
     const exportsOf = pkg.exports ?? {};
     for (const name of lib.ENTRY_NAMES)
         if (exportsOf["./*/" + name + ".css"] !== "./dist/*/" + name + ".css")
             failures.push("package.json: does not export ./{theme}/" + name + ".css from ./dist/*/" + name + ".css");
+    for (const [from, to] of [["./*/theme.css", "./dist/*/theme.css"], ["./*.css", "./dist/*.css"], ["./sheets.json", "./dist/sheets.json"]])
+        if (exportsOf[from] !== to) failures.push("package.json: does not export " + from + " from " + to);
     if (exportsOf["./entries.json"] !== "./dist/entries.json") failures.push("package.json: does not export ./entries.json");
     if (exportsOf["./entry-sizes.tsv"] !== "./entry-sizes.tsv") failures.push("package.json: does not export ./entry-sizes.tsv");
     if (!(pkg.files ?? []).includes("entry-sizes.tsv")) failures.push("package.json: files does not publish entry-sizes.tsv");

@@ -1577,7 +1577,7 @@ Plan: [plan.md § Phase 22](plan.md#phase-22--lessons-topics-triaged-into-tasks-
       Verify: A recipe test asserts one link and a visible focus indicator. _(2026-11-21: done. `recipes/card/whole-card-link.html`, and a "Whole-card link" section shared verbatim by all 63 themes and pinned by `bin/check-theme`: the link marked `data-lily-card-link` stretches its target over the `card`, other controls stay above it, and the card draws the focus ring. `pages/whole-card-link.html` in the HTML examples app, with `e2e/whole-card-link.spec.ts` in three browsers (one link, the text is its target and the button its own, a 2px ring on keyboard focus); the two theme tests fail without the section.)_
 - [~] **P22-T12 Starters and an Optimize page.** _(Optimize page done 2026-11-19: `/optimize/` distinguishes installed footprint from application bundle cost, publishes the dated sizes from `BENCHMARKS.md`, explains named imports, package formats, one-theme loading, reproducible production measurement, and exact pre-1.0 pins. It explicitly does not claim the realistic bundle measurements the benchmark backlog has not produced. Still open: buildable minimal starters for each framework family.)_ Bootstrap 10a and 10c: one minimal starter per framework family (about ten files); an Optimize page with sizes from `BENCHMARKS.md`. The version switcher (10b) is deferred until a 1.0 is cut.
   Verify: Each starter builds in CI.
-- [ ] **P22-T13 Decide token-only themes on `[data-theme]` with one shared component sheet (maintainer decision).** daisyUI 1. Largest item: splits all 63 themes (component section is byte-identical across them), enables nested themes and a mode axis (Bootstrap 2b). Test the listed risks first (`color-scheme` on a subtree, default cascade, anchor-positioned popups, `bin/sync` copies); keep a standalone build for one minor release.
+- [x] **P22-T13 Decide token-only themes on `[data-theme]` with one shared component sheet (maintainer decision).** _(Done 2026-12-30: adopted by the maintainer. `components.css` and 68 `{theme}/theme.css` files beside the full themes, nested themes included; six themes keep rules of their own and stay full files. [spec/theme](spec/theme/index.md). Waits for a themes release.)_ daisyUI 1. Largest item: splits all 63 themes (component section is byte-identical across them), enables nested themes and a mode axis (Bootstrap 2b). Test the listed risks first (`color-scheme` on a subtree, default cascade, anchor-positioned popups, `bin/sync` copies); keep a standalone build for one minor release.
       Verify: A recorded decision; if adopted, `bin/check-theme` asserts the shared sheet and token-only themes, and an e2e renders two themes side by side.
 - [ ] **P22-T14 CSS slicer `bin/build-css`.** daisyUI 2. Depends on P22-T13.
       Verify: A five-component slice renders identically to the full sheet.
@@ -6268,9 +6268,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       changelog entry, the version on npm, the age of the oldest entry, and whether anything is marked as changing layout or
       behaviour. A summary in the weekly run. Verify: on `5c088841b8` it lists `svelte-data-grid` (`SortableTable`) and
       `themes` (`preferences.css`).
-- [ ] **P107-T3 (P1) Split the theme source, same output.** One shared component sheet and one file per theme for what differs;
-      the build joins them. Edit `bin/check-theme` and the generators to read the parts. Verify: all 74 built files are
-      byte-identical to those before the split, checked by hash. No release needed. Comes before P22-T13.
+- [x] **P107-T3 (P1) Split the theme source, same output.** _(Done 2026-12-30 with P22-T13: 68 themes are written from
+      `themes/shared/components.css` by `bin/generate-theme-bodies`. 64 files are byte-identical; four moved a comment. The six
+      standalone themes are still edited by hand.)_
 - [ ] **P107-T4 (P2) Stop committing copied documents.** `AGENTS/*.md` and the governance files are 7,110 exact copies. Give each
       subproject a short pointer to the root, and add the files a published package needs when it is packed. Decide first
       which ones a reader of an installed package uses. Verify: `npm pack` file lists before and after match for the files

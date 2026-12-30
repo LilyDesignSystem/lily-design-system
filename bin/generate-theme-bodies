@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""bin/generate-theme-bodies — the component rules of the themes that share them (tasks.md P22-T13, P107-T3).
+
+A theme in themes/ is a header, its tokens (bin/generate-theme-tokens writes those) and its component rules. The rules
+are the same in most themes, so they have one source, themes/shared/components.css, and this script writes them into
+each theme listed in themes/shared/themes.json. A theme's own focus ring or Latin font stack is named there too.
+
+The themes under "standalone" have component rules of their own (NHS Wales, and the two practitioner themes). They are
+edited by hand, and bin/check-theme rule 5 keeps their shared sections equal to everyone else's.
+
+Edit themes/shared/components.css, never the rules in a generated theme, then run this, bin/generate-theme-entries and
+bin/sync.
+
+Usage: bin/generate-theme-bodies [--check]
+"""
+
+import glob
+import json
+import os
+import sys
+
+TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+THEMES = os.path.join(TOP, "themes")
+RING = "/*{focus-ring}*/\n"
+FONT = "/*{font-body-latin}*/\n"
+DEFAULT_RING = "        --lily-focus-ring: var(--color-primary);\n"
+OWN_RING = (
+    "        /* The primary alone is too close to the page for a visible ring (WCAG 1.4.11 asks 3:1), so it is\n"
+    "           mixed toward the text colour until it reaches 3:1 on base-100 and base-200 (tasks.md P22-T10a). */\n"
+    "        --lily-focus-ring: {};\n"
+)
+DEFAULT_FONT = (
+    "        --lily-font-body-latin:\n"
+    '            system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",\n'
+    "            Arial, sans-serif;\n"
+)
+OWN_FONT = "        --lily-font-body-latin:\n            {};\n"
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def body(source, values):
+    ring = OWN_RING.format(values["focus-ring"]) if "focus-ring" in values else DEFAULT_RING
+    font = OWN_FONT.format(values["font-body-latin"]) if "font-body-latin" in values else DEFAULT_FONT
+    return "\n" + source.replace(RING, ring).replace(FONT, font)
+
+
+def main():
+    check = "--check" in sys.argv[1:]
+    source = read(os.path.join(THEMES, "shared", "components.css"))
+    for mark in (RING, FONT):
+        if source.count(mark) != 1:
+            sys.exit(f"Error: themes/shared/components.css must hold {mark.strip()} once")
+    listed = json.loads(read(os.path.join(THEMES, "shared", "themes.json")))
+    names = {os.path.basename(f)[:-4] for f in glob.glob(os.path.join(THEMES, "*.css"))}
+    known = list(listed["themes"]) + listed["standalone"]
+    problems = [f"{s}: in themes/ but not in themes/shared/themes.json" for s in sorted(names - set(known))]
+    problems += [f"{s}: in themes/shared/themes.json but not in themes/" for s in sorted(set(known) - names)]
+    problems += [f"{s}: listed twice in themes/shared/themes.json" for s in sorted({s for s in known if known.count(s) > 1})]
+    changed = 0
+    for slug, values in listed["themes"].items():
+        if slug not in names:
+            continue
+        for key in set(values) - {"focus-ring", "font-body-latin"}:
+            problems.append(f"{slug}: {key} is not a value a theme can set in themes/shared/themes.json")
+        path = os.path.join(THEMES, slug + ".css")
+        css = read(path)
+        end = css.index("\n}\n", css.index("@layer lily-theme-selected {")) + 3
+        want = css[:end] + body(source, values)
+        if want == css:
+            continue
+        changed += 1
+        if check:
+            problems.append(f"{slug}.css: its component rules differ from themes/shared/components.css; edit that file, then run bin/generate-theme-bodies")
+        else:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(want)
+    for p in problems:
+        print("Error: " + p, file=sys.stderr)
+    if problems:
+        sys.exit(1)
+    print(f"generate-theme-bodies: {len(listed['themes'])} themes from one source, {len(listed['standalone'])} standalone, {changed} updated")
+
+
+if __name__ == "__main__":
+    main()

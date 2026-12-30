@@ -82,14 +82,14 @@ Measured on commit `5c088841b8`, except where a row says otherwise.
 
 ## Decisions for the maintainer
 
-| Decision                                           | Recommendation                                                      | What it costs                                                                           |
-| -------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| P22-T13 one component sheet with token-only themes | Yes, after P107-T3; keep standalone files                           | Two files to load in the new form; nested themes need testing                           |
-| P12-T10 `@lilydesignsystem/core`                   | Pilot first, then decide                                            | Core must be published before its dependants; one bad core release reaches every helper |
-| P73-T3 one language payload                        | Yes                                                                 | The same publishing order                                                               |
-| P73-T4 copying shared modules                      | Keep until the core pilot is measured                               | Repeated code stays meanwhile                                                           |
-| P12-T8 dependency versions                         | One pnpm workspace and version catalog, tried on the Svelte helpers | Subprojects no longer install alone from their own lockfile                             |
-| P50-T27 pause new components                       | Yes, until Core has ten members                                     | Some requests wait                                                                      |
+| Decision                                                                | Recommendation                                                      | What it costs                                                                           |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| P22-T13 one component sheet with token-only themes (adopted 2026-12-30) | Yes, after P107-T3; keep standalone files                           | Two files to load in the new form; nested themes need testing                           |
+| P12-T10 `@lilydesignsystem/core`                                        | Pilot first, then decide                                            | Core must be published before its dependants; one bad core release reaches every helper |
+| P73-T3 one language payload                                             | Yes                                                                 | The same publishing order                                                               |
+| P73-T4 copying shared modules                                           | Keep until the core pilot is measured                               | Repeated code stays meanwhile                                                           |
+| P12-T8 dependency versions                                              | One pnpm workspace and version catalog, tried on the Svelte helpers | Subprojects no longer install alone from their own lockfile                             |
+| P50-T27 pause new components                                            | Yes, until Core has ten members                                     | Some requests wait                                                                      |
 
 ## Not advised
 

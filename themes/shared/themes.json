@@ -1,0 +1,131 @@
+{
+  "about": "What bin/generate-theme-bodies puts in the shared component rules (components.css) for each theme. A theme under standalone keeps its own rules in themes/{slug}.css.",
+  "themes": {
+    "abyss": {},
+    "acid": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 90%, var(--color-base-content))"
+    },
+    "adobe-spectrum": {},
+    "ant-design": {},
+    "aqua": {},
+    "argentina-poncho": {
+      "font-body-latin": "\"Montserrat\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "atlassian": {},
+    "australia-agriculture-design-system": {
+      "font-body-latin": "\"Public Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "australia-health-design-system": {
+      "font-body-latin": "\"Public Sans\", \"Open Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "australia-new-south-wales-design-system": {
+      "font-body-latin": "\"Public Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "australia-queensland-government-design-system": {
+      "font-body-latin": "\"Noto Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "autumn": {},
+    "black": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 70%, var(--color-base-content))"
+    },
+    "brazil-padrao-digital-de-governo": {
+      "font-body-latin": "Rawline, Raleway, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "bumblebee": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 65%, var(--color-base-content))"
+    },
+    "business": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 70%, var(--color-base-content))"
+    },
+    "canada-government-of-canada-design-system": {
+      "font-body-latin": "\"Noto Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "cappuccino": {},
+    "caramellatte": {},
+    "cmyk": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 80%, var(--color-base-content))"
+    },
+    "coffee": {},
+    "corporate": {},
+    "cupcake": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 60%, var(--color-base-content))"
+    },
+    "cyberpunk": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 80%, var(--color-base-content))"
+    },
+    "dark-high-contrast": {},
+    "dark": {},
+    "dim": {},
+    "dracula": {},
+    "emerald": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 60%, var(--color-base-content))"
+    },
+    "european-union-europa-component-library": {
+      "font-body-latin": "Inter, Arial, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", sans-serif"
+    },
+    "excel": {},
+    "fantasy": {},
+    "fluent": {},
+    "forest": {},
+    "garden": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 90%, var(--color-base-content))"
+    },
+    "github-primer": {},
+    "halloween": {},
+    "ibm-carbon": {},
+    "italy-designers-italia": {
+      "font-body-latin": "\"Titillium Web\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "japan-digital-agency-design-system": {
+      "font-body-latin": "\"Noto Sans JP\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "lemonade": {},
+    "light-high-contrast": {},
+    "light": {},
+    "linear": {},
+    "lofi": {},
+    "luxury": {},
+    "mozilla-protocol": {},
+    "night": {},
+    "nord": {},
+    "notion": {},
+    "pastel": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 65%, var(--color-base-content))"
+    },
+    "retro": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 45%, var(--color-base-content))"
+    },
+    "salesforce": {},
+    "sap-fiori": {},
+    "silk": {},
+    "singapore-government-design-system": {
+      "font-body-latin": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "sunset": {},
+    "synthwave": {},
+    "united-arab-emirates-aegov-design-system": {
+      "font-body-latin": "\"Alexandria\", \"Roboto\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "united-kingdom-government-digital-service": {},
+    "united-kingdom-national-health-service-england-for-patients": {},
+    "united-kingdom-national-health-service-scotland-for-patients": {},
+    "united-nations": {
+      "font-body-latin": "ProximaNova, \"Noto Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "united-states-web-design-system": {},
+    "valentine": {},
+    "vercel": {},
+    "winter": {},
+    "wireframe": {
+      "focus-ring": "color-mix(in oklch, var(--color-primary) 65%, var(--color-base-content))"
+    }
+  },
+  "standalone": [
+    "united-kingdom-national-health-service-england-for-practitioners",
+    "united-kingdom-national-health-service-scotland-for-practitioners",
+    "united-kingdom-national-health-service-wales-dhcw-design-system-dark",
+    "united-kingdom-national-health-service-wales-dhcw-design-system",
+    "united-kingdom-national-health-service-wales-for-patients",
+    "united-kingdom-national-health-service-wales-for-practitioners"
+  ]
+}

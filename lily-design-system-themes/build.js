@@ -24,6 +24,7 @@ import {
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { manifest, splitTheme } from "./entries.js";
+import { sheets } from "./sheets.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, "..", "themes");
@@ -53,6 +54,14 @@ for (const file of files) {
     }
 }
 writeFileSync(join(dist, "entries.json"), JSON.stringify(manifest(), null, 2) + "\n");
+
+// One component sheet, and a small theme.css for each theme that uses it (sheets.js).
+const shared = JSON.parse(readFileSync(join(src, "shared", "themes.json"), "utf-8"));
+for (const [path, text] of sheets(
+    (slug) => readFileSync(join(src, slug + ".css"), "utf-8"),
+    shared,
+))
+    writeFileSync(join(dist, path), text);
 
 // Theme-agnostic preference rules (data-text-size 10-step scale + data-motion="reduce"),
 // extracted verbatim from the shared section pinned across all 74 themes so apps using

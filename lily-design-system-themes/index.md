@@ -92,6 +92,41 @@ united-states-web-design-system.
 Each file name is the slug `theme-picker` sets on
 `:root[data-theme="{slug}"]`.
 
+## One component sheet and small themes
+
+68 of the 74 themes use the same component rules. Load those once, as `components.css`, and each theme is a small file
+of its own values:
+
+```html
+<link
+  rel="stylesheet"
+  href="/themes/components.css"
+/>
+<link
+  rel="stylesheet"
+  href="/themes/light/theme.css"
+  data-lily-theme-picker
+/>
+```
+
+|                         | Full theme (`light.css`) | `components.css` and `light/theme.css` |
+| ----------------------- | -----------------------: | -------------------------------------: |
+| First theme, compressed |                  62.3 KB |                                27.6 KB |
+| Each further theme      |                  62.3 KB |                                 0.8 KB |
+
+Most themes are 0.8 KB; the largest, NHS Scotland for patients, is 3.6 KB. Part of the first saving is that these files carry no comments.
+
+- The look is the same: a browser test compares every element's computed style in both forms.
+- With a theme picker, copy `dist/` to your static files, link `components.css` yourself and set `extension="/theme.css"`. The
+  picker then swaps only the small file.
+- A section can wear another theme. Load both theme files and put `data-theme="dark"` on the section; it gets that theme's
+  colours, text colour and background. Values you set on `:root` yourself, such as `--lily-space-md`, are the theme's again
+  inside it, so set them on the section too.
+- Six themes have component rules of their own and stay full files: the four NHS Wales themes and the NHS England and NHS
+  Scotland practitioner themes. They have no `theme.css`; do not load one beside `components.css`. `sheets.json` lists
+  both kinds.
+- The full files stay. Use one form or the other on a page, not both.
+
 ## Split entries (smaller imports)
 
 Each theme is also published cut into entries, so a page loads only the rules it uses: a sign-in page with a search

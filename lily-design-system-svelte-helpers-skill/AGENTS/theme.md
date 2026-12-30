@@ -124,6 +124,11 @@ These all live in example-app CSS and consume the theme CSS custom properties. T
 
 The root [themes/](../themes) directory ships 74 standalone theme stylesheets targeting the Lily class hooks — NHS England/Scotland/Wales (patient + practitioner variants), NHS Wales DHCW Light from the DHCW Design System and NHS Wales DHCW Dark from the dark theme of DHCW's roadmaps app, GOV.UK GDS, USWDS, the GC Design System (Canada), SGDS (Singapore), the Digital Agency (Japan), gov.br (Brazil), ECL (European Commission), AgDS (Australia), the Australian Health, Queensland and NSW design systems, Designers Italia (Italy), AEGOV (United Arab Emirates), Poncho (Argentina), the UNDP Design System (United Nations), Adobe Spectrum, Mozilla Protocol, Ant Design, Atlassian, Excel, Fluent, GitHub Primer, IBM Carbon, Linear, Notion, Salesforce, SAP Fiori, Vercel, and general-purpose light/dark themes. Selectors use `:where(...)` so consumer overrides win. The `theme-picker` helper (see [helpers.md](helpers.md)) loads them at runtime by swapping a managed `<link>` href and setting `data-theme` on the document root. Each theme's tokens sit in two cascade layers, `lily-theme-default` (`:where(:root)`) and `lily-theme-selected` (`:where(:root[data-theme="{slug}"])`), so with several themes loaded the one `data-theme` names wins whatever their order, and the old theme stays while a new one loads; `bin/generate-theme-tokens` writes them and `bin/check-theme` rule 4 pins them (P85-T1).
 
+The component rules of most themes (all but six) come from `themes/shared/components.css` through `bin/generate-theme-bodies`: edit that
+file, never the rules in a generated theme, and make the same change in the six standalone themes named in
+`themes/shared/themes.json`. The package also ships them once as `components.css` with a small `{theme}/theme.css` each
+([spec/theme](../spec/theme/index.md#one-component-sheet-small-themes-decided-2026-12-30-tasksmd-p22-t13)).
+
 ### Group fieldsets
 
 `radio-group` and `checkbox-group` are semantic `<fieldset>` elements, but a

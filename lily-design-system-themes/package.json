@@ -30,6 +30,8 @@
     "./*/content.css": "./dist/*/content.css",
     "./*/helpers.css": "./dist/*/helpers.css",
     "./*/record-editor.css": "./dist/*/record-editor.css",
+    "./*/theme.css": "./dist/*/theme.css",
+    "./sheets.json": "./dist/sheets.json",
     "./preferences.css": "./dist/preferences.css",
     "./*.css": "./dist/*.css",
     "./entries.json": "./dist/entries.json",

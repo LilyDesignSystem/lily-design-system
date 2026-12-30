@@ -521,11 +521,26 @@ Firefox and WebKit.
 - [x] Editorial column widths use the `--content-width-*` convention set by `article-layout` and read by `content-block`.
 - [x] `light` and `dark` pass AA text contrast and a 3:1 focus ring, gated in `bin/test`; other themes are reported, not gated.
 
-## One component sheet: the measurements (2026-12-30)
+## One component sheet, small themes (decided 2026-12-30, tasks.md P22-T13)
 
-88.3% of the declarations in the 74 themes are identical in every theme, and the median theme has 324 of its own. The advice in
-[codebase-review](../codebase-review/index.md) is to split the source first with byte-identical built files (tasks.md P107-T3), then
-decide whether adopters can load a shared sheet with small themes (P22-T13). Nothing has changed yet.
+**Decision (maintainer, 2026-12-30): adopted**, beside the full theme files, which stay.
+
+- **Source.** `themes/shared/components.css` holds the component rules of the 68 themes that share them, and
+  `themes/shared/themes.json` names each theme's own focus ring or Latin font stack. `bin/generate-theme-bodies` writes them into
+  `themes/{slug}.css`; `bin/test` fails when one differs. A shared rule is edited in seven places, not 74: the source, and
+  the six **standalone** themes with rules of their own (four NHS Wales, and NHS England and NHS Scotland for
+  practitioners).
+- **Same output.** The move left 64 of the 68 files byte-identical. In `united-states-web-design-system`, `valentine`, `winter`
+  and `wireframe` the "Upstream tracked" comment moved to the header, where the others have it.
+- **Package.** `lily-design-system-themes/sheets.js` builds `components.css` and `{slug}/theme.css`. A theme sets its ring, font
+  and link colours through `--lily-theme-focus-ring`, `--lily-theme-font-body-latin` and `--lily-theme-link*`, each always set
+  (`initial` when it has none), so a theme inside another never inherits the outer one's.
+- **Nested themes.** `theme.css` selects `[data-theme="{slug}"]` on any element. The sheet declares the derived `--lily-*` values
+  again there, and gives the section its text colour and background. The full files still apply to the whole page only.
+- **Evidence.** All 68 themes on two pages: every computed property of every element equals the full theme's, in Chromium.
+  Five themes, two themes side by side, and consumer overrides are in `e2e/theme-sheets.spec.ts` (HTML examples app), in three
+  engines. `LILY_ALL_THEMES=1` runs all of them.
+- **Not done.** The DHCW pair could share a second sheet, and the example apps still load full files (P90-T1, P93-T1).
 
 ## Related topics
 
