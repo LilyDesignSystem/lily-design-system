@@ -5059,7 +5059,7 @@ From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-
       Ports done 2026-12-26: React, Solid, Vue, Angular, HTML, Nunjucks, Web Components, Blazor and Alpine, each tested. The three grids
       that draw themselves again on every change keep the alert in the document, so a search does not repeat it. Also fixed, Svelte
       included: a key press could leave a failed grid that still held rows with no tab stop (§8.169).
-- [ ] **P91-T2 Patient flags in the banner.** In the `/patient-banner` example and the patient banner pattern: flags as
+- [x] **P91-T2 Patient flags in the banner.** (done 2026-12-30) In the `/patient-banner` example and the patient banner pattern: flags as
       text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
       expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag
       text is in the banner's accessible text.

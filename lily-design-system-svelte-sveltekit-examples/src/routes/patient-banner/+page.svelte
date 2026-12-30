@@ -3,9 +3,11 @@
     // <section> holding a dl of consumer-supplied items: two identifiers (name and date of birth, then the NHS number), age,
     // gender and allergies through AllergyRecordList, so the allergy status is never blank. A deceased patient's banner carries
     // data-deceased and says so in words, not by colour alone. A missing value is the consumer's words ("Not known"), never a
-    // dash. Nothing is truncated: e2e/patient-banner.spec.ts checks every field at 320px.
+    // dash. A flag is words with what staff should do, shown as text rather than a tooltip, and an expired one says so (P91-T2).
+    // Nothing is truncated: e2e/patient-banner.spec.ts checks every field at 320px.
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
+    import Badge from "#lib/components/Badge/Badge.svelte";
     import AgeView from "#lib/components/AgeView/AgeView.svelte";
     import AllergyRecordList from "#lib/components/AllergyRecordList/AllergyRecordList.svelte";
     import AllergyRecordListItem from "#lib/components/AllergyRecordListItem/AllergyRecordListItem.svelte";
@@ -119,6 +121,24 @@
                             severityLabel="Moderate"
                         />
                     </AllergyRecordList>
+                </dd>
+            </div>
+            <div>
+                <dt>Flags</dt>
+                <dd>
+                    <ul aria-label="Patient flags">
+                        <li>
+                            <Badge type="warning">Interpreter needed: Welsh</Badge>
+                            <p>Book an interpreter, or a Welsh-speaking clinician.</p>
+                        </li>
+                        <li data-status="expired">
+                            <Badge>Infection precautions: MRSA (expired)</Badge>
+                            <p>
+                                Ended <time datetime="2026-09-30">30 Sep 2026</time>. No extra
+                                precautions are needed for this flag.
+                            </p>
+                        </li>
+                    </ul>
                 </dd>
             </div>
         </dl>

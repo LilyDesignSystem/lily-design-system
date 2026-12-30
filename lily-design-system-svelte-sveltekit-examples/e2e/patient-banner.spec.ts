@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 
 // The patient banner composition (spec/healthcare-ui item 7, P27-T8): two identifiers, age, allergies whose status is never
@@ -11,7 +12,7 @@ test.describe("patient banner at 320px", () => {
         const banner = page.getByRole("region", { name: /MONTGOMERY-FITZWILLIAM/ });
         await expect(banner).toBeVisible();
         const fields = banner.locator("dd");
-        expect(await fields.count()).toBe(7);
+        expect(await fields.count()).toBe(8);
         for (const field of await fields.all()) {
             await expect(field).toBeVisible();
             const box = await field.boundingBox();
@@ -64,4 +65,27 @@ test.describe("patient banner at 320px", () => {
         await expect(deceased.locator("dd").filter({ hasText: "Not known" })).toHaveCount(1);
         await expect(deceased.locator(".age-view")).toHaveAttribute("data-duration", /^P\d+D$/);
     });
+});
+
+test("HC-B4: flags are text with their instruction, and an expired one says so", async ({
+    page,
+}) => {
+    await page.goto("/patient-banner");
+    const banner = page.getByRole("region", { name: /MONTGOMERY-FITZWILLIAM/ });
+    const flags = banner.getByRole("list", { name: "Patient flags" }).getByRole("listitem");
+    await expect(flags).toHaveCount(2);
+    await expect(flags.nth(0)).toContainText("Interpreter needed: Welsh");
+    await expect(
+        flags.nth(0).getByText("Book an interpreter, or a Welsh-speaking clinician."),
+    ).toBeVisible();
+    // Expired is a word in the flag, not only a colour or an attribute.
+    await expect(flags.nth(1)).toHaveAttribute("data-status", "expired");
+    await expect(flags.nth(1)).toContainText("(expired)");
+    await expect(flags.nth(1)).toContainText("Ended 30 Sep 2026.");
+    const results = await new AxeBuilder({ page })
+        // The flags only: the allergy status line above them is muted text, AA but not AAA, as the theme has it.
+        .include('ul[aria-label="Patient flags"]')
+        .withTags(["wcag2a", "wcag2aa", "wcag2aaa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+    expect(results.violations.map((violation) => violation.id)).toEqual([]);
 });
