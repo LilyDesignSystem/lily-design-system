@@ -168,7 +168,7 @@ A base rule is never duplicated: each rule is in one entry. Light and Dark (and 
 Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
 fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 
-`light` (full theme: 62630 gzip bytes)
+`light` (full theme: 62658 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -179,16 +179,16 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       1336 |               4733 |
 | `layout`        | tokens                                          |       2008 |               5405 |
 | `lists`         | tokens                                          |       1987 |               5384 |
-| `navigation`    | tokens, controls                                |       2733 |              11537 |
+| `navigation`    | tokens, controls                                |       2739 |              11543 |
 | `menus`         | tokens, controls                                |       2205 |              11009 |
 | `alerts`        | tokens, controls                                |       1899 |              10703 |
 | `dialogs`       | tokens, controls                                |       1590 |              10394 |
-| `tables`        | tokens                                          |       1546 |               4943 |
+| `tables`        | tokens                                          |       1561 |               4958 |
 | `content`       | tokens                                          |       7256 |              10653 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4360 |              20099 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4376 |              20130 |
 | `record-editor` | tokens, controls, forms                         |       1998 |              12396 |
 
-`dark` (full theme: 62665 gzip bytes)
+`dark` (full theme: 62692 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -199,16 +199,16 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       1338 |               4766 |
 | `layout`        | tokens                                          |       2010 |               5438 |
 | `lists`         | tokens                                          |       1989 |               5417 |
-| `navigation`    | tokens, controls                                |       2735 |              11571 |
+| `navigation`    | tokens, controls                                |       2742 |              11578 |
 | `menus`         | tokens, controls                                |       2206 |              11042 |
 | `alerts`        | tokens, controls                                |       1900 |              10736 |
 | `dialogs`       | tokens, controls                                |       1591 |              10427 |
-| `tables`        | tokens                                          |       1547 |               4975 |
+| `tables`        | tokens                                          |       1562 |               4990 |
 | `content`       | tokens                                          |       7258 |              10686 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4362 |              20137 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4378 |              20168 |
 | `record-editor` | tokens, controls, forms                         |       2000 |              12431 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 76959 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 76980 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -219,16 +219,16 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       3412 |               8962 |
 | `layout`        | tokens                                          |       4002 |               9552 |
 | `lists`         | tokens                                          |       3843 |               9393 |
-| `navigation`    | tokens, controls                                |       4614 |              17954 |
+| `navigation`    | tokens, controls                                |       4621 |              17961 |
 | `menus`         | tokens, controls                                |       4122 |              17462 |
 | `alerts`        | tokens, controls                                |       4005 |              17345 |
 | `dialogs`       | tokens, controls                                |       3430 |              16770 |
-| `tables`        | tokens                                          |       3375 |               8925 |
+| `tables`        | tokens                                          |       3390 |               8940 |
 | `content`       | tokens                                          |       9911 |              15461 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       6269 |              33975 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       6286 |              34007 |
 | `record-editor` | tokens, controls, forms                         |       3841 |              20620 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 74662 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 74680 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -239,13 +239,13 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `typography`    | tokens                                          |       2980 |               8152 |
 | `layout`        | tokens                                          |       3558 |               8730 |
 | `lists`         | tokens                                          |       3382 |               8554 |
-| `navigation`    | tokens, controls                                |       4174 |              16677 |
+| `navigation`    | tokens, controls                                |       4180 |              16683 |
 | `menus`         | tokens, controls                                |       3690 |              16193 |
 | `alerts`        | tokens, controls                                |       3571 |              16074 |
 | `dialogs`       | tokens, controls                                |       2977 |              15480 |
-| `tables`        | tokens                                          |       2936 |               8108 |
+| `tables`        | tokens                                          |       2952 |               8124 |
 | `content`       | tokens                                          |       9474 |              14646 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5815 |              30914 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       5833 |              30948 |
 | `record-editor` | tokens, controls, forms                         |       3400 |              18896 |
 
 Both DHCW schemes in one application bundle (`combined-sizes.tsv`): both `tokens` entries in one

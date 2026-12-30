@@ -978,6 +978,7 @@
     /* Slash separator generated between adjacent items, not before the first. */
     :where(.breadcrumb-list-item + .breadcrumb-list-item)::before {
         content: "/";
+        content: "/" / "";
         margin-inline-end: 0.5rem;
         color: var(--lily-text-muted);
     }
@@ -1333,13 +1334,16 @@
     }
     :where([aria-sort="none"] :is(.data-grid-sort-button, .table-th-sort-button, .data-table-th-sort-button, .calendar-table-th-sort-button, .kanban-table-th-sort-button, .gantt-table-th-sort-button))::after {
         content: " \21C5";
+        content: " \21C5" / "";
         opacity: 0.5;
     }
     :where([aria-sort="ascending"] :is(.data-grid-sort-button, .table-th-sort-button, .data-table-th-sort-button, .calendar-table-th-sort-button, .kanban-table-th-sort-button, .gantt-table-th-sort-button))::after {
         content: " \25B2";
+        content: " \25B2" / "";
     }
     :where([aria-sort="descending"] :is(.data-grid-sort-button, .table-th-sort-button, .data-table-th-sort-button, .calendar-table-th-sort-button, .kanban-table-th-sort-button, .gantt-table-th-sort-button))::after {
         content: " \25BC";
+        content: " \25BC" / "";
     }
     :where(.data-grid-pagination) {
         display: flex;

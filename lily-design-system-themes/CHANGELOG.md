@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed:** the sort arrows and the breadcrumb slash carry empty alternative text (`content: "…" / ""`), so they are not part of a control's name.
+
 - **Added:** styles for the table header sort buttons (`*-table-th-sort-button`), as the data grid has.
 
 - **Added:** `@lilydesignsystem/themes/preferences.css`, the text size and motion preferences alone.
