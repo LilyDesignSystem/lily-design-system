@@ -6,6 +6,7 @@ import {
     characterCounterMessages,
     comboboxMessages,
     dateFieldMessages,
+    errorSummaryMessages,
     fieldMessages,
     fileUploadMessages,
     paginationMessages,
@@ -140,5 +141,18 @@ describe("dateFieldMessages, comboboxMessages, fileUploadMessages, passwordToggl
             expect(resultsLabel!(7), pack.locale).toContain(seven);
             expect(fileUploadMessages(pack).selectedLabel!(7), pack.locale).toContain(seven);
         }
+    });
+});
+
+describe("errorSummaryMessages", () => {
+    it("reads the English error summary heading and omits missing or blank values", () => {
+        expect(errorSummaryMessages(en as LabelPack)).toEqual({ title: "There is a problem" });
+        expect(
+            errorSummaryMessages({
+                locale: "xx-001",
+                forms: { errorSummaryTitle: "" },
+            } as unknown as LabelPack),
+        ).toEqual({});
+        expect(errorSummaryMessages({ locale: "xx-001" } as unknown as LabelPack)).toEqual({});
     });
 });

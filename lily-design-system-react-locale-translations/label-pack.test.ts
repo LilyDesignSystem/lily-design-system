@@ -230,7 +230,9 @@ describe("textSizeLabels", () => {
         expect(textSizeLabels(packs.get("es-001")!).largest).toBe("el más grande");
     });
     it("lists the user-chosen steps English has as awaiting drafts in the other languages", () => {
-        expect(AWAITING_DRAFTS).toEqual(USER_CHOSEN.map((size) => `text-size.${size}`));
+        expect(AWAITING_DRAFTS).toEqual(
+            expect.arrayContaining(USER_CHOSEN.map((size) => `text-size.${size}`)),
+        );
         for (const key of AWAITING_DRAFTS) expect(leaves(english).has(key), key).toBe(true);
     });
     it("omits a size the pack lacks", () => {

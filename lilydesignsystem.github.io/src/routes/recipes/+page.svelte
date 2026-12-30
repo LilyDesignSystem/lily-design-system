@@ -1948,6 +1948,35 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/dialog&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="error-summary-error-notice">
+        <h2 id="error-summary-error-notice">Error summary: a single-message or field-linked error banner</h2>
+        <p>Uses <a href="/components/error-summary/">error-summary</a>, <a href="/components/error-message/">error-message</a>. Tags: form, validation, alert, error. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/error-summary/error-notice.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.24.0</code>, <code>@lilydesignsystem/themes@0.18.1</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>ErrorSummary</code>, <code>ErrorMessage</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Error summary</code>, <code>Error message</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/src/lib/compositions/ErrorNotice.test.ts"><code>lily-design-system-svelte-sveltekit-examples/src/lib/compositions/ErrorNotice.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Error summary: a single-message or field-linked error banner markup"><code>&lt;!-- Styled out of the box by all 74 themes (.error-summary gets the 4px --color-error border and tinted surface;
+     .error-message / .field-error gets contrast-safe --lily-error-text). Obtain the heading from a label pack with
+     errorSummaryMessages(pack) rather than hardcoding English. Svelte: ErrorNotice in src/lib/compositions/ErrorNotice.svelte. --&gt;
+&lt;div
+  class=&quot;error-summary&quot;
+  role=&quot;alert&quot;
+  aria-labelledby=&quot;notice-title&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;h2 id=&quot;notice-title&quot;&gt;There is a problem&lt;/h2&gt;
+  &lt;p class=&quot;error-message&quot;&gt;Your session has ended. Sign in again to continue.&lt;/p&gt;
+&lt;/div&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="expander-expandable-rows">
         <h2 id="expander-expandable-rows">Expander: rows that open, with their own actions</h2>
         <p>Uses <a href="/components/collection-list/">collection-list</a>, <a href="/components/expander/">expander</a>, <a href="/components/button/">button</a>, <a href="/components/screen-reader-span/">screen-reader-span</a>. Tags: list, disclosure, rows, actions, roadmap. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html">Source</a>.</p>
@@ -3095,6 +3124,87 @@ Happy birthday!&lt;/textarea&gt;
     Book appointment
   &lt;/button&gt;
 &lt;/form&gt;
+</code></pre>
+    </article>
+    <article class="recipe" aria-labelledby="form-passwordless-sign-in">
+        <h2 id="form-passwordless-sign-in">Form: passwordless magic-link and SSO sign-in</h2>
+        <p>Uses <a href="/components/form/">form</a>, <a href="/components/error-summary/">error-summary</a>, <a href="/components/field/">field</a>, <a href="/components/label/">label</a>, <a href="/components/email-input/">email-input</a>, <a href="/components/button/">button</a>. Tags: form, authentication, sign-in, passwordless. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.24.0</code>, <code>@lilydesignsystem/themes@0.18.1</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Form</code>, <code>ErrorSummary</code>, <code>Field</code>, <code>Label</code>, <code>EmailInput</code>, <code>Button</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Error summary</code>, <code>Field</code>, <code>Label</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/src/lib/compositions/PasswordlessSignIn.test.ts"><code>lily-design-system-svelte-sveltekit-examples/src/lib/compositions/PasswordlessSignIn.test.ts</code></a></dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Form: passwordless magic-link and SSO sign-in markup"><code>&lt;!-- Passwordless email sign-in with optional OIDC/SSO buttons. On error (e.g. invalid email or an SSO error
+     code), show ErrorSummary and move focus to it. After sending the link, replace the form with a focusable
+     role=&quot;status&quot; confirmation region. Svelte: PasswordlessSignIn in src/lib/compositions/PasswordlessSignIn.svelte. --&gt;
+&lt;div
+  class=&quot;error-summary&quot;
+  role=&quot;alert&quot;
+  aria-labelledby=&quot;signin-error-title&quot;
+  tabindex=&quot;-1&quot;
+&gt;
+  &lt;h2 id=&quot;signin-error-title&quot;&gt;There is a problem&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#signin-email&quot;&gt;Enter a valid work email address&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;form
+  class=&quot;form&quot;
+  aria-label=&quot;Sign in&quot;
+  novalidate
+&gt;
+  &lt;div
+    class=&quot;field&quot;
+    data-required=&quot;true&quot;
+  &gt;
+    &lt;label
+      class=&quot;label&quot;
+      for=&quot;signin-email&quot;
+      &gt;Work email&lt;/label
+    &gt;
+    &lt;p
+      class=&quot;field-description&quot;
+      id=&quot;signin-email-desc&quot;
+    &gt;
+      We will email you a one-time sign-in link.
+    &lt;/p&gt;
+    &lt;input
+      class=&quot;email-input&quot;
+      type=&quot;email&quot;
+      id=&quot;signin-email&quot;
+      name=&quot;email&quot;
+      autocomplete=&quot;email&quot;
+      inputmode=&quot;email&quot;
+      spellcheck=&quot;false&quot;
+      required
+      aria-describedby=&quot;signin-email-desc&quot;
+    /&gt;
+  &lt;/div&gt;
+  &lt;button
+    class=&quot;button&quot;
+    type=&quot;submit&quot;
+  &gt;
+    Send sign-in link
+  &lt;/button&gt;
+&lt;/form&gt;
+&lt;div
+  role=&quot;group&quot;
+  aria-label=&quot;Single sign-on&quot;
+&gt;
+  &lt;a
+    class=&quot;button&quot;
+    data-variant=&quot;secondary&quot;
+    href=&quot;/auth/oidc/microsoft&quot;
+    &gt;Sign in with Microsoft&lt;/a
+  &gt;
+&lt;/div&gt;
 </code></pre>
     </article>
     <article class="recipe" aria-labelledby="grid-columns-by-container-width">

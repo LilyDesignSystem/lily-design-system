@@ -40,5 +40,12 @@
   },
   "docs": "https://lilydesignsystem.com/components/email-input/",
   "markdown": "https://lilydesignsystem.com/components/email-input.md",
-  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/email-input/AGENTS.md"
+  "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/email-input/AGENTS.md",
+  "recipes": [
+    {
+      "title": "Form: passwordless magic-link and SSO sign-in",
+      "path": "recipes/form/passwordless-sign-in.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html"
+    }
+  ]
 }

@@ -97,5 +97,9 @@
       <li><code>disabled</code>: boolean (default: <code>false</code>) -- whether the field is disabled</li>
       <li><code>...restProps</code>: unknown -- additional attributes spread onto the <code>&lt;input&gt;</code></li>
     </ul>
+    <h3>Recipes</h3>
+    <ul>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html">Form: passwordless magic-link and SSO sign-in</a></li>
+    </ul>
 </section>
 <!-- END generated: canonical contract -->

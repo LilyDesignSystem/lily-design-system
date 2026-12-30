@@ -9418,6 +9418,7 @@
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
         "@lily/progress-value-utils",
+        "@lily/range-value-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [

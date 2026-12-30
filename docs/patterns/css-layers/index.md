@@ -198,6 +198,36 @@ application's `#32598a` while the checkbox accent and the checked switch took `o
 button kept `#005eb8` and the controls took `#1b365d`. Mapping `--color-primary` to your own `--primary` instead would
 recolour every control that reads it.
 
+## Styling bare links without breaking `<a class="button">`
+
+Lily themes deliberately leave bare `<a>` colours to the application (see the table above) and expose `--lily-link`,
+`--lily-link-hover`, `--lily-link-active` and `--lily-link-visited`. Because `.button` lives inside `@layer lily` with
+`:where()` (zero specificity), an **unlayered** `a { color: var(--lily-link); }` rule beats `@layer lily` regardless of
+selector specificity and strips link-styled buttons (`<a class="button">`) of their button text colour.
+
+Keep link-styled buttons readable in either of two ways:
+
+```css
+/* Option 1 (recommended): put base element rules in a layer before lily */
+@layer reset, lily-theme-default, lily-theme-selected, lily, lily-shared, app;
+
+@layer reset {
+  a {
+    color: var(--lily-link);
+  }
+}
+```
+
+```css
+/* Option 2 (unlayered app CSS): exclude button hooks from bare anchor rules */
+a:not(.button, [class$="-button"], [class*="-button "]) {
+  color: var(--lily-link);
+}
+```
+
+Inside a `.hero` banner, every theme already excludes `.button` and `*-button` hooks from its hero link rules so call-to-action
+link buttons keep their button contrast.
+
 ## Check before you remove local CSS
 
 - Compare the computed colours of each replaced element in Light and Dark, with keyboard focus, hover and press, at 320px

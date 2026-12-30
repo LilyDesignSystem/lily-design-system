@@ -1,0 +1,22 @@
+---
+title: "Error summary: a single-message or field-linked error banner"
+components: [error-summary, error-message]
+tags: [form, validation, alert, error]
+built-against: ["@lilydesignsystem/svelte-headless@0.24.0", "@lilydesignsystem/themes@0.18.1"]
+imports: [ErrorSummary, ErrorMessage]
+theme-groups: ["Error summary", "Error message"]
+keyboard-tests: [lily-design-system-svelte-sveltekit-examples/src/lib/compositions/ErrorNotice.test.ts]
+---
+
+<!-- Styled out of the box by all 74 themes (.error-summary gets the 4px --color-error border and tinted surface;
+     .error-message / .field-error gets contrast-safe --lily-error-text). Obtain the heading from a label pack with
+     errorSummaryMessages(pack) rather than hardcoding English. Svelte: ErrorNotice in src/lib/compositions/ErrorNotice.svelte. -->
+<div
+  class="error-summary"
+  role="alert"
+  aria-labelledby="notice-title"
+  tabindex="-1"
+>
+  <h2 id="notice-title">There is a problem</h2>
+  <p class="error-message">Your session has ended. Sign in again to continue.</p>
+</div>

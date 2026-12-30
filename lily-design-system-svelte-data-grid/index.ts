@@ -1,4 +1,6 @@
 export { default, default as DataGrid } from "./DataGrid.svelte";
+export { default as SortableTable } from "./SortableTable.svelte";
+export type { SortableTableProps } from "./SortableTable.svelte";
 export type {
     Props,
     DataGridCellContext,

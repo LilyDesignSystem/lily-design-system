@@ -54,6 +54,22 @@ for (const file of files) {
 }
 writeFileSync(join(dist, "entries.json"), JSON.stringify(manifest(), null, 2) + "\n");
 
+// Theme-agnostic preference rules (data-text-size 10-step scale + data-motion="reduce"),
+// extracted verbatim from the shared section pinned across all 74 themes so apps using
+// TextSizePicker / MotionPicker can load them independently of any theme stylesheet.
+const lightCss = readFileSync(join(src, "light.css"), "utf-8");
+const prefStart = lightCss.indexOf("/* ============================================================================\n * Text size and motion preferences");
+const prefEnd = lightCss.indexOf("\n/* ============================================================================\n * Forced colours", prefStart);
+if (prefStart < 0 || prefEnd < 0) {
+    throw new Error("could not locate Text size and motion preferences section in themes/light.css");
+}
+const preferencesCss =
+    "/* Lily Design System — theme-agnostic text-size and motion preference rules.\n" +
+    " * Extracted from themes/light.css (pinned identical across all 74 themes). */\n\n" +
+    lightCss.slice(prefStart, prefEnd).trim() +
+    "\n";
+writeFileSync(join(dist, "preferences.css"), preferencesCss);
+
 console.log(
-    `build.js: copied ${files.length} theme stylesheets and wrote ${written} split entries into dist/`,
+    `build.js: copied ${files.length} theme stylesheets, wrote ${written} split entries and preferences.css into dist/`,
 );

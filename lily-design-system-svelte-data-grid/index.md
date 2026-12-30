@@ -107,7 +107,10 @@ row, column }`; `format` still drives the filter.
   `onRowActivate(row, id)`.
 - **Table mode**: `mode="table"` gives a plain `role="table"` with
   ordinary tab stops and no grid keyboard model — for data that is read,
-  not navigated. Sort, filter, selection and paging work the same.
+  not navigated. Sort, filter, selection and paging work the same. For a
+  streamlined preset that sets `mode="table"`, defaults columns to
+  `sortable: true`, and accepts `emptyText` and `sortAnnouncement` directly,
+  import `{ SortableTable } from "@lilydesignsystem/svelte-data-grid"`.
 - **Column options**: `headerCell` (header content), `rowHeader`
   (`<th scope="row">`), `align`, `cellClass`, `cellAttrs`; grid props
   `rowClass`, `rowAttrs`, `empty`, `failed` (your words when the rows could not be loaded; replaces every row and `empty`, in one alert, never read as "no rows"), `footer` (inside a `<tfoot>`), `busy`

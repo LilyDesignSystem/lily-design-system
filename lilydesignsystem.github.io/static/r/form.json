@@ -57,6 +57,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
     },
     {
+      "title": "Form: passwordless magic-link and SSO sign-in",
+      "path": "recipes/form/passwordless-sign-in.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html"
+    },
+    {
       "title": "Step list: a form in steps",
       "path": "recipes/step-list/form-steps.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/step-list/form-steps.html"

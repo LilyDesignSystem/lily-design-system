@@ -43,9 +43,19 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/error-summary/AGENTS.md",
   "recipes": [
     {
+      "title": "Error summary: a single-message or field-linked error banner",
+      "path": "recipes/error-summary/error-notice.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/error-summary/error-notice.html"
+    },
+    {
       "title": "Form: a complete form",
       "path": "recipes/form/complete-form.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
+    },
+    {
+      "title": "Form: passwordless magic-link and SSO sign-in",
+      "path": "recipes/form/passwordless-sign-in.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html"
     }
   ]
 }

@@ -511,6 +511,7 @@ export const AWAITING_DRAFTS: readonly string[] = [
     "text-size.tiny",
     "text-size.tinier",
     "text-size.tiniest",
+    "forms.errorSummaryTitle",
 ];
 
 /**
@@ -737,6 +738,12 @@ export function fileUploadMessages(pack: LabelPack): {
 export function passwordToggleMessages(pack: LabelPack): { toggleLabel?: string } {
     const words = formWords(pack);
     return words.showPassword ? { toggleLabel: words.showPassword } : {};
+}
+
+/** `ErrorSummary`'s heading from a pack: `title` ("There is a problem"). Spread it: `<ErrorSummary {...errorSummaryMessages(pack)}>`. */
+export function errorSummaryMessages(pack: LabelPack): { title?: string } {
+    const words = formWords(pack);
+    return words.errorSummaryTitle ? { title: words.errorSummaryTitle } : {};
 }
 
 /**

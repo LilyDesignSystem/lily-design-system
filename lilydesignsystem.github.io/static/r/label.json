@@ -151,6 +151,11 @@
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/complete-form.html"
     },
     {
+      "title": "Form: passwordless magic-link and SSO sign-in",
+      "path": "recipes/form/passwordless-sign-in.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html"
+    },
+    {
       "title": "Radio group: a follow-up question shown for one answer",
       "path": "recipes/radio-group/conditional-question.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/radio-group/conditional-question.html"

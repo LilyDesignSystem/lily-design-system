@@ -1828,6 +1828,30 @@ Uses [drawer](https://lilydesignsystem.com/components/drawer/), [button](https:/
 </dialog>
 ```
 
+## Error summary: a single-message or field-linked error banner
+
+Uses [error-summary](https://lilydesignsystem.com/components/error-summary/), [error-message](https://lilydesignsystem.com/components/error-message/). Tags: form, validation, alert, error. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/error-summary/error-notice.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.24.0`, `@lilydesignsystem/themes@0.18.1`
+- Public imports: `ErrorSummary`, `ErrorMessage`
+- Minimum theme groups: `Error summary`, `Error message`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/src/lib/compositions/ErrorNotice.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/src/lib/compositions/ErrorNotice.test.ts)
+
+```html
+<!-- Styled out of the box by all 74 themes (.error-summary gets the 4px --color-error border and tinted surface;
+     .error-message / .field-error gets contrast-safe --lily-error-text). Obtain the heading from a label pack with
+     errorSummaryMessages(pack) rather than hardcoding English. Svelte: ErrorNotice in src/lib/compositions/ErrorNotice.svelte. -->
+<div
+  class="error-summary"
+  role="alert"
+  aria-labelledby="notice-title"
+  tabindex="-1"
+>
+  <h2 id="notice-title">There is a problem</h2>
+  <p class="error-message">Your session has ended. Sign in again to continue.</p>
+</div>
+```
+
 ## Expander: rows that open, with their own actions
 
 Uses [collection-list](https://lilydesignsystem.com/components/collection-list/), [expander](https://lilydesignsystem.com/components/expander/), [button](https://lilydesignsystem.com/components/button/), [screen-reader-span](https://lilydesignsystem.com/components/screen-reader-span/). Tags: list, disclosure, rows, actions, roadmap. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/expander/expandable-rows.html).
@@ -2884,6 +2908,82 @@ Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](http
     Book appointment
   </button>
 </form>
+```
+
+## Form: passwordless magic-link and SSO sign-in
+
+Uses [form](https://lilydesignsystem.com/components/form/), [error-summary](https://lilydesignsystem.com/components/error-summary/), [field](https://lilydesignsystem.com/components/field/), [label](https://lilydesignsystem.com/components/label/), [email-input](https://lilydesignsystem.com/components/email-input/), [button](https://lilydesignsystem.com/components/button/). Tags: form, authentication, sign-in, passwordless. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/form/passwordless-sign-in.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.24.0`, `@lilydesignsystem/themes@0.18.1`
+- Public imports: `Form`, `ErrorSummary`, `Field`, `Label`, `EmailInput`, `Button`
+- Minimum theme groups: `Error summary`, `Field`, `Label`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-sveltekit-examples/src/lib/compositions/PasswordlessSignIn.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-sveltekit-examples/src/lib/compositions/PasswordlessSignIn.test.ts)
+
+```html
+<!-- Passwordless email sign-in with optional OIDC/SSO buttons. On error (e.g. invalid email or an SSO error
+     code), show ErrorSummary and move focus to it. After sending the link, replace the form with a focusable
+     role="status" confirmation region. Svelte: PasswordlessSignIn in src/lib/compositions/PasswordlessSignIn.svelte. -->
+<div
+  class="error-summary"
+  role="alert"
+  aria-labelledby="signin-error-title"
+  tabindex="-1"
+>
+  <h2 id="signin-error-title">There is a problem</h2>
+  <ul>
+    <li><a href="#signin-email">Enter a valid work email address</a></li>
+  </ul>
+</div>
+<form
+  class="form"
+  aria-label="Sign in"
+  novalidate
+>
+  <div
+    class="field"
+    data-required="true"
+  >
+    <label
+      class="label"
+      for="signin-email"
+      >Work email</label
+    >
+    <p
+      class="field-description"
+      id="signin-email-desc"
+    >
+      We will email you a one-time sign-in link.
+    </p>
+    <input
+      class="email-input"
+      type="email"
+      id="signin-email"
+      name="email"
+      autocomplete="email"
+      inputmode="email"
+      spellcheck="false"
+      required
+      aria-describedby="signin-email-desc"
+    />
+  </div>
+  <button
+    class="button"
+    type="submit"
+  >
+    Send sign-in link
+  </button>
+</form>
+<div
+  role="group"
+  aria-label="Single sign-on"
+>
+  <a
+    class="button"
+    data-variant="secondary"
+    href="/auth/oidc/microsoft"
+    >Sign in with Microsoft</a
+  >
+</div>
 ```
 
 ## Grid: columns by container width

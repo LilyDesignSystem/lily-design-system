@@ -38,6 +38,11 @@
   "source": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/components/error-message/AGENTS.md",
   "recipes": [
     {
+      "title": "Error summary: a single-message or field-linked error banner",
+      "path": "recipes/error-summary/error-notice.html",
+      "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/error-summary/error-notice.html"
+    },
+    {
       "title": "Field: a people picker, a select for a few people and a combobox for many",
       "path": "recipes/field/people-picker.html",
       "url": "https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/field/people-picker.html"

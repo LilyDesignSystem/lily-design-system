@@ -373,6 +373,7 @@
     "results": "Results: {count}",
     "noResults": "No results",
     "filesSelected": "Files selected: {count}",
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "errorSummaryTitle": "There is a problem"
   }
 }
