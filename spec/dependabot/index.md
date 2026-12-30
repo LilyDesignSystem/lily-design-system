@@ -25,7 +25,7 @@ Enable GitHub Dependabot .github/dependabot.yml for scheduled update PRs.
 ## Ignore rules and how a round is closed (2026-10-18)
 
 `.github/dependabot.yml` carries `ignore` entries only where an update is known to break something, each with the reason in a comment:
-`typescript` major versions (Angular and Vue tooling) in the example and catalog entries, (and, until 2026-10-18, `@axe-core/playwright` 4.14 in the Angular, Next and
+`typescript` major versions (Angular and Vue tooling) in the example and catalog entries, `@sveltejs/package` majors in the Svelte entries (version 4 changes the build layout; `tasks.md` P102-T3), (and, until 2026-10-18, `@axe-core/playwright` 4.14 in the Angular, Next and
 SvelteKit examples: it found a real WCAG 2.5.3 defect in the headless `Editable`, fixed under `tasks.md` P11-T14, so the ignore is gone). `@11ty/eleventy` 3.1.8 had one from 2026-11-17 to 2026-12-24; an override replaced it (below).
 
 To close a round of grouped PRs without merging them one by one: apply every bump to the manifests in one pass (the same dependency across
