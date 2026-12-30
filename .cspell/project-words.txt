@@ -638,3 +638,4 @@ pwuser
 rootless
 VirtioFS
 vidéo
+Passwordless
