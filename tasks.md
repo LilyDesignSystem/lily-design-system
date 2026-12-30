@@ -5083,7 +5083,7 @@ From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-
       critically damped, never overshoots). A small generator the consumer runs (not shipped in a component), the six
       standard values as examples, `prefers-reduced-motion` fallback to none. Verify: a unit test that an effects curve
       never exceeds 1 and a spatial curve with damping below 1 does; the `/motion-recipes` page and its e2e.
-- [ ] **P92-T2 A button group that does not clip.** A recipe: `button-group` or `tool-bar` whose items that do not fit
+- [x] **P92-T2 A button group that does not clip.** (done 2026-12-30: a recipe is enough, no `tool-bar` hook; `docs/patterns/button-overflow`, `/button-overflow`) A recipe: `button-group` or `tool-bar` whose items that do not fit
       move into a "More" `dropdown-menu`, keeping their names and order; at 320px and 400% zoom nothing is clipped or
       scrolled sideways. Decide whether `tool-bar` needs an overflow hook, or the recipe is enough. Verify: an e2e at 320px.
 - [x] **P92-T3 Loading indicator rule.** Done 2026-12-26: a "Loading rule" in the `loading`, `progress-spinner` and `progress-circle`

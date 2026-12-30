@@ -28,7 +28,7 @@ Each component appears in the first band that applies to it. The four counts cov
 | Custom-key cells: open, keys known to be missing          | 0          |
 | Custom-key cells: absent, or with no reason               | 3          |
 | ARIA contracts asserted in all eight libraries            | 194 of 578 |
-| End-to-end evidence in Chromium, Firefox and WebKit       | 72 of 674  |
+| End-to-end evidence in Chromium, Firefox and WebKit       | 74 of 674  |
 | No keyboard or ARIA contract at all                       | 81 of 674  |
 <!-- END generated: bin/generate-core -->
 <!-- prettier-ignore-end -->

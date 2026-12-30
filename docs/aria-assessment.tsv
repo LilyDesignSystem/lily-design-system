@@ -290,7 +290,7 @@ menu	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar	automated evidence complete	yes	yes	yes	yes	8	8	yes	-
 menu-bar-button	key evidence incomplete	no	yes	yes	yes	1	4	no	-
 menu-group	key evidence incomplete	no	yes	yes	yes	1	8	no	-
-menu-item	key evidence incomplete	no	yes	yes	yes	1	7	no	-
+menu-item	key evidence incomplete	no	yes	yes	yes	1	7	yes	-
 meter	ARIA evidence incomplete	no	no	no	yes	8	5	no	-
 mockup-browser	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
 mockup-laptop	ARIA evidence incomplete	no	no	no	yes	1	5	no	-
@@ -468,7 +468,7 @@ toast	ARIA evidence incomplete	no	no	no	yes	8	7	no	-
 toggle-button	key evidence incomplete	no	yes	no	yes	5	8	no	-
 toggle-group	ARIA evidence incomplete	no	no	no	yes	8	4	no	-
 tool-bar	automated evidence complete	no	yes	yes	yes	8	8	no	-
-tool-bar-button	key evidence incomplete	no	yes	yes	yes	1	3	no	-
+tool-bar-button	key evidence incomplete	no	yes	yes	yes	1	3	yes	-
 tooltip	key evidence incomplete	no	yes	yes	yes	6	6	yes	-
 tour	automated evidence complete	no	yes	yes	yes	8	8	no	-
 tour-list	key evidence incomplete	no	yes	yes	yes	7	8	no	-

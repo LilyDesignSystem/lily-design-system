@@ -112,6 +112,7 @@ const composedPages = [
     "/book-an-appointment",
     "/rtl-demo",
     "/motion-recipes",
+    "/button-overflow",
     "/time-wheels",
     "/search-clear",
     "/speech-separators",

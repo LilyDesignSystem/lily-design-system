@@ -118,6 +118,11 @@
                 "An SBAR handover rehearsal that sends nothing, completed by keyboard alone",
         },
         {
+            href: "/button-overflow",
+            title: "Button Overflow",
+            description: "A tool bar that moves the actions that do not fit into a More menu",
+        },
+        {
             href: "/medicines-administration",
             title: "Medicines Administration",
             description: "A medicines administration chart where every dose is written in words",
