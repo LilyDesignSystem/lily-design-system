@@ -242,7 +242,13 @@ public class CalendarViewSlowSaveTests : BunitContext
         await _cut.InvokeAsync(() => where.SetResult(inEditor));
         _cut.WaitForAssertion(() => Assert.Equal(inEditor ? 0 : 1, _asked.Count));
         Assert.Equal("8", Editor.GetAttribute("value"));
-        if (inEditor) Editor.Blur();
+        // Nothing shows when the answer has been read, and until then a blur is held and, the person being in the editor,
+        // dropped. So blur until one is taken as theirs.
+        for (var i = 0; inEditor && _asked.Count == 0 && i < 200; i++)
+        {
+            Editor.Blur();
+            if (_asked.Count == 0) await Task.Delay(25);
+        }
         Assert.Single(_asked);
         // The person is elsewhere, so new data takes the focus from nobody.
         _cut.Render(p => p.Add(x => x.Events, data));
