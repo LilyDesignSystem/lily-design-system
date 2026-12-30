@@ -17,6 +17,9 @@ ALLOW = os.path.join(TOP, "bin", "check-documented-props.allow.json")
 LIBRARIES = ("lily-design-system-svelte-headless", "lily-design-system-svelte-headless-identifiers")
 
 
+NAMES = {}
+
+
 def documented(text):
     """The prop names of the Props section, from list lines and table rows: [[name, alias, …], …]."""
     section = re.search(r"^## Props[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
@@ -29,7 +32,12 @@ def documented(text):
 
 
 def source(slug):
-    pascal = "".join(part.capitalize() for part in slug.split("-"))
+    # The catalog's own spelling: a name derived from the slug says TableTh for TableTH, which a
+    # case-sensitive file system (CI) does not find, and the component would go unchecked.
+    if not NAMES:
+        with open(os.path.join(TOP, "components.tsv"), encoding="utf-8") as f:
+            NAMES.update(line.split("\t")[:2] for line in f if "\t" in line)
+    pascal = NAMES.get(slug) or "".join(part.capitalize() for part in slug.split("-"))
     for library in LIBRARIES:
         path = os.path.join(TOP, library, "components", pascal, pascal + ".svelte")
         if os.path.exists(path):
@@ -42,12 +50,15 @@ def source(slug):
 def main():
     with open(ALLOW, encoding="utf-8") as f:
         allow = json.load(f)["missing"]
-    found, checked = {}, 0
+    found, checked, unread = {}, 0, []
     components = os.path.join(TOP, "components")
     for slug in sorted(os.listdir(components)):
         contract = os.path.join(components, slug, "AGENTS.md")
         code = source(slug)
-        if code is None or not os.path.exists(contract):
+        if not os.path.exists(contract):
+            continue
+        if code is None:
+            unread.append(slug)
             continue
         checked += 1
         with open(contract, encoding="utf-8") as f:
@@ -63,8 +74,7 @@ def main():
         f"bin/check-documented-props.allow.json lists {slug} `{prop}`, which is no longer missing: remove it"
         for slug, props in allow.items() for prop in props if prop not in found.get(slug, [])
     ]
-    if checked < 400:
-        problems.append(f"only {checked} components were checked: the Svelte sources were not found")
+    problems += [f"components/{slug}: no Svelte source was found, so its props are unchecked" for slug in unread]
     for problem in problems:
         print(f"check-documented-props: {problem}", file=sys.stderr)
     if not problems:

@@ -370,7 +370,10 @@ def rendered_attrs(cls: str) -> str:
     owner = next((s for s in _SVELTE_SLUGS if cls == s or cls.startswith(s + "-")), None)
     text = _HELPER_SOURCE
     if owner:
-        name = "".join(w.title() for w in owner.split("-"))
+        # The catalog's own spelling (TableTH, not TableTh): CI's file system is case-sensitive.
+        with open(os.path.join(TOP, "components.tsv"), encoding="utf-8") as f:
+            names = dict(line.split("\t")[:2] for line in f if "\t" in line)
+        name = names[owner]
         folder = os.path.join(TOP, "lily-design-system-svelte-headless", "components", name)
         for path in glob.glob(os.path.join(folder, "*.svelte")):
             text += open(path).read()
