@@ -375,6 +375,20 @@ describe("LocalePicker — keyboard contract (APG listbox, §7.6)", () => {
         expect(document.activeElement).toBe(button);
     });
 
+    test("focus leaving a closed picker changes nothing", () => {
+        // A late focusout reaches a picker that is already closed; only timing took that path before (tasks.md P105-T4).
+        render(() => (
+            <LocalePicker
+                label="Language"
+                locales={LOCALES}
+            />
+        ));
+        const button = screen.getByRole("button");
+        fireEvent.focusOut(button, { relatedTarget: null });
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+        expect(getList().hasAttribute("hidden")).toBe(true);
+    });
+
     test("§7.27 typeahead moves the active descendant by label prefix", () => {
         const { list } = openWith("ArrowDown");
         fireEvent.keyDown(list, { key: "F" });

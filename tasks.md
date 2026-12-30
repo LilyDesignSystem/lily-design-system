@@ -6219,7 +6219,7 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
       `<span>` that no theme styles, so it is 0px wide and a pointer cannot grab it. Add a shared theme section: at least
       24px wide, a visible line, `cursor: col-resize`, the focus ring, mirrored by logical properties. Verify: a browser test
       drags the handle with a reference theme in Chromium, Firefox and WebKit, left to right and right to left.
-- [ ] **P105-T4 (P2) Make coverage counts the same on every run.** A floor fails on a gain as well as a loss, so a
+- [ ] **P105-T4 (P2) Make coverage counts the same on every run.** _(2026-12-30: `solid-locale-picker` gave 23 or 24 uncovered branches between runs, `closeList` on a closed picker being reached only by a late `focusout`; a test now takes that path, and the floor is 23.)_ A floor fails on a gain as well as a loss, so a
       branch reached only by timing turns CI red. 2026-12-30: fixed in `solid-motion-picker` and `vue-link-picker`;
       `alpine-headless` measured 1138 uncovered branches once on CI (run 52654066445) against a floor of 1137, and 1137
       on six local runs. Cause found the same day (per-file counts, now printed when a floor moves): the component tests
