@@ -5063,7 +5063,7 @@ From [spec/lessons/openemr](spec/lessons/openemr/index.md#second-review-2026-12-
       text badges ("Interpreter needed: Welsh"), each with the staff instruction readable (not a tooltip only), an
       expired flag marked "expired" in words, colour only as a hint. Verify: the 320px test still passes; axe; the flag
       text is in the banner's accessible text.
-- [ ] **P91-T3 A clinical task inbox.** A SvelteKit example `/task-inbox`: tasks by queue with counts, status and due
+- [x] **P91-T3 A clinical task inbox.** (done 2026-12-30: `/task-inbox`; the rule is `docs/patterns/recurring-dates`; no Lily helper repeats events, so there is no helper test) A SvelteKit example `/task-inbox`: tasks by queue with counts, status and due
       date as text, overdue in words, snooze and done as buttons with names, read and unread conveyed beyond bold. With it,
       the monthly-recurrence rule in the date patterns docs (the 31st becomes a shorter month's last day; a last day stays
       a last day) and, if any Lily helper repeats events, a test that holds it.

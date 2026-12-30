@@ -123,6 +123,11 @@
             description: "A tool bar that moves the actions that do not fit into a More menu",
         },
         {
+            href: "/task-inbox",
+            title: "Task Inbox",
+            description: "Clinical tasks by queue, with due dates and overdue in words",
+        },
+        {
             href: "/medicines-administration",
             title: "Medicines Administration",
             description: "A medicines administration chart where every dose is written in words",

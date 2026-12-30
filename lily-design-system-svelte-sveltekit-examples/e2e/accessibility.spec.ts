@@ -113,6 +113,7 @@ const composedPages = [
     "/rtl-demo",
     "/motion-recipes",
     "/button-overflow",
+    "/task-inbox",
     "/time-wheels",
     "/search-clear",
     "/speech-separators",

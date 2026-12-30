@@ -14,6 +14,7 @@ highlights.
 - **Added (example):** patient flags in the `/patient-banner` example and pattern: each with its instruction as visible text, an expired one marked in words.
 
 - **Added:** `timeoutDialogMessages(pack)` in the label packs: the heading, message and two button names of a session-timeout warning, 64 languages, unreviewed drafts except English.
+- **Added (example):** a clinical task inbox at `/task-inbox`, and `docs/patterns/recurring-dates`: what "every month" means when the next month is shorter.
 - **Added (recipe):** open and close a `<dialog>` or popover with CSS alone, in `docs/patterns/motion`: closing moves in Chromium only, and the page is not inert while it leaves.
 - **Added (recipe):** a button bar that does not clip, `docs/patterns/button-overflow`: what does not fit moves into a "More" menu, shown at `/button-overflow`.
 - **Added (recipe):** spring motion in `docs/patterns/motion`: `spring-easing.mjs` draws a spring as CSS `linear()`, with Material 3's six standard springs, shown at `/motion-recipes`.
