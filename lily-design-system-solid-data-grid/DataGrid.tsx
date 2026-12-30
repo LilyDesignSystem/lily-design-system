@@ -1972,7 +1972,14 @@ export function DataGrid(props: Props) {
     );
 
     createEffect(
-        () => [p.storageKey, hydrated(), { ...columnWidths }, hiddenColumnIds(), sort(), columnOrder()],
+        () => [
+            p.storageKey,
+            hydrated(),
+            { ...columnWidths },
+            hiddenColumnIds(),
+            sort(),
+            columnOrder(),
+        ],
         () =>
             untrack(() => {
                 if (!p.storageKey || !hydrated()) return;
