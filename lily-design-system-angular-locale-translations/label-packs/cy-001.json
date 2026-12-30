@@ -383,6 +383,7 @@
     "results": "Canlyniadau: {count}",
     "noResults": "Dim canlyniadau",
     "filesSelected": "Ffeiliau a ddewiswyd: {count}",
-    "showPassword": "Dangos y cyfrinair"
+    "showPassword": "Dangos y cyfrinair",
+    "errorSummaryTitle": "Mae problem wedi codi"
   }
 }

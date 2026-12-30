@@ -348,6 +348,7 @@
     "results": "Результатов: {count}",
     "noResults": "Ничего не найдено",
     "filesSelected": "Выбрано файлов: {count}",
-    "showPassword": "Показать пароль"
+    "showPassword": "Показать пароль",
+    "errorSummaryTitle": "Обнаружена проблема"
   }
 }

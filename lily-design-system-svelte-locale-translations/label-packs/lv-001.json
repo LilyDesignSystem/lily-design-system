@@ -348,6 +348,7 @@
     "results": "Rezultāti: {count}",
     "noResults": "Nav rezultātu",
     "filesSelected": "Atlasītie faili: {count}",
-    "showPassword": "Rādīt paroli"
+    "showPassword": "Rādīt paroli",
+    "errorSummaryTitle": "Radusies problēma"
   }
 }

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/svelte";
 import userEvent from "@testing-library/user-event";
+import { tick } from "svelte";
 import { describe, expect, test, vi } from "vitest";
 import PasswordlessSignIn, { type PasswordlessSignInMessages } from "./PasswordlessSignIn.svelte";
 
@@ -68,6 +69,34 @@ describe("PasswordlessSignIn", () => {
 
         expect(screen.getByRole("alert")).toBeTruthy();
         expect(screen.getByText("Single sign-on was cancelled.")).toBeTruthy();
+    });
+
+    test("moves focus to the error summary after every failed submit, even with the same message", async () => {
+        const user = userEvent.setup();
+        const view = render(PasswordlessSignIn, { props: { messages, onsubmit: vi.fn() } });
+        const fail = async () => {
+            await user.click(screen.getByRole("button", { name: "Send sign-in link" }));
+            await view.rerender({ status: "submitting" });
+            await view.rerender({ status: "idle", error: "We could not send the link." });
+            await tick();
+        };
+
+        await fail();
+        expect(document.activeElement?.classList.contains("error-notice")).toBe(true);
+        await fail();
+        expect(document.activeElement?.classList.contains("error-notice")).toBe(true);
+    });
+
+    test("takes focus back when client validation rejects the same input again", async () => {
+        const user = userEvent.setup();
+        render(PasswordlessSignIn, {
+            props: { messages, emailError: "Enter an email address.", onsubmit: vi.fn() },
+        });
+        const submit = screen.getByRole("button", { name: "Send sign-in link" });
+
+        await user.click(submit);
+        await tick();
+        expect(document.activeElement?.classList.contains("error-notice")).toBe(true);
     });
 
     test("shows confirmation status region in sent state and calls onretry", async () => {

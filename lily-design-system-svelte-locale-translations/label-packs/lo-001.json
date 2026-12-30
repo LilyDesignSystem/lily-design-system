@@ -304,6 +304,7 @@
     "results": "ຜົນການຄົ້ນຫາ: {count}",
     "noResults": "ບໍ່ມີຜົນການຄົ້ນຫາ",
     "filesSelected": "ໄຟລ໌ທີ່ເລືອກ: {count}",
-    "showPassword": "ສະແດງລະຫັດຜ່ານ"
+    "showPassword": "ສະແດງລະຫັດຜ່ານ",
+    "errorSummaryTitle": "ມີບັນຫາ"
   }
 }

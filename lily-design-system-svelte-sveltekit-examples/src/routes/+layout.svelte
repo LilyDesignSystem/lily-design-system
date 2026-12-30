@@ -11,7 +11,9 @@
 
     // A route that brings its own shell (skip link, header, footer) renders alone, so its skip link is the first Tab
     // stop and it has one banner and one contentinfo (tasks.md P96-T14). The theme still loads from app.html.
-    const ownShell = $derived(page.route.id === "/app-shell");
+    const ownShell = $derived(
+        page.route.id === "/app-shell" || page.route.id === "/app-shell-top-bar",
+    );
 
     // Curated switchable themes (plan P3-T1): NHS England for patients is
     // the default visual reference; the rest demonstrate the runtime-swap

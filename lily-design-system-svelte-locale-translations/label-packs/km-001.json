@@ -304,6 +304,7 @@
     "results": "លទ្ធផល៖ {count}",
     "noResults": "គ្មានលទ្ធផល",
     "filesSelected": "ឯកសារដែលបានជ្រើស៖ {count}",
-    "showPassword": "បង្ហាញពាក្យសម្ងាត់"
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "errorSummaryTitle": "មានបញ្ហា"
   }
 }

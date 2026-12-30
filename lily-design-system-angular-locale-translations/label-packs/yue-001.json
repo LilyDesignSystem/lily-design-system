@@ -304,6 +304,7 @@
     "results": "結果數：{count}",
     "noResults": "冇結果",
     "filesSelected": "已選檔案數：{count}",
-    "showPassword": "顯示密碼"
+    "showPassword": "顯示密碼",
+    "errorSummaryTitle": "出現問題"
   }
 }

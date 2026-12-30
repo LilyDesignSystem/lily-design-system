@@ -348,6 +348,7 @@
     "results": "Rezultate: {count}",
     "noResults": "Niciun rezultat",
     "filesSelected": "Fișiere selectate: {count}",
-    "showPassword": "Afișează parola"
+    "showPassword": "Afișează parola",
+    "errorSummaryTitle": "Există o problemă"
   }
 }

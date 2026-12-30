@@ -304,6 +304,7 @@
     "results": "ผลลัพธ์: {count}",
     "noResults": "ไม่พบผลลัพธ์",
     "filesSelected": "ไฟล์ที่เลือก: {count}",
-    "showPassword": "แสดงรหัสผ่าน"
+    "showPassword": "แสดงรหัสผ่าน",
+    "errorSummaryTitle": "มีปัญหาเกิดขึ้น"
   }
 }

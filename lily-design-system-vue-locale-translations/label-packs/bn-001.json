@@ -348,6 +348,7 @@
     "results": "ফলাফল: {count}",
     "noResults": "কোনো ফলাফল নেই",
     "filesSelected": "নির্বাচিত ফাইল: {count}",
-    "showPassword": "পাসওয়ার্ড দেখান"
+    "showPassword": "পাসওয়ার্ড দেখান",
+    "errorSummaryTitle": "একটি সমস্যা হয়েছে"
   }
 }

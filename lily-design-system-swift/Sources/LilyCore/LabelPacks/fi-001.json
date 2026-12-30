@@ -348,6 +348,7 @@
     "results": "Tuloksia: {count}",
     "noResults": "Ei tuloksia",
     "filesSelected": "Valittuja tiedostoja: {count}",
-    "showPassword": "Näytä salasana"
+    "showPassword": "Näytä salasana",
+    "errorSummaryTitle": "Ilmeni ongelma"
   }
 }

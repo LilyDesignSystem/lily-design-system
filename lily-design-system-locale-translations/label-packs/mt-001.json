@@ -348,6 +348,7 @@
     "results": "Riżultati: {count}",
     "noResults": "L-ebda riżultat",
     "filesSelected": "Fajls magħżula: {count}",
-    "showPassword": "Uri l-password"
+    "showPassword": "Uri l-password",
+    "errorSummaryTitle": "Hemm problema"
   }
 }

@@ -348,6 +348,7 @@
     "results": "Sonuçlar: {count}",
     "noResults": "Sonuç yok",
     "filesSelected": "Seçilen dosyalar: {count}",
-    "showPassword": "Parolayı göster"
+    "showPassword": "Parolayı göster",
+    "errorSummaryTitle": "Bir sorun var"
   }
 }

@@ -304,6 +304,7 @@
     "results": "Mga resulta: {count}",
     "noResults": "Walang resulta",
     "filesSelected": "Mga napiling file: {count}",
-    "showPassword": "Ipakita ang password"
+    "showPassword": "Ipakita ang password",
+    "errorSummaryTitle": "May problema"
   }
 }

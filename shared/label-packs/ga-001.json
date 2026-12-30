@@ -348,6 +348,7 @@
     "results": "Torthaí: {count}",
     "noResults": "Gan torthaí",
     "filesSelected": "Comhaid roghnaithe: {count}",
-    "showPassword": "Taispeáin an pasfhocal"
+    "showPassword": "Taispeáin an pasfhocal",
+    "errorSummaryTitle": "Tá fadhb ann"
   }
 }

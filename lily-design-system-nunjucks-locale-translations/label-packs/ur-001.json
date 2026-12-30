@@ -348,6 +348,7 @@
     "results": "نتائج: {count}",
     "noResults": "کوئی نتیجہ نہیں",
     "filesSelected": "منتخب فائلیں: {count}",
-    "showPassword": "پاس ورڈ دکھائیں"
+    "showPassword": "پاس ورڈ دکھائیں",
+    "errorSummaryTitle": "ایک مسئلہ ہے"
   }
 }

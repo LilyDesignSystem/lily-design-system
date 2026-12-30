@@ -304,6 +304,7 @@
     "results": "Sewyansow: {count}",
     "noResults": "Sewyans vyth",
     "filesSelected": "Restrennow dewisys: {count}",
-    "showPassword": "Diskwedhes an ger tremena"
+    "showPassword": "Diskwedhes an ger tremena",
+    "errorSummaryTitle": "Yma kudyn"
   }
 }

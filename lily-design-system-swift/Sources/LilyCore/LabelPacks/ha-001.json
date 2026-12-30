@@ -348,6 +348,7 @@
     "results": "Sakamako: {count}",
     "noResults": "Babu sakamako",
     "filesSelected": "Fayilolin da aka zaɓa: {count}",
-    "showPassword": "Nuna kalmar sirri"
+    "showPassword": "Nuna kalmar sirri",
+    "errorSummaryTitle": "Akwai matsala"
   }
 }

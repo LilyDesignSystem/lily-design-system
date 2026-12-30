@@ -348,6 +348,7 @@
     "results": "ఫలితాలు: {count}",
     "noResults": "ఫలితాలు లేవు",
     "filesSelected": "ఎంచుకున్న ఫైళ్లు: {count}",
-    "showPassword": "పాస్‌వర్డ్ చూపించు"
+    "showPassword": "పాస్‌వర్డ్ చూపించు",
+    "errorSummaryTitle": "ఒక సమస్య ఉంది"
   }
 }

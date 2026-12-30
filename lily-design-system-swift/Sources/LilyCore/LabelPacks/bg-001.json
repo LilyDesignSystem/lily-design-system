@@ -348,6 +348,7 @@
     "results": "Резултати: {count}",
     "noResults": "Няма резултати",
     "filesSelected": "Избрани файлове: {count}",
-    "showPassword": "Показване на паролата"
+    "showPassword": "Показване на паролата",
+    "errorSummaryTitle": "Има проблем"
   }
 }

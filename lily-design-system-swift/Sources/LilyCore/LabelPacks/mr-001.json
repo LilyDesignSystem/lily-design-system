@@ -348,6 +348,7 @@
     "results": "निकाल: {count}",
     "noResults": "कोणतेही निकाल नाहीत",
     "filesSelected": "निवडलेल्या फाइल: {count}",
-    "showPassword": "पासवर्ड दाखवा"
+    "showPassword": "पासवर्ड दाखवा",
+    "errorSummaryTitle": "एक समस्या आहे"
   }
 }

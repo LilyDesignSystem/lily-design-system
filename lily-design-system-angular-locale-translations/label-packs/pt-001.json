@@ -348,6 +348,7 @@
     "results": "Resultados: {count}",
     "noResults": "Nenhum resultado",
     "filesSelected": "Arquivos selecionados: {count}",
-    "showPassword": "Mostrar senha"
+    "showPassword": "Mostrar senha",
+    "errorSummaryTitle": "Há um problema"
   }
 }

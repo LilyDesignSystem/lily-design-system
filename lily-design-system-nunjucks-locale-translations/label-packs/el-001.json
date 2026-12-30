@@ -348,6 +348,7 @@
     "results": "Αποτελέσματα: {count}",
     "noResults": "Κανένα αποτέλεσμα",
     "filesSelected": "Επιλεγμένα αρχεία: {count}",
-    "showPassword": "Εμφάνιση κωδικού πρόσβασης"
+    "showPassword": "Εμφάνιση κωδικού πρόσβασης",
+    "errorSummaryTitle": "Υπάρχει ένα πρόβλημα"
   }
 }

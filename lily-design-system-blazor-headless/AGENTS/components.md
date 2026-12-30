@@ -486,8 +486,8 @@ the bottom of the viewport. It is navigation, so its items are real links in a `
 
 ### Administration screen compositions (added 2026-12-17)
 
-Eight compositions of catalog components for staff tools (the Roadmaps trackers' "Reusable layouts and editing patterns";
-tasks.md P96-T13, T14, T17, T18, T25), not components: the catalog stays at 674. Each is a Svelte file in
+Ten compositions of catalog components for staff tools (the Roadmaps trackers' "Reusable layouts and editing patterns";
+tasks.md P96-T13, T14, T17, T18, T25; `ErrorNotice` and `PasswordlessSignIn` added 2026-12-30), not components: the catalog stays at 674. Each is a Svelte file in
 `lily-design-system-svelte-sveltekit-examples/src/lib/compositions/`, an HTML recipe, and an example page with a spec run in
 Chromium, Firefox and WebKit. Every word, count and plural is the caller's; the app keeps its data, permissions and rules.
 
@@ -538,6 +538,40 @@ Chromium, Firefox and WebKit. Every word, count and plural is the caller's; the 
 - The app supplies the saved width, the media queries and the measured bar sizes; the shell never reads storage.
 - Focus survives the desktop-to-drawer change: to the menu button going narrow, to the same link going wide. Recipe:
   `sidebar/app-shell`.
+- Without a `header` snippet the shell draws its own top bar: the menu button (an icon named by `menuLabel`), then
+  `brand`, then `end`; `headerLabel` names it. Example `/app-shell-top-bar`.
+
+#### ErrorNotice
+
+```svelte
+<ErrorNotice
+  bind:this={notice}
+  title={heading}
+  {errors}
+/>
+```
+
+- Over `error-summary`: nothing until there is a `message`, `errors` or children; a `{ text, href }` error links to its field.
+- The heading is the caller's (`errorSummaryMessages(pack)`); call `focus()` after a failed submit. Recipe:
+  `error-summary/error-notice`.
+
+#### PasswordlessSignIn
+
+```svelte
+<PasswordlessSignIn
+  bind:email
+  {status}
+  {error}
+  {providers}
+  {messages}
+  onsubmit={send}
+/>
+```
+
+- An email field for a one-time link, optional single sign-on providers, and a confirmation once `status` is `"sent"`.
+  The app sends, validates and sets `status`; every word is in `messages`.
+- Every failed attempt moves focus to the error notice, even with the same words; the confirmation takes focus when the
+  link is sent. Recipe: `form/passwordless-sign-in`.
 
 #### SearchableChecklist
 

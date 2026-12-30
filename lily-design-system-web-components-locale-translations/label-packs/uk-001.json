@@ -304,6 +304,7 @@
     "results": "Результатів: {count}",
     "noResults": "Нічого не знайдено",
     "filesSelected": "Вибрано файлів: {count}",
-    "showPassword": "Показати пароль"
+    "showPassword": "Показати пароль",
+    "errorSummaryTitle": "Виникла проблема"
   }
 }

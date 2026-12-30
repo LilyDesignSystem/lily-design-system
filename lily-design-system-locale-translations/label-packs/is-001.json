@@ -304,6 +304,7 @@
     "results": "Niðurstöður: {count}",
     "noResults": "Engar niðurstöður",
     "filesSelected": "Valdar skrár: {count}",
-    "showPassword": "Sýna lykilorð"
+    "showPassword": "Sýna lykilorð",
+    "errorSummaryTitle": "Vandamál kom upp"
   }
 }

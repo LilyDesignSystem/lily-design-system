@@ -348,6 +348,7 @@
     "results": "Výsledky: {count}",
     "noResults": "Žádné výsledky",
     "filesSelected": "Vybrané soubory: {count}",
-    "showPassword": "Zobrazit heslo"
+    "showPassword": "Zobrazit heslo",
+    "errorSummaryTitle": "Nastal problém"
   }
 }

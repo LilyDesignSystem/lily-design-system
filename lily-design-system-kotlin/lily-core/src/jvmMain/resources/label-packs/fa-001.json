@@ -348,6 +348,7 @@
     "results": "نتایج: {count}",
     "noResults": "نتیجه‌ای یافت نشد",
     "filesSelected": "پرونده‌های انتخاب‌شده: {count}",
-    "showPassword": "نمایش گذرواژه"
+    "showPassword": "نمایش گذرواژه",
+    "errorSummaryTitle": "مشکلی وجود دارد"
   }
 }

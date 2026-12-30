@@ -348,6 +348,7 @@
     "results": "Resultaten: {count}",
     "noResults": "Geen resultaten",
     "filesSelected": "Geselecteerde bestanden: {count}",
-    "showPassword": "Wachtwoord tonen"
+    "showPassword": "Wachtwoord tonen",
+    "errorSummaryTitle": "Er is een probleem"
   }
 }

@@ -348,6 +348,7 @@
     "results": "Resultat: {count}",
     "noResults": "Inga resultat",
     "filesSelected": "Valda filer: {count}",
-    "showPassword": "Visa lösenord"
+    "showPassword": "Visa lösenord",
+    "errorSummaryTitle": "Det finns ett problem"
   }
 }

@@ -304,6 +304,7 @@
     "results": "Results: {count}",
     "noResults": "Nae results",
     "filesSelected": "Files walit: {count}",
-    "showPassword": "Shaw passwird"
+    "showPassword": "Shaw passwird",
+    "errorSummaryTitle": "There’s a problem"
   }
 }

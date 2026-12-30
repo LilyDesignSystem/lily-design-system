@@ -348,6 +348,7 @@
     "results": "Tulemusi: {count}",
     "noResults": "Tulemusi pole",
     "filesSelected": "Valitud faile: {count}",
-    "showPassword": "Näita parooli"
+    "showPassword": "Näita parooli",
+    "errorSummaryTitle": "Ilmnes probleem"
   }
 }

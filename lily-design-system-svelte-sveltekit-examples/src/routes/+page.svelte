@@ -323,6 +323,12 @@
                 "Skip link, header, navigation in a column or a drawer, main, sidebar and footer; the app supplies the saved width and measured bars",
         },
         {
+            href: "/app-shell-top-bar",
+            title: "An App Shell With a Top Bar",
+            description:
+                "The shell's own header: a menu button, the service's name and end controls, with a drawer on a narrow screen",
+        },
+        {
             href: "/record-comparison",
             title: "Compare Two Versions of a Record",
             description:
@@ -333,6 +339,18 @@
             title: "A Bar of Unsaved Changes",
             description:
                 "A labelled region, not a toolbar: saving, failure and retry said once, focus kept on the button",
+        },
+        {
+            href: "/error-notice",
+            title: "An Error Notice",
+            description:
+                "Nothing until there is an error: one message or field links, announced and focused after a failed send",
+        },
+        {
+            href: "/passwordless-sign-in",
+            title: "Sign In Without a Password",
+            description:
+                "An emailed link or single sign-on: every failure takes focus, then the confirmation does",
         },
         {
             href: "/change-summary",

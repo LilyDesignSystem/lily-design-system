@@ -348,6 +348,7 @@
     "results": "Rezultati: {count}",
     "noResults": "Nema rezultata",
     "filesSelected": "Odabrane datoteke: {count}",
-    "showPassword": "Prikaži lozinku"
+    "showPassword": "Prikaži lozinku",
+    "errorSummaryTitle": "Postoji problem"
   }
 }

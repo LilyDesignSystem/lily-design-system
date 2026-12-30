@@ -348,6 +348,7 @@
     "results": "결과 수: {count}",
     "noResults": "결과 없음",
     "filesSelected": "선택한 파일 수: {count}",
-    "showPassword": "비밀번호 표시"
+    "showPassword": "비밀번호 표시",
+    "errorSummaryTitle": "문제가 있습니다"
   }
 }

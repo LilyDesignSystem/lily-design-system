@@ -147,6 +147,13 @@ html:has(.sticky-footer[data-pinned]) body {
   min-inline-size: 0;
 }
 
+.passwordless-sign-in-providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
 .app-shell-end {
   display: flex;
   flex-wrap: wrap;

@@ -348,6 +348,7 @@
     "results": "ਨਤੀਜੇ: {count}",
     "noResults": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ",
     "filesSelected": "ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ: {count}",
-    "showPassword": "ਪਾਸਵਰਡ ਦਿਖਾਓ"
+    "showPassword": "ਪਾਸਵਰਡ ਦਿਖਾਓ",
+    "errorSummaryTitle": "ਇੱਕ ਸਮੱਸਿਆ ਹੈ"
   }
 }

@@ -111,8 +111,13 @@
     const busy = $derived(status === "submitting");
 
     // Move focus to the error summary whenever a new error appears, or to the confirmation region when sent.
+    // A submit ends the last attempt, so the same words after it are a new error and take focus again.
     let lastErrorKey = "";
     $effect(() => {
+        if (status === "submitting") {
+            lastErrorKey = "";
+            return;
+        }
         const key = summaryErrors.map((e) => e.text).join("\n");
         if (key && key !== lastErrorKey) {
             void tick().then(() => errorNotice?.focus());
@@ -128,9 +133,12 @@
         wasSent = status === "sent";
     });
 
-    function handleSubmit() {
+    async function handleSubmit() {
         if (busy) return;
-        onsubmit(email.trim());
+        await onsubmit(email.trim());
+        // An app that rejects the input without ever "submitting" leaves the same words in place: focus them again.
+        await tick();
+        if (status === "idle" && summaryErrors.length) errorNotice?.focus();
     }
 </script>
 

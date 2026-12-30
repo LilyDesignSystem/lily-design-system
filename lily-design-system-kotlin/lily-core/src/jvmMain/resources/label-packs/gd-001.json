@@ -304,6 +304,7 @@
     "results": "Toraidhean: {count}",
     "noResults": "Gun toraidhean",
     "filesSelected": "Faidhlichean air an taghadh: {count}",
-    "showPassword": "Seall am facal-faire"
+    "showPassword": "Seall am facal-faire",
+    "errorSummaryTitle": "Tha duilgheadas ann"
   }
 }

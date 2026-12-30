@@ -304,6 +304,7 @@
     "results": "תוצאות: {count}",
     "noResults": "אין תוצאות",
     "filesSelected": "קבצים שנבחרו: {count}",
-    "showPassword": "הצגת הסיסמה"
+    "showPassword": "הצגת הסיסמה",
+    "errorSummaryTitle": "יש בעיה"
   }
 }

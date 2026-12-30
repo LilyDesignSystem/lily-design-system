@@ -348,6 +348,7 @@
     "results": "Találatok: {count}",
     "noResults": "Nincs találat",
     "filesSelected": "Kiválasztott fájlok: {count}",
-    "showPassword": "Jelszó megjelenítése"
+    "showPassword": "Jelszó megjelenítése",
+    "errorSummaryTitle": "Probléma merült fel"
   }
 }

@@ -304,6 +304,7 @@
     "results": "ಫಲಿತಾಂಶಗಳು: {count}",
     "noResults": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
     "filesSelected": "ಆಯ್ಕೆ ಮಾಡಿದ ಫೈಲ್‌ಗಳು: {count}",
-    "showPassword": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ"
+    "showPassword": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ",
+    "errorSummaryTitle": "ಒಂದು ಸಮಸ್ಯೆ ಇದೆ"
   }
 }

@@ -11,7 +11,9 @@ highlights.
 
 ## Unreleased
 
-- **Added:** `SortableTable` in the Svelte data grid (a `DataGrid` in table mode, every column sortable); `errorSummaryMessages(pack)` in the label packs (English only so far); the `ErrorNotice` and `PasswordlessSignIn` compositions and a built-in top bar for `AppShell` in the SvelteKit examples; `preferences.css` in the themes package (text size and motion only).
+- **Added:** `SortableTable` in the Svelte data grid (a `DataGrid` in table mode, every column sortable); `errorSummaryMessages(pack)` in the label packs (64 languages, unreviewed drafts except English); the `ErrorNotice` and `PasswordlessSignIn` compositions and a built-in top bar for `AppShell` in the SvelteKit examples; `preferences.css` in the themes package (text size and motion only).
+- **Added (SvelteKit examples):** `/error-notice`, `/passwordless-sign-in` and `/app-shell-top-bar`, checked in Chromium, Firefox and WebKit.
+- **Fixed (`PasswordlessSignIn`):** a second failure with the same message takes focus again.
 - **Fixed (themes):** a hero's link colour and underline no longer apply to link-styled buttons (`<a class="button">`).
 
 - **Fixed (ProgressCircle):** the themes draw a progress circle from `--progress`, which nothing set, so it was empty at every value. Every catalog's component now sets it (the static HTML and Alpine snippets carry it for you to keep in step), and the themes draw a 4rem ring with the content in its clear centre, in place of a 2rem filled disc under the text.

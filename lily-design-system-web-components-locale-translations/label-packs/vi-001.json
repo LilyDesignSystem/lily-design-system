@@ -348,6 +348,7 @@
     "results": "Số kết quả: {count}",
     "noResults": "Không có kết quả",
     "filesSelected": "Số tệp đã chọn: {count}",
-    "showPassword": "Hiện mật khẩu"
+    "showPassword": "Hiện mật khẩu",
+    "errorSummaryTitle": "Đã xảy ra sự cố"
   }
 }

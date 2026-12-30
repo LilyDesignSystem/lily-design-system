@@ -304,6 +304,7 @@
     "results": "Wetin we find: {count}",
     "noResults": "We no find anything",
     "filesSelected": "Files wey you choose: {count}",
-    "showPassword": "Show password"
+    "showPassword": "Show password",
+    "errorSummaryTitle": "Problem dey"
   }
 }

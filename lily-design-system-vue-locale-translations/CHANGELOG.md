@@ -5,7 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
-- **Added:** `errorSummaryMessages(pack)`, the `ErrorSummary` heading; only `en-001` has the words so far.
+- **Added:** `errorSummaryMessages(pack)`, the `ErrorSummary` heading; all 64 packs have the words, unreviewed drafts except English.
 
 ## 0.10.1 — 2026-12-29
 

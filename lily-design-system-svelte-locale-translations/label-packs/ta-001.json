@@ -348,6 +348,7 @@
     "results": "முடிவுகள்: {count}",
     "noResults": "முடிவுகள் இல்லை",
     "filesSelected": "தேர்ந்தெடுத்த கோப்புகள்: {count}",
-    "showPassword": "கடவுச்சொல்லைக் காட்டு"
+    "showPassword": "கடவுச்சொல்லைக் காட்டு",
+    "errorSummaryTitle": "ஒரு சிக்கல் உள்ளது"
   }
 }

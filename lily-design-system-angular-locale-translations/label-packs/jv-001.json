@@ -348,6 +348,7 @@
     "results": "Asil: {count}",
     "noResults": "Ora ana asil",
     "filesSelected": "Berkas sing dipilih: {count}",
-    "showPassword": "Tuduhake tembung sandhi"
+    "showPassword": "Tuduhake tembung sandhi",
+    "errorSummaryTitle": "Ana masalah"
   }
 }

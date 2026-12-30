@@ -348,6 +348,7 @@
     "results": "Emaitzak: {count}",
     "noResults": "Emaitzarik ez",
     "filesSelected": "Hautatutako fitxategiak: {count}",
-    "showPassword": "Erakutsi pasahitza"
+    "showPassword": "Erakutsi pasahitza",
+    "errorSummaryTitle": "Arazo bat dago"
   }
 }

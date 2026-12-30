@@ -348,6 +348,7 @@
     "results": "Rezultati: {count}",
     "noResults": "Ni rezultatov",
     "filesSelected": "Izbrane datoteke: {count}",
-    "showPassword": "Pokaži geslo"
+    "showPassword": "Pokaži geslo",
+    "errorSummaryTitle": "Prišlo je do težave"
   }
 }

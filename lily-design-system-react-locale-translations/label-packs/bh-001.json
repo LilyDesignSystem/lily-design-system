@@ -349,6 +349,7 @@
     "results": "नतीजा: {count}",
     "noResults": "कवनो नतीजा नइखे",
     "filesSelected": "चुनल फाइल: {count}",
-    "showPassword": "पासवर्ड देखाईं"
+    "showPassword": "पासवर्ड देखाईं",
+    "errorSummaryTitle": "एगो समस्या बा"
   }
 }

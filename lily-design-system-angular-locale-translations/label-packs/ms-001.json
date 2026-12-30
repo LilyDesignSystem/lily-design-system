@@ -304,6 +304,7 @@
     "results": "Hasil: {count}",
     "noResults": "Tiada hasil",
     "filesSelected": "Fail dipilih: {count}",
-    "showPassword": "Tunjukkan kata laluan"
+    "showPassword": "Tunjukkan kata laluan",
+    "errorSummaryTitle": "Terdapat masalah"
   }
 }

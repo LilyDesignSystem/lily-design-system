@@ -348,6 +348,7 @@
     "results": "结果数：{count}",
     "noResults": "没有结果",
     "filesSelected": "已选文件数：{count}",
-    "showPassword": "显示密码"
+    "showPassword": "显示密码",
+    "errorSummaryTitle": "出现了一个问题"
   }
 }

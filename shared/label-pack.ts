@@ -511,7 +511,6 @@ export const AWAITING_DRAFTS: readonly string[] = [
     "text-size.tiny",
     "text-size.tinier",
     "text-size.tiniest",
-    "forms.errorSummaryTitle",
 ];
 
 /**

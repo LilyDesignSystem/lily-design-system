@@ -304,6 +304,7 @@
     "results": "结果数：{count}",
     "noResults": "呒没结果",
     "filesSelected": "选中个文件数：{count}",
-    "showPassword": "显示密码"
+    "showPassword": "显示密码",
+    "errorSummaryTitle": "有个问题"
   }
 }

@@ -304,6 +304,7 @@
     "results": "Resultater: {count}",
     "noResults": "Keng Resultater",
     "filesSelected": "Ausgewielt Dateien: {count}",
-    "showPassword": "Passwuert weisen"
+    "showPassword": "Passwuert weisen",
+    "errorSummaryTitle": "Et gëtt e Problem"
   }
 }

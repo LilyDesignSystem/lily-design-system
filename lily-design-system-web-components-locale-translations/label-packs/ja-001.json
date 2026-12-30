@@ -348,6 +348,7 @@
     "results": "結果の件数：{count}",
     "noResults": "結果はありません",
     "filesSelected": "選択したファイル数：{count}",
-    "showPassword": "パスワードを表示"
+    "showPassword": "パスワードを表示",
+    "errorSummaryTitle": "問題があります"
   }
 }

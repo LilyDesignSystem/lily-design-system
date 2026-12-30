@@ -348,6 +348,7 @@
     "results": "Rezultatų: {count}",
     "noResults": "Rezultatų nėra",
     "filesSelected": "Pasirinkta failų: {count}",
-    "showPassword": "Rodyti slaptažodį"
+    "showPassword": "Rodyti slaptažodį",
+    "errorSummaryTitle": "Yra problema"
   }
 }

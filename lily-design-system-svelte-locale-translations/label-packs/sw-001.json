@@ -304,6 +304,7 @@
     "results": "Matokeo: {count}",
     "noResults": "Hakuna matokeo",
     "filesSelected": "Faili zilizochaguliwa: {count}",
-    "showPassword": "Onyesha nenosiri"
+    "showPassword": "Onyesha nenosiri",
+    "errorSummaryTitle": "Kuna tatizo"
   }
 }

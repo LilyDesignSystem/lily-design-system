@@ -304,6 +304,7 @@
     "results": "Resultater: {count}",
     "noResults": "Ingen resultater",
     "filesSelected": "Valgte filer: {count}",
-    "showPassword": "Vis passord"
+    "showPassword": "Vis passord",
+    "errorSummaryTitle": "Det har oppstått et problem"
   }
 }

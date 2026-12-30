@@ -348,6 +348,7 @@
     "results": "النتائج: {count}",
     "noResults": "لا توجد نتائج",
     "filesSelected": "الملفات المحددة: {count}",
-    "showPassword": "إظهار كلمة المرور"
+    "showPassword": "إظهار كلمة المرور",
+    "errorSummaryTitle": "توجد مشكلة"
   }
 }
