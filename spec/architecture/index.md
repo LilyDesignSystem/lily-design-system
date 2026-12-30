@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 269 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
+**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 277 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
 
 ## Scope
 
@@ -23,8 +23,8 @@ It does not cover the vision or scope split (see [overview](../overview/index.md
 ```
 lily-design-system/                              ← canonical catalog + tools
 ├── AGENTS.md, AGENTS/*.md                       ← modular reference docs (AGENTS.md is the single AI file; CLAUDE.md was retired 2026-09-19)
-├── components.tsv                               ← canonical 661-component list
-├── components/{slug}/                           ← per-component docs (661 dirs: index.md, README.md → index.md, AGENTS.md, spec/index.md)
+├── components.tsv                               ← canonical 674-component list
+├── components/{slug}/                           ← per-component docs (674 dirs: index.md, README.md → index.md, AGENTS.md, spec/index.md)
 ├── component-variants.json                      ← curated extra demo states (bin/generate-examples)
 ├── css-style-sheet-template.css                 ← class-hook stylesheet template
 ├── themes/                                      ← 74 reference theme stylesheets (+ tokens/)
@@ -120,7 +120,7 @@ Packages are published from this repository to npm and NuGet; see [trusted-publi
 
 ## Required files per component directory
 
-Every `components/{slug}/` directory (661 of them) carries:
+Every `components/{slug}/` directory (674 of them) carries:
 
 | File            | Purpose                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------- |
@@ -144,6 +144,7 @@ Every `components/{slug}/` directory (661 of them) carries:
 ## Related topics
 
 - [overview](../overview/index.md) — vision, layers, scope, key facts
+- [codebase-review](../codebase-review/index.md) — what the layout costs today, measured 2026-12-30, and the advice
 - [tooling](../tooling/index.md) — listing, scaffolding, generator, sync, check and publish scripts
 - [components](../components/index.md) — the canonical catalog and naming conventions
 - [helpers](../helpers/index.md) — the helper packages, one top-level subproject each

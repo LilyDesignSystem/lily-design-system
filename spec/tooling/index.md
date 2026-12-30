@@ -209,6 +209,13 @@ The gate today is `bin/test` plus 13 GitHub Actions jobs. A tiered `bin/ci` (`--
 
 CI's job is to prove the **clean-room** result for an outside observer and to hold the OIDC identity for publishing; the maintainer's gate is `bin/ci` (tasks.md P24-T10).
 
+## What the copies cost (2026-12-30, tasks.md P73-T4)
+
+33,908 of 85,235 tracked files are exact copies of another: about 9,500 are source, 7,110 are `AGENTS/` files and governance
+documents. `bin/sync-shared-modules` keeps 673 package-root copies of 52 modules. The decision is still open; the advice is to
+stop committing the copied documents and themes first (P107-T4, P107-T5), and to decide on the modules after a pilot (P107-T6).
+See [codebase-review](../codebase-review/index.md).
+
 ## Related topics
 
 - [architecture](../architecture/index.md) — the monorepo layout these scripts operate over.

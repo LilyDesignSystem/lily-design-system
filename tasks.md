@@ -6253,3 +6253,53 @@ cycle). The consumer reorders the rows. [spec/headless-improvements](spec/headle
 - [x] **P106-T4 Blazor**.
 - [x] **P106-T5 Nunjucks** (the macros).
 - [x] **P106-T6 HTML and Alpine**: `recipes/table/sortable-columns.html` (static markup; Web Components has no table parts, by design).
+
+## Phase 107 — Codebase review (2026-12-30)
+
+From the maintainer: "improve overall lily codebase in major ways such as architecture, integration, usability, scalability,
+and refactoring". Findings, order and recommended decisions: [spec/codebase-review](spec/codebase-review/index.md). Already
+open and needed by it: P22-T13, P90-T1, P93-T1 (themes); P12-T10, P73-T3, P73-T4 (shared code and data); P12-T8 (versions);
+P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components).
+
+- [ ] **P107-T1 (P1) A coverage gain does not fail CI.** `bin/coverage-report --floor-only` prints a gain as a notice and exits 0;
+      a loss still fails. The weekly run still fails on a gain not recorded, so floors keep tightening. Verify: a test of
+      each case, a gain, a loss, and one of each together. Eases P105-T4, and does not close it.
+- [ ] **P107-T2 (P1) Show what is waiting for release.** `bin/list-unreleased`: each published package with an "Unreleased"
+      changelog entry, the version on npm, the age of the oldest entry, and whether anything is marked as changing layout or
+      behaviour. A summary in the weekly run. Verify: on `5c088841b8` it lists `svelte-data-grid` (`SortableTable`) and
+      `themes` (`preferences.css`).
+- [ ] **P107-T3 (P1) Split the theme source, same output.** One shared component sheet and one file per theme for what differs;
+      the build joins them. Edit `bin/check-theme` and the generators to read the parts. Verify: all 74 built files are
+      byte-identical to those before the split, checked by hash. No release needed. Comes before P22-T13.
+- [ ] **P107-T4 (P2) Stop committing copied documents.** `AGENTS/*.md` and the governance files are 7,110 exact copies. Give each
+      subproject a short pointer to the root, and add the files a published package needs when it is packed. Decide first
+      which ones a reader of an installed package uses. Verify: `npm pack` file lists before and after match for the files
+      kept; `bin/test` checks the pointer.
+- [ ] **P107-T5 (P2) Stop committing theme copies.** Eight example apps and the docs site each hold all 74. Copy them from
+      `themes/` before `dev`, `build` and test, into an ignored directory. Verify: each app's browser suite and the site build
+      pass from a clean clone; the working tree is about 190 MB smaller.
+- [ ] **P107-T6 (P2) Pilot a shared core on two helpers.** An unpublished `@lilydesignsystem/core` used by the Svelte data grid and
+      kanban board in a branch. Measure an app with both, minified and compressed, before and after, and rehearse the
+      publishing order. Verify: figures in `spec/headless-improvements`, and P12-T10 decided from them.
+- [ ] **P107-T7 (P2) One list of subprojects.** `subprojects.tsv`: directory, kind, framework, published name, what it depends on;
+      written by a generator and checked by `bin/test`. Move the `bin/` scripts that hold their own patterns to it, a few at
+      a time (99 name directories today). P85-T28 reads it. Verify: a new helper is picked up by every moved script without
+      an edit; the subproject counts in `spec/architecture` come from it.
+- [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
+      table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
+      Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.
+- [ ] **P107-T9 (P2) Large components do not grow.** `component-lines.tsv` records each component file over 1,000 lines;
+      `bin/test` fails when one grows past its record and says to move logic into `shared/`. Shrinking updates the record
+      without failing. Verify: a planted growth fails.
+- [ ] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
+      choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
+      green; under 1,500 lines.
+- [ ] **P107-T11 (P2) A page of open decisions.** `bin/list-open-decisions` writes `docs/open-decisions.md` from the tasks marked
+      "(maintainer decision)": the question, the recommendation, what it blocks. Mark the ones that lack the words. Move
+      finished phases to `tasks-archive.md`. Verify: `tasks.md` is under 300 KB and no open task is lost.
+- [ ] **P107-T12 (P3) Keep the AI context within its limit.** The auto-loaded rules are 78 KB against the 60 KB `AGENTS.md`
+      states. Move the administration compositions and long examples in `AGENTS/components.md` to an on-demand page, and
+      check the total in `bin/test`. Verify: under 60 KB; no binding rule removed.
+- [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
+      packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
+      carry no provenance and are not for production. Verify: one adopter installs one and reports.

@@ -521,6 +521,12 @@ Firefox and WebKit.
 - [x] Editorial column widths use the `--content-width-*` convention set by `article-layout` and read by `content-block`.
 - [x] `light` and `dark` pass AA text contrast and a 3:1 focus ring, gated in `bin/test`; other themes are reported, not gated.
 
+## One component sheet: the measurements (2026-12-30)
+
+88.3% of the declarations in the 74 themes are identical in every theme, and the median theme has 324 of its own. The advice in
+[codebase-review](../codebase-review/index.md) is to split the source first with byte-identical built files (tasks.md P107-T3), then
+decide whether adopters can load a shared sheet with small themes (P22-T13). Nothing has changed yet.
+
 ## Related topics
 
 - [headless](../headless/index.md) — the zero-CSS boundary themes are kept out of

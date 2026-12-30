@@ -88,7 +88,9 @@ Adoption needs checking against each helper's accessibility behaviour; where a h
       (P16-T3, P18-T10).
 - [ ] Tier 1: the additive table-part props (`sort`, row and column counts and indexes, `selected`, the day kinds, `pinned`,
       `dropAllowed`) in the headless table parts; not built, except `sort` and `sortOrder`, in Svelte 2026-12-30.
-- [ ] Tier 2.2: `@lilydesignsystem/core`, a decision (tasks.md P12-T10); today the copying model stands.
+- [ ] Tier 2.2: `@lilydesignsystem/core`, a decision (tasks.md P12-T10); today the copying model stands. Measured 2026-12-30: 52
+      modules in 673 package-root copies, and half the shared source repeated across the five grid-like helpers of one framework.
+      Advice: pilot on two Svelte helpers and decide on the bundle size (P107-T6, [codebase-review](../codebase-review/index.md)).
 - [ ] Tier 2.3 and 2.4: a windowing helper and a live-region primitive; not built.
 - [ ] Tier 3: `Tooltip`, `EmptyState`, `Editable` and `DataFilterForm` adopted, after each is improved in the headless libraries.
 
