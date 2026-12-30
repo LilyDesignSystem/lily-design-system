@@ -900,6 +900,8 @@ describe("MotionPicker — focus leaving, and an empty list", () => {
             </>
         ));
         const button = screen.getByRole("button", { name: "Motion" });
+        // Already closed: nothing to do.
+        fireEvent.focusOut(button);
         fireEvent.click(button);
         await flush();
         fireEvent.focusOut(getList(), { relatedTarget: button });
