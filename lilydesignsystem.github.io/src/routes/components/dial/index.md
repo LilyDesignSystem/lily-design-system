@@ -9,6 +9,7 @@ The component renders as a `div` with `role="slider"` and full keyboard navigati
 ## Implementation Notes
 
 - Renders a `<div>` with `role="slider"` since there is no native dial HTML element
+- Sets the `--dial-value` custom property to the position within the range, 0 to 100, so a stylesheet can draw it; the reference themes draw a filled circle from it
 - Supports two-way binding on the `value` prop with the parent
 - Internal `clamp()` function ensures the value always stays within the `min`/`max` range
 - Keyboard handler supports both fine (arrow keys) and coarse (Shift+arrow) adjustment

@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** a themed `dial` looked the same at every value. It now sets `--dial-value` (0–100, its position within the range), which the reference themes draw; a `style` you pass is kept (in Angular, on the host element).
+
 ## 0.11.0 — 2026-12-28
 
 - **Fixed:** an `Editable` field with a `name` now sends the value shown, not a cancelled draft, and a reset restores it. A hidden field in a `PinInputDiv` group takes the whole code and is no longer counted as a digit box (tasks.md P103-T8).

@@ -131,3 +131,15 @@ describe("Dial keyboard", function () {
         expect(await attr(".dial", "aria-valuenow")).toBe("55");
     });
 });
+
+describe("Dial --dial-value", function () {
+    it("is the position within the range", async function () {
+        await browser.url("file://" + path.resolve(__dirname, "dial.html"));
+        const style = async () => (await $("div.dial")).getAttribute("style");
+        expect(await style()).toContain("--dial-value: 0;");
+        // Unstyled, the dial has no size to click.
+        await browser.execute(() => document.querySelector(".dial").focus());
+        await browser.keys("End");
+        expect(await style()).toContain("--dial-value: 100;");
+    });
+});

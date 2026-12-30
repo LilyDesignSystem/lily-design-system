@@ -26,6 +26,7 @@
      aria-valuemax="@End.ToString(CultureInfo.InvariantCulture)"
      @onkeydown="OnKeyDown"
      @attributes="AdditionalAttributes"
+     style="@Style"
      tabindex="@(Unavailable ? "-1" : TabIndex)"
      aria-disabled="@(Unavailable ? "true" : null)">@ChildContent</div>
 
@@ -51,6 +52,17 @@
     private bool Unavailable => Disabled ||
         (AdditionalAttributes?.TryGetValue("aria-disabled", out var value) == true &&
          string.Equals(value?.ToString(), "true", StringComparison.OrdinalIgnoreCase));
+    // The position, 0 to 100, for a stylesheet to draw as --dial-value, before any style the caller passes.
+    private string Style
+    {
+        get
+        {
+            var percent = End > Start ? Math.Round((Position - Start) / (End - Start) * 100, 4) : 0;
+            var own = AdditionalAttributes?.TryGetValue("style", out var value) == true ? value?.ToString() : null;
+            var variable = $"--dial-value: {percent.ToString(CultureInfo.InvariantCulture)}";
+            return string.IsNullOrEmpty(own) ? variable : $"{variable}; {own}";
+        }
+    }
     private string? TabIndex => AdditionalAttributes?.TryGetValue("tabindex", out var value) == true
         ? value?.ToString() : "0";
     private double Start => double.IsFinite(Min) ? Min : 0;

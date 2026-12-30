@@ -53,7 +53,7 @@
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
 import { rangeLimits } from "./range-value";
-import { dialKey, dialValue } from "./dial-keys";
+import { dialKey, dialPercent, dialValue } from "./dial-keys";
 import { omit, createMemo, createEffect, createSignal, untrack } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -108,6 +108,14 @@ export default function Dial(props: DialProps) {
     const unavailable = () =>
         p.disabled || p["aria-disabled"] === true || p["aria-disabled"] === "true";
 
+    // The position for a stylesheet to draw, merged with any style the caller passes.
+    const style = () => {
+        const percent = String(dialPercent(value(), limits().min, limits().max));
+        return typeof p.style === "string"
+            ? `--dial-value: ${percent}; ${p.style}`
+            : { "--dial-value": percent, ...(p.style as Record<string, string> | undefined) };
+    };
+
     function handleKeyDown(event: KeyboardEvent) {
         if (unavailable()) return;
         const next = dialKey(
@@ -135,6 +143,7 @@ export default function Dial(props: DialProps) {
             aria-disabled={attr(unavailable() || undefined)}
             onKeyDown={handleKeyDown}
             {...restProps}
+            style={style()}
         ></div>
     );
 }

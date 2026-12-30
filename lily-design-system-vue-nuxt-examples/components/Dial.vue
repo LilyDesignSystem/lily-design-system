@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { rangeLimits } from "./range-value";
-import { dialKey, dialValue } from "./dial-keys";
+import { dialKey, dialPercent, dialValue } from "./dial-keys";
 import { computed, useAttrs } from "vue";
 import { warnMissingName } from "./dev-warning";
 // Dial component
@@ -109,6 +109,7 @@ function onkeydown(event: KeyboardEvent) {
     <div
         class="dial"
         role="slider"
+        :style="{ '--dial-value': dialPercent(position, limits.min, limits.max) }"
         :tabindex="unavailable ? -1 : Number(tabindex ?? 0)"
         :aria-label="label"
         :aria-valuenow="position"

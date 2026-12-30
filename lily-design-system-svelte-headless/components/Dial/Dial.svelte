@@ -55,7 +55,7 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import { rangeLimits } from "../RangeInput/range-value";
-    import { dialKey, dialValue } from "../dial-keys";
+    import { dialKey, dialPercent, dialValue } from "../dial-keys";
     import { warnMissingName } from "../dev-warning";
 
     let {
@@ -113,6 +113,7 @@
     aria-valuemin={limits.min}
     aria-valuemax={limits.max}
     {...restProps}
+    style:--dial-value={dialPercent(position, limits.min, limits.max)}
     tabindex={unavailable ? -1 : (restProps.tabindex ?? 0)}
     aria-disabled={disabled || restProps["aria-disabled"]}
     {onkeydown}

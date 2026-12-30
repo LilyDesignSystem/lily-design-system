@@ -224,3 +224,22 @@ test("legacy composition and keys in inactive groups never move the dial", () =>
     }
     expect(dial.getAttribute("aria-valuenow")).toBe("20");
 });
+
+test("--dial-value is the position within the range, and the caller's style is kept", async () => {
+    render(
+        <Subject
+            label="Volume"
+            value={30}
+            min={20}
+            max={60}
+            style={{ color: "red" }}
+        />,
+    );
+    const dial = screen.getByRole("slider");
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("25");
+    expect(dial.style.color).toBe("red");
+    await userEvent.setup().type(dial, "{ArrowRight}", { skipClick: false });
+    await Promise.resolve();
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("27.5");
+    expect(dial.style.color).toBe("red");
+});

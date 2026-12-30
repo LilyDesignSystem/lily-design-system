@@ -2,7 +2,7 @@
 // each attach function returns its cleanup. These repeat the HTML catalog's scripts over the markup the macros render,
 // so an attribute a macro renders is the state: aria-valuenow, data-active, data-editing, aria-expanded.
 
-import { dialKey, dialValue } from "./dial-keys.js";
+import { dialKey, dialPercent, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { composerEnter } from "./composer-enter.js";
 import { watchAccordionReset } from "./accordion-reset.js";
@@ -58,6 +58,9 @@ export function attachDial(dial) {
     const write = (value) => {
         dial.setAttribute("aria-valuenow", String(value));
         dial.dataset.value = String(value);
+        const min = number(dial, "aria-valuemin", 0);
+        const max = Math.max(min, number(dial, "aria-valuemax", 100));
+        dial.style.setProperty("--dial-value", String(dialPercent(value, min, max)));
         if (field) field.value = String(value);
     };
     // Hidden inputs reflect edits into their default value. Keep the original

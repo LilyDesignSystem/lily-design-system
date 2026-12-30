@@ -207,3 +207,15 @@ test("an aria-disabled dial is outside the tab order and leaves keys alone", () 
     expect(event.defaultPrevented).toBe(false);
     expect(dial.getAttribute("aria-valuenow")).toBe("20");
 });
+
+test("--dial-value is the position within the range", () => {
+    const fixture = TestBed.createComponent(Dial);
+    for (const [key, value] of Object.entries({ label: "Volume", value: 30, min: 20, max: 60 }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const dial: HTMLElement = fixture.nativeElement.querySelector(".dial");
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("25");
+    dial.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    fixture.detectChanges();
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("27.5");
+});

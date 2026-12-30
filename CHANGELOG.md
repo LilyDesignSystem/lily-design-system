@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Dial, all web catalogs and Blazor):** the reference themes draw a dial from `--dial-value`, which nothing set, so a themed dial looked the same at every value in Chromium, Firefox and WebKit. Each Dial now sets it to its position within the range, 0 to 100, keeping the caller's `style`.
+
 ## 0.13.0 — 2026-12-29
 
 - **Fixed** in all web and Blazor calendars, a long event is placed only on the days shown and keeps its dates in exports.

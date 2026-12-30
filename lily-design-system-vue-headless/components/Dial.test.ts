@@ -197,3 +197,19 @@ test("an aria-disabled dial is outside the tab order and leaves keys alone", () 
     expect(event.defaultPrevented).toBe(false);
     expect(dial.getAttribute("aria-valuenow")).toBe("20");
 });
+
+test("--dial-value is the position within the range, and the caller's style is kept", async () => {
+    render(Subject, {
+        props: { label: "Volume", modelValue: 30, min: 20, max: 60 },
+        attrs: { style: "color: red" },
+    });
+    const dial = screen.getByRole("slider");
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("25");
+    expect(dial.style.color).toBe("red");
+    dial.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+    );
+    await Promise.resolve();
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("27.5");
+    expect(dial.style.color).toBe("red");
+});

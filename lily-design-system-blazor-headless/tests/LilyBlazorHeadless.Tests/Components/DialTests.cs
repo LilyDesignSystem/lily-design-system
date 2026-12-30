@@ -204,4 +204,18 @@ public class DialTests : BunitContext
         Press(cut, "ArrowDown");
         Assert.Equal(1e-110, _reported);
     }
+
+    [Fact]
+    public void Dial_value_is_the_position_within_the_range_and_the_callers_style_is_kept()
+    {
+        var cut = Render<Dial>(p => p
+            .Add(x => x.Label, "Volume")
+            .Add(x => x.Value, 30)
+            .Add(x => x.Min, 20)
+            .Add(x => x.Max, 60)
+            .AddUnmatched("style", "color: red"));
+        Assert.Equal("--dial-value: 25; color: red", cut.Find(".dial").GetAttribute("style"));
+        cut.Find(".dial").KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
+        Assert.Equal("--dial-value: 27.5; color: red", cut.Find(".dial").GetAttribute("style"));
+    }
 }

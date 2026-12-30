@@ -56,7 +56,7 @@ import { rangeLimits } from "./range-value";
 import { resolveLabel } from "./resolve-label";
 import React from "react";
 import { useFollowedProp } from "./followed-prop";
-import { dialKey, dialValue } from "./dial-keys";
+import { dialKey, dialPercent, dialValue } from "./dial-keys";
 import { warnMissingName } from "./dev-warning";
 
 export interface DialProps {
@@ -117,6 +117,12 @@ export default function Dial({
             aria-valuemin={min}
             aria-valuemax={max}
             {...restProps}
+            style={
+                {
+                    "--dial-value": dialPercent(value, min, max),
+                    ...(restProps.style as React.CSSProperties | undefined),
+                } as React.CSSProperties
+            }
             aria-label={resolveLabel(label, restProps["aria-label"])}
             tabIndex={unavailable ? -1 : (restProps.tabIndex ?? 0)}
             aria-disabled={disabled || restProps["aria-disabled"]}

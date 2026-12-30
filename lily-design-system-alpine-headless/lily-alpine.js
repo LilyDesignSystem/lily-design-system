@@ -16,7 +16,7 @@ import { searchValue } from "./search-action.js";
 import { clearOnEscape } from "./search-escape.js";
 import { createClipboardCopy } from "./clipboard-copy.js";
 import { selectText } from "./select-text.js";
-import { dialKey, dialValue } from "./dial-keys.js";
+import { dialKey, dialPercent, dialValue } from "./dial-keys.js";
 import { pinKey } from "./pin-keys.js";
 import { amountRangeIssue, readCurrencyText, watchAmountRange } from "./amount-text.js";
 import { treeBranchKey, treeListItems, treeParent as parentOf } from "./tree-list-keys.js";
@@ -2927,6 +2927,10 @@ export default function lily(Alpine) {
                 },
                 ":data-value"() {
                     return String(this.value);
+                },
+                // An object, so a style the page already has is kept.
+                ":style"() {
+                    return { "--dial-value": String(dialPercent(this.value, this.min, this.max)) };
                 },
                 "@keydown"(event) {
                     if (this.disabled) return;

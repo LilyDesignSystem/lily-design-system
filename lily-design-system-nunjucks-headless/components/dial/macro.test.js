@@ -158,3 +158,24 @@ it("collapses reversed limits before rendering the default and submitted value",
     ).toEqual(["15", "15", "15"]);
     expect(dial.querySelector("input").value).toBe("15");
 });
+
+it("--dial-value is the position within the range, and the caller's style is kept", () => {
+    const { document } = render("dial", {
+        value: 30,
+        min: 20,
+        max: 60,
+        attributes: { style: "color: red" },
+    });
+    autoInit(document);
+    const dial = document.querySelector(".dial");
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("25");
+    expect(dial.style.color).toBe("red");
+    dial.dispatchEvent(
+        new dial.ownerDocument.defaultView.KeyboardEvent("keydown", {
+            key: "ArrowRight",
+            bubbles: true,
+        }),
+    );
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("27.5");
+    expect(dial.style.color).toBe("red");
+});

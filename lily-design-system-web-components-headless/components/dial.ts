@@ -32,7 +32,7 @@
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 //   - WAI-ARIA slider role: https://www.w3.org/TR/wai-aria-1.2/#slider
 
-import { dialKey, dialValue } from "../lib/dial-keys.js";
+import { dialKey, dialPercent, dialValue } from "../lib/dial-keys.js";
 import { applySelfClassName } from "../lib/dom-utils.js";
 
 export class Dial extends HTMLElement {
@@ -114,6 +114,10 @@ export class Dial extends HTMLElement {
         this.setAttribute("aria-valuenow", String(this.#value));
         this.setAttribute("aria-valuemin", String(this.#min));
         this.setAttribute("aria-valuemax", String(this.#max));
+        this.style.setProperty(
+            "--dial-value",
+            String(dialPercent(this.#value, this.#min, this.#max)),
+        );
         const disabled = this.disabled || this.#ariaDisabled;
         this.tabIndex = disabled ? -1 : 0;
         this.#syncing = true;

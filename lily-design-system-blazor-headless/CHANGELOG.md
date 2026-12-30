@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** a themed `dial` looked the same at every value. It now sets `--dial-value` (0–100, its position within the range), which the reference themes draw; a `style` you pass is kept (in Angular, on the host element).
+
 ## 0.19.0 — 2026-12-28
 
 - **Fixed:** `NestNav` with a bound `Path` no longer closes a level, and drops focus, when a button is pressed again before the server has answered the last press (tasks.md P99-T5).

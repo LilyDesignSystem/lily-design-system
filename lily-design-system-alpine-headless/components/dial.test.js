@@ -103,4 +103,19 @@ describe("Dial", () => {
         await press(el(), "ArrowUp");
         expect(el().getAttribute("aria-valuenow")).toBe("51");
     });
+    it("--dial-value is the position within the range, and the page's style is kept", async () => {
+        await mount("dial");
+        el().style.color = "red";
+        expect(el().style.getPropertyValue("--dial-value")).toBe("50");
+        await press(el(), "ArrowRight");
+        expect(el().style.getPropertyValue("--dial-value")).toBe("51");
+        expect(el().style.color).toBe("red");
+    });
+    it("--dial-value is 0 when the range is one point", async () => {
+        await mount(
+            "dial",
+            snippet("dial").replace("lilyDial(50, 0, 100, 1)", "lilyDial(5, 5, 5, 1)"),
+        );
+        expect(el().style.getPropertyValue("--dial-value")).toBe("0");
+    });
 });

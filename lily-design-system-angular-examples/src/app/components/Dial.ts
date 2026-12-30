@@ -1,5 +1,5 @@
 import { rangeLimits } from "./range-value";
-import { dialKey, dialValue } from "./dial-keys";
+import { dialKey, dialPercent, dialValue } from "./dial-keys";
 import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 
@@ -23,6 +23,7 @@ import { warnMissingName } from "./dev-warning";
     [attr.aria-valuemin]="limits().min"
     [attr.aria-valuemax]="limits().max"
     [attr.aria-disabled]="unavailable() ? 'true' : null"
+    [style.--dial-value]="percent()"
     (keydown)="onKeydown($event)"
   ><ng-content /></div>`,
     host: {
@@ -53,6 +54,10 @@ export class Dial implements OnInit {
     protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
     protected readonly position = computed(() =>
         dialValue(this.value(), this.limits().min, this.limits().max),
+    );
+
+    protected readonly percent = computed(() =>
+        dialPercent(this.position(), this.limits().min, this.limits().max),
     );
 
     protected onKeydown(event: KeyboardEvent): void {

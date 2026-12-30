@@ -3,6 +3,12 @@ export function dialValue(value: number, min: number, max: number): number {
     return Math.min(max, Math.max(min, Number.isFinite(value) ? value : 0));
 }
 
+/** How far round a dial is, 0 to 100: what its `--dial-value` custom property carries for a stylesheet to draw. */
+export function dialPercent(value: number, min: number, max: number): number {
+    // Four places: enough to draw with, without binary noise such as 27.500000000000004.
+    return max > min ? Number((((value - min) / (max - min)) * 100).toFixed(4)) : 0;
+}
+
 // Keep decimal steps such as 0.1 from accumulating binary rounding noise in
 // aria-valuenow. Preserve any extra places in a consumer's starting value.
 function places(value: number): number {

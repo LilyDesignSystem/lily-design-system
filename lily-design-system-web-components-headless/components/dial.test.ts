@@ -229,3 +229,17 @@ test("removing disabled preserves a caller's separate aria-disabled state", () =
     dial.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     expect(dial.getAttribute("aria-valuenow")).toBe("100");
 });
+
+test("--dial-value is the position within the range, and the caller's style is kept", async () => {
+    const dial = render(
+        '<lily-dial label="Volume" value="30" min="20" max="60" style="color: red"></lily-dial>',
+    );
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("25");
+    expect(dial.style.color).toBe("red");
+    dial.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }),
+    );
+
+    expect(dial.style.getPropertyValue("--dial-value")).toBe("27.5");
+    expect(dial.style.color).toBe("red");
+});
