@@ -49,7 +49,7 @@ HTML snippets verified by WebdriverIO rather than Vitest).
   `HC-T6` step 3 (mobile vs. web unavailable list entries), `P12-T11` (Svelte DataGrid template split), `P96-T59`
   (compositions package), and `P99-T8` (`ageParts` end-of-month clinical rule).
 - **Ready backlog (no maintainer decision needed):** `P95-T3` (Te Reo Māori `mi-001` draft label pack), `P95-T14`
-  (editor-family themes), `P95-T15` (`--lily-theme-family` light/dark pair support), `P88-T6d` (measure Angular resizing), `P74-T1` / `P102` (remaining dependency migrations), and human-assisted checks
+  (editor-family themes), `P95-T15` (`--lily-theme-family` light/dark pair support), `P74-T1` / `P102` (remaining dependency migrations), and human-assisted checks
   (`P103-T4` NestNav assistive-tech focus check, `P39-T3` IME browser exercise, screen-reader matrix sessions).
 
 ## Work in progress handoff — 2026-12-17
@@ -4915,8 +4915,8 @@ first, then the other nine data-grid catalogs.
       updates one column. Production builds, Chromium, Apple M4 Max, median of 12 keyboard steps at 1,000 rows by 50
       columns, every row drawn then virtualized: Solid 234 ms to 27 and 5.5 to 0.8; React 85 and 2.2; Vue 312 and 6.0;
       HTML 195 and 4.0. React, Vue and HTML cost less than a frame virtualized, so they are unchanged.
-- [ ] **P88-T6d Measure column resizing in the Angular grid**, as P88-T6c did for the others (it needs an Angular build);
-      change it only if a virtualized grid costs more than a frame.
+- [x] **P88-T6d Measure column resizing in the Angular grid.** (done 2026-12-30, as P88-T6c: 86 ms a step with every row
+      drawn, 2.3 virtualized, with change detection forced after each step; unchanged)
 - [x] **P88-T7 Grouping stays a non-goal; record why.** (done 2026-12-29) In the data-grid spec: a grouped or expandable grid is the APG
       treegrid pattern (`aria-level`, `aria-expanded`, `aria-setsize`, `aria-posinset`, its own keyboard model), to
       ship only with screen-reader sessions and an adopter asking. _(2026-12-29: Recorded in
