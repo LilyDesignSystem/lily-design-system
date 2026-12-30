@@ -349,6 +349,10 @@
     "noResults": "Gan torthaí",
     "filesSelected": "Comhaid roghnaithe: {count}",
     "showPassword": "Taispeáin an pasfhocal",
-    "errorSummaryTitle": "Tá fadhb ann"
+    "errorSummaryTitle": "Tá fadhb ann",
+    "timeoutTitle": "Tá tú ar tí a bheith logáilte amach",
+    "timeoutMessage": "Níl aon rud déanta agat le tamall.",
+    "staySignedIn": "Fan logáilte isteach",
+    "signOut": "Logáil amach"
   }
 }

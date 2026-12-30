@@ -349,6 +349,10 @@
     "noResults": "Tulemusi pole",
     "filesSelected": "Valitud faile: {count}",
     "showPassword": "Näita parooli",
-    "errorSummaryTitle": "Ilmnes probleem"
+    "errorSummaryTitle": "Ilmnes probleem",
+    "timeoutTitle": "Teid logitakse peagi välja",
+    "timeoutMessage": "Te pole mõnda aega midagi teinud.",
+    "staySignedIn": "Jää sisselogituks",
+    "signOut": "Logi välja"
   }
 }

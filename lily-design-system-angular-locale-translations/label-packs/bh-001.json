@@ -350,6 +350,10 @@
     "noResults": "कवनो नतीजा नइखे",
     "filesSelected": "चुनल फाइल: {count}",
     "showPassword": "पासवर्ड देखाईं",
-    "errorSummaryTitle": "एगो समस्या बा"
+    "errorSummaryTitle": "एगो समस्या बा",
+    "timeoutTitle": "रउआ साइन आउट होखे वाला बानी",
+    "timeoutMessage": "रउआ कुछ देर से कुछ नइखीं कइले।",
+    "staySignedIn": "साइन इन रहीं",
+    "signOut": "साइन आउट करीं"
   }
 }

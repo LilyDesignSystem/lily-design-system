@@ -349,6 +349,10 @@
     "noResults": "نتیجه‌ای یافت نشد",
     "filesSelected": "پرونده‌های انتخاب‌شده: {count}",
     "showPassword": "نمایش گذرواژه",
-    "errorSummaryTitle": "مشکلی وجود دارد"
+    "errorSummaryTitle": "مشکلی وجود دارد",
+    "timeoutTitle": "به‌زودی از حساب خود خارج می‌شوید",
+    "timeoutMessage": "مدتی است کاری انجام نداده‌اید.",
+    "staySignedIn": "وارد بمانم",
+    "signOut": "خروج از حساب"
   }
 }

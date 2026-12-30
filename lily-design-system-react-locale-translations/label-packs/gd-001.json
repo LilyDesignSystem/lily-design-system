@@ -305,6 +305,10 @@
     "noResults": "Gun toraidhean",
     "filesSelected": "Faidhlichean air an taghadh: {count}",
     "showPassword": "Seall am facal-faire",
-    "errorSummaryTitle": "Tha duilgheadas ann"
+    "errorSummaryTitle": "Tha duilgheadas ann",
+    "timeoutTitle": "Thèid do chlàradh a-mach a dh’aithghearr",
+    "timeoutMessage": "Cha do rinn thu càil o chionn greis.",
+    "staySignedIn": "Fuirich clàraichte a-steach",
+    "signOut": "Clàraich a-mach"
   }
 }

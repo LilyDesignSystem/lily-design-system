@@ -349,6 +349,10 @@
     "noResults": "কোনো ফলাফল নেই",
     "filesSelected": "নির্বাচিত ফাইল: {count}",
     "showPassword": "পাসওয়ার্ড দেখান",
-    "errorSummaryTitle": "একটি সমস্যা হয়েছে"
+    "errorSummaryTitle": "একটি সমস্যা হয়েছে",
+    "timeoutTitle": "আপনাকে সাইন আউট করে দেওয়া হবে",
+    "timeoutMessage": "আপনি কিছুক্ষণ কিছু করেননি।",
+    "staySignedIn": "সাইন ইন থাকুন",
+    "signOut": "সাইন আউট করুন"
   }
 }

@@ -305,6 +305,10 @@
     "noResults": "គ្មានលទ្ធផល",
     "filesSelected": "ឯកសារដែលបានជ្រើស៖ {count}",
     "showPassword": "បង្ហាញពាក្យសម្ងាត់",
-    "errorSummaryTitle": "មានបញ្ហា"
+    "errorSummaryTitle": "មានបញ្ហា",
+    "timeoutTitle": "អ្នកជិតត្រូវបានចេញពីគណនីហើយ",
+    "timeoutMessage": "អ្នកមិនបានធ្វើអ្វីមួយរយៈមកហើយ។",
+    "staySignedIn": "បន្តស្ថិតក្នុងគណនី",
+    "signOut": "ចេញពីគណនី"
   }
 }

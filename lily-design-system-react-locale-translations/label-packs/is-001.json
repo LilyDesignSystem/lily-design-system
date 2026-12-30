@@ -305,6 +305,10 @@
     "noResults": "Engar niðurstöður",
     "filesSelected": "Valdar skrár: {count}",
     "showPassword": "Sýna lykilorð",
-    "errorSummaryTitle": "Vandamál kom upp"
+    "errorSummaryTitle": "Vandamál kom upp",
+    "timeoutTitle": "Þú verður skráð(ur) út innan skamms",
+    "timeoutMessage": "Þú hefur ekki aðhafst neitt um stund.",
+    "staySignedIn": "Halda innskráningu",
+    "signOut": "Skrá út"
   }
 }

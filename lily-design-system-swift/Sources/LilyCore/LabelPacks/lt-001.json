@@ -349,6 +349,10 @@
     "noResults": "Rezultatų nėra",
     "filesSelected": "Pasirinkta failų: {count}",
     "showPassword": "Rodyti slaptažodį",
-    "errorSummaryTitle": "Yra problema"
+    "errorSummaryTitle": "Yra problema",
+    "timeoutTitle": "Netrukus būsite atjungti",
+    "timeoutMessage": "Kurį laiką nieko neatlikote.",
+    "staySignedIn": "Likti prisijungus",
+    "signOut": "Atsijungti"
   }
 }

@@ -5141,7 +5141,7 @@ P88-T2, P90-T1 and P90-T3.
       text for it); three bite checks fail it. The React, Vue, Solid, Angular and Web Components record editors
       carry the same classes since 2026-12-18 and, with the `record-editor-fields` wrapper the themes space fields by,
       sit 16px apart as in Svelte (the prefix pair and the control row are still Svelte only).
-- [ ] **P93-T4 Two label helpers.** `timeoutDialogMessages(pack)` (needs a pack section for the warning's words), and an
+- [x] **P93-T4 Two label helpers.** (done 2026-12-30: `timeoutDialogMessages(pack)`; the number formatter shipped earlier, P96-T68) `timeoutDialogMessages(pack)` (needs a pack section for the warning's words), and an
       optional number formatter passed to `labelsFor`, used for numeric placeholders after the plural form is chosen.
       Coverage stays at 100%.
 - [x] **P93-T5 The space before ScreenReaderSpan.** Its docs and recipes keep a literal space (`{" "}`) between visible text

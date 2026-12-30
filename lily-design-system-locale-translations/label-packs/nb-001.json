@@ -305,6 +305,10 @@
     "noResults": "Ingen resultater",
     "filesSelected": "Valgte filer: {count}",
     "showPassword": "Vis passord",
-    "errorSummaryTitle": "Det har oppstått et problem"
+    "errorSummaryTitle": "Det har oppstått et problem",
+    "timeoutTitle": "Du blir snart logget ut",
+    "timeoutMessage": "Du har ikke gjort noe på en stund.",
+    "staySignedIn": "Forbli innlogget",
+    "signOut": "Logg ut"
   }
 }

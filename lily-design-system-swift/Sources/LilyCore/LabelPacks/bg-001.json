@@ -349,6 +349,10 @@
     "noResults": "Няма резултати",
     "filesSelected": "Избрани файлове: {count}",
     "showPassword": "Показване на паролата",
-    "errorSummaryTitle": "Има проблем"
+    "errorSummaryTitle": "Има проблем",
+    "timeoutTitle": "Предстои да излезете от профила си",
+    "timeoutMessage": "Отдавна не сте правили нищо.",
+    "staySignedIn": "Останете в профила",
+    "signOut": "Изход"
   }
 }

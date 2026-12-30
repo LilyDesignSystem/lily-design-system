@@ -305,6 +305,10 @@
     "noResults": "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ",
     "filesSelected": "ಆಯ್ಕೆ ಮಾಡಿದ ಫೈಲ್‌ಗಳು: {count}",
     "showPassword": "ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ",
-    "errorSummaryTitle": "ಒಂದು ಸಮಸ್ಯೆ ಇದೆ"
+    "errorSummaryTitle": "ಒಂದು ಸಮಸ್ಯೆ ಇದೆ",
+    "timeoutTitle": "ನಿಮ್ಮನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗುತ್ತದೆ",
+    "timeoutMessage": "ನೀವು ಸ್ವಲ್ಪ ಸಮಯದಿಂದ ಏನನ್ನೂ ಮಾಡಿಲ್ಲ.",
+    "staySignedIn": "ಸೈನ್ ಇನ್ ಆಗಿರಿ",
+    "signOut": "ಸೈನ್ ಔಟ್ ಮಾಡಿ"
   }
 }

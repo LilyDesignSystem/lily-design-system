@@ -349,6 +349,10 @@
     "noResults": "முடிவுகள் இல்லை",
     "filesSelected": "தேர்ந்தெடுத்த கோப்புகள்: {count}",
     "showPassword": "கடவுச்சொல்லைக் காட்டு",
-    "errorSummaryTitle": "ஒரு சிக்கல் உள்ளது"
+    "errorSummaryTitle": "ஒரு சிக்கல் உள்ளது",
+    "timeoutTitle": "நீங்கள் வெளியேற்றப்பட உள்ளீர்கள்",
+    "timeoutMessage": "சிறிது நேரமாக நீங்கள் எதுவும் செய்யவில்லை.",
+    "staySignedIn": "உள்நுழைந்தே இரு",
+    "signOut": "வெளியேறு"
   }
 }

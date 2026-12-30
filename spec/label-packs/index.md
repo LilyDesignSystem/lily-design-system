@@ -183,6 +183,13 @@ answers in English for Cornish and Bhojpuri and has nothing for Scots or Wu Chin
 date's legend, the upload button, the search field) have no helper. The helpers are in the TypeScript packages; the .NET,
 Kotlin and Swift loaders carry the words but have no helper for them yet.
 
+### Session-timeout words (added 2026-12-30)
+
+`forms` also holds `timeoutTitle` ("You are about to be signed out"), `timeoutMessage` ("You have not done anything for a
+while."), `staySignedIn` and `signOut`, unreviewed machine drafts except English. `timeoutDialogMessages(pack)` gives them as
+`label`, `message`, `staySignedInLabel` and `signOutLabel`. A timeout warning's words matter: have a native speaker check
+them. No message names a duration; the countdown is the app's.
+
 ## With a translation library
 
 Lily depends on no translation engine, and an app may use any. A component takes finished text or a function of a count, so a

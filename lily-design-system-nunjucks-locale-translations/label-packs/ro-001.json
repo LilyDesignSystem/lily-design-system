@@ -349,6 +349,10 @@
     "noResults": "Niciun rezultat",
     "filesSelected": "Fișiere selectate: {count}",
     "showPassword": "Afișează parola",
-    "errorSummaryTitle": "Există o problemă"
+    "errorSummaryTitle": "Există o problemă",
+    "timeoutTitle": "Urmează să fiți deconectat",
+    "timeoutMessage": "Nu ați făcut nimic de ceva vreme.",
+    "staySignedIn": "Rămâneți conectat",
+    "signOut": "Deconectare"
   }
 }

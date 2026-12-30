@@ -349,6 +349,10 @@
     "noResults": "没有结果",
     "filesSelected": "已选文件数：{count}",
     "showPassword": "显示密码",
-    "errorSummaryTitle": "出现了一个问题"
+    "errorSummaryTitle": "出现了一个问题",
+    "timeoutTitle": "您即将被退出登录",
+    "timeoutMessage": "您已有一段时间没有任何操作。",
+    "staySignedIn": "保持登录",
+    "signOut": "退出登录"
   }
 }

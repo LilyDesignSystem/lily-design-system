@@ -305,6 +305,10 @@
     "noResults": "אין תוצאות",
     "filesSelected": "קבצים שנבחרו: {count}",
     "showPassword": "הצגת הסיסמה",
-    "errorSummaryTitle": "יש בעיה"
+    "errorSummaryTitle": "יש בעיה",
+    "timeoutTitle": "עומדים לנתק אותך מהחשבון",
+    "timeoutMessage": "לא בוצעה פעולה זמן מה.",
+    "staySignedIn": "להישאר מחוברים",
+    "signOut": "התנתקות"
   }
 }

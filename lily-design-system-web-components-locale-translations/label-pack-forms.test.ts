@@ -7,6 +7,7 @@ import {
     comboboxMessages,
     dateFieldMessages,
     errorSummaryMessages,
+    timeoutDialogMessages,
     fieldMessages,
     fileUploadMessages,
     paginationMessages,
@@ -154,5 +155,18 @@ describe("errorSummaryMessages", () => {
             } as unknown as LabelPack),
         ).toEqual({});
         expect(errorSummaryMessages({ locale: "xx-001" } as unknown as LabelPack)).toEqual({});
+    });
+});
+
+describe("timeoutDialogMessages", () => {
+    it("gives the four words, and leaves out what a pack lacks", () => {
+        expect(timeoutDialogMessages(en as LabelPack)).toEqual({
+            label: "You are about to be signed out",
+            message: "You have not done anything for a while.",
+            staySignedInLabel: "Stay signed in",
+            signOutLabel: "Sign out",
+        });
+        expect(Object.keys(timeoutDialogMessages(cy as LabelPack))).toHaveLength(4);
+        expect(timeoutDialogMessages({ locale: "xx-001" } as unknown as LabelPack)).toEqual({});
     });
 });

@@ -349,6 +349,10 @@
     "noResults": "Žiadne výsledky",
     "filesSelected": "Vybrané súbory: {count}",
     "showPassword": "Zobraziť heslo",
-    "errorSummaryTitle": "Vyskytol sa problém"
+    "errorSummaryTitle": "Vyskytol sa problém",
+    "timeoutTitle": "O chvíľu budete odhlásení",
+    "timeoutMessage": "Už dlhší čas ste nič neurobili.",
+    "staySignedIn": "Zostať prihlásený",
+    "signOut": "Odhlásiť sa"
   }
 }

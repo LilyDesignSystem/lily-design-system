@@ -384,6 +384,10 @@
     "noResults": "Dim canlyniadau",
     "filesSelected": "Ffeiliau a ddewiswyd: {count}",
     "showPassword": "Dangos y cyfrinair",
-    "errorSummaryTitle": "Mae problem wedi codi"
+    "errorSummaryTitle": "Mae problem wedi codi",
+    "timeoutTitle": "Rydych ar fin cael eich allgofnodi",
+    "timeoutMessage": "Nid ydych wedi gwneud dim ers tro.",
+    "staySignedIn": "Aros wedi mewngofnodi",
+    "signOut": "Allgofnodi"
   }
 }

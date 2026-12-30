@@ -349,6 +349,10 @@
     "noResults": "لا توجد نتائج",
     "filesSelected": "الملفات المحددة: {count}",
     "showPassword": "إظهار كلمة المرور",
-    "errorSummaryTitle": "توجد مشكلة"
+    "errorSummaryTitle": "توجد مشكلة",
+    "timeoutTitle": "أنت على وشك تسجيل خروجك",
+    "timeoutMessage": "لم تقم بأي إجراء منذ فترة.",
+    "staySignedIn": "البقاء مسجلاً الدخول",
+    "signOut": "تسجيل الخروج"
   }
 }

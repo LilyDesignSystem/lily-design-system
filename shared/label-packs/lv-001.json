@@ -349,6 +349,10 @@
     "noResults": "Nav rezultātu",
     "filesSelected": "Atlasītie faili: {count}",
     "showPassword": "Rādīt paroli",
-    "errorSummaryTitle": "Radusies problēma"
+    "errorSummaryTitle": "Radusies problēma",
+    "timeoutTitle": "Jūs tūlīt tiksiet izrakstīts",
+    "timeoutMessage": "Jūs kādu laiku neko neesat darījis.",
+    "staySignedIn": "Palikt pierakstītam",
+    "signOut": "Izrakstīties"
   }
 }

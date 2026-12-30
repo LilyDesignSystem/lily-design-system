@@ -349,6 +349,10 @@
     "noResults": "Brak wyników",
     "filesSelected": "Wybrane pliki: {count}",
     "showPassword": "Pokaż hasło",
-    "errorSummaryTitle": "Wystąpił problem"
+    "errorSummaryTitle": "Wystąpił problem",
+    "timeoutTitle": "Za chwilę nastąpi wylogowanie",
+    "timeoutMessage": "Od pewnego czasu nie wykonano żadnej czynności.",
+    "staySignedIn": "Pozostań zalogowany",
+    "signOut": "Wyloguj się"
   }
 }

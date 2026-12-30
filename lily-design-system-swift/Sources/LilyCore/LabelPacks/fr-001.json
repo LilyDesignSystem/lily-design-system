@@ -349,6 +349,10 @@
     "noResults": "Aucun résultat",
     "filesSelected": "Fichiers sélectionnés : {count}",
     "showPassword": "Afficher le mot de passe",
-    "errorSummaryTitle": "Il y a un problème"
+    "errorSummaryTitle": "Il y a un problème",
+    "timeoutTitle": "Vous allez être déconnecté",
+    "timeoutMessage": "Vous n’avez rien fait depuis un moment.",
+    "staySignedIn": "Rester connecté",
+    "signOut": "Se déconnecter"
   }
 }

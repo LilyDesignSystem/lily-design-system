@@ -349,6 +349,10 @@
     "noResults": "Emaitzarik ez",
     "filesSelected": "Hautatutako fitxategiak: {count}",
     "showPassword": "Erakutsi pasahitza",
-    "errorSummaryTitle": "Arazo bat dago"
+    "errorSummaryTitle": "Arazo bat dago",
+    "timeoutTitle": "Saioa itxiko zaizu laster",
+    "timeoutMessage": "Denbora batez ez duzu ezer egin.",
+    "staySignedIn": "Mantendu saioa hasita",
+    "signOut": "Amaitu saioa"
   }
 }

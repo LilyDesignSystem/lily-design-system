@@ -349,6 +349,10 @@
     "noResults": "Κανένα αποτέλεσμα",
     "filesSelected": "Επιλεγμένα αρχεία: {count}",
     "showPassword": "Εμφάνιση κωδικού πρόσβασης",
-    "errorSummaryTitle": "Υπάρχει ένα πρόβλημα"
+    "errorSummaryTitle": "Υπάρχει ένα πρόβλημα",
+    "timeoutTitle": "Πρόκειται να αποσυνδεθείτε",
+    "timeoutMessage": "Δεν έχετε κάνει καμία ενέργεια εδώ και αρκετή ώρα.",
+    "staySignedIn": "Παραμονή σε σύνδεση",
+    "signOut": "Αποσύνδεση"
   }
 }

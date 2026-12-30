@@ -305,6 +305,10 @@
     "noResults": "ບໍ່ມີຜົນການຄົ້ນຫາ",
     "filesSelected": "ໄຟລ໌ທີ່ເລືອກ: {count}",
     "showPassword": "ສະແດງລະຫັດຜ່ານ",
-    "errorSummaryTitle": "ມີບັນຫາ"
+    "errorSummaryTitle": "ມີບັນຫາ",
+    "timeoutTitle": "ທ່ານກຳລັງຈະຖືກອອກຈາກລະບົບ",
+    "timeoutMessage": "ທ່ານບໍ່ໄດ້ເຮັດຫຍັງມາໄລຍະໜຶ່ງແລ້ວ.",
+    "staySignedIn": "ຢູ່ໃນລະບົບຕໍ່",
+    "signOut": "ອອກຈາກລະບົບ"
   }
 }

@@ -305,6 +305,10 @@
     "noResults": "Sewyans vyth",
     "filesSelected": "Restrennow dewisys: {count}",
     "showPassword": "Diskwedhes an ger tremena",
-    "errorSummaryTitle": "Yma kudyn"
+    "errorSummaryTitle": "Yma kudyn",
+    "timeoutTitle": "Y fydhons ow tigelmi a-ves yn skon",
+    "timeoutMessage": "Ny wrussowgh travyth a-dhia termyn.",
+    "staySignedIn": "Gortos kelmys",
+    "signOut": "Digelmi"
   }
 }

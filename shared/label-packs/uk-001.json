@@ -305,6 +305,10 @@
     "noResults": "Нічого не знайдено",
     "filesSelected": "Вибрано файлів: {count}",
     "showPassword": "Показати пароль",
-    "errorSummaryTitle": "Виникла проблема"
+    "errorSummaryTitle": "Виникла проблема",
+    "timeoutTitle": "Зараз відбудеться вихід із системи",
+    "timeoutMessage": "Деякий час не було жодних дій.",
+    "staySignedIn": "Залишитися в системі",
+    "signOut": "Вийти"
   }
 }

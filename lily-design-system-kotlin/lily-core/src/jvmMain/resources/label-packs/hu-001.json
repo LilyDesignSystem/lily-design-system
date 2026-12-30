@@ -349,6 +349,10 @@
     "noResults": "Nincs találat",
     "filesSelected": "Kiválasztott fájlok: {count}",
     "showPassword": "Jelszó megjelenítése",
-    "errorSummaryTitle": "Probléma merült fel"
+    "errorSummaryTitle": "Probléma merült fel",
+    "timeoutTitle": "Hamarosan kijelentkeztetjük",
+    "timeoutMessage": "Egy ideje nem csinált semmit.",
+    "staySignedIn": "Maradjon bejelentkezve",
+    "signOut": "Kijelentkezés"
   }
 }

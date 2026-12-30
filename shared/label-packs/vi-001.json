@@ -349,6 +349,10 @@
     "noResults": "Không có kết quả",
     "filesSelected": "Số tệp đã chọn: {count}",
     "showPassword": "Hiện mật khẩu",
-    "errorSummaryTitle": "Đã xảy ra sự cố"
+    "errorSummaryTitle": "Đã xảy ra sự cố",
+    "timeoutTitle": "Bạn sắp bị đăng xuất",
+    "timeoutMessage": "Đã một lúc bạn không thao tác gì.",
+    "staySignedIn": "Duy trì đăng nhập",
+    "signOut": "Đăng xuất"
   }
 }

@@ -305,6 +305,10 @@
     "noResults": "呒没结果",
     "filesSelected": "选中个文件数：{count}",
     "showPassword": "显示密码",
-    "errorSummaryTitle": "有个问题"
+    "errorSummaryTitle": "有个问题",
+    "timeoutTitle": "侬马上要被退出登录了",
+    "timeoutMessage": "侬有一歇呒没操作了。",
+    "staySignedIn": "保持登录",
+    "signOut": "退出登录"
   }
 }

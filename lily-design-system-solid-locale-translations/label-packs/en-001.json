@@ -374,6 +374,10 @@
     "noResults": "No results",
     "filesSelected": "Files selected: {count}",
     "showPassword": "Show password",
-    "errorSummaryTitle": "There is a problem"
+    "errorSummaryTitle": "There is a problem",
+    "timeoutTitle": "You are about to be signed out",
+    "timeoutMessage": "You have not done anything for a while.",
+    "staySignedIn": "Stay signed in",
+    "signOut": "Sign out"
   }
 }

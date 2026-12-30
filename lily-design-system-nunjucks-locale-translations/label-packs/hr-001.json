@@ -349,6 +349,10 @@
     "noResults": "Nema rezultata",
     "filesSelected": "Odabrane datoteke: {count}",
     "showPassword": "Prikaži lozinku",
-    "errorSummaryTitle": "Postoji problem"
+    "errorSummaryTitle": "Postoji problem",
+    "timeoutTitle": "Uskoro ćete biti odjavljeni",
+    "timeoutMessage": "Već neko vrijeme niste ništa učinili.",
+    "staySignedIn": "Ostani prijavljen",
+    "signOut": "Odjavi se"
   }
 }

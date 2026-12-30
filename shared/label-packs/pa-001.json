@@ -349,6 +349,10 @@
     "noResults": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ",
     "filesSelected": "ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ: {count}",
     "showPassword": "ਪਾਸਵਰਡ ਦਿਖਾਓ",
-    "errorSummaryTitle": "ਇੱਕ ਸਮੱਸਿਆ ਹੈ"
+    "errorSummaryTitle": "ਇੱਕ ਸਮੱਸਿਆ ਹੈ",
+    "timeoutTitle": "ਤੁਹਾਨੂੰ ਸਾਈਨ ਆਊਟ ਕੀਤਾ ਜਾਣ ਵਾਲਾ ਹੈ",
+    "timeoutMessage": "ਤੁਸੀਂ ਕੁਝ ਸਮੇਂ ਤੋਂ ਕੁਝ ਨਹੀਂ ਕੀਤਾ।",
+    "staySignedIn": "ਸਾਈਨ ਇਨ ਰਹੋ",
+    "signOut": "ਸਾਈਨ ਆਊਟ ਕਰੋ"
   }
 }

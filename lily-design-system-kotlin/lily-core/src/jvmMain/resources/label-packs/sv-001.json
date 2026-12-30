@@ -349,6 +349,10 @@
     "noResults": "Inga resultat",
     "filesSelected": "Valda filer: {count}",
     "showPassword": "Visa lösenord",
-    "errorSummaryTitle": "Det finns ett problem"
+    "errorSummaryTitle": "Det finns ett problem",
+    "timeoutTitle": "Du loggas snart ut",
+    "timeoutMessage": "Du har inte gjort något på en stund.",
+    "staySignedIn": "Fortsätt vara inloggad",
+    "signOut": "Logga ut"
   }
 }

@@ -349,6 +349,10 @@
     "noResults": "ఫలితాలు లేవు",
     "filesSelected": "ఎంచుకున్న ఫైళ్లు: {count}",
     "showPassword": "పాస్‌వర్డ్ చూపించు",
-    "errorSummaryTitle": "ఒక సమస్య ఉంది"
+    "errorSummaryTitle": "ఒక సమస్య ఉంది",
+    "timeoutTitle": "మిమ్మల్ని సైన్ అవుట్ చేయబోతున్నాం",
+    "timeoutMessage": "మీరు కొంతసేపటి నుండి ఏమీ చేయలేదు.",
+    "staySignedIn": "సైన్ ఇన్‌లో ఉండండి",
+    "signOut": "సైన్ అవుట్ చేయండి"
   }
 }

@@ -349,6 +349,10 @@
     "noResults": "Ni rezultatov",
     "filesSelected": "Izbrane datoteke: {count}",
     "showPassword": "Pokaži geslo",
-    "errorSummaryTitle": "Prišlo je do težave"
+    "errorSummaryTitle": "Prišlo je do težave",
+    "timeoutTitle": "Kmalu boste odjavljeni",
+    "timeoutMessage": "Nekaj časa niste naredili ničesar.",
+    "staySignedIn": "Ostani prijavljen",
+    "signOut": "Odjava"
   }
 }

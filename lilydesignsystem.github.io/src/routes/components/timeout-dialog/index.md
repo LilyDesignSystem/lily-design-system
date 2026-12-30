@@ -47,7 +47,7 @@ Common in services that hold sensitive data (banking, government, healthcare) wh
 </dialog>
 ```
 
-In a library, pass `open` and put the same content in the component's children (`<TimeoutDialog open={warning} aria-labelledby="timeout-title">…</TimeoutDialog>`). The countdown, the buttons' actions and the live region's words are yours: update the visible time every second, and the status only at a few chosen moments. Close the dialog only when the service confirms the extension; on a refusal or once the session has ended, say so in the dialog. See `/dialog-flow` in the SvelteKit examples app.
+In a library, pass `open` and put the same content in the component's children (`<TimeoutDialog open={warning} aria-labelledby="timeout-title">…</TimeoutDialog>`). The countdown, the buttons' actions and the live region's words are yours: update the visible time every second, and the status only at a few chosen moments. Close the dialog only when the service confirms the extension; on a refusal or once the session has ended, say so in the dialog. See `/dialog-flow` in the SvelteKit examples app. The label packs have the heading, a message and the two button names: `timeoutDialogMessages(pack)`.
 
 ## Keyboard Interactions
 

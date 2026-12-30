@@ -349,6 +349,10 @@
     "noResults": "Tidak ada hasil",
     "filesSelected": "File dipilih: {count}",
     "showPassword": "Tampilkan kata sandi",
-    "errorSummaryTitle": "Ada masalah"
+    "errorSummaryTitle": "Ada masalah",
+    "timeoutTitle": "Anda akan segera dikeluarkan",
+    "timeoutMessage": "Anda tidak melakukan apa pun selama beberapa saat.",
+    "staySignedIn": "Tetap masuk",
+    "signOut": "Keluar"
   }
 }

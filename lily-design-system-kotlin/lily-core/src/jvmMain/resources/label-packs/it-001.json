@@ -349,6 +349,10 @@
     "noResults": "Nessun risultato",
     "filesSelected": "File selezionati: {count}",
     "showPassword": "Mostra password",
-    "errorSummaryTitle": "C’è un problema"
+    "errorSummaryTitle": "C’è un problema",
+    "timeoutTitle": "Stai per essere disconnesso",
+    "timeoutMessage": "Non fai nulla da un po’.",
+    "staySignedIn": "Resta connesso",
+    "signOut": "Esci"
   }
 }

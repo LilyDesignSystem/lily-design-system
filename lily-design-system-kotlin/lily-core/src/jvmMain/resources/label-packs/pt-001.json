@@ -349,6 +349,10 @@
     "noResults": "Nenhum resultado",
     "filesSelected": "Arquivos selecionados: {count}",
     "showPassword": "Mostrar senha",
-    "errorSummaryTitle": "Há um problema"
+    "errorSummaryTitle": "Há um problema",
+    "timeoutTitle": "A sua sessão está prestes a terminar",
+    "timeoutMessage": "Não faz nada há algum tempo.",
+    "staySignedIn": "Manter a sessão iniciada",
+    "signOut": "Terminar sessão"
   }
 }

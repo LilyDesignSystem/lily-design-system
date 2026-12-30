@@ -349,6 +349,10 @@
     "noResults": "Ничего не найдено",
     "filesSelected": "Выбрано файлов: {count}",
     "showPassword": "Показать пароль",
-    "errorSummaryTitle": "Обнаружена проблема"
+    "errorSummaryTitle": "Обнаружена проблема",
+    "timeoutTitle": "Скоро произойдёт выход из системы",
+    "timeoutMessage": "Некоторое время не было никаких действий.",
+    "staySignedIn": "Остаться в системе",
+    "signOut": "Выйти"
   }
 }

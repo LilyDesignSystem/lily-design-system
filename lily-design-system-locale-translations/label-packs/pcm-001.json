@@ -305,6 +305,10 @@
     "noResults": "We no find anything",
     "filesSelected": "Files wey you choose: {count}",
     "showPassword": "Show password",
-    "errorSummaryTitle": "Problem dey"
+    "errorSummaryTitle": "Problem dey",
+    "timeoutTitle": "Dem wan sign you out",
+    "timeoutMessage": "You never do anytin for some time.",
+    "staySignedIn": "Remain signed in",
+    "signOut": "Sign out"
   }
 }

@@ -349,6 +349,10 @@
     "noResults": "કોઈ પરિણામ નથી",
     "filesSelected": "પસંદ કરેલી ફાઇલો: {count}",
     "showPassword": "પાસવર્ડ બતાવો",
-    "errorSummaryTitle": "એક સમસ્યા છે"
+    "errorSummaryTitle": "એક સમસ્યા છે",
+    "timeoutTitle": "તમને સાઇન આઉટ કરવામાં આવશે",
+    "timeoutMessage": "તમે થોડા સમયથી કંઈ કર્યું નથી.",
+    "staySignedIn": "સાઇન ઇન રહો",
+    "signOut": "સાઇન આઉટ કરો"
   }
 }

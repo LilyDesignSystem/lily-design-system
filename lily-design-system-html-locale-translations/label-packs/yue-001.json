@@ -305,6 +305,10 @@
     "noResults": "冇結果",
     "filesSelected": "已選檔案數：{count}",
     "showPassword": "顯示密碼",
-    "errorSummaryTitle": "出現問題"
+    "errorSummaryTitle": "出現問題",
+    "timeoutTitle": "你就快會被登出",
+    "timeoutMessage": "你有一段時間冇任何操作。",
+    "staySignedIn": "保持登入",
+    "signOut": "登出"
   }
 }

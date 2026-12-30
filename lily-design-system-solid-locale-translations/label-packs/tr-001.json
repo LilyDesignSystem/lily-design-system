@@ -349,6 +349,10 @@
     "noResults": "Sonuç yok",
     "filesSelected": "Seçilen dosyalar: {count}",
     "showPassword": "Parolayı göster",
-    "errorSummaryTitle": "Bir sorun var"
+    "errorSummaryTitle": "Bir sorun var",
+    "timeoutTitle": "Oturumunuz kapatılmak üzere",
+    "timeoutMessage": "Bir süredir hiçbir işlem yapmadınız.",
+    "staySignedIn": "Oturumu açık tut",
+    "signOut": "Oturumu kapat"
   }
 }

@@ -349,6 +349,10 @@
     "noResults": "Babu sakamako",
     "filesSelected": "Fayilolin da aka zaɓa: {count}",
     "showPassword": "Nuna kalmar sirri",
-    "errorSummaryTitle": "Akwai matsala"
+    "errorSummaryTitle": "Akwai matsala",
+    "timeoutTitle": "Ana gab da fitar da kai daga asusunka",
+    "timeoutMessage": "Ba ka yi komai ba na ɗan lokaci.",
+    "staySignedIn": "Ci gaba da kasancewa a ciki",
+    "signOut": "Fita"
   }
 }

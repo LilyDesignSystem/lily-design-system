@@ -305,6 +305,10 @@
     "noResults": "ไม่พบผลลัพธ์",
     "filesSelected": "ไฟล์ที่เลือก: {count}",
     "showPassword": "แสดงรหัสผ่าน",
-    "errorSummaryTitle": "มีปัญหาเกิดขึ้น"
+    "errorSummaryTitle": "มีปัญหาเกิดขึ้น",
+    "timeoutTitle": "คุณกำลังจะถูกออกจากระบบ",
+    "timeoutMessage": "คุณไม่ได้ทำรายการใดมาระยะหนึ่งแล้ว",
+    "staySignedIn": "อยู่ในระบบต่อ",
+    "signOut": "ออกจากระบบ"
   }
 }

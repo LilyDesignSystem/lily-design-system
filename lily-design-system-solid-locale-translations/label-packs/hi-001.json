@@ -349,6 +349,10 @@
     "noResults": "कोई परिणाम नहीं",
     "filesSelected": "चुनी गई फ़ाइलें: {count}",
     "showPassword": "पासवर्ड दिखाएँ",
-    "errorSummaryTitle": "एक समस्या है"
+    "errorSummaryTitle": "एक समस्या है",
+    "timeoutTitle": "आपको साइन आउट किया जाने वाला है",
+    "timeoutMessage": "आपने कुछ देर से कुछ नहीं किया है।",
+    "staySignedIn": "साइन इन रहें",
+    "signOut": "साइन आउट करें"
   }
 }

@@ -305,6 +305,10 @@
     "noResults": "Hakuna matokeo",
     "filesSelected": "Faili zilizochaguliwa: {count}",
     "showPassword": "Onyesha nenosiri",
-    "errorSummaryTitle": "Kuna tatizo"
+    "errorSummaryTitle": "Kuna tatizo",
+    "timeoutTitle": "Unakaribia kuondolewa kwenye akaunti",
+    "timeoutMessage": "Hujafanya chochote kwa muda.",
+    "staySignedIn": "Endelea kuwa umeingia",
+    "signOut": "Ondoka"
   }
 }

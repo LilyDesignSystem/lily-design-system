@@ -349,6 +349,10 @@
     "noResults": "Ei tuloksia",
     "filesSelected": "Valittuja tiedostoja: {count}",
     "showPassword": "Näytä salasana",
-    "errorSummaryTitle": "Ilmeni ongelma"
+    "errorSummaryTitle": "Ilmeni ongelma",
+    "timeoutTitle": "Sinut kirjataan pian ulos",
+    "timeoutMessage": "Et ole tehnyt mitään vähään aikaan.",
+    "staySignedIn": "Pysy kirjautuneena",
+    "signOut": "Kirjaudu ulos"
   }
 }

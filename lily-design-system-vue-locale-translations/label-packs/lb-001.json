@@ -305,6 +305,10 @@
     "noResults": "Keng Resultater",
     "filesSelected": "Ausgewielt Dateien: {count}",
     "showPassword": "Passwuert weisen",
-    "errorSummaryTitle": "Et gëtt e Problem"
+    "errorSummaryTitle": "Et gëtt e Problem",
+    "timeoutTitle": "Dir gitt gläich ofgemellt",
+    "timeoutMessage": "Dir hutt zënter enger Zäit näischt gemaach.",
+    "staySignedIn": "Ugemellt bleiwen",
+    "signOut": "Ofmellen"
   }
 }

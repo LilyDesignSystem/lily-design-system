@@ -305,6 +305,10 @@
     "noResults": "Tiada hasil",
     "filesSelected": "Fail dipilih: {count}",
     "showPassword": "Tunjukkan kata laluan",
-    "errorSummaryTitle": "Terdapat masalah"
+    "errorSummaryTitle": "Terdapat masalah",
+    "timeoutTitle": "Anda akan dilog keluar tidak lama lagi",
+    "timeoutMessage": "Anda tidak melakukan apa-apa selama beberapa ketika.",
+    "staySignedIn": "Kekal log masuk",
+    "signOut": "Log keluar"
   }
 }

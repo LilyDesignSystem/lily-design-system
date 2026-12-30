@@ -305,6 +305,10 @@
     "noResults": "Nae results",
     "filesSelected": "Files walit: {count}",
     "showPassword": "Shaw passwird",
-    "errorSummaryTitle": "There’s a problem"
+    "errorSummaryTitle": "There’s a problem",
+    "timeoutTitle": "Ye're aboot tae be signed oot",
+    "timeoutMessage": "Ye haena duin oniething for a while.",
+    "staySignedIn": "Bide signed in",
+    "signOut": "Sign oot"
   }
 }

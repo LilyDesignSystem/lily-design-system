@@ -305,6 +305,10 @@
     "noResults": "Walang resulta",
     "filesSelected": "Mga napiling file: {count}",
     "showPassword": "Ipakita ang password",
-    "errorSummaryTitle": "May problema"
+    "errorSummaryTitle": "May problema",
+    "timeoutTitle": "Malapit ka nang i-sign out",
+    "timeoutMessage": "Matagal ka nang walang ginagawa.",
+    "staySignedIn": "Manatiling naka-sign in",
+    "signOut": "Mag-sign out"
   }
 }

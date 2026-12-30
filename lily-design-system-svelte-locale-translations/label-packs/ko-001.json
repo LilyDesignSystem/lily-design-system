@@ -349,6 +349,10 @@
     "noResults": "결과 없음",
     "filesSelected": "선택한 파일 수: {count}",
     "showPassword": "비밀번호 표시",
-    "errorSummaryTitle": "문제가 있습니다"
+    "errorSummaryTitle": "문제가 있습니다",
+    "timeoutTitle": "곧 로그아웃됩니다",
+    "timeoutMessage": "한동안 아무 작업도 하지 않았습니다.",
+    "staySignedIn": "로그인 유지",
+    "signOut": "로그아웃"
   }
 }

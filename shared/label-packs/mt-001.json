@@ -349,6 +349,10 @@
     "noResults": "L-ebda riżultat",
     "filesSelected": "Fajls magħżula: {count}",
     "showPassword": "Uri l-password",
-    "errorSummaryTitle": "Hemm problema"
+    "errorSummaryTitle": "Hemm problema",
+    "timeoutTitle": "Se tiġi ffirmat ’il barra",
+    "timeoutMessage": "Ilek ma tagħmel xejn għal xi żmien.",
+    "staySignedIn": "Ibqa’ ffirmat",
+    "signOut": "Oħroġ"
   }
 }

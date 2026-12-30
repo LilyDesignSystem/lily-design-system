@@ -349,6 +349,10 @@
     "noResults": "Ingen resultater",
     "filesSelected": "Valgte filer: {count}",
     "showPassword": "Vis adgangskode",
-    "errorSummaryTitle": "Der er et problem"
+    "errorSummaryTitle": "Der er et problem",
+    "timeoutTitle": "Du bliver snart logget ud",
+    "timeoutMessage": "Du har ikke foretaget dig noget i et stykke tid.",
+    "staySignedIn": "Forbliv logget ind",
+    "signOut": "Log ud"
   }
 }

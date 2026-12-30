@@ -349,6 +349,10 @@
     "noResults": "Ora ana asil",
     "filesSelected": "Berkas sing dipilih: {count}",
     "showPassword": "Tuduhake tembung sandhi",
-    "errorSummaryTitle": "Ana masalah"
+    "errorSummaryTitle": "Ana masalah",
+    "timeoutTitle": "Sampeyan arep metu saka akun",
+    "timeoutMessage": "Sampeyan ora nindakake apa-apa sawetara wektu.",
+    "staySignedIn": "Tetep mlebu",
+    "signOut": "Metu"
   }
 }

@@ -746,6 +746,26 @@ export function errorSummaryMessages(pack: LabelPack): { title?: string } {
 }
 
 /**
+ * The words of a session-timeout warning from a pack: `label` ("You are about to be signed out"), `message`, and the text of
+ * the two buttons, `staySignedInLabel` and `signOutLabel`. `TimeoutDialog`'s content is the app's own, so pass `label` to
+ * the component and put the rest inside it; the countdown and what the buttons do are the app's.
+ */
+export function timeoutDialogMessages(pack: LabelPack): {
+    label?: string;
+    message?: string;
+    staySignedInLabel?: string;
+    signOutLabel?: string;
+} {
+    const words = formWords(pack);
+    return {
+        ...(words.timeoutTitle && { label: words.timeoutTitle }),
+        ...(words.timeoutMessage && { message: words.timeoutMessage }),
+        ...(words.staySignedIn && { staySignedInLabel: words.staySignedIn }),
+        ...(words.signOut && { signOutLabel: words.signOut }),
+    };
+}
+
+/**
  * Pagination's words from a pack, the data grid's own: `label` for `PaginationNav` ("Pages"), and `previous` and
  * `next` for the text of its links.
  */
