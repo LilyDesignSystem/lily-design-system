@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks, can change layout):** the data grid's column resize handle (`.data-grid-resize-handle`) was 0px wide in all 74 themes, so a pointer could not grab it. It is now a 24px target (44px under a coarse pointer) with a visible line and the focus ring, which makes a resizable column's header wider (tasks.md P105-T1).
+
 ## 0.18.1 — 2026-12-29
 
 - The code is unchanged from 0.18.0. Released straight to npm `latest`.

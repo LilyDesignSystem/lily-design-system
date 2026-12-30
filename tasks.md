@@ -6217,7 +6217,8 @@ The three reports left in `docs/audits/` are deleted from the tree and kept in h
 against the source on 2026-12-29: the 22 December findings are Phase 99 (open: T8, T9, T14), the 26 December findings are
 Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). These are what was left, in priority order.
 
-- [ ] **P105-T1 (P1) Give the grid's column resize handle a size in every theme.** `data-grid-resize-handle` is an empty
+- [x] **P105-T1 (P1) Give the grid's column resize handle a size in every theme.** (done 2026-12-30: shared theme rule;
+      `lily-design-system-svelte-data-grid/e2e/resize-handle.spec.ts`, three browsers, both directions) `data-grid-resize-handle` is an empty
       `<span>` that no theme styles, so it is 0px wide and a pointer cannot grab it. Add a shared theme section: at least
       24px wide, a visible line, `cursor: col-resize`, the focus ring, mirrored by logical properties. Verify: a browser test
       drags the handle with a reference theme in Chromium, Firefox and WebKit, left to right and right to left.

@@ -22,6 +22,7 @@
 
 <div
     id="scroller"
+    class={params.has("themed") ? "themed" : undefined}
     style={virtual ? undefined : "height:600px;overflow:auto"}
 >
     <DataGrid
@@ -40,7 +41,8 @@
     :global(.data-grid td) {
         white-space: nowrap;
     }
-    :global(.data-grid-resize-handle) {
+    /* ?themed leaves the handle to the theme under test (e2e/resize-handle.spec.ts). */
+    :global(#scroller:not(.themed) .data-grid-resize-handle) {
         display: inline-block;
         inline-size: 8px;
         block-size: 16px;

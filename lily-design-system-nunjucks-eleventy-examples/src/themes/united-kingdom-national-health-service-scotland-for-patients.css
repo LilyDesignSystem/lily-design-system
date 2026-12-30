@@ -5680,6 +5680,39 @@
     min-inline-size: 100%;
 }
 
+/* The data grid's column resize handle is an empty element (tasks.md P105-T1): give it a 24px target with a line to
+ * grab, 44px under a finger. touch-action stops a touch drag from scrolling the table instead. */
+:where(.data-grid-resize-handle) {
+    display: inline-block;
+    vertical-align: middle;
+    inline-size: 24px;
+    block-size: 24px;
+    margin-inline-start: var(--lily-space-xs);
+    cursor: col-resize;
+    touch-action: none;
+}
+
+:where(.data-grid-resize-handle)::after {
+    content: "";
+    display: block;
+    block-size: 100%;
+    inline-size: 0;
+    margin-inline: auto;
+    border-inline-start: 2px solid var(--lily-border-strong);
+}
+
+:where(.data-grid-resize-handle:focus-visible) {
+    outline: 2px solid var(--lily-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+    :where(.data-grid-resize-handle) {
+        inline-size: 44px;
+        block-size: 44px;
+    }
+}
+
 :where(.kanban-board-export, .gantt-chart-export, .gantt-chart-zoom, .calendar-view-export,
        .calendar-view-toolbar, .calendar-view-nav, .calendar-view-switcher) {
     display: flex;
