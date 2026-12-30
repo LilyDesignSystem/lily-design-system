@@ -190,6 +190,58 @@ made invisible or faded first, so a reader, a search engine and a keyboard user 
 - A focused element inside is shown at once (`:focus-within`), so keyboard focus is never on something still moving (WCAG 2.4.7).
 - No script, no IntersectionObserver class that a failed script would leave hidden. Keeps: 1.3.1, 1.4.3, 2.3.3, 2.4.7.
 
+## Open and close with CSS alone
+
+A fade or slide on a `<dialog>` or a `[popover]`, with no script: `@starting-style` gives the opening its first frame, and
+`transition-behavior: allow-discrete` on `display` and `overlay` holds the element in view while it leaves. The themes
+already fade a dialog in; this adds the movement, the closing side and popovers.
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .dialog,
+  .dialog::backdrop,
+  .popover {
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      translate 200ms ease,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  .dialog:not([open]),
+  .popover:not(:popover-open) {
+    translate: 0 1rem;
+  }
+  .dialog[open],
+  .dialog[open]::backdrop,
+  .popover:popover-open {
+    opacity: 1;
+  }
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop,
+    .popover:popover-open {
+      opacity: 0;
+    }
+    .dialog[open],
+    .popover:popover-open {
+      translate: 0 1rem;
+    }
+  }
+}
+```
+
+What it does and does not do, measured in Playwright's browsers on 2026-12-30:
+
+- **Opening** moves in Chromium, Firefox and WebKit.
+- **Closing** moves in Chromium only. Firefox and WebKit have no `overlay`, and close at once: nothing is lost, so this is a
+  fair enhancement.
+- **The page is not inert while it leaves.** `close()` ends modality and returns focus at once, so a click lands on the page
+  behind a dialog that is still fading (seen in Chromium). Keep it short. Where a second press must not reach the page, after
+  a delete or a payment, use the next recipe, which keeps the dialog open until its motion has ended.
+- With reduced motion there is no transition, and both happen at once. Keeps: 2.3.3, 2.4.3.
+- Shown at `/motion-recipes` in the SvelteKit examples app, with `e2e/motion-recipes.spec.ts`.
+
 ## A dialog that leaves with motion
 
 The themes fade a dialog in and close it at once, so a closed dialog never lingers over the page. If you want it to move as it

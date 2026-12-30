@@ -5032,7 +5032,7 @@ From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing b
       loses to utilities. Verify: a browser test where an unlayered consumer rule of lower specificity beats a theme
       rule; the Tailwind check from docs/patterns/tailwind passes with a plain `<link>`. A minor release with a
       changelog note: an adopter's own layered CSS may now lose to nothing it lost to before, or win where it did not.
-- [ ] **P90-T2 Open and close animated with CSS alone.** A recipe in docs/patterns/motion for `<dialog>` and
+- [x] **P90-T2 Open and close animated with CSS alone.** (done 2026-12-30: recipe, demo and three-engine tests; the premise that the page stays inert until the close finishes does not hold, and closing animates in Chromium only, both said in the recipe; P85-T21 stands on its own script recipe) A recipe in docs/patterns/motion for `<dialog>` and
       `[popover]`: `@starting-style`, `transition-behavior: allow-discrete` on `display` and `overlay`, the backdrop,
       and `prefers-reduced-motion`. Check it in three engines, including that focus returns and the page stays inert until
       the close finishes; close P85-T21 with it if it holds.

@@ -126,3 +126,46 @@ test.describe("with motion", () => {
         expect(box.x + box.width).toBeLessThanOrEqual(track.x + track.width);
     });
 });
+
+test("css open and close: with reduced motion, nothing transitions and focus returns", async ({
+    page,
+}) => {
+    const opener = page.getByRole("button", { name: "Open the dialog" });
+    await opener.click();
+    const dialog = page.getByRole("dialog", { name: "Opening hours" });
+    await expect(dialog).toHaveCSS("opacity", "1");
+    expect(await dialog.evaluate((el) => el.getAnimations().length)).toBe(0);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(opener).toBeFocused();
+});
+
+test.describe("css open and close, with motion", () => {
+    test.use({ reducedMotion: "no-preference" });
+
+    for (const [button, selector] of [
+        ["Open the dialog", "dialog.motion-discrete"],
+        ["About parking", "#motion-popover"],
+    ]) {
+        test(`${selector} fades in, and ends closed with focus on its button`, async ({ page }) => {
+            await page.waitForLoadState("networkidle");
+            const opener = page.getByRole("button", { name: button });
+            const box = page.locator(selector);
+            // Read the transitions in the same task as the opening, so a fast engine cannot finish them first.
+            const moving = await opener.evaluate(async (el: HTMLElement, target) => {
+                el.focus();
+                el.click();
+                await new Promise(requestAnimationFrame);
+                return document
+                    .querySelector(target)!
+                    .getAnimations()
+                    .map((a) => (a as CSSTransition).transitionProperty);
+            }, selector);
+            expect(moving).toContain("opacity");
+            await expect(box).toHaveCSS("opacity", "1");
+            await page.keyboard.press("Escape");
+            await expect(box).toBeHidden();
+            await expect(opener).toBeFocused();
+        });
+    }
+});

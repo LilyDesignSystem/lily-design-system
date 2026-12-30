@@ -4,6 +4,8 @@
     // reduced motion emulated.
     import Header from "#lib/components/Header/Header.svelte";
     import BackLink from "#lib/components/BackLink/BackLink.svelte";
+    import Dialog from "#lib/components/Dialog/Dialog.svelte";
+    import Popover from "#lib/components/Popover/Popover.svelte";
 
     const clinics = [
         "North Clinic",
@@ -26,6 +28,8 @@
     }
 
     let moved = $state(false);
+
+    let cssDialog = $state(false);
 
     let demoTheme = $state("light");
     function applyTheme(apply: () => void) {
@@ -53,9 +57,9 @@
 <main class="page-wrapper">
     <BackLink href="/">Back to examples</BackLink>
     <p>
-        Lily components never move on their own. These six recipes animate them in this page's CSS,
-        only when the browser does not ask for reduced motion, and say the same thing when they are
-        still.
+        Lily components never move on their own. These seven recipes animate them in this page's
+        CSS, only when the browser does not ask for reduced motion, and say the same thing when they
+        are still.
     </p>
 
     <h2>Marquee</h2>
@@ -111,6 +115,37 @@
         </p>
         <a href="#top-of-recipes">A link inside it</a>
     </div>
+
+    <h2>Open and close with CSS alone</h2>
+    <button
+        type="button"
+        class="button"
+        onclick={() => (cssDialog = true)}>Open the dialog</button
+    >
+    <Dialog
+        label="Opening hours"
+        class="motion-discrete"
+        bind:open={cssDialog}
+    >
+        <p>The clinic is open from 8am to 6pm on weekdays.</p>
+        <button
+            type="button"
+            class="button"
+            onclick={() => (cssDialog = false)}>Close</button
+        >
+    </Dialog>
+    <button
+        type="button"
+        class="button"
+        popovertarget="motion-popover">About parking</button
+    >
+    <Popover
+        label="Parking"
+        id="motion-popover"
+        class="motion-discrete"
+    >
+        <p>Parking is free for the first hour.</p>
+    </Popover>
 
     <h2>Theme change transition</h2>
     <div
@@ -181,6 +216,31 @@
         background-color: #15803d;
     }
     @media (prefers-reduced-motion: no-preference) {
+        :global(.motion-discrete),
+        :global(.motion-discrete::backdrop) {
+            opacity: 0;
+            transition:
+                opacity 200ms ease,
+                translate 200ms ease,
+                overlay 200ms allow-discrete,
+                display 200ms allow-discrete;
+        }
+        :global(.motion-discrete:not([open], :popover-open)) {
+            translate: 0 1rem;
+        }
+        :global(.motion-discrete:is([open], :popover-open)),
+        :global(.motion-discrete[open]::backdrop) {
+            opacity: 1;
+        }
+        @starting-style {
+            :global(.motion-discrete:is([open], :popover-open)),
+            :global(.motion-discrete[open]::backdrop) {
+                opacity: 0;
+            }
+            :global(.motion-discrete:is([open], :popover-open)) {
+                translate: 0 1rem;
+            }
+        }
         .motion-spring-marker {
             transition:
                 margin-inline-start 325ms
