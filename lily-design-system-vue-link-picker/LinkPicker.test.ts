@@ -353,3 +353,42 @@ describe("LinkPicker — open state and disabled", () => {
         expect(document.activeElement).toBe(links[links.length - 1]);
     });
 });
+
+describe("LinkPicker keys that do nothing, and a list with nothing to focus", () => {
+    test("a key other than Escape leaves the tooltip up", async () => {
+        const w = build();
+        await w.find("button.link-picker-button").trigger("pointerenter");
+        await w.find("div.link-picker").trigger("pointerenter");
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }));
+        await flush();
+        expect(parts(w).list.attributes("hidden")).toBeDefined();
+    });
+
+    test("a key that is not a command leaves focus where it is", async () => {
+        const w = build();
+        await parts(w).button.trigger("click");
+        await flush();
+        await parts(w).button.trigger("keydown", { key: "a" });
+        await parts(w).list.trigger("keydown", { key: "a" });
+        expect(document.activeElement).toBe(anchors(w)[0].element);
+    });
+
+    test("ArrowDown with focus on no link starts from the first", async () => {
+        const w = build();
+        await parts(w).button.trigger("click");
+        await flush();
+        (document.activeElement as HTMLElement).blur();
+        parts(w).list.element.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+        );
+        expect(document.activeElement).toBe(anchors(w)[1].element);
+    });
+
+    test("arrows on an empty list do nothing", async () => {
+        const w = build({ links: [] });
+        await parts(w).button.trigger("click");
+        await flush();
+        await parts(w).list.trigger("keydown", { key: "ArrowDown" });
+        expect(anchors(w)).toHaveLength(0);
+    });
+});

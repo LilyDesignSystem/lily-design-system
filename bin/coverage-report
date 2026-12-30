@@ -76,7 +76,7 @@ function ensureVitest(dir) {
 function vitestCoverage(dir, include, exclude = [], duplicates = [], extraArgs = []) {
     const cwd = ensureVitest(dir);
     // The Web Components entry-point tests import the real package bundle.
-    if (dir === "lily-design-system-web-components-headless") {
+    if (/^lily-design-system-web-components-headless(-identifiers)?$/.test(dir)) {
         execFileSync("pnpm", ["build"], { cwd, stdio: "inherit" });
     }
     const args = [

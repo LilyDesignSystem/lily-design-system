@@ -339,6 +339,28 @@ describe("SharePicker — copy to clipboard (§7.7–§7.10)", () => {
         clip.restore();
     });
 
+    test("§7.9 a copy, failed or not, says nothing without its label", async () => {
+        for (const works of [true, false]) {
+            const clip = stubClipboard(works);
+            const view = render(() => (
+                <SharePicker
+                    label="Share"
+                    targets={TARGETS}
+                    url={URL_UNDER_TEST}
+                    copyLabel="Copy link"
+                />
+            ));
+            fireEvent.click(trigger());
+            await flush();
+            fireEvent.click(document.querySelector(".share-picker-copy")!);
+            await flush();
+            expect(statusText()).toBe("");
+            expect(list().hasAttribute("hidden")).toBe(true);
+            clip.restore();
+            view.unmount();
+        }
+    });
+
     test("§7.10 an absent clipboard API is treated as a failure, not a crash", async () => {
         // No stub: jsdom has no navigator.clipboard at all.
         expect(canCopy()).toBe(false);
