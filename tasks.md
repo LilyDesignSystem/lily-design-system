@@ -6222,7 +6222,9 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
 - [ ] **P105-T4 (P2) Make coverage counts the same on every run.** A floor fails on a gain as well as a loss, so a
       branch reached only by timing turns CI red. 2026-12-30: fixed in `solid-motion-picker` and `vue-link-picker`;
       `alpine-headless` measured 1138 uncovered branches once on CI (run 52654066445) against a floor of 1137, and 1137
-      on six local runs. Verify: three CI runs of the same commit agree.
+      on six local runs. Cause found the same day (per-file counts, now printed when a floor moves): the component tests
+      reached `context-menu-release.js` only as focus fell; its shared tests now run against the copy, and the floor is 1134.
+      Verify: three CI runs of the same commit agree.
 - [x] **P105-T2 (P1) Close the "scheduled run failing" issue after a green run.** `gh issue list --app github-actions`
       matches nothing, so each failure opened a new issue and none closed (#630, #631). The script now reads each issue's
       author. Verified with `bin/report-scheduled-run.test`.
