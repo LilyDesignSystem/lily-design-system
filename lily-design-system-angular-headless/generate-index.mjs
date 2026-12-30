@@ -82,7 +82,8 @@ function isComponentSource(name) {
     if (name.includes(".stories.")) return false;
     // Pure modules (spec/healthcare-ui): their functions and types are listed in MODULE_EXPORTS below, since the type
     // scan would export their types as values and miss their functions.
-    if (["clinical-format.ts", "ips-sections.ts", "text-length.ts"].includes(name)) return false;
+    if (["clinical-format.ts", "ips-sections.ts", "table-sort.ts", "text-length.ts"].includes(name))
+        return false;
     return true;
 }
 
@@ -94,6 +95,7 @@ if (files.length === 0) {
 
 // Pure modules that are public API but not components, so the component scan cannot find them (spec/healthcare-ui).
 const MODULE_EXPORTS = [
+    'export type { SortDirection } from "./components/table-sort";',
     'export { ageParts, durationParts, formatPartialDate, formatProportion, formatQuantity, formatRange, htmlDuration, MeterScaleError, meterScale, partialDatePrecision, toIsoDuration } from "./components/clinical-format";',
     'export type { AgePart, AgeUnit, DatePrecision, DurationParts, MeterScale, MeterScaleReason, ProportionKind, QuantityComparator } from "./components/clinical-format";',
     'export { IPS_REQUIRED_SECTIONS, IPS_SECTIONS, ipsContents, ipsMissingRequired, ipsSectionCode, ipsSectionId, ipsSectionIsRequired, ipsSectionLevel, IpsSectionsError } from "./components/ips-sections";',

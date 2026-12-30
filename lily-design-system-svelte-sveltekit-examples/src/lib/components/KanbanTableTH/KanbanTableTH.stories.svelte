@@ -9,6 +9,12 @@
     const { Story } = defineMeta({ title: "Headless/KanbanTableTH", component: KanbanTableTH });
 </script>
 
+<script lang="ts">
+    import type { SortDirection } from "../table-sort";
+
+    let sort = $state<SortDirection>("none");
+</script>
+
 <Story
     name="Default"
     tags={["autodocs"]}
@@ -36,6 +42,28 @@
             <tr>
                 <KanbanTableTH>Planning</KanbanTableTH>
                 <KanbanTableTH>Building</KanbanTableTH>
+            </tr>
+        </thead>
+    </KanbanTable>
+</Story>
+
+<Story
+    name="Sortable"
+    asChild
+    play={async ({ canvas, userEvent }) => {
+        const header = canvas.getByRole("columnheader", { name: "Name" });
+        await expect(header).toHaveAttribute("aria-sort", "none");
+        await userEvent.click(canvas.getByRole("button", { name: "Name" }));
+        await expect(header).toHaveAttribute("aria-sort", "ascending");
+    }}
+>
+    <KanbanTable label="Products">
+        <thead>
+            <tr>
+                <KanbanTableTH
+                    {sort}
+                    onsort={(next) => (sort = next)}>Name</KanbanTableTH
+                >
             </tr>
         </thead>
     </KanbanTable>

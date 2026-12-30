@@ -62,6 +62,7 @@ SPY_MODULES = (
     "lily-design-system-html-headless/components/contents-nav-spy.js",
 )
 EXTRA_TARGETS = {
+    "table-sort.ts": [f"{directory}/table-sort.ts" for directory in FRAMEWORK_COMPONENT_DIRS],
     "quantity-edit.ts": [f"{directory}/quantity-edit.ts" for directory in FRAMEWORK_COMPONENT_DIRS],
     "quantity-limits.ts": [
         "lily-design-system-alpine-headless/quantity-limits.js",

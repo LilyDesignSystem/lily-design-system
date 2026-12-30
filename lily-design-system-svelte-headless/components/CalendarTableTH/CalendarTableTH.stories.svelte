@@ -9,6 +9,12 @@
     const { Story } = defineMeta({ title: "Headless/CalendarTableTH", component: CalendarTableTH });
 </script>
 
+<script lang="ts">
+    import type { SortDirection } from "../table-sort";
+
+    let sort = $state<SortDirection>("none");
+</script>
+
 <Story
     name="Default"
     tags={["autodocs"]}
@@ -36,6 +42,28 @@
             <tr>
                 <CalendarTableTH>Monday</CalendarTableTH>
                 <CalendarTableTH>Tuesday</CalendarTableTH>
+            </tr>
+        </thead>
+    </CalendarTable>
+</Story>
+
+<Story
+    name="Sortable"
+    asChild
+    play={async ({ canvas, userEvent }) => {
+        const header = canvas.getByRole("columnheader", { name: "Name" });
+        await expect(header).toHaveAttribute("aria-sort", "none");
+        await userEvent.click(canvas.getByRole("button", { name: "Name" }));
+        await expect(header).toHaveAttribute("aria-sort", "ascending");
+    }}
+>
+    <CalendarTable label="Products">
+        <thead>
+            <tr>
+                <CalendarTableTH
+                    {sort}
+                    onsort={(next) => (sort = next)}>Name</CalendarTableTH
+                >
             </tr>
         </thead>
     </CalendarTable>

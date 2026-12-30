@@ -5,12 +5,26 @@
     a Gantt chart table interactive grid header cell for planning schedule visualization <th>
 *@
 
-<th class="@($"gantt-table-th {CssClass}".Trim())" scope="@Scope" aria-label="@Label" @attributes="AdditionalAttributes">@ChildContent</th>
+<th class="@($"gantt-table-th {CssClass}".Trim())" scope="@Scope" aria-sort="@(Sort ?? (OnSort.HasDelegate ? "none" : null))" data-sort-order="@SortOrder" aria-label="@Label" @attributes="AdditionalAttributes">@if (OnSort.HasDelegate)
+{
+    <button type="button" class="gantt-table-th-sort-button" @onclick="() => OnSort.InvokeAsync(NextSort)">@ChildContent</button>
+}
+else
+{
+    @ChildContent
+}</th>
 
 @code {
     [Parameter] public string Label { get; set; } = "";
     /// <summary>"col", "row", "colgroup" or "rowgroup"; null writes none.</summary>
     [Parameter] public string? Scope { get; set; } = "col";
+    /// <summary>How the column is sorted now: "ascending", "descending" or "none". Writes aria-sort.</summary>
+    [Parameter] public string? Sort { get; set; }
+    /// <summary>Place in a multi-column sort, 1 first. Writes data-sort-order.</summary>
+    [Parameter] public int? SortOrder { get; set; }
+    /// <summary>Makes the header a button; called with the direction asked for.</summary>
+    [Parameter] public EventCallback<string> OnSort { get; set; }
+    private string NextSort => Sort == "ascending" ? "descending" : Sort == "descending" ? "none" : "ascending";
     [Parameter] public RenderFragment? ChildContent { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }

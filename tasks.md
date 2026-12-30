@@ -6238,3 +6238,16 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
       `Europe/Paris`, `America/New_York`, and `Australia/Sydney` in `shared/cell-types.test.ts` with 100% shared coverage.)_
 
 Already tracked elsewhere: coverage floors (P99-T9) and the AngleSharp advisory in the Blazor test projects (P102-T2).
+
+## Phase 106 — Sorting on the table header cells (2026-12-30)
+
+From the maintainer: "add sorting to DataTable and siblings". `sort` sets `aria-sort`, `sortOrder` sets `data-sort-order`,
+`onsort` makes the header a button that asks for ascending, descending, then none (`shared/table-sort.ts`, the data grid's
+cycle). The consumer reorders the rows. [spec/headless-improvements](spec/headless-improvements/index.md) Tier 1.
+
+- [x] **P106-T1 Svelte**: `TableTH`, `DataTableTH`, `CalendarTableTH`, `KanbanTableTH`, `GanttTableTH`; themes.
+- [x] **P106-T2 React**.
+- [x] **P106-T3 Vue, Solid, Angular**.
+- [x] **P106-T4 Blazor**.
+- [x] **P106-T5 Nunjucks** (the macros).
+- [ ] **P106-T6 HTML and Alpine** (a recipe: static markup; Web Components has no table parts, by design).

@@ -87,8 +87,9 @@
     </ul>
     <h3>Keyboard</h3>
     <ul>
-      <li>No keyboard interactions — this is a passive element</li>
+      <li>No keyboard interactions of its own. A sort button is a native button and takes a button's keys; inside a grid table the</li>
     </ul>
+    <p>  table's own keys reach it</p>
     <h3>Props</h3>
     <ul>
       <li><code>colspan</code>: number (optional) -- number of columns this header cell spans</li>

@@ -504,6 +504,7 @@ export { TypeaheadState, TypeaheadError } from "./components/typeahead";
 export { WheelOption, WheelMoveKey, WheelOrientation, WheelPickerReason, WheelPickerError, WheelScrollWatch, WheelMoveOptions, WheelTypeahead } from "./components/wheel-picker";
 export { ToolbarOptions, SplitterOptions, TreeSelection, TreePopupOptions, MentionsOptions, CropRect, CropperOptions, GridOptions } from "./components/widget-keys";
 
+export type { SortDirection } from "./components/table-sort";
 export { ageParts, durationParts, formatPartialDate, formatProportion, formatQuantity, formatRange, htmlDuration, MeterScaleError, meterScale, partialDatePrecision, toIsoDuration } from "./components/clinical-format";
 export type { AgePart, AgeUnit, DatePrecision, DurationParts, MeterScale, MeterScaleReason, ProportionKind, QuantityComparator } from "./components/clinical-format";
 export { IPS_REQUIRED_SECTIONS, IPS_SECTIONS, ipsContents, ipsMissingRequired, ipsSectionCode, ipsSectionId, ipsSectionIsRequired, ipsSectionLevel, IpsSectionsError } from "./components/ips-sections";

@@ -38,6 +38,27 @@ Import `CalendarTableTH` and place inside a `CalendarTableRow` within `CalendarT
 - `children` — Snippet, optional. Header cell content.
 - `...restProps` — additional HTML attributes spread onto the `<th>`.
 
+## Sorting
+
+Pass `onsort` to make the header a button (`.calendar-table-th-sort-button`). A press asks for ascending, then descending, then
+none. The component cannot see your data: reorder your rows and pass the new direction back as `sort`.
+
+```svelte
+<script lang="ts">
+  import CalendarTableTH from "./CalendarTableTH.svelte";
+  import type { SortDirection } from "../table-sort";
+
+  let sort = $state<SortDirection>("none");
+</script>
+
+<CalendarTableTH
+  {sort}
+  onsort={(next) => (sort = next)}>Name</CalendarTableTH
+>
+```
+
+Set `sort` without `onsort` to mark a column you sort some other way.
+
 ## Usage
 
 ### Day-of-week headers

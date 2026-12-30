@@ -12,6 +12,7 @@ highlights.
 ## Unreleased
 
 - **Added:** `SortableTable` in the Svelte data grid (a `DataGrid` in table mode, every column sortable); `errorSummaryMessages(pack)` in the label packs (64 languages, unreviewed drafts except English); the `ErrorNotice` and `PasswordlessSignIn` compositions and a built-in top bar for `AppShell` in the SvelteKit examples; `preferences.css` in the themes package (text size and motion only).
+- **Added:** sorting on the five table header cells (`TableTH`, `DataTableTH`, `CalendarTableTH`, `KanbanTableTH`, `GanttTableTH`) in Svelte, React, Vue, Solid, Angular, Blazor and Nunjucks: a `sort` state, and a button that asks for the next direction. You still reorder your own rows. Themes style the button.
 - **Added (SvelteKit examples):** `/error-notice`, `/passwordless-sign-in` and `/app-shell-top-bar`, checked in Chromium, Firefox and WebKit.
 - **Fixed (`PasswordlessSignIn`):** a second failure with the same message takes focus again.
 - **Fixed (themes):** a hero's link colour and underline no longer apply to link-styled buttons (`<a class="button">`).

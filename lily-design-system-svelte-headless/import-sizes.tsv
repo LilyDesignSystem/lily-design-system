@@ -55,7 +55,7 @@ CalendarTableFoot	655	411
 CalendarTableHead	655	410
 CalendarTableRow	646	409
 CalendarTableTD	852	501
-CalendarTableTH	903	524
+CalendarTableTH	1536	746
 CalendarWeekTable	5704	2380
 CalendarYearTable	5704	2379
 CallToAction	1975	871
@@ -121,7 +121,7 @@ DataTableFoot	643	408
 DataTableHead	643	407
 DataTableRow	634	406
 DataTableTD	720	450
-DataTableTH	891	520
+DataTableTH	1520	742
 DateField	7292	2785
 DateInput	3276	1435
 DateRange	3459	1449
@@ -190,7 +190,7 @@ Framer	714	440
 FunnelChart	1100	581
 GanttTable	5792	2392
 GanttTableTD	847	510
-GanttTableTH	894	520
+GanttTableTH	1524	743
 GanttTableTbody	649	409
 GanttTableTfoot	649	409
 GanttTableThead	649	408
@@ -247,7 +247,7 @@ KanbanTableFoot	649	411
 KanbanTableHead	649	410
 KanbanTableRow	640	410
 KanbanTableTD	885	529
-KanbanTableTH	897	523
+KanbanTableTH	1528	745
 Kbd	1052	593
 KbdShortcut	1538	738
 Label	730	451
@@ -425,7 +425,7 @@ TableFoot	630	401
 TableHead	630	400
 TableRow	621	399
 TableTD	758	452
-TableTH	816	474
+TableTH	1564	751
 Tag	1333	631
 TagGroup	675	426
 TagInputDiv	5232	2172
@@ -485,8 +485,8 @@ WarningText	997	551
 Watermark	1179	623
 WeekInput	3170	1396
 WheelPicker	10979	4051
-svelte-calendar	96339	24813
-svelte-data-grid	127426	32030
+svelte-calendar	96974	25011
+svelte-data-grid	128058	32211
 svelte-filter	32016	8645
-svelte-gantt-chart	148523	37785
-svelte-kanban-board	118293	29855
+svelte-gantt-chart	149123	38034
+svelte-kanban-board	118927	30062

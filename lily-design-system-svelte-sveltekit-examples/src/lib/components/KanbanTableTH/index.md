@@ -38,6 +38,27 @@ Place `KanbanTableTH` elements inside a `KanbanTableRow` within `KanbanTableHead
 - `children` (Snippet, optional) — header cell content.
 - `...restProps` (unknown) — additional HTML attributes spread onto the `<th>`.
 
+## Sorting
+
+Pass `onsort` to make the header a button (`.kanban-table-th-sort-button`). A press asks for ascending, then descending, then
+none. The component cannot see your data: reorder your rows and pass the new direction back as `sort`.
+
+```svelte
+<script lang="ts">
+  import KanbanTableTH from "./KanbanTableTH.svelte";
+  import type { SortDirection } from "../table-sort";
+
+  let sort = $state<SortDirection>("none");
+</script>
+
+<KanbanTableTH
+  {sort}
+  onsort={(next) => (sort = next)}>Name</KanbanTableTH
+>
+```
+
+Set `sort` without `onsort` to mark a column you sort some other way.
+
 ## Usage
 
 ### Three-stage board

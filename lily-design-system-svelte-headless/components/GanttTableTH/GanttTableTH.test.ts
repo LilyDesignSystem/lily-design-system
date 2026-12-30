@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "@testing-library/svelte";
 
 import Subject from "./GanttTableTH.svelte";
@@ -45,5 +45,41 @@ describe("GanttTableTH", () => {
         renderInRow({ "data-testid": "th" });
         const th = document.querySelector("th");
         expect(th?.getAttribute("data-testid")).toBe("th");
+    });
+
+    test("is not sortable unless asked", () => {
+        renderInRow({});
+        const th = document.querySelector("th:last-of-type");
+        expect(th?.hasAttribute("aria-sort")).toBe(false);
+        expect(th?.querySelector("button")).toBeNull();
+    });
+
+    test("sort sets aria-sort and sortOrder sets data-sort-order, without a button", () => {
+        const { container } = renderInRow({ sort: "descending", sortOrder: 2 });
+        const th = container.querySelector("th")!;
+        expect(th.getAttribute("aria-sort")).toBe("descending");
+        expect(th.getAttribute("data-sort-order")).toBe("2");
+        expect(th.querySelector("button")).toBeNull();
+    });
+
+    test("onsort adds a button that asks for the next direction", async () => {
+        const onsort = vi.fn();
+        const { container, rerender } = renderInRow({ onsort });
+        const th = container.querySelector("th")!;
+        const button = th.querySelector("button")!;
+        expect(button.type).toBe("button");
+        expect(button.className).toBe("gantt-table-th-sort-button");
+        expect(th.getAttribute("aria-sort")).toBe("none");
+
+        for (const [sort, next] of [
+            ["none", "ascending"],
+            ["ascending", "descending"],
+            ["descending", "none"],
+        ] as const) {
+            await rerender({ sort, onsort });
+            expect(th.getAttribute("aria-sort")).toBe(sort);
+            button.click();
+            expect(onsort).toHaveBeenLastCalledWith(next);
+        }
     });
 });

@@ -4,6 +4,7 @@ attribute	aria-labelledby	accessibilityLabeledPair(role:id:in:)	accessibilityLab
 attribute	aria-describedby	accessibilityHint(_:)	accessibilityHint	merge the description into the element (mergeDescendants)	A hint is read after a pause; never make the description a second focus stop.
 attribute	aria-hidden	accessibilityHidden(true)	isAccessibilityElement = false / accessibilityElementsHidden	Modifier.clearAndSetSemantics {} or semantics { hideFromAccessibility() }	
 attribute	aria-live	AccessibilityNotification.Announcement(_:).post()	UIAccessibility.post(notification: .announcement, argument:)	semantics { liveRegion = LiveRegionMode.Polite }	Deliberate only, as on the web.
+attribute	aria-sort	none: put the direction in the header button's accessibilityValue, in the consumer's words	accessibilityValue, in the consumer's words	stateDescription, in the consumer's words	No sort trait on mobile; the header is a button.
 attribute	aria-atomic	none	none	none	Mobile announces the whole live element; nothing to set.
 attribute	aria-busy	accessibilityValue with consumer words while busy; announce once on settle	same	stateDescription while busy; announce once on settle	No busy trait; do not announce intermediate values.
 attribute	aria-expanded	accessibilityValue(consumer words) + accessibilityAction for toggle	accessibilityValue	stateDescription + SemanticsActions expand / collapse	The words for expanded and collapsed come from the consumer.

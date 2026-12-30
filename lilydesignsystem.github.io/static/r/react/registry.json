@@ -1601,6 +1601,9 @@
       "title": "CalendarTableTH",
       "description": "A calendar table interactive grid header cell for managing dates, days, etc. <th>.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/table-sort-utils"
+      ],
       "categories": [
         "tables"
       ],
@@ -3236,6 +3239,9 @@
       "title": "DataTableTH",
       "description": "A data table interactive grid header cell for displaying and sorting tabular data <th>.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/table-sort-utils"
+      ],
       "categories": [
         "tables"
       ],
@@ -5062,6 +5068,9 @@
       "title": "GanttTableTH",
       "description": "A Gantt chart table interactive grid header cell for planning schedule visualization <th>.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/table-sort-utils"
+      ],
       "categories": [
         "tables"
       ],
@@ -6466,6 +6475,9 @@
       "title": "KanbanTableTH",
       "description": "A kanban board table interactive grid header cell for organizing items by status <th>.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/table-sort-utils"
+      ],
       "categories": [
         "tables"
       ],
@@ -11782,6 +11794,20 @@
       ]
     },
     {
+      "name": "table-sort-utils",
+      "type": "registry:lib",
+      "title": "table-sort.ts",
+      "description": "Shared helper module table-sort.ts, used by Lily React headless components.",
+      "author": "Lily Design System <https://lilydesignsystem.com>",
+      "files": [
+        {
+          "path": "lily-design-system-react-headless/components/table-sort.ts",
+          "type": "registry:lib",
+          "target": "@components/lily/table-sort.ts"
+        }
+      ]
+    },
+    {
       "name": "table-td",
       "type": "registry:component",
       "title": "TableTD",
@@ -11804,6 +11830,9 @@
       "title": "TableTH",
       "description": "A table interactive grid header cell <th>.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
+      "registryDependencies": [
+        "@lily/table-sort-utils"
+      ],
       "categories": [
         "tables"
       ],

@@ -29,9 +29,20 @@
 
 - `scope="col"` associates the header with its column for assistive technologies
 
+## Sorting
+
+- `sort` sets `aria-sort`; `sortOrder` sets `data-sort-order`; both are absent by default
+- `onsort` puts the content in a `<button type="button" class="table-th-sort-button">`, with `aria-sort="none"` until
+  `sort` says otherwise, and calls it with the next direction: ascending, descending, none
+- The consumer reorders the rows; the component holds no data
+- Svelte, React, Solid: `sort`, `sortOrder`, `onsort` / `onSort`; Vue: listen with `@sort`; Angular: `[sortable]`, `[sort]`,
+  `[sortOrder]`, `(sortChange)`; Blazor: `Sort`, `SortOrder`, `OnSort`; Nunjucks: `sort`, `sortOrder`, `sortable` (your
+  script or form acts on the button)
+
 ## Keyboard
 
-- No keyboard interactions — this is a passive element
+- No keyboard interactions of its own. A sort button is a native button and takes a button's keys; inside a grid table the
+  table's own keys reach it
 
 ## Props
 

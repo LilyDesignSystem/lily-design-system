@@ -9,6 +9,12 @@
     const { Story } = defineMeta({ title: "Headless/TableTH", component: TableTH });
 </script>
 
+<script lang="ts">
+    import type { SortDirection } from "../table-sort";
+
+    let sort = $state<SortDirection>("none");
+</script>
+
 <Story
     name="Default"
     tags={["autodocs"]}
@@ -36,6 +42,28 @@
             <tr>
                 <TableTH>January</TableTH>
                 <TableTH>February</TableTH>
+            </tr>
+        </thead>
+    </Table>
+</Story>
+
+<Story
+    name="Sortable"
+    asChild
+    play={async ({ canvas, userEvent }) => {
+        const header = canvas.getByRole("columnheader", { name: "Name" });
+        await expect(header).toHaveAttribute("aria-sort", "none");
+        await userEvent.click(canvas.getByRole("button", { name: "Name" }));
+        await expect(header).toHaveAttribute("aria-sort", "ascending");
+    }}
+>
+    <Table label="Products">
+        <thead>
+            <tr>
+                <TableTH
+                    {sort}
+                    onsort={(next) => (sort = next)}>Name</TableTH
+                >
             </tr>
         </thead>
     </Table>

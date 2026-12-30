@@ -9,6 +9,27 @@ A header cell for a column, row or group in a native HTML table. Place it inside
 - `rowSpan` sets the number of rows to span. Zero extends to the end of the row group.
 - `children` provides the cell content. Native cell attributes pass through.
 
+## Sorting
+
+Pass `onsort` to make the header a button (`.table-th-sort-button`). A press asks for ascending, then descending, then
+none. The component cannot see your data: reorder your rows and pass the new direction back as `sort`.
+
+```svelte
+<script lang="ts">
+  import TableTH from "./TableTH.svelte";
+  import type { SortDirection } from "../table-sort";
+
+  let sort = $state<SortDirection>("none");
+</script>
+
+<TableTH
+  {sort}
+  onsort={(next) => (sort = next)}>Name</TableTH
+>
+```
+
+Set `sort` without `onsort` to mark a column you sort some other way.
+
 ## Usage
 
 Set `rowSpan={0}` to span the remaining rows in the group. A column group header uses `scope="colgroup"` and a positive `colSpan`.

@@ -37,12 +37,16 @@
 
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
+    import { nextSortDirection, type SortDirection } from "../table-sort";
 
     let {
         class: className = "",
         colspan,
         rowspan,
         scope = "col",
+        sort = undefined,
+        sortOrder = undefined,
+        onsort = undefined,
         children,
         ...restProps
     }: {
@@ -52,6 +56,15 @@
         rowspan?: number;
         /** Header scope. */
         scope?: "col" | "row" | "colgroup" | "rowgroup";
+        /** How this column is sorted now; sets `aria-sort`. Leave unset on a column that cannot be sorted. */
+        sort?: SortDirection;
+        /** This column's place in a multi-column sort, 1 first; sets `data-sort-order`. */
+        sortOrder?: number;
+        /**
+         * Makes the header a button. Called with the direction the press asks for (ascending, descending, then none);
+         * reorder your rows and pass it back as `sort`.
+         */
+        onsort?: (next: SortDirection) => void;
         /** Header cell content. */
         children?: Snippet;
     } & Omit<SvelteHTMLElements["th"], "colspan" | "rowspan" | "scope" | "children"> = $props();
@@ -63,7 +76,17 @@
     {scope}
     colspan={colspan || undefined}
     {rowspan}
+    aria-sort={sort ?? (onsort ? "none" : undefined)}
+    data-sort-order={sortOrder}
     {...restProps}
 >
-    {#if children}{@render children?.()}{/if}
+    {#if onsort}
+        <button
+            type="button"
+            class="gantt-table-th-sort-button"
+            onclick={() => onsort(nextSortDirection(sort))}>{@render children?.()}</button
+        >
+    {:else}
+        {@render children?.()}
+    {/if}
 </th>

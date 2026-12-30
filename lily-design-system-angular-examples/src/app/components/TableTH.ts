@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
+import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
+import { nextSortDirection, type SortDirection } from "./table-sort";
 
 /**
  * TableTH — a table interactive grid header cell <th>
@@ -15,12 +17,24 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
 @Component({
     selector: "th[lily-table-th]",
     standalone: true,
-    template: `<ng-content />`,
+    imports: [NgTemplateOutlet],
+    template: `
+        @if (sortable()) {
+            <button type="button" class="table-th-sort-button" (click)="sortChange.emit(next())">
+                <ng-container [ngTemplateOutlet]="content" />
+            </button>
+        } @else {
+            <ng-container [ngTemplateOutlet]="content" />
+        }
+        <ng-template #content><ng-content /></ng-template>
+    `,
     host: {
         "[class]": '"table-th " + className()',
         "[attr.scope]": "scope() || null",
         "[attr.colspan]": "colSpan() || null",
         "[attr.rowspan]": "rowSpan() || null",
+        "[attr.aria-sort]": "sort() ?? (sortable() ? 'none' : null)",
+        "[attr.data-sort-order]": "sortOrder() ?? null",
     },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,4 +45,16 @@ export class TableTH {
     readonly colSpan = input<number | undefined>(undefined);
     /** Rows this cell spans. */
     readonly rowSpan = input<number | undefined>(undefined);
+    /** How the column is sorted now; sets `aria-sort`. */
+    readonly sort = input<SortDirection | undefined>(undefined);
+    /** Place in a multi-column sort, 1 first; sets `data-sort-order`. */
+    readonly sortOrder = input<number | undefined>(undefined);
+    /** Makes the header a button. */
+    readonly sortable = input<boolean>(false);
+    /** The direction a press asks for: reorder your rows and pass it back as `sort`. */
+    readonly sortChange = output<SortDirection>();
+
+    protected next(): SortDirection {
+        return nextSortDirection(this.sort());
+    }
 }

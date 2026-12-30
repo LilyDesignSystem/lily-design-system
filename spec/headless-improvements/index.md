@@ -87,7 +87,7 @@ Adoption needs checking against each helper's accessibility behaviour; where a h
 - [x] One listbox machine, `shared/listbox-machine.ts`, behind the Svelte, React, Vue, Angular, HTML and Web Components `Listbox`
       (P16-T3, P18-T10).
 - [ ] Tier 1: the additive table-part props (`sort`, row and column counts and indexes, `selected`, the day kinds, `pinned`,
-      `dropAllowed`) in the headless table parts; not built.
+      `dropAllowed`) in the headless table parts; not built, except `sort` and `sortOrder`, in Svelte 2026-12-30.
 - [ ] Tier 2.2: `@lilydesignsystem/core`, a decision (tasks.md P12-T10); today the copying model stands.
 - [ ] Tier 2.3 and 2.4: a windowing helper and a live-region primitive; not built.
 - [ ] Tier 3: `Tooltip`, `EmptyState`, `Editable` and `DataFilterForm` adopted, after each is improved in the headless libraries.

@@ -30,14 +30,38 @@ Place inside a `DataTableRow` within `DataTableHead`.
 
 ## Props
 
-| Prop           | Type                                         | Default     | Description                                   |
-| -------------- | -------------------------------------------- | ----------- | --------------------------------------------- |
-| `class`        | `string`                                     | `""`        | CSS class name appended to the base class.    |
-| `colspan`      | `number`                                     | `undefined` | Number of columns this header cell spans.     |
-| `rowspan`      | `number`                                     | `undefined` | Number of rows this header cell spans.        |
-| `scope`        | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"`     | Header scope for assistive tech.              |
-| `children`     | `Snippet`                                    | `undefined` | Header cell content.                          |
-| `...restProps` | `unknown`                                    | —           | Additional attributes spread onto the `<th>`. |
+| Prop           | Type                                         | Default     | Description                                                     |
+| -------------- | -------------------------------------------- | ----------- | --------------------------------------------------------------- |
+| `class`        | `string`                                     | `""`        | CSS class name appended to the base class.                      |
+| `colspan`      | `number`                                     | `undefined` | Number of columns this header cell spans.                       |
+| `rowspan`      | `number`                                     | `undefined` | Number of rows this header cell spans.                          |
+| `scope`        | `"col" \| "row" \| "colgroup" \| "rowgroup"` | `"col"`     | Header scope for assistive tech.                                |
+| `sort`         | `"ascending" \| "descending" \| "none"`      | `undefined` | How the column is sorted now; sets `aria-sort`.                 |
+| `sortOrder`    | `number`                                     | `undefined` | Place in a multi-column sort; sets `data-sort-order`.           |
+| `onsort`       | `(next) => void`                             | `undefined` | Makes the header a button; called with the direction asked for. |
+| `children`     | `Snippet`                                    | `undefined` | Header cell content.                                            |
+| `...restProps` | `unknown`                                    | —           | Additional attributes spread onto the `<th>`.                   |
+
+## Sorting
+
+Pass `onsort` to make the header a button (`.data-table-th-sort-button`). A press asks for ascending, then descending, then
+none. The component cannot see your data: reorder your rows and pass the new direction back as `sort`.
+
+```svelte
+<script lang="ts">
+  import DataTableTH from "./DataTableTH.svelte";
+  import type { SortDirection } from "../table-sort";
+
+  let sort = $state<SortDirection>("none");
+</script>
+
+<DataTableTH
+  {sort}
+  onsort={(next) => (sort = next)}>Name</DataTableTH
+>
+```
+
+Set `sort` without `onsort` to mark a column you sort some other way.
 
 ## Usage
 

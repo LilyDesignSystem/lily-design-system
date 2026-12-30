@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added:** styles for the table header sort buttons (`*-table-th-sort-button`), as the data grid has.
+
 - **Added:** `@lilydesignsystem/themes/preferences.css`, the text size and motion preferences alone.
 - **Fixed:** a hero's link rules no longer apply to link-styled buttons.
 

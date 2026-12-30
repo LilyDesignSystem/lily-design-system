@@ -12,7 +12,7 @@
     "`scope=\"col\"` associates the header with its column for assistive technologies"
   ],
   "keyboard": [
-    "No keyboard interactions — this is a passive element"
+    "No keyboard interactions of its own. A sort button is a native button and takes a button's keys; inside a grid table the"
   ],
   "props": [
     "`colspan`: number (optional) -- number of columns this header cell spans",

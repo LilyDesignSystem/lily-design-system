@@ -20,6 +20,7 @@
 //   - HTML th element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th
 
 import React from "react";
+import { nextSortDirection, type SortDirection } from "./table-sort";
 
 export interface GanttTableThProps {
     className?: string;
@@ -29,6 +30,12 @@ export interface GanttTableThProps {
     rowSpan?: number;
     /** Header scope. */
     scope?: "col" | "row" | "colgroup" | "rowgroup";
+    /** How the column is sorted now; sets `aria-sort`. */
+    sort?: SortDirection;
+    /** Place in a multi-column sort, 1 first; sets `data-sort-order`. */
+    sortOrder?: number;
+    /** Makes the header a button; called with the direction asked for. Reorder your rows and pass it back as `sort`. */
+    onSort?: (next: SortDirection) => void;
     /** Header cell content. */
     children?: React.ReactNode;
     [key: string]: unknown;
@@ -39,6 +46,9 @@ export default function GanttTableTH({
     colSpan,
     rowSpan,
     scope = "col",
+    sort,
+    sortOrder,
+    onSort,
     children,
     ...restProps
 }: GanttTableThProps) {
@@ -48,9 +58,21 @@ export default function GanttTableTH({
             scope={scope}
             colSpan={colSpan || undefined}
             rowSpan={rowSpan || undefined}
+            aria-sort={sort ?? (onSort ? "none" : undefined)}
+            data-sort-order={sortOrder}
             {...restProps}
         >
-            {children}
+            {onSort ? (
+                <button
+                    type="button"
+                    className="gantt-table-th-sort-button"
+                    onClick={() => onSort(nextSortDirection(sort))}
+                >
+                    {children}
+                </button>
+            ) : (
+                children
+            )}
         </th>
     );
 }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { nextSortDirection, type SortDirection } from "./table-sort";
+
 // KanbanTableTH component
 //
 // A column header cell within a KanbanTable, rendered as a <th> element.
@@ -21,7 +23,7 @@
 // References:
 //   - HTML th element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th
 
-withDefaults(
+const props = withDefaults(
     defineProps<{
         /** Number of columns this header cell spans. */
         colspan?: number;
@@ -29,9 +31,18 @@ withDefaults(
         rowspan?: number;
         /** Header scope. */
         scope?: "col" | "row" | "colgroup" | "rowgroup";
+        /** How the column is sorted now; sets `aria-sort`. */
+        sort?: SortDirection;
+        /** Place in a multi-column sort, 1 first; sets `data-sort-order`. */
+        sortOrder?: number;
+        /** Makes the header a button; called with the direction asked for. Reorder your rows and pass it back as `sort`. Listen with `@sort`. */
+        onSort?: (next: SortDirection) => void;
     }>(),
     {
         scope: "col",
+        sort: undefined,
+        sortOrder: undefined,
+        onSort: undefined,
     },
 );
 </script>
@@ -43,7 +54,17 @@ withDefaults(
         :scope="scope"
         :colspan="colspan || undefined"
         :rowspan="rowspan || undefined"
+        :aria-sort="props.sort ?? (props.onSort ? 'none' : undefined)"
+        :data-sort-order="props.sortOrder"
     >
-        <slot />
+        <button
+            v-if="props.onSort"
+            type="button"
+            class="kanban-table-th-sort-button"
+            @click="props.onSort(nextSortDirection(props.sort))"
+        >
+            <slot />
+        </button>
+        <slot v-else />
     </th>
 </template>
