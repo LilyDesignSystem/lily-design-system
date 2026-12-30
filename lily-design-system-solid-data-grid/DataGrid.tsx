@@ -4,6 +4,7 @@ import {
     omit,
     createEffect,
     createSignal,
+    createStore,
     createUniqueId,
     flush,
     For,
@@ -708,7 +709,8 @@ export function DataGrid(props: Props) {
     const rootRef: { current: HTMLDivElement | null | null } = { current: null };
     const [statusMessage, setStatusMessage] = createSignal("");
     const [hiddenColumnIds, setHiddenColumnIds] = createSignal<Set<string>>(new Set());
-    const [columnWidths, setColumnWidths] = createSignal<Record<string, number>>({});
+    // A store, not a signal: a step of a resize then updates only the cells of that column (tasks.md P88-T6c).
+    const [columnWidths, setColumnWidths] = createStore<Record<string, number>>({});
     const [focusedRow, setFocusedRow] = createSignal(-1); // -1 = header row
     const [focusedCol, setFocusedCol] = createSignal(0);
     const anchorIdRef: { current: string | null } = { current: null }; // the row a Shift range runs from: an id, so sorting or filtering does not move it (P98-T4)
@@ -1214,7 +1216,7 @@ export function DataGrid(props: Props) {
     // ---------------------------------------------------------------
 
     function widthFor(column: DataGridColumn): number | undefined {
-        return columnWidths()[column.id] ?? column.width;
+        return columnWidths[column.id] ?? column.width;
     }
 
     /** Inline style of a column's cells: its width, and its alignment where one is set. */
@@ -1223,7 +1225,7 @@ export function DataGrid(props: Props) {
         const width = widthFor(column);
         if (width) style.width = `${width}px`;
         // A width is only a wish to the browser, which squeezes a table whose columns do not all fit. One the person chose is kept.
-        if (columnWidths()[column.id]) style["min-width"] = `${width}px`;
+        if (columnWidths[column.id]) style["min-width"] = `${width}px`;
         if (column.align) style["text-align"] = column.align;
         // A pinned column's distance from its edge: the widths of the pinned columns before it (start) or after it (end), once all are known.
         const offset = pinnedOffset(visibleColumns(), column, widthFor);
@@ -1242,10 +1244,9 @@ export function DataGrid(props: Props) {
     }
 
     function setWidth(column: DataGridColumn, width: number): void {
-        setColumnWidths((current) => ({
-            ...current,
-            [column.id]: clampWidth(width, MIN_COLUMN_WIDTH),
-        }));
+        setColumnWidths((draft) => {
+            draft[column.id] = clampWidth(width, MIN_COLUMN_WIDTH);
+        });
     }
 
     function onResizeKeydown(column: DataGridColumn, event: KeyboardEvent): void {
@@ -1956,7 +1957,12 @@ export function DataGrid(props: Props) {
                 if (restored) p.onViewRestore?.(restored.report);
                 const saved = restored?.view;
                 if (saved) {
-                    if (saved.columnWidths) setColumnWidths(saved.columnWidths);
+                    if (saved.columnWidths) {
+                        const widths = saved.columnWidths;
+                        setColumnWidths((draft) => {
+                            Object.assign(draft, widths);
+                        });
+                    }
                     if (saved.hiddenColumnIds) setHiddenColumnIds(new Set(saved.hiddenColumnIds));
                     if (saved.sort) setSort(saved.sort);
                     if (saved.columnOrder) setColumnOrderState(saved.columnOrder);
@@ -1966,12 +1972,12 @@ export function DataGrid(props: Props) {
     );
 
     createEffect(
-        () => [p.storageKey, hydrated(), columnWidths(), hiddenColumnIds(), sort(), columnOrder()],
+        () => [p.storageKey, hydrated(), { ...columnWidths }, hiddenColumnIds(), sort(), columnOrder()],
         () =>
             untrack(() => {
                 if (!p.storageKey || !hydrated()) return;
                 saveViewState(p.storageKey, {
-                    columnWidths: columnWidths(),
+                    columnWidths: { ...columnWidths },
                     hiddenColumnIds: [...hiddenColumnIds()],
                     sort: sort(),
                     columnOrder: columnOrder(),

@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Changed:** a step of a column resize updates only that column's cells: widths are a store, not one signal. In a production build in Chromium (Apple M4 Max), a step at 1,000 rows by 50 columns takes 27 ms in place of 234, and 0.8 ms in place of 5.5 virtualized. An app that does not already use Solid stores ships about 8 KB more, gzipped (tasks.md P88-T6c).
+
 ## 0.2.2 — 2026-12-29
 
 - The code is unchanged from 0.2.1. Released straight to npm `latest`.
