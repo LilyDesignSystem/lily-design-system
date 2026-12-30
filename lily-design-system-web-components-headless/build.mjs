@@ -99,10 +99,14 @@ if (process.argv.includes("--barrel")) process.exit(0);
 // artifacts from two different build configurations ships silently.
 fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 
-execFileSync("npx", ["tsup", "index.ts", "--format", "esm", "--dts", "--out-dir", "dist"], {
-    cwd: root,
-    stdio: "inherit",
-});
+execFileSync(
+    "npx",
+    ["--no", "--", "tsup", "index.ts", "--format", "esm", "--dts", "--out-dir", "dist"],
+    {
+        cwd: root,
+        stdio: "inherit",
+    },
+);
 
 for (const artifact of ["index.js", "index.d.ts"]) {
     const file = path.join(root, "dist", artifact);

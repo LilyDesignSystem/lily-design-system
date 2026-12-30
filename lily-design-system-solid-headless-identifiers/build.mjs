@@ -73,7 +73,10 @@ console.log(`generated index.ts (${files.length} components)`);
 
 fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 
-execFileSync("npx", ["tsc", "-p", "tsconfig.build.json"], { cwd: root, stdio: "inherit" });
+execFileSync("npx", ["--no", "--", "tsc", "-p", "tsconfig.build.json"], {
+    cwd: root,
+    stdio: "inherit",
+});
 
 await build({
     root,

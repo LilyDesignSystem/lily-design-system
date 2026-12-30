@@ -19,7 +19,10 @@ subtree mirrors were deleted 2026-10-10). So:
   * a headless library is a peer dependency, never a dependency, so an app
     has one copy of it; and every range on a Lily package includes the
     version that package has here, so a release is never shut out. A 0.x
-    caret range stops at the next minor (tasks.md P11-T2, P50-T34).
+    caret range stops at the next minor (tasks.md P11-T2, P50-T34);
+  * a build script runs `npx` with `--no`, so that a missing install fails instead
+    of downloading whatever npm has under the tool's name (`tsc` there is not
+    TypeScript), in a build that may be about to publish.
 
 Usage: bin/check-package-metadata   (exit 1 and a list on any mismatch)
 Spec: spec/trusted-publishing/index.md § Monorepo publishing.
@@ -148,6 +151,11 @@ for name, (p, d) in sorted(LILY.items()):
             version = LILY[dep][1]["version"]
             if not includes(spec, version):
                 errors.append(f"{p}: {kind} {dep} \"{spec}\" does not include its version here, {version}")
+
+for p in sorted(glob.glob("lily-design-system-*/build*.mjs")):
+    with open(p) as f:
+        if re.search(r'"npx",\s*\[(?!\s*"--no",\s*"--")', f.read()):
+            errors.append(f'{p}: run npx as "npx", ["--no", "--", tool, ...], so that it never installs')
 
 if errors:
     print(f"check-package-metadata: {len(errors)} problem(s)")

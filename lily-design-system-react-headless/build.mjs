@@ -108,6 +108,8 @@ fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 execFileSync(
     "npx",
     [
+        "--no",
+        "--",
         "tsup",
         "index.ts",
         "--format",

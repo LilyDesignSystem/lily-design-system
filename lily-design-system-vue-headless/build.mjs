@@ -76,8 +76,8 @@ fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: "inherit" });
 
-run("npx", ["vite", "build", "--config", "vite.lib.config.ts"]);
-run("npx", ["vue-tsc", "-p", "tsconfig.lib.json", "--emitDeclarationOnly"]);
+run("npx", ["--no", "--", "vite", "build", "--config", "vite.lib.config.ts"]);
+run("npx", ["--no", "--", "vue-tsc", "-p", "tsconfig.lib.json", "--emitDeclarationOnly"]);
 
 // `files` ships only `dist/`, so an empty bundle would publish a package
 // that installs and exports nothing.

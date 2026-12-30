@@ -85,7 +85,10 @@ if (process.argv.includes("--barrel")) process.exit(0);
 
 fs.rmSync(path.join(root, "dist"), { recursive: true, force: true });
 
-execFileSync("npx", ["tsc", "-p", "tsconfig.build.json"], { cwd: root, stdio: "inherit" });
+execFileSync("npx", ["--no", "--", "tsc", "-p", "tsconfig.build.json"], {
+    cwd: root,
+    stdio: "inherit",
+});
 
 await build({
     root,

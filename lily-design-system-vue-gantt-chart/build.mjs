@@ -11,8 +11,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: "inherit" });
 
-run("npx", ["vite", "build", "--config", "vite.lib.config.ts"]);
-run("npx", ["vue-tsc", "-p", "tsconfig.lib.json", "--emitDeclarationOnly"]);
+run("npx", ["--no", "--", "vite", "build", "--config", "vite.lib.config.ts"]);
+run("npx", ["--no", "--", "vue-tsc", "-p", "tsconfig.lib.json", "--emitDeclarationOnly"]);
 
 for (const artifact of ["index.js", "index.d.ts"]) {
     const file = resolve(root, "dist", artifact);
