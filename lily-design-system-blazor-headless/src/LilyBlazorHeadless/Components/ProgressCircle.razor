@@ -1,11 +1,12 @@
 @namespace LilyBlazorHeadless.Components
+@using System.Globalization
 
 @*
     ProgressCircle component
     a circular progress indicator
 *@
 
-<div class="@($"progress-circle {CssClass}".Trim())" role="progressbar" aria-label="@Label" aria-valuenow="@Value" aria-valuemin="@Min" aria-valuemax="@Max" @attributes="AdditionalAttributes">@ChildContent</div>
+<div class="@($"progress-circle {CssClass}".Trim())" role="progressbar" aria-label="@Label" aria-valuenow="@Value" aria-valuemin="@Min" aria-valuemax="@Max" @attributes="AdditionalAttributes" style="@Style">@ChildContent</div>
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
@@ -16,4 +17,18 @@
     [Parameter] public double Max { get; set; } = 100;
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    // How far round, 0 to 100, for a stylesheet to draw as --progress, before any style the caller passes.
+    private string Style
+    {
+        get
+        {
+            var done = Max > Min ? Math.Clamp((Value - Min) / (Max - Min), 0, 1) : 0;
+            var percent = Math.Round(double.IsFinite(done) ? done * 100 : 0, 4);
+            var variable = $"--progress: {percent.ToString(CultureInfo.InvariantCulture)}";
+            return AdditionalAttributes?.TryGetValue("style", out var own) == true
+                ? $"{variable}; {Convert.ToString(own, CultureInfo.InvariantCulture)}"
+                : variable;
+        }
+    }
 }

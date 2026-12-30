@@ -34,3 +34,12 @@ describe("ProgressCircle", () => {
         expect(el.getAttribute("aria-valuemax")).toBe("80");
     });
 });
+
+test("--progress is how far through the range", () => {
+    const fixture = TestBed.createComponent(ProgressCircle);
+    for (const [key, value] of Object.entries({ label: "Profile", value: 4, max: 6 }))
+        fixture.componentRef.setInput(key, value);
+    fixture.detectChanges();
+    const ring: HTMLElement = fixture.nativeElement.querySelector(".progress-circle");
+    expect(ring.style.getPropertyValue("--progress")).toBe("66.6667");
+});

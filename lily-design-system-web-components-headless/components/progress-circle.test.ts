@@ -76,3 +76,14 @@ describe("ProgressCircle", () => {
         expect(el.getAttribute("aria-valuemin")).toBe("5");
     });
 });
+
+test("--progress is how far through the range, the caller's style is kept, and no number removes it", async () => {
+    document.body.innerHTML =
+        '<lily-progress-circle label="Profile" value="4" max="6" style="color: red"></lily-progress-circle>';
+    const ring = document.body.firstElementChild as HTMLElement;
+    expect(ring.style.getPropertyValue("--progress")).toBe("66.6667");
+    expect(ring.style.color).toBe("red");
+    ring.setAttribute("value", "unknown");
+    await Promise.resolve(); // a LiveElement applies changes in a microtask
+    expect(ring.style.getPropertyValue("--progress")).toBe("");
+});

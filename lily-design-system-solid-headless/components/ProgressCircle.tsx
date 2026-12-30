@@ -54,6 +54,7 @@ import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
+import { rangePercent } from "./range-value";
 export interface ProgressCircleProps {
     class?: string;
     /** Accessible label. */
@@ -72,6 +73,14 @@ export interface ProgressCircleProps {
 export default function ProgressCircle(props: ProgressCircleProps) {
     const p = withDefaults({ class: "" as const, value: 0, min: 0, max: 100 }, props);
     const restProps = omit(p, "class", "label", "value", "min", "max", "children");
+    // How far round, for a stylesheet to draw, merged with any style the caller passes.
+    const style = () => {
+        const percent = rangePercent(p.value, p.min, p.max)?.toString();
+        const own = p.style as string | Record<string, string> | undefined;
+        return typeof own === "string"
+            ? [percent && `--progress: ${percent}`, own].filter(Boolean).join("; ")
+            : { "--progress": percent, ...own };
+    };
     return (
         <div
             class={`progress-circle ${p.class}`}
@@ -81,6 +90,7 @@ export default function ProgressCircle(props: ProgressCircleProps) {
             aria-valuemin={attr(p.min)}
             aria-valuemax={attr(p.max)}
             {...restProps}
+            style={style()}
         >
             {p.children && <>{p.children}</>}
         </div>

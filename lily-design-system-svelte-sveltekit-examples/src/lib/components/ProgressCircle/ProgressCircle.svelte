@@ -53,6 +53,7 @@
 
     import { resolveLabel } from "../Label/resolve-label";
     import { rangeValue } from "../ProgressBar/range-value";
+    import { rangePercent } from "../RangeInput/range-value";
     import { warnMissingName } from "../dev-warning";
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
@@ -96,6 +97,7 @@
     aria-valuemin={rangeValue(min)}
     aria-valuemax={rangeValue(max)}
     {...restProps}
+    style:--progress={rangePercent(value, min, max)}
     aria-label={resolveLabel(label, restProps["aria-label"])}
 >
     {#if children}

@@ -71,3 +71,18 @@ export function nativeRangePair(
     const high = nativeRangeValue(upper, maximum, limits.min, limits.max);
     return { low: nativeRangeValue(lower, minimum, limits.min, high), high };
 }
+
+/** How far a value is through its range, 0 to 100, for a stylesheet to draw. Undefined with no value (indeterminate). */
+export function rangePercent(
+    value: number | string | null | undefined,
+    min: number | string,
+    max: number | string,
+): number | undefined {
+    const number = String(value ?? "").trim() ? Number(value) : NaN;
+    if (!Number.isFinite(number)) return undefined;
+    const limits = rangeLimits(Number(min), Number(max));
+    if (limits.max <= limits.min) return 0;
+    const done = rangeValue(number, limits.min, limits.max) - limits.min;
+    // Four places: enough to draw with, without binary noise.
+    return Number(((done / (limits.max - limits.min)) * 100).toFixed(4));
+}

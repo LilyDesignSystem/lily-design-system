@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input } from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
+import { rangePercent } from "./range-value";
 
 /**
  * ProgressCircle — a circular progress indicator
@@ -17,6 +18,7 @@ import { ChangeDetectionStrategy, Component, input } from "@angular/core";
         [attr.aria-valuenow]="value() ?? null"
         [attr.aria-valuemin]="min()"
         [attr.aria-valuemax]="max()"
+        [style.--progress]="percent()"
     >
         <ng-content />
     </div>`,
@@ -31,4 +33,5 @@ export class ProgressCircle {
     readonly min = input<number>(0);
     /** Highest value. */
     readonly max = input<number>(100);
+    protected readonly percent = computed(() => rangePercent(this.value(), this.min(), this.max()));
 }

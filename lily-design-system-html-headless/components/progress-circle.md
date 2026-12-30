@@ -29,6 +29,7 @@ The markup to copy, as the package ships it.
   aria-valuemin="0"
   aria-valuemax="100"
   aria-valuenow="0"
+  style="--progress: 0"
 >
   <!-- Consumer provides content -->
 </div>

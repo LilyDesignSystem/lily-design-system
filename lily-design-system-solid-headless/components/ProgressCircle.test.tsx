@@ -52,3 +52,39 @@ describe("ProgressCircle", () => {
         expect(screen.getByTestId("pc")).toBeTruthy();
     });
 });
+
+test("--progress is how far through the range, and the caller's style is kept", () => {
+    render(() => (
+        <Subject
+            label="Profile"
+            value={4}
+            max={6}
+            style={{ color: "red" }}
+        />
+    ));
+    const ring = screen.getByRole("progressbar");
+    expect(ring.style.getPropertyValue("--progress")).toBe("66.6667");
+    expect(ring.style.color).toBe("red");
+});
+
+test("--progress goes before a style given as text, and is left out with no number", () => {
+    render(() => (
+        <Subject
+            label="Text"
+            value={1}
+            max={4}
+            style="color: red"
+        />
+    ));
+    render(() => (
+        <Subject
+            label="Unknown"
+            value={NaN}
+            style="color: red"
+        />
+    ));
+    const [ring, unknown] = screen.getAllByRole("progressbar");
+    expect(ring.style.getPropertyValue("--progress")).toBe("25");
+    expect(ring.style.color).toBe("red");
+    expect(unknown.style.getPropertyValue("--progress")).toBe("");
+});

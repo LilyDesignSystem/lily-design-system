@@ -2137,17 +2137,18 @@
         background: var(--color-primary);
     }
 
-    /* Progress circle — conic-gradient renders the sweep based on the
-       --progress custom property (0–100). */
+    /* Progress circle — a ring drawn from --progress (0–100), which the component sets; its content sits in the clear
+       centre, on the base surface, never on the fill. */
     :where(.progress-circle) {
-        display: inline-block;
-        width: 2rem;
-        height: 2rem;
+        display: inline-grid;
+        place-items: center;
+        inline-size: 4rem;
+        block-size: 4rem;
         border-radius: 50%;
-        background: conic-gradient(
-            var(--color-primary) calc(var(--progress, 0) * 1%),
-            var(--lily-surface-sunken) 0
-        );
+        color: var(--color-base-content);
+        background:
+            radial-gradient(closest-side, var(--color-base-100) 76%, transparent 78%),
+            conic-gradient(var(--color-primary) calc(var(--progress, 0) * 1%), var(--lily-surface-sunken) 0);
     }
     /* Spinner / loading — a turning partial ring beside the words, never around them.
        An adopter's own aria-hidden shape replaces the ring. */

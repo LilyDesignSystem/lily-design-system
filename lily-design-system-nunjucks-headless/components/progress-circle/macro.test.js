@@ -59,3 +59,15 @@ describe("progress-circle", () => {
         expect(html).not.toContain("<script");
     });
 });
+
+it("--progress is how far through the range, clamped, and the caller's style is kept", () => {
+    const ring = (params) =>
+        render("progress-circle", params).document.querySelector(".progress-circle");
+    const own = ring({ value: 4, max: 6, attributes: { style: "color: red" } });
+    expect(own.style.getPropertyValue("--progress")).toBe("66.6667");
+    expect(own.style.color).toBe("red");
+    expect(ring({ value: 150 }).style.getPropertyValue("--progress")).toBe("100");
+    expect(ring({ value: -1 }).style.getPropertyValue("--progress")).toBe("0");
+    expect(ring({ value: 5, min: 5, max: 5 }).style.getPropertyValue("--progress")).toBe("0");
+    expect(ring({ attributes: { style: "color: red" } }).getAttribute("style")).toBe("color: red");
+});

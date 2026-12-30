@@ -18,6 +18,7 @@
 
 import { applySelfClassName } from "../lib/dom-utils.js";
 import { LiveElement, setOrRemove } from "../lib/live-element.js";
+import { rangePercent } from "../lib/range-value.js";
 
 // A change to value, min, max, label or class is shown (tasks.md P50-T28): a progress that moves is the point of it.
 export class ProgressCircle extends LiveElement {
@@ -32,5 +33,12 @@ export class ProgressCircle extends LiveElement {
         this.setAttribute("aria-valuenow", this.getAttribute("value") ?? "0");
         this.setAttribute("aria-valuemin", this.getAttribute("min") ?? "0");
         this.setAttribute("aria-valuemax", this.getAttribute("max") ?? "100");
+        const percent = rangePercent(
+            this.getAttribute("value") ?? "0",
+            this.getAttribute("min") ?? "0",
+            this.getAttribute("max") ?? "100",
+        );
+        if (percent === undefined) this.style.removeProperty("--progress");
+        else this.style.setProperty("--progress", String(percent));
     }
 }

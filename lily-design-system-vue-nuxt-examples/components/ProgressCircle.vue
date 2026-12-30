@@ -51,6 +51,8 @@
 //   - WAI-ARIA Meter Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/meter/
 //   - MDN role="progressbar": https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role
 
+import { rangePercent } from "./range-value";
+
 withDefaults(
     defineProps<{
         /** Accessible label. */
@@ -75,6 +77,7 @@ withDefaults(
     <div
         class="progress-circle"
         role="progressbar"
+        :style="{ '--progress': rangePercent(value, min, max) }"
         :aria-label="label"
         :aria-valuenow="value"
         :aria-valuemin="min"

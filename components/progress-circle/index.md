@@ -9,6 +9,7 @@ A progress circle indicates completion status using a `<div>` with ARIA Progress
 - Renders a `<div>` with `role="progressbar"` and full ARIA value attributes
 - Provides `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` to communicate progress to screen readers
 - Accepts an optional `children` slot for content inside the circle (e.g., percentage text)
+- Sets the `--progress` custom property to how far the value is through its range, 0 to 100, so a stylesheet can draw it; the reference themes draw a ring from it, with the content in its clear centre
 - Uses `aria-label` for accessible naming
 - Spreads `restProps` for consumer customization
 

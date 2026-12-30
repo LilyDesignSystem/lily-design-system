@@ -2,6 +2,7 @@
 import { expect, test, vi } from "vitest";
 import {
     rangePair,
+    rangePercent,
     steppedRangeValue,
     nativeRangePair,
     nativeRangeValue,
@@ -76,4 +77,14 @@ test("the last step stays on the scale when the maximum just misses it", () => {
     expect(steppedRangeValue(14, -10.1, 13.129999999999999, 1.01)).toBe(12.12);
     expect(steppedRangeValue(3, -1e15, 2.99, 1)).toBe(2);
     expect(steppedRangeValue(-0.1, -10, -0.10000000000000002, 0.1)).toBe(-0.2);
+});
+
+test("rangePercent is the position within the range, and undefined with no value", () => {
+    expect(rangePercent(4, 0, 6)).toBe(66.6667);
+    expect(rangePercent("30", "20", "60")).toBe(25);
+    expect(rangePercent(150, 0, 100)).toBe(100);
+    expect(rangePercent(5, 5, 5)).toBe(0);
+    expect(rangePercent(undefined, 0, 100)).toBeUndefined();
+    expect(rangePercent(null, 0, 100)).toBeUndefined();
+    expect(rangePercent("many", 0, 100)).toBeUndefined();
 });

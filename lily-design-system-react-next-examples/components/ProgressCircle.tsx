@@ -52,6 +52,7 @@
 
 import React from "react";
 import { rangeValue } from "./progress-value";
+import { rangePercent } from "./range-value";
 import { resolveLabel } from "./resolve-label";
 
 export interface ProgressCircleProps {
@@ -86,6 +87,12 @@ export default function ProgressCircle({
             aria-valuemin={rangeValue(min)}
             aria-valuemax={rangeValue(max)}
             {...restProps}
+            style={
+                {
+                    "--progress": rangePercent(value, min, max),
+                    ...(restProps.style as React.CSSProperties | undefined),
+                } as React.CSSProperties
+            }
             aria-label={resolveLabel(label, restProps["aria-label"])}
         >
             {children && <>{children}</>}

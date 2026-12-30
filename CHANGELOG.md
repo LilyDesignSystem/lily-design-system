@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (ProgressCircle):** the themes draw a progress circle from `--progress`, which nothing set, so it was empty at every value. Every catalog's component now sets it (the static HTML and Alpine snippets carry it for you to keep in step), and the themes draw a 4rem ring with the content in its clear centre, in place of a 2rem filled disc under the text.
+
 - **Fixed (Dial, all web catalogs and Blazor):** the reference themes draw a dial from `--dial-value`, which nothing set, so a themed dial looked the same at every value in Chromium, Firefox and WebKit. Each Dial now sets it to its position within the range, 0 to 100, keeping the caller's `style`.
 
 ## 0.13.0 — 2026-12-29

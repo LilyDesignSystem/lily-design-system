@@ -6224,6 +6224,8 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
       `alpine-headless` measured 1138 uncovered branches once on CI (run 52654066445) against a floor of 1137, and 1137
       on six local runs. Cause found the same day (per-file counts, now printed when a floor moves): the component tests
       reached `context-menu-release.js` only as focus fell; its shared tests now run against the copy, and the floor is 1134.
+      Still open: `lily-alpine.js` had 35 uncovered lines for 36 in one loaded local run (floor `alpine-headless` 795,
+      measured 794); eight more runs all gave 36.
       Verify: three CI runs of the same commit agree.
 - [x] **P105-T2 (P1) Close the "scheduled run failing" issue after a green run.** `gh issue list --app github-actions`
       matches nothing, so each failure opened a new issue and none closed (#630, #631). The script now reads each issue's
