@@ -31,7 +31,7 @@ importers:
         version: 0.7.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lilydesignsystem/react-time-zone-picker':
         specifier: ^0.1.2 || ^0.2.0
-        version: 0.2.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 0.2.1(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@testing-library/react':
         specifier: ^16.3.3
@@ -82,10 +82,6 @@ packages:
 
   '@babel/helper-validator-identifier@7.29.20':
     resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/helper-validator-identifier@7.29.7':
-    resolution: {integrity: sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==}
     engines: {node: '>=6.9.0'}
 
   '@babel/parser@7.29.21':
@@ -347,8 +343,8 @@ packages:
       react: '>=18'
       react-dom: '>=18'
 
-  '@lilydesignsystem/react-time-zone-picker@0.2.0':
-    resolution: {integrity: sha512-ZCWQc05WpUUEDyhdKMYGgrg4DYY5tdoTChmiBK5m++MsqRBM+tMvTnIjjqC08+bYFourFp5q9PkPbP6lDriWgA==}
+  '@lilydesignsystem/react-time-zone-picker@0.2.1':
+    resolution: {integrity: sha512-cWd57xRRRTQ9HYkH48rWcXcGzQJrkPKqQVd0HQnRCrAVI4/o/hIeV0N7qfNbHh97+eMQdzxYrnuIfdNL727PNw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/react-headless': '>=0.8.0 <1.0.0'
@@ -1285,15 +1281,13 @@ snapshots:
 
   '@babel/code-frame@7.29.7':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.20
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
   '@babel/helper-string-parser@7.29.20': {}
 
   '@babel/helper-validator-identifier@7.29.20': {}
-
-  '@babel/helper-validator-identifier@7.29.7': {}
 
   '@babel/parser@7.29.21':
     dependencies:
@@ -1459,7 +1453,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@lilydesignsystem/react-time-zone-picker@0.2.0(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@lilydesignsystem/react-time-zone-picker@0.2.1(@lilydesignsystem/react-headless@0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@lilydesignsystem/react-headless': 0.17.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
