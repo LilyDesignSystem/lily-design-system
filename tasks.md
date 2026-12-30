@@ -5078,7 +5078,7 @@ Declined, with the reason in the lessons page: billing and integrations, task lo
 
 From [spec/lessons/google-material-3-expressive](spec/lessons/google-material-3-expressive/index.md), in priority order.
 
-- [ ] **P92-T1 Spring motion recipe.** In `docs/patterns/motion`: a spring drawn as CSS `linear()`, sampled from damping
+- [x] **P92-T1 Spring motion recipe.** (done 2026-12-30) In `docs/patterns/motion`: a spring drawn as CSS `linear()`, sampled from damping
       and stiffness, with Material's two kinds: spatial (movement and size; may overshoot) and effects (colour and opacity;
       critically damped, never overshoots). A small generator the consumer runs (not shipped in a component), the six
       standard values as examples, `prefers-reduced-motion` fallback to none. Verify: a unit test that an effects curve

@@ -25,6 +25,8 @@
         valueEl.setAttribute("data-changed", "");
     }
 
+    let moved = $state(false);
+
     let demoTheme = $state("light");
     function applyTheme(apply: () => void) {
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,7 +53,7 @@
 <main class="page-wrapper">
     <BackLink href="/">Back to examples</BackLink>
     <p>
-        Lily components never move on their own. These five recipes animate them in this page's CSS,
+        Lily components never move on their own. These six recipes animate them in this page's CSS,
         only when the browser does not ask for reduced motion, and say the same thing when they are
         still.
     </p>
@@ -123,6 +125,21 @@
         onclick={switchTheme}>Switch the panel's theme</button
     >
 
+    <h2>Spring motion</h2>
+    <p>The marker is at the {moved ? "end" : "start"}.</p>
+    <div
+        class="motion-spring"
+        data-moved={moved ? "" : undefined}
+        aria-hidden="true"
+    >
+        <div class="motion-spring-marker"></div>
+    </div>
+    <button
+        type="button"
+        class="button"
+        onclick={() => (moved = !moved)}>Move the marker</button
+    >
+
     <h2>Terminal transcript</h2>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrolling code block is a tab stop so a keyboard can scroll it, WCAG 2.1.1) -->
     <pre
@@ -148,7 +165,113 @@
     .motion-marquee-list[aria-hidden="true"] {
         display: none;
     }
+    /* The curves and durations are spring-easing.mjs's output for spatial-default and effects-default. */
+    .motion-spring {
+        margin-block-end: 0.5rem;
+        border: 1px solid currentColor;
+        padding: 0.25rem;
+    }
+    .motion-spring-marker {
+        inline-size: 3rem;
+        block-size: 3rem;
+        background-color: #1d4ed8;
+    }
+    .motion-spring[data-moved] .motion-spring-marker {
+        margin-inline-start: calc(100% - 3rem);
+        background-color: #15803d;
+    }
     @media (prefers-reduced-motion: no-preference) {
+        .motion-spring-marker {
+            transition:
+                margin-inline-start 325ms
+                    linear(
+                        0,
+                        0.0203,
+                        0.0715,
+                        0.1417,
+                        0.2221,
+                        0.3065,
+                        0.3902,
+                        0.4703,
+                        0.545,
+                        0.613,
+                        0.674,
+                        0.7279,
+                        0.7749,
+                        0.8154,
+                        0.8499,
+                        0.8791,
+                        0.9035,
+                        0.9238,
+                        0.9405,
+                        0.9541,
+                        0.9651,
+                        0.9739,
+                        0.9809,
+                        0.9863,
+                        0.9906,
+                        0.9938,
+                        0.9962,
+                        0.998,
+                        0.9993,
+                        1.0002,
+                        1.0008,
+                        1.0012,
+                        1.0014,
+                        1.0015,
+                        1.0015,
+                        1.0015,
+                        1.0014,
+                        1.0013,
+                        1.0011,
+                        1.001,
+                        1
+                    ),
+                background-color 231ms
+                    linear(
+                        0,
+                        0.0229,
+                        0.0788,
+                        0.1532,
+                        0.2361,
+                        0.3208,
+                        0.403,
+                        0.4802,
+                        0.5509,
+                        0.6146,
+                        0.6711,
+                        0.7207,
+                        0.7638,
+                        0.801,
+                        0.8329,
+                        0.8601,
+                        0.8832,
+                        0.9027,
+                        0.9191,
+                        0.9329,
+                        0.9445,
+                        0.9541,
+                        0.9621,
+                        0.9688,
+                        0.9743,
+                        0.9789,
+                        0.9827,
+                        0.9858,
+                        0.9884,
+                        0.9905,
+                        0.9922,
+                        0.9936,
+                        0.9948,
+                        0.9958,
+                        0.9965,
+                        0.9972,
+                        0.9977,
+                        0.9981,
+                        0.9985,
+                        0.9988,
+                        1
+                    );
+        }
         .motion-marquee:not([data-paused]) .motion-marquee-viewport {
             overflow: hidden;
         }

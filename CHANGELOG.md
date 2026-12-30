@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (recipe):** spring motion in `docs/patterns/motion`: `spring-easing.mjs` draws a spring as CSS `linear()`, with Material 3's six standard springs, shown at `/motion-recipes`.
+
 - **Security (development dependencies):** `minimatch` is at 11.0.25 or later in every lockfile (GHSA-p9q2-3w37-w9wr, denial of service). No published package changes.
 
 - **Fixed (builds):** every build script runs `npx --no`, so a missing install fails instead of downloading an unrelated package under the tool's name; `bin/check-package-metadata` keeps it so.

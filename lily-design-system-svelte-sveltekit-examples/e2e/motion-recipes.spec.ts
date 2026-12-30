@@ -97,3 +97,32 @@ test("terminal transcript: the prompt is not in the text, and the block is a nam
         .evaluate((el) => getComputedStyle(el, "::before").content);
     expect(prompt).toContain("$");
 });
+
+test("spring: under reduced motion the marker moves at once, and the words say where it is", async ({
+    page,
+}) => {
+    const marker = page.locator(".motion-spring-marker");
+    await expect(marker).toHaveCSS("transition-duration", "0s");
+    await expect(page.getByText("The marker is at the start.")).toBeVisible();
+    await page.getByRole("button", { name: "Move the marker" }).click();
+    await expect(page.getByText("The marker is at the end.")).toBeVisible();
+});
+
+test.describe("with motion", () => {
+    test.use({ reducedMotion: "no-preference" });
+
+    test("spring: the browser takes both linear() curves, and the marker ends inside its track", async ({
+        page,
+    }) => {
+        const marker = page.locator(".motion-spring-marker");
+        const easing = await marker.evaluate((el) => getComputedStyle(el).transitionTimingFunction);
+        expect(easing.match(/linear\(/g)).toHaveLength(2);
+        await page.getByRole("button", { name: "Move the marker" }).click();
+        await marker.evaluate((el) =>
+            Promise.all(el.getAnimations().map((animation) => animation.finished)),
+        );
+        const track = (await page.locator(".motion-spring").boundingBox())!;
+        const box = (await marker.boundingBox())!;
+        expect(box.x + box.width).toBeLessThanOrEqual(track.x + track.width);
+    });
+});

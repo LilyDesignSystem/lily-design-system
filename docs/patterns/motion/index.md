@@ -285,6 +285,43 @@ function applyTheme(apply) {
 - The theme is applied the same way either way; the transition only changes how the switch looks.
 - Without the API, or under reduced motion, the theme changes at once. Keeps: 2.3.3.
 
+## Spring motion
+
+A spring eases a move more naturally than a fixed curve, and CSS can draw one with `linear()`. [spring-easing.mjs](spring-easing.mjs)
+works it out from a damping ratio and a stiffness. Copy it, or run it for the six standard springs as custom properties:
+
+```sh
+node spring-easing.mjs > spring.css
+```
+
+The six are Material 3's "standard" springs, in two kinds:
+
+| Spring            | Damping | Stiffness | Lasts | Use it for         |
+| ----------------- | ------- | --------- | ----- | ------------------ |
+| `spatial-fast`    | 0.9     | 1400      | 230ms | movement and size  |
+| `spatial-default` | 0.9     | 700       | 325ms | movement and size  |
+| `spatial-slow`    | 0.9     | 300       | 496ms | movement and size  |
+| `effects-fast`    | 1       | 3800      | 150ms | colour and opacity |
+| `effects-default` | 1       | 1600      | 231ms | colour and opacity |
+| `effects-slow`    | 1       | 800       | 326ms | colour and opacity |
+
+```css
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    transition:
+      translate var(--spring-spatial-default-duration) var(--spring-spatial-default),
+      background-color var(--spring-effects-default-duration) var(--spring-effects-default);
+  }
+}
+```
+
+- **Spatial** springs move and resize. Their damping is below 1, so they may pass the target a little and come back.
+- **Effects** springs change colour and opacity. They are critically damped and never overshoot: a colour that overshoots is a
+  different colour for a moment, and may not meet contrast.
+- A duration belongs to its curve. Use the two properties together.
+- Under reduced motion there is no transition, so the change is immediate. Keep a text state too: position and colour alone say
+  nothing to a screen reader. Keeps: 1.4.1, 2.3.3.
+
 ## Terminal transcript
 
 A record of commands and their output, as on an install page. Input lines are `<kbd>`, output lines `<samp>`, and the prompt is
