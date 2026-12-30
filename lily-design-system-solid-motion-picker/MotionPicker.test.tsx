@@ -887,3 +887,38 @@ describe("MotionPicker — open state and disabled", () => {
         );
     });
 });
+
+describe("MotionPicker — focus leaving, and an empty list", () => {
+    test("focus moving outside closes the list; moving within it does not", async () => {
+        render(() => (
+            <>
+                <MotionPicker
+                    label="Motion"
+                    motions={MOTIONS}
+                />
+                <input aria-label="Next" />
+            </>
+        ));
+        const button = screen.getByRole("button", { name: "Motion" });
+        fireEvent.click(button);
+        await flush();
+        fireEvent.focusOut(getList(), { relatedTarget: button });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("true");
+        fireEvent.focusOut(getList(), { relatedTarget: screen.getByRole("textbox") });
+        await flush();
+        expect(button.getAttribute("aria-expanded")).toBe("false");
+    });
+
+    test("opening an empty list names no active option", async () => {
+        render(() => (
+            <MotionPicker
+                label="Motion"
+                motions={[]}
+            />
+        ));
+        fireEvent.click(screen.getByRole("button", { name: "Motion" }));
+        await flush();
+        expect(getList().hasAttribute("aria-activedescendant")).toBe(false);
+    });
+});
