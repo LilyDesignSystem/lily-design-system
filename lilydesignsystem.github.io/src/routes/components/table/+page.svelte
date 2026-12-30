@@ -104,6 +104,7 @@
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/line-chart/points-on-the-table.html">Line chart: step through the points on the table</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/narrow-cards.html">Table: a row on a wide screen, a card on a narrow one</a></li>
       <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/row-details.html">Table: a row that opens its details beneath it</a></li>
+      <li><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/sortable-columns.html">Table: sort by a column heading</a></li>
     </ul>
 </section>
 <!-- END generated: canonical contract -->

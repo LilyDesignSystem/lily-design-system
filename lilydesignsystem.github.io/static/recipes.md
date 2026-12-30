@@ -4429,6 +4429,49 @@ Uses [table](https://lilydesignsystem.com/components/table/), [table-head](https
 </div>
 ```
 
+## Table: sort by a column heading
+
+Uses [table](https://lilydesignsystem.com/components/table/). Tags: table, sorting. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/sortable-columns.html).
+
+- Built against: `@lilydesignsystem/svelte-headless@0.24.0`, `@lilydesignsystem/themes@0.18.1`
+- Public imports: `Table`, `TableHead`, `TableBody`, `TableRow`, `TableTH`, `TableTD`
+- Minimum theme groups: `Header cells`, `Button variants`
+- Keyboard tests: [`lily-design-system-svelte-headless/components/TableTH/TableTH.test.ts`](https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TableTH/TableTH.test.ts)
+- Suggested extensions (not released props): a second sort column with data-sort-order
+
+```html
+<!-- A column people can sort: the heading holds a button, and the th carries aria-sort ("none", "ascending" or
+     "descending"), which the themes draw as an arrow. A column that cannot be sorted has neither. Your script sorts the
+     rows on the button's click, sets aria-sort on that column and "none" on the other sortable ones: ascending, then
+     descending, then the original order. For a sort on several columns, add data-sort-order="1", "2" to the th elements.
+     With a framework catalog, TableTH's sort and onsort write this markup; the static catalogs write it by hand. -->
+<table class="table" aria-label="Appointments">
+  <thead class="table-head">
+    <tr class="table-row">
+      <th class="table-th" scope="col" aria-sort="ascending">
+        <button type="button" class="table-th-sort-button">Date</button>
+      </th>
+      <th class="table-th" scope="col" aria-sort="none">
+        <button type="button" class="table-th-sort-button">Clinic</button>
+      </th>
+      <th class="table-th" scope="col">Notes</th>
+    </tr>
+  </thead>
+  <tbody class="table-body">
+    <tr class="table-row">
+      <td class="table-td"><time datetime="2027-01-05">5 January 2027</time></td>
+      <td class="table-td">Physiotherapy</td>
+      <td class="table-td">Bring comfortable shoes</td>
+    </tr>
+    <tr class="table-row">
+      <td class="table-td"><time datetime="2027-01-12">12 January 2027</time></td>
+      <td class="table-td">Audiology</td>
+      <td class="table-td">Bring your hearing aid</td>
+    </tr>
+  </tbody>
+</table>
+```
+
 ## Tag input: controlled, with rename, removal and tags in use
 
 Uses [tag-input-div](https://lilydesignsystem.com/components/tag-input-div/), [tag-group](https://lilydesignsystem.com/components/tag-group/), [tag](https://lilydesignsystem.com/components/tag/), [inline-edit-form](https://lilydesignsystem.com/components/inline-edit-form/), [text-input](https://lilydesignsystem.com/components/text-input/), [button](https://lilydesignsystem.com/components/button/). Tags: tags, draft, rename, rejection, focus. [Source](https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html).

@@ -4733,6 +4733,55 @@ Happy birthday!&lt;/textarea&gt;
 &lt;/div&gt;
 </code></pre>
     </article>
+    <article class="recipe" aria-labelledby="table-sortable-columns">
+        <h2 id="table-sortable-columns">Table: sort by a column heading</h2>
+        <p>Uses <a href="/components/table/">table</a>. Tags: table, sorting. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/table/sortable-columns.html">Source</a>.</p>
+        <dl class="recipe-metadata">
+            <dt>Built against</dt>
+            <dd><code>@lilydesignsystem/svelte-headless@0.24.0</code>, <code>@lilydesignsystem/themes@0.18.1</code></dd>
+            <dt>Public imports</dt>
+            <dd><code>Table</code>, <code>TableHead</code>, <code>TableBody</code>, <code>TableRow</code>, <code>TableTH</code>, <code>TableTD</code></dd>
+            <dt>Minimum theme groups</dt>
+            <dd><code>Header cells</code>, <code>Button variants</code></dd>
+            <dt>Keyboard tests</dt>
+            <dd><a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/lily-design-system-svelte-headless/components/TableTH/TableTH.test.ts"><code>lily-design-system-svelte-headless/components/TableTH/TableTH.test.ts</code></a></dd>
+            <dt>Suggested extensions (not released props)</dt>
+            <dd>a second sort column with data-sort-order</dd>
+        </dl>
+        <!-- A scrolling code block must be reachable by keyboard (axe scrollable-region-focusable). -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+        <pre tabindex="0" aria-label="Table: sort by a column heading markup"><code>&lt;!-- A column people can sort: the heading holds a button, and the th carries aria-sort (&quot;none&quot;, &quot;ascending&quot; or
+     &quot;descending&quot;), which the themes draw as an arrow. A column that cannot be sorted has neither. Your script sorts the
+     rows on the button&#x27;s click, sets aria-sort on that column and &quot;none&quot; on the other sortable ones: ascending, then
+     descending, then the original order. For a sort on several columns, add data-sort-order=&quot;1&quot;, &quot;2&quot; to the th elements.
+     With a framework catalog, TableTH&#x27;s sort and onsort write this markup; the static catalogs write it by hand. --&gt;
+&lt;table class=&quot;table&quot; aria-label=&quot;Appointments&quot;&gt;
+  &lt;thead class=&quot;table-head&quot;&gt;
+    &lt;tr class=&quot;table-row&quot;&gt;
+      &lt;th class=&quot;table-th&quot; scope=&quot;col&quot; aria-sort=&quot;ascending&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;table-th-sort-button&quot;&gt;Date&lt;/button&gt;
+      &lt;/th&gt;
+      &lt;th class=&quot;table-th&quot; scope=&quot;col&quot; aria-sort=&quot;none&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;table-th-sort-button&quot;&gt;Clinic&lt;/button&gt;
+      &lt;/th&gt;
+      &lt;th class=&quot;table-th&quot; scope=&quot;col&quot;&gt;Notes&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody class=&quot;table-body&quot;&gt;
+    &lt;tr class=&quot;table-row&quot;&gt;
+      &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-05&quot;&gt;5 January 2027&lt;/time&gt;&lt;/td&gt;
+      &lt;td class=&quot;table-td&quot;&gt;Physiotherapy&lt;/td&gt;
+      &lt;td class=&quot;table-td&quot;&gt;Bring comfortable shoes&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr class=&quot;table-row&quot;&gt;
+      &lt;td class=&quot;table-td&quot;&gt;&lt;time datetime=&quot;2027-01-12&quot;&gt;12 January 2027&lt;/time&gt;&lt;/td&gt;
+      &lt;td class=&quot;table-td&quot;&gt;Audiology&lt;/td&gt;
+      &lt;td class=&quot;table-td&quot;&gt;Bring your hearing aid&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+    </article>
     <article class="recipe" aria-labelledby="tag-input-div-controlled-tags">
         <h2 id="tag-input-div-controlled-tags">Tag input: controlled, with rename, removal and tags in use</h2>
         <p>Uses <a href="/components/tag-input-div/">tag-input-div</a>, <a href="/components/tag-group/">tag-group</a>, <a href="/components/tag/">tag</a>, <a href="/components/inline-edit-form/">inline-edit-form</a>, <a href="/components/text-input/">text-input</a>, <a href="/components/button/">button</a>. Tags: tags, draft, rename, rejection, focus. <a href="https://github.com/LilyDesignSystem/lily-design-system/blob/main/recipes/tag-input-div/controlled-tags.html">Source</a>.</p>

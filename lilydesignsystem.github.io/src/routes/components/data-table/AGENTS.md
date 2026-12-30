@@ -20,7 +20,8 @@
 
 - Renders a semantic `<table role="grid">` element
 - Conditionally renders a `<caption>` element when the `caption` prop is provided
-- Uses `aria-label` only when no `caption` is present, to avoid duplicate accessible names
+- Sets `aria-label` from `label` whether or not there is a caption, so `label` is the accessible name; keep the two in
+  agreement
 - Spreads `restProps` onto the `<table>` for consumer customization
 - Consumers are responsible for `<thead>`, `<tbody>`, `scope` attributes on `<th>`, and all row/cell structure
 - Owns the grid keys below, over the cells the consumer renders; a root inside `[data-consumer-keys]` attaches none, for a consumer running its own
@@ -28,8 +29,8 @@
 ## ARIA
 
 - `role="grid"` -- the table is a grid of cells, with the keys below
-- `aria-label={label}` -- provides an accessible name when no visible caption is present
-- `<caption>` -- semantic table caption that serves as the accessible name when provided
+- `aria-label={label}` -- the accessible name; it takes precedence over the caption
+- `<caption>` -- the visible title of the table
 
 ## Keyboard
 
@@ -46,7 +47,7 @@
 ## Props
 
 - `caption`: string (default: undefined) -- visible caption text displayed above the table
-- `label`: string (default: undefined) -- accessible label used when `caption` is not provided
+- `label`: string (required) -- the accessible name, applied via `aria-label`
 - `children`: slot (required) -- table content including thead, tbody, tr, th, td elements
 
 ## Acceptance Criteria
@@ -66,5 +67,5 @@ None known.
 - Documentation: index.md
 - CSS class: .data-table in css-style-sheet-template.css
 - HTML headless: lily-design-system-html-headless/components/data-table.html
-- WAI-ARIA Table Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/table/
+- WAI-ARIA Grid Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/grid/
 - WAI Tutorial on Tables: https://www.w3.org/WAI/tutorials/tables/

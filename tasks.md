@@ -6250,4 +6250,4 @@ cycle). The consumer reorders the rows. [spec/headless-improvements](spec/headle
 - [x] **P106-T3 Vue, Solid, Angular**.
 - [x] **P106-T4 Blazor**.
 - [x] **P106-T5 Nunjucks** (the macros).
-- [ ] **P106-T6 HTML and Alpine** (a recipe: static markup; Web Components has no table parts, by design).
+- [x] **P106-T6 HTML and Alpine**: `recipes/table/sortable-columns.html` (static markup; Web Components has no table parts, by design).

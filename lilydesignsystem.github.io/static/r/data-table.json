@@ -10,8 +10,8 @@
   "status": "stable — exercised in composed page flows under e2e and axe, beyond the per-component checks",
   "aria": [
     "`role=\"grid\"` -- the table is a grid of cells, with the keys below",
-    "`aria-label={label}` -- provides an accessible name when no visible caption is present",
-    "`<caption>` -- semantic table caption that serves as the accessible name when provided"
+    "`aria-label={label}` -- the accessible name; it takes precedence over the caption",
+    "`<caption>` -- the visible title of the table"
   ],
   "keyboard": [
     "Tab: moves to the table, on its one tab stop, and out of it",
@@ -26,7 +26,7 @@
   ],
   "props": [
     "`caption`: string (default: undefined) -- visible caption text displayed above the table",
-    "`label`: string (default: undefined) -- accessible label used when `caption` is not provided",
+    "`label`: string (required) -- the accessible name, applied via `aria-label`",
     "`children`: slot (required) -- table content including thead, tbody, tr, th, td elements"
   ],
   "related": [

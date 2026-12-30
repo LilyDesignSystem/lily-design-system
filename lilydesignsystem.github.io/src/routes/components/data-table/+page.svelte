@@ -84,8 +84,8 @@
     <h3>ARIA</h3>
     <ul>
       <li><code>role="grid"</code> -- the table is a grid of cells, with the keys below</li>
-      <li><code>aria-label=&#123;label&#125;</code> -- provides an accessible name when no visible caption is present</li>
-      <li><code>&lt;caption&gt;</code> -- semantic table caption that serves as the accessible name when provided</li>
+      <li><code>aria-label=&#123;label&#125;</code> -- the accessible name; it takes precedence over the caption</li>
+      <li><code>&lt;caption&gt;</code> -- the visible title of the table</li>
     </ul>
     <h3>Keyboard</h3>
     <ul>
@@ -102,7 +102,7 @@
     <h3>Props</h3>
     <ul>
       <li><code>caption</code>: string (default: undefined) -- visible caption text displayed above the table</li>
-      <li><code>label</code>: string (default: undefined) -- accessible label used when <code>caption</code> is not provided</li>
+      <li><code>label</code>: string (required) -- the accessible name, applied via <code>aria-label</code></li>
       <li><code>children</code>: slot (required) -- table content including thead, tbody, tr, th, td elements</li>
     </ul>
 </section>
