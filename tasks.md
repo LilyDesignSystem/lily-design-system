@@ -31,16 +31,11 @@ HC-T6 step 3 needs a decision. An unavailable list hides its supplied entries on
 P12-T11 now has Blazor modules for the data grid, Kanban board and Gantt chart. The eight web calendars and Blazor now share the event placement rules. Alpine.js supports only single-day events.
 The Svelte template split still needs a maintainer decision.
 
-## Release handoff — 2026-12-29
+## Release handoff — 2026-12-30
 
-Everything is committed and pushed. CI passed on `98093e53bf` (run 52525813161), tagged `v0.13.0`. The publish dry run
-passed (run 52530424458); the real publish to `next` (run 52533501520) was waiting for the maintainer's approval of the
-`production` environment when this was written. It replaces P104-T2's 0.12.0 release.
-
-Left after it: check the registries with `bin/check-registry-versions --days 0`; promote to `latest` only when the
-maintainer says; export Swift 0.3.1 (P104-T4: the dry run passed, the real one needs a green `bin/ci --full` receipt);
-the docs site is deployed; the macOS Swift job passed on retry;
-the two MAUI packages stay held.
+0.13.0 (tag `v0.13.0`) and then patch versions of 85 npm packages are on npm `latest`, with the NuGet packages; the docs
+site is deployed. Not released: the themes' resize-handle fix and the Solid data grid's column-width store (their
+changelogs say Unreleased). Held: the two MAUI packages (first publish by hand).
 
 **P99-T9 is complete (2026-12-29).** All 221 packages (`shared/`, all 18 Vitest/Blazor headless and identifier catalogs,
 and all 202 helper packages across every framework) are measured and floored in `coverage-floor.tsv`, `docs/coverage.md`,
@@ -49,13 +44,12 @@ HTML snippets verified by WebdriverIO rather than Vitest).
 
 **Remaining work for the next session:**
 
-- **Release / maintainer-gated:** Check registries with `bin/check-registry-versions --days 0` after the `0.13.0` `next`
-  publish completes; promote to `latest` when ready; export Swift 0.3.1 (`P104-T4` after green `bin/ci --full`); decide
+- **Release / maintainer-gated:** 0.13.0 and the patch releases are on npm `latest` (2026-12-30). Export Swift 0.3.1
+  (`P104-T4` after green `bin/ci --full`); decide
   `HC-T6` step 3 (mobile vs. web unavailable list entries), `P12-T11` (Svelte DataGrid template split), `P96-T59`
   (compositions package), and `P99-T8` (`ageParts` end-of-month clinical rule).
 - **Ready backlog (no maintainer decision needed):** `P95-T3` (Te Reo Māori `mi-001` draft label pack), `P95-T14`
-  (editor-family themes), `P95-T15` (`--lily-theme-family` light/dark pair support), `P88-T6c` (Solid per-column width
-  store and React resize measurement), `P74-T1` / `P102` (remaining dependency migrations), and human-assisted checks
+  (editor-family themes), `P95-T15` (`--lily-theme-family` light/dark pair support), `P88-T6d` (measure Angular resizing), `P74-T1` / `P102` (remaining dependency migrations), and human-assisted checks
   (`P103-T4` NestNav assistive-tech focus check, `P39-T3` IME browser exercise, screen-reader matrix sessions).
 
 ## Work in progress handoff — 2026-12-17
@@ -4917,9 +4911,12 @@ first, then the other nine data-grid catalogs.
 - [x] **P88-T6b Column widths in CSS variables.** Tried in Svelte and declined, 2026-12-26: once a resized column really moves (§8.184), the
       variables took 97 ms a step in place of 113 at 50 by 1,000, because every cell inherits them and is styled again. Tracking each
       column's width on its own took 59 (11 in place of 23 at 50 by 200) with the same markup, and is what shipped (§8.185).
-- [ ] **P88-T6c The same in Solid, and measure React.** Solid can track widths per column in the same way (a store in place of one signal).
-      React, Vue, Angular and the HTML grids draw every cell again on a step: measure them with the page `?resize=` of the Svelte grid's
-      e2e harness as the pattern, and change them only if a virtualized grid costs more than a frame.
+- [x] **P88-T6c The same in Solid, and measure React.** (done 2026-12-30) Solid keeps column widths in a store, so a step
+      updates one column. Production builds, Chromium, Apple M4 Max, median of 12 keyboard steps at 1,000 rows by 50
+      columns, every row drawn then virtualized: Solid 234 ms to 27 and 5.5 to 0.8; React 85 and 2.2; Vue 312 and 6.0;
+      HTML 195 and 4.0. React, Vue and HTML cost less than a frame virtualized, so they are unchanged.
+- [ ] **P88-T6d Measure column resizing in the Angular grid**, as P88-T6c did for the others (it needs an Angular build);
+      change it only if a virtualized grid costs more than a frame.
 - [x] **P88-T7 Grouping stays a non-goal; record why.** (done 2026-12-29) In the data-grid spec: a grouped or expandable grid is the APG
       treegrid pattern (`aria-level`, `aria-expanded`, `aria-setsize`, `aria-posinset`, its own keyboard model), to
       ship only with screen-reader sessions and an adopter asking. _(2026-12-29: Recorded in
