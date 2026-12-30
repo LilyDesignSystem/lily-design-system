@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { expect, test } from "vitest";
-import { dialKey, dialValue } from "./dial-keys";
+import { dialKey, dialPercent, dialValue } from "./dial-keys";
 
 function press(
     key: string,
@@ -92,4 +92,11 @@ test("a slider takes ten steps per page and one per arrow even with Shift", () =
     expect(slide("ArrowDown")).toEqual({ next: 1, consumed: true });
     expect(slide("Tab")).toEqual({ next: undefined, consumed: false });
     expect(press("PageDown", 2, 1)).toEqual({ next: undefined, consumed: false });
+});
+
+test("dialPercent is the position within the range, to four places, and 0 for a range of one point", () => {
+    expect(dialPercent(30, 20, 60)).toBe(25);
+    expect(dialPercent(31, 20, 60)).toBe(27.5);
+    expect(dialPercent(1, 0, 3)).toBe(33.3333);
+    expect(dialPercent(5, 5, 5)).toBe(0);
 });

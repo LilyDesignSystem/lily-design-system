@@ -129,12 +129,12 @@ DateTimeLocalInput	3324	1450
 DateTimeNowInput	4327	1782
 DateTimeView	1142	569
 DecisionSupportCard	7010	2345
-DescriptionList	689	421
+DescriptionList	708	434
 DescriptionListItem	657	411
 Details	2370	1082
 DeviceRecordList	3902	1691
 DeviceRecordListItem	2762	1102
-Dial	3419	1550
+Dial	3593	1615
 DialGroup	932	530
 Dialog	9005	3222
 Diff	693	434
@@ -396,7 +396,7 @@ Slider	4113	1721
 SliderButton	5382	2146
 Sonner	848	491
 SortableList	1330	734
-SortableListItem	3414	1220
+SortableListItem	3449	1221
 Sparkline	2297	1044
 SplitButton	4585	1846
 SplitView	8327	2884
@@ -485,8 +485,8 @@ WarningText	997	551
 Watermark	1179	623
 WeekInput	3170	1396
 WheelPicker	10979	4051
-svelte-calendar	95367	24510
-svelte-data-grid	127352	32008
+svelte-calendar	96339	24813
+svelte-data-grid	127426	32030
 svelte-filter	32016	8645
-svelte-gantt-chart	146136	37383
-svelte-kanban-board	118229	29842
+svelte-gantt-chart	148523	37785
+svelte-kanban-board	118293	29855

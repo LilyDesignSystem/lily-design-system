@@ -218,4 +218,11 @@ public class DialTests : BunitContext
         cut.Find(".dial").KeyDown(new KeyboardEventArgs { Key = "ArrowUp" });
         Assert.Equal("--dial-value: 27.5; color: red", cut.Find(".dial").GetAttribute("style"));
     }
+
+    [Fact]
+    public void Dial_value_is_0_when_the_range_is_one_point()
+    {
+        var cut = Render<Dial>(p => p.Add(x => x.Label, "Volume").Add(x => x.Value, 5).Add(x => x.Min, 5).Add(x => x.Max, 5));
+        Assert.Equal("--dial-value: 0", cut.Find(".dial").GetAttribute("style"));
+    }
 }
