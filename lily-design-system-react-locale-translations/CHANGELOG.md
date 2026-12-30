@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Added:** `errorSummaryMessages(pack)`, the `ErrorSummary` heading; only `en-001` has the words so far.
+
 ## 0.10.1 — 2026-12-29
 
 - The code is unchanged from 0.10.0. Released straight to npm `latest`.

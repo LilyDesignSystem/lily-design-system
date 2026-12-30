@@ -58,10 +58,17 @@ writeFileSync(join(dist, "entries.json"), JSON.stringify(manifest(), null, 2) + 
 // extracted verbatim from the shared section pinned across all 74 themes so apps using
 // TextSizePicker / MotionPicker can load them independently of any theme stylesheet.
 const lightCss = readFileSync(join(src, "light.css"), "utf-8");
-const prefStart = lightCss.indexOf("/* ============================================================================\n * Text size and motion preferences");
-const prefEnd = lightCss.indexOf("\n/* ============================================================================\n * Forced colours", prefStart);
+const prefStart = lightCss.indexOf(
+    "/* ============================================================================\n * Text size and motion preferences",
+);
+const prefEnd = lightCss.indexOf(
+    "\n/* ============================================================================\n * Forced colours",
+    prefStart,
+);
 if (prefStart < 0 || prefEnd < 0) {
-    throw new Error("could not locate Text size and motion preferences section in themes/light.css");
+    throw new Error(
+        "could not locate Text size and motion preferences section in themes/light.css",
+    );
 }
 const preferencesCss =
     "/* Lily Design System — theme-agnostic text-size and motion preference rules.\n" +

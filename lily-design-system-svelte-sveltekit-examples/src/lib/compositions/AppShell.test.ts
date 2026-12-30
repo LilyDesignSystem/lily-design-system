@@ -8,7 +8,8 @@ const brand = createRawSnippet(() => ({
     render: () => `<a href="/">Service Portal</a>`,
 }));
 const navigation = createRawSnippet(() => ({
-    render: () => `<ul><li><a href="/tickets">Tickets</a></li><li><a href="/assets">Assets</a></li></ul>`,
+    render: () =>
+        `<ul><li><a href="/tickets">Tickets</a></li><li><a href="/assets">Assets</a></li></ul>`,
 }));
 const end = createRawSnippet(() => ({
     render: () => `<button type="button">Theme</button>`,
@@ -33,9 +34,9 @@ describe("AppShell", () => {
             },
         });
 
-        expect(screen.getByRole("link", { name: "Skip to main content" }).getAttribute("href")).toBe(
-            "#main-content",
-        );
+        expect(
+            screen.getByRole("link", { name: "Skip to main content" }).getAttribute("href"),
+        ).toBe("#main-content");
         expect(screen.getByRole("link", { name: "Service Portal" })).toBeTruthy();
         expect(screen.getByRole("button", { name: "Theme" })).toBeTruthy();
         expect(screen.getByRole("main")).toBeTruthy();

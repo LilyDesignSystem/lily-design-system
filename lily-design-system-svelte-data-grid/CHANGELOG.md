@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Added:** `SortableTable`, a preset over `DataGrid`: `mode="table"`, every column sortable unless it says otherwise, `emptyText` and `sortAnnouncement`.
+
 ## 0.13.2 — 2026-12-29
 
 - The code is unchanged from 0.13.1. Released straight to npm `latest`.

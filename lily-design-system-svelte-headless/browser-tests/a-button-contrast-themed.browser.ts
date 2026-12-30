@@ -43,17 +43,19 @@ test.each(
             n,
         ),
     ),
-)("%s: <a class='button'> keeps button contrast with layered base links and inside .hero", (path) => {
-    appStyle = document.createElement("style");
-    appStyle.textContent = `@layer reset, lily-theme-default, lily-theme-selected, lily;
+)(
+    "%s: <a class='button'> keeps button contrast with layered base links and inside .hero",
+    (path) => {
+        appStyle = document.createElement("style");
+        appStyle.textContent = `@layer reset, lily-theme-default, lily-theme-selected, lily;
         @layer reset { a { color: var(--lily-link); } }`;
-    document.head.append(appStyle);
+        document.head.append(appStyle);
 
-    style = document.createElement("style");
-    style.textContent = themes[path] + "\n* { transition: none !important; }";
-    document.head.append(style);
+        style = document.createElement("style");
+        style.textContent = themes[path] + "\n* { transition: none !important; }";
+        document.head.append(style);
 
-    document.body.innerHTML = `
+        document.body.innerHTML = `
         <a class="button" id="primary" href="#go">Continue</a>
         <a class="button" id="secondary" data-variant="secondary" href="#cancel">Cancel</a>
         <a class="button" id="warning" data-variant="warning" href="#delete">Delete</a>
@@ -63,9 +65,10 @@ test.each(
             <a id="hero-link" href="#more">Learn more</a>
         </section>`;
 
-    for (const id of ["primary", "secondary", "warning", "hero-secondary"]) {
-        expect(labelContrast(id), id).toBeGreaterThanOrEqual(4.5);
-        expect(css(id).textDecorationLine, id).toBe("none");
-    }
-    expect(css("hero-link").textDecorationLine).toBe("underline");
-});
+        for (const id of ["primary", "secondary", "warning", "hero-secondary"]) {
+            expect(labelContrast(id), id).toBeGreaterThanOrEqual(4.5);
+            expect(css(id).textDecorationLine, id).toBe("none");
+        }
+        expect(css("hero-link").textDecorationLine).toBe("underline");
+    },
+);

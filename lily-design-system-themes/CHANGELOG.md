@@ -7,6 +7,9 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added:** `@lilydesignsystem/themes/preferences.css`, the text size and motion preferences alone.
+- **Fixed:** a hero's link rules no longer apply to link-styled buttons.
+
 - **Changed:** `progress-circle` is a 4rem ring with its content in a clear centre on the base surface, in place of a 2rem disc with the content on the fill (all themes).
 
 - **Fixed (looks, can change layout):** the data grid's column resize handle (`.data-grid-resize-handle`) was 0px wide in all 74 themes, so a pointer could not grab it. It is now a 24px target (44px under a coarse pointer) with a visible line and the focus ring, which makes a resizable column's header wider (tasks.md P105-T1).

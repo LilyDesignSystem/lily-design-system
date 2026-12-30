@@ -50,9 +50,9 @@ describe("PasswordlessSignIn", () => {
         await user.click(screen.getByRole("button", { name: "Send sign-in link" }));
         expect(onsubmit).toHaveBeenCalledWith("alex@example.org");
 
-        expect(screen.getByRole("link", { name: "Sign in with Microsoft" }).getAttribute("href")).toBe(
-            "/auth/oidc/entra",
-        );
+        expect(
+            screen.getByRole("link", { name: "Sign in with Microsoft" }).getAttribute("href"),
+        ).toBe("/auth/oidc/entra");
         await user.click(screen.getByRole("button", { name: "Sign in with Okta" }));
         expect(onprovider).toHaveBeenCalledWith({ id: "okta", label: "Sign in with Okta" });
     });

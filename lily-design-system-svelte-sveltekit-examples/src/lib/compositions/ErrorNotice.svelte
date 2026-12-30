@@ -44,10 +44,10 @@
 
     const visible = $derived(items.length > 0 || Boolean(children));
 
-    let summary: { focus: (options?: FocusOptions) => void } | undefined = $state();
+    let summary: { focus: HTMLElement["focus"] } | undefined = $state();
 
     /** Move keyboard and screen-reader focus to the error summary after a failed submit. */
-    export function focus(options?: FocusOptions) {
+    export function focus(options?: Parameters<HTMLElement["focus"]>[0]) {
         summary?.focus(options);
     }
 </script>
