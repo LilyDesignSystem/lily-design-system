@@ -5,11 +5,12 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  minimatch@>=11.0.0 <11.0.25: ^11.0.25
   domutils@<4.1.0: ^4.1.2
   css-select@<7: ^7.0.0
   terser@>=5.0.0 <5.51.3: ^5.51.4
   http-proxy-middleware@>=4.0.0-beta.0 <4.2.2: ^4.2.2
-  minimatch@<11.0.1: ^11.0.1
+  minimatch@<11.0.1: ^11.0.25
   vite: ^8.4.6
   uuid: 11.1.1
   '@storybook/builder-webpack5>webpack-dev-middleware': ^7.4.6
@@ -1213,8 +1214,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
 
   '@istanbuljs/schema@0.1.6':
     resolution: {integrity: sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==}
@@ -2938,8 +2939,8 @@ packages:
     resolution: {integrity: sha512-DkVaaQHymRhpYEYo9x1oo7Q7B0Y6KJUsjm3c9eTyFDby4MHLBTwZ6ZDWBel5zrYxj1WsZgC5oLpiz+93MluXeA==}
     engines: {node: '>=20.19.0'}
 
-  brace-expansion@5.0.13:
-    resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -3809,11 +3810,8 @@ packages:
     resolution: {integrity: sha512-771TFWFD70G1wLTC4oU2Cw4qvtmNrIw+wRvBtn+okgHl7slJVi7zfNcdmqDL72BojM30VNJ2UHylr1o77U37Jw==}
     peerDependencies:
       webpack: '*'
-      webpack-sources: '*'
     peerDependenciesMeta:
       webpack:
-        optional: true
-      webpack-sources:
         optional: true
 
   lightningcss-android-arm64@1.33.0:
@@ -4019,8 +4017,8 @@ packages:
     peerDependencies:
       webpack: ^5.0.0
 
-  minimatch@11.0.12:
-    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
+  minimatch@11.0.30:
+    resolution: {integrity: sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -6624,7 +6622,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@istanbuljs/schema@0.1.6': {}
 
@@ -8011,7 +8009,7 @@ snapshots:
 
   boolbase@2.0.0: {}
 
-  brace-expansion@5.0.13:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -8506,7 +8504,7 @@ snapshots:
       deepmerge: 4.3.1
       fs-extra: 11.4.1
       memfs: 3.6.0
-      minimatch: 11.0.12
+      minimatch: 11.0.30
       node-abort-controller: 3.1.1
       schema-utils: 4.8.3(webpack@5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32))
       semver: 7.8.6
@@ -9068,10 +9066,10 @@ snapshots:
       tapable: 2.3.4
       webpack: 5.112.2(clean-css@5.3.3)(esbuild@0.28.2)(html-minifier-terser@6.1.0)(lightningcss@1.33.0)(postcss@8.5.32)
 
-  minimatch@11.0.12:
+  minimatch@11.0.30:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.0.13
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
 

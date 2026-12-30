@@ -12,6 +12,7 @@ minimumReleaseAgeExclude:
 # the only thing sockjs uses -- is stable across the 8-11 line, so
 # overriding straight to the patched major is safe.
 overrides:
+  "minimatch@>=11.0.0 <11.0.25": "^11.0.25"
   # Dependabot domutils alerts (2026-12-24): older css-select, htmlparser2 and cheerio pin domutils 2 or 3, which have no fix; 4.1 has.
   # css-select 4 and 5 call functions domutils 4 removed, so they move to 7, the release written for it.
   "domutils@<4.1.0": "^4.1.2"
@@ -19,7 +20,7 @@ overrides:
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
   "terser@>=5.0.0 <5.51.3": "^5.51.4"
   "http-proxy-middleware@>=4.0.0-beta.0 <4.2.2": "^4.2.2"
-  "minimatch@<11.0.1": "^11.0.1"
+  "minimatch@<11.0.1": "^11.0.25"
   vite: "^8.4.6"
   uuid: "11.1.1"
   # @storybook/builder-webpack5 (latest 10.6.1) still requires
