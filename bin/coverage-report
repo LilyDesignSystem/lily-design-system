@@ -146,7 +146,12 @@ function vitestCoverage(dir, include, exclude = [], duplicates = [], extraArgs =
         uniqueLines.total -= lines.total;
         uniqueLines.covered -= lines.covered;
     }
-    return { ...total, uniqueLines };
+    // Printed when a floor fails: a total alone does not say which file moved (tasks.md P105-T4).
+    const uncoveredByFile = entries.flatMap(([file, { lines, branches }]) => {
+        const open = [lines.total - lines.covered, branches.total - branches.covered];
+        return open.some(Boolean) ? [`${file.slice(cwd.length + 1)}\t${open[0]}\t${open[1]}`] : [];
+    });
+    return { ...total, uniqueLines, uncoveredByFile };
 }
 
 function findFile(dir, name) {
@@ -487,8 +492,9 @@ const rows = selectedPackages.map(({ key, name, run }) => {
     return { key, name, ...result };
 });
 
-const measured = rows.map(({ key, lines, branches }) => ({
+const measured = rows.map(({ key, lines, branches, uncoveredByFile }) => ({
     key,
+    uncoveredByFile,
     lines: lines.total - lines.covered,
     branches: branches.total - branches.covered,
 }));
@@ -498,6 +504,10 @@ for (const m of measured) {
     if (!f) {
         if (!updateFloor) problems.push(`${m.key}: not in coverage-floor.tsv`);
         continue;
+    }
+    if (m.uncoveredByFile && (m.lines !== f.lines || m.branches !== f.branches)) {
+        console.log(`coverage: ${m.key} by file (uncovered lines, branches):`);
+        console.log([...m.uncoveredByFile].sort().join("\n"));
     }
     for (const kind of ["lines", "branches"]) {
         if (m[kind] > f[kind])
