@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from "@angular/common";
 import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
+import { ownAttributes } from "./own-attributes";
 import { nextSortDirection, type SortDirection } from "./table-sort";
 
 /**
@@ -33,8 +34,6 @@ import { nextSortDirection, type SortDirection } from "./table-sort";
         "[attr.scope]": "scope() || null",
         "[attr.colspan]": "colspan() || null",
         "[attr.rowspan]": "rowspan() || null",
-        "[attr.aria-sort]": "sort() ?? (sortable() ? 'none' : null)",
-        "[attr.data-sort-order]": "sortOrder() ?? null",
     },
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -53,6 +52,13 @@ export class DataTableTH {
     readonly sortable = input<boolean>(false);
     /** The direction a press asks for: reorder your rows and pass it back as `sort`. */
     readonly sortChange = output<SortDirection>();
+
+    constructor() {
+        ownAttributes(() => ({
+            "aria-sort": this.sort() ?? (this.sortable() ? "none" : undefined),
+            "data-sort-order": this.sortOrder(),
+        }));
+    }
 
     protected next(): SortDirection {
         return nextSortDirection(this.sort());

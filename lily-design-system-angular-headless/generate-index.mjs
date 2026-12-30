@@ -56,6 +56,7 @@ function isComponentSource(name) {
             "command-keys.ts",
             "context-menu-release.ts",
             "dev-warning.ts",
+            "own-attributes.ts",
             "dialog-opener.ts",
             "field-control.ts",
             "menu-keys.ts",

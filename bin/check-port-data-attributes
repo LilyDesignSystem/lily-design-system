@@ -26,10 +26,6 @@ def moved(path):
 ALLOW = os.path.join(TOP, "bin", "check-port-data-attributes.allow.json")
 
 
-def pascal(slug):
-    return "".join(w.title() for w in slug.split("-"))
-
-
 PORTS = {
     "react": "lily-design-system-react-headless/components/{N}.tsx",
     "solid": "lily-design-system-solid-headless/components/{N}.tsx",
@@ -46,9 +42,10 @@ IGNORED = {"data-testid"}
 
 def gaps():
     found = set()
-    slugs = [line.split("\t")[0] for line in open(os.path.join(TOP, "components.tsv")) if line.strip()]
-    for slug in slugs:
-        name = pascal(slug)
+    # The file name is the catalog's own PascalCase (TableTH, not the TableTh a slug would give): macOS ignores the case
+    # and Linux does not, so a derived name silently skipped those components on CI.
+    rows = [line.split("\t")[:2] for line in open(os.path.join(TOP, "components.tsv")) if line.strip()]
+    for slug, name in rows:
         svelte = os.path.join(TOP, f"lily-design-system-svelte-headless/components/{name}/{name}.svelte")
         if not os.path.exists(svelte):
             continue

@@ -30,6 +30,25 @@ class Host {
     asked: string[] = [];
 }
 
+@Component({
+    standalone: true,
+    imports: [KanbanTableTH],
+    template: `<table>
+        <thead>
+            <tr>
+                <th
+                    lily-kanban-table-th
+                    [attr.aria-sort]="'ascending'"
+                    [attr.data-sort-order]="1"
+                >
+                    Name
+                </th>
+            </tr>
+        </thead>
+    </table>`,
+})
+class Own {}
+
 describe("KanbanTableTH sorting", () => {
     test("adds a button only when sortable, and asks for the next direction", () => {
         const fixture = TestBed.createComponent(Host);
@@ -60,5 +79,23 @@ describe("KanbanTableTH sorting", () => {
             button.click();
         }
         expect(host.asked).toEqual(["ascending", "descending", "none"]);
+    });
+
+    test("leaves a consumer's own aria-sort and data-sort-order alone", () => {
+        const fixture = TestBed.createComponent(Own);
+        fixture.detectChanges();
+        const th: HTMLTableCellElement = fixture.nativeElement.querySelector("th");
+        expect(th.getAttribute("aria-sort")).toBe("ascending");
+        expect(th.getAttribute("data-sort-order")).toBe("1");
+    });
+
+    test("takes back only what it wrote", () => {
+        const fixture = TestBed.createComponent(Host);
+        const host = fixture.componentInstance;
+        host.sort.set("ascending");
+        fixture.detectChanges();
+        host.sort.set(undefined);
+        fixture.detectChanges();
+        expect(fixture.nativeElement.querySelector("th").hasAttribute("aria-sort")).toBe(false);
     });
 });
