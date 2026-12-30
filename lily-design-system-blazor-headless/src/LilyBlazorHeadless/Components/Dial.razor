@@ -58,7 +58,7 @@
         get
         {
             var percent = End > Start ? Math.Round((Position - Start) / (End - Start) * 100, 4) : 0;
-            var own = AdditionalAttributes?.TryGetValue("style", out var value) == true ? value?.ToString() : null;
+            var own = AdditionalAttributes?.TryGetValue("style", out var value) == true ? Convert.ToString(value, CultureInfo.InvariantCulture) : null;
             var variable = $"--dial-value: {percent.ToString(CultureInfo.InvariantCulture)}";
             return string.IsNullOrEmpty(own) ? variable : $"{variable}; {own}";
         }
