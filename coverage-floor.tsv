@@ -92,7 +92,7 @@ vue-date-time-picker	31	110
 vue-filter	2	23
 vue-gantt-chart	14	65
 vue-kanban-board	40	132
-vue-link-picker	3	4
+vue-link-picker	3	1
 vue-locale-picker	11	29
 vue-locale-translations	0	12
 vue-markdown-editor	0	6
@@ -125,7 +125,7 @@ solid-picker-bar	0	2
 solid-record-editor	11	45
 solid-search-picker	1	9
 solid-settings-picker	11	15
-solid-share-picker	5	12
+solid-share-picker	5	11
 solid-text-size-picker	2	13
 solid-theme-picker	1	13
 solid-time-zone-picker	16	30

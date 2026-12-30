@@ -392,3 +392,25 @@ describe("LinkPicker keys that do nothing, and a list with nothing to focus", ()
         expect(anchors(w)).toHaveLength(0);
     });
 });
+
+// These two paths were otherwise reached only when timing lined up, so the coverage count moved between runs.
+describe("LinkPicker late keys", () => {
+    test("Escape on the button dismisses a tooltip that is showing", async () => {
+        const w = build();
+        const { button } = parts(w);
+        await button.trigger("mouseenter");
+        const tip = w.find(".link-picker-tooltip");
+        expect(tip.attributes("hidden")).toBeUndefined();
+        await button.trigger("keydown", { key: "Escape" });
+        expect(tip.attributes("hidden")).toBeDefined();
+    });
+
+    test("Escape on a list that is already closed changes nothing", async () => {
+        const w = build();
+        const { button, list } = parts(w);
+        await list.trigger("keydown", { key: "Escape" });
+        await flush();
+        expect(list.attributes("hidden")).toBeDefined();
+        expect(document.activeElement).not.toBe(button.element);
+    });
+});

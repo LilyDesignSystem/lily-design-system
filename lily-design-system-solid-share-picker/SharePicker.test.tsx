@@ -954,3 +954,22 @@ describe("SharePicker — open state and disabled", () => {
         );
     });
 });
+
+// Otherwise this path was reached only when a late focusout followed a close, so the coverage count moved between runs.
+describe("SharePicker late close", () => {
+    test("closing a list that is already closed reports no change", async () => {
+        const onOpenChange = vi.fn();
+        render(() => (
+            <SharePicker
+                label="Share"
+                targets={[]}
+                copyLabel="Copy link"
+                strategy="list"
+                onOpenChange={onOpenChange}
+            />
+        ));
+        fireEvent.keyDown(document.querySelector(".share-picker-list")!, { key: "Escape" });
+        await flush();
+        expect(onOpenChange).not.toHaveBeenCalled();
+    });
+});
