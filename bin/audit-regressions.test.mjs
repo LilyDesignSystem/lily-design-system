@@ -1,7 +1,15 @@
 // P101-T4, T7–T8. Run the real scripts in a temporary checkout with recording clients.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+    copyFileSync,
+    mkdirSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    rmSync,
+    writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -98,6 +106,55 @@ test("dispatch routes both workflow examples before login, in dry and real mode"
             2,
         );
     }
+});
+
+// P108-T11 (audit P1-1): no workflow runs the mobile publishers, so CI in the environment says nothing about them.
+test("CI in the environment does not skip the CI gate of a real mobile publish", (t) => {
+    const fx = fixture(t);
+    for (const name of ["publish-swift", "publish-kotlin"])
+        copyFileSync(new URL(name, import.meta.url), fx.file("bin/" + name));
+    for (const tool of ["git", "check-ci-green"])
+        fx.write("bin/" + tool, `#!/bin/sh\necho "${tool} $*" >> "$LOG"\n`);
+    fx.write("bin/ci", '#!/bin/sh\necho "ci $*" >> "$LOG"\nexit 1\n'); // no receipt, and ci.yml is not green
+    mkdirSync(fx.file("lily-design-system-swift"));
+    fx.write("lily-design-system-swift/Package.swift", "");
+    mkdirSync(fx.file("lily-design-system-kotlin"));
+    fx.write("lily-design-system-kotlin/gradlew", '#!/bin/sh\necho "gradlew $*" >> "$LOG"\n');
+    const secrets = {
+        CENTRAL_USERNAME: "x",
+        CENTRAL_PASSWORD: "x",
+        SIGNING_KEY: "x",
+        SIGNING_PASSWORD: "x",
+    };
+    for (const [script, args] of [
+        ["publish-swift", ["--tag", "1.0.0"]],
+        ["publish-kotlin", []],
+    ]) {
+        const r = fx.run(script, args, { CI: "1", HOME: fx.file(""), ...secrets });
+        assert.equal(r.status, 1, script + ": " + r.output + r.log);
+        assert.match(r.log, /^ci --verify-receipt$/m, script);
+        assert.doesNotMatch(r.log, /^(git push|gradlew)/m, script);
+    }
+});
+
+// P108-T12 (audit P2-1): a tag can be moved to other code, so every workflow names each action by its commit.
+test("every workflow names its actions by commit", () => {
+    const root = new URL("../", import.meta.url);
+    const unpinned = [];
+    let seen = 0;
+    for (const dir of [".github/workflows/", "lilydesignsystem.github.io/.github/workflows/"]) {
+        for (const name of readdirSync(new URL(dir, root)).filter((f) => /\.ya?ml$/.test(f))) {
+            for (const [, action] of readFileSync(new URL(dir + name, root), "utf8").matchAll(
+                /^\s*(?:- )?uses:\s*(\S.*)$/gm,
+            )) {
+                seen++;
+                if (!action.startsWith("./") && !/^\S+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/.test(action))
+                    unpinned.push(dir + name + ": " + action);
+            }
+        }
+    }
+    assert.ok(seen > 0);
+    assert.deepEqual(unpinned, []);
 });
 
 test("contradictory selectors are refused before any client runs", (t) => {

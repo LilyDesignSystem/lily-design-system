@@ -6,7 +6,8 @@
 #   bin/publish-swift --dry-run --tag 0.1.0   # split the subtree and report the commit; push nothing
 #   bin/publish-swift --tag 0.1.0             # push main and the tag to the `swift` remote
 #
-# A real publish outside CI needs a clean, green `bin/ci --full` receipt for HEAD, like bin/publish-helpers.
+# A real publish needs a clean, green `bin/ci --full` receipt for HEAD, or a green GitHub CI run of it, and a green
+# mobile.yml run of it.
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,11 +35,10 @@ fi
 git remote get-url "$REMOTE" >/dev/null 2>&1 || { echo "no '$REMOTE' remote; add it first (see spec/monorepo-github-pages)" >&2; exit 1; }
 [ -f "$PREFIX/Package.swift" ] || { echo "$PREFIX/Package.swift is missing" >&2; exit 1; }
 
-if [ -z "$DRY" ] && [ -z "${CI:-}" ]; then
-  "$ROOT/bin/ci" --verify-receipt || exit 1
-fi
-# ci.yml and the local receipt leave out the Swift tests; mobile.yml runs them, so a real publish always asks about it.
+# A real publish asks for both gates, whatever the environment: no workflow runs this script, so a CI variable says nothing.
+# ci.yml and the local receipt leave out the Swift tests, which mobile.yml runs.
 if [ -z "$DRY" ]; then
+  "$ROOT/bin/ci" --verify-receipt || exit 1
   "$ROOT/bin/check-ci-green" --workflow mobile.yml || exit 1
 fi
 

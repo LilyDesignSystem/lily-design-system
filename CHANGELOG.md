@@ -13,6 +13,8 @@ highlights.
 
 - **Added (Svelte packages):** each of the 24 ships an agent skill, `skills/lily-svelte-{package}/SKILL.md`, written from its own code, so an assistant gets guidance for the installed version.
 
+- **Fixed (publishing):** `bin/publish-swift` and `bin/publish-kotlin` ask about CI whatever the `CI` variable says, and every workflow names its actions by commit, the site deploy included.
+
 - **Added (themes):** `sliceCss()` and `bin/build-css` cut the component sheet to the components you use: about 8 KB compressed for five, in place of 27 KB.
 
 - **Fixed (Svelte packages):** the built files name each file they import in full, so webpack and Node can load them, not only Vite.

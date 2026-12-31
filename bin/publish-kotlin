@@ -5,7 +5,7 @@
 #   bin/publish-kotlin --dry-run   # build every publication into lily-design-system-kotlin/build/repo and check each POM; no credentials
 #   bin/publish-kotlin             # sign and upload to the Central Portal staging API
 #
-# A real run needs a green `bin/ci --full` receipt for HEAD (outside CI) and these in the environment: CENTRAL_USERNAME and
+# A real run needs a green `bin/ci --full` receipt for HEAD (or a green GitHub CI run of it) and these in the environment: CENTRAL_USERNAME and
 # CENTRAL_PASSWORD (a Central Portal user token), SIGNING_KEY (an armoured private key) and SIGNING_PASSWORD. The namespace
 # com.lilydesignsystem must be verified in the Portal first. The upload lands in a staging repository; the release itself is
 # confirmed in the Portal (or with the manual-upload endpoint, see docs/releasing.md).
@@ -57,8 +57,9 @@ for v in CENTRAL_USERNAME CENTRAL_PASSWORD SIGNING_KEY SIGNING_PASSWORD; do
   eval "val=\${$v:-}"
   [ -n "$val" ] || { echo "$v is not set: a real publish needs the Central Portal token and the signing key (see the header of this script)" >&2; exit 1; }
 done
-[ -n "${CI:-}" ] || "$ROOT/bin/ci" --verify-receipt || exit 1
-# ci.yml and the local receipt leave out the Kotlin tests; mobile.yml runs them, so a real publish always asks about it.
+# Both gates, whatever the environment: no workflow runs this script, so a CI variable says nothing. ci.yml and the local
+# receipt leave out the Kotlin tests, which mobile.yml runs.
+"$ROOT/bin/ci" --verify-receipt || exit 1
 "$ROOT/bin/check-ci-green" --workflow mobile.yml || exit 1
 (cd "$KOTLIN" && ./gradlew publishAllPublicationsToCentralRepository)
 echo "uploaded to the Central Portal staging API; confirm the release in the Portal"

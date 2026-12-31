@@ -7567,6 +7567,16 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
 - [x] **P108-T9 (P2) The audit's P2 list.** _(Done 2026-12-31. ESLint's 11,425 warnings are 954, and `pnpm lint` fails if they rise. The
       `wcag21a` rules found 42 Alpine demos whose name differed from their text; fixed. Dependency actions outside the publish
       workflow still use movable tags: they hold no publishing right.)_
+- [x] **P108-T10 (P1) A change made while the Blazor data grid reads its saved view is kept.** _(Done 2026-12-31, unreleased: found
+      while fixing T1. A sort or a column change in that gap was overwritten on screen and in storage. The picker race tests now
+      outlast bUnit's one-second limit on a pending read.)_
+- [x] **P108-T11 (P1) `CI` in the environment skips no gate of a mobile publish.** _(Done 2026-12-31: the rest of P1-1. No workflow
+      runs `bin/publish-swift` or `bin/publish-kotlin`, and both skipped the `ci.yml` gate when `CI` had any value.)_
+- [x] **P108-T12 (P2) Every workflow names its actions by commit.** _(Done 2026-12-31: the rest of P2-1. T9 was wrong that the other
+      workflows hold no publishing right: the site's `deploy.yml` publishes it. `bin/audit-regressions.test.mjs` keeps the pins,
+      and Dependabot updates them.)_
+- [x] **P108-T13 (P2) A missing page fails the layout tests of every example app.** _(Done 2026-12-31: the rest of P2-3. Eight apps
+      skipped the reading-order test when the page had no layout, a 404 included.)_
 
 ## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
 

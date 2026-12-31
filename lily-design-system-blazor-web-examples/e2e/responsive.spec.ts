@@ -127,7 +127,8 @@ test.describe("responsive: 60-character unbroken string at 320px (P15-T6)", () =
     test.use({ viewport: { width: 320, height: 568 } });
     for (const route of [reflowRoutes[0], grailRoute]) {
         test(`summary-list and data-table on ${route}`, async ({ page }) => {
-            await page.goto(route);
+            const res = await page.goto(route);
+            expect(res?.status(), `Route not built: ${route}`).toBe(200);
             // Let a client framework hydrate first, or it replaces the injected fixture.
             await page.waitForLoadState("networkidle");
             await page.evaluate((text) => {
@@ -158,9 +159,12 @@ for (const width of [320, 768, 1280]) {
     test.describe(`responsive: grail-layout order at ${width}px`, () => {
         test.use({ viewport: { width, height: 800 } });
         test(`DOM order equals visual order on ${grailRoute}`, async ({ page }) => {
-            await page.goto(grailRoute);
-            const found = await page.locator(".grail-layout").count();
-            test.skip(found === 0, `no .grail-layout rendered on ${grailRoute} in this app`);
+            const res = await page.goto(grailRoute);
+            expect(res?.status(), `Route not built: ${grailRoute}`).toBe(200);
+            await expect(
+                page.locator(".grail-layout").first(),
+                `no .grail-layout on ${grailRoute}`,
+            ).toBeAttached();
             const regions = await page.evaluate(() => {
                 const names = [
                     "grail-layout-top-header",

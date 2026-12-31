@@ -4,7 +4,7 @@ publish-credentials	Credentials sent while publishing: npm and NuGet OIDC tokens
 ssh-git	git push and fetch over SSH to three forges	mlkem768x25519-sha256 or sntrup761x25519-sha512	no	GitHub, GitLab, CodeFloe; OpenSSH on the maintainer machine	-	-	Keep the OpenSSH default KexAlgorithms; remeasure yearly
 tls-docs-site	A browser reading lilydesignsystem.com	TLS 1.3, X25519MLKEM768	theirs	GitHub Pages	-	-	None: static public pages
 signing-git	Commit and tag signatures	Ed25519 (SSH signing)	later	Maintainer	-	-	Replaceable key; move when git, OpenSSH and the forges verify a post-quantum signature
-signing-maven	Maven Central artifact signatures	OpenPGP; key type held by the maintainer	later	Maintainer; Sonatype verifies	bin/publish-kotlin lily-design-system-kotlin/build.gradle.kts	-	Move when Central accepts a post-quantum OpenPGP key
+signing-maven	Maven Central artifact signatures	OpenPGP; key type held by the maintainer	later	Maintainer; Sonatype verifies	bin/publish-kotlin lily-design-system-kotlin/build.gradle.kts bin/audit-regressions.test.mjs	-	Move when Central accepts a post-quantum OpenPGP key
 signing-registries	npm provenance and registry signatures, NuGet repository signatures, GitHub OIDC tokens	ECDSA and RSA	theirs	npm, Sigstore, nuget.org, GitHub	-	-	None here; follow the registries
 integrity-lockfiles	Lockfile and package integrity	SHA-512 and SHA-256	no	pnpm and NuGet	-	-	None
 ci-cache-keys	Cache keys in the local CI runner (not a security use)	SHA-1	no	bin/ci	bin/ci	-	None

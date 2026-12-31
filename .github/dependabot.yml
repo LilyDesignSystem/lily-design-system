@@ -12,7 +12,8 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/"
+    # "/" is .github/workflows; the site's own deploy workflow is named by the folder that holds it.
+    directories: ["/", "/lilydesignsystem.github.io/.github/workflows"]
     schedule:
       interval: "weekly"
     commit-message:

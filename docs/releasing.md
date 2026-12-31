@@ -242,7 +242,8 @@ Each release:
 
 1. Set the version in `lily-design-system-kotlin/gradle.properties` (`lilyVersion`).
 2. `bin/publish-kotlin --dry-run` builds every publication into `lily-design-system-kotlin/build/repo` and checks each POM; it needs no credentials.
-3. `bin/ci --full` on the commit to release (outside CI the script refuses without a green receipt for HEAD).
+3. `bin/ci --full` on the commit to release: the script refuses without a green receipt for HEAD (or a green GitHub CI run of it),
+   and without a green `mobile.yml` run, whatever `CI` is set to.
 4. Export `CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `SIGNING_KEY` and `SIGNING_PASSWORD`, then run `bin/publish-kotlin`.
 5. The upload lands in a staging deployment; check it in the Portal and release it there. A released version cannot be changed or deleted.
 
