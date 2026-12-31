@@ -12,7 +12,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Every job, whatever changed: by hand, and once a week in case bin/affected-jobs misses a use of one part by another.
   workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 0"
 
 # A newer push to a pull request cancels the run it supersedes (tasks.md P24-T4). On main a run that has started is never
 # cancelled (P48-T8: on 2026-11-29 a push every half hour cancelled each run before it finished, leaving hours of commits
@@ -25,54 +28,52 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  # Does this push change anything but Markdown? If not, the test matrices are skipped (they
-  # report "skipped", which a required check accepts) and only verify, eslint + Prettier and
-  # spell check run, since those read Markdown. Unknown history (a new branch, a force push)
-  # counts as code.
+  # Which jobs does this change need? bin/affected-jobs answers with a value for each: a list for a matrix, true or false for
+  # one job. A job that is not needed is skipped (tasks.md P85-T28). verify, eslint, the shared modules and the spell check
+  # always run. On main the change is measured from the last commit that passed, so what a failed or replaced run left
+  # untested is tested here. A run by hand, the weekly run and a commit that changes a package version need every job, and a
+  # release is published only from such a run (bin/check-ci-green).
   changes:
-    name: changed files
+    name: affected jobs
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
       actions: read
     outputs:
-      code: ${{ steps.diff.outputs.code }}
+      helper-packages: ${{ steps.jobs.outputs.helper-packages }}
+      headless: ${{ steps.jobs.outputs.headless }}
+      html-headless: ${{ steps.jobs.outputs.html-headless }}
+      dotnet-tests: ${{ steps.jobs.outputs.dotnet-tests }}
+      dotnet-helper-packages: ${{ steps.jobs.outputs.dotnet-helper-packages }}
+      example-smoke: ${{ steps.jobs.outputs.example-smoke }}
+      example-unit-tests: ${{ steps.jobs.outputs.example-unit-tests }}
+      accessibility-examples: ${{ steps.jobs.outputs.accessibility-examples }}
+      eleventy-example: ${{ steps.jobs.outputs.eleventy-example }}
+      alpine-examples: ${{ steps.jobs.outputs.alpine-examples }}
+      consumer-smoke: ${{ steps.jobs.outputs.consumer-smoke }}
+      shadcn-registry: ${{ steps.jobs.outputs.shadcn-registry }}
+      coverage-floor: ${{ steps.jobs.outputs.coverage-floor }}
+      site-build: ${{ steps.jobs.outputs.site-build }}
+      helper-browser-suites: ${{ steps.jobs.outputs.helper-browser-suites }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - id: diff
+      - id: jobs
         env:
-          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-          HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha }}
           EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ]; then
-            echo "Manual dispatch; running every job."
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-            echo "No usable base commit; treating the change as code."
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          other="$(git diff --name-only "$BASE...$HEAD" | grep -v '\.md$' || true)"
-          if [ -n "$other" ]; then
-            echo "Changed files other than Markdown:"
-            echo "$other" | head -20
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT" != "pull_request" ] && [ "$(gh run list -R "$GITHUB_REPOSITORY" --workflow CI --commit "$BASE" --status success --limit 1 --json databaseId --jq length)" != "1" ]; then
-            # A run cancelled by this push, or a failed one, leaves code that nothing has tested: a Markdown push must not show
-            # it as green (tasks.md P48-T4, 2026-11-25).
-            echo "Markdown only, but CI has not passed on $BASE; running everything."
-            echo "code=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Markdown only, on a commit that passed; the test matrices are skipped."
-            echo "code=false" >> "$GITHUB_OUTPUT"
-          fi
+          case "$EVENT" in
+            pull_request) set -- --base "$BASE" ;;
+            push) set -- --since-green ;;
+            *) set -- --all ;;
+          esac
+          # When the question cannot be answered, everything runs.
+          bin/affected-jobs "$@" --github-output > jobs.txt || bin/affected-jobs --all --github-output > jobs.txt
+          tee -a "$GITHUB_OUTPUT" < jobs.txt
 
   verify:
     name: bin/test + link check + junk guard
@@ -131,20 +132,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.helper-packages != '[]'
     strategy:
       fail-fast: false
       matrix:
-        framework:
-          - svelte
-          - react
-          - vue
-          - angular
-          - html
-          - web-components
-          - nunjucks
-          - alpine
-          - solid
+        framework: ${{ fromJSON(needs.changes.outputs.helper-packages) }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -175,27 +167,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.headless != '[]'
     strategy:
       fail-fast: false
       matrix:
-        catalog:
-          - lily-design-system-svelte-headless
-          - lily-design-system-svelte-headless-identifiers
-          - lily-design-system-react-headless
-          - lily-design-system-react-headless-identifiers
-          - lily-design-system-vue-headless
-          - lily-design-system-vue-headless-identifiers
-          - lily-design-system-angular-headless
-          - lily-design-system-angular-headless-identifiers
-          - lily-design-system-nunjucks-headless
-          - lily-design-system-nunjucks-headless-identifiers
-          - lily-design-system-web-components-headless
-          - lily-design-system-web-components-headless-identifiers
-          - lily-design-system-alpine-headless
-          - lily-design-system-alpine-headless-identifiers
-          - lily-design-system-solid-headless
-          - lily-design-system-solid-headless-identifiers
+        catalog: ${{ fromJSON(needs.changes.outputs.headless) }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -220,7 +196,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.html-headless == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -241,7 +217,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.dotnet-tests == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -272,7 +248,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.dotnet-helper-packages == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
@@ -296,7 +272,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.example-smoke == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -354,16 +330,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.example-unit-tests != '[]'
     strategy:
       fail-fast: false
       matrix:
-        app:
-          - lily-design-system-svelte-sveltekit-examples
-          - lily-design-system-react-next-examples
-          - lily-design-system-vue-nuxt-examples
-          - lily-design-system-angular-examples
-          - lily-design-system-html-css-js-examples
+        app: ${{ fromJSON(needs.changes.outputs.example-unit-tests) }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -381,17 +352,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.accessibility-examples != '[]'
     strategy:
       fail-fast: false
       matrix:
-        app:
-          - lily-design-system-react-next-examples
-          - lily-design-system-vue-nuxt-examples
-          - lily-design-system-angular-examples
-          - lily-design-system-html-css-js-examples
-          - lily-design-system-blazor-web-examples
-          - lily-design-system-solid-examples
+        app: ${{ fromJSON(needs.changes.outputs.accessibility-examples) }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -454,7 +419,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.eleventy-example == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -517,7 +482,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.alpine-examples == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -570,7 +535,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.consumer-smoke == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -623,7 +588,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.shadcn-registry == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -649,55 +614,12 @@ jobs:
     name: coverage floor (${{ matrix.suites }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    needs: changes
+    if: needs.changes.outputs.coverage-floor != '[]'
     strategy:
       fail-fast: false
       matrix:
-        suites:
-          - shared,svelte-headless,blazor-headless
-          - react-headless
-          - vue-headless,solid-headless
-          - web-components-headless
-          - angular-headless
-          - nunjucks-headless,alpine-headless,nunjucks-headless-identifiers,alpine-headless-identifiers
-          - svelte-headless-identifiers,react-headless-identifiers,vue-headless-identifiers
-          - solid-headless-identifiers,web-components-headless-identifiers,angular-headless-identifiers
-          - svelte-data-grid,svelte-calendar,svelte-color-picker,svelte-filter,svelte-kanban-board
-          - svelte-gantt-chart,svelte-date-time-picker,svelte-record-editor,svelte-markdown-editor,svelte-org-editor,svelte-locale-translations
-          - svelte-link-picker,svelte-locale-picker,svelte-menu-picker,svelte-motion-picker,svelte-search-picker,svelte-settings-picker
-          - svelte-picker-bar,svelte-share-picker,svelte-text-size-picker,svelte-theme-picker,svelte-time-zone-picker
-          - react-data-grid,react-calendar,react-color-picker,react-filter,react-kanban-board
-          - react-gantt-chart,react-date-time-picker,react-record-editor,react-markdown-editor,react-org-editor,react-locale-translations
-          - react-link-picker,react-locale-picker,react-menu-picker,react-motion-picker,react-search-picker,react-settings-picker
-          - react-picker-bar,react-share-picker,react-text-size-picker,react-theme-picker,react-time-zone-picker
-          - vue-data-grid,vue-calendar,vue-color-picker,vue-filter,vue-kanban-board
-          - vue-gantt-chart,vue-date-time-picker,vue-record-editor,vue-markdown-editor,vue-org-editor,vue-locale-translations
-          - vue-link-picker,vue-locale-picker,vue-menu-picker,vue-motion-picker,vue-search-picker,vue-settings-picker
-          - vue-picker-bar,vue-share-picker,vue-text-size-picker,vue-theme-picker,vue-time-zone-picker
-          - solid-data-grid,solid-calendar,solid-color-picker,solid-filter,solid-kanban-board
-          - solid-gantt-chart,solid-date-time-picker,solid-record-editor,solid-markdown-editor,solid-org-editor,solid-locale-translations
-          - solid-link-picker,solid-locale-picker,solid-menu-picker,solid-motion-picker,solid-search-picker,solid-settings-picker
-          - solid-picker-bar,solid-share-picker,solid-text-size-picker,solid-theme-picker,solid-time-zone-picker
-          - html-data-grid,html-calendar,html-color-picker,html-filter,html-kanban-board
-          - html-gantt-chart,html-date-time-picker,html-markdown-editor,html-org-editor,html-locale-translations
-          - html-link-picker,html-locale-picker,html-menu-picker,html-motion-picker,html-search-picker,html-settings-picker
-          - html-picker-bar,html-share-picker,html-text-size-picker,html-theme-picker,html-time-zone-picker
-          - web-components-data-grid,web-components-calendar,web-components-color-picker,web-components-filter,web-components-kanban-board
-          - web-components-gantt-chart,web-components-date-time-picker,web-components-record-editor,web-components-markdown-editor,web-components-org-editor,web-components-locale-translations
-          - web-components-link-picker,web-components-locale-picker,web-components-menu-picker,web-components-motion-picker,web-components-search-picker,web-components-settings-picker
-          - web-components-picker-bar,web-components-share-picker,web-components-text-size-picker,web-components-theme-picker,web-components-time-zone-picker
-          - alpine-calendar,alpine-data-grid,alpine-gantt-chart,alpine-kanban-board,alpine-markdown-editor,alpine-org-editor
-          - angular-data-grid,angular-calendar,angular-color-picker,angular-filter,angular-kanban-board
-          - angular-gantt-chart,angular-date-time-picker,angular-record-editor,angular-markdown-editor,angular-org-editor,angular-locale-translations
-          - angular-link-picker,angular-locale-picker,angular-menu-picker,angular-motion-picker,angular-search-picker,angular-settings-picker
-          - angular-picker-bar,angular-share-picker,angular-text-size-picker,angular-theme-picker,angular-time-zone-picker
-          - nunjucks-data-grid,nunjucks-calendar,nunjucks-color-picker,nunjucks-filter,nunjucks-kanban-board
-          - nunjucks-gantt-chart,nunjucks-date-time-picker,nunjucks-listbox-behavior,nunjucks-markdown-editor,nunjucks-org-editor,nunjucks-locale-translations
-          - nunjucks-link-picker,nunjucks-locale-picker,nunjucks-menu-picker,nunjucks-motion-picker,nunjucks-search-picker,nunjucks-settings-picker
-          - nunjucks-picker-bar,nunjucks-share-picker,nunjucks-text-size-picker,nunjucks-theme-picker,nunjucks-time-zone-picker
-          - blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter
-          - blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor
-          - blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker
-          - blazor-share-picker,blazor-text-size-picker,blazor-theme-picker,blazor-time-zone-picker
+        suites: ${{ fromJSON(needs.changes.outputs.coverage-floor) }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -717,7 +639,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.site-build == 'true'
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -746,11 +668,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        suite: [data-grid, markdown-editor, org-editor, record-editor, record-editor-ports]
+        suite: ${{ fromJSON(needs.changes.outputs.helper-browser-suites) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.helper-browser-suites != '[]'
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

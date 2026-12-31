@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// bin/affected-jobs asks for every job that a change can break, and ci.yml obeys it (tasks.md P85-T28).
+"use strict";
+
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const { plan } = require("./affected-jobs");
+
+const top = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(top, file), "utf8");
+const P = "lily-design-system-";
+const all = plan("a test").jobs;
+const jobs = (...files) => plan(files).jobs;
+const needed = (result) => Object.keys(result).filter((job) => (Array.isArray(result[job]) ? result[job].length : result[job]));
+
+// Everything: the whole list is the one bin/ci knows.
+const ci = read("bin/ci");
+const list = (name) => ci.match(new RegExp(`^${name}=\\(([^)]*)\\)`, "m"))[1].trim().split(/\s+/).sort();
+assert.deepStrictEqual([...all["helper-packages"]].sort(), list("HELPER_FRAMEWORKS"));
+assert.deepStrictEqual([...all.headless].sort(), list("HEADLESS_CATALOGS"));
+assert.deepStrictEqual([...all["example-unit-tests"]].sort(), list("UNIT_TEST_APPS"));
+assert.deepStrictEqual([...all["accessibility-examples"]].sort(), list("ACCESSIBILITY_APPS"));
+assert.deepStrictEqual(needed(all), Object.keys(all));
+
+// Every subproject with code has at least one job, except the ones another workflow or no workflow tests.
+const elsewhere = /-(skill|swift|kotlin|maui-examples|swift-examples|add-component)$/;
+for (const line of read("subprojects.tsv").trim().split("\n").slice(1)) {
+    const [dir, kind] = line.split("\t");
+    if (kind === "skill" || elsewhere.test(dir)) continue;
+    assert.ok(needed(jobs(`${dir}/src/anything.ts`)).length, `${dir} has no job`);
+}
+
+// A file that no rule knows, a shared module, the workflow and a script that a package's job runs need everything.
+for (const file of ["shared/listbox-machine.ts", "components.tsv", "themes/light.css", "something-new/file", `${P}brand-new/index.ts`, ".github/workflows/ci.yml", "bin/ci", "bin/affected-jobs", "bin/coverage-report", "bin/check-tree-shaking", "bin/check-react-docs", `${P}core/src/index.ts`, "pnpm-lock.yaml"])
+    assert.ok(JSON.stringify(jobs(file)) === JSON.stringify(all), `${file} needs everything`);
+
+// What bin/test alone reads needs nothing more, and neither does Markdown outside the compiled examples.
+for (const file of ["docs/x.tsv", "spec/x/y.tsv", "tasks.md", "bin/check-counts", "bin/test", `${P}react-headless/AGENTS/lily.md`, `${P}kotlin/build.gradle.kts`])
+    assert.deepStrictEqual(needed(jobs(file)), [], `${file} needs nothing`);
+assert.deepStrictEqual(jobs(`${P}react-headless/components/button/index.md`).headless, [`${P}react-headless`, `${P}react-headless-identifiers`]);
+
+// A change reaches the packages that use it, by manifest, by path and by copying, and stays inside its framework.
+const picker = jobs(`${P}vue-time-zone-picker/TimeZonePicker.vue`);
+assert.deepStrictEqual(picker["helper-packages"], ["vue"]);
+assert.deepStrictEqual(picker["coverage-floor"], ["vue-picker-bar,vue-time-zone-picker"]);
+assert.deepStrictEqual(picker["accessibility-examples"], [`${P}vue-nuxt-examples`]);
+assert.strictEqual(picker["eleventy-example"], false);
+const grid = jobs(`${P}blazor-data-grid/CellTypes.cs`);
+assert.ok(grid["coverage-floor"].join().includes("blazor-filter"), "the filter uses the grid by project reference");
+assert.ok(grid["dotnet-helper-packages"] && !grid["html-headless"]);
+assert.ok(jobs(`${P}nunjucks-headless/components/button/macro.njk`)["eleventy-example"]);
+assert.ok(jobs(`${P}alpine-headless/components/button.html`)["alpine-examples"]);
+assert.deepStrictEqual(needed(jobs("lilydesignsystem.github.io/src/app.css")), ["site-build"]);
+assert.deepStrictEqual(needed(jobs("lilydesignsystem.github.io/static/r/react/button.json")), ["shadcn-registry", "site-build"]);
+
+// ci.yml: each job is an output of the first job, waits for it, and is skipped by its own value.
+const workflow = read(".github/workflows/ci.yml");
+for (const [job, value] of Object.entries(all)) {
+    assert.ok(workflow.includes(`      ${job}: \${{ steps.jobs.outputs.${job} }}`), `ci.yml does not pass on ${job}`);
+    const body = workflow.split(`\n  ${job}:\n`)[1].split("\n    steps:")[0];
+    assert.match(body, /\n {4}needs: changes\n/, `${job} does not wait`);
+    assert.ok(body.includes(`if: needs.changes.outputs.${job} ${Array.isArray(value) ? "!= '[]'" : "== 'true'"}`), `${job} has the wrong condition`);
+    if (Array.isArray(value)) assert.ok(body.includes(`\${{ fromJSON(needs.changes.outputs.${job}) }}`), `${job} does not use its list`);
+}
+for (const job of ["verify", "lint", "shared-tests", "spell-check"])
+    assert.ok(!workflow.split(`\n  ${job}:\n`)[1].split("\n    steps:")[0].includes("needs:"), `${job} must always run`);
+console.log("affected-jobs.test: OK");

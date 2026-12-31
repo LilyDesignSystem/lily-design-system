@@ -1,0 +1,242 @@
+#!/usr/bin/env node
+// Which CI jobs does a change need? (tasks.md P85-T28) The first job of .github/workflows/ci.yml asks, and the others run, or
+// skip, by the answer. This file also holds the matrix values of those jobs, so the full list is here and nowhere else.
+//
+// A change to a subproject needs the jobs of that subproject and of every subproject that uses it: by its manifest
+// (subprojects.tsv) or by a path to it in a code file ("../lily-design-system-..."). A script in bin/ that only bin/test runs
+// needs nothing more, since bin/test always runs. Any other file, such as a script that a package's job runs or anything in
+// shared/, needs everything. So does a changed package version, because a release is published only from a commit whose whole
+// CI ran (bin/check-ci-green).
+//
+// The change is measured from the last commit on main whose CI passed, not from the last push: a run that failed or was
+// cancelled leaves its changes to the next one.
+//
+// Usage:
+//   bin/affected-jobs --all                 every job
+//   bin/affected-jobs --base <commit>       what changed since the commit where HEAD left it (a pull request)
+//   bin/affected-jobs --since-green         what changed since CI last passed on main (asks GitHub with gh)
+//   bin/affected-jobs --files <path> ...    for these paths (for a look, and the test)
+//   add --github-output to write "job=value" lines for a workflow; the default is a readable list
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const top = path.resolve(__dirname, "..");
+const PREFIX = "lily-design-system-";
+const SITE = "lilydesignsystem.github.io";
+const git = (...args) => execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 });
+
+// The runners of the coverage-floor job: each entry is one runner. bin/coverage-report.test.mjs checks that every row of
+// coverage-floor.tsv is on one.
+const COVERAGE = [
+    "shared,svelte-headless,blazor-headless",
+    "react-headless",
+    "vue-headless,solid-headless",
+    "web-components-headless",
+    "angular-headless",
+    "nunjucks-headless,alpine-headless,nunjucks-headless-identifiers,alpine-headless-identifiers",
+    "svelte-headless-identifiers,react-headless-identifiers,vue-headless-identifiers",
+    "solid-headless-identifiers,web-components-headless-identifiers,angular-headless-identifiers",
+    "svelte-data-grid,svelte-calendar,svelte-color-picker,svelte-filter,svelte-kanban-board",
+    "svelte-gantt-chart,svelte-date-time-picker,svelte-record-editor,svelte-markdown-editor,svelte-org-editor,svelte-locale-translations",
+    "svelte-link-picker,svelte-locale-picker,svelte-menu-picker,svelte-motion-picker,svelte-search-picker,svelte-settings-picker",
+    "svelte-picker-bar,svelte-share-picker,svelte-text-size-picker,svelte-theme-picker,svelte-time-zone-picker",
+    "react-data-grid,react-calendar,react-color-picker,react-filter,react-kanban-board",
+    "react-gantt-chart,react-date-time-picker,react-record-editor,react-markdown-editor,react-org-editor,react-locale-translations",
+    "react-link-picker,react-locale-picker,react-menu-picker,react-motion-picker,react-search-picker,react-settings-picker",
+    "react-picker-bar,react-share-picker,react-text-size-picker,react-theme-picker,react-time-zone-picker",
+    "vue-data-grid,vue-calendar,vue-color-picker,vue-filter,vue-kanban-board",
+    "vue-gantt-chart,vue-date-time-picker,vue-record-editor,vue-markdown-editor,vue-org-editor,vue-locale-translations",
+    "vue-link-picker,vue-locale-picker,vue-menu-picker,vue-motion-picker,vue-search-picker,vue-settings-picker",
+    "vue-picker-bar,vue-share-picker,vue-text-size-picker,vue-theme-picker,vue-time-zone-picker",
+    "solid-data-grid,solid-calendar,solid-color-picker,solid-filter,solid-kanban-board",
+    "solid-gantt-chart,solid-date-time-picker,solid-record-editor,solid-markdown-editor,solid-org-editor,solid-locale-translations",
+    "solid-link-picker,solid-locale-picker,solid-menu-picker,solid-motion-picker,solid-search-picker,solid-settings-picker",
+    "solid-picker-bar,solid-share-picker,solid-text-size-picker,solid-theme-picker,solid-time-zone-picker",
+    "html-data-grid,html-calendar,html-color-picker,html-filter,html-kanban-board",
+    "html-gantt-chart,html-date-time-picker,html-markdown-editor,html-org-editor,html-locale-translations",
+    "html-link-picker,html-locale-picker,html-menu-picker,html-motion-picker,html-search-picker,html-settings-picker",
+    "html-picker-bar,html-share-picker,html-text-size-picker,html-theme-picker,html-time-zone-picker",
+    "web-components-data-grid,web-components-calendar,web-components-color-picker,web-components-filter,web-components-kanban-board",
+    "web-components-gantt-chart,web-components-date-time-picker,web-components-record-editor,web-components-markdown-editor,web-components-org-editor,web-components-locale-translations",
+    "web-components-link-picker,web-components-locale-picker,web-components-menu-picker,web-components-motion-picker,web-components-search-picker,web-components-settings-picker",
+    "web-components-picker-bar,web-components-share-picker,web-components-text-size-picker,web-components-theme-picker,web-components-time-zone-picker",
+    "alpine-calendar,alpine-data-grid,alpine-gantt-chart,alpine-kanban-board,alpine-markdown-editor,alpine-org-editor",
+    "angular-data-grid,angular-calendar,angular-color-picker,angular-filter,angular-kanban-board",
+    "angular-gantt-chart,angular-date-time-picker,angular-record-editor,angular-markdown-editor,angular-org-editor,angular-locale-translations",
+    "angular-link-picker,angular-locale-picker,angular-menu-picker,angular-motion-picker,angular-search-picker,angular-settings-picker",
+    "angular-picker-bar,angular-share-picker,angular-text-size-picker,angular-theme-picker,angular-time-zone-picker",
+    "nunjucks-data-grid,nunjucks-calendar,nunjucks-color-picker,nunjucks-filter,nunjucks-kanban-board",
+    "nunjucks-gantt-chart,nunjucks-date-time-picker,nunjucks-listbox-behavior,nunjucks-markdown-editor,nunjucks-org-editor,nunjucks-locale-translations",
+    "nunjucks-link-picker,nunjucks-locale-picker,nunjucks-menu-picker,nunjucks-motion-picker,nunjucks-search-picker,nunjucks-settings-picker",
+    "nunjucks-picker-bar,nunjucks-share-picker,nunjucks-text-size-picker,nunjucks-theme-picker,nunjucks-time-zone-picker",
+    "blazor-headless-identifiers,blazor-calendar,blazor-color-picker,blazor-data-grid,blazor-date-time-picker,blazor-filter",
+    "blazor-gantt-chart,blazor-kanban-board,blazor-link-picker,blazor-locale-picker,blazor-locale-translations,blazor-markdown-editor",
+    "blazor-menu-picker,blazor-motion-picker,blazor-org-editor,blazor-picker-bar,blazor-search-picker,blazor-settings-picker",
+    "blazor-share-picker,blazor-text-size-picker,blazor-theme-picker,blazor-time-zone-picker",
+];
+const APPS = {
+    unit: ["svelte-sveltekit", "react-next", "vue-nuxt", "angular", "html-css-js"],
+    axe: ["react-next", "vue-nuxt", "angular", "html-css-js", "blazor-web", "solid"],
+};
+const BROWSER_SUITES = ["data-grid", "markdown-editor", "org-editor", "record-editor", "record-editor-ports"];
+
+// Read by bin/test and the other jobs that always run, and by nothing else.
+const DOCUMENTS = /^(docs|spec|LICENSES|help|compare|test\/generators|\.claude)\/|^\.github\/(?!workflows\/ci\.yml$)|^subprojects\.tsv$/;
+const CI = ".github/workflows/ci.yml";
+
+const subprojects = fs
+    .readFileSync(path.join(top, "subprojects.tsv"), "utf8")
+    .trim()
+    .split("\n")
+    .slice(1)
+    .map((line) => {
+        const [dir, kind, framework, , , uses] = line.split("\t");
+        return { dir, kind, framework, uses: uses === "-" ? [] : uses.split(" ") };
+    });
+const known = new Map(subprojects.map((sub) => [sub.dir, sub]));
+
+const once = (make) => {
+    let made;
+    return () => (made ??= make());
+};
+
+/** The subprojects that use each subproject, by manifest or by path. */
+const users = once(() => {
+    const map = new Map(subprojects.map((sub) => [sub.dir, new Set()]));
+    for (const sub of subprojects) for (const used of sub.uses) map.get(used)?.add(sub.dir);
+    const paths = git("grep", "-oE", "[.][.][/\\\\]lily-design-system-[a-z0-9-]+", "--", `${PREFIX}*`, ":!*.md");
+    for (const line of paths.split("\n")) {
+        const [, by, used] = line.match(/^(lily-design-system-[a-z0-9-]+)\/.*:\.\.[/\\](lily-design-system-[a-z0-9-]+)$/) ?? [];
+        if (by && by !== used) map.get(used)?.add(by);
+    }
+    // An example app copies files of its framework's packages when it is built, which no manifest says.
+    for (const app of subprojects.filter((sub) => sub.kind === "example"))
+        for (const sub of subprojects) if (sub.framework === app.framework && sub !== app) map.get(sub.dir).add(app.dir);
+    // The examples in an identifiers package are type-checked with its main catalog, and Alpine's documents with HTML's.
+    for (const sub of subprojects)
+        if (sub.kind === "identifiers") map.get(`${PREFIX}${sub.framework}-headless`).add(sub.dir);
+    map.get(`${PREFIX}html-headless`).add(`${PREFIX}alpine-headless`);
+    return map;
+});
+
+/** The scripts in bin/ that a package's own jobs run, directly or through another script. */
+const packageScripts = once(() => {
+    const source = new Map();
+    for (const file of git("ls-files", "--cached", "--others", "--exclude-standard", "bin").trim().split("\n")) {
+        if (!fs.existsSync(path.join(top, file)) || /\.(json|pyc)$/.test(file)) continue;
+        const code = fs.readFileSync(path.join(top, file), "utf8").split("\n").filter((line) => !/^\s*(#|\/\/)/.test(line));
+        source.set(file.slice(4), code.join("\n"));
+    }
+    const calls = (code, name) => new RegExp(`(bin[/"', ]+|\\./)${name.replaceAll(".", "\\.")}(?![\\w.-])`).test(code);
+    const named = git("grep", "-hoE", "bin/[a-z][a-z0-9.-]+", "--", `${PREFIX}*`, "shared", CI, ":!*.md");
+    const found = new Set(["ci", ...named.split("\n").map((name) => name.slice(4))].filter((name) => source.has(name)));
+    // The jobs that always run call these, and through them every other check.
+    const always = new Set(["test", "new-component.test", "affected-jobs.test"]);
+    for (const name of always) found.delete(name);
+    for (const name of found) for (const other of source.keys()) if (!always.has(other) && calls(source.get(name), other)) found.add(other);
+    return found;
+});
+
+/** The directories these files change, or the reason that everything is needed. */
+function changedParts(files) {
+    const dirs = new Set();
+    for (const file of files) {
+        const dir = file.split("/")[0];
+        // The examples in a component's documentation are compiled; other Markdown is only read by the jobs that always run.
+        if (file.endsWith(".md") && !/^lily-design-system-[^/]*headless[^/]*\/(components|docs)\//.test(file)) continue;
+        if (DOCUMENTS.test(file)) continue;
+        if (dir === "bin" && !packageScripts().has(file.replace(/^bin\/([^/]*?)(\.allow)?(\.json)?$/, "$1"))) continue;
+        if (dir === SITE) dirs.add(file.startsWith(`${SITE}/static/r/`) ? "registry" : "site");
+        else if (!known.has(dir)) return { all: `${file} is not part of one subproject` };
+        else if (known.get(dir).kind === "neutral") return { all: `every framework uses ${dir}` };
+        else dirs.add(dir);
+    }
+    return { dirs };
+}
+
+function plan(files) {
+    const changed = typeof files === "string" ? { all: files } : changedParts(files);
+    const affected = new Set(changed.dirs);
+    if (!changed.all && affected.size) {
+        const by = users();
+        for (const dir of affected) for (const user of by.get(dir) ?? []) affected.add(user);
+    }
+    const hit = (test) => Boolean(changed.all) || subprojects.some((sub) => affected.has(sub.dir) && test(sub));
+    const is = (...names) => hit((sub) => names.includes(sub.dir.slice(PREFIX.length)));
+    const frameworks = [...new Set(subprojects.filter((s) => s.kind === "helper" && s.framework !== "blazor").map((s) => s.framework))];
+    const web = subprojects.filter((s) => (s.kind === "headless" || s.kind === "identifiers") && !["blazor", "html"].includes(s.framework));
+    const jobs = {
+        "helper-packages": frameworks.filter((fw) => hit((s) => s.framework === fw && ["helper", "headless"].includes(s.kind))),
+        headless: web.map((s) => s.dir).filter((dir) => is(dir.slice(PREFIX.length))),
+        "html-headless": is("html-headless", "html-headless-identifiers"),
+        "dotnet-tests": is("blazor-headless", "blazor-headless-identifiers", "blazor-web-examples", "maui"),
+        "dotnet-helper-packages": hit((s) => s.framework === "blazor" && s.kind === "helper"),
+        "example-smoke": is("svelte-sveltekit-examples"),
+        "example-unit-tests": APPS.unit.filter((app) => is(`${app}-examples`)).map((app) => `${PREFIX}${app}-examples`),
+        "accessibility-examples": APPS.axe.filter((app) => is(`${app}-examples`)).map((app) => `${PREFIX}${app}-examples`),
+        "eleventy-example": is("nunjucks-eleventy-examples"),
+        "alpine-examples": is("alpine-examples"),
+        "consumer-smoke": hit((s) => ["headless", "identifiers", "helper"].includes(s.kind) && !["blazor", "alpine"].includes(s.framework)),
+        "shadcn-registry": is("react-headless") || affected.has("registry"),
+        "coverage-floor": COVERAGE.map((suites) => suites.split(",").filter((name) => (name === "shared" ? Boolean(changed.all) : is(name))).join(",")).filter(Boolean),
+        "site-build": affected.has("site") || affected.has("registry") || is("svelte-headless"),
+        "helper-browser-suites": BROWSER_SUITES.filter((suite) => hit((s) => s.kind === "helper" && s.dir.endsWith(`-${suite.replace("-ports", "")}`))),
+    };
+    const reason = changed.all ? `everything: ${changed.all}` : affected.size ? `${affected.size} parts are affected` : "no code changed";
+    return { reason, jobs };
+}
+
+/** Whether a manifest's own version changed between two commits: a release. */
+function releases(from, to) {
+    const manifests = ["package.json", "*.csproj", "Directory.Build.props"].map((name) => `:(glob)${PREFIX}*/**/${name}`);
+    const diff = git("diff", "--unified=0", from, to, "--", ...manifests);
+    return /^[+]\s*(?:"version":|<Version>)/m.test(diff);
+}
+
+function filesSince(from) {
+    if (releases(from, "HEAD")) return "a package version changed";
+    return git("diff", "--name-only", "--no-renames", "-z", from, "HEAD").split("\0").filter(Boolean);
+}
+
+function lastGreen() {
+    const runs = JSON.parse(
+        execFileSync("gh", ["run", "list", "--workflow", "ci.yml", "--branch", "main", "--status", "success", "--limit", "20", "--json", "headSha"], { cwd: top, encoding: "utf8" }),
+    );
+    for (const { headSha } of runs)
+        try {
+            git("merge-base", "--is-ancestor", headSha, "HEAD");
+            return headSha;
+        } catch {
+            // Not in this history, or not fetched: the next one.
+        }
+    return null;
+}
+
+function main(args) {
+    const output = args.includes("--github-output");
+    args = args.filter((arg) => arg !== "--github-output");
+    let files;
+    let from = "";
+    if (args[0] === "--all" && args.length === 1) files = "asked for";
+    else if (args[0] === "--files") files = args.slice(1);
+    else if (args[0] === "--base" && args.length === 2) files = filesSince((from = git("merge-base", args[1], "HEAD").trim()));
+    else if (args[0] === "--since-green" && args.length === 1) {
+        from = lastGreen() ?? "";
+        files = from ? filesSince(from) : "no passing run on main was found";
+    } else {
+        console.error("usage: bin/affected-jobs --all | --base <commit> | --since-green | --files <path> ... [--github-output]");
+        process.exit(2);
+    }
+    const { reason, jobs } = plan(files);
+    console.error(`affected-jobs: ${reason}${from ? ` (since ${from.slice(0, 10)})` : ""}`);
+    for (const [job, value] of Object.entries(jobs))
+        if (output) console.log(`${job}=${JSON.stringify(value)}`);
+        else console.log(`${job.padEnd(24)} ${Array.isArray(value) ? value.join(" ") || "-" : value ? "yes" : "-"}`);
+}
+
+if (require.main === module) main(process.argv.slice(2));
+
+module.exports = { plan, COVERAGE };

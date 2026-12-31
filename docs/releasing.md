@@ -177,7 +177,9 @@ identified release commits; earlier history has no tags.
    imported.
 4. **Full CI green**: push the commit to `main` and wait for a complete, unskipped
    `CI` run to succeed. `publish.yml` enforces this via `bin/check-ci-green`,
-   which rejects failed, incomplete, or partial/skipped-job runs. Locally,
+   which rejects failed, incomplete, or partial/skipped-job runs. A push runs only the jobs its change needs
+   (`bin/affected-jobs`), and all of them when it changes a package version, as a release commit does. For any other
+   commit, start a whole run with `bin/ci --remote --dispatch` first. Locally,
    `bin/ci --verify-receipt` verifies `.ci/receipt.json` with no environment-variable
    override (`LILY_PUBLISH_WITHOUT_RECEIPT` was removed on 2026-11-30).
 5. **Publish via `publish.yml` only**: trigger a manual `workflow_dispatch` of

@@ -1447,9 +1447,11 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
-- [ ] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
+- [x] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
       `bin/release` already reads) and the other jobs skip. `bin/check-ci-green` accepts a job skipped as unaffected, or a
       release commit always gets the full run, so a publish still rests on full CI for what it ships.
+      Done 2026-12-31: `bin/affected-jobs` (tested by `bin/affected-jobs.test`), measured from the last commit that passed. A changed package
+      version, a run by hand and a weekly run need every job; `bin/check-ci-green` still refuses a run that skipped one.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P85-T1, P85-T2, P85-T3, P85-T4, P85-T5, P85-T6, P85-T7, P85-T8, P85-T9, P85-T10, P85-T11, P85-T12, P85-T14, P85-T15, P85-T16, P85-T17, P85-T18, P85-T34, P85-T35, P85-T36, P85-T19, P85-T20, P85-T23, P85-T24, P85-T37, P85-T25, P85-T26, P85-T31, P85-T29, P85-T30, P85-T22, P85-T21, P85-T13, P85-T32, P85-T33._
 

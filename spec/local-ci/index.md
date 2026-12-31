@@ -24,17 +24,17 @@ What runs where today, what it costs, what is red and why, the realistic options
 
 ## What runs where today (measured 2026-11-04)
 
-| Fact                                                                                                                                                                                                                                     | Source                               |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| The repository is public.                                                                                                                                                                                                                | `gh repo view`                       |
-| One workflow file, `.github/workflows/ci.yml` (589 lines, 13 jobs, four of them matrices), and a tag-gated `publish.yml`. No GitLab or CodeFloe pipeline exists.                                                                         | the files                            |
-| The 13 jobs: `verify`, `lint`, `helper-packages`, `headless`, `html-headless`, `dotnet-tests`, `dotnet-helper-packages`, `example-smoke`, `eleventy-example`, `alpine-examples`, `consumer-smoke`, `shadcn-registry`, `spell-check`.     | `ci.yml`                             |
-| Triggers: every push to `main` and every pull request to `main`. A `concurrency` group cancels a superseded run, every job has a `timeout-minutes`, and a Markdown-only push skips the test matrices (P24-T4, 2026-11-09).               | `ci.yml`                             |
-| Wall time of a run: 14 to 23 minutes (the 13 job definitions expand through four matrices).                                                                                                                                              | `gh run list`, last 7 runs           |
-| Of the last 200 `CI` runs (since 2026-10-18), 188 failed and 10 passed. The last green run was `cff2dbc9b` on 2026-10-18; the first failure after it (`6a27fce73`) was the spell check alone. Red has been the normal state for 17 days. | `gh run list`, 2026-11-04            |
-| No git hooks are installed in the working copy, and `core.hooksPath` is unset. Nothing runs before a push.                                                                                                                               | `.git/hooks`, `git config`           |
-| Docker is installed locally; `act`, `gitlab-ci-local` and `lefthook` are not.                                                                                                                                                            | `which`                              |
-| Publishing is already local: `bin/publish-helpers` and `bin/publish-headless` run on the maintainer's machine (no `NPM_TOKEN` in CI); CI's `publish.yml` is a dry run unless dispatched with `real`.                                     | [releasing](../../docs/releasing.md) |
+| Fact                                                                                                                                                                                                                                           | Source                               |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| The repository is public.                                                                                                                                                                                                                      | `gh repo view`                       |
+| One workflow file, `.github/workflows/ci.yml` (589 lines, 13 jobs, four of them matrices), and a tag-gated `publish.yml`. No GitLab or CodeFloe pipeline exists.                                                                               | the files                            |
+| The 13 jobs: `verify`, `lint`, `helper-packages`, `headless`, `html-headless`, `dotnet-tests`, `dotnet-helper-packages`, `example-smoke`, `eleventy-example`, `alpine-examples`, `consumer-smoke`, `shadcn-registry`, `spell-check`.           | `ci.yml`                             |
+| Triggers: every push to `main` and every pull request to `main`. A `concurrency` group cancels a superseded run, every job has a `timeout-minutes`, and a push runs only the jobs its change needs (`bin/affected-jobs`, P85-T28, 2026-12-31). | `ci.yml`                             |
+| Wall time of a run: 14 to 23 minutes (the 13 job definitions expand through four matrices).                                                                                                                                                    | `gh run list`, last 7 runs           |
+| Of the last 200 `CI` runs (since 2026-10-18), 188 failed and 10 passed. The last green run was `cff2dbc9b` on 2026-10-18; the first failure after it (`6a27fce73`) was the spell check alone. Red has been the normal state for 17 days.       | `gh run list`, 2026-11-04            |
+| No git hooks are installed in the working copy, and `core.hooksPath` is unset. Nothing runs before a push.                                                                                                                                     | `.git/hooks`, `git config`           |
+| Docker is installed locally; `act`, `gitlab-ci-local` and `lefthook` are not.                                                                                                                                                                  | `which`                              |
+| Publishing is already local: `bin/publish-helpers` and `bin/publish-headless` run on the maintainer's machine (no `NPM_TOKEN` in CI); CI's `publish.yml` is a dry run unless dispatched with `real`.                                           | [releasing](../../docs/releasing.md) |
 
 ### Why CI is red (one run read in detail, 2026-11-04)
 
@@ -159,6 +159,11 @@ _2026-11-25 (P48-T6):_ a `--full` run skips `consumer-smoke`, so the gate also n
 `LILY_CI_ALLOW_CONSUMER_SMOKE=1 bin/ci --job consumer-smoke` from a clean tree, recorded in the git directory all worktrees share,
 or GitHub's job succeeding (a skipped one does not count). It says which. A Markdown-only push skips the test matrices on GitHub
 only when CI passed on the commit before it.
+_2026-12-31 (P85-T28):_ `bin/affected-jobs` replaced that rule. GitHub's first job asks it which jobs the change needs: those of each
+changed subproject and of every subproject that uses it, by manifest (`subprojects.tsv`) or by a path in its code. The change is
+measured from the last commit on `main` whose CI passed, so a failed or replaced run leaves nothing untested. Whatever it does not
+recognise needs everything, and so do a changed package version, a run by hand and the weekly run on Sunday. A publish still
+needs a run that skipped nothing (`bin/check-ci-green`).
 
 ### 6. A clean-room mode
 

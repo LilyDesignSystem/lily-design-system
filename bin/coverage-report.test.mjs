@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -152,8 +153,10 @@ fs.writeFileSync(dir + "/coverage-summary.json", JSON.stringify(summary));
 test("CI measures every package in the floor exactly once", () => {
     const floor = readFileSync(new URL("../coverage-floor.tsv", import.meta.url), "utf8");
     const workflow = readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8");
-    const job = workflow.split("\n  coverage-floor:")[1].split("\n    steps:")[0];
-    const groups = [...job.matchAll(/^ +- ([a-z,-]+)$/gm)].flatMap((match) => match[1].split(","));
+    // The runners are listed in bin/affected-jobs, which picks the ones a change needs (tasks.md P85-T28).
+    const groups = createRequire(import.meta.url)("./affected-jobs").COVERAGE.flatMap((suites) =>
+        suites.split(","),
+    );
     const keys = floor
         .split("\n")
         .filter((row) => row && !row.startsWith("#"))
