@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// bin/archive-finished-tasks moves finished tasks and loses nothing (tasks.md P107-T11).
+"use strict";
+
+const assert = require("node:assert");
+const { archive } = require("./archive-finished-tasks");
+
+const tasks = `# Tasks
+
+Rules.
+
+## Phase 1 — All done (2026-01-01)
+
+- [x] **P1-T1 First.** Words
+      and more.
+
+## Phase 2 — Mixed (2026-01-02)
+
+An introduction.
+
+- [x] **P2-T1 Done.** One
+lazy line.
+
+      An indented paragraph.
+- [ ] **P2-T2 Open.**
+  - [x] a finished step
+- [x] P2-T3 Plain.
+- [x] (a note (2026)) **P2-T5 Noted.**
+- [x] **P2-T6 Done, but for a step.**
+  - [ ] an open step
+
+A closing remark.
+
+- [x] Done, with no number.
+`;
+const old = "# Archive\n\n## Phase 0 — Old\n\n- [x] **P0-T1 Old.**\n";
+const first = archive(tasks, old);
+
+assert.deepStrictEqual(first.moved, ["P1-T1", "P2-T1", "P2-T3", "P2-T5"]);
+assert.ok(!first.tasks.includes("## Phase 1"), "a finished phase moves whole");
+assert.ok(first.archive.includes("## Phase 1 — All done (2026-01-01)\n\n- [x] **P1-T1 First.** Words\n      and more."));
+assert.ok(first.archive.includes("## From Phase 2 — Mixed (2026-01-02)\n\n- [x] **P2-T1 Done.** One\nlazy line.\n\n      An indented paragraph.\n- [x] P2-T3 Plain."));
+for (const text of ["An introduction.", "- [ ] **P2-T2 Open.**\n  - [x] a finished step", "A closing remark.", "- [x] Done, with no number.", "P2-T1, P2-T3, P2-T5._", "- [x] **P2-T6 Done, but for a step.**\n  - [ ] an open step"])
+    assert.ok(first.tasks.includes(text), `stays: ${text}`);
+const both = `${first.tasks}\n${first.archive}`;
+for (const line of [...tasks.split("\n"), ...old.split("\n")]) assert.ok(both.includes(line), `lost: ${line}`);
+
+const again = archive(first.tasks, first.archive);
+assert.deepStrictEqual(again, { tasks: first.tasks, archive: first.archive, moved: [] }, "nothing to move changes nothing");
+
+// A task finished later joins its phase's earlier ones, before the next heading, and the line of numbers grows.
+const later = archive(first.tasks.replace("- [ ] **P2-T2", "- [x] **P2-T2") + "- [ ] **P2-T4 New.**\n", `${first.archive}\n## Phase 9 — Last\n\n- [x] **P9-T1 Last.**\n`);
+assert.deepStrictEqual(later.moved, ["P2-T2"]);
+assert.ok(later.tasks.includes("P2-T1, P2-T3, P2-T5, P2-T2._"));
+assert.ok(later.archive.indexOf("P2-T2 Open") > later.archive.indexOf("P2-T3 Plain"));
+assert.ok(later.archive.indexOf("P2-T2 Open") < later.archive.indexOf("## Phase 9"));
+console.log("archive-finished-tasks.test: OK");

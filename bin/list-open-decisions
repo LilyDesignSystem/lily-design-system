@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// Write docs/open-decisions.md: what waits for the maintainer, from the open tasks in tasks.md (tasks.md P107-T11).
+//
+// A task that waits ends with three lines, each a sentence or two:
+//
+//   Decision: the question            (or "Action: what only the maintainer can do")
+//   Advice: what the writer would do, and why
+//   Blocks: what waits for it         ("nothing" when nothing does)
+//
+// Usage:
+//   bin/list-open-decisions            write the page
+//   bin/list-open-decisions --check    exit 1 when it is stale, or a task marked "(maintainer decision)" lacks the lines (in bin/test)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const PAGE = path.join(top, "docs", "open-decisions.md");
+const check = process.argv.includes("--check");
+
+const waiting = [];
+const errors = [];
+let task = null;
+for (const line of fs.readFileSync(path.join(top, "tasks.md"), "utf8").split("\n")) {
+    const start = line.match(/^\s*- \[([ x])\] (?:\(.*?\) )?(?:\*\*|_\*)?(P\d+-T\d+[a-z]?)\b/);
+    if (start) {
+        task = { id: start[2], open: start[1] === " ", asks: /\(maintainer decision[).;]/i.test(line), field: null };
+        waiting.push(task);
+        continue;
+    }
+    if (/^#/.test(line)) task = null;
+    if (!task) continue;
+    const field = line.match(/^\s+(Decision|Action|Advice|Blocks): (.*)$/);
+    if (field) task[(task.field = field[1])] = field[2];
+    else if (/^\s+\S/.test(line) && task.field) task[task.field] += ` ${line.trim()}`;
+    else task.field = null;
+}
+
+const open = waiting.filter((t) => t.open && (t.Decision || t.Action || t.asks));
+for (const t of open)
+    if (!(t.Decision || t.Action) || !t.Advice || !t.Blocks)
+        errors.push(`${t.id} waits for the maintainer but lacks a "Decision:" (or "Action:"), "Advice:" or "Blocks:" line`);
+
+const idle = (t) => /^nothing\b/i.test(t.Blocks ?? "");
+const entries = (list) =>
+    list
+        .map((t) => `- **${t.id}** ${t.Decision ?? t.Action}\n  - Advice: ${t.Advice}${idle(t) ? "" : `\n  - Unblocks: ${t.Blocks}`}`)
+        .join("\n");
+const actions = open.filter((t) => t.Action);
+const decisions = open.filter((t) => t.Decision);
+const page = `# Open decisions
+
+<!-- Written by bin/list-open-decisions from tasks.md. Do not edit: change the task. -->
+
+What waits for the maintainer: ${actions.length} things that only a person can do, and ${decisions.length} questions. Each has the advice of whoever wrote
+the task. The number leads to the whole story in [tasks.md](../tasks.md). To answer, write the choice in the task, or tell
+an agent "P22-T3: no".
+
+## Only you can do
+
+${entries([...actions.filter((t) => !idle(t)), ...actions.filter(idle)])}
+
+## Questions that hold up other work
+
+${entries(decisions.filter((t) => !idle(t)))}
+
+## Questions that can wait
+
+${entries(decisions.filter(idle))}
+`.replace(/\n{3,}/g, "\n\n");
+
+if (errors.length) {
+    for (const e of errors) console.error(`list-open-decisions: ${e}`);
+    process.exit(1);
+}
+if (check) {
+    if (!fs.existsSync(PAGE) || fs.readFileSync(PAGE, "utf8") !== page) {
+        console.error("list-open-decisions: docs/open-decisions.md is stale; run bin/list-open-decisions");
+        process.exit(1);
+    }
+} else fs.writeFileSync(PAGE, page);
+console.log(`list-open-decisions: ${actions.length} actions and ${decisions.length} decisions${check ? "" : " -> docs/open-decisions.md"}`);

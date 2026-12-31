@@ -5,6 +5,7 @@ import { readdirSync } from "node:fs";
 const tooling = new Set([
     "aria-baseline.ts",
     "benchmarks.bench.ts",
+    "blazor-module-page.mjs",
     "clinical-transitions.ts",
     "coverage-sources.mjs",
     "fast-check-seed.setup.ts",

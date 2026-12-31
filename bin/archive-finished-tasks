@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// Move finished tasks from tasks.md to tasks-archive.md, word for word, so that tasks.md holds the open work (tasks.md P107-T11).
+//
+// A phase whose every task is done moves whole. In a phase with open tasks, the done ones move under "## From Phase N" in the
+// archive, and the phase keeps a line with their numbers. Text that belongs to no task stays where it is. Running it again
+// moves what has been finished since; it changes nothing when there is nothing to move.
+//
+// Usage: bin/archive-finished-tasks [--dry-run]
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const TASKS = path.join(top, "tasks.md");
+const ARCHIVE = path.join(top, "tasks-archive.md");
+const NOTE = "_Done, now in [tasks-archive.md](tasks-archive.md):";
+const PHASE = /^## Phase (\d+) — /;
+
+/** Splits a phase's lines into tasks and the text between them. A task ends at the next task, or at text after a blank line. */
+function blocksOf(lines) {
+    const blocks = [];
+    let block = null;
+    lines.forEach((line, i) => {
+        const task = line.match(/^- \[([ x])\] (?:(?:\(.*?\) )?(?:\*\*|_\*)?(P\d+-T\d+[a-z]?))?/);
+        if (task) blocks.push((block = { done: task[1] === "x", id: task[2], lines: [] }));
+        else if (!block || (block.done !== undefined && /^\S/.test(line) && lines[i - 1] === ""))
+            blocks.push((block = { lines: [] }));
+        block.lines.push(line);
+    });
+    return blocks;
+}
+
+const trimmed = (lines) => lines.join("\n").replace(/^\n+|\s+$/g, "");
+
+/** The two files' new text. Exported for the test. */
+function archive(tasks, archived) {
+    const moved = [];
+    const kept = [];
+    let store = archived.trimEnd();
+    const add = (heading, body) => {
+        const at = store.split("\n").indexOf(heading);
+        if (at === -1) store += `\n\n${heading}\n\n${body}`;
+        else {
+            const lines = store.split("\n");
+            let end = lines.findIndex((line, i) => i > at && line.startsWith("## "));
+            if (end === -1) end = lines.length;
+            store = [trimmed(lines.slice(0, end)), body, "", ...lines.slice(end)].join("\n").trimEnd();
+        }
+    };
+    for (const section of tasks.trimEnd().split(/\n(?=## )/)) {
+        const [heading, ...rest] = section.split("\n");
+        const blocks = blocksOf(rest);
+        // These stay: a done task with an open step, and one without a number, which the line that is left could not name.
+        const open = (block) => block.done === false || block.lines.some((line) => /^\s*- \[ \]/.test(line));
+        const movable = blocks.filter((block) => block.done && block.id && !open(block));
+        if (!PHASE.test(heading) || !movable.length) {
+            kept.push(section);
+            continue;
+        }
+        moved.push(...movable.map((block) => block.id));
+        if (!blocks.some(open)) {
+            add(heading, trimmed(rest));
+            continue;
+        }
+        const [, number] = heading.match(PHASE);
+        add(`## From Phase ${number} — ${heading.replace(PHASE, "")}`, movable.map((block) => trimmed(block.lines)).join("\n"));
+        const left = blocks.filter((block) => !movable.includes(block)).flatMap((block) => block.lines);
+        const note = left.findIndex((line) => line.startsWith(NOTE));
+        const before = note === -1 ? [] : left[note].slice(NOTE.length, -2).trim().split(", ");
+        const line = `${NOTE} ${[...before, ...movable.map((block) => block.id)].join(", ")}._`;
+        if (note === -1) left.push("", line);
+        else left[note] = line;
+        kept.push(`${heading}\n\n${trimmed(left).replace(/\n{3,}/g, "\n\n")}\n`);
+    }
+    return { tasks: `${kept.map((section) => section.trimEnd()).join("\n\n")}\n`, archive: `${store}\n`, moved };
+}
+
+if (require.main === module) {
+    const result = archive(fs.readFileSync(TASKS, "utf8"), fs.readFileSync(ARCHIVE, "utf8"));
+    if (!process.argv.includes("--dry-run") && result.moved.length) {
+        fs.writeFileSync(ARCHIVE, result.archive);
+        fs.writeFileSync(TASKS, result.tasks);
+    }
+    console.log(`archive-finished-tasks: ${result.moved.length} tasks moved; tasks.md is ${Math.round(result.tasks.length / 1000)} KB`);
+}
+
+module.exports = { archive };
