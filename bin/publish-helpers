@@ -9,7 +9,7 @@
 #
 # Usage:
 #   bin/publish-helpers --dry-run     # validate tarballs/packs, publish nothing
-#   bin/publish-helpers --nuget-only  # publish only the 5 Blazor packages (real)
+#   bin/publish-helpers --nuget-only  # publish only the Blazor packages (real)
 #   bin/publish-helpers --nuget-only --dry-run  # same, dry-run
 #   bin/publish-helpers               # publish everything for real
 #
