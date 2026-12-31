@@ -8,7 +8,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 - **Fixed: a change made in the first moments is kept** (tasks.md P108-T10). The grid reads its saved view after the first
   render. A sort, a column hidden, moved or resized before that read came back was replaced by the saved view, on screen and
-  in storage. The rest of the saved view is still restored.
+  in storage. The rest of the saved view is still restored. And a `StorageKey` changed while `OnViewRestore` runs no longer
+  has the old key's view put over the new one.
 
 - **Fixed: a saved view that cannot be read or written now says so** (tasks.md P108-T14). A script that could not be loaded,
   or an error in your `OnViewRestore` or `SortChanged` handler, was silently ignored there. It now reaches your app, as other

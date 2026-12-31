@@ -1282,6 +1282,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
             var hidable = Columns.Count == 0 ? null : Columns.Where(c => c.Hidable && Labels.ColumnVisibility is not null).Select(c => c.Id).ToList();
             var (saved, report) = DataGridViewStates.Check(raw, Columns.Select(c => c.Id).ToList(), hidable, StorageUpgrade);
             if (report is not null) await OnViewRestore.InvokeAsync(report);
+            if (key != _restoredKey) return; // or while the handler ran
             if (saved is not null)
             {
                 foreach (var id in _columnWidths.Keys.Where(id => !_widthsChosen.Contains(id)).ToList()) _columnWidths.Remove(id);
@@ -1291,22 +1292,19 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
                     _hiddenColumnIds.RemoveWhere(id => !_visibilityChosen.Contains(id));
                     foreach (var id in saved.HiddenColumnIds) if (!_visibilityChosen.Contains(id)) _hiddenColumnIds.Add(id);
                 }
-                if (saved.Sort is { } sort && !_sortChosen)
-                {
-                    Sort = sort;
-                    await SortChanged.InvokeAsync(Sort);
-                }
                 if (saved.ColumnOrder is not null && !_orderChosen) ColumnOrder = saved.ColumnOrder;
+                var sorted = saved.Sort is not null && !_sortChosen;
+                if (sorted) Sort = saved.Sort!;
                 Recompute();
                 StateHasChanged();
+                if (sorted) await SortChanged.InvokeAsync(Sort); // last: nothing of this view is applied after the app's code
             }
         }
         finally
         {
             if (key == _restoredKey) _reading = false;
         }
-        if (key != _restoredKey) return;
-        await PersistAsync();
+        await PersistAsync(); // which writes nothing while a newer key is still being read
     }
 
     // The script ignores a full or blocked storage itself, so nothing is caught here: ScriptModule ignores only a missing page,

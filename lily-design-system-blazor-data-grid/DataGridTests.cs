@@ -683,6 +683,59 @@ public class DataGridTests : BunitContext
             .Add(x => x.OnViewRestore, (DataGridViewStateReport _) => throw new System.InvalidCastException("the app's own"))));
     }
 
+    // A view read for a key that has since been replaced is not put on screen (P108-T10). Saved under "a": email first.
+    private const string EmailFirst = """{"version":1,"columnWidths":{"gone":1},"columnOrder":["email","name"]}""";
+
+    [Fact]
+    public async Task A_View_Read_For_A_Key_Since_Replaced_Is_Not_Applied()
+    {
+        DefaultWaitTimeout = System.TimeSpan.FromSeconds(60);
+        var first = Dom.Setup<string?>("readStorage", "lily-dg-a");
+        Dom.Setup<string?>("readStorage", "lily-dg-b").SetResult(null);
+        var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-dg-a"));
+        cut.Render(p => p.Add(x => x.StorageKey, "lily-dg-b"));
+        await cut.InvokeAsync(() => first.SetResult(EmailFirst));
+        await cut.InvokeAsync(() => { });
+        Assert.Equal("Bob", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+        Assert.DoesNotContain(Writes, w => w.Contains("\"email\",\"name\""));
+    }
+
+    [Fact]
+    public async Task A_Key_Replaced_While_OnViewRestore_Runs_Keeps_The_New_Keys_View()
+    {
+        DefaultWaitTimeout = System.TimeSpan.FromSeconds(60);
+        Dom.Setup<string?>("readStorage", "lily-dg-a").SetResult(EmailFirst);
+        Dom.Setup<string?>("readStorage", "lily-dg-b").SetResult(null);
+        var handled = new TaskCompletionSource();
+        var cut = Render(configure: p => p
+            .Add(x => x.StorageKey, "lily-dg-a")
+            .Add(x => x.OnViewRestore, (DataGridViewStateReport _) => handled.Task));
+        cut.Render(p => p.Add(x => x.StorageKey, "lily-dg-b"));
+        await cut.InvokeAsync(() => handled.SetResult());
+        await cut.InvokeAsync(() => { });
+        Assert.Equal("Bob", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+        Assert.DoesNotContain(Writes, w => w.Contains("\"email\",\"name\""));
+    }
+
+    [Fact]
+    public void Taking_Away_The_StorageKey_Stops_Saving()
+    {
+        var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-dg-off"));
+        var saved = Writes.Count;
+        cut.Render(p => p.Add(x => x.StorageKey, (string?)null));
+        cut.Find(".data-grid-sort-button").Click();
+        Assert.Equal(saved, Writes.Count);
+    }
+
+    [Fact]
+    public void A_Resize_Handle_Leaves_Other_Keys_Alone()
+    {
+        var cut = Render(configure: p => p.Add(x => x.Labels, Labels));
+        var width = cut.Find(".data-grid-resize-handle").GetAttribute("aria-valuenow");
+        cut.Find(".data-grid-resize-handle").KeyDown("ArrowDown");
+        Assert.Equal(width, cut.Find(".data-grid-resize-handle").GetAttribute("aria-valuenow"));
+    }
+
     [Fact]
     public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
     {

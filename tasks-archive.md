@@ -7581,6 +7581,8 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
       skipped the reading-order test when the page had no layout, a 404 included.)_
 - [x] **P108-T14 (P2) The Blazor data grid's saved view hides no error.** _(Done 2026-12-31, unreleased: the rest of P0-1's "catch
       only the prerender and disconnect errors". Two bare catches around the view's read and write stayed after T1.)_
+- [x] **P108-T15 (P2) A replaced `StorageKey` puts no old view on screen.** _(Done 2026-12-31: covering T10's branches, for the
+      coverage floor it broke, showed that a key changed while `OnViewRestore` ran still got the old key's view.)_
 
 ## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
 
