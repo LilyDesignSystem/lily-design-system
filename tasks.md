@@ -1660,8 +1660,6 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
 
 - [ ] P95-T3 A Te Reo Māori label pack, `mi-001`, as an unreviewed draft in every `*-locale-translations` package; ask for
       a native-speaker review.
-- [ ] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
-      needs for 4.5:1, never colour-only meaning.
 - [ ] P95-T9 Native-speaker review of the six official UN languages' label packs (`ar-001`, `zh-001`, `fr-001`,
       `ru-001`, `es-001`; `en-001` is reviewed).
 - [x] (checked 2026-12-18: all nine catalogs set `lang` only when the text is the language's own name, never on a consumer's label;
@@ -1679,7 +1677,7 @@ The catalog stays at 674 (P94): every idea here is a theme, a recipe, a label pa
       dark), Gruvbox, Rosé Pine, Night Owl, Ayu; each licence read and each pair checked.
 - [ ] P95-T15 A `--lily-theme-family` so a picker can offer a family's light and dark pair with "follow the system".
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P95-T1, P95-T2, P95-T4, P95-T5, P95-T6, P95-T7, P95-T11, P95-T16, P95-T17, P95-T18._
+_Done, now in [tasks-archive.md](tasks-archive.md): P95-T1, P95-T2, P95-T4, P95-T5, P95-T6, P95-T7, P95-T11, P95-T16, P95-T17, P95-T18, P95-T8._
 
 ## Phase 96 — Roadmaps trackers of 2026-12-17: staff styling, smaller imports and administration patterns
 

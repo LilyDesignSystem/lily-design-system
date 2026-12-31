@@ -6651,6 +6651,8 @@ behaviour, hide-on-scroll as a component feature.
       arriving after first paint, the picker CSS loaded by script, or hydration), give the buttons their final size in the
       first paint's CSS, and add a Playwright check that their boxes do not change between first paint and hydration (no
       layout shift, CLS 0 for the header).
+- [x] P95-T8 The 17 Sustainable Development Goals colours as a documented chart palette recipe, with the text colour each
+      needs for 4.5:1, never colour-only meaning. _(2026-12-31: [the recipe](docs/patterns/sustainable-development-goals-colours/index.md), with the values from the UN's guide.)_
 
 ## From Phase 96 — Roadmaps trackers of 2026-12-17: staff styling, smaller imports and administration patterns
 

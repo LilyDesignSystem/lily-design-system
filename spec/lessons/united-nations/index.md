@@ -51,7 +51,7 @@ systems" section chooses a font per `lang` for the same scripts UNDP lists, plus
 
 1. **`united-nations` theme** (done 2026-12-17, P95-T1): UNDP blue `#006EB5` primary, `#1F5A95` secondary, the greys and
    status colours above; every pair at least 4.5:1.
-2. **Sustainable Development Goals colours as a documented palette** (P95-T8): the 17 SDG colours are a public, widely used
+2. **Sustainable Development Goals colours as a documented palette** (P95-T8; [written](../../../docs/patterns/sustainable-development-goals-colours/index.md)): the 17 SDG colours are a public, widely used
    categorical palette. Record them as a chart palette recipe, with the contrast each needs for text (several fail 4.5:1 with
    white), never as colour-only meaning.
 3. **The six official UN languages in every label pack** (P95-T9): Arabic, Chinese, English, French, Russian and Spanish are
