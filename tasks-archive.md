@@ -6545,6 +6545,10 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       `[popover]`: `@starting-style`, `transition-behavior: allow-discrete` on `display` and `overlay`, the backdrop,
       and `prefers-reduced-motion`. Check it in three engines, including that focus returns and the page stays inert until
       the close finishes; close P85-T21 with it if it holds.
+- [x] P90-T1 **Every theme rule in a layer.** Done 2026-12-31: the shared sections that sat outside a layer are in `lily-shared`,
+      after `lily`, in all 74 themes (not in `lily` itself, where they would lose to component rules). `bin/check-theme` rule 2 fails
+      a rule in no layer. All 674 demos keep their computed styles in four themes and three modes. Tailwind 4.3.5 utilities beat a
+      linked theme in three engines. Ships in the next themes minor release.
 
 ## From Phase 91 — OpenEMR, second review (2026-12-16)
 

@@ -7,6 +7,12 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Changed (can change how a page looks):** every rule of every theme is now in a cascade layer. About 170 blocks of each theme
+  (reflow guards, target sizes, density, writing systems, text size and motion, forced colours, print) were in no layer, and are now
+  in `lily-shared`, after `lily`. A page without layers of its own looks the same. In a page with them, a layer you name after
+  Lily's, or that first appears after the theme, now beats those rules too, so a Tailwind utility works on a theme loaded by a
+  `<link>`. If your order names only the first three layers, add `lily-shared` after `lily`: otherwise it comes after all your
+  layers. Check that your later layers do not shrink targets or undo the reduced motion rules (tasks.md P90-T1).
 - **Added:** `slice.js`: `sliceCss(css, components)` cuts `components.css` to the components you name, about 8 KB compressed for five
   of them in place of 27 KB (tasks.md P22-T14).
 - **Added:** `components.css`, the component rules once, and `{theme}/theme.css`, a small file of a theme's own values, for

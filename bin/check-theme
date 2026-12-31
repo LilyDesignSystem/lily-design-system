@@ -8,13 +8,13 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      (slug-prefixed), or a helper hook (theme-/locale-/text-size-/
      motion-/share-/date-time-picker). The themes once styled invented hooks
      (`.link`, `.scroll-view`) that no component emits.
-  2. Consumer-wins cascade. Every style rule either lives inside
-     `@layer lily { ... }` (layered styles lose to any unlayered
-     consumer rule, whatever the specificity) or is a top-level
-     `:where()` / `:root` rule (zero specificity). A bare selector
-     outside both mechanisms would beat consumer CSS and is flagged.
-     Nested preludes inside a rule (native CSS nesting) are the rule's
-     own business and are not walked.
+  2. Consumer-wins cascade. Every style rule is inside a cascade layer:
+     `@layer lily`, or `@layer lily-shared` for the shared sections that
+     must beat it (tasks.md P90-T1). Layered styles lose to any unlayered
+     consumer rule, whatever the specificity, and to a layer the consumer
+     names later. An unlayered rule beats every layered consumer rule, a
+     Tailwind utility among them, and is flagged. Nested preludes inside a
+     rule (native CSS nesting) are the rule's own business.
   3. The shared token contract. Each theme declares the full common
      token set (computed once and pinned below), including
      --lily-picker-icon-scale for the helper glyph sizing.
@@ -422,13 +422,11 @@ def selector_classes(css: str):
 
 
 def unwrapped_rules(css: str):
-    """Style-rule preludes that escape both consumer-wins mechanisms.
+    """Preludes of the style rules that are in no cascade layer.
 
-    Walks the brace tree. A prelude is checked when every ancestor block
-    is an at-rule (@layer/@media/@supports...): at top level it must be
-    :where()/:root; inside `@layer lily` anything goes (the layer itself
-    yields to unlayered consumer CSS). Preludes nested inside a style
-    rule are native CSS nesting and are skipped.
+    Walks the brace tree. A rule counts when no ancestor block is an
+    `@layer`; @media, @scope and the like do not make a layer. Preludes
+    nested inside a style rule are native CSS nesting and are skipped.
     """
     bad = []
     stack = []  # each entry: "at-layer" | "at" | "rule"
@@ -446,9 +444,7 @@ def unwrapped_rules(css: str):
                 inside_rule = any(k == "rule" for k in stack)
                 inside_layer = any(k == "at-layer" for k in stack)
                 if sel and not inside_rule and not inside_layer:
-                    ok = sel.startswith(":where(") or sel.startswith(":root")
-                    if not ok:
-                        bad.append(sel.replace("\n", " ")[:60])
+                    bad.append(sel.replace("\n", " ")[:60])
             stack.append(kind)
         elif ch == "}":
             if stack:
@@ -940,7 +936,7 @@ def main() -> int:
 
         # 2. zero specificity
         for sel in unwrapped_rules(css):
-            errors.append(f"{base}: rule not :where()-wrapped: {sel!r}")
+            errors.append(f"{base}: a rule is in no cascade layer; put it in @layer lily or @layer lily-shared: {sel!r}")
 
         # 3. token contract
         declared = set(re.findall(r"(--[a-z0-9-]+)\s*:", css))
@@ -977,7 +973,7 @@ def main() -> int:
            f'[data-theme="{slug}"]' not in css:
             errors.append(f"{base}: no :root[data-theme=\"{slug}\"] guard")
         layered = re.search(
-            r"@layer lily-theme-default, lily-theme-selected;\s*"
+            r"@layer lily-theme-default, lily-theme-selected, lily, lily-shared;\s*"
             r"@layer lily-theme-default \{\s*:where\(:root\) \{[^{}]*\}\s*\}\s*"
             r"@layer lily-theme-selected \{\s*:where\(:root\[data-theme=\"" + re.escape(slug) + r"\"\]\) \{",
             css,
@@ -1278,8 +1274,8 @@ def main() -> int:
                 errors.append(f"{base}: `{' '.join(sel.split())[:80]}` sets display on a class family; add :not([hidden])")
                 break
 
-        # 28. a theme's token layers never set what the unlayered shared sections set (tasks.md P86-T2): an unlayered
-        # declaration beats every layered one, so NHS Wales for patients and for practitioners lost #005AA8 to the shared
+        # 28. a theme's token layers never set what the shared sections set (tasks.md P86-T2): the lily-shared layer
+        # beats the token layers, so NHS Wales for patients and for practitioners lost #005AA8 to the shared
         # link rule. Give the theme's value its own name, as --lily-theme-link, and let the shared rule read it.
         layered, rest, pos = [], [], 0
         for m in re.finditer(r"@layer\s+lily-theme-[\w-]+\s*\{", css):
@@ -1299,7 +1295,7 @@ def main() -> int:
             shared.update(re.findall(r"(--[\w-]+)\s*:", m.group(1)))
         theme_set = set(re.findall(r"(--[\w-]+)\s*:", re.sub(r"/\*.*?\*/", "", "".join(layered), flags=re.S)))
         for prop in sorted(shared & theme_set):
-            errors.append(f"{base}: its token layers set {prop}, which an unlayered shared section also sets and so replaces; give the theme's value its own name (--lily-theme-*) and read it there")
+            errors.append(f"{base}: its token layers set {prop}, which a shared section also sets and so replaces; give the theme's value its own name (--lily-theme-*) and read it there")
 
         # 31. NHS Wales DHCW Light and Dark share one structure (tasks.md P96-T5): after the "Colour scheme roles" block,
         # which holds every colour the two schemes do not share, the stylesheets are the same rule for rule

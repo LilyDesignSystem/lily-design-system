@@ -565,6 +565,18 @@ are checked by `bin/check-theme --contrast`, which reports none of their pairs b
 `tests/high-contrast-themes.spec.ts` measures the page text and a link at 7:1 through the real picker. They share every
 component rule with the other themes: only the token block differs. The picker names come from `DEFAULT_THEME_LABELS`.
 
+## Every rule in a layer (2026-12-31, tasks.md P90-T1)
+
+Every rule of the 74 themes is in one of four cascade layers: `lily-theme-default`, `lily-theme-selected`, `lily` and
+`lily-shared`, lowest first. `lily-shared` holds the shared sections that must beat the component rules (reflow guards, target
+sizes, density, writing systems, preferences, forced colours, print). They were in no layer, so they beat every layered rule of an
+adopter, a Tailwind utility among them. `bin/check-theme` rule 2 fails a rule outside a layer. `preferences.css` stays unlayered,
+so a page's own layers do not switch off a person's choice of text size or motion.
+
+Verified by comparing the computed styles of all 674 demos before and after, in four themes with a mouse, on a touch screen and in
+forced colours (Chromium): no difference that the change caused. `browser-tests/theme-layers.browser.ts` in the Svelte package
+keeps the adopter's side in three engines.
+
 ## Class lists and a theme's own link colour (2026-12-15, tasks.md P85-T23)
 
 A theme matches a family of hooks by suffix, such as every class ending in `-input`. `[class$="-input"]` matches the end of
@@ -573,7 +585,7 @@ component renders when no class is passed. Every suffix selector is written
 `:is([class$="-input"], [class*="-input "])`, which matches a class token ending in the suffix wherever it sits;
 `bin/check-theme` rule 26 fails a bare one.
 
-The shared "Link colour" rule is unlayered, so it beats anything in the token layers. A theme with a link colour of its own
+The shared "Link colour" rule is in `lily-shared`, so it beats anything in the token layers. A theme with a link colour of its own
 (the two NHS Wales DHCW themes) sets `--lily-theme-link` there, and the shared rule uses it before the mixed fallback.
 `bin/check-theme --contrast` resolves `var(--name, fallback)` the same way.
 
@@ -671,8 +683,8 @@ search field needs a fraction of them.
 - **One cascade order, no duplicated rule.** `@layer reset, lily-theme-default, lily-theme-selected, lily, lily-shared, app,
 keyboard;`. The entries keep the full theme's cascade whatever subset loads, in whatever order: each run of consecutive
   rules of one entry is a sub-layer, `lily.{entry}-{n}` for the component rules and `lily-shared.{entry}-{n}` for the
-  theme's unlayered shared sections, and `tokens` declares every sub-layer in source order. `lily-shared` comes after
-  `lily`, as unlayered rules beat layered ones in the full theme. Each rule is in one entry.
+  theme's shared sections, and `tokens` declares every sub-layer in source order. `lily-shared` comes after
+  `lily`, as in the full theme. Each rule is in one entry.
 - **Both schemes.** Light and Dark, and DHCW Light and Dark, differ only in `tokens`: a page offering both loads both
   `tokens` entries and one copy of the rest. Caveat: DHCW's "Colour scheme roles" block is an unguarded `:where(:root)` rule,
   so with both DHCW `tokens` loaded the second one's tag, statistic and details colours apply under either `data-theme`, as

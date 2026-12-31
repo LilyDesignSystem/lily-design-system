@@ -594,8 +594,8 @@ export function splitTheme(css, slugs, slug = "theme") {
                 ) ?? leaf.section;
 
     // The entries keep the full theme's cascade whatever subset loads. Each run of consecutive rules of one entry goes in
-    // its own sub-layer, in source order: rules of @layer lily in lily.{entry}-{n}, and the theme's unlayered rules (the
-    // shared sections) in lily-shared.{entry}-{n}, a layer after lily, so they still beat every component rule. The tokens
+    // its own sub-layer, in source order: rules of @layer lily in lily.{entry}-{n}, and those of @layer lily-shared (the
+    // shared sections, which beat every component rule) in lily-shared.{entry}-{n}. The tokens
     // entry declares every sub-layer in source order, so rules of two entries keep their order whichever file loads first.
     const runs = { lily: [], "lily-shared": [] };
     const runCount = new Map();
@@ -609,6 +609,8 @@ export function splitTheme(css, slugs, slug = "theme") {
         let base;
         if (layerAt < 0) base = "lily-shared";
         else if (/^@layer\s+lily\s*$/.test(leaf.ancestors[layerAt].prelude)) base = "lily";
+        else if (/^@layer\s+lily-shared\s*$/.test(leaf.ancestors[layerAt].prelude))
+            base = "lily-shared";
         else {
             last = null;
             continue;
@@ -621,7 +623,7 @@ export function splitTheme(css, slugs, slug = "theme") {
             runs[base].push(last.name);
         }
         leaf.run = last.name;
-        leaf.layerAt = base === "lily" ? layerAt : -1;
+        leaf.layerAt = layerAt;
     }
     // Entries carry no comments but the theme's header (its provenance and licence): they are for pages, and the full
     // theme keeps every explanation.

@@ -13,7 +13,7 @@ const FOCUS_RING = "--lily-focus-ring: var(--color-primary);";
 const FONT = /--lily-font-body-latin:\s*([^;]+);/;
 // A theme's optional link colours. Each theme.css sets all of them, so a theme inside another never inherits the outer one's.
 const LINKS = ["link", "link-hover", "link-active", "link-visited"].map((n) => "--lily-theme-" + n);
-const LAYERS = "@layer lily-theme-default, lily-theme-selected, lily;\n";
+const LAYERS = "@layer lily-theme-default, lily-theme-selected, lily, lily-shared;\n";
 
 function once(text, from, to) {
     if (text.split(from).length !== 2)
@@ -54,7 +54,8 @@ export function componentSheet(css) {
         "        color: var(--lily-text);\n" +
         "        background-color: var(--lily-surface);\n" +
         "    }\n}\n\n" +
-        ":where([data-theme]) {\n    --lily-font-body: var(--lily-font-script,) var(--lily-font-body-latin);\n}\n"
+        "@layer lily-shared {\n    :where([data-theme]) {\n" +
+        "        --lily-font-body: var(--lily-font-script,) var(--lily-font-body-latin);\n    }\n}\n"
     );
 }
 

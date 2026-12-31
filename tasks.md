@@ -1539,12 +1539,6 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P89-T1, P89-T1b, P89-T1c, P8
 
 From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing built yet.
 
-- [ ] **P90-T1 Every theme rule in a layer.** Move the top-level rules outside any layer (141 in `light.css`) into
-      `@layer lily` in all 67 themes, through the shared sections and the generator; `bin/check-theme` fails an unlayered
-      rule. Then the Tailwind recipe needs no `layer(lily)` import and a theme loaded by the theme-picker's `<link>`
-      loses to utilities. Verify: a browser test where an unlayered consumer rule of lower specificity beats a theme
-      rule; the Tailwind check from docs/patterns/tailwind passes with a plain `<link>`. A minor release with a
-      changelog note: an adopter's own layered CSS may now lose to nothing it lost to before, or win where it did not.
 - [ ] **P90-T3 Where the focus ring goes inside.** Decide which controls draw the ring inside (`outline-offset` below 0):
       tabs, segment groups, data-grid cells, joined buttons, anything in an `overflow`-clipped container. A shared theme
       section, a `bin/check-theme` rule and a browser test that the ring is fully visible. With P87-T15's joined-button
@@ -1554,7 +1548,7 @@ From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing b
 
 Declined, with the reason in the lessons page: a Material Design theme, per-component density props.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P90-T2._
+_Done, now in [tasks-archive.md](tasks-archive.md): P90-T2, P90-T1._
 
 ## Phase 91 — OpenEMR, second review (2026-12-16)
 

@@ -197,8 +197,8 @@ Load `tokens` first, then the entries in the order of the table. Every theme rul
 - `lily-theme-default` and `lily-theme-selected`: the theme's tokens, the selected scheme (`data-theme`) winning.
 - `lily`: the component rules, each entry's rules in sub-layers (`lily.controls-1` ...) that `tokens` declares in the
   full theme's source order, so the entries cascade exactly as the full theme whichever loads first.
-- `lily-shared`: the theme's shared sections (preferences, target-size floors, forced colours, density), after `lily`
-  as they are in the full theme, where they are unlayered.
+- `lily-shared`: the theme's shared sections (preferences, target-size floors, forced colours, density), after `lily`,
+  as in the full theme.
 - `app`: the application's overrides; unlayered application CSS also wins.
 - `keyboard`: an application that restyles focus puts it last, so no override hides the ring.
 
@@ -222,27 +222,27 @@ A base rule is never duplicated: each rule is in one entry. Light and Dark (and 
 Gzip bytes of each entry alone, and with its prerequisites (each file compressed on its own, as a browser
 fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 
-`light` (full theme: 62736 gzip bytes)
+`light` (full theme: 62781 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
-| `tokens`        | nothing                                         |       3397 |               3397 |
-| `foundations`   | tokens                                          |       1916 |               5313 |
-| `controls`      | tokens                                          |       5407 |               8804 |
-| `forms`         | tokens, controls                                |       1594 |              10398 |
-| `typography`    | tokens                                          |       1336 |               4733 |
-| `layout`        | tokens                                          |       2008 |               5405 |
-| `lists`         | tokens                                          |       1987 |               5384 |
-| `navigation`    | tokens, controls                                |       2739 |              11543 |
-| `menus`         | tokens, controls                                |       2205 |              11009 |
-| `alerts`        | tokens, controls                                |       1899 |              10703 |
-| `dialogs`       | tokens, controls                                |       1590 |              10394 |
-| `tables`        | tokens                                          |       1561 |               4958 |
-| `content`       | tokens                                          |       7273 |              10670 |
-| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4376 |              20130 |
-| `record-editor` | tokens, controls, forms                         |       1998 |              12396 |
+| `tokens`        | nothing                                         |       3398 |               3398 |
+| `foundations`   | tokens                                          |       1916 |               5314 |
+| `controls`      | tokens                                          |       5407 |               8805 |
+| `forms`         | tokens, controls                                |       1594 |              10399 |
+| `typography`    | tokens                                          |       1336 |               4734 |
+| `layout`        | tokens                                          |       2008 |               5406 |
+| `lists`         | tokens                                          |       1987 |               5385 |
+| `navigation`    | tokens, controls                                |       2739 |              11544 |
+| `menus`         | tokens, controls                                |       2205 |              11010 |
+| `alerts`        | tokens, controls                                |       1899 |              10704 |
+| `dialogs`       | tokens, controls                                |       1590 |              10395 |
+| `tables`        | tokens                                          |       1561 |               4959 |
+| `content`       | tokens                                          |       7273 |              10671 |
+| `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4376 |              20131 |
+| `record-editor` | tokens, controls, forms                         |       1998 |              12397 |
 
-`dark` (full theme: 62771 gzip bytes)
+`dark` (full theme: 62816 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -262,7 +262,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       4378 |              20168 |
 | `record-editor` | tokens, controls, forms                         |       2000 |              12431 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 77052 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system` (full theme: 77096 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -282,7 +282,7 @@ fetches it). Every theme's figures are in [entry-sizes.tsv](entry-sizes.tsv).
 | `helpers`       | tokens, controls, forms, menus, dialogs, tables |       6286 |              34007 |
 | `record-editor` | tokens, controls, forms                         |       3841 |              20620 |
 
-`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 74751 gzip bytes)
+`united-kingdom-national-health-service-wales-dhcw-design-system-dark` (full theme: 74797 gzip bytes)
 
 | Entry           | Needs                                           | Gzip alone | With prerequisites |
 | --------------- | ----------------------------------------------- | ---------: | -----------------: |
@@ -308,10 +308,10 @@ rules together, so it costs less than the same files fetched one by one.
 
 | Bundle                 |  Gzip | Gzip added | Gzip as separate files |
 | ---------------------- | ----: | ---------: | ---------------------: |
-| tokens of both schemes |  7057 |       7057 |                  10722 |
-| + `controls`           | 13815 |       6758 |                  18512 |
+| tokens of both schemes |  7058 |       7058 |                  10722 |
+| + `controls`           | 13815 |       6757 |                  18512 |
 | + `forms`              | 16806 |       2991 |                  21951 |
-| + `record-editor`      | 17884 |       1078 |                  25792 |
+| + `record-editor`      | 17885 |       1079 |                  25792 |
 
 <!-- entry-sizes:end -->
 

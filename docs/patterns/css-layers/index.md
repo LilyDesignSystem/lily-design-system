@@ -7,22 +7,22 @@ own dark palette, a navy header in both themes, and its own button colours. The 
 
 ## Where Lily's layers sit
 
-Every theme stylesheet uses three named cascade layers, in this order, lowest first:
+Every rule of a theme stylesheet is in one of four named cascade layers, in this order, lowest first:
 
-| Layer                 | What it holds                                                                                                   |
-| --------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `lily-theme-default`  | The theme's tokens on `:where(:root)`: colours, radii, spacing and the font stack, as custom properties         |
-| `lily-theme-selected` | The same tokens on `:where(:root[data-theme="{slug}"])`, so with several themes loaded the one named wins       |
-| `lily`                | The component rules, each on `:where(.{class})`, so a single class of yours outranks them inside the same layer |
+| Layer                 | What it holds                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `lily-theme-default`  | The theme's tokens on `:where(:root)`: colours, radii, spacing and the font stack, as custom properties                                                       |
+| `lily-theme-selected` | The same tokens on `:where(:root[data-theme="{slug}"])`, so with several themes loaded the one named wins                                                     |
+| `lily`                | The component rules, each on `:where(.{class})`, so a single class of yours outranks them inside the same layer                                               |
+| `lily-shared`         | The rules that must beat the component rules: reflow guards, target sizes, density, writing-system fonts, text size, reduced motion, forced colours and print |
 
-Each file starts with `@layer lily-theme-default, lily-theme-selected;` and opens `@layer lily` after it. Normal rules in a
-layer lose to normal rules outside every layer, whatever their specificity, and an earlier layer loses to a later one.
+Each file starts with `@layer lily-theme-default, lily-theme-selected, lily, lily-shared;`. Normal rules in a layer lose to normal
+rules outside every layer, whatever their specificity, and an earlier layer loses to a later one. So your unlayered CSS always wins,
+and so does any layer of yours that you name after `lily-shared`.
 
-**Not every theme rule is in a layer yet** (P90-T1 is open). About 170 top-level blocks in each theme sit outside any layer:
-the reflow guards on table cells and code, the 24px and coarse-pointer 44px target sizes, the group fieldset reset, the
-writing-system font stacks and the header's link-colour variables among them. Unlayered, they beat every rule in your own
-layers. Measured in Chromium on 2026-12-17: `.checkbox-group { padding: 5px }` in an application layer lost to the
-theme's unlayered reset, and won once the theme was imported into a layer as below.
+**Up to themes 0.18.1, some rules were in no layer.** About 170 top-level blocks of each theme, those now in `lily-shared`, beat every
+layered rule of yours. With one of those versions, import the theme into a layer as below. `preferences.css`, the text size and
+reduced motion rules on their own, is still unlayered, so that a page's own layers do not switch off a person's choice.
 
 ## What a theme changes on your own plain elements
 
@@ -51,10 +51,25 @@ things on elements that have none:
 `browser-tests/bare-elements-themed.browser.ts` in the Svelte package checks the list for every theme in Chromium, Firefox and
 WebKit.
 
-## Import the theme into one layer of yours
+## Name the layers
 
-Name every layer once, lowest first, before any `@import`, and import the theme into the layer you put lowest after your
-reset:
+Name every layer once, lowest first, before any stylesheet loads:
+
+```css
+@layer reset, lily-theme-default, lily-theme-selected, lily, lily-shared, base, controls, components;
+```
+
+- Any rule in `base`, `controls` or `components` now beats the theme, and the theme beats `reset`.
+- This works for a theme loaded by a `<link>`, and so for one that the theme-picker swaps.
+- Layers you do not name here come after these, in the order they appear.
+- A later layer of yours can also undo what the shared rules are for. Keep targets at least 24 by 24px, the focus ring visible, and
+  the chosen text size and reduced motion working.
+
+## Or import the theme into one layer of yours
+
+This gives Lily a single name in your order. It is also what themes 0.18.1 and earlier need.
+
+Name your layers before any `@import`, and import the theme into the one you put lowest after your reset:
 
 ```css
 /* globals.css */
@@ -68,10 +83,9 @@ reset:
 @import "./layout.css" layer(components);
 ```
 
-- Inside your `lily` layer the theme's own layers become `lily.lily-theme-default`, `lily.lily-theme-selected` and
-  `lily.lily`, in the same order, and its not-yet-layered rules sit directly in `lily`, above those three, just as they
-  sit above them today. Nothing changes inside the theme; all of it now sits below `base`, `controls`, `components` and
-  `emphasis`, so any rule of yours wins.
+- Inside your `lily` layer the theme's own layers become `lily.lily-theme-default`, `lily.lily-theme-selected`, `lily.lily` and
+  `lily.lily-shared`, in the same order. Nothing changes inside the theme; all of it now sits below `base`, `controls`,
+  `components` and `emphasis`, so any rule of yours wins.
 - Your first `@layer` statement fixes the order. The theme's own statement is nested inside `lily` and cannot move
   your layers.
 - Both DHCW themes load into the same layer. `data-theme` on the root picks one, whichever loaded last, because
@@ -80,12 +94,7 @@ reset:
   indicator, rather than as a habit.
 - `<link>` cannot put a stylesheet in a layer. Without a bundler, link one small stylesheet of yours that holds the
   `@layer` statement and `@import url("/themes/{slug}.css") layer(lily);`. The theme-picker helper swaps a managed
-  `<link>`, so a theme it loads is not in your layer: until P90-T1, keep the overrides that must beat the theme's
-  unlayered rules unlayered too.
-
-After P90-T1 puts every rule in a layer, you can drop the wrapper and list the three layers yourself:
-`@layer reset, lily-theme-default, lily-theme-selected, lily, base, controls, components, emphasis;`. The wrapper keeps
-working either way.
+  `<link>`, so with it name the layers instead, as above.
 
 ## Map selected JSON tokens to local variables
 

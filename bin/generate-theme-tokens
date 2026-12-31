@@ -48,10 +48,10 @@ LILY_EXT = "com.lilydesignsystem"  # this project's reverse-domain $extensions k
 # applies it when data-theme names it. A theme named by data-theme so wins over every other loaded theme's defaults,
 # whatever order the stylesheets load in, and unlayered consumer CSS wins over both. The default layer carries the
 # token descriptions; the selected layer repeats the declarations only.
-LAYERS = "@layer lily-theme-default, lily-theme-selected;"
+LAYERS = "@layer lily-theme-default, lily-theme-selected, lily, lily-shared;"
 GUARD_RE = re.compile(
     r"(?:/\* Theme tokens\b.*?\*/\n)?"
-    r"@layer lily-theme-default, lily-theme-selected;\n"
+    r"@layer lily-theme-default, lily-theme-selected, lily, lily-shared;\n"
     r"@layer lily-theme-default \{\n    :where\(:root\) \{(?P<body>.*?)\n    \}\n\}\n"
     r"@layer lily-theme-selected \{\n    :where\(:root\[data-theme=\"(?P<slug>[a-z0-9-]+)\"\]\) \{.*?\n    \}\n\}",
     re.S,

@@ -24,7 +24,7 @@ Nothing here is built yet. The tasks are in [tasks.md](../../../tasks.md#phase-9
 
 ### Adopt
 
-1. **Every theme rule in a layer (P90-T1).** Material UI can put all its styles in one `@layer mui` so Tailwind v4
+1. **Every theme rule in a layer (P90-T1, done 2026-12-31 with a fourth layer, `lily-shared`).** Material UI can put all its styles in one `@layer mui` so Tailwind v4
    utilities win without `!important`. Lily's themes keep tokens in two layers and part of the component rules in
    `@layer lily`, but 141 top-level rules in `light.css` are outside any layer. That is why the
    [Tailwind recipe](../../../docs/patterns/tailwind/index.md) has to import a theme with `layer(lily)`, and why a theme
