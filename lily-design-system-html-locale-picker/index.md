@@ -64,7 +64,7 @@ only the framework idioms differ.
 
 ```ts
 // One side-effect import registers <locale-picker> globally:
-import "./lily-design-system-html-locale-picker";
+import "@lilydesignsystem/html-locale-picker";
 
 // Or grab the class + helpers + types:
 import {
@@ -78,7 +78,7 @@ import {
   nextLocalePickerId,
   type LocalePickerProps,
   type LocalePickerChangeDetail,
-} from "./lily-design-system-html-locale-picker";
+} from "@lilydesignsystem/html-locale-picker";
 ```
 
 The barrel guards registration with
@@ -534,7 +534,7 @@ names; `el.labelFor(code)` falls back to this table when
 `Intl.DisplayNames` data for the endonym.
 
 ```ts
-import { defaultLocaleLabels, RTL_LANGUAGE_TAGS } from "./lily-design-system-html-locale-picker";
+import { defaultLocaleLabels, RTL_LANGUAGE_TAGS } from "@lilydesignsystem/html-locale-picker";
 
 console.log(defaultLocaleLabels["en_US"]); // "English (United States)"
 console.log(RTL_LANGUAGE_TAGS.has("ar")); // true
@@ -552,7 +552,7 @@ class still builds the button and the listbox, so the aria wiring and
 the whole keyboard contract keep working.
 
 ```ts
-import { LocalePicker } from "./lily-design-system-html-locale-picker";
+import { LocalePicker } from "@lilydesignsystem/html-locale-picker";
 
 class FlagLocalePicker extends LocalePicker {
   renderButtonContent(): Node {

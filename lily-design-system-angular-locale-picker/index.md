@@ -31,16 +31,17 @@ deep-dives see [docs/](./docs/) and for working code see
 
 ## Install
 
-This directory is published as a folder-style import; consumers
-either copy it into their project or wire it as a workspace
-dependency. The only runtime dependencies are `@angular/core` and
-`@angular/common` (Angular 20+).
-
-```ts
-import { LocalePicker } from "./lily-design-system-angular-locale-picker";
+```sh
+npm install @lilydesignsystem/angular-locale-picker
 ```
 
-Or via the barrel (recommended; gives you the typed helpers too):
+It needs `@angular/core` and `@angular/common` (Angular 20+).
+
+```ts
+import { LocalePicker } from "@lilydesignsystem/angular-locale-picker";
+```
+
+With the typed helpers too:
 
 ```ts
 import {
@@ -51,7 +52,7 @@ import {
   localeName,
   matchNavigatorLanguage,
   defaultLocaleLabels,
-} from "./lily-design-system-angular-locale-picker";
+} from "@lilydesignsystem/angular-locale-picker";
 ```
 
 ## Quick start
@@ -63,11 +64,7 @@ technology all see the change.
 
 ```ts
 import { Component, signal } from "@angular/core";
-import {
-  LocalePicker,
-  bcp47LocaleTag,
-  localeName,
-} from "./lily-design-system-angular-locale-picker";
+import { LocalePicker, bcp47LocaleTag, localeName } from "@lilydesignsystem/angular-locale-picker";
 
 @Component({
   selector: "app-settings",
@@ -175,7 +172,7 @@ yourself.
 
 ```ts
 import { Component, signal } from "@angular/core";
-import { LocalePicker } from "./lily-design-system-angular-locale-picker";
+import { LocalePicker } from "@lilydesignsystem/angular-locale-picker";
 
 @Component({
   standalone: true,
@@ -349,7 +346,7 @@ token:
 
 ```ts
 import { Component, inject, signal } from "@angular/core";
-import { LocalePicker } from "./lily-design-system-angular-locale-picker";
+import { LocalePicker } from "@lilydesignsystem/angular-locale-picker";
 import { INITIAL_LOCALE } from "./tokens/initial-locale";
 
 @Component({
@@ -382,7 +379,7 @@ to a region (e.g. a multilingual side panel):
 
 ```ts
 import { Component, ElementRef, signal, viewChild } from "@angular/core";
-import { LocalePicker } from "./lily-design-system-angular-locale-picker";
+import { LocalePicker } from "@lilydesignsystem/angular-locale-picker";
 
 @Component({
   standalone: true,
@@ -461,7 +458,7 @@ import {
   defaultLocaleLabels,
   RTL_LANGUAGE_TAGS,
   RTL_SCRIPT_SUBTAGS,
-} from "./lily-design-system-angular-locale-picker";
+} from "@lilydesignsystem/angular-locale-picker";
 
 console.log(defaultLocaleLabels["en_US"]); // "English (United States)"
 console.log(RTL_LANGUAGE_TAGS.has("ar")); // true

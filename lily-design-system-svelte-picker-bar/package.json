@@ -19,7 +19,8 @@
     "dist",
     "index.md",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "skills"
   ],
   "scripts": {
     "build": "node build.js",

@@ -230,3 +230,5 @@ lily-design-system-nunjucks-headless/components/page-check.js
 lily-design-system-nunjucks-headless/components/search-escape.js
 lily-design-system-alpine-headless/tag-entry.js
 lily-design-system-nunjucks-headless/components/tag-entry.js
+# written by bin/generate-package-skills
+lily-design-system-svelte-*/skills

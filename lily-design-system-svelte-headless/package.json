@@ -93,7 +93,8 @@
     "index.md",
     "import-sizes.tsv",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "skills"
   ],
   "sideEffects": false,
   "peerDependencies": {

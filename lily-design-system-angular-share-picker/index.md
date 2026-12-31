@@ -16,7 +16,7 @@ import {
   SharePickerIcon,
   canShareNatively,
   type ShareTarget,
-} from "./lily-design-system-angular-share-picker";
+} from "@lilydesignsystem/angular-share-picker";
 ```
 
 `SharePicker` is a standalone component — add it to a component's

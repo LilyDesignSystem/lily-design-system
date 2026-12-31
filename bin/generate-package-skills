@@ -1,0 +1,195 @@
+#!/usr/bin/env node
+// bin/generate-package-skills: the agent skill inside each Svelte npm package, skills/lily-svelte-{package}/SKILL.md
+// (tasks.md P88-T2). It ships in the package, so the guidance an assistant reads is for the version that is installed.
+//
+// Everything that can go stale is read from the code: the packages, the component counts (components.tsv), the import
+// path, the peers, the subpaths and the props that have no default (the component's own Props type). What to use a package
+// for, and what to know first, is written by hand in shared/package-skills.json; the example is the first in the package's guide. A package without an entry, an entry
+// without a package, or an example that imports a name the package does not export, fails.
+//
+// It also checks the two Svelte skills kept in the repository, whose package count and table had drifted.
+//
+// Usage: bin/generate-package-skills [--check]
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const TOP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PREFIX = "lily-design-system-svelte-";
+const read = (...parts) => readFileSync(path.join(TOP, ...parts), "utf8");
+
+// The names an index.ts exports, types included; follows "export * from".
+export function exportedNames(file) {
+    const text = readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    const names = new Set();
+    for (const [, list] of text.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g))
+        for (const item of list.split(",")) {
+            const name = item.trim().replace(/^type\s+/, "").split(/\s+as\s+/).pop();
+            if (name) names.add(name);
+        }
+    for (const [, name] of text.matchAll(/export\s+(?:declare\s+)?(?:async\s+)?(?:function|const|class|type|interface)\s+(\w+)/g))
+        names.add(name);
+    for (const [, from] of text.matchAll(/export\s+\*\s+from\s+"([^"]+)"/g)) {
+        const next = path.join(path.dirname(file), from.replace(/\.js$/, ".ts"));
+        for (const name of exportedNames(existsSync(next) ? next : next + ".ts")) names.add(name);
+    }
+    return names;
+}
+
+// The names an example imports from a package or one of its subpaths: [{ name, from }]; a default import is "default".
+export function importsOf(example, packageName) {
+    const found = [];
+    for (const [, what, from] of example.matchAll(/import\s+([^;]*?)\s+from\s+"([^"]+)"/g)) {
+        if (from !== packageName && !from.startsWith(packageName + "/")) continue;
+        const named = what.match(/\{([^}]*)\}/);
+        if (named)
+            for (const item of named[1].split(",")) {
+                const name = item.trim().replace(/^type\s+/, "").split(/\s+as\s+/)[0];
+                if (name) found.push({ name, from });
+            }
+        if (what.replace(/\{[^}]*\}/, "").replace(/^type\s+/, "").replace(/,/g, "").trim()) found.push({ name: "default", from });
+    }
+    return found;
+}
+
+// The props of "type Props = {" or "interface Props {" that must be given, in order.
+export function requiredProps(source) {
+    const start = source.match(/export (?:type Props = |interface Props )\{/);
+    if (!start) return null;
+    const text = source.slice(start.index + start[0].length).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+    const names = [];
+    let depth = 0;
+    let member = "";
+    for (const c of text) {
+        if (depth === 0 && c === "}") break;
+        if ("{([<".includes(c)) depth++;
+        if ("})]".includes(c) || (c === ">" && !member.endsWith("="))) depth--;
+        if (depth === 0 && c === ";") {
+            const name = member.trim().match(/^([\w$]+)\s*:/);
+            if (name) names.push(name[1]);
+            member = "";
+        } else member += c;
+    }
+    return names;
+}
+
+const list = (names) => names.map((n) => "`" + n + "`").join(", ");
+
+export function skill(name, entry, facts) {
+    const { json, required, subpaths, counts } = facts;
+    const fill = (s) => s.replace(/\{(components|identifiers|types)\}/g, (_, k) => counts[k]);
+    const peers = Object.entries(json.peerDependencies ?? {});
+    const lines = [
+        "---",
+        `name: lily-svelte-${name}`,
+        `description: ${fill(entry.use)}`,
+        "---",
+        "",
+        `# ${json.name}`,
+        "",
+        `${fill(entry.what)}`,
+        "",
+        "## Install",
+        "",
+        "```sh",
+        `npm install ${[json.name, ...peers.map(([p]) => p).filter((p) => p !== "svelte")].join(" ")}`,
+        "```",
+        "",
+    ];
+    if (peers.length) lines.push(`Peers: ${peers.map(([p, v]) => `\`${p}\` \`${v}\``).join(", ")}.`, "");
+    lines.push("## Use", "", entry.example.join("\n"), "");
+    if (required?.length)
+        lines.push(`Required props: ${list(required)}. The rest are optional.`, "");
+    if (subpaths.length) lines.push(`Subpaths: ${list(subpaths)}.`, "");
+    const rules = [
+        ...entry.know,
+        ...(entry.data
+            ? []
+            : [
+                  "It ships no CSS. Style it through its kebab-case classes, or load a theme from `@lilydesignsystem/themes`.",
+                  "Pass every label and message in the reader's language.",
+                  "`class`, `id`, `data-*` and other attributes go to the root element.",
+              ]),
+    ];
+    lines.push("## Know first", "", ...rules.map((r) => `- ${fill(r)}`), "");
+    lines.push("## More", "", `Read [index.md](../../index.md) in this package before you use anything not shown here: it is the guide for the installed version.`, "");
+    lines.push("<!-- Generated by bin/generate-package-skills; edit shared/package-skills.json. -->", "");
+    return lines.join("\n");
+}
+
+function main() {
+    const check = process.argv.includes("--check");
+    const problems = [];
+    const entries = JSON.parse(read("shared", "package-skills.json")).packages;
+    const helpers = execFileSync(path.join(TOP, "bin", "list-helper-packages"), ["svelte"], { encoding: "utf8" })
+        .trim()
+        .split("\n")
+        .map((d) => d.replace(PREFIX, ""));
+    const names = ["headless", "headless-identifiers", ...helpers];
+    for (const name of Object.keys(entries))
+        if (!names.includes(name)) problems.push(`shared/package-skills.json: ${name} is not a Svelte package`);
+
+    const total = read("components.tsv").trim().split("\n").length;
+    const identifiers = read(PREFIX + "headless-identifiers", "index.ts").match(/export \{ default as/g).length;
+    const counts = { components: total - identifiers, identifiers, types: identifiers / 2 };
+    let changed = 0;
+
+    for (const name of names) {
+        const entry = entries[name];
+        if (!entry) {
+            problems.push(`shared/package-skills.json: no entry for ${name}`);
+            continue;
+        }
+        const dir = path.join(TOP, PREFIX + name);
+        const json = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"));
+        if (!json.files?.includes("skills")) problems.push(`${PREFIX}${name}/package.json: files does not list "skills"`);
+        const guide = readFileSync(path.join(dir, "index.md"), "utf8");
+        entry.example ??= (guide.match(/^```svelte\n[\s\S]*?\n```$/m)?.[0] ?? "").split("\n");
+        const exported = exportedNames(path.join(dir, "index.ts"));
+        const subpaths = Object.keys(json.exports).filter((k) => k !== "." && k !== "./package.json").map((k) => json.name + k.slice(1));
+        for (const { name: wanted, from } of importsOf(entry.example.join("\n"), json.name)) {
+            const at = from.slice(json.name.length + 1);
+            const ok = !at
+                ? exported.has(wanted)
+                : json.exports["./" + at] || (json.exports["./*"] && (exported.has(at) || existsSync(path.join(TOP, "shared", "label-packs", at + ".json"))));
+            if (!ok) problems.push(`shared/package-skills.json: ${name}: the example imports ${wanted} from ${from}, which the package does not export`);
+        }
+        let required = null;
+        if (entry.component) {
+            const file = [`${entry.component}.svelte`, ...(entry.props ? [entry.props] : [])].pop();
+            required = requiredProps(readFileSync(path.join(dir, file), "utf8"));
+            if (!required) problems.push(`${PREFIX}${name}/${file}: no Props type found`);
+            const tag = entry.example.join("\n").match(new RegExp(`<${entry.component}\\b([\\s\\S]*?)/?>(?:\\n|$)`))?.[1] ?? "";
+            for (const prop of required ?? [])
+                if (!new RegExp(`(^|[\\s{:])${prop}(?=[=}\\s]|$)`).test(tag))
+                    problems.push(`shared/package-skills.json: ${name}: the example does not give the required prop ${prop}`);
+        }
+        const file = path.join(dir, "skills", `lily-svelte-${name}`, "SKILL.md");
+        const want = skill(name, entry, { json, required, subpaths, counts });
+        if (existsSync(file) && readFileSync(file, "utf8") === want) continue;
+        changed++;
+        if (check) problems.push(`${path.relative(TOP, file)} is stale; run bin/generate-package-skills`);
+        else {
+            mkdirSync(path.dirname(file), { recursive: true });
+            writeFileSync(file, want);
+        }
+    }
+
+    // The repository's own two skills name the same packages.
+    const table = read("lily-design-system-svelte-helpers-skill", "SKILL.md");
+    for (const name of helpers)
+        if (!table.includes(`\n| \`${name}\``)) problems.push(`lily-design-system-svelte-helpers-skill/SKILL.md: no table row for ${name}`);
+    for (const dir of ["lily-design-system-svelte-helpers-skill", "lily-design-system-svelte-skill"])
+        for (const [, n] of read(dir, "SKILL.md").matchAll(/\b(\d+) packages\b/g))
+            if (Number(n) !== helpers.length) problems.push(`${dir}/SKILL.md says ${n} packages; there are ${helpers.length}`);
+    const headless = read("lily-design-system-svelte-headless-skill", "SKILL.md");
+    for (const [, n] of headless.matchAll(/\b(\d+)-component\b/g))
+        if (Number(n) !== counts.components) problems.push(`lily-design-system-svelte-headless-skill/SKILL.md says ${n} components; there are ${counts.components}`);
+
+    for (const p of problems) console.error("Error: " + p);
+    if (problems.length) process.exit(1);
+    console.log(`generate-package-skills: ${names.length} packages, ${check ? "up to date" : changed + " written"}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

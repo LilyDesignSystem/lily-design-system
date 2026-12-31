@@ -237,7 +237,7 @@ Override `renderButtonContent()`; it sees `this.open` and
 pass to their `children` slot, and it re-runs on every state change.
 
 ```js
-import { SharePicker } from "lily-design-system-html-share-picker/share-picker";
+import { SharePicker } from "@lilydesignsystem/html-share-picker";
 
 class LabelledSharePicker extends SharePicker {
   renderButtonContent() {

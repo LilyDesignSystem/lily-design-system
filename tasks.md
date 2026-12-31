@@ -1508,15 +1508,14 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P87-T1, P87-T2, P87-T3, P87-
 From [spec/lessons/tanstack/table](spec/lessons/tanstack/table/index.md), in priority order. Nothing built yet. Svelte
 first, then the other nine data-grid catalogs.
 
-- [ ] **P88-T2 Skills inside the packages.** Each Svelte package ships its `SKILL.md` in its npm `files`, versioned with
-      it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
-      package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists
-      the skill; the test fails on a wrong count.
+- [ ] **P88-T8 Guides that import a folder.** The npm guides (`index.md`) of the locale, theme, text-size and share pickers, and of the
+      Markdown and Org editors, tell people to import `./lily-design-system-…`, a folder of this repository. Seven Angular and HTML
+      guides are done; do the rest in the other catalogs the same way, with the `npm install` line, then add a check.
 
 Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
 model, fuzzy ranking, a feature registry with gated types, devtools.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P88-T1, P88-T1b, P88-T4, P88-T4b, P88-T4c, P88-T5, P88-T6, P88-T6b, P88-T6c, P88-T6d, P88-T7, P88-T3._
+_Done, now in [tasks-archive.md](tasks-archive.md): P88-T1, P88-T1b, P88-T4, P88-T4b, P88-T4c, P88-T5, P88-T6, P88-T6b, P88-T6c, P88-T6d, P88-T7, P88-T3, P88-T2._
 
 ## Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
 

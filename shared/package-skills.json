@@ -1,0 +1,364 @@
+{
+  "about": "The hand-written part of the agent skill in each Svelte package (tasks.md P88-T2). bin/generate-package-skills adds what it reads from the code. use: the skill's description, what it does and when to use it. what: one sentence. know: what goes wrong without it. component and props: the component whose required props are listed, and the file with its Props type if not its own. example: only where the first svelte block of the package's index.md will not do. {components}, {identifiers} and {types} are counts.",
+  "packages": {
+    "headless": {
+      "use": "Installs and uses Lily's Svelte 5 component library ({components} headless, accessible components). Use when you add, import or style a component from @lilydesignsystem/svelte-headless, or need an accessible Svelte button, dialog, form field, table, menu or navigation.",
+      "what": "{components} Svelte 5 components: semantic HTML, ARIA, focus and keyboard, no CSS.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import { BreadcrumbNav, BreadcrumbList, BreadcrumbListItem } from \"@lilydesignsystem/svelte-headless\";",
+        "  // or one component by its own path:",
+        "  import Button from \"@lilydesignsystem/svelte-headless/Button\";",
+        "</script>",
+        "",
+        "<BreadcrumbNav label=\"Breadcrumb\">",
+        "  <BreadcrumbList>",
+        "    <BreadcrumbListItem><a href=\"/\">Home</a></BreadcrumbListItem>",
+        "    <BreadcrumbListItem current>Search</BreadcrumbListItem>",
+        "  </BreadcrumbList>",
+        "</BreadcrumbNav>",
+        "",
+        "<Button onclick={save}>Save</Button>",
+        "```"
+      ],
+      "know": [
+        "Look for a component before you write markup: `dist/index.d.ts` lists every name.",
+        "A component's first class is its kebab-case name (`BreadcrumbNav` is `.breadcrumb-nav`).",
+        "It works in any Svelte 5 host; SvelteKit is not needed.",
+        "Dialogs open with `showModal()` and popups use the Popover API, so the browser may close them: bind `open`, and do not assume that only your code closes them.",
+        "National identifiers are in `@lilydesignsystem/svelte-headless-identifiers`, and whole interactions such as a data grid or a theme picker in packages of their own."
+      ]
+    },
+    "headless-identifiers": {
+      "use": "Installs and uses Lily's Svelte 5 inputs and views for {types} national personal identifiers. Use when a Svelte form or page takes or shows a health number, national identity number, tax number or passport number.",
+      "what": "{identifiers} Svelte 5 components: an input and a view for each of {types} identifier types, such as health, identity and tax numbers.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import {",
+        "    AlbaCommunityHealthIndexInput,",
+        "    AlbaCommunityHealthIndexView,",
+        "  } from \"@lilydesignsystem/svelte-headless-identifiers\";",
+        "  let chi = $state(\"\");",
+        "</script>",
+        "",
+        "<AlbaCommunityHealthIndexInput label=\"CHI number\" bind:value={chi} />",
+        "<AlbaCommunityHealthIndexView label=\"CHI number\" value={chi} />",
+        "```"
+      ],
+      "know": [
+        "Names start with the country in its own language (Alba is Scotland): `dist/index.d.ts` lists them all.",
+        "It does not need `@lilydesignsystem/svelte-headless`.",
+        "An identifier is personal data. Do not log it or put it in a URL."
+      ]
+    },
+    "calendar": {
+      "component": "CalendarView",
+      "use": "Adds an accessible Svelte 5 calendar view of events by day, week, four weeks, month or agenda. Use when a Svelte page shows events, shifts or appointments on a calendar.",
+      "what": "A calendar view of events, with keyboard navigation.",
+      "know": [
+        "Dates are ISO text (`2026-01-15`), not `Date` objects.",
+        "It is a view of events. To choose one date in a form, use `@lilydesignsystem/svelte-date-time-picker`.",
+        "`labelsFor(\"calendar\", pack)` from `@lilydesignsystem/svelte-locale-translations` gives `messages` in 64 languages."
+      ]
+    },
+    "color-picker": {
+      "component": "ColorPicker",
+      "use": "Adds an accessible Svelte 5 colour picker with swatches and entry by hex, name, HSL, HSB, RGB or CMYK. Use when a Svelte form lets a person choose a colour.",
+      "what": "A colour form field: recent colours, a palette, and colour entry in several notations.",
+      "know": ["The colour functions (`parseColor`, `hexToRgb` and others) are exported too."]
+    },
+    "data-grid": {
+      "component": "DataGrid",
+      "props": "data-grid-types.ts",
+      "use": "Adds an accessible Svelte 5 data grid that sorts, filters, selects, edits, resizes, pages and exports rows. Use when a Svelte page has an interactive table, or when you would reach for AG Grid or TanStack Table.",
+      "what": "An interactive data grid over Lily's `DataTable`, with the ARIA grid keyboard pattern.",
+      "know": [
+        "It never changes `rows`. Keep them in `$state.raw` and assign a new array.",
+        "Give `rowId`, so that selection and focus follow a row when the order changes.",
+        "For a table that only sorts, use `SortableTable`, exported here too.",
+        "`labelsFor(\"data-grid\", pack)` from `@lilydesignsystem/svelte-locale-translations` gives `messages` in 64 languages."
+      ]
+    },
+    "date-time-picker": {
+      "component": "DateTimePicker",
+      "use": "Adds an accessible Svelte 5 date, time or date-and-time form field with a calendar dialog. Use when a Svelte form takes a date or a time that a person chooses from a calendar.",
+      "what": "A field that a person can type in, with a button that opens a calendar dialog.",
+      "know": [
+        "The value is ISO text (`2026-01-15`), whatever the locale shows.",
+        "For a date a person knows by heart, such as a date of birth, use `DateField` from `@lilydesignsystem/svelte-headless`: three plain fields."
+      ]
+    },
+    "filter": {
+      "component": "Filter",
+      "use": "Adds an accessible Svelte 5 filter builder whose result is JSON, SQL, MongoDB, OData or a predicate. Use when a Svelte page lets a person build a search from conditions joined by and / or.",
+      "what": "A filter builder: conditions in groups joined by and / or.",
+      "know": [
+        "`toSql` returns `{ sql, params }`. Send the parameters separately, never joined into the text.",
+        "A filter from a browser is untrusted: check its fields again on the server.",
+        "`labelsFor(\"filter\", pack)` from `@lilydesignsystem/svelte-locale-translations` gives `messages` in 64 languages."
+      ],
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import { EMPTY_FILTER, Filter, toSql, type FilterField } from \"@lilydesignsystem/svelte-filter\";",
+        "  import { labelsFor } from \"@lilydesignsystem/svelte-locale-translations\";",
+        "  import en from \"@lilydesignsystem/svelte-locale-translations/en-001\";",
+        "",
+        "  const fields: FilterField[] = [",
+        "    { id: \"name\", label: \"Name\" },",
+        "    { id: \"joined\", label: \"Joined\", type: \"date\", column: \"joined_on\" },",
+        "  ];",
+        "  let filter = $state(EMPTY_FILTER());",
+        "  const where = $derived(toSql(filter, fields, { dialect: \"postgres\" })); // { sql, params }",
+        "</script>",
+        "",
+        "<Filter label=\"Filter people\" {fields} bind:value={filter} messages={labelsFor(\"filter\", en)} />",
+        "```"
+      ]
+    },
+    "gantt-chart": {
+      "component": "GanttChart",
+      "use": "Adds an accessible Svelte 5 Gantt chart with dependencies and keyboard editing. Use when a Svelte page shows or edits a schedule of tasks over time.",
+      "what": "A schedule of tasks as bars over a time axis, editable with the keyboard.",
+      "know": [
+        "Dates are ISO text. A task that starts and ends on one day is a milestone.",
+        "It never changes `tasks`: apply `onTaskChange` yourself.",
+        "`labelsFor(\"gantt-chart\", pack)` from `@lilydesignsystem/svelte-locale-translations` gives `messages` in 64 languages."
+      ]
+    },
+    "kanban-board": {
+      "component": "KanbanBoard",
+      "use": "Adds an accessible Svelte 5 kanban board whose cards move by pointer and by keyboard. Use when a Svelte page has cards in columns, such as a task board or a ward board.",
+      "what": "A board of cards in columns, moved by dragging or from a menu.",
+      "know": [
+        "It never changes `cards`: apply `onMove` yourself.",
+        "Keep `moveButton` and `moveMenuLabel`: they are how a person moves a card without dragging.",
+        "`labelsFor(\"kanban-board\", pack)` from `@lilydesignsystem/svelte-locale-translations` gives `messages` in 64 languages."
+      ]
+    },
+    "link-picker": {
+      "component": "LinkPicker",
+      "use": "Adds a Svelte 5 icon button that opens a list of page links. Use when a Svelte page header has a compact menu of links.",
+      "what": "An icon button that opens a list of real links.",
+      "know": [
+        "Its items are `<a>` elements, so opening in a new tab works.",
+        "For anything other than links, use `@lilydesignsystem/svelte-menu-picker`."
+      ]
+    },
+    "locale-picker": {
+      "component": "LocalePicker",
+      "use": "Adds a Svelte 5 language picker that sets lang and dir on the document. Use when a Svelte page header lets a person change the language, right-to-left languages included.",
+      "what": "An icon button that opens a list of languages, and sets `lang` and `dir`.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import LocalePicker from \"@lilydesignsystem/svelte-locale-picker\";",
+        "  let locale = $state(\"\");",
+        "</script>",
+        "",
+        "<LocalePicker label=\"Language\" locales={[\"en\", \"cy\", \"fr\", \"ar\"]} bind:value={locale} storageKey=\"locale\" />",
+        "```"
+      ],
+      "know": [
+        "It does not translate the page. Read the bound value and load your own translations."
+      ]
+    },
+    "locale-translations": {
+      "data": true,
+      "use": "Gives ready messages and time zone names in 64 languages for Lily's Svelte components. Use when you write or translate the messages prop of a Lily data grid, kanban board, calendar, Gantt chart, filter or form.",
+      "what": "Label packs for 64 locales, and Unicode CLDR time zone names.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import DataGrid from \"@lilydesignsystem/svelte-data-grid\";",
+        "  import { labelsFor } from \"@lilydesignsystem/svelte-locale-translations\";",
+        "  import cy from \"@lilydesignsystem/svelte-locale-translations/cy-001\";",
+        "</script>",
+        "",
+        "<DataGrid label=\"Cyfrifon\" {columns} {rows} messages={labelsFor(\"data-grid\", cy)} />",
+        "```"
+      ],
+      "know": [
+        "Only English is reviewed. The other 63 packs are machine drafts: have a native speaker check them, above all the words for screen readers.",
+        "Import only the packs you use: each is a subpath, such as `/cy-001`.",
+        "A word that a pack lacks stays unset. It never falls back to another language."
+      ]
+    },
+    "markdown-editor": {
+      "component": "MarkdownEditor",
+      "use": "Adds an accessible Svelte 5 Markdown editor: a textarea with a toolbar. Use when a Svelte form takes formatted text and stores Markdown.",
+      "what": "A textarea with a toolbar of buttons that write Markdown.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import { MarkdownEditor } from \"@lilydesignsystem/svelte-markdown-editor\";",
+        "  let body = $state(\"\");",
+        "</script>",
+        "",
+        "<MarkdownEditor",
+        "  bind:value={body}",
+        "  label=\"Message\"",
+        "  toolbarLabel=\"Formatting\"",
+        "  messages={{ bold: \"Bold\", italic: \"Italic\", link: \"Link\", bulletList: \"Bulleted list\" }}",
+        "  name=\"body\"",
+        "/>",
+        "```"
+      ],
+      "know": [
+        "The value is Markdown text. It shows no preview and makes no HTML.",
+        "If you turn the Markdown into HTML, sanitise it."
+      ]
+    },
+    "menu-picker": {
+      "component": "MenuPicker",
+      "use": "Adds a Svelte 5 hamburger button that opens a panel of your own content. Use when a Svelte page header needs a menu on a narrow screen.",
+      "what": "A hamburger button that opens a panel of whatever you put in it.",
+      "know": ["It is a disclosure, not an ARIA menu: put real links and buttons in it."]
+    },
+    "motion-picker": {
+      "component": "MotionPicker",
+      "use": "Adds a Svelte 5 reduced-motion preference picker. Use when a Svelte page lets a person turn animation down.",
+      "what": "An icon button that opens a list of motion choices, and sets `data-motion`.",
+      "know": [
+        "Without a stored choice it follows the browser's `prefers-reduced-motion`.",
+        "It only sets the attribute. A Lily theme, or your CSS on `[data-motion=\"reduce\"]`, does the rest."
+      ]
+    },
+    "org-editor": {
+      "component": "OrgEditor",
+      "use": "Adds an accessible Svelte 5 editor for Emacs Org text: a textarea with a toolbar. Use when a Svelte form takes Org notes, tasks or outlines.",
+      "what": "A textarea with a toolbar of buttons that write Emacs Org markup.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import { OrgEditor } from \"@lilydesignsystem/svelte-org-editor\";",
+        "  let notes = $state(\"* Ship the release\");",
+        "</script>",
+        "",
+        "<OrgEditor",
+        "  bind:value={notes}",
+        "  label=\"Notes\"",
+        "  toolbarLabel=\"Formatting\"",
+        "  messages={{ todo: \"Task\", priority: \"Priority\", deadline: \"Deadline\", bold: \"Bold\" }}",
+        "  name=\"notes\"",
+        "/>",
+        "```"
+      ],
+      "know": ["The value is Org text. It shows no preview and makes no HTML."]
+    },
+    "picker-bar": {
+      "component": "PickerBar",
+      "use": "Adds a Svelte 5 page-header row of search, theme, language, text size and share pickers. Use when a Svelte site needs several of Lily's preference pickers together.",
+      "what": "One row that composes Lily's page-header pickers.",
+      "know": [
+        "Its pickers install with it; do not add them yourself.",
+        "`pickerBarLabels(pack)` from `@lilydesignsystem/svelte-locale-translations` gives its names in 64 languages.",
+        "For one picker alone, install that picker's own package."
+      ]
+    },
+    "record-editor": {
+      "use": "Adds an accessible Svelte 5 form for editing one record, inline or in a dialog, that returns only what changed. Use when a Svelte page edits the fields of a record with Save and Cancel.",
+      "what": "The fields of one record in a form, a draft that holds the edits, and a dialog to put them in.",
+      "know": [
+        "`draft` and `label` are required: make the draft with `createRecordDraft(fields, values)`.",
+        "It reads and writes no data source: `onconfirm` hands you the changed fields, and you save them.",
+        "Make a new draft each time the editor opens, not each time the record changes, or a refresh loses the person's edits."
+      ]
+    },
+    "search-picker": {
+      "component": "SearchPicker",
+      "use": "Adds a Svelte 5 icon button that opens a search field. Use when a Svelte page header has a site search.",
+      "what": "A magnifying-glass button that opens a search form.",
+      "know": [
+        "By default it goes to `/?{text}`. The guide shows how to send it elsewhere.",
+        "It does not search: your page reads the address and shows the results."
+      ]
+    },
+    "settings-picker": {
+      "component": "SettingsPicker",
+      "use": "Adds a Svelte 5 cog button that opens a panel of your own settings. Use when a Svelte page header needs a small settings panel.",
+      "what": "A cog button that opens a panel of whatever you put in it.",
+      "know": ["It is a disclosure, not an ARIA menu: put real controls in it."]
+    },
+    "share-picker": {
+      "component": "SharePicker",
+      "use": "Adds a Svelte 5 share button: the device's share sheet, or links and copy. Use when a Svelte page lets a person share its address.",
+      "what": "A button that opens the device's share sheet, or a list of your links with a copy button.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import SharePicker, { type ShareTarget } from \"@lilydesignsystem/svelte-share-picker\";",
+        "  const targets: ShareTarget[] = [",
+        "    {",
+        "      id: \"email\",",
+        "      label: \"Email\",",
+        "      href: (url, title) =>",
+        "        `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`,",
+        "    },",
+        "  ];",
+        "</script>",
+        "",
+        "<SharePicker",
+        "  label=\"Share this page\"",
+        "  {targets}",
+        "  copyLabel=\"Copy link\"",
+        "  copiedLabel=\"Link copied\"",
+        "  copyFailedLabel=\"Could not copy the link\"",
+        "/>",
+        "```"
+      ],
+      "know": [
+        "You supply the targets. It has none built in, and loads nothing from a social network."
+      ]
+    },
+    "text-size-picker": {
+      "component": "TextSizePicker",
+      "use": "Adds a Svelte 5 text size picker. Use when a Svelte page lets a person make its text larger or smaller.",
+      "what": "An icon button that opens a list of sizes, and sets `data-text-size`.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import TextSizePicker, { TEXT_SIZE_STEPS } from \"@lilydesignsystem/svelte-text-size-picker\";",
+        "  let size = $state(\"\");",
+        "</script>",
+        "",
+        "<TextSizePicker label=\"Text size\" sizes={[...TEXT_SIZE_STEPS]} bind:value={size} storageKey=\"text-size\" />",
+        "```"
+      ],
+      "know": [
+        "It only sets the attribute. Every Lily theme styles the steps in `TEXT_SIZE_STEPS`; for names of your own, write the CSS.",
+        "Size text in `rem`, never `px`, or the choice has no effect."
+      ]
+    },
+    "theme-picker": {
+      "component": "ThemePicker",
+      "use": "Adds a Svelte 5 theme picker that loads a stylesheet and sets data-theme. Use when a Svelte page lets a person choose light, dark or another theme.",
+      "what": "An icon button that opens a list of themes, loads the chosen stylesheet and sets `data-theme`.",
+      "example": [
+        "```svelte",
+        "<script lang=\"ts\">",
+        "  import ThemePicker from \"@lilydesignsystem/svelte-theme-picker\";",
+        "  let theme = $state(\"\");",
+        "</script>",
+        "",
+        "<ThemePicker label=\"Theme\" themesUrl=\"/assets/themes/\" themes={[\"light\", \"dark\"]} bind:value={theme} storageKey=\"theme\" />",
+        "```"
+      ],
+      "know": [
+        "Serve the theme files yourself, at `themesUrl`. `@lilydesignsystem/themes` has 74.",
+        "To avoid a flash of the wrong theme, set `data-theme` before the first paint."
+      ]
+    },
+    "time-zone-picker": {
+      "component": "TimeZonePicker",
+      "use": "Adds a Svelte 5 time zone picker ordered by UTC offset. Use when a Svelte page or form takes a person's time zone.",
+      "what": "An icon button that opens a list of time zones, and sets `data-time-zone`.",
+      "know": [
+        "The value is an IANA name (`Europe/London`), never an offset, which changes with daylight time.",
+        "`zoneNamesFrom(pack)` from `@lilydesignsystem/svelte-locale-translations` gives the names in 64 languages."
+      ]
+    }
+  }
+}

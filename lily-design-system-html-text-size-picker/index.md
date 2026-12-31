@@ -44,7 +44,7 @@ only the framework idioms differ.
 
 ```ts
 // One side-effect import registers <text-size-picker> globally:
-import "./lily-design-system-html-text-size-picker";
+import "@lilydesignsystem/html-text-size-picker";
 
 // Or grab the class, helpers, and types:
 import {
@@ -53,7 +53,7 @@ import {
   nextTextSizePickerId,
   type TextSizePickerProps,
   type TextSizePickerChangeDetail,
-} from "./lily-design-system-html-text-size-picker";
+} from "@lilydesignsystem/html-text-size-picker";
 ```
 
 The barrel guards registration with

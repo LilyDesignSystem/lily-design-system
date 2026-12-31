@@ -110,7 +110,7 @@ conventions this repository follows.
 
 ## Recent additions (2026-10-24 onward)
 
-`bin/list-helper-packages svelte` is the authoritative list (20 packages, each `@lilydesignsystem/svelte-<package>`). Beyond what the sections above describe, it holds:
+`bin/list-helper-packages svelte` is the authoritative list (22 packages, each `@lilydesignsystem/svelte-<package>`). Beyond what the sections above describe, it holds:
 
 - `time-zone-picker` (2026-10-24): an icon button (clock) opening a listbox of IANA zones labelled `UTC±HH:MM – name`, names from Unicode
   CLDR packs (`zoneNamesFrom(pack)`); sets `data-time-zone` on a target element; a `locale` is required.
@@ -123,7 +123,7 @@ conventions this repository follows.
 
 Beyond the pickers, the Svelte catalog has `data-grid`, `kanban-board`, `gantt-chart`, `calendar` and `filter` (a filter builder whose
 output is JSON, SQL, MongoDB, OData or a predicate) as separate packages (@lilydesignsystem/svelte-data-grid and so on;
-`bin/list-helper-packages svelte` lists them in build order). They follow the Svelte package's contract: where Svelte and Svelte disagree,
+`bin/list-helper-packages svelte` lists them in build order). They follow the Svelte package's contract: where another framework and Svelte disagree,
 Svelte wins.
 
 They take a large `messages` object and ship no English, so do not write it by hand per locale. `shared/label-packs/` holds one JSON

@@ -45,13 +45,24 @@ required files as other subprojects. See "Naming-split retirement" and
   frontmatter with `name`/`description`/`license`, then Markdown
   instructions) and any `reference/*.md` files it loads on demand.
 
+### Skills inside the npm packages (2026-12-31, tasks.md P88-T2)
+
+Each of the 24 Svelte npm packages ships one more skill, `skills/lily-svelte-{package}/SKILL.md`, so an assistant reads guidance for
+the version that is installed. The place, `skills/*/SKILL.md` in a package, is the one that the tools which look for skills in
+`node_modules` share. `bin/generate-package-skills` writes it from the package's code (import path, peers, subpaths, required props,
+component count) and one hand-written entry in `shared/package-skills.json`; its example is the first in the package's guide where that
+will do. `bin/test` fails when one is stale, or when an example imports a name the package does not export.
+
+The 38 skills above stay as they are: they serve people who work in this repository or choose between frameworks, and are not npm
+packages, so nothing needs an alias.
+
 ### Explicitly out of scope
 
 - Restating the `AGENTS/*.md` design-principle rules, the `spec/` topic
   docs, or a framework's own subproject `AGENTS.md`/`spec/index.md` in
   full — every skill points at the canonical files rather than
   duplicating them, so those files stay the single source of truth.
-- A skill scoped to a single named component, helper package, or example app.
+- A repository skill scoped to a single named component, helper package, or example app.
   Task playbooks may cross those boundaries, but the component or package's
   own `AGENTS.md` remains the detailed source of truth.
 - Component implementation, example pages, or new headless/helper

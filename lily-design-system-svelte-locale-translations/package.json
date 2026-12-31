@@ -27,7 +27,8 @@
     "label-packs",
     "zone-names",
     "index.md",
-    "README.md"
+    "README.md",
+    "skills"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",

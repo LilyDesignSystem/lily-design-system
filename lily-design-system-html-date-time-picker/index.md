@@ -378,7 +378,7 @@ Light DOM has no `<slot>`, so subclassing is the customisation surface —
 the same pattern as `share-picker`'s `renderButtonContent()`.
 
 ```js
-import { DateTimePicker } from "lily-design-system-html-date-time-picker/date-time-picker";
+import { DateTimePicker } from "@lilydesignsystem/html-date-time-picker";
 
 class LabelledDateTimePicker extends DateTimePicker {
   renderButtonContent() {

@@ -58,13 +58,14 @@ only the framework idioms differ.
 
 ## Install
 
-The directory is published as a folder-style import. Consumers
-either copy it into their project or wire it as a workspace
-dependency. The only runtime dependencies are `@angular/core` and
-`@angular/common` (Angular 20+).
+```sh
+npm install @lilydesignsystem/angular-theme-picker
+```
+
+It needs `@angular/core` and `@angular/common` (Angular 20+).
 
 ```ts
-import { ThemePicker } from "./lily-design-system-angular-theme-picker";
+import { ThemePicker } from "@lilydesignsystem/angular-theme-picker";
 ```
 
 The barrel also re-exports the optional `ThemePickerIcon` marker
@@ -82,7 +83,7 @@ directive, the `nextThemePickerId` id generator, the pure helpers
 
 ```ts
 import { Component, signal } from "@angular/core";
-import { ThemePicker } from "./lily-design-system-angular-theme-picker";
+import { ThemePicker } from "@lilydesignsystem/angular-theme-picker";
 
 @Component({
   selector: "app-settings",

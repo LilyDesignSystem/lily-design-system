@@ -6454,6 +6454,8 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
 - [x] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
       for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
       TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort. _(2026-12-31: [docs/patterns/tanstack-table](docs/patterns/tanstack-table/index.md), tested in Chromium, Firefox and WebKit.)_
+- [x] P88-T2 **Skills inside the packages.** Done 2026-12-31: `bin/generate-package-skills` writes one into each of the 24 Svelte packages
+      from its code; the repository's 38 skills stay, and need no alias (spec/agent-skills). Each ships with its package's next release.
 
 ## From Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
 
