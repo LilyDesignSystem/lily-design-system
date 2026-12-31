@@ -779,8 +779,8 @@ font_scale 2.0`). Its first run found the catalog's search field 44dp tall; it n
       sign artifacts, add `bin/publish-kotlin` publishing from the monorepo like `bin/publish-helpers`, and extend
       `bin/check-package-metadata` and `bin/verify-published` to the POMs. Ask before the first publish.
       Verify: a fresh Android Studio project resolves the release from Maven Central and builds.
-- [ ] **P45-T7 Skill, docs and `bin/ci`.** `lily-design-system-kotlin-skill`; a Kotlin tab on the docs site; `bin/ci --job
-    kotlin` (JVM) and `--job kotlin-emulator` (ATF); Android columns in the screen-reader matrix (TalkBack, Switch Access,
+- [ ] **P45-T7 Skill, docs and `bin/ci`.** `lily-design-system-kotlin-skill`; a Kotlin tab on the docs site;
+      `bin/ci --job kotlin` (JVM) and `--job kotlin-emulator` (ATF); Android columns in the screen-reader matrix (TalkBack, Switch Access,
       Voice Access, hardware keyboard).
       Verify: both jobs pass locally.
       _(2026-12-28: `bin/ci --job kotlin` passes and runs in CI; `lily-design-system-kotlin-skill` added, its sample compiled
