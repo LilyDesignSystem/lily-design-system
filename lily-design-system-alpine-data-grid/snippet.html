@@ -11,7 +11,7 @@
   class="data-grid"
   x-data="lilyDataGrid(gridOptions)"
   x-id="['data-grid-coverage', 'data-grid-hidden-sort']"
-  x-effect="keepHold(); announceAnswer()"
+  x-effect="settle()"
 >
   <div class="data-grid-toolbar">
     <template x-if="labels.search">
@@ -52,14 +52,14 @@
     </template>
   </div>
 
-  <template x-if="columns.some(c => c.hidable)">
+  <template x-if="hidableColumns.length > 0">
     <div
       class="data-grid-columns"
       role="group"
       :aria-label="labels.columns"
     >
       <template
-        x-for="col in columns.filter(c => c.hidable)"
+        x-for="col in hidableColumns"
         :key="col.id"
       >
         <label class="data-grid-column-toggle">
@@ -96,7 +96,7 @@
     class="data-table"
     role="grid"
     :aria-label="labels.grid"
-    :aria-describedby="[coverageLabel && $id('data-grid-coverage'), ...hiddenSorts.map(k => $id('data-grid-hidden-sort', k.id))].filter(Boolean).join(' ') || null"
+    :aria-describedby="describedBy"
     :aria-rowcount="failed ? 1 : count.total + 1"
     :aria-colcount="colCount"
     :aria-multiselectable="selectionMode === 'multiple' ? 'true' : null"
@@ -131,7 +131,7 @@
                 tabindex="-1"
                 :aria-label="selectAllName"
                 :checked="allSelected"
-                x-effect="$el.indeterminate = someSelected"
+                x-effect="showMixed($el)"
                 @change="toggleAll()"
               />
             </template>
@@ -177,7 +177,7 @@
           class="data-table-row"
           role="row"
           :aria-rowindex="pageStart + r + 2"
-          :aria-selected="selectable ? String(isSelected(id(row))) : null"
+          :aria-selected="selectable ? (isSelected(id(row)) ? 'true' : 'false') : null"
         >
           <template x-if="selectable">
             <td

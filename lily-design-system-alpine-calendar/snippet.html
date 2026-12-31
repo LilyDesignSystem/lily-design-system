@@ -20,10 +20,10 @@
     </template>
     <template x-if="!!labels.periodTitle"><span class="calendar-view-title" x-text="title"></span></template>
     <template x-if="labels.monthView">
-      <button class="calendar-view-month" type="button" :aria-pressed="String(view === 'month')" @click="setView('month')" x-text="labels.monthView"></button>
+      <button class="calendar-view-month" type="button" :aria-pressed="view === 'month' ? 'true' : 'false'" @click="setView('month')" x-text="labels.monthView"></button>
     </template>
     <template x-if="labels.weekView">
-      <button class="calendar-view-week" type="button" :aria-pressed="String(view === 'week')" @click="setView('week')" x-text="labels.weekView"></button>
+      <button class="calendar-view-week" type="button" :aria-pressed="view === 'week' ? 'true' : 'false'" @click="setView('week')" x-text="labels.weekView"></button>
     </template>
   </div>
   <table class="calendar-table" role="grid" :aria-label="labels.grid" @keydown="onKeydown($event)">
@@ -38,7 +38,7 @@
       <template x-for="week in weeks" :key="week[0]">
         <tr class="calendar-table-row">
           <template x-for="iso in week" :key="iso">
-            <td class="calendar-table-td" role="gridcell" :data-date="iso" :tabindex="tabindex(iso)" :aria-selected="String(picked === iso)" :aria-current="iso === today ? 'date' : null" :aria-disabled="isDisabled(iso) ? 'true' : null" :data-outside="isOutside(iso) ? '' : null" :aria-label="labels.dayLabel ? labels.dayLabel(iso) : null" @focus="onFocusDay(iso)" @click="pick(iso)">
+            <td class="calendar-table-td" role="gridcell" :data-date="iso" :tabindex="tabindex(iso)" :aria-selected="picked === iso ? 'true' : 'false'" :aria-current="iso === today ? 'date' : null" :aria-disabled="isDisabled(iso) ? 'true' : null" :data-outside="isOutside(iso) ? '' : null" :aria-label="labels.dayLabel ? labels.dayLabel(iso) : null" @focus="onFocusDay(iso)" @click="pick(iso)">
               <span class="calendar-day-number" x-text="dayNumber(iso)"></span>
               <template x-for="e in eventsOn(iso)" :key="e.id">
                 <button class="calendar-event" type="button" @click.stop="openEvent(e.id)" x-text="e.title"></button>

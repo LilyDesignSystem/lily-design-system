@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Added:** the snippet runs on `@alpinejs/csp`, Alpine's build for a policy without `'unsafe-eval'`: its expressions use no globals. Paste the new `snippet.html` together with this version; the old snippet still works. How to pass the options: [Content Security Policy](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/content-security-policy.md) (tasks.md P108-T4).
+
 ## 0.1.0 — 2026-12-16
 
 - First release on npm.

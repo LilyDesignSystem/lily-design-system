@@ -27,8 +27,8 @@ The markup to copy, as the package ships it.
       <div
         class="wheel-picker-option"
         role="option"
-        :id="`${uid}-option-${index}`"
-        :aria-selected="String(index === selectedIndex)"
+        :id="uid + '-option-' + index"
+        :aria-selected="index === selectedIndex ? 'true' : 'false'"
         :aria-disabled="option.disabled ? 'true' : null"
         :data-value="option.value"
         :data-index="index"

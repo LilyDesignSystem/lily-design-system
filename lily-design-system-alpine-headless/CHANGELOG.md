@@ -15,6 +15,8 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Added:** every snippet runs on `@alpinejs/csp`, Alpine's build for a policy without `'unsafe-eval'`. `range-fieldset` now uses `lilyRangeFieldset()` from the plugin, and `wheel-picker` uses no template literal; the old markup still works (tasks.md P108-T4).
+
 - **Fixed:** `progress-circle` drew as empty at every value in the reference themes. They draw it from `--progress` (0–100), which the snippet now carries; keep it in step with `aria-valuenow`.
 
 - **Fixed:** a themed `dial` looked the same at every value. It now sets `--dial-value` (0–100, its position within the range), which the reference themes draw; a `style` you pass is kept (in Angular, on the host element).

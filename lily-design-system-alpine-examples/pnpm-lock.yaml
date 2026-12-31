@@ -12,6 +12,9 @@ importers:
         specifier: ^3.17.6
         version: 3.17.6
     devDependencies:
+      '@alpinejs/csp':
+        specifier: ^3.17.6
+        version: 3.17.6
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.66.1)
@@ -32,6 +35,9 @@ importers:
         version: 5.1.2(jsdom@31.3.0)(vite@8.3.8(esbuild@0.28.2))
 
 packages:
+
+  '@alpinejs/csp@3.17.6':
+    resolution: {integrity: sha512-QK16UCE0RKyjeq2adGJkXsnDJ86hMensjw93+BybnEgcUz4dMy+e0lhucWjCZpNoKqfiyUBqYHckwVMOCanNuQ==}
 
   '@axe-core/playwright@4.14.1':
     resolution: {integrity: sha512-cSN1ijrWLnlOof22sPN4RtWGSoPpt7GzOVyOKomyhnPsy1fPNoRdBiJAUziuCRs8KoK50kKufiMUFt7itAuwOg==}
@@ -949,6 +955,10 @@ packages:
     resolution: {integrity: sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==}
 
 snapshots:
+
+  '@alpinejs/csp@3.17.6':
+    dependencies:
+      '@vue/reactivity': 3.5.44
 
   '@axe-core/playwright@4.14.1(playwright-core@1.66.1)':
     dependencies:

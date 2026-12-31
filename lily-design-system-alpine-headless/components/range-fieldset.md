@@ -12,7 +12,7 @@ The markup to copy, as the package ships it.
 ```html
 <fieldset
   class="range-fieldset"
-  x-data
+  x-data="lilyRangeFieldset()"
 >
   <legend class="range-fieldset-legend"></legend>
   <input
@@ -24,7 +24,7 @@ The markup to copy, as the package ships it.
     step="1"
     value="20"
     x-ref="minimum"
-    @input="if (+$el.value > +$refs.maximum.value) $el.value = $refs.maximum.value"
+    x-bind="minimum"
   />
   <input
     class="range-fieldset-maximum"
@@ -35,7 +35,7 @@ The markup to copy, as the package ships it.
     step="1"
     value="80"
     x-ref="maximum"
-    @input="if (+$el.value < +$refs.minimum.value) $el.value = $refs.minimum.value"
+    x-bind="maximum"
   />
 </fieldset>
 ```

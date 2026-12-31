@@ -1,4 +1,4 @@
-// The four helper demo pages: each is a classic inline script that sets the options its snippet reads
+// The four helper demo pages: each is a classic script that sets the options its snippet reads
 // (the script runs before the Alpine module, so the options exist when Alpine starts). Concrete English strings live
 // here, in the example layer, and flow through the same `labels.*` names a consumer would translate.
 

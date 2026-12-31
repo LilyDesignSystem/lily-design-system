@@ -3429,6 +3429,22 @@ export default function lily(Alpine) {
     // option, the optional hidden input (x-bind="input": its value, disabled with the picker), form reset, and scrolling: when
     // the user turns the wheel and it settles, the option in the middle is chosen.
     let wheelPickerCount = 0;
+    // Two range inputs on one scale: a thumb stops at the other one.
+    Alpine.data("lilyRangeFieldset", () => ({
+        minimum: {
+            "@input"() {
+                const { minimum, maximum } = this.$refs;
+                if (Number(minimum.value) > Number(maximum.value)) minimum.value = maximum.value;
+            },
+        },
+        maximum: {
+            "@input"() {
+                const { minimum, maximum } = this.$refs;
+                if (Number(maximum.value) < Number(minimum.value)) maximum.value = minimum.value;
+            },
+        },
+    }));
+
     Alpine.data("lilyWheelPicker", (config = {}) => ({
         options: config.options ?? [],
         value: config.value ?? "",

@@ -1,7 +1,7 @@
 # Content Security Policy
 
 How to run Lily™ under a strict Content Security Policy (CSP). Lily ships no stylesheet and makes no third-party request, so
-most components need nothing from your policy. There are two exceptions: Alpine, and the Blazor helper
+most components need nothing from your policy. There are two exceptions: Alpine's standard build, and the Blazor helper
 packages published up to 2026-12-31, need `'unsafe-eval'` in `script-src`, and ten components write a `style` attribute, depending on how you render them.
 
 ## A policy to start from
@@ -19,13 +19,36 @@ own server-rendered or static markup for the components below.
 | Catalog                                            | What needs it                                                                     | Without it                                                                                |
 | -------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Blazor helper packages, published up to 2026-12-31 | They run their browser code through `eval`                                        | That part does nothing and reports no error: focus is not moved and a choice is not saved |
-| Alpine                                             | The standard `alpinejs` build turns each `x-` expression into code in the browser | The expressions do not run, and the console reports an `EvalError`                        |
+| Alpine                                             | The standard `alpinejs` build turns each `x-` expression into code in the browser | The expressions do not run. Use `@alpinejs/csp` (below)                                   |
 | Every other catalog                                | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)  |                                                                                           |
 
 `script-src 'self' 'unsafe-eval'` still blocks inline scripts and other origins, but it weakens the policy: a flaw that lets an
 attacker's text reach `eval` can then run it. The next release of each Blazor helper needs no exception: its browser code
-is in script files that your app serves from `_content/`. Its changelog says so under `P108-T1`. Alpine publishes a build for strict policies,
-`@alpinejs/csp`; Lily's snippets have not been tested with it.
+is in script files that your app serves from `_content/`. Its changelog says so under `P108-T1`.
+
+### Alpine without `'unsafe-eval'`
+
+Use Alpine's build for strict policies, `@alpinejs/csp`, in place of `alpinejs`. It reads expressions with a parser of its own.
+Every scripted component snippet and the four helpers (data grid, kanban board, calendar, Gantt chart) come out the same in
+Chromium with that build under `script-src 'self'` as with the standard build and no policy
+(`e2e/csp.spec.ts` in the Alpine examples app, version 3.17.6).
+
+- **Take the new snippets.** `wheel-picker`, `range-fieldset` and the four helpers changed for this on 2026-12-31. Paste the snippet
+  again together with the plugin's next release: the new markup calls methods that older plugins do not have.
+- **A helper's options come from the scope around it.** This build cannot read `window.gridOptions`. Register them, then wrap the snippet:
+
+  ```js
+  Alpine.data("orders", () => ({ gridOptions: { columns, rows, labels } }));
+  ```
+
+  ```html
+  <div x-data="orders"><!-- the data grid snippet --></div>
+  ```
+
+- **Your own expressions** may use names, calls, comparisons, arithmetic and `a ? b : c`. They may not use template literals, arrow
+  functions, spread, `?.`, `??`, `if`, two statements in one attribute, globals such as `String`, or `x-html`. Put that code in
+  `Alpine.data`. At least fifteen of the example
+  app's composed pages still use such expressions, so they need the standard build.
 
 ## Components that write a `style` attribute
 

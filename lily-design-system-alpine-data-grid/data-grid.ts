@@ -256,6 +256,22 @@ export function createDataGrid(options: DataGridOptions) {
                 this.selectAllRows.some((r: GridRow) => this.isSelected(this.id(r)))
             );
         },
+        /** Draws the "some rows" state of the select-all checkbox, which has no attribute. */
+        showMixed(checkbox: HTMLInputElement): void {
+            checkbox.indeterminate = this.someSelected;
+        },
+        /** The columns a person may hide. */
+        get hidableColumns(): GridColumn[] {
+            return this.columns.filter((c: GridColumn) => c.hidable);
+        },
+        /** The ids of the coverage and hidden-sort sentences above the table, for `aria-describedby`. */
+        get describedBy(): string | null {
+            const ids = this.hiddenSorts.map((k: { id: string }) =>
+                this.$id("data-grid-hidden-sort", k.id),
+            );
+            if (this.coverageLabel) ids.unshift(this.$id("data-grid-coverage"));
+            return ids.join(" ") || null;
+        },
         /** The sort keys whose column is hidden, so no header shows them, each with the consumer's words (P100-T3). */
         get hiddenSorts(): { id: string; text: string }[] {
             const label = this.labels.hiddenSort;
@@ -400,6 +416,11 @@ export function createDataGrid(options: DataGridOptions) {
             }
             this.askedAt = null;
             this.status = this.pageLabel;
+        },
+        /** Run after each change (the snippet's `x-effect`): keeps held rows in place and announces a server's answer. */
+        settle(): void {
+            this.keepHold();
+            this.announceAnswer();
         },
         goto(page: number): void {
             this.page = Math.min(Math.max(0, page), this.pageCount - 1);

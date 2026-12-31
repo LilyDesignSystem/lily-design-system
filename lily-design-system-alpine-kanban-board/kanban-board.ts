@@ -143,6 +143,16 @@ export function createKanbanBoard(options: KanbanOptions) {
         openMenu(cardId: string): void {
             this.menu = { cardId, index: 0 };
         },
+        /** Opens a card's menu from its button and moves focus to the cell, which has the menu's keys. */
+        openMenuFrom(cardId: string, button: HTMLElement): void {
+            this.openMenu(cardId);
+            button.closest("td")?.focus();
+        },
+        /** Moves a card to the column chosen in its menu. */
+        choose(cardId: string, columnId: string): void {
+            this.closeMenu(false);
+            this.move(cardId, columnId);
+        },
         closeMenu(returnFocus = true): void {
             this.menu = null;
             if (returnFocus) this.focusCell();

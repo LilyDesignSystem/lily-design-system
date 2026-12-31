@@ -6319,8 +6319,9 @@ fails on the old code.
 - [x] **P108-T2 (P1) The mobile release gate asks about the mobile tests.** _(Done 2026-12-31: `bin/check-ci-green --workflow
 mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `scheduled-results.yml` watches `mobile`.)_
 - [x] **P108-T3 (P1) The policy page names what needs `'unsafe-eval'`.** _(Done 2026-12-31: the Blazor helpers and Alpine.)_
-- [ ] **P108-T4 (P2) Test Alpine under a strict policy.** Try `@alpinejs/csp` with Lily's snippets, in a browser test, and say on the
-      policy page which work.
+- [x] **P108-T4 (P2) Test Alpine under a strict policy.** _(Done 2026-12-31: every scripted component snippet and the four helpers come
+      out the same on `@alpinejs/csp` under `script-src 'self'` (`e2e/csp.spec.ts`), after changing six snippets;
+      `test/csp-expressions.test.js` keeps new ones readable. Unreleased on npm. Composed example pages were left.)_
 - [x] **P108-T5 (P1) Every package's tests run in a CI job.** _(Done 2026-12-31: `shared-tests` runs `locale-translations` and
       `pattern-testers`, `dotnet-tests` runs MAUI's; `bin/check-tests-run` fails for a tested package that no job runs.)_
 - [x] **P108-T6 (P1) Check the identifiers packages' examples.** _(Done 2026-12-31: each package's own CI job names it to its docs check,

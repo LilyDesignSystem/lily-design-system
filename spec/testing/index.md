@@ -564,6 +564,8 @@ It covers all 16 composed pages, the catalog and every component page, and opens
 - **Component pages.** The catalog page and all 674 `/components` pages run under it too. Their scripts and data moved to
   `assets/js/pages/`, which the generators now write. Nineteen demos hold `style=`: the page renames that attribute inside real tags and
   applies it through the CSSOM, and a test proves both the applied style and the unchanged code sample. No demo has an inline event handler.
+- **Alpine** (2026-12-31, P108-T4). The Alpine app opens every scripted component page and the four helpers twice in `e2e/csp.spec.ts`: standard build with
+  no policy, then `@alpinejs/csp` under `script-src 'self'`. The two must come out the same, with no console message, and the main controls are used.
 - **The no-flash snippet.** Serve it as a file, as `assets/js/theme-boot.js` does, or add its hash to `script-src`.
 - **Known limitation: `style=`.** Ten components are sized by a prop, and the catalogs differ. The table and what an adopter does about it are
   in [docs/content-security-policy.md](../../docs/content-security-policy.md). Chromium confirms `style-src-attr 'unsafe-inline'` restores the

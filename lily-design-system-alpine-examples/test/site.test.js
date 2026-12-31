@@ -130,10 +130,10 @@ describe("demos", () => {
             ["gantt-chart", "ganttOptions"],
         ]) {
             const html = read(`helpers/${page}/index.html`);
-            expect(html.indexOf(`window.${option} =`), page).toBeGreaterThan(-1);
-            expect(html.indexOf(`window.${option} =`), page).toBeLessThan(
-                html.indexOf('<div class="demo"'),
-            );
+            expect(read(`assets/helpers/${page}.js`), page).toContain(`window.${option} =`);
+            const script = html.indexOf(`src="/assets/helpers/${page}.js"`);
+            expect(script, page).toBeGreaterThan(-1);
+            expect(script, page).toBeLessThan(html.indexOf('<div class="demo"'));
         }
     });
 });

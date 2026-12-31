@@ -184,8 +184,8 @@ function helperPage(slug, h) {
         heading: h.title,
         description: h.description,
         main: `<p>${esc(h.description)}</p>
-<script>${h.script}</script>
-<div class="demo" id="demo">
+<script src="/assets/helpers/${slug}.js"></script>
+<div class="demo" id="demo" x-data="lilyHelperOptions()">
 ${markup}
 </div>
 <h2>Options</h2>
@@ -215,14 +215,20 @@ export async function buildSite(out = join(here, "dist")) {
         join(out, "assets", "themes.js"),
         `window.lilyThemes = ${JSON.stringify(themes.map((slug) => ({ slug, label: label(slug) })))};\n`,
     );
-    await build({
-        entryPoints: [join(here, "src", "app.js")],
-        bundle: true,
-        format: "esm",
-        minify: true,
-        outfile: join(out, "assets", "app.js"),
-        logLevel: "warning",
-    });
+    // app-csp.js is the same script on Alpine's build for strict policies, for e2e/csp.spec.ts (tasks.md P108-T4).
+    for (const [outfile, alias] of [
+        ["app.js", {}],
+        ["app-csp.js", { alpinejs: "@alpinejs/csp" }],
+    ])
+        await build({
+            entryPoints: [join(here, "src", "app.js")],
+            bundle: true,
+            format: "esm",
+            minify: true,
+            alias,
+            outfile: join(out, "assets", outfile),
+            logLevel: "warning",
+        });
 
     let pages = 0;
     const put = (path, html) => {
@@ -238,8 +244,10 @@ export async function buildSite(out = join(here, "dist")) {
     }
     for (const p of PAGES) put(`${p.slug}/index.html`, composedPage(p));
     put("helpers/index.html", helpersIndex());
-    for (const [slug, h] of Object.entries(HELPERS))
+    for (const [slug, h] of Object.entries(HELPERS)) {
+        write(out, `assets/helpers/${slug}.js`, `${h.script.trim()}\n`);
         put(`helpers/${slug}/index.html`, helperPage(slug, h));
+    }
     return pages;
 }
 

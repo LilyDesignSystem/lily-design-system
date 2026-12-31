@@ -190,6 +190,13 @@ export function createGanttChart(options: GanttOptions) {
         inRange(row: GanttRow, iso: string): boolean {
             return !!row.start && iso >= row.start && iso <= row.end;
         },
+        /** The days a task can slip, for `data-slack`; null when it was not worked out. */
+        slack(row: GanttRow): number | null {
+            return row.task.slack ?? null;
+        },
+        percentComplete(row: GanttRow): number | null {
+            return row.task.percentComplete ?? null;
+        },
         isMilestone(row: GanttRow): boolean {
             return !row.isParent && !!row.start && row.start === row.end;
         },
