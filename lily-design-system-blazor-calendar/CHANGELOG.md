@@ -4,9 +4,9 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.11.0 — 2026-12-31
 
-- **Fixed:** the calendar works under a Content Security Policy without `'unsafe-eval'`. Moving focus and saving a file run from script files, not `eval`: it needs the data grid's release with `grid-dom.js` (tasks.md P108-T1).
+- **Fixed:** the calendar works under a Content Security Policy without `'unsafe-eval'`. Moving focus and saving a file run from script files, not `eval`: it needs `LilyDesignSystem.Blazor.DataGrid` 0.13.0, which has `grid-dom.js` (tasks.md P108-T1).
 
 ## 0.10.0 — 2026-12-29
 

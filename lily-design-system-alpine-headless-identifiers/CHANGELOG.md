@@ -3,7 +3,7 @@
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the package follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.4.2 — 2026-12-31
 
 - **Removed:** the `./plugin` and `./page-check` entries, which named files the package never had. Both are in `@lilydesignsystem/alpine-headless` (tasks.md P73-T2).
 

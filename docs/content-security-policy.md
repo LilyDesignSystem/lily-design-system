@@ -1,8 +1,9 @@
 # Content Security Policy
 
 How to run Lily™ under a strict Content Security Policy (CSP). Lily ships no stylesheet and makes no third-party request, so
-most components need nothing from your policy. There are two exceptions: Alpine's standard build, and the Blazor helper
-packages published up to 2026-12-31, need `'unsafe-eval'` in `script-src`, and ten components write a `style` attribute, depending on how you render them.
+most components need nothing from your policy. There are two exceptions. Alpine's standard build, and older releases of the
+Blazor helper packages, need `'unsafe-eval'` in `script-src`. Ten components write a `style` attribute, depending on how you
+render them.
 
 ## A policy to start from
 
@@ -16,15 +17,19 @@ own server-rendered or static markup for the components below.
 
 ## Catalogs that need `'unsafe-eval'`
 
-| Catalog                                            | What needs it                                                                     | Without it                                                                                |
-| -------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Blazor helper packages, published up to 2026-12-31 | They run their browser code through `eval`                                        | That part does nothing and reports no error: focus is not moved and a choice is not saved |
-| Alpine                                             | The standard `alpinejs` build turns each `x-` expression into code in the browser | The expressions do not run. Use `@alpinejs/csp` (below)                                   |
-| Every other catalog                                | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)  |                                                                                           |
+| Catalog                                       | What needs it                                                                     | Without it                                                                                |
+| --------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Blazor helper packages older than those below | They run their browser code through `eval`                                        | That part does nothing and reports no error: focus is not moved and a choice is not saved |
+| Alpine                                        | The standard `alpinejs` build turns each `x-` expression into code in the browser | The expressions do not run. Use `@alpinejs/csp` (below)                                   |
+| Every other catalog                           | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)  |                                                                                           |
 
 `script-src 'self' 'unsafe-eval'` still blocks inline scripts and other origins, but it weakens the policy: a flaw that lets an
-attacker's text reach `eval` can then run it. The next release of each Blazor helper needs no exception: its browser code
-is in script files that your app serves from `_content/`. Its changelog says so under `P108-T1`.
+attacker's text reach `eval` can then run it.
+
+From these versions, released on 2026-12-31, a Blazor helper needs no exception, since its browser code is in script files that
+your app serves from `_content/`: Calendar 0.11.0, ColorPicker 0.3.0, DataGrid 0.13.0, DateTimePicker 0.4.0, Filter 0.5.0,
+GanttChart 0.12.0, KanbanBoard 0.11.0, LocalePicker 0.6.0, MarkdownEditor 0.3.0, MotionPicker 0.5.0, OrgEditor 0.3.0,
+PickerBar 0.10.0, SearchPicker 0.4.0, SharePicker 0.6.0, TextSizePicker 0.7.0, ThemePicker 0.8.0 and TimeZonePicker 0.3.0.
 
 ### Alpine without `'unsafe-eval'`
 
@@ -33,8 +38,10 @@ Every scripted component snippet and the four helpers (data grid, kanban board, 
 Chromium with that build under `script-src 'self'` as with the standard build and no policy
 (`e2e/csp.spec.ts` in the Alpine examples app, version 3.17.6).
 
-- **Take the new snippets.** `wheel-picker`, `range-fieldset` and the four helpers changed for this on 2026-12-31. Paste the snippet
-  again together with the plugin's next release: the new markup calls methods that older plugins do not have.
+- **Take the new snippets.** `wheel-picker`, `range-fieldset` and the four helpers changed for this. Paste each snippet again from
+  the same release as its plugin, since the new markup calls methods that older plugins do not have:
+  `@lilydesignsystem/alpine-headless` 0.12.0, `alpine-data-grid` 0.3.0, and `alpine-calendar`, `alpine-gantt-chart` and
+  `alpine-kanban-board` 0.2.0.
 - **A helper's options come from the scope around it.** This build cannot read `window.gridOptions`. Register them, then wrap the snippet:
 
   ```js

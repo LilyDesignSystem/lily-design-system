@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.6.0 — 2026-12-31
 
 - **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
   file of the package, `_content/LilyDesignSystem.Blazor.SharePicker/SharePicker.razor.js`, instead of text run through `eval`,

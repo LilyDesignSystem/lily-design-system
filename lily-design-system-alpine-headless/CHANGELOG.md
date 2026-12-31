@@ -13,7 +13,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
-## Unreleased
+## 0.12.0 — 2026-12-31
 
 - **Added:** every snippet runs on `@alpinejs/csp`, Alpine's build for a policy without `'unsafe-eval'`. `range-fieldset` now uses `lilyRangeFieldset()` from the plugin, and `wheel-picker` uses no template literal; the old markup still works (tasks.md P108-T4).
 

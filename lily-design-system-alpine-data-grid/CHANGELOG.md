@@ -13,7 +13,7 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
-## Unreleased
+## 0.3.0 — 2026-12-31
 
 - **Added:** the snippet runs on `@alpinejs/csp`, Alpine's build for a policy without `'unsafe-eval'`: the select-all state, the column list and `aria-describedby` come from the plugin (`showMixed`, `hidableColumns`, `describedBy`, `settle`). Paste the new `snippet.html` together with this version; the old snippet still works. How to pass the options: [Content Security Policy](https://github.com/LilyDesignSystem/lily-design-system/blob/main/docs/content-security-policy.md) (tasks.md P108-T4).
 

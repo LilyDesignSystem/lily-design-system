@@ -4,6 +4,12 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## 0.10.0 — 2026-12-31
+
+- **Changed:** depends on the pickers released with it, which work under a Content Security Policy without
+  `'unsafe-eval'` and keep a choice made in the first moments (tasks.md P108-T1). Your app must serve static web assets, as
+  the Blazor templates do.
+
 ## 0.9.0 — 2026-12-14
 
 - **Added:** `PickerBar.DefaultThemes` has 67 entries: it gains "NHS Wales DHCW Light" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, and "NHS Wales DHCW Dark" (`united-kingdom-national-health-service-wales-dhcw-design-system-dark`), its dark companion from the dark theme of DHCW's roadmaps app, sorted with the rest by the name shown.

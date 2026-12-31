@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.3.0 — 2026-12-31
 
 - **Fixed: a choice made in the first moments is kept** (tasks.md P108-T1). The picker reads the stored value after its first
   render; a choice made before that read came back was replaced on the page, and in `Value`, by the default.

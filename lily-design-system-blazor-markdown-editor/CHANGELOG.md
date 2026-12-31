@@ -3,7 +3,7 @@
 Changes to this package, newest first. The monorepo's [CHANGELOG.md](https://github.com/LilyDesignSystem/lily-design-system/blob/main/CHANGELOG.md) records every change to the whole
 system, with its reasoning.
 
-## Unreleased
+## 0.3.0 — 2026-12-31
 
 - **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
   file of the package, `_content/LilyDesignSystem.Blazor.MarkdownEditor/MarkdownEditor.razor.js`, instead of text run through `eval`,
