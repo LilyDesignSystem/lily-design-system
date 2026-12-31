@@ -176,7 +176,7 @@ function buildPropsInterface(componentName, typeBlock, hasChildren, hasBindable)
     // Add onChange for bindable props
     for (const b of hasBindable) {
         const typeMatch = typeBlock.match(new RegExp(`${b.name}\\??:\\s*([^;]+)`));
-        let propType = typeMatch
+        const propType = typeMatch
             ? typeMatch[1]
                   .trim()
                   .replace(/;$/, "")
@@ -682,7 +682,7 @@ function convertRenderCall(propsStr) {
         let m;
         while ((m = regex.exec(props)) !== null) {
             const key = m[1] || m[2];
-            let val = m[3].trim();
+            const val = m[3].trim();
             if (key === "children") continue;
 
             if (val === "true") {

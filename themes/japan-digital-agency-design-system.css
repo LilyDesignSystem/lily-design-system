@@ -2352,9 +2352,10 @@
             0 0 0 2px var(--lily-surface),
             0 0 0 4px var(--lily-text);
     }
-    /* Filled stars — warning (gold) colour. */
+    /* Filled stars: the warning (gold) colour pulled toward the reading colour, as error text is; plain gold is too pale on
+       a light page (1.49:1 on NHS England's). */
     :where(.five-star-rating-view) {
-        color: var(--color-warning);
+        color: color-mix(in oklch, var(--color-warning) 22%, var(--color-base-content));
     }
     /* RAG (red/amber/green) — semantic colour per status. */
     :where(.red-amber-green-view[data-value="red"]) {

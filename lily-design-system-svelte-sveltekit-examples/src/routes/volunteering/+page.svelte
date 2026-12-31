@@ -32,9 +32,9 @@
         words: string;
         alternative?: Role;
     };
-    let outcomes: Record<string, Outcome> = $state({});
+    const outcomes: Record<string, Outcome> = $state({});
     const snapshot = (): Role[] => server.map((r) => ({ ...r }));
-    let views: Record<string, Role[]> = $state({
+    const views: Record<string, Role[]> = $state({
         "Applicant A": snapshot(),
         "Applicant B": snapshot(),
     });

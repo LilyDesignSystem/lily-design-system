@@ -889,7 +889,7 @@ shadcn_registry() {
 }
 EOF
     cd "$app"
-    npx --yes shadcn@latest add @lily/button @lily/dialog @lily/scroller @lily/listbox --yes
+    npx --yes shadcn@4.24.1 add @lily/button @lily/dialog @lily/scroller @lily/listbox --yes
     local f
     for f in Button Dialog Scroller ScrollerBase Listbox; do
         test -f "src/components/lily/$f.tsx" || { echo "missing src/components/lily/$f.tsx" >&2; return 1; }
@@ -935,7 +935,7 @@ EOF
 job_shadcn_registry() { step "shadcn-registry" shadcn_registry; }
 
 spell_check() {
-    npx --yes cspell --no-progress \
+    npx --yes cspell@10.7.0 --no-progress \
         "*.md" "docs/**/*.md" "help/**/*.md" \
         "lilydesignsystem.github.io/src/routes/+page.svelte" \
         "lilydesignsystem.github.io/src/routes/{about,accessibility,comparisons,examples,help,lily-claude-code,lily-claude-design,lily-figma,tutorials,why}/**/*.svelte"

@@ -330,7 +330,7 @@ function buildVueScript(parsed, name) {
     const parts = [];
 
     // Comments (updated for Vue)
-    let comments = parsed.commentBlock
+    const comments = parsed.commentBlock
         .replace(/Svelte 5/g, "Vue 3")
         .replace(/\.svelte\b/g, ".vue")
         .replace(/\$props\(\)/g, "defineProps()")
@@ -706,7 +706,7 @@ function convertTest(content, filename = "") {
 
             const text = childrenMatch[1];
             // Remove children from props
-            let cleanProps = propsContent
+            const cleanProps = propsContent
                 .replace(/,?\s*children:\s*"[^"]*"\s*,?/g, (m) => {
                     // If surrounded by commas, keep one
                     const hasCommaBefore = m.trimStart().startsWith(",");
@@ -731,7 +731,7 @@ function convertTest(content, filename = "") {
         /(\w+)\(\{([^}]*?)children:\s*"([^"]*)"([^}]*?)\}\)/g,
         (match, funcName, before, text, after) => {
             if (funcName === "render") return match; // handled in step 2
-            let props = (before + after)
+            const props = (before + after)
                 .trim()
                 .replace(/,\s*,/g, ",")
                 .replace(/^\s*,|,\s*$/g, "")

@@ -19,13 +19,13 @@
     const clinics = ["Riverside Health Centre", "Hillview Surgery", "Harbour Clinic"];
     const places = ["dialog", "drawer"] as const;
     type Place = (typeof places)[number];
-    let open = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
-    let time = $state<Record<Place, string>>({ dialog: "09:00", drawer: "09:00" });
-    let clinic = $state<Record<Place, string>>({ dialog: "", drawer: "" });
-    let clinicOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
-    let menuOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
-    let helpOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
-    let tipShown = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
+    const open = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
+    const time = $state<Record<Place, string>>({ dialog: "09:00", drawer: "09:00" });
+    const clinic = $state<Record<Place, string>>({ dialog: "", drawer: "" });
+    const clinicOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
+    const menuOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
+    const helpOpen = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
+    const tipShown = $state<Record<Place, boolean>>({ dialog: false, drawer: false });
     let chosen = $state("");
 
     const matches = (place: Place) =>

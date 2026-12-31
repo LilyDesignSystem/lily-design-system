@@ -63,7 +63,9 @@ test("the cookie is Secure over https only", () => {
         Object.defineProperty(document, "cookie", {
             configurable: true,
             get: () => "",
-            set: (value) => written.push(value),
+            set: (value) => {
+                written.push(value);
+            },
         });
     watch();
     apply({ cookie: "t=dark" });

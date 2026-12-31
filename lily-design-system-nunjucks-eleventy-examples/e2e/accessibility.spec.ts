@@ -98,9 +98,7 @@ test.describe("accessibility: component-detail samples", () => {
     for (const slug of componentSamples) {
         test(`/components/${slug}/`, async ({ page }) => {
             const res = await page.goto(`/components/${slug}/`);
-            if (res && res.status() === 404) {
-                test.skip(true, `Component page not built: ${slug}`);
-            }
+            expect(res?.status(), `Component page not built: ${slug}`).toBe(200);
             await expectNoViolations(page, `/components/${slug}/`);
         });
     }
@@ -156,9 +154,7 @@ test.describe("accessibility: composed-page demos", () => {
     for (const route of composedPages) {
         test(`/${route}/`, async ({ page }) => {
             const res = await page.goto(`/${route}/`);
-            if (res && res.status() === 404) {
-                test.skip(true, `Composed page not built: ${route}`);
-            }
+            expect(res?.status(), `Composed page not built: ${route}`).toBe(200);
             await expectNoViolations(page, `/${route}/`);
         });
     }

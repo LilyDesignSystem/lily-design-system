@@ -36,7 +36,7 @@
     // The reviewer is the signed-in clinician; the time is when the button was pressed. Both are the application's.
     const REVIEWER = "Dr A. Rahman";
 
-    let results: Result[] = $state([
+    const results: Result[] = $state([
         {
             id: "r1",
             patient: "JONES, Mary",

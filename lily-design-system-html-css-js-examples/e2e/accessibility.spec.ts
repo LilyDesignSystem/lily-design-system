@@ -46,10 +46,22 @@ async function gotoAndWaitForTheme(page: Page, path: string) {
 async function expectNoViolations(page: import("@playwright/test").Page, label: string) {
     // Let CSS transitions finish first: the themes fade button colours over
     // 120ms, and axe sampling mid-fade reports a false contrast failure (seen in
-    // Firefox, P18-T1). Endless animations (spinners) give up after 5 seconds.
+    // Firefox, P18-T1). An open dialog fades in when the theme arrives, so its opacity is read too: that also makes the
+    // browser apply pending styles, without which WebKit once listed no animation and axe scanned a half-faded dialog
+    // (P108-T9). Endless animations (spinners) are not waited for.
     await page
         .waitForFunction(
-            () => document.getAnimations().every((a) => a.playState !== "running"),
+            () =>
+                [...document.querySelectorAll("dialog[open]")].every(
+                    (dialog) => getComputedStyle(dialog).opacity === "1",
+                ) &&
+                document
+                    .getAnimations()
+                    .every(
+                        (a) =>
+                            a.playState !== "running" ||
+                            a.effect?.getComputedTiming().iterations === Infinity,
+                    ),
             undefined,
             { timeout: 5000 },
         )

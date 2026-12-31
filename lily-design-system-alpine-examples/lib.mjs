@@ -98,6 +98,24 @@ const NAMEABLE = new Set([
     "OBJECT",
 ]);
 
+// Elements and roles named by the text inside them. A name that differs from that text fails WCAG 2.5.3 (Label in Name).
+const NAMED_BY_TEXT =
+    "a, button, option, [role=gridcell], [role=menuitem], [role=treeitem], [role=option], [role=tab]";
+
+/**
+ * What a control says: a part by its own class or hook ("carousel-previous" is "Previous", `data-dismiss` is "Dismiss"),
+ * the component itself, and a part that is only "the button", by the component's name ("Action link").
+ */
+function controlLabel(el, name, slug) {
+    const part = [...el.classList].find((c) => slug && c.startsWith(`${slug}-`));
+    const hook = Object.keys(el.dataset).find((key) => key === "dismiss");
+    const words = (part?.slice(slug.length + 1) ?? hook ?? "").replace(/-/g, " ");
+    const said = /^(|button|trigger|content)$/.test(words)
+        ? name.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()
+        : words;
+    return said.charAt(0).toUpperCase() + said.slice(1);
+}
+
 // Elements where text is not allowed as a child, so a "Consumer provides …" comment stays a comment there.
 const NO_TEXT = new Set([
     "TABLE",
@@ -117,7 +135,8 @@ const NO_TEXT = new Set([
 
 /**
  * The live demo for a component: its snippet with every empty `aria-label` given the component's name and each
- * "Consumer provides X" comment turned into visible text "X" where the parent may hold text. A demo, not a design:
+ * "Consumer provides X" comment turned into visible text "X" where the parent may hold text; a control that is named by
+ * its text shows the name instead, so the two agree. A demo, not a design:
  * a real app supplies its own text.
  */
 export function demoOf(name, markup, slug = "") {
@@ -132,8 +151,10 @@ export function demoOf(name, markup, slug = "") {
     const root = document.querySelector("template").content;
     // An empty aria-label is the snippet's hole for the consumer's name. Fill it where the element can be named; on a
     // generic element with no role (a bare span or div) a name is prohibited, so the hole is dropped instead.
+    const filled = new Set();
     for (const el of root.querySelectorAll("[aria-label]")) {
         if (el.getAttribute("aria-label") !== "") continue;
+        filled.add(el);
         // x-bind elements get their role from the Alpine behaviour at runtime (a dial, a listbox, ...).
         if (NAMEABLE.has(el.tagName) || el.hasAttribute("role") || el.hasAttribute("x-bind"))
             el.setAttribute("aria-label", name);
@@ -155,6 +176,17 @@ export function demoOf(name, markup, slug = "") {
         ) {
             comment.replaceWith(document.createTextNode(text));
         }
+    }
+    for (const el of root.querySelectorAll("[aria-label]")) {
+        if (!el.matches(NAMED_BY_TEXT) || el.textContent.trim() === "") continue;
+        if (el.children.length > 0) {
+            el.removeAttribute("aria-label");
+            continue;
+        }
+        // A name the snippet writes itself ("Example") is kept.
+        const label = filled.has(el) ? controlLabel(el, name, slug) : el.getAttribute("aria-label");
+        el.setAttribute("aria-label", label);
+        el.textContent = label;
     }
     // A value or content component that is empty by design (a *-view span) shows its own name as sample text.
     for (const el of root.querySelectorAll(

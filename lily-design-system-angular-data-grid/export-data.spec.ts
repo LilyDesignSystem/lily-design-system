@@ -16,7 +16,7 @@ import {
 function unzip(bytes: Uint8Array): Record<string, string> {
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const out: Record<string, string> = {};
-    let at = bytes.length - 22;
+    const at = bytes.length - 22;
     expect(view.getUint32(at, true)).toBe(0x06054b50);
     const count = view.getUint16(at + 10, true);
     let entry = view.getUint32(at + 16, true);

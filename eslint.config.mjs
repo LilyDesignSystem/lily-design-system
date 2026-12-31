@@ -24,6 +24,8 @@ export default [
             "**/.angular/**",
             "**/_site/**",
             "**/obj/**",
+            "**/bin/Debug/**",
+            "**/bin/Release/**",
             "**/coverage/**",
             "**/playwright-report/**",
             "**/test-results/**",
@@ -197,7 +199,7 @@ export default [
             "no-control-regex": "off",
             "no-empty": ["error", { allowEmptyCatch: true }],
             "no-irregular-whitespace": "warn",
-            "prefer-const": "warn",
+            "prefer-const": ["error", { ignoreReadBeforeAssign: true }],
             "no-unused-private-class-members": "warn",
             // `cond ? a() : b()` as a statement is how the Alpine plugin picks showModal / setAttribute.
             "@typescript-eslint/no-unused-expressions": [
@@ -217,11 +219,22 @@ export default [
     {
         files: ["**/*.svelte"],
         rules: {
+            // `let { ... } = $props()` is how Svelte writes props; the Svelte rule knows runes, the core one does not.
+            "prefer-const": "off",
+            "svelte/prefer-const": [
+                "error",
+                { destructuring: "all", excludedRunes: ["$props", "$derived"] },
+            ],
             // Svelte 5 runes and `$props` destructuring read as import assignments to this rule.
             "no-import-assign": "off",
             // Reported until each statement-expression is rewritten.
             "@typescript-eslint/no-unused-expressions": "warn",
         },
+    },
+    {
+        // A test's spare import is harmless and most tests are written by generators; unused code in a library still shows.
+        files: ["**/*.{test,spec}.{js,mjs,cjs,ts,tsx}"],
+        rules: { "@typescript-eslint/no-unused-vars": "off" },
     },
     {
         // Prettier owns line breaks; it can place a `[i]` access on the next line.

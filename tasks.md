@@ -6327,6 +6327,6 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
       which fails when the type checker is missing; Vue and Svelte are covered; five Vue and six Svelte pages corrected.)_
 - [x] **P108-T7 (P1) `bin/test` deletes nothing.** _(Done 2026-12-31: a stray `{Name}.md` is an error, and stays.)_
 - [x] **P108-T8 (P1) A cached local pass ends when a check changes.** _(Done 2026-12-31: every lane's key includes `bin/`.)_
-- [ ] **P108-T9 (P2) The audit's P2 list.** P2-2 and P2-8 are done. Left: pin `shadcn`, `cspell` and the publish job's actions; a missing
-      page fails, not skips; `wcag21a` in Alpine's two sweeps; the contrast of `five-star-rating-view`; the dialog scan that waits for
-      its fade; the out-of-date text; and warnings that can be read.
+- [x] **P108-T9 (P2) The audit's P2 list.** _(Done 2026-12-31. ESLint's 11,425 warnings are 954, and `pnpm lint` fails if they rise. The
+      `wcag21a` rules found 42 Alpine demos whose name differed from their text; fixed. Dependency actions outside the publish
+      workflow still use movable tags: they hold no publishing right.)_

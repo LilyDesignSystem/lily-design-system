@@ -56,7 +56,7 @@
 
     let ready = $state(false);
     let patient = $state(0);
-    let drafts = $state(patients.map(() => Object.fromEntries(parts.map((p) => [p.id, ""]))));
+    const drafts = $state(patients.map(() => Object.fromEntries(parts.map((p) => [p.id, ""]))));
     let message = $state("");
     onMount(() => (ready = true));
 

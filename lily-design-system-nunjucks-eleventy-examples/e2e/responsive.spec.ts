@@ -93,9 +93,7 @@ for (const vp of viewports) {
         for (const route of routes) {
             test(route, async ({ page }) => {
                 const res = await page.goto(route);
-                if (res && res.status() === 404) {
-                    test.skip(true, `Route not built: ${route}`);
-                }
+                expect(res?.status(), `Route not built: ${route}`).toBe(200);
                 await expect(
                     page.getByRole("link", { name: /skip to main content/i }),
                 ).toBeAttached();

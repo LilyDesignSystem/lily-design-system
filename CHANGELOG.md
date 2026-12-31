@@ -27,6 +27,9 @@ highlights.
 
 - **Fixed (builds):** every build script runs `npx --no`, so a missing install fails instead of downloading an unrelated package under the tool's name; `bin/check-package-metadata` keeps it so.
 
+- **Fixed (themes):** the filled stars of `five-star-rating-view` are readable in all 74 themes; plain gold was 1.49:1 on the NHS England theme's page.
+- **Fixed (documentation):** the identifiers packages' examples are type-checked; five Vue pages showed Svelte code.
+
 - **Fixed (themes):** the sort arrows and the breadcrumb slash are no longer read aloud by screen readers; a sort button is named by its column only.
 
 - **Added:** `SortableTable` in the Svelte data grid (a `DataGrid` in table mode, every column sortable); `errorSummaryMessages(pack)` in the label packs (64 languages, unreviewed drafts except English); the `ErrorNotice` and `PasswordlessSignIn` compositions and a built-in top bar for `AppShell` in the SvelteKit examples; `preferences.css` in the themes package (text size and motion only).

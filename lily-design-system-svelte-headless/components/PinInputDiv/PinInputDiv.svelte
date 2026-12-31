@@ -111,7 +111,7 @@
     const groupLabel = $derived(resolveLabel(label, restProps["aria-label"]));
     const initial = untrack(() => value);
     let digits = $state.raw(untrack(() => pinSlots(initial, count)));
-    let inputRefs: HTMLInputElement[] = $state([]);
+    const inputRefs: HTMLInputElement[] = $state([]);
     let root: HTMLDivElement | undefined = $state();
     let hidden: HTMLInputElement | undefined = $state();
 

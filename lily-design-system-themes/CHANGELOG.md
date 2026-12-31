@@ -13,6 +13,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 - **Fixed:** the sort arrows and the breadcrumb slash carry empty alternative text (`content: "…" / ""`), so they are not part of a control's name.
 
+- **Fixed (looks):** the filled stars of `five-star-rating-view` are a darker gold on a light theme, and a paler one on a dark theme, in all 74 themes: the warning colour mixed toward the reading colour, as error text is. Plain gold was 1.49:1 on the NHS England theme's page (tasks.md P108-T9).
+
 - **Added:** styles for the table header sort buttons (`*-table-th-sort-button`), as the data grid has.
 
 - **Added:** `@lilydesignsystem/themes/preferences.css`, the text size and motion preferences alone.

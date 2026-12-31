@@ -41,7 +41,7 @@
     let searchOff = $state(false);
     let open = $state(false);
     let query = $state("");
-    let ticked = $state<Record<string, boolean>>({});
+    const ticked = $state<Record<string, boolean>>({});
 
     const t = $derived(messages[lang]);
     const shown = $derived(

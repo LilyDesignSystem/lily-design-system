@@ -116,8 +116,8 @@
 
     // Generate unique IDs for ARIA references so multiple instances don't collide
     let uid = $props.id();
-    let titleId = `alert-dialog-title-${uid}`;
-    let descriptionId = `alert-dialog-description-${uid}`;
+    const titleId = `alert-dialog-title-${uid}`;
+    const descriptionId = `alert-dialog-description-${uid}`;
     const dismissHandlers = dialogDismissHandlers(
         () => restProps,
         () => (open = false),

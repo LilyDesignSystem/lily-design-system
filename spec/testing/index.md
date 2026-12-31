@@ -519,7 +519,7 @@ await runPattern("picker-listbox", { root, hook: "theme-picker" });
 - Proved to fail: removing the guard fails `dialog` in six ports and `combobox` in five; breaking `ArrowDown` in `grid-navigation.ts`
   fails `grid` in eight; breaking a key fails `tree-expand` in seven and `autosuggest` in five; breaking the wrap or Alt+ArrowDown fails `combobox` in eight, and Alpine's closed ArrowUp, which the contract cannot see because Alpine filters to the chosen text, fails its own test. Blazor's C# copy of that module, and
   `autosuggest` in HTML, Alpine and Blazor, were not mutated.
-- **For adopters:** `lily-design-system-pattern-testers`, `@lilydesignsystem/pattern-testers` 0.1.0, built but not yet published. `bin/sync-shared-modules` copies the three files into it, and `bin/publish-helpers` and `bin/verify-published` include it. The bUnit driver is not in it.
+- **For adopters:** `lily-design-system-pattern-testers`, `@lilydesignsystem/pattern-testers`, on npm. `bin/sync-shared-modules` copies the three files into it, and `bin/publish-helpers` and `bin/verify-published` include it. The bUnit driver is not in it.
 
 ## Development warnings
 

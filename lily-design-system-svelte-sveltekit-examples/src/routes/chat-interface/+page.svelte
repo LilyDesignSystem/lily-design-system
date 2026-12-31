@@ -30,7 +30,7 @@
     // One word every so often; a real stream arrives at the network's pace.
     const WORD_MS = 120;
 
-    let messages: Message[] = $state([
+    const messages: Message[] = $state([
         {
             id: 1,
             author: "you",

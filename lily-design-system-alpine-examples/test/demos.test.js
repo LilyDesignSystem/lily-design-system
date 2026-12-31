@@ -50,6 +50,14 @@ describe("component demos", () => {
                 )
             )
                 problems.push(`${c.slug}: empty aria-label`);
+            // WCAG 2.5.3: a control's name holds the text it shows (tasks.md P108-T9).
+            for (const e of demo.querySelectorAll("a[aria-label], button[aria-label]")) {
+                const shown = e.textContent.trim().toLowerCase();
+                if (!e.getAttribute("aria-label").toLowerCase().includes(shown))
+                    problems.push(
+                        `${c.slug}: shows "${shown}", named "${e.getAttribute("aria-label")}"`,
+                    );
+            }
         }
         expect(problems).toEqual([]);
         expect(errors).toEqual([]);

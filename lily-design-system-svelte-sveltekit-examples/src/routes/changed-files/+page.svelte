@@ -34,7 +34,7 @@
     const counts = (f: File) => `${lines(f.added)} added, ${f.removed} removed`;
     const fileCount = (n: number) => `${n} ${plural.select(n) === "one" ? "file" : "files"}`;
 
-    let undone = $state<Record<number, boolean>>({});
+    const undone = $state<Record<number, boolean>>({});
     let outcome = $state("");
 
     async function undo(reply: Reply) {

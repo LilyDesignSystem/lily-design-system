@@ -24,7 +24,7 @@
         },
     ];
 
-    let answers: Record<string, Answer> = $state(
+    const answers: Record<string, Answer> = $state(
         Object.fromEntries(
             SYSTEMS.flatMap((s) => s.symptoms.map((symptom) => [`${s.id}-${symptom}`, ""])),
         ),

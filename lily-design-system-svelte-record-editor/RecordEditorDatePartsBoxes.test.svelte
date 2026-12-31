@@ -2,7 +2,7 @@
     // Test harness: three text boxes with state of their own, as date-field has (P86-T6).
     let { id, label, change }: { id: string; label: string; change: (value: string) => void } =
         $props();
-    let parts = $state({ day: "", month: "", year: "" });
+    const parts = $state({ day: "", month: "", year: "" });
     const names = ["day", "month", "year"] as const;
 </script>
 

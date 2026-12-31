@@ -22,10 +22,6 @@ const slugs = readFileSync("../components.tsv", "utf8")
     .filter(Boolean)
     .map((l) => l.split("\t")[0]);
 
-// Known findings in the reference theme, not in the snippets: the filled-star colour (--color-warning, gold) on the
-// NHS England page background is 1.49:1. Listed here so the sweep stays exact about everything else.
-const THEME_FINDINGS: Record<string, string[]> = { "five-star-rating-view": ["color-contrast"] };
-
 for (const slug of slugs) {
     test(`/components/${slug}/ is axe-clean`, async ({ page }) => {
         const errors: string[] = [];
@@ -33,8 +29,7 @@ for (const slug of slugs) {
         await page.goto(`/components/${slug}/`);
         await settled(page);
         const results = await new AxeBuilder({ page })
-            .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-            .disableRules(THEME_FINDINGS[slug] ?? [])
+            .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
             .analyze();
         expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
         expect(errors).toEqual([]);

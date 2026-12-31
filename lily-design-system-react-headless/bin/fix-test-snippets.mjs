@@ -18,7 +18,7 @@ let fixed = 0;
 
 for (const file of testFiles) {
     const reactPath = join(REACT_DIR, file);
-    let content = readFileSync(reactPath, "utf-8");
+    const content = readFileSync(reactPath, "utf-8");
 
     // Skip if no snippet references
     if (!content.includes("Snippet")) continue;
@@ -110,7 +110,7 @@ for (const file of testFiles) {
                 let m;
                 while ((m = regex.exec(props)) !== null) {
                     const key = m[1] || m[2];
-                    let val = m[3].trim();
+                    const val = m[3].trim();
                     if (key === "children") continue;
 
                     if (val === "true") {

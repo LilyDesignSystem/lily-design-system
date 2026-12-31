@@ -7,7 +7,7 @@
     type DismissAfter = (message: Element, ms: number, dismiss: () => void) => () => void;
     let { dismissAfter, ms }: { dismissAfter: DismissAfter; ms: number } = $props();
 
-    let messages = $state<{ id: number; text: string; stays: boolean }[]>([]);
+    const messages = $state<{ id: number; text: string; stays: boolean }[]>([]);
     let next = 1;
     let save: HTMLButtonElement;
     let stack: HTMLElement | undefined = $state();
