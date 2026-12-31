@@ -49,7 +49,7 @@ importers:
         version: 8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)
       wdio-chromedriver-service:
         specifier: ^8.1.1
-        version: 8.1.1(@wdio/types@10.2.0)(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
+        version: 8.1.1(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1))
 
 packages:
 
@@ -2426,8 +2426,8 @@ packages:
     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
     engines: {node: '>=18'}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4616,7 +4616,7 @@ snapshots:
       defaults: 1.0.4
     optional: true
 
-  wdio-chromedriver-service@8.1.1(@wdio/types@10.2.0)(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)):
+  wdio-chromedriver-service@8.1.1(chromedriver@159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)(webdriverio@10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
       '@wdio/logger': 8.38.0
       fs-extra: 11.4.1
@@ -4624,7 +4624,6 @@ snapshots:
       tcp-port-used: 1.0.3(supports-color@8.1.1)
       webdriverio: 10.2.0(bare-buffer@3.7.2)(proxy-agent@8.0.4(supports-color@8.1.1))(supports-color@8.1.1)
     optionalDependencies:
-      '@wdio/types': 10.2.0
       chromedriver: 159.0.4(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
     transitivePeerDependencies:
       - supports-color
@@ -4641,7 +4640,7 @@ snapshots:
       deepmerge-ts: 8.0.2
       https-proxy-agent: 9.1.0(supports-color@8.1.1)
       undici: 8.12.4
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - kerberos
@@ -4699,7 +4698,7 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   y18n@5.0.8: {}
 
