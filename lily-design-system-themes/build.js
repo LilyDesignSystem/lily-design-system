@@ -63,6 +63,9 @@ for (const [path, text] of sheets(
 ))
     writeFileSync(join(dist, path), text);
 
+// The slicer, for an application's own build (slice.js needs only the parser in entries.js).
+for (const file of ["slice.js", "entries.js"]) copyFileSync(join(here, file), join(dist, file));
+
 // Theme-agnostic preference rules (data-text-size 10-step scale + data-motion="reduce"),
 // extracted verbatim from the shared section pinned across all 74 themes so apps using
 // TextSizePicker / MotionPicker can load them independently of any theme stylesheet.

@@ -339,8 +339,6 @@ Plan: [plan.md § Phase 22](plan.md#phase-22--lessons-topics-triaged-into-tasks-
       Blocks: nothing.
 - [ ] **P22-T4 `open()` / `close()` / `toggle()` on openable elements.** Bootstrap 4. HTML, Alpine and Web Components. Depends on P22-T3. State changes are synchronous; document that.
       Verify: One test per catalog calls each method and asserts ARIA and events.
-- [ ] **P22-T14 CSS slicer `bin/build-css`.** daisyUI 2. Depends on P22-T13.
-      Verify: A five-component slice renders identically to the full sheet.
 - [ ] **P22-T15 Theme generator on the docs site.** daisyUI 3. Depends on P22-T13; refuses to export a failing contrast pair without explicit acceptance.
       Verify: A generated theme passes `bin/check-theme`.
 - [ ] **P22-T16 Variant vocabulary `data-color`, `data-size`, `data-variant` (maintainer decision).** daisyUI 4. Agree one naming rule with P22-T23 so they cannot collide; a Variants table per component; all 63 themes style them.
@@ -392,7 +390,7 @@ Plan: [plan.md § Phase 22](plan.md#phase-22--lessons-topics-triaged-into-tasks-
 - [ ] **P22-T30 TypeScript 7 at the root (blocked).** _(2026-11-02: tried `typescript@7.0.2` at the root; `typescript-eslint` 8.72.1, the latest, peers `typescript >=4.8.4 <6.1.0` and `npm run lint` fails with "typescript-eslint does not support TS 7.0". Reverted to 6.0.3. ESLint 10 was upgraded the same day, commit `4b543394d`.)_ Retry when `typescript-eslint` supports 7, then check `svelte-check`, `vue-tsc`, the Angular and Blazor-adjacent toolchains and each package's own `typescript`.
       Verify: `npm run lint` and every package `check` script pass on TypeScript 7.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P22-T1, P22-T2, P22-T5, P22-T6, P22-T7, P22-T8, P22-T9, P22-T10, P22-T10a, P22-T10b, P22-T10c, P25-T21, P25-T22, P25-T24, P25-T23, P25-T25, P25-T26, P25-T27, P25-T28, P25-T29, P25-T30, P22-T11, P22-T13, P22-T17, P22-T20, P22-T21, P22-T25, P22-T27, P22-T31, P22-T32._
+_Done, now in [tasks-archive.md](tasks-archive.md): P22-T1, P22-T2, P22-T5, P22-T6, P22-T7, P22-T8, P22-T9, P22-T10, P22-T10a, P22-T10b, P22-T10c, P25-T21, P25-T22, P25-T24, P25-T23, P25-T25, P25-T26, P25-T27, P25-T28, P25-T29, P25-T30, P22-T11, P22-T13, P22-T17, P22-T20, P22-T21, P22-T25, P22-T27, P22-T31, P22-T32, P22-T14._
 
 ## Phase 23 — Design system survey (2026-11-03)
 

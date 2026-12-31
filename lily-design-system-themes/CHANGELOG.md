@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Added:** `slice.js`: `sliceCss(css, components)` cuts `components.css` to the components you name, about 8 KB compressed for five
+  of them in place of 27 KB (tasks.md P22-T14).
 - **Added:** `components.css`, the component rules once, and `{theme}/theme.css`, a small file of a theme's own values, for
   68 of the 74 themes; `sheets.json` lists them. Changing theme then downloads about 0.8 KB in place of 62 KB (compressed), and
   `data-theme` works on a section of a page as well as on the page. The full theme files are unchanged (tasks.md P22-T13).

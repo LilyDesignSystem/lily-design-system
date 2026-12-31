@@ -127,6 +127,25 @@ Most themes are 0.8 KB; the largest, NHS Scotland for patients, is 3.6 KB. Part 
   both kinds.
 - The full files stay. Use one form or the other on a page, not both.
 
+## Only the components you use
+
+`slice.js` cuts `components.css` to the components you name, in your own build. Five components (button, card, field, text input and
+error summary) come to about 8 KB compressed, where the whole sheet is 27 KB.
+
+```js
+import { readFileSync, writeFileSync } from "node:fs";
+import { sliceCss } from "@lilydesignsystem/themes/slice.js";
+
+const full = readFileSync("node_modules/@lilydesignsystem/themes/dist/components.css", "utf8");
+writeFileSync("static/lily.css", sliceCss(full, ["button", "card", "field", "text-input"]));
+```
+
+- Load the result with a `theme.css`, as you would `components.css`.
+- Name every Lily class your pages use. A name covers its parts, so `table` keeps `table-row`, but not `data-table`.
+- A helper is named by its class: `data-grid`, `filter`.
+- Rules that belong to no component always stay: the page, writing systems, focus, target size and density.
+- In a checkout of the Lily monorepo, `bin/build-css --components button,card --themes light,dark` does the same and adds the themes.
+
 ## Split entries (smaller imports)
 
 Each theme is also published cut into entries, so a page loads only the rules it uses: a sign-in page with a search

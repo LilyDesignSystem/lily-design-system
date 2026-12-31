@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (themes):** `sliceCss()` and `bin/build-css` cut the component sheet to the components you use: about 8 KB compressed for five, in place of 27 KB.
+
 - **Fixed (Svelte packages):** the built files name each file they import in full, so webpack and Node can load them, not only Vite.
 
 - **Fixed (Web Components headless and identifiers):** `solid-js`, which the `./solid` typings import, is named as an optional peer.

@@ -121,6 +121,7 @@ The `bin/` scripts and the Makefile, one line each. Part of the [AGENTS/lily.md]
 - [render-benchmark](../bin/render-benchmark): Render-and-unmount cost of a Svelte headless button, input, listbox and table against equivalent hand-written markup, with the Lily/native ratio; fails beyond twice a per-machine baseline (machine-dependent, so not in bin/test)
 - [generate-zone-names](../bin/generate-zone-names): `shared/zone-names/*.json`, CLDR time zone names per label-pack locale (`--check` in bin/test)
 - [generate-mobile-tokens](../bin/generate-mobile-tokens): Swift, Kotlin and .NET MAUI tokens (sRGB colours, points, dp and device-independent units) for the first mobile themes, from `themes/tokens/*.json` (`--check` in bin/test)
+- [build-css](../bin/build-css): One stylesheet with the rules of the components you name and the themes you want: `--components button,card --themes light,dark --out FILE`. Cuts the shared sheet with `lily-design-system-themes/slice.js`, which the themes package publishes (test `bin/build-css.test.mjs`, in `bin/test`)
 - [generate-theme-bodies](../bin/generate-theme-bodies): writes the shared component rules (`themes/shared/components.css`) into every theme that uses them (all but six); `--check` in `bin/test`
 - [generate-theme-tokens](../bin/generate-theme-tokens): DTCG token source under themes/tokens/ — extract, generate, drift-check
 - [generate-component-categories](../bin/generate-component-categories): Regenerate components-categories.tsv (per-component HTML tag + category) from components.tsv

@@ -309,7 +309,7 @@ Every item has a task in [tasks.md](../../../tasks.md) Phase 22 (P12-T16).
 ## Acceptance criteria
 
 - [ ] 1. Themes are token-only on `[data-theme]` with one shared component sheet; scoped and side-by-side themes work; the standalone build still ships for one minor release.
-- [ ] 2. `bin/build-css` slices the shared sheet by component, screenshot-identical to the full sheet.
+- [x] 2. `bin/build-css` slices the shared sheet by component, screenshot-identical to the full sheet.
 - [ ] 3. The theme generator page exports a contrast-checked theme.
 - [ ] 4. The `data-color` / `data-size` / `data-variant` vocabulary is documented, styled by all 63 themes and allow-list checked.
 - [ ] 5. Invalid styling uses `:user-invalid` and `aria-invalid`; the bootstrap and coss validation items are updated to match.

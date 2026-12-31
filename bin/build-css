@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+// bin/build-css — one stylesheet with the rules of the components you name (tasks.md P22-T14).
+//
+// It cuts components.css, the sheet that 68 of the 74 themes share, with lily-design-system-themes/slice.js, and puts the
+// chosen themes' own values in front. Rules that need no component's class (the page, writing systems, focus, density, forced
+// colours) are always kept. A name covers its parts ("table" keeps "table-row"), and a component brings the classes that its
+// demonstration uses, so "accordion-nav" also keeps "accordion-list". Name a helper package by its class: data-grid, filter.
+//
+// Usage: bin/build-css --components button,card,field [--themes light,dark] [--out FILE] [--only-named]
+//   --themes      the themes to include, the first as the default (light); none with --themes ""
+//   --out         write here, not to standard output; the sizes go to standard error either way
+//   --only-named  leave out the classes that the demonstrations would add
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { gzipSync } from "node:zlib";
+import { sheets } from "../lily-design-system-themes/sheets.js";
+import { classNames, sliceCss } from "../lily-design-system-themes/slice.js";
+
+const top = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (file) => readFileSync(join(top, file), "utf8");
+const list = (text) =>
+    text
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+const fail = (why) => {
+    console.error("build-css: " + why);
+    process.exit(2);
+};
+
+const { values } = parseArgs({
+    options: {
+        components: { type: "string", default: "" },
+        themes: { type: "string", default: "light" },
+        out: { type: "string" },
+        "only-named": { type: "boolean", default: false },
+    },
+});
+const components = list(values.components);
+const themes = list(values.themes);
+if (!components.length) fail("name the components: --components button,card,field");
+
+const files = sheets(
+    (slug) => read(`themes/${slug}.css`),
+    JSON.parse(read("themes/shared/themes.json")),
+);
+const full = files.get("components.css");
+const styled = classNames(full);
+const slugs = new Set(
+    read("components.tsv")
+        .trim()
+        .split("\n")
+        .slice(1)
+        .map((line) => line.split("\t")[0]),
+);
+const unknown = components.filter(
+    (c) => !slugs.has(c) && ![...styled].some((s) => s === c || s.startsWith(c + "-")),
+);
+if (unknown.length) fail("no component or helper has the name " + unknown.join(", "));
+const missing = themes.filter((t) => !files.has(t + "/theme.css"));
+if (missing.length)
+    fail(
+        missing.join(", ") +
+            ": not a theme that uses the shared component rules (themes/shared/themes.json)",
+    );
+
+const demos = read("lily-design-system-svelte-sveltekit-examples/src/lib/data/component-demos.ts");
+const { componentDemos } = await import(
+    "data:text/javascript," + encodeURIComponent(demos.replace(/: Record<string, string>/, ""))
+);
+const wanted = new Set(components);
+if (!values["only-named"])
+    for (const component of components)
+        for (const [, classes] of (componentDemos[component] ?? "").matchAll(/\bclass="([^"]*)"/g))
+            for (const name of classes.split(/\s+/)) if (name) wanted.add(name);
+
+const css = [
+    `/* Lily Design System: ${components.join(", ")}. Cut from the full sheet by bin/build-css. */`,
+    ...themes.map((theme) => files.get(theme + "/theme.css").trim()),
+    sliceCss(full, wanted),
+].join("\n");
+const kb = (text) => (gzipSync(text).length / 1000).toFixed(1) + " KB";
+const whole = [...themes.map((theme) => files.get(theme + "/theme.css")), full].join("\n");
+console.error(`build-css: ${kb(css)} gzipped, of ${kb(whole)} for every component`);
+if (values.out) writeFileSync(values.out, css);
+else process.stdout.write(css);
