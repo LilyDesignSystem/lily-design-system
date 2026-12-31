@@ -42,40 +42,16 @@ works, but `DetectFromSystem` gets the precedence right for you.
 
 ## Track OS colour scheme changes live
 
-```razor
-@inject IJSRuntime JS
+Built in: give the picker a `SystemLabel`. It adds a first option that follows the device's light or dark setting, now and
+each time it changes, and is the starting choice when nothing is kept.
 
+```razor
 <ThemePicker
     Label="Theme"
     ThemesUrl="/assets/themes/"
     Themes="@(new[] { "light", "dark" })"
+    SystemLabel="Follow this device"
     @bind-Value="theme" />
-
-@code {
-    private string theme = "";
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (!firstRender) return;
-        var dotNetRef = DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("eval", @"
-            (function(ref) {
-                var mql = window.matchMedia('(prefers-color-scheme: dark)');
-                mql.addEventListener('change', function(e) {
-                    ref.invokeMethodAsync('OnSchemeChange', e.matches);
-                });
-            })(arguments[0])
-        ", dotNetRef);
-    }
-
-    [JSInvokable]
-    public Task OnSchemeChange(bool dark)
-    {
-        theme = dark ? "dark" : "light";
-        StateHasChanged();
-        return Task.CompletedTask;
-    }
-}
 ```
 
 ## Read a theme cookie before render (Blazor Web App)
@@ -202,15 +178,8 @@ up via `IJSRuntime`:
     {
         if (!firstRender) return;
         var dotNetRef = DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("eval", @"
-            (function(ref) {
-                window.addEventListener('storage', function(e) {
-                    if (e.key === 'my-app:theme' && e.newValue) {
-                        ref.invokeMethodAsync('OnExternalThemeChange', e.newValue);
-                    }
-                });
-            })(arguments[0])
-        ", dotNetRef);
+        var module = await JS.InvokeAsync<IJSObjectReference>("import", "./theme-sync.js");
+        await module.InvokeVoidAsync("watch", "my-app:theme", dotNetRef);
     }
 
     [JSInvokable]
@@ -220,6 +189,17 @@ up via `IJSRuntime`:
         StateHasChanged();
         return Task.CompletedTask;
     }
+}
+```
+
+`wwwroot/theme-sync.js`, a file rather than text passed to `eval`, so that a strict Content Security Policy allows it:
+
+```js
+export function watch(key, page) {
+  window.addEventListener("storage", (event) => {
+    if (event.key === key && event.newValue)
+      page.invokeMethodAsync("OnExternalThemeChange", event.newValue);
+  });
 }
 ```
 

@@ -16,32 +16,29 @@ public class ThemePickerSystemTests : BunitContext
     // In the order the picker lists them: alphabetical by the name shown (spec/theme-picker, "Order of themes").
     private static readonly string[] Themes = { "abyss", "dark", "light" };
 
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerSystemTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     /// <summary>The device's answer to <c>prefers-color-scheme: dark</c>.</summary>
-    private void Device(bool dark) => JSInterop.Setup<bool?>("eval", _ => true).SetResult(dark);
+    private void Device(bool dark) => Module.Setup<bool?>("prefersDark", _ => true).SetResult(dark);
 
     /// <summary>What <c>document.cookie</c> and <c>localStorage</c> return.</summary>
     private void Stored(string? cookie, string? storage)
     {
-        JSInterop.Setup<string?>("eval", i => Script(i).Contains("return document.cookie")).SetResult(cookie);
-        JSInterop.Setup<string?>("eval", i => Script(i).Contains("localStorage.getItem")).SetResult(storage);
+        Module.Setup<string?>("readCookies", _ => true).SetResult(cookie);
+        Module.Setup<string?>("readStorage", _ => true).SetResult(storage);
     }
 
-    private static string Script(JSRuntimeInvocation i) => i.Arguments.Count > 0 ? i.Arguments[0]?.ToString() ?? "" : "";
+    /// <summary>The themes applied so far, oldest first.</summary>
+    private IReadOnlyList<AppliedTheme> Applied() => AppliedTheme.In(Module);
 
-    /// <summary>The apply scripts run so far, oldest first.</summary>
-    private List<string> Applied() => JSInterop.Invocations
-        .Where(i => i.Identifier == "eval" && Script(i).Contains("setAttribute('data-theme'"))
-        .Select(Script)
-        .ToList();
-
-    private static bool Sets(string script, string theme) => script.Contains($"setAttribute('data-theme',\"{theme}\")");
+    private static bool Sets(AppliedTheme applied, string theme) => applied.Theme == theme;
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? more = null)
         => Render<ThemePicker>(p =>
@@ -91,7 +88,7 @@ public class ThemePickerSystemTests : BunitContext
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => bound = v))));
         cut.WaitForAssertion(() => Assert.Equal(ThemePicker.SystemTheme, bound));
         Assert.True(Sets(Applied().Last(), "dark"));
-        Assert.Single(JSInterop.Invocations, i => i.Identifier == "__lilyThemePickerWatch");
+        Assert.Single(Module.Invocations, i => i.Identifier == "watchColorScheme");
     }
 
     [Fact(DisplayName = "§7.37 while following, a device switch changes the theme")]
@@ -113,17 +110,17 @@ public class ThemePickerSystemTests : BunitContext
     {
         Device(false);
         var cut = Render(WithSystem());
-        cut.WaitForAssertion(() => Assert.Single(JSInterop.Invocations, i => i.Identifier == "__lilyThemePickerWatch"));
+        cut.WaitForAssertion(() => Assert.Single(Module.Invocations, i => i.Identifier == "watchColorScheme"));
         Choose(cut, "Abyss");
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "abyss")));
-        Assert.Single(JSInterop.Invocations, i => i.Identifier == "__lilyThemePickerUnwatch");
+        Assert.Single(Module.Invocations, i => i.Identifier == "unwatchColorScheme");
         await cut.InvokeAsync(() => cut.Instance.OnColorSchemeChanged(true));
         Assert.True(Sets(Applied().Last(), "abyss"));
 
         Choose(cut, "Follow this device");
-        cut.WaitForAssertion(() => Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "__lilyThemePickerWatch")));
+        cut.WaitForAssertion(() => Assert.Equal(2, Module.Invocations.Count(i => i.Identifier == "watchColorScheme")));
         await cut.Instance.DisposeAsync();
-        Assert.Equal(2, JSInterop.Invocations.Count(i => i.Identifier == "__lilyThemePickerUnwatch"));
+        Assert.Equal(2, Module.Invocations.Count(i => i.Identifier == "unwatchColorScheme"));
     }
 
     [Fact(DisplayName = "§7.38 SystemThemes chooses which themes the device maps to")]
@@ -153,12 +150,11 @@ public class ThemePickerSystemTests : BunitContext
         var cut = Render(WithSystem(p => p.Add(x => x.CookieName, "theme")));
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "dark")));
         // The starting choice is not written: a first visit sets no cookie.
-        Assert.DoesNotContain("document.cookie", Applied().Last());
+        Assert.Null(Applied().Last().Cookie);
         Choose(cut, "Dark");
-        cut.WaitForAssertion(() => Assert.Contains("theme=dark; Path=/; Max-Age=34560000; SameSite=Lax", Applied().Last()));
-        Assert.Contains("location.protocol==='https:'", Applied().Last());
+        cut.WaitForAssertion(() => Assert.Equal("theme=dark; Path=/; Max-Age=34560000; SameSite=Lax", Applied().Last().Cookie));
         Choose(cut, "Follow this device");
-        cut.WaitForAssertion(() => Assert.Contains("theme=system; Path=/", Applied().Last()));
+        cut.WaitForAssertion(() => Assert.StartsWith("theme=system; Path=/", Applied().Last().Cookie));
     }
 
     [Fact(DisplayName = "§7.44 with no StorageKey or CookieName, a choice is kept in localStorage under lily-{Name} and sets no cookie (P41-T5c)")]
@@ -168,13 +164,13 @@ public class ThemePickerSystemTests : BunitContext
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "light")));
         Choose(cut, "Abyss");
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "abyss")));
-        Assert.Contains("localStorage.setItem(\"lily-theme\",\"abyss\")", Applied().Last());
-        Assert.All(Applied(), s => Assert.DoesNotContain("document.cookie", s));
+        Assert.Equal(("lily-theme", "abyss"), (Applied().Last().StorageKey, Applied().Last().Choice));
+        Assert.All(Applied(), a => Assert.Null(a.Cookie));
 
         var brand = Render(p => p.Add(x => x.Name, "brand"));
         Choose(brand, "Dark");
-        brand.WaitForAssertion(() => Assert.Contains("localStorage.setItem(\"lily-brand\",\"dark\")", Applied().Last()));
-        Assert.All(Applied(), s => Assert.DoesNotContain("document.cookie", s));
+        brand.WaitForAssertion(() => Assert.Equal(("lily-brand", "dark"), (Applied().Last().StorageKey, Applied().Last().Choice)));
+        Assert.All(Applied(), a => Assert.Null(a.Cookie));
     }
 
     [Fact(DisplayName = "§7.45 the first load stores nothing until the choice changes")]
@@ -183,12 +179,12 @@ public class ThemePickerSystemTests : BunitContext
         Device(true);
         var cut = Render(WithSystem());
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "dark")));
-        Assert.All(Applied(), s => Assert.DoesNotContain("localStorage.setItem", s));
-        Assert.All(Applied(), s => Assert.DoesNotContain("document.cookie=", s));
+        Assert.All(Applied(), a => Assert.Null(a.StorageKey));
+        Assert.All(Applied(), a => Assert.Null(a.Cookie));
         // A device switch while following is not a new choice either.
         cut.InvokeAsync(() => cut.Instance.OnColorSchemeChanged(false)).Wait();
         Assert.True(Sets(Applied().Last(), "light"));
-        Assert.DoesNotContain("localStorage.setItem", Applied().Last());
+        Assert.True(string.IsNullOrEmpty(Applied().Last().StorageKey));
     }
 
     [Fact(DisplayName = "§7.46 an empty string turns either store off")]
@@ -198,8 +194,8 @@ public class ThemePickerSystemTests : BunitContext
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "light")));
         Choose(cut, "Abyss");
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "abyss")));
-        Assert.DoesNotContain("localStorage.setItem", Applied().Last());
-        Assert.DoesNotContain("document.cookie=", Applied().Last());
+        Assert.True(string.IsNullOrEmpty(Applied().Last().StorageKey));
+        Assert.Null(Applied().Last().Cookie);
     }
 
     [Fact(DisplayName = "§7.41 the cookie sets the starting choice, above localStorage")]
@@ -216,7 +212,7 @@ public class ThemePickerSystemTests : BunitContext
         Stored("theme=..%2F..%2Fevil", null);
         var cut = Render(p => p.Add(x => x.CookieName, "theme"));
         cut.WaitForAssertion(() => Assert.True(Sets(Applied().Last(), "light")));
-        Assert.DoesNotContain(Applied(), s => s.Contains("evil"));
+        Assert.DoesNotContain(Applied(), a => a.Href.Contains("evil"));
     }
 
     [Fact(DisplayName = "§7.43 ThemeCookie and ReadThemeCookie")]

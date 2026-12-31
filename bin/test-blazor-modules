@@ -1,0 +1,26 @@
+#!/bin/sh
+# bin/test-blazor-modules [package ...] — the tests of the Blazor helpers' JavaScript modules (tasks.md P108-T1).
+#
+# bUnit runs no script, so each helper with a *.razor.js tests it here with node:test and jsdom, in tests/js/*.test.mjs. With no
+# argument, every such package. JSDOM_PATH names an installed jsdom; without it, one is installed in a temporary directory.
+set -eu
+top="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$top"
+[ "$#" -gt 0 ] || set -- lily-design-system-blazor-*
+for package in "$@"; do
+    for file in "$package"/tests/js/*.test.mjs; do
+        # The headless library's modules have a runner of their own (dotnet_one in bin/ci).
+        case "$package" in *-headless | *-headless-identifiers) continue ;; esac
+        [ -f "$file" ] && tests="${tests:-} $file"
+    done
+done
+[ -n "${tests:-}" ] || { echo "test-blazor-modules: no module tests in: $*" >&2; exit 1; }
+if [ -z "${JSDOM_PATH:-}" ]; then
+    scratch="$(mktemp -d)"
+    trap 'rm -rf "$scratch"' EXIT
+    npm install --prefix "$scratch" --no-save --no-audit --no-fund --silent jsdom@30.1.3
+    JSDOM_PATH="$scratch/node_modules/jsdom"
+fi
+export JSDOM_PATH
+# shellcheck disable=SC2086
+node --test $tests

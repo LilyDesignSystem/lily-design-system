@@ -28,16 +28,16 @@ public class ThemePickerTests : BunitContext
     public ThemePickerTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 }
 ```
 
 `JSRuntimeMode.Loose` lets unmatched interop calls return their
-default value instead of throwing. The two explicit setups make
-sure `eval`-based DOM mutations don't blow up, and Loose mode also
-covers the `FocusAsync` interop the open / close lifecycle issues.
+default value instead of throwing, which also covers the `FocusAsync`
+interop the open / close lifecycle issues. `Module` stands in for
+`ThemePicker.razor.js`: `Module.Invocations` lists its calls.
 
 ## Standard mount
 
@@ -78,10 +78,8 @@ public async Task Section_7_19_Interop_Fires_With_Constructed_Href()
 
     await Task.Yield();
 
-    Assert.Contains(JSInterop.Invocations,
-        inv => inv.Identifier == "eval"
-               && inv.Arguments[0] is string s
-               && s.Contains("/assets/themes/light.css"));
+    Assert.Contains(Module.Invocations,
+        inv => inv.Identifier == "applyTheme" && inv.Arguments.Contains("/assets/themes/light.css"));
 }
 ```
 
@@ -152,23 +150,11 @@ cut.Find("div.theme-picker").FocusOut();
 
 ## Asserting interop calls
 
-bUnit records every `JS.InvokeAsync` / `InvokeVoidAsync` call in
-`JSInterop.Invocations`:
+bUnit records every call of the module in `Module.Invocations`. `AppliedTheme.In(Module)` in `ThemePickerTests.cs` lists the
+`applyTheme` calls with their arguments named:
 
 ```csharp
-var sawDark = false;
-foreach (var inv in JSInterop.Invocations)
-{
-    if (inv.Identifier == "eval"
-        && inv.Arguments.Count > 0
-        && inv.Arguments[0] is string s
-        && s.Contains("/assets/themes/dark.css"))
-    {
-        sawDark = true;
-        break;
-    }
-}
-Assert.True(sawDark);
+Assert.Equal("/assets/themes/dark.css", AppliedTheme.In(Module).Last().Href);
 ```
 
 ## Pure-helper tests
@@ -187,16 +173,8 @@ public void Section_7_22_Url_Normalisation()
 }
 ```
 
-The internal `BuildApplyScript` is `internal` so the test assembly
-can reach it via `[InternalsVisibleTo("LilyDesignSystem.Blazor.ThemePicker.Tests")]`
-on the implementation assembly. This lets tests assert against the
-emitted JS string without an integration test:
-
-```csharp
-var script = ThemePicker.BuildApplyScript("theme", "/t/dark.css", "dark", "lily-theme");
-Assert.Contains("localStorage.setItem(\"lily-theme\"", script);
-Assert.Contains("\"dark\"", script);
-```
+bUnit runs no script, so what `applyTheme` does to the page is tested against a DOM, in
+`tests/js/theme-picker.test.mjs`: `bin/test-blazor-modules lily-design-system-blazor-theme-picker`.
 
 ## ChildContent tests
 

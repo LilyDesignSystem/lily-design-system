@@ -133,10 +133,8 @@ Both are pure and side-effect-free; consumers can call them from
 tests, server code, or other components without instantiating the
 select.
 
-The internal `BuildApplyScript(name, href, slug, storageKey)`
-helper builds the JS snippet that does the DOM mutation; it's
-`internal` so the test suite can assert against its output without
-exposing the implementation to consumers.
+The browser code is in `ThemePicker.razor.js`, a static web asset of the package that the component imports on first use
+(`ThemePicker.ModulePath`). It needs no `'unsafe-eval'` in a Content Security Policy.
 
 ## DOM contract
 

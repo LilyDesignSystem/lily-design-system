@@ -122,8 +122,8 @@ When the user picks `dark`, the component:
 
 ## How it works
 
-On every theme change the select performs four steps via a single
-`IJSRuntime.InvokeVoidAsync("eval", …)` call:
+On every theme change the picker performs four steps in one call of its
+JavaScript module (`ThemePicker.razor.js`, served from `_content/`):
 
 1. **Locate or create** a managed
    `<link rel="stylesheet" data-lily-theme-picker="{Name}">` in

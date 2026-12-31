@@ -23,11 +23,13 @@ public class ThemePickerOrderTests : BunitContext
     };
     private static readonly string[] Sorted = { "Adobe Spectrum", "Dark", "IBM Carbon", "Light", "NHS England (patients)" };
 
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerOrderTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? more = null)

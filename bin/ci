@@ -602,6 +602,8 @@ dotnet_helpers() {
         echo "-- $d"
         dotnet test "$d"/tests/*.csproj
     done
+    # The JavaScript modules behind them, which bUnit cannot run (tasks.md P108-T1).
+    bin/test-blazor-modules
 }
 
 job_dotnet_helper_packages() { step "dotnet-helper-packages" dotnet_helpers; }

@@ -19,14 +19,16 @@ public class ThemePickerTests : BunitContext
     private const string UrlTrailing = "/assets/themes/";
     private const string UrlNoTrailing = "/assets/themes";
 
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerTests()
     {
-        // bUnit JSInterop defaults to Strict; relax so the eval call and the
+        // bUnit JSInterop defaults to Strict; relax so the module calls and the
         // FocusAsync interop do not throw during render. Tests inspect
         // invocations.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<ThemePicker> RenderDefault()
@@ -355,7 +357,7 @@ public class ThemePickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("dark", changed);
-        Assert.True(SawEvalContaining("/assets/themes/dark.css"),
+        Assert.True(SawApplied(href: "/assets/themes/dark.css"),
             "Expected the chosen theme to be applied");
         Assert.Equal("dark", cut.Find("input[type='hidden']").GetAttribute("value"));
     }
@@ -399,7 +401,7 @@ public class ThemePickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("", changed);
         Assert.Equal("light", cut.Find("input[type='hidden']").GetAttribute("value"));
-        Assert.False(SawEvalContaining("/assets/themes/dark.css"),
+        Assert.False(SawApplied(href: "/assets/themes/dark.css"),
             "Escape must not apply the active option");
     }
 
@@ -450,7 +452,7 @@ public class ThemePickerTests : BunitContext
         // miss the options.
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("abyss", valueChanged);
-        Assert.True(SawEvalContaining("/assets/themes/abyss.css"),
+        Assert.True(SawApplied(href: "/assets/themes/abyss.css"),
             "Expected the clicked theme to be applied");
         Assert.Equal("abyss", cut.Find("li[aria-selected='true']").TextContent.Trim().ToLowerInvariant());
     }
@@ -510,7 +512,7 @@ public class ThemePickerTests : BunitContext
     }
 
     // -----------------------------------------------------------------
-    // §7.19 — The interop eval call carries the constructed href.
+    // §7.19 — The applyTheme call carries the constructed href.
     // -----------------------------------------------------------------
     [Fact]
     public async Task Section_7_19_Interop_Fires_With_Constructed_Href()
@@ -518,32 +520,26 @@ public class ThemePickerTests : BunitContext
         RenderDefault();
         await Task.Yield();
 
-        Assert.True(SawEvalContaining("/assets/themes/light.css"),
-            "Expected an eval interop call carrying /assets/themes/light.css");
+        Assert.True(SawApplied(href: "/assets/themes/light.css"),
+            "Expected an applyTheme call carrying /assets/themes/light.css");
     }
 
     // -----------------------------------------------------------------
-    // §7.20 — When StorageKey is set, the apply script carries the key.
+    // §7.20 — When StorageKey is set, a choice is stored under it.
     // -----------------------------------------------------------------
     [Fact]
-    public async Task Section_7_20_StorageKey_Embedded_In_Apply_Script()
+    public async Task Section_7_20_StorageKey_Reaches_The_Script_When_A_Theme_Is_Chosen()
     {
-        var script = ThemePicker.BuildApplyScript("theme", "/assets/themes/dark.css", "dark", "lily-theme");
-        Assert.Contains("localStorage.setItem(\"lily-theme\"", script);
-        Assert.Contains("\"dark\"", script);
-
-        var noKey = ThemePicker.BuildApplyScript("theme", "/assets/themes/dark.css", "dark", null);
-        Assert.DoesNotContain("localStorage.setItem", noKey);
-
-        Render<ThemePicker>(p => p
+        var cut = Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
-            .Add(x => x.StorageKey, "lily-theme"));
+            .Add(x => x.StorageKey, "my-theme"));
         await Task.Yield();
+        await cut.InvokeAsync(() => cut.Instance.SetThemeAsync("dark"));
 
-        Assert.True(SawEvalContaining("\"lily-theme\""),
-            "Expected an eval interop call carrying the storage key");
+        Assert.True(Applied().Last().StorageKey == "my-theme",
+            "Expected an applyTheme call carrying the storage key");
     }
 
     // -----------------------------------------------------------------
@@ -552,9 +548,10 @@ public class ThemePickerTests : BunitContext
     [Fact]
     public void Section_7_20_Managed_Link_Is_Discriminated_By_Name()
     {
-        var script = ThemePicker.BuildApplyScript("appearance", "/a/dark.css", "dark", null);
-        Assert.Contains("data-lily-theme-picker", script);
-        Assert.Contains("\"appearance\"", script);
+        RenderDefault();
+        Render<ThemePicker>(p => p
+            .Add(x => x.Label, "Theme").Add(x => x.ThemesUrl, UrlTrailing).Add(x => x.Themes, Themes).Add(x => x.Name, "appearance"));
+        Assert.Equal(new[] { "theme", "appearance" }, Applied().Select(a => a.Name));
     }
 
     // -----------------------------------------------------------------
@@ -572,7 +569,7 @@ public class ThemePickerTests : BunitContext
             .Add(x => x.StorageKey, "lily-theme"));
         await Task.Yield();
 
-        Assert.True(SawEvalContaining("/assets/themes/abyss.css"),
+        Assert.True(SawApplied(href: "/assets/themes/abyss.css"),
             "Expected Value='abyss' to be applied");
     }
 
@@ -640,7 +637,7 @@ public class ThemePickerTests : BunitContext
     public async Task Section_7_25_DetectFromSystem_Resolves_The_Initial_Theme()
     {
         // Probe reports "prefers dark".
-        JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
+        Module.Setup<bool?>("prefersDark", _ => true).SetResult(true);
 
         var observed = "";
         Render<ThemePicker>(p => p
@@ -653,7 +650,7 @@ public class ThemePickerTests : BunitContext
 
         // Without detection this would have resolved to "light".
         Assert.Equal("dark", observed);
-        Assert.True(SawEvalContaining("/assets/themes/dark.css"));
+        Assert.True(SawApplied(href: "/assets/themes/dark.css"));
     }
 
     // -----------------------------------------------------------------
@@ -663,7 +660,7 @@ public class ThemePickerTests : BunitContext
     [Fact]
     public async Task Section_7_25_Detection_Is_Off_Unless_Opted_In()
     {
-        JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
+        Module.Setup<bool?>("prefersDark", _ => true).SetResult(true);
 
         var observed = "";
         Render<ThemePicker>(p => p
@@ -675,7 +672,7 @@ public class ThemePickerTests : BunitContext
 
         // Falls through to "light", not the system's "dark".
         Assert.Equal("light", observed);
-        Assert.False(SawEvalContaining("prefers-color-scheme"),
+        Assert.False(Module.Invocations.Any(i => i.Identifier == "prefersDark"),
             "matchMedia must not be probed unless DetectFromSystem is set");
     }
 
@@ -687,8 +684,8 @@ public class ThemePickerTests : BunitContext
     public async Task Section_7_25_Storage_Beats_Detection()
     {
         // Storage says "abyss"; the OS says dark. Storage wins.
-        JSInterop.Setup<string?>("eval", _ => true).SetResult("abyss");
-        JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
+        Module.Setup<string?>("readStorage", _ => true).SetResult("abyss");
+        Module.Setup<bool?>("prefersDark", _ => true).SetResult(true);
 
         var observed = "";
         Render<ThemePicker>(p => p
@@ -706,7 +703,7 @@ public class ThemePickerTests : BunitContext
     [Fact]
     public async Task Stored_Value_Outside_Themes_Is_Ignored()
     {
-        JSInterop.Setup<string?>("eval", _ => true).SetResult("not-a-theme");
+        Module.Setup<string?>("readStorage", _ => true).SetResult("not-a-theme");
 
         var observed = "";
         Render<ThemePicker>(p => p
@@ -726,7 +723,7 @@ public class ThemePickerTests : BunitContext
     [Fact]
     public async Task Section_7_25_Explicit_Value_Beats_Detection()
     {
-        JSInterop.Setup<bool?>("eval", _ => true).SetResult(true);
+        Module.Setup<bool?>("prefersDark", _ => true).SetResult(true);
 
         Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
@@ -736,8 +733,8 @@ public class ThemePickerTests : BunitContext
             .Add(x => x.DetectFromSystem, true));
         await Task.Yield();
 
-        Assert.True(SawEvalContaining("/assets/themes/abyss.css"));
-        Assert.False(SawEvalContaining("/assets/themes/dark.css"));
+        Assert.True(SawApplied(href: "/assets/themes/abyss.css"));
+        Assert.False(SawApplied(href: "/assets/themes/dark.css"));
     }
 
     // -----------------------------------------------------------------
@@ -981,25 +978,9 @@ public class ThemePickerTests : BunitContext
         Assert.All(focusCalls, i => Assert.True((bool)i.Arguments[1]!));
     }
 
-    /// <summary>True when some eval interop call carried the given substring.</summary>
     // -----------------------------------------------------------------
-    // P21-T7 — ThemeColor: the apply script sets <meta name="theme-color"> from --lily-brand once the stylesheet loads.
+    // P21-T7 — ThemeColor: applyTheme sets <meta name="theme-color"> from --lily-brand once the stylesheet loads.
     // -----------------------------------------------------------------
-
-    [Fact]
-    public void ThemeColor_IsOffByDefault_AndTheScriptCarriesItWhenOn()
-    {
-        var off = ThemePicker.BuildApplyScript("theme", "/a/dark.css", "dark", null);
-        Assert.DoesNotContain("theme-color", off);
-
-        var on = ThemePicker.BuildApplyScript("theme", "/a/dark.css", "dark", null, themeColor: true);
-        Assert.Contains("--lily-brand", on);
-        Assert.Contains("meta[name=\"theme-color\"]", on);
-        Assert.Contains("addEventListener('load'", on);
-        // The listener is attached before the href changes, so the load event cannot be missed.
-        Assert.True(on.IndexOf("addEventListener('load'", StringComparison.Ordinal)
-            < on.IndexOf("l.href=", StringComparison.Ordinal));
-    }
 
     [Fact]
     public void ThemeColor_ParameterReachesTheInteropCall()
@@ -1010,7 +991,7 @@ public class ThemePickerTests : BunitContext
             .Add(x => x.Themes, Themes)
             .Add(x => x.DefaultValue, "dark")
             .Add(x => x.ThemeColor, true));
-        Assert.True(SawEvalContaining("--lily-brand"), "Expected the apply script to read --lily-brand");
+        Assert.True(Applied().Last().ThemeColor);
     }
 
     [Fact]
@@ -1021,21 +1002,13 @@ public class ThemePickerTests : BunitContext
             .Add(x => x.ThemesUrl, UrlTrailing)
             .Add(x => x.Themes, Themes)
             .Add(x => x.DefaultValue, "dark"));
-        Assert.False(SawEvalContaining("--lily-brand"));
+        Assert.False(Applied().Last().ThemeColor);
     }
 
-    private bool SawEvalContaining(string needle)
-    {
-        foreach (var inv in JSInterop.Invocations)
-        {
-            if (inv.Identifier == "eval" && inv.Arguments.Count > 0
-                && inv.Arguments[0] is string s && s.Contains(needle))
-            {
-                return true;
-            }
-        }
-        return false;
-    }
+    private IReadOnlyList<AppliedTheme> Applied() => AppliedTheme.In(Module);
+
+    /// <summary>True when some applyTheme call carried this stylesheet.</summary>
+    private bool SawApplied(string href) => Applied().Any(a => a.Href == href);
 
     // =================================================================
     // Tooltip — §7.30–§7.35 (spec §4.2 "Tooltip"). Method names carry a
@@ -1179,12 +1152,13 @@ public class ThemePickerTests : BunitContext
 
 public class ThemePickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<ThemePicker> Render(Action<ComponentParameterCollectionBuilder<ThemePicker>>? configure = null)
@@ -1258,11 +1232,13 @@ public class ThemePickerSelectVariantTests : BunitContext
     private static readonly string[] Themes = { "light", "dark", "abyss" };
     private const string UrlTrailing = "/assets/themes/";
 
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerSelectVariantTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
 
@@ -1275,12 +1251,7 @@ public class ThemePickerSelectVariantTests : BunitContext
             more?.Invoke(p);
         });
 
-    private IReadOnlyList<string> AppliedScripts()
-        => JSInterop.Invocations
-            .Where(i => i.Identifier == "eval")
-            .Select(i => i.Arguments[0]?.ToString() ?? "")
-            .Where(script => script.Contains("data-theme"))
-            .ToList();
+    private IReadOnlyList<AppliedTheme> Applied() => AppliedTheme.In(Module);
 
     [Fact]
     public void Select_variant_renders_one_native_select_and_no_button_listbox_tooltip_or_hidden_input()
@@ -1315,7 +1286,7 @@ public class ThemePickerSelectVariantTests : BunitContext
         var cut = RenderSelect();
         Assert.True(cut.Find("option[value=light]").HasAttribute("selected"));
         Assert.False(cut.Find("option[value=dark]").HasAttribute("selected"));
-        Assert.Contains(AppliedScripts(), script => script.Contains("\"light\"") || script.Contains("'light'"));
+        Assert.Contains(Applied(), a => a.Theme == "light");
     }
 
     [Fact]
@@ -1328,9 +1299,9 @@ public class ThemePickerSelectVariantTests : BunitContext
         cut.Find("select").Change("abyss");
         Assert.Equal(new[] { "abyss" }, changes);
         Assert.True(cut.Find("option[value=abyss]").HasAttribute("selected"));
-        var last = AppliedScripts().Last();
-        Assert.Contains("/assets/themes/abyss.css", last);
-        Assert.Contains("localStorage.setItem", last);
+        var last = Applied().Last();
+        Assert.Equal("/assets/themes/abyss.css", last.Href);
+        Assert.False(string.IsNullOrEmpty(last.StorageKey));
     }
 
     [Fact]
@@ -1358,19 +1329,29 @@ public class ThemePickerSelectVariantTests : BunitContext
         Assert.Equal("tp", root.GetAttribute("data-testid"));
     }
 
-    // P32-T4 — ViewTransition: the apply script asks for a view transition only when on, supported and motion is allowed.
+    // P32-T4 — ViewTransition: a change asks for a view transition only when on (applyTheme checks support and reduced motion).
     [Fact]
-    public void ViewTransition_IsOffByDefault_AndTheScriptGuardsItWhenOn()
+    public void ViewTransition_IsOffByDefault_AndNeverForTheFirstTheme()
     {
-        var off = ThemePicker.BuildApplyScript("theme", "/a/dark.css", "dark", null);
-        Assert.DoesNotContain("startViewTransition", off);
-        var on = ThemePicker.BuildApplyScript("theme", "/a/dark.css", "dark", null, viewTransition: true);
-        Assert.Contains("typeof document.startViewTransition==='function'", on);
-        Assert.Contains("matchMedia('(prefers-reduced-motion: reduce)').matches", on);
-        Assert.Contains("document.startViewTransition(u);else u();", on);
-        // The same writes happen either way: inside u, which runs once, with or without a transition.
-        var update = on.Substring(on.IndexOf("var u=function(){"), on.IndexOf("};if(typeof") - on.IndexOf("var u=function(){"));
-        Assert.Contains("l.href=\"/a/dark.css\";", update);
-        Assert.Contains("document.documentElement.setAttribute('data-theme',\"dark\");", update);
+        var off = RenderSelect();
+        off.Find("select").Change("dark");
+        Assert.All(Applied(), a => Assert.False(a.ViewTransition));
+
+        var on = RenderSelect(p => p.Add(x => x.ViewTransition, true));
+        Assert.False(Applied().Last().ViewTransition); // never for the first theme of a page load
+        on.Find("select").Change("dark");
+        Assert.True(Applied().Last().ViewTransition);
     }
+}
+
+/// <summary>One call of the module's applyTheme, its arguments named.</summary>
+internal sealed record AppliedTheme(string Name, string Href, string Theme, string Choice, string? StorageKey, string? Cookie,
+    bool ThemeColor, bool ViewTransition)
+{
+    public static IReadOnlyList<AppliedTheme> In(BunitJSModuleInterop module) => module.Invocations
+        .Where(i => i.Identifier == "applyTheme")
+        .Select(i => i.Arguments)
+        .Select(a => new AppliedTheme((string)a[0]!, (string)a[1]!, (string)a[2]!, (string)a[3]!, (string?)a[4], (string?)a[5],
+            (bool)a[6]!, (bool)a[7]!))
+        .ToList();
 }

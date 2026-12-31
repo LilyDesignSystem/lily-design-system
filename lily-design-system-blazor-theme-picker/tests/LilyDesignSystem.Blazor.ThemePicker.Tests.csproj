@@ -32,6 +32,7 @@
     <Compile Include="..\ThemePickerSystemTests.cs" />
     <Compile Include="..\ThemePickerOrderTests.cs" />
     <Compile Include="..\..\shared\PatternTester.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

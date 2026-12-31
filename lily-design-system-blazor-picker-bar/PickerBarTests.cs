@@ -132,16 +132,12 @@ public class PickerBarTests : BunitContext
     {
         var cut = RenderBar(p => p.Add(
             x => x.ThemeAttributes,
-            new Dictionary<string, object> { ["StorageKey"] = "lily-theme" }));
+            new Dictionary<string, object> { ["StorageKey"] = "bar-theme" }));
         cut.Find("button[aria-label='Theme']").Click();
         cut.FindAll(".theme-picker-option")[0].Click();
 
-        var sawStorageKey = JSInterop.Invocations.Any(inv =>
-            inv.Identifier == "eval"
-            && inv.Arguments.Count > 0
-            && inv.Arguments[0] is string s
-            && s.Contains("\"lily-theme\""));
-        Assert.True(sawStorageKey, "Expected the storage key to reach ThemePicker's apply script");
+        Assert.Contains(JSInterop.Invocations,
+            inv => inv.Identifier == "applyTheme" && inv.Arguments.Contains("bar-theme"));
     }
 
     // =================================================================

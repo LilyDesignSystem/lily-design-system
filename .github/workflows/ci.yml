@@ -284,6 +284,10 @@ jobs:
           path: ~/.nuget/packages
           key: nuget-blazor-helper-packages-${{ hashFiles('lily-design-system-blazor-*/**/*.csproj') }}
           restore-keys: nuget-blazor-helper-packages-
+      # For the tests of the packages' JavaScript modules.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
       - run: bin/ci --job dotnet-helper-packages
 
   example-smoke:

@@ -66,8 +66,8 @@ Give a Blazor application a drop-in, headless theme select that:
   preload multiple themes and switch between them with only the
   attribute change.
 - **`IJSRuntime` for all DOM writes.** Blazor cannot mutate
-  `document.head` directly; the component issues `eval`-equivalent
-  module calls through `IJSRuntime.InvokeVoidAsync`.
+  `document.head` directly; the component calls
+  its own JavaScript module, which works under `script-src 'self'`.
 - **SSR-safe.** No DOM access occurs before `OnAfterRenderAsync`. The
   component renders its markup during prerender; the link swap and
   `data-theme` set only happen client-side after the first interactive
@@ -270,8 +270,9 @@ Applying a theme `slug` performs, in order:
    try/catch (so private-mode / quota errors are silently swallowed).
 5. Invoke `OnChange` and `ValueChanged` with the new slug.
 
-All four DOM-touching steps are performed by a tiny JavaScript helper
-invoked via `IJSRuntime.InvokeVoidAsync("eval", script)`.
+All four DOM-touching steps are performed by one call of `applyTheme` in
+`ThemePicker.razor.js`, a static web asset the component imports on first
+use. The component never uses `eval` (tasks.md P108-T1).
 
 ### 5.4 Reactivity
 

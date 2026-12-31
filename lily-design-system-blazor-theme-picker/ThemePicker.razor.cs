@@ -453,52 +453,21 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
         // The cookie, above storage; only a value that is one of the choices.
         if (!string.IsNullOrEmpty(CookieNameOrDefault))
         {
-            try
-            {
-                var cookies = await JS.InvokeAsync<string?>(
-                    "eval", "(function(){try{return document.cookie;}catch(e){return null;}})()");
-                var kept = ReadThemeCookie(cookies, CookieNameOrDefault, Choices);
-                if (!string.IsNullOrEmpty(kept)) return kept;
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            var kept = ReadThemeCookie(await Script.CallAsync<string?>("readCookies"), CookieNameOrDefault, Choices);
+            if (!string.IsNullOrEmpty(kept)) return kept;
         }
 
         if (!string.IsNullOrEmpty(StorageKeyOrDefault))
         {
-            try
-            {
-                var stored = await JS.InvokeAsync<string?>(
-                    "eval",
-                    $"(function(){{try{{return localStorage.getItem({JsonString(StorageKeyOrDefault)});}}catch(e){{return null;}}}})()"
-                );
-                if (!string.IsNullOrEmpty(stored) && Choices.Contains(stored)) return stored!;
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            var stored = await Script.CallAsync<string?>("readStorage", StorageKeyOrDefault);
+            if (!string.IsNullOrEmpty(stored) && Choices.Contains(stored)) return stored!;
         }
 
         if (DetectFromSystem)
         {
-            try
-            {
-                // matchMedia is absent during prerender and in some hosts;
-                // the probe returns null there and MatchSystemTheme yields "".
-                var prefersDark = await JS.InvokeAsync<bool?>(
-                    "eval",
-                    "(function(){try{if(typeof matchMedia!=='function')return null;"
-                    + "return matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return null;}})()");
-                var match = MatchSystemTheme(prefersDark, Themes);
-                if (!string.IsNullOrEmpty(match)) return match;
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            // No answer during prerender and in some hosts: MatchSystemTheme then yields "".
+            var match = MatchSystemTheme(await ProbePrefersDarkAsync(), Themes);
+            if (!string.IsNullOrEmpty(match)) return match;
         }
 
         if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
@@ -699,34 +668,15 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
         // The choice is kept once per change of choice, never for the starting one.
         var keep = choice != _keptChoice;
         _keptChoice = choice;
-        var script = BuildApplyScript(Name, href, theme, keep ? StorageKeyOrDefault : null, ThemeColor, choice,
-            keep ? CookieNameOrDefault : null, ViewTransition && _appliedOnce);
+        var cookie = keep && CookieNameOrDefault != "" ? ThemeCookie(CookieNameOrDefault, choice) : null;
+        var transition = ViewTransition && _appliedOnce;
         _appliedOnce = true;
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Script.CallVoidAsync("applyTheme", Name, href, theme, choice, keep ? StorageKeyOrDefault : null, cookie,
+            ThemeColor, transition);
         await OnChange.InvokeAsync(theme);
     }
 
-    private async Task<bool?> ProbePrefersDarkAsync()
-    {
-        try
-        {
-            return await JS.InvokeAsync<bool?>(
-                "eval",
-                "(function(){try{if(typeof matchMedia!=='function')return null;"
-                + "return matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return null;}})()");
-        }
-        catch
-        {
-            return null; // prerender / interop failure
-        }
-    }
+    private Task<bool?> ProbePrefersDarkAsync() => Script.CallAsync<bool?>("prefersDark");
 
     /// <summary>The device switched between light and dark: called from the <c>matchMedia</c> listener.</summary>
     [JSInvokable]
@@ -736,122 +686,36 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
         if (Value == SystemTheme) await InvokeAsync(() => ApplyThemeAsync(SystemTheme));
     }
 
-    /// <summary>Defines, once per page, the two functions that install and remove one picker's listener.</summary>
-    internal const string WatchSetupScript =
-        "(function(){if(window.__lilyThemePickerWatch)return;var w={};"
-        + "window.__lilyThemePickerWatch=function(id,ref){if(typeof matchMedia!=='function'||w[id])return;"
-        + "var q=matchMedia('(prefers-color-scheme: dark)');"
-        + "var f=function(e){ref.invokeMethodAsync('OnColorSchemeChanged',e.matches);};"
-        + "q.addEventListener('change',f);w[id]=function(){q.removeEventListener('change',f);};};"
-        + "window.__lilyThemePickerUnwatch=function(id){if(w[id]){w[id]();delete w[id];}};})()";
-
     private async Task WatchColorSchemeAsync()
     {
         if (_watching) return;
         _watching = true;
         _selfRef ??= DotNetObjectReference.Create(this);
-        try
-        {
-            await JS.InvokeVoidAsync("eval", WatchSetupScript);
-            await JS.InvokeVoidAsync("__lilyThemePickerWatch", _baseId, _selfRef);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Script.CallVoidAsync("watchColorScheme", _baseId, _selfRef);
     }
 
     private async Task UnwatchColorSchemeAsync()
     {
         if (!_watching) return;
         _watching = false;
-        try
-        {
-            await JS.InvokeVoidAsync("__lilyThemePickerUnwatch", _baseId);
-        }
-        catch
-        {
-            // ignore: the circuit may already be gone
-        }
+        await Script.CallVoidAsync("unwatchColorScheme", _baseId);
     }
 
     /// <summary>Removes the colour-scheme listener.</summary>
     public async ValueTask DisposeAsync()
     {
         await UnwatchColorSchemeAsync();
+        if (_script is not null) await _script.DisposeAsync();
         _selfRef?.Dispose();
         _selfRef = null;
         GC.SuppressFinalize(this);
     }
 
-    /// <summary>Build the JS snippet that mutates the DOM. Exposed for tests. <paramref name="choice"/> (default the
-    /// slug) is what storage and the cookie keep.</summary>
-    internal static string BuildApplyScript(string name, string href, string slug, string? storageKey, bool themeColor = false,
-        string? choice = null, string? cookieName = null, bool viewTransition = false)
-    {
-        var nameLit = JsonString(name);
-        var hrefLit = JsonString(href);
-        var slugLit = JsonString(slug);
-        var choiceLit = JsonString(choice ?? slug);
-        var storageLine = string.IsNullOrEmpty(storageKey)
-            ? ""
-            : $"try{{localStorage.setItem({JsonString(storageKey!)},{choiceLit});}}catch(e){{}}";
-        var cookieLine = string.IsNullOrEmpty(cookieName)
-            ? ""
-            : $"try{{var c={JsonString(ThemeCookie(cookieName!, choice ?? slug))};"
-                + "if(location.protocol==='https:')c+='; Secure';document.cookie=c;}catch(e){}";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.ThemePicker/ThemePicker.razor.js";
 
-        // The same steps as shared/theme-color.ts: wait for the stylesheet, read --lily-brand, set the tag if it changed.
-        var themeColorLine = themeColor
-            ? "l.addEventListener('load',function(){"
-                + "var c=getComputedStyle(document.documentElement).getPropertyValue('--lily-brand').trim();if(!c)return;"
-                + "var m=document.head.querySelector('meta[name=\"theme-color\"]');"
-                + "if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}"
-                + "if(m.content!==c)m.content=c;},{once:true});"
-            : "";
-
-        return "(function(){"
-            + $"var n={nameLit};var sel='link[data-lily-theme-picker=\"'+n+'\"]';"
-            + "var l=document.head.querySelector(sel);"
-            + "if(!l){l=document.createElement('link');l.rel='stylesheet';l.setAttribute('data-lily-theme-picker',n);document.head.appendChild(l);}"
-            + (viewTransition ? "var u=function(){" : "")
-            + themeColorLine
-            + $"l.href={hrefLit};"
-            + $"document.documentElement.setAttribute('data-theme',{slugLit});"
-            + (viewTransition
-                ? "return new Promise(function(r){l.addEventListener('load',r,{once:true});"
-                    + "l.addEventListener('error',r,{once:true});setTimeout(r,1000);});};"
-                    + "if(typeof document.startViewTransition==='function'"
-                    + "&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))"
-                    + "document.startViewTransition(u);else u();"
-                : "")
-            + storageLine
-            + cookieLine
-            + "})();";
-    }
-
-    private static string JsonString(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

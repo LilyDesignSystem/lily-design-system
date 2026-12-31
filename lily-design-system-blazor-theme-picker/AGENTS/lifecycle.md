@@ -29,9 +29,9 @@ OnAfterRenderAsync(firstRender: true) ─► resolve initial value
   │
   ▼
 ApplyThemeAsync(slug):
-  1. JS eval: locate / create <link data-lily-theme-picker="{Name}">, set href = ThemeHref(...)
-  2. JS eval: document.documentElement.setAttribute('data-theme', slug)
-  3. JS eval: if StorageKey: localStorage.setItem(StorageKey, slug)
+  1. module applyTheme: locate / create <link data-lily-theme-picker="{Name}">, set href = ThemeHref(...)
+  2. same call: document.documentElement.setAttribute('data-theme', slug)
+  3. same call: if StorageKey: localStorage.setItem(StorageKey, slug)
   4. await OnChange.InvokeAsync(slug)
 
 user activates the button (click, ArrowDown / ArrowUp / Enter / Space)
@@ -120,13 +120,8 @@ private async Task<string> ResolveInitialAsync()
 
     if (!string.IsNullOrEmpty(StorageKey))
     {
-        try
-        {
-            var stored = await JS.InvokeAsync<string?>("eval",
-                $"(function(){{try{{return localStorage.getItem({JsonString(StorageKey!)});}}catch(e){{return null;}}}})()");
-            if (!string.IsNullOrEmpty(stored)) return stored!;
-        }
-        catch { /* prerender / interop unavailable */ }
+        var stored = await Script.CallAsync<string?>("readStorage", StorageKey);
+        if (!string.IsNullOrEmpty(stored)) return stored!;
     }
 
     if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
@@ -180,8 +175,7 @@ public async Task SetThemeAsync(string slug)
 private async Task ApplyThemeAsync(string slug)
 {
     var href = ThemeHref(ThemesUrl, slug, Extension);
-    var script = BuildApplyScript(Name, href, slug, StorageKey);
-    try { await JS.InvokeVoidAsync("eval", script); } catch { /* … */ }
+    await Script.CallVoidAsync("applyTheme", Name, href, slug, /* choice, storage key, cookie, options */);
     await OnChange.InvokeAsync(slug);
 }
 ```
@@ -191,11 +185,11 @@ component can apply a theme imperatively from their own UI. It is not
 reachable from `ThemePickerContext`, which carries only `Value`,
 `Open`, and `LabelFor`.
 
-## Why one giant `eval` call per change
+## Why one call per change
 
 Each `InvokeVoidAsync` call is a round-trip over the SignalR
 connection (Blazor Server) or a WASM boundary crossing (Blazor
-WebAssembly). Bundling four DOM mutations into one JS evaluation
+WebAssembly). Bundling four DOM mutations into one call of the module
 makes the change atomic and cheap:
 
 1. Locate / create the `<link>`.
