@@ -50,6 +50,7 @@
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { modalDialog, dialogDismissHandlers } from "../Dialog/modal.js";
+    import { fromAction } from "../from-action.svelte.js";
     let {
         class: className = "",
         label,
@@ -75,7 +76,7 @@
 {#if open}
     <dialog
         class={["file-dialog", className]}
-        use:modalDialog={true}
+        {@attach fromAction(modalDialog, () => true)}
         tabindex="-1"
         aria-label={label}
         aria-modal="true"

@@ -54,6 +54,7 @@
 
     import { warnMissingName } from "../dev-warning";
     import { popoverState, toggleOpened } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -79,7 +80,7 @@
     class={["hover-card", className]}
     role="tooltip"
     popover="manual"
-    use:popoverState={open}
+    {@attach fromAction(popoverState, () => open)}
     ontoggle={(event) => {
         open = toggleOpened(event);
         ontoggle?.(event);

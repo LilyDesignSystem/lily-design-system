@@ -9,7 +9,7 @@ Group focusable places with `data-tile`. Include both the place and its value in
   function activate(node: HTMLButtonElement) {
     const choose = () => (region = node.value);
     node.addEventListener("tile-activate", choose);
-    return { destroy: () => node.removeEventListener("tile-activate", choose) };
+    return () => node.removeEventListener("tile-activate", choose);
   }
 </script>
 
@@ -18,14 +18,14 @@ Group focusable places with `data-tile`. Include both the place and its value in
     type="button"
     data-tile
     value="North"
-    use:activate
+    {@attach activate}
     onclick={() => (region = "North")}>North, 12</button
   >
   <button
     type="button"
     data-tile
     value="South"
-    use:activate
+    {@attach activate}
     onclick={() => (region = "South")}>South, 7</button
   >
 </TileMap>

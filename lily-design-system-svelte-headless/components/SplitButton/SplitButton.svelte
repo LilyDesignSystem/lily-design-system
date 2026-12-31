@@ -57,6 +57,7 @@
     import { choseItem, dismissOutside, returnFocus } from "../Menu/popup";
     import type { Snippet } from "svelte";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -186,7 +187,7 @@
         class="split-button-menu"
         id={menuId}
         popover="auto"
-        use:popoverState={menuOpen}
+        {@attach fromAction(popoverState, () => menuOpen)}
         ontoggle={(event) => (menuOpen = toggleOpened(event))}
         onkeydown={onEscape}
         onclick={onMenuClick}

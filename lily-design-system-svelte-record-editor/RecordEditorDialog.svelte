@@ -30,7 +30,7 @@
     // clicks do nothing (no light dismiss). A nested widget that handles Escape and calls preventDefault() keeps the
     // dialog from seeing it.
 
-    import { tick, type Snippet } from "svelte";
+    import { tick, untrack, type Snippet } from "svelte";
     import type { ClassValue, SvelteHTMLElements } from "svelte/elements";
     import { firstField, watchScrollingBody } from "./dialog-body.js";
 
@@ -116,12 +116,10 @@
         openModals.push(node);
         sync();
         void focusInitial();
-        return {
-            destroy() {
-                forget(node);
-                if (node.open) node.close();
-                restoreFocus();
-            },
+        return () => {
+            forget(node);
+            if (node.open) node.close();
+            restoreFocus();
         };
     }
 
@@ -132,11 +130,6 @@
         // Another modal opened above it in the meantime (a session warning): focus stays there (tasks.md P87-T14).
         if (!onTop(dialog)) return;
         if (dialog) firstField(dialog)?.focus();
-    }
-
-    // A body that scrolls is a tab stop while it overflows; the observer goes with the dialog, rendered only while open.
-    function scrollable(node: HTMLElement) {
-        return { destroy: watchScrollingBody(node, `${uid}-heading`) };
     }
 
     function restoreFocus() {
@@ -171,7 +164,7 @@
 {#if open}
     <dialog
         bind:this={dialog}
-        use:modal
+        {@attach (node) => untrack(() => modal(node))}
         class={["record-editor-dialog", className]}
         aria-labelledby={`${uid}-heading`}
         aria-modal="true"
@@ -213,9 +206,10 @@
                 {/if}
             </button>
         </div>
+        <!-- A body that scrolls is a tab stop while it overflows; the observer goes with the dialog, rendered only while open. -->
         <div
             class="record-editor-dialog-body"
-            use:scrollable
+            {@attach (node) => watchScrollingBody(node, `${uid}-heading`)}
         >
             {@render children()}
         </div>

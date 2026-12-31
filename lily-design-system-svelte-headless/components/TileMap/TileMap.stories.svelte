@@ -19,7 +19,7 @@
     }
     function listen(node: HTMLDivElement) {
         node.addEventListener("tile-activate", choose);
-        return { destroy: () => node.removeEventListener("tile-activate", choose) };
+        return () => node.removeEventListener("tile-activate", choose);
     }
 </script>
 
@@ -47,7 +47,7 @@
             if (event.key === "Escape") current = "";
         }}
     >
-        <div use:listen>
+        <div {@attach listen}>
             <button
                 type="button"
                 data-tile

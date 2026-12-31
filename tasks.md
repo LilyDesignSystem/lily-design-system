@@ -1855,12 +1855,15 @@ P0 and P1 items of Phase 98, whose state was rechecked the same day.
       Decision: How old is a baby born on 31 January 2025 on 28 February 2026: 12 months and 28 days, or 13 months?
       Advice: ask a clinical safety lead. Until then the present answer, 12 months and 28 days, never overstates an age.
       Blocks: one rule for age in every language.
-- [ ] **P99-T14 (P2) Svelte: move from `use:` to `{@attach}` and from `{@const}` to declaration tags.**
-      Svelte 5.62 deprecates both. `use:` is in 34 Svelte headless components, `data-grid` and `record-editor`; `{@const}` is in
-      `PinInputDiv`, eight helpers, the example app and the docs site. `check` in Svelte headless ignores the two codes until then.
-      Advice: `npx sv migrate const` for the second, but declaration tags need a newer Svelte than the `^5.29.0` the packages
-      promise, so settle that range first. `{@attach}` works from 5.29; `fromAction` needs 5.32. An attachment reruns when what it
-      reads changes, unlike an action, so test each one for focus and reset. Verify: `check` passes with no `--compiler-warnings`.
+- [ ] **P99-T14 (P2; needs a decision) Svelte: move from `{@const}` to declaration tags.**
+      Svelte 5.62 deprecates `use:` and `{@const}`. _`use:` is gone (2026-12-31): the headless components start their actions through
+      `from-action.svelte.ts`, and `data-grid` and `record-editor` use `{@attach}` directly. All unit and browser tests pass, and `check` now
+      fails on a new action._ `{@const}` is left in `PinInputDiv`, seven helpers, the example app and the docs site. An adopter's build
+      warns of it. `npx sv migrate const` converts it, but declaration tags need Svelte 5.56 and the packages promise `^5.29.0`.
+      Verify: `check` passes with no `--compiler-warnings`.
+      Decision: May the Svelte packages require Svelte 5.56 (they accept 5.29 now)?
+      Advice: yes, in the next minor release. It is a small upgrade within Svelte 5, and it ends the warnings in every adopter's build.
+      Blocks: the last Svelte deprecation warnings.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P99-T1, P99-T2, P99-T3, P99-T4, P99-T5, P99-T6, P99-T7, P99-T9, P99-T10, P99-T11, P99-T12, P99-T13, P99-T15, P99-T16, P99-T17, P99-T18, P99-T19, P99-T20._
 

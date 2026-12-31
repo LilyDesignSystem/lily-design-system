@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** the components no longer use `use:` actions, which Svelte 5.62 deprecates, so a build of them is without that warning. Focus, dismissal and form reset are as before, and the `svelte` peer is still `^5.29.0`. Importing a popup, dialog or tree costs about 90 gzipped bytes more (tasks.md P99-T14).
+
 - **Added:** `sort`, `sortOrder` and `onsort` on the five table header cells. `onsort` makes the header a button.
 
 - **Fixed:** `progress-circle` drew as empty at every value in the reference themes. It now sets `--progress` (0–100, how far through its range), which they draw; a `style` you pass is kept (in Angular, on the host element).

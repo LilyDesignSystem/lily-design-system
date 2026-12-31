@@ -100,9 +100,9 @@ function checkPackage(pkgName) {
             [
                 "--tsconfig",
                 "./tsconfig.json",
-                // The components the examples import still use these two (tasks.md P99-T14).
+                // The components the examples import still use {@const} (tasks.md P99-T14).
                 "--compiler-warnings",
-                "action_deprecated:ignore,const_tag_deprecated:ignore",
+                "const_tag_deprecated:ignore",
                 "--fail-on-warnings",
                 "--output",
                 "machine-verbose",

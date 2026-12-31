@@ -67,6 +67,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import type { Snippet } from "svelte";
     import { modalDialog, dialogDismissHandlers, type FocusTarget } from "../Dialog/modal.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -129,7 +130,7 @@
 {#if open}
     <dialog
         class={["alert-dialog", className]}
-        use:modalDialog={{ modal: true, initialFocus, returnFocus }}
+        {@attach fromAction(modalDialog, () => ({ modal: true, initialFocus, returnFocus }))}
         role="alertdialog"
         aria-labelledby={titleId}
         aria-modal="true"

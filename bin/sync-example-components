@@ -72,6 +72,12 @@ def pairs():
             os.path.join(TOP, "lily-design-system-react-next-examples/components", companion),
             None,
         )
+    # Svelte popups and dialogs start their actions through this one.
+    yield (
+        os.path.join(TOP, "lily-design-system-svelte-headless/components/from-action.svelte.ts"),
+        os.path.join(TOP, "lily-design-system-svelte-sveltekit-examples/src/lib/components/from-action.svelte.ts"),
+        None,
+    )
     for name in names():
         src = moved(os.path.join(TOP, "lily-design-system-svelte-headless/components", name))
         dst = os.path.join(TOP, "lily-design-system-svelte-sveltekit-examples/src/lib/components", name)

@@ -66,6 +66,7 @@
         dialogDismissHandlers,
         type FocusTarget,
     } from "./modal.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -132,11 +133,11 @@
         tabindex="-1"
         aria-label={label || undefined}
         aria-modal={modal || undefined}
-        use:modalDialog={{ modal, initialFocus, returnFocus }}
-        use:backdropDismiss={{
+        {@attach fromAction(modalDialog, () => ({ modal, initialFocus, returnFocus }))}
+        {@attach fromAction(backdropDismiss, () => ({
             enabled: closeOnBackdrop && dismissible,
             close: () => (open = false),
-        }}
+        }))}
         {...restProps}
         {...dismissHandlers}
     >

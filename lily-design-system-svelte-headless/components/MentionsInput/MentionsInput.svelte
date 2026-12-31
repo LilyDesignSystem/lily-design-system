@@ -47,6 +47,7 @@
     import { warnMissingName } from "../dev-warning";
     import { popoverState } from "../Popover/popover.js";
     import { attachMentions } from "../widget-keys";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -206,7 +207,7 @@
         class="mentions-input-suggestions"
         id={suggestionsId}
         popover="manual"
-        use:popoverState={expanded && !disabled}
+        {@attach fromAction(popoverState, () => expanded && !disabled)}
     >
         {#if children}{@render children()}{/if}
     </div>

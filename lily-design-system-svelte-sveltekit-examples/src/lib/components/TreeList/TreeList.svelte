@@ -57,6 +57,7 @@
     import type { SvelteHTMLElements } from "svelte/elements";
     import { hasContext, setContext, type Snippet } from "svelte";
     import { treeNavigation } from "./navigation";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -82,7 +83,7 @@
     role={nested ? "group" : "tree"}
     aria-label={label}
     {...restProps}
-    use:track
+    {@attach fromAction(track)}
     onkeydown={(event) => {
         restProps.onkeydown?.(event);
         navigate(event);

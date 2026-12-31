@@ -3,7 +3,7 @@
     // when the page already has its own dialog: the form is the same, only the surface changes. Here the surface is a
     // native <dialog class="dialog"> opened with showModal(), which is what @lilydesignsystem/svelte-headless's
     // <Dialog label bind:open> renders; with that component, pass the heading's id as aria-labelledby and drop the
-    // action below. The caller owns the heading, the dismiss button and closing; the form brings its fields, errors
+    // attachment below. The caller owns the heading, the dismiss button and closing; the form brings its fields, errors
     // and its footer of actions (record-editor-actions). Every string is the caller's.
     import RecordEditor from "../RecordEditor.svelte";
     import {
@@ -40,10 +40,8 @@
     // A real modal: the page behind is inert, Tab stays in, Escape asks to close.
     function modal(node: HTMLDialogElement) {
         node.showModal();
-        return {
-            destroy() {
-                if (node.open) node.close();
-            },
+        return () => {
+            if (node.open) node.close();
         };
     }
 </script>
@@ -60,7 +58,7 @@
         class="dialog"
         aria-labelledby="caller-owned-heading"
         aria-modal="true"
-        use:modal
+        {@attach modal}
         oncancel={(event) => {
             event.preventDefault();
             close();

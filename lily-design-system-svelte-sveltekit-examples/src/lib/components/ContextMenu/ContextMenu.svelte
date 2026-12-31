@@ -60,6 +60,7 @@
     import { ownItems, popupMenuKeydown } from "../Menu/menu-keys";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
     import { keepOpenThroughOpeningRelease } from "./context-menu-release";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -135,7 +136,7 @@
     aria-labelledby={subjectLabel ? subjectId : undefined}
     popover="auto"
     bind:this={menuRef}
-    use:popoverState={open}
+    {@attach fromAction(popoverState, () => open)}
     tabindex="-1"
     {...restProps}
     ontoggle={(event) => {

@@ -14,6 +14,7 @@
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { treeNavigation } from "../TreeList/navigation";
+    import { fromAction } from "../from-action.svelte.js";
     let {
         class: className = "",
         label,
@@ -38,7 +39,7 @@
     aria-label={label}
     tabindex="-1"
     {...restProps}
-    use:track
+    {@attach fromAction(track)}
     onkeydown={(event) => {
         restProps.onkeydown?.(event);
         navigate(event);

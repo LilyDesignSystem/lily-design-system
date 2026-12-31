@@ -49,6 +49,7 @@
     import type { Snippet } from "svelte";
     import { dismissOnEscape, dismissOutside } from "../Menu/popup";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -125,7 +126,7 @@
         role="dialog"
         aria-label={label}
         popover="auto"
-        use:popoverState={expanded}
+        {@attach fromAction(popoverState, () => expanded)}
         ontoggle={(event) => (expanded = toggleOpened(event))}
     >
         {#if children}

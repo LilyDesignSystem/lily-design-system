@@ -6,8 +6,8 @@
 // that only sets `open` and says `aria-modal="true"` claims a modality it does not have.
 //
 // Where `showModal` is missing (jsdom, very old browsers) the dialog falls back to the `open` attribute, which
-// keeps it visible and testable, and focus is moved in by script. Used as `use:modalDialog={modal}` or
-// `use:modalDialog={{ modal, initialFocus, returnFocus }}`.
+// keeps it visible and testable, and focus is moved in by script. Used as
+// `{@attach fromAction(modalDialog, () => ({ modal, initialFocus, returnFocus }))}`.
 
 import type { SvelteHTMLElements } from "svelte/elements";
 import { FOCUSABLE, canFocus, firstFocusable } from "./focus.js";

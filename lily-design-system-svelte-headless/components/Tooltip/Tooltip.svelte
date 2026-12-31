@@ -49,6 +49,7 @@
     import { warnMissingName, warnMissingProp } from "../dev-warning";
     import { popoverState } from "../Popover/popover.js";
     import { tooltipTrigger } from "../tooltip-trigger.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -114,7 +115,7 @@
     class={["tooltip", className]}
     role="tooltip"
     popover="manual"
-    use:popoverState={visible}
+    {@attach fromAction(popoverState, () => visible)}
     {id}
     {...restProps}
 >

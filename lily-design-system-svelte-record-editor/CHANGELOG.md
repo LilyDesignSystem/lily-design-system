@@ -5,6 +5,8 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Changed:** no more `use:` actions, which Svelte 5.62 deprecates. Behaviour and the `svelte` peer, `^5.29.0`, are unchanged (tasks.md P99-T14).
+
 ## 0.4.0 — 2026-12-24
 
 - **Added:** docs: the editor in a dialog of your own, with what that dialog must do (tasks.md P85-T12).

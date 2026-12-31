@@ -58,6 +58,7 @@
     import { tick, untrack } from "svelte";
     import { followReset } from "../after-form-reset";
     import { warnMissingName } from "../dev-warning";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -190,7 +191,9 @@
             {form}
             bind:value={draft}
             defaultValue={value}
-            use:syncIsolatedReset={(field) => (draft = field.value)}
+            {@attach fromAction((field: HTMLInputElement) =>
+                syncIsolatedReset(field, () => (draft = field.value)),
+            )}
             {disabled}
             {onkeydown}
         />

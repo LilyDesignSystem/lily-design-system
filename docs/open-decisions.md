@@ -2,7 +2,7 @@
 
 <!-- Written by bin/list-open-decisions from tasks.md. Do not edit: change the task. -->
 
-What waits for the maintainer: 11 things that only a person can do, and 33 questions. Each has the advice of whoever wrote
+What waits for the maintainer: 11 things that only a person can do, and 34 questions. Each has the advice of whoever wrote
 the task. The number leads to the whole story in [tasks.md](../tasks.md). To answer, write the choice in the task, or tell
 an agent "P22-T3: no".
 
@@ -105,6 +105,9 @@ an agent "P22-T3: no".
 - **P99-T8** How old is a baby born on 31 January 2025 on 28 February 2026: 12 months and 28 days, or 13 months?
   - Advice: ask a clinical safety lead. Until then the present answer, 12 months and 28 days, never overstates an age.
   - Unblocks: one rule for age in every language.
+- **P99-T14** May the Svelte packages require Svelte 5.56 (they accept 5.29 now)?
+  - Advice: yes, in the next minor release. It is a small upgrade within Svelte 5, and it ends the warnings in every adopter's build.
+  - Unblocks: the last Svelte deprecation warnings.
 
 ## Questions that can wait
 

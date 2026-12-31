@@ -63,6 +63,7 @@
     import { warnMissingName } from "../dev-warning";
     import type { Snippet } from "svelte";
     import { popoverState, toggleOpened } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -95,7 +96,7 @@
     {...restProps}
     aria-label={resolveLabel(label, restProps["aria-label"])}
     popover="auto"
-    use:popoverState={open}
+    {@attach fromAction(popoverState, () => open)}
     ontoggle={(event) => {
         if (event.target !== event.currentTarget) return;
         open = toggleOpened(event);

@@ -39,6 +39,7 @@
     import { descriptionIds } from "../Field/composite-aria";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { popoverState } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -77,7 +78,7 @@
     aria-modal="false"
     aria-labelledby={titleId}
     popover="manual"
-    use:popoverState={open}
+    {@attach fromAction(popoverState, () => open)}
     {...restProps}
     aria-describedby={descriptionIds(
         description ? descId : undefined,

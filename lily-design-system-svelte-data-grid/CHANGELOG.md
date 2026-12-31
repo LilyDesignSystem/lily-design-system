@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Changed:** no more `use:` actions, which Svelte 5.62 deprecates. Behaviour and the `svelte` peer, `^5.29.0`, are unchanged (tasks.md P99-T14).
 - **Added:** `SortableTable`, a preset over `DataGrid`: `mode="table"`, every column sortable unless it says otherwise, `emptyText` and `sortAnnouncement`.
 
 ## 0.13.2 — 2026-12-29

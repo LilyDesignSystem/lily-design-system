@@ -45,6 +45,7 @@
     import { attachTreePopup, type TreeSelection } from "../widget-keys";
 
     import { popoverState } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -143,7 +144,7 @@
         class="cascader-panel"
         id={panelId}
         popover="manual"
-        use:popoverState={open}
+        {@attach fromAction(popoverState, () => open)}
     >
         {#if children}{@render children()}{/if}
     </div>

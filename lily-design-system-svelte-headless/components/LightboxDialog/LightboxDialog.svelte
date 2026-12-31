@@ -22,6 +22,7 @@
     import type { Snippet } from "svelte";
     import { warnMissingName } from "../dev-warning";
     import { modalDialog, dialogDismissHandlers } from "../Dialog/modal.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -120,7 +121,7 @@
         aria-label={label}
         aria-modal="true"
         tabindex="-1"
-        use:modalDialog={true}
+        {@attach fromAction(modalDialog, () => true)}
         {...restProps}
         {...dismissHandlers}
     >

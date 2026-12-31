@@ -82,6 +82,7 @@
 
     import { popoverState } from "../Popover/popover.js";
     import { attachCombobox, setActiveOption } from "./combobox-keys";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -276,7 +277,7 @@
         bind:this={list}
         role="listbox"
         popover="manual"
-        use:popoverState={open}
+        {@attach fromAction(popoverState, () => open)}
         id={listboxId}
         {...aria.name}
     >

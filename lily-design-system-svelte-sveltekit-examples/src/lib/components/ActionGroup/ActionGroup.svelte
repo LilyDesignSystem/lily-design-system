@@ -45,6 +45,7 @@
         returnFocus,
     } from "../Menu/popup";
     import { popoverState, popoverSupported, toggleOpened } from "../Popover/popover.js";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -166,7 +167,7 @@
             class="action-group-overflow-menu"
             id={menuId}
             popover="auto"
-            use:popoverState={overflowOpen}
+            {@attach fromAction(popoverState, () => overflowOpen)}
             ontoggle={(event) => (overflowOpen = toggleOpened(event))}
         >
             {@render overflow()}

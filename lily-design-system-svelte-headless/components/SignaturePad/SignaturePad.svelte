@@ -18,6 +18,7 @@
     import { syncIsolatedReset } from "../Form/isolated-reset";
     import { descriptionIds } from "../Field/composite-aria";
     import { warnMissingName, warnMissingProp } from "../dev-warning";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -111,7 +112,9 @@
                 autocomplete="name"
                 {name}
                 defaultValue={initialName}
-                use:syncIsolatedReset={(field) => (typedName = field.value)}
+                {@attach fromAction((field: HTMLInputElement) =>
+                    syncIsolatedReset(field, () => (typedName = field.value)),
+                )}
                 bind:value={typedName}
             />
         </p>{/if}

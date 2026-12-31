@@ -158,16 +158,6 @@
         if (column.format) return column.format(value, row);
         return value === null || value === undefined ? "" : String(value);
     }
-
-    /** Svelte action: `indeterminate` is a JS-only DOM property, not an attribute. */
-    function indeterminateAction(node: HTMLInputElement, value: boolean) {
-        node.indeterminate = value;
-        return {
-            update(next: boolean) {
-                node.indeterminate = next;
-            },
-        };
-    }
 </script>
 
 <script lang="ts">
@@ -1493,7 +1483,7 @@
                                 };
                         }}
                         onkeydown={onEditorKeydown}
-                        use:focusEditor
+                        {@attach focusEditor}
                     />
                     <select
                         class="data-grid-cell-editor data-grid-zone-editor"
@@ -1546,7 +1536,7 @@
                     }}
                     onkeydown={onEditorKeydown}
                     onblur={onEditorLeave}
-                    use:focusEditor
+                    {@attach focusEditor}
                 >
                     <option value=""></option>
                     {#each (column.options ?? []).filter((o) => !o.group) as option (option.id)}
@@ -1602,7 +1592,7 @@
                     }}
                     onkeydown={onEditorKeydown}
                     onblur={onEditorLeave}
-                    use:focusEditor
+                    {@attach focusEditor}
                 />
             {/if}
             {#if editing.error}
@@ -1813,7 +1803,9 @@
                                         ? labels.selectAll(selectAllEntries.length)
                                         : labels.selectAll}
                                     checked={allSelected}
-                                    use:indeterminateAction={someSelected}
+                                    {@attach (node) => {
+                                        node.indeterminate = someSelected;
+                                    }}
                                     onclick={toggleSelectAll}
                                 />
                             {:else}

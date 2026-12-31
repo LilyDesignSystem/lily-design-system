@@ -29,6 +29,7 @@
     import { afterFormReset, formOwner } from "../after-form-reset";
     import { ratingDescription } from "../rating-scale";
     import { warnMissingName } from "../dev-warning";
+    import { fromAction } from "../from-action.svelte.js";
 
     let {
         class: className = "",
@@ -106,7 +107,7 @@
                     {name}
                     value={String(step)}
                     form={restProps.form}
-                    use:setInitialSelection
+                    {@attach fromAction(setInitialSelection)}
                     checked={value === String(step)}
                     required={required && i === 0}
                     aria-describedby={ratingDescription(

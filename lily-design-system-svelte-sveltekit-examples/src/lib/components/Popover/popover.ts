@@ -8,7 +8,8 @@
 // Where the Popover API is missing (jsdom, browsers before Chrome 114, Firefox 125 and Safari 17) the element
 // falls back to the `hidden` attribute, which keeps it hidden or shown and testable; light dismiss and Escape are
 // then the consumer's, as before. The fallback also drops the `popover` attribute, which does nothing there except
-// in jsdom, whose UA stylesheet hides every [popover] it cannot open. Used as `use:popoverState={open}`.
+// in jsdom, whose UA stylesheet hides every [popover] it cannot open. Used as
+// `{@attach fromAction(popoverState, () => open)}`.
 
 /** Whether this element has the Popover API (`showPopover` and `hidePopover`). */
 export function popoverSupported(node: HTMLElement): boolean {

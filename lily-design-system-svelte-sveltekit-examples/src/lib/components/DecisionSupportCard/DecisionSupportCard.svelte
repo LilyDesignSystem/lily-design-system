@@ -42,6 +42,7 @@
     //   - AHRQ PSNet primer, alert fatigue: https://psnet.ahrq.gov/primer/alert-fatigue
     import { cardName, cardIdentity, reasonChoices } from "../decision-card";
     import { afterFormReset } from "../after-form-reset";
+    import { fromAction } from "../from-action.svelte.js";
     import type { SvelteHTMLElements } from "svelte/elements";
     import { untrack, type Snippet } from "svelte";
 
@@ -185,7 +186,7 @@
         <form
             class="decision-support-card-override"
             novalidate
-            use:resetReason
+            {@attach fromAction(resetReason)}
             onsubmit={dismiss}
         >
             {#if overrideReasons.length > 0}
