@@ -27,15 +27,16 @@ and persists nothing.
 
 ## Files
 
-| File                      | Purpose                                                              |
-| ------------------------- | -------------------------------------------------------------------- |
-| `spec/index.md`           | Specification-driven contract (canonical).                           |
-| `DateTimePicker.razor`    | Razor markup.                                                        |
-| `DateTimePicker.razor.cs` | C# code-behind (partial class), including the civil-date arithmetic. |
-| `DateTimePickerTests.cs`  | bUnit + xUnit spec, mapped to the §7 clauses.                        |
-| `index.md`                | User guide.                                                          |
-| `docs/accessibility.md`   | Tradeoffs, stated plainly.                                           |
-| `examples/`               | Copy-pasteable Razor snippets.                                       |
+| File                      | Purpose                                                                    |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `spec/index.md`           | Specification-driven contract (canonical).                                 |
+| `DateTimePicker.razor`    | Razor markup.                                                              |
+| `DateTimePicker.razor.cs` | C# code-behind (partial class): state, keys and events.                    |
+| `DateTimePicker.Dates.cs` | The same partial class: dates, typed text and cultures, as pure functions. |
+| `DateTimePickerTests.cs`  | bUnit + xUnit spec, mapped to the §7 clauses.                              |
+| `index.md`                | User guide.                                                                |
+| `docs/accessibility.md`   | Tradeoffs, stated plainly.                                                 |
+| `examples/`               | Copy-pasteable Razor snippets.                                             |
 
 ## Public surface
 

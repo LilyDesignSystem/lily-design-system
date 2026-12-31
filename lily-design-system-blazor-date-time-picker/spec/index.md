@@ -16,8 +16,8 @@ quietly absorbed.
 Sibling files in this directory's parent:
 
 - `DateTimePicker.razor` — Razor markup
-- `DateTimePicker.razor.cs` — C# code-behind (partial class), including the
-  civil-date arithmetic
+- `DateTimePicker.razor.cs` — C# code-behind (partial class): state, keys and events
+- `DateTimePicker.Dates.cs` — the same partial class: dates, typed text and cultures, as pure functions
 - `DateTimePickerTests.cs` — bUnit + xUnit spec exercising every clause in §7
 - `index.md` — user-facing guide
 - `docs/accessibility.md` — tradeoffs, stated plainly
