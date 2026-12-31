@@ -89,6 +89,7 @@ const composedPages = [
     "/ward-board",
     // Navigation patterns (tasks.md P70-T2).
     "/chat-interface",
+    "/hidden-text-separators",
     "/rail-nav",
     "/nest-nav",
     "/tree-nav",

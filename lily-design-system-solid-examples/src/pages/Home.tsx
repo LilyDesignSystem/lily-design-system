@@ -89,6 +89,9 @@ export default function Home(): JSX.Element {
                 <li>
                     <a href="/sortable-priorities">Put a list in order</a>
                 </li>
+                <li>
+                    <a href="/hidden-text-separators">Hidden text separators</a>
+                </li>
             </ul>
             <h2>Navigation patterns</h2>
             <ul class="composed-pages">

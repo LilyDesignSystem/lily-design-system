@@ -9,23 +9,23 @@ importers:
   .:
     dependencies:
       '@lilydesignsystem/solid-headless':
-        specifier: 0.9.0
-        version: 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        specifier: 0.12.1
+        version: 0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@lilydesignsystem/solid-headless-identifiers':
         specifier: 0.4.1
         version: 0.4.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@lilydesignsystem/solid-locale-picker':
         specifier: 0.2.0
-        version: 0.2.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        version: 0.2.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@lilydesignsystem/solid-locale-translations':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.6.1
+        version: 0.6.1
       '@lilydesignsystem/solid-text-size-picker':
         specifier: 0.2.0
-        version: 0.2.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        version: 0.2.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@lilydesignsystem/solid-theme-picker':
         specifier: 0.4.0
-        version: 0.4.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        version: 0.4.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/router':
         specifier: ^2.0.1
         version: 2.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -96,8 +96,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@lilydesignsystem/solid-headless@0.9.0':
-    resolution: {integrity: sha512-tIV6SWdLTbRuxfzfDwvar+A0a43YDVdtSMFD9r8CU8nftAmRbYIteWDDkZsuYwLVlnU/jfQKu4NalugZYZFbGA==}
+  '@lilydesignsystem/solid-headless@0.12.1':
+    resolution: {integrity: sha512-KhUs7PdPiWDkdj1+7ZiGjEsZE4Rw/f/GNDiqSA6o5VvC3ibSc3pCKVPXaUX09Augy5aThGI/aBoGdWP8Zf16hA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@solidjs/web': ^2.0.0
@@ -111,8 +111,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@lilydesignsystem/solid-locale-translations@0.4.0':
-    resolution: {integrity: sha512-Z6w7bxUZYnBFn59b3aDdcI4lFXKHTFWFiYSqBwoUe6g591XiW6iAgP6Xs32/TaidxiWUFApfVnIx65gKRJ9qXg==}
+  '@lilydesignsystem/solid-locale-translations@0.6.1':
+    resolution: {integrity: sha512-ly7pSJAdLdIBpXRzjLFsUh6GLMbgZb6SrxU9uqbX8t1DzPzJZU8hW7gHDKml1ZXtMumHNKwMJRg+pGrG0UnWcw==}
     engines: {node: '>=26'}
 
   '@lilydesignsystem/solid-text-size-picker@0.2.0':
@@ -609,28 +609,28 @@ snapshots:
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-locale-picker@0.2.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-locale-picker@0.2.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
-      '@lilydesignsystem/solid-headless': 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@lilydesignsystem/solid-headless': 0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-locale-translations@0.4.0': {}
+  '@lilydesignsystem/solid-locale-translations@0.6.1': {}
 
-  '@lilydesignsystem/solid-text-size-picker@0.2.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-text-size-picker@0.2.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
-      '@lilydesignsystem/solid-headless': 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@lilydesignsystem/solid-headless': 0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-theme-picker@0.4.0(@lilydesignsystem/solid-headless@0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-theme-picker@0.4.0(@lilydesignsystem/solid-headless@0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
-      '@lilydesignsystem/solid-headless': 0.9.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+      '@lilydesignsystem/solid-headless': 0.12.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 

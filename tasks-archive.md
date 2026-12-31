@@ -5551,6 +5551,46 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       buttons, the pointer steps and Escape to cancel in the comment, and the four limits (reduced motion as well).
       `bin/check-recipes` (21 recipes) also now matches a class to the exact slug or the longest prefix, so
       `sortable-list-item` is no longer taken for a sub-class of `sortable-list`.
+- [x] P77-T1 **Focus stays on the move button in every framework.** A Playwright spec in all ten example apps presses "Move
+      down" three times and "Move up" once by keyboard and asserts focus stays on the same item's button. Where a keyed update
+      moves the focused `<li>` and focus falls to `<body>`, the item restores it after the render. Verify: the spec fails
+      with the restore removed.
+      Progress 2026-12-10: found and fixed in Svelte. In Chromium a keyed update moved the focused `<li>` and focus sat on
+      `<body>` until a zero-delay timer ran, so a second key press was lost; the item now restores focus in a microtask
+      (Svelte, React, Vue, Solid, Angular; Blazor already restores after render). React was probed in three browsers and
+      was never affected. `/sortable-priorities` and `e2e/sortable-priorities.spec.ts` in the SvelteKit app prove it and
+      fail with the old helper. Left: the same page and spec in the other nine example apps.
+      Progress 2026-12-13: the React (Next) app has `/sortable-priorities` and the same spec, run in Chromium, Firefox and
+      WebKit; it passes, and fails when the page keys each item by its index, so the item mounts afresh and focus is lost.
+      The Vue (Nuxt) app has it too, in all three engines; there the spec fails in all three with the item's focus restore
+      removed, and it waits for hydration first (a key pressed on the server-rendered page reached no handler in WebKit).
+      Angular has it too, in all three engines, and fails in all three with the item's focus restore removed. Zoneless
+      Angular renders after the click, so two things the other apps got away with did not hold: the page moves a topic by
+      name (a second press before the render carried the old index and moved a different topic back), and the spec's
+      order checks now retry (in all four apps), because the moves can land after the key presses return.
+      Left: Solid (its app installs solid-headless 0.7.0 from npm, which has no SortableList; waits for the 0.7.1
+      publish), Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
+      The HTML app has it too (`sortable-priorities.html`), with `assets/js/sortable-list.js` generated from
+      `shared/sortable-list.ts` by bin/sync-shared-modules; the list moves its own items and the page only says each move.
+      The spec passes in all three engines and fails in all three when the shared mover moves the pressed item itself.
+      Nunjucks has it too (`/sortable-priorities/`, the catalog's macros and its sortable-list.js, copied by
+      .eleventy.js), with the same result in all three engines.
+      Alpine has it too (`/sortable-priorities/`, the plugin's `lilySortableList`, the status set from its `move`
+      event), in Chromium, the one engine that app runs; it fails there when the shared mover moves the pressed item.
+      Blazor has it too, in all three engines, and it found two defects in WebKit, where Blazor Server applies the render
+      one round trip after the press. A keyed move dropped focus to `<body>` until SortableListItem's FocusAsync came
+      back, so a key pressed in between was lost. And a Space press, which clicks on keyup, lost its click when the render
+      moved the button mid-press. The new SortableList.razor.js fixes both in the browser: a MutationObserver puts focus
+      back on the pressed button straight after the batch, and a Space press that ends on its button with no click is
+      clicked once. The page moves a topic by name, and the Blazor and Angular docs now say to. 72 of 72 runs pass; 6 of
+      24 fail without the script and 4 of 24 without the Space part.
+      Left: Solid, which waits for the solid-headless 0.7.1 publish (its app installs 0.7.0 from npm, which has no
+      SortableList).
+      Solid has it too (2026-12-27), and it found a library defect in Firefox: Solid moves a row with `moveBefore`, Firefox
+      lays it out late, and a key pressed before then went to `<body>` (19 of 20 runs). `shared/sortable-focus.ts` now reads
+      the button's box after restoring, in Svelte, React, Vue, Solid, Angular and Blazor; with it the Solid app passed 40 of 40. The spec fails in WebKit and Firefox with the restore removed. _(Done 2026-12-31:
+      the Solid app installs solid-headless 0.12.1, which carries the fix; the Firefox skip is gone and the spec passes in all three
+      engines.)_
 
 ## From Phase 78 — Component card images (2026-12-10)
 

@@ -10,11 +10,7 @@ const topics = (page: import("@playwright/test").Page) =>
 
 test("focus stays on the move button, so repeated presses keep moving the item", async ({
     page,
-    browserName,
 }) => {
-    // The published solid-headless this app installs loses a key pressed straight after an upward move in Firefox. Fixed in
-    // shared/sortable-focus.ts (tasks.md P77-T1): remove this line once the app installs a release that carries the fix.
-    test.fixme(browserName === "firefox", "needs the next solid-headless release");
     await page.goto("/sortable-priorities");
     const list = page.getByRole("list", {
         name: "What you want to talk about, most important first",

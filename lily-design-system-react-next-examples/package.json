@@ -18,7 +18,7 @@
     "@lilydesignsystem/react-locale-picker": "0.4.0",
     "@lilydesignsystem/react-text-size-picker": "0.4.0",
     "@lilydesignsystem/react-theme-picker": "0.7.0",
-    "@lilydesignsystem/react-locale-translations": "0.8.0",
+    "@lilydesignsystem/react-locale-translations": "0.10.1",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1307,50 +1307,11 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P76-T2, P76-T3, P76-T4, P76-
 
 From [spec/lessons/svelte-sortable-list](spec/lessons/svelte-sortable-list/index.md), in priority order. Nothing built yet.
 
-- [ ] **P77-T1 Focus stays on the move button in every framework.** A Playwright spec in all ten example apps presses "Move
-      down" three times and "Move up" once by keyboard and asserts focus stays on the same item's button. Where a keyed update
-      moves the focused `<li>` and focus falls to `<body>`, the item restores it after the render. Verify: the spec fails
-      with the restore removed.
-      Progress 2026-12-10: found and fixed in Svelte. In Chromium a keyed update moved the focused `<li>` and focus sat on
-      `<body>` until a zero-delay timer ran, so a second key press was lost; the item now restores focus in a microtask
-      (Svelte, React, Vue, Solid, Angular; Blazor already restores after render). React was probed in three browsers and
-      was never affected. `/sortable-priorities` and `e2e/sortable-priorities.spec.ts` in the SvelteKit app prove it and
-      fail with the old helper. Left: the same page and spec in the other nine example apps.
-      Progress 2026-12-13: the React (Next) app has `/sortable-priorities` and the same spec, run in Chromium, Firefox and
-      WebKit; it passes, and fails when the page keys each item by its index, so the item mounts afresh and focus is lost.
-      The Vue (Nuxt) app has it too, in all three engines; there the spec fails in all three with the item's focus restore
-      removed, and it waits for hydration first (a key pressed on the server-rendered page reached no handler in WebKit).
-      Angular has it too, in all three engines, and fails in all three with the item's focus restore removed. Zoneless
-      Angular renders after the click, so two things the other apps got away with did not hold: the page moves a topic by
-      name (a second press before the render carried the old index and moved a different topic back), and the spec's
-      order checks now retry (in all four apps), because the moves can land after the key presses return.
-      Left: Solid (its app installs solid-headless 0.7.0 from npm, which has no SortableList; waits for the 0.7.1
-      publish), Blazor, Web Components (no example app of its own), HTML, Nunjucks and Alpine.
-      The HTML app has it too (`sortable-priorities.html`), with `assets/js/sortable-list.js` generated from
-      `shared/sortable-list.ts` by bin/sync-shared-modules; the list moves its own items and the page only says each move.
-      The spec passes in all three engines and fails in all three when the shared mover moves the pressed item itself.
-      Nunjucks has it too (`/sortable-priorities/`, the catalog's macros and its sortable-list.js, copied by
-      .eleventy.js), with the same result in all three engines.
-      Alpine has it too (`/sortable-priorities/`, the plugin's `lilySortableList`, the status set from its `move`
-      event), in Chromium, the one engine that app runs; it fails there when the shared mover moves the pressed item.
-      Blazor has it too, in all three engines, and it found two defects in WebKit, where Blazor Server applies the render
-      one round trip after the press. A keyed move dropped focus to `<body>` until SortableListItem's FocusAsync came
-      back, so a key pressed in between was lost. And a Space press, which clicks on keyup, lost its click when the render
-      moved the button mid-press. The new SortableList.razor.js fixes both in the browser: a MutationObserver puts focus
-      back on the pressed button straight after the batch, and a Space press that ends on its button with no click is
-      clicked once. The page moves a topic by name, and the Blazor and Angular docs now say to. 72 of 72 runs pass; 6 of
-      24 fail without the script and 4 of 24 without the Space part.
-      Left: Solid, which waits for the solid-headless 0.7.1 publish (its app installs 0.7.0 from npm, which has no
-      SortableList).
-      Solid has it too (2026-12-27), and it found a library defect in Firefox: Solid moves a row with `moveBefore`, Firefox
-      lays it out late, and a key pressed before then went to `<body>` (19 of 20 runs). `shared/sortable-focus.ts` now reads
-      the button's box after restoring, in Svelte, React, Vue, Solid, Angular and Blazor; with it the Solid app passed 40 of 40. The spec fails in WebKit and Firefox with the restore removed. Left: publish the fix, then drop the Firefox
-      `test.fixme` in the Solid app's `e2e/sortable-priorities.spec.ts`, which installs solid-headless from npm.
 - [ ] **P77-T6 Screen-reader pass (needs people).** VoiceOver on macOS and iOS and NVDA on Windows: position read on each
       item, button names, aria-disabled ends, the status after a move. Record results in both `AGENTS.md` files; lift
       "experimental" only after they pass.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P77-T2, P77-T3, P77-T4, P77-T5._
+_Done, now in [tasks-archive.md](tasks-archive.md): P77-T2, P77-T3, P77-T4, P77-T5, P77-T1._
 
 ## Phase 78 — Component card images (2026-12-10)
 
@@ -1410,8 +1371,8 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       `dragover` (each package's tests, type check and build pass; the module's tests run in each). Blazor runs
       `dragover` on the server, so a new `KanbanBoard.razor.js`, its scrolling generated into it by
       bin/sync-shared-modules, is attached to the root after the first render; a bUnit test checks the attach and the
-      detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. Left: after a
-      release, the spec in the cross-engine set, and a browser check of one more port.
+      detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. 2026-12-31: the spec runs in all
+      three engines against the published 0.10.3 and passes. Left: a browser check of one more port.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-T6, P81-T5._
 
@@ -1806,7 +1767,8 @@ only when two applications write the same code.
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
       "inscription"; identifier labels in a local language (the NIR one) carry no `lang`.
       2026-12-28: `bin/generate-examples` runs through; the Alpine status lines, and the identifier packages' "478 other
-      components", are corrected. Left: the Solid e2e, the France slug (a rename, so P87-T5) and the `lang` on labels.
+      components", are corrected. The Solid page and e2e are in
+      (2026-12-31). Left: the France slug (a rename, so P87-T5) and the `lang` on labels.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P96-T1, P96-T2, P96-T3, P96-T4, P96-T5, P96-T6, P96-T7, P96-T8, P96-T9, P96-T10, P96-T11, P96-T12, P96-T13, P96-T14, P96-T15, P96-T16, P96-T17, P96-T18, P96-T19, P96-T20, P96-T21, P96-T22, P96-T23, P96-T24, P96-T25, P96-T26, P96-T27, P96-T28, P96-T30, P96-T33, P96-T34, P96-T35, P96-T36, P96-T37, P96-T38, P96-T39, P96-T41, P96-T42, P96-T43, P96-T45, P96-T46, P96-T47, P96-T53, P96-T54, P96-T55, P96-T57, P96-T72, P96-T60, P96-T61, P96-T68, P96-T69, P96-T73, P96-T70, P96-T75, P96-T77, P96-T64, P96-T65, P96-T66, P96-T67, P96-T71._
 

@@ -22,8 +22,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0(@lilydesignsystem/vue-headless@0.17.0(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
       '@lilydesignsystem/vue-locale-translations':
-        specifier: 0.8.0
-        version: 0.8.0
+        specifier: 0.10.1
+        version: 0.10.1
       '@lilydesignsystem/vue-text-size-picker':
         specifier: 0.4.0
         version: 0.4.0(@lilydesignsystem/vue-headless@0.17.0(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))
@@ -603,8 +603,8 @@ packages:
       '@lilydesignsystem/vue-headless': '>=0.12.0 <1.0.0'
       vue: ^3.0.0
 
-  '@lilydesignsystem/vue-locale-translations@0.8.0':
-    resolution: {integrity: sha512-ileLgbdr4ScJkP2n7yKSGpUFfRVzFGkWZMZzsK2aDX98OkzzJiPVBv99rIQ7QHR/RJkuL7Gf8k+AylDy7ZNxFg==}
+  '@lilydesignsystem/vue-locale-translations@0.10.1':
+    resolution: {integrity: sha512-r/YwSt9sG7KZMgOP52ZJANbDEOAFSP4s9a/c0ZI7lFsSeafcdppsoUF9NlIkr2nYMXSYGK+/HKQwV0EMRQr06Q==}
     engines: {node: '>=26'}
 
   '@lilydesignsystem/vue-text-size-picker@0.4.0':
@@ -4883,7 +4883,7 @@ snapshots:
       '@lilydesignsystem/vue-headless': 0.17.0(vue@3.5.48(typescript@5.9.3))
       vue: 3.5.48(typescript@5.9.3)
 
-  '@lilydesignsystem/vue-locale-translations@0.8.0': {}
+  '@lilydesignsystem/vue-locale-translations@0.10.1': {}
 
   '@lilydesignsystem/vue-text-size-picker@0.4.0(@lilydesignsystem/vue-headless@0.17.0(vue@3.5.48(typescript@5.9.3)))(vue@3.5.48(typescript@5.9.3))':
     dependencies:
