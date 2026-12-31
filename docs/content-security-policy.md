@@ -1,8 +1,8 @@
 # Content Security Policy
 
-How to run Lily™ under a strict Content Security Policy (CSP). Lily ships no stylesheet and no third-party request, so
-most components need nothing from your policy. Ten components are the exception, and which ones depends on how you render
-them.
+How to run Lily™ under a strict Content Security Policy (CSP). Lily ships no stylesheet and makes no third-party request, so
+most components need nothing from your policy. There are two exceptions: the Blazor helper packages and Alpine need
+`'unsafe-eval'` in `script-src`, and ten components write a `style` attribute, depending on how you render them.
 
 ## A policy to start from
 
@@ -13,6 +13,19 @@ default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; o
 The HTML examples app runs its 16 composed pages, its catalog and all 674 component pages under this policy with no violation
 (`e2e/csp.spec.ts`). Its demo pages get there by applying `style` values through the CSSOM, so that result does not extend to your
 own server-rendered or static markup for the components below.
+
+## Catalogs that need `'unsafe-eval'`
+
+| Catalog                | What needs it                                                                                                                | Without it                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Blazor helper packages | 16 of them, the pickers, the editors, the grid, the board, the chart and the calendar, run their browser code through `eval` | That part does nothing and reports no error: a theme is not applied and not saved |
+| Alpine                 | The standard `alpinejs` build turns each `x-` expression into code in the browser                                            | The expressions do not run, and the console reports an `EvalError`                |
+| Every other catalog    | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)                                             |                                                                                   |
+
+`script-src 'self' 'unsafe-eval'` still blocks inline scripts and other origins, but it weakens the policy: a flaw that lets an
+attacker's text reach `eval` can then run it. The Blazor helpers are being moved to script files, which need no exception
+([tasks.md](../tasks.md) P108-T1); this page will say so when each is done. Alpine publishes a build for strict policies,
+`@alpinejs/csp`; Lily's snippets have not been tested with it.
 
 ## Components that write a `style` attribute
 

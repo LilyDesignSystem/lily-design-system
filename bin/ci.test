@@ -66,6 +66,10 @@ git add -A
 git commit -q -m "initial"
 sha="$(git rev-parse HEAD)"
 
+# A cached lane depends on every script it may run, so a changed check runs again (docs/audits/2026-12-31.md, P1-7).
+(eval "$(sed -n '/^unit_inputs()/,/^}/p' bin/ci)"; unit_inputs react) | tr ' ' '\n' | grep -qx bin \
+    || fail "a cached lane does not depend on bin/"
+
 # 3a. Regression test (Codex audit): empty steps: [] receipt must be refused even when clean=true and sha=HEAD.
 mkdir -p .ci
 printf '{"sha":"%s","clean":true,"steps":[]}\n' "$sha" > .ci/receipt.json

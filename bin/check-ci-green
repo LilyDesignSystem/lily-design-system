@@ -1,12 +1,21 @@
 #!/bin/sh
-# bin/check-ci-green [<sha>] — has CI (.github/workflows/ci.yml) passed for this commit? (tasks.md P50-T10)
+# bin/check-ci-green [--workflow FILE] [<sha>] — has CI (.github/workflows/ci.yml) passed for this commit? (tasks.md P50-T10)
+#
+# --workflow mobile.yml asks about the Swift and Kotlin tests, which ci.yml does not run: bin/publish-swift and
+# bin/publish-kotlin need both. mobile.yml starts only for a change to those packages; for any other commit, start it from the
+# Actions tab and wait.
 #
 # publish.yml runs a real publish only after this says yes, so a commit whose CI failed, or has not finished, or never ran,
 # is never published from GitHub: the publish scripts skip the local receipt when CI is set, and this is CI's equivalent.
 # It asks GitHub with gh (GH_TOKEN), one request, and exits 0 only when a completed ci.yml run for the commit succeeded.
 set -u
+workflow=ci.yml
+if [ "${1:-}" = "--workflow" ]; then
+    workflow="${2:?--workflow needs a file name}"
+    shift 2
+fi
 sha="${1:-$(git rev-parse HEAD)}"
-runs="$(gh run list --workflow ci.yml --commit "$sha" --limit 20 --json status,conclusion,databaseId 2>&1)" || {
+runs="$(gh run list --workflow "$workflow" --commit "$sha" --limit 20 --json status,conclusion,databaseId 2>&1)" || {
     echo "check-ci-green: could not ask GitHub about $sha: $runs" >&2
     exit 1
 }
@@ -36,14 +45,14 @@ case "$verdict" in
             else console.log("ok " + list.length);
         ')"
         case "$job_verdict" in
-            ok\ *) echo "check-ci-green: CI passed for $sha (run $run_id, ${job_verdict#ok } jobs, none skipped)"; exit 0 ;;
-            empty) echo "check-ci-green: CI run $run_id for $sha reported no jobs; refusing to publish" >&2 ;;
-            skipped\ *) echo "check-ci-green: CI run $run_id for $sha skipped ${job_verdict#skipped }; refusing to publish from a partial run" >&2 ;;
-            *) echo "check-ci-green: CI run $run_id for $sha had non-passing jobs (${job_verdict#bad }); refusing to publish" >&2 ;;
+            ok\ *) echo "check-ci-green: $workflow passed for $sha (run $run_id, ${job_verdict#ok } jobs, none skipped)"; exit 0 ;;
+            empty) echo "check-ci-green: $workflow run $run_id for $sha reported no jobs; refusing to publish" >&2 ;;
+            skipped\ *) echo "check-ci-green: $workflow run $run_id for $sha skipped ${job_verdict#skipped }; refusing to publish from a partial run" >&2 ;;
+            *) echo "check-ci-green: $workflow run $run_id for $sha had non-passing jobs (${job_verdict#bad }); refusing to publish" >&2 ;;
         esac
         ;;
-    running) echo "check-ci-green: CI has not finished for $sha; publish once it passes" >&2 ;;
-    none) echo "check-ci-green: CI never ran for $sha (is it on main?); refusing to publish" >&2 ;;
-    *) echo "check-ci-green: CI did not pass for $sha ($verdict); refusing to publish" >&2 ;;
+    running) echo "check-ci-green: $workflow has not finished for $sha; publish once it passes" >&2 ;;
+    none) echo "check-ci-green: $workflow never ran for $sha (is it on main? start it by hand if it needs that); refusing to publish" >&2 ;;
+    *) echo "check-ci-green: $workflow did not pass for $sha ($verdict); refusing to publish" >&2 ;;
 esac
 exit 1

@@ -10,10 +10,16 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const tracked = execFileSync("git", ["ls-files"], { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 }).split("\n");
+const tracked = execFileSync("git", ["ls-files"], {
+    cwd: top,
+    encoding: "utf8",
+    maxBuffer: 1 << 28,
+}).split("\n");
 const read = (file) => fs.readFileSync(path.join(top, file), "utf8");
 const configs = tracked.filter((file) => /^[^/]+\/(vitest|vite)\.config\.\w+$/.test(file));
-const packages = new Set(tracked.filter((file) => file.endsWith("/package.json")).map((file) => path.dirname(file)));
+const packages = new Set(
+    tracked.filter((file) => file.endsWith("/package.json")).map((file) => path.dirname(file)),
+);
 const packageOf = (file) => {
     let dir = path.dirname(file);
     while (dir !== "." && !packages.has(dir)) dir = path.dirname(dir);
@@ -34,10 +40,50 @@ const missed = tracked.filter((file) => {
     if (!/\.(test|spec)\.[cm]?[jt]sx?$/.test(file)) return false;
     const dir = packageOf(file);
     const globs = patterns.get(dir);
-    if (!globs || !fs.existsSync(path.join(top, file)) || read(file).includes("@playwright/test")) return false;
+    if (!globs || !fs.existsSync(path.join(top, file)) || read(file).includes("@playwright/test"))
+        return false;
     checked += 1;
     return !globs.some((glob) => path.matchesGlob(path.relative(dir, file), glob));
 });
+// A package whose tests no CI job runs (docs/audits/2026-12-31.md, P1-3 and P1-4). A job takes its packages from
+// bin/list-helper-packages, or bin/ci or ci.yml names them.
+// The cache's list of inputs names packages that a job only reads, so it does not count.
+const ci =
+    read("bin/ci").replace(/^unit_inputs\(\) \{[^]*?^\}/m, "") + read(".github/workflows/ci.yml");
+const frameworks = [
+    "svelte",
+    "react",
+    "vue",
+    "angular",
+    "web-components",
+    "solid",
+    "html",
+    "nunjucks",
+    "alpine",
+    "blazor",
+];
+const listed = new Set(
+    execFileSync(path.join(top, "bin/list-helper-packages"), frameworks, { encoding: "utf8" })
+        .trim()
+        .split("\n"),
+);
+const tested = new Set(
+    tracked
+        .filter((file) => /^lily-design-system-[^/]+\/(?!node_modules)/.test(file))
+        .filter((file) => /\.(test|spec)\.[cm]?[jt]sx?$|Tests?\.csproj$/.test(file))
+        .map((file) => file.split("/")[0]),
+);
+const mobile = read(".github/workflows/mobile.yml");
+const unrun = [...tested].filter(
+    (dir) => !listed.has(dir) && !ci.includes(dir) && !mobile.includes(dir),
+);
+if (unrun.length > 0) {
+    console.error(
+        "check-tests-run: no CI job runs the tests of these packages; add them to a job in bin/ci:",
+    );
+    for (const dir of unrun) console.error("  " + dir);
+    process.exit(1);
+}
 if (missed.length > 0) {
     console.error("check-tests-run: no vitest `include` matches these files, so they never run:");
     for (const file of missed) console.error(`  ${file}`);

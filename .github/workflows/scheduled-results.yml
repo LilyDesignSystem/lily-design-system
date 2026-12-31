@@ -7,7 +7,7 @@ name: scheduled results
 
 on:
   workflow_run:
-    workflows: [example browser suites, security audit, registry versions, coverage gains]
+    workflows: [example browser suites, security audit, registry versions, coverage gains, mobile]
     types: [completed]
 
 permissions:

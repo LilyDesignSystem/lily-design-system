@@ -37,6 +37,10 @@ git remote get-url "$REMOTE" >/dev/null 2>&1 || { echo "no '$REMOTE' remote; add
 if [ -z "$DRY" ] && [ -z "${CI:-}" ]; then
   "$ROOT/bin/ci" --verify-receipt || exit 1
 fi
+# ci.yml and the local receipt leave out the Swift tests; mobile.yml runs them, so a real publish always asks about it.
+if [ -z "$DRY" ]; then
+  "$ROOT/bin/check-ci-green" --workflow mobile.yml || exit 1
+fi
 
 # The subtree's commit, the same one every time for the same history, so a retry cannot move a published tag.
 SHA="$(git subtree split --prefix="$PREFIX")"

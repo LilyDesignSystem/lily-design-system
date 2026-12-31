@@ -46,4 +46,18 @@ answer '[{"status":"completed","conclusion":"cancelled","databaseId":4},{"status
 check "a rerun that passed counts" "0" "$(verdict)"
 answer 'HTTP 401' 1
 check "GitHub not answering stops the publish" "1" "$(verdict)"
+# The mobile packages' gate (docs/audits/2026-12-31.md, P1-1): ci.yml green and mobile.yml red must stop it.
+cat > "$FAKE/gh" <<'EOF'
+#!/bin/sh
+if [ "$1 $2" = "run view" ]; then echo '{"jobs":[{"name":"x","conclusion":"success"}]}'; exit 0; fi
+case "$*" in
+    *mobile.yml*) echo '[{"status":"completed","conclusion":"failure","databaseId":7}]' ;;
+    *) echo '[{"status":"completed","conclusion":"success","databaseId":6}]' ;;
+esac
+EOF
+check "ci.yml alone is green" "0" "$(verdict)"
+check "a red mobile.yml stops a mobile publish" "1" "$(PATH="$FAKE:$PATH" sh "$ROOT/bin/check-ci-green" --workflow mobile.yml abc123 >/dev/null 2>&1; echo "$?")"
+for script in publish-swift publish-kotlin; do
+    check "$script asks about mobile.yml" "1" "$(grep -c 'check-ci-green" --workflow mobile.yml || exit 1' "$ROOT/bin/$script")"
+done
 [ "$failed" = 0 ] && echo "check-ci-green.test: OK" || { echo "check-ci-green.test: FAILED" >&2; exit 1; }

@@ -87,7 +87,7 @@ try {
 
     assert.equal(report("weekly", "failure", "not-a-run"), 2);
     assert.equal(report("weekly", "failure"), 2);
-    // Every workflow with a schedule is reported on.
+    // Every workflow with a schedule is reported on, and mobile, whose runs on main nobody waits for (tasks.md P108-T2).
     const workflows = path.join(__dirname, "../.github/workflows");
     const text = (name) => fs.readFileSync(path.join(workflows, name), "utf8");
     const scheduled = fs
@@ -96,7 +96,7 @@ try {
         .filter((yaml) => /^ {2}schedule:$/m.test(yaml))
         .map((yaml) => yaml.match(/^name: (.+)$/m)[1]);
     const reported = text("scheduled-results.yml").match(/^ {4}workflows: \[(.+)\]$/m)[1].split(", ");
-    assert.deepEqual(reported.toSorted(), scheduled.toSorted(), "scheduled-results.yml names every scheduled workflow");
+    assert.deepEqual(reported.toSorted(), [...scheduled, "mobile"].toSorted(), "scheduled-results.yml names every scheduled workflow");
     console.log("report-scheduled-run.test: OK");
 } finally {
     fs.rmSync(dir, { recursive: true, force: true });

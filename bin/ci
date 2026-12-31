@@ -586,7 +586,15 @@ dotnet_one() {
     JSDOM_PATH="$SCRATCH/jsdom/node_modules/jsdom" node --test tests/js/
 }
 
-job_dotnet_tests() { step "dotnet-tests: lily-design-system-blazor-headless" dotnet_one; }
+# The .NET MAUI library's tests are plain .NET: they need no MAUI workload.
+dotnet_maui() { dotnet test lily-design-system-maui/tests/LilyDesignSystem.Maui.Tests/*.csproj; }
+
+job_dotnet_tests() {
+    local failed=0
+    step "dotnet-tests: lily-design-system-blazor-headless" dotnet_one || failed=1
+    step "dotnet-tests: lily-design-system-maui" dotnet_maui || failed=1
+    return "$failed"
+}
 
 dotnet_helpers() {
     local d
@@ -749,8 +757,10 @@ job_site_browser_suite() {
 
 eleventy_example() {
     # The site serves the locale picker's and the date-time picker's dist/index.js.
-    (cd lily-design-system-nunjucks-locale-picker && pnpm install --frozen-lockfile --prefer-offline) && cached_build lily-design-system-nunjucks-locale-picker
-    (cd lily-design-system-nunjucks-date-time-picker && pnpm install --frozen-lockfile --prefer-offline) && cached_build lily-design-system-nunjucks-date-time-picker
+    (cd lily-design-system-nunjucks-locale-picker && pnpm install --frozen-lockfile --prefer-offline) || return 1
+    cached_build lily-design-system-nunjucks-locale-picker || return 1
+    (cd lily-design-system-nunjucks-date-time-picker && pnpm install --frozen-lockfile --prefer-offline) || return 1
+    cached_build lily-design-system-nunjucks-date-time-picker || return 1
     cd lily-design-system-nunjucks-eleventy-examples
     pnpm install --frozen-lockfile
     pnpm run build
@@ -926,9 +936,13 @@ job_spell_check() { step "spell-check" spell_check; }
 
 # The shared pure modules' own tests, example-based and fast-check properties (tasks.md P38-T5), in shared/ where
 # bin/sync-shared-modules copies them from. Before this job nothing in CI ran them; only bin/mutation-test did.
+# shared/, and the published packages that no framework's job runs, since their names carry no framework.
 shared_tests() {
-    ( cd shared && pnpm install --frozen-lockfile && pnpm test ) &&
-        cd lily-design-system-core && pnpm install --frozen-lockfile && pnpm test
+    local d
+    for d in shared lily-design-system-core lily-design-system-locale-translations lily-design-system-pattern-testers; do
+        echo "-- $d"
+        (cd "$d" && pnpm install --frozen-lockfile && pnpm test) || return 1
+    done
 }
 
 job_shared_tests() { step "shared-tests" shared_tests; }
@@ -1115,14 +1129,14 @@ build_units() {
 
 # The directories and files a unit's result depends on, or nothing for a unit that is never cached.
 unit_inputs() {
-    local lane="$1" common="shared themes components.tsv components-categories.tsv bin/ci bin/list-helper-packages package.json pnpm-lock.yaml lily-design-system-locale-translations lily-design-system-themes lily-design-system-pattern-testers lily-design-system-core"
+    local lane="$1" common="shared themes components.tsv components-categories.tsv bin package.json pnpm-lock.yaml lily-design-system-locale-translations lily-design-system-themes lily-design-system-pattern-testers lily-design-system-core"
     case "$lane" in
         nunjucks | html | alpine | svelte | react | vue | angular | web-components | solid)
             # shellcheck disable=SC2086
             echo $common $(ls -d "lily-design-system-$lane-"* 2>/dev/null)
             ;;
         sveltekit) echo $common lily-design-system-svelte-sveltekit-examples ;;
-        coverage) echo $common coverage-floor.tsv bin/coverage-report $(awk '/^[^#]/ && $1 != "shared" {print "lily-design-system-" $1}' coverage-floor.tsv) ;;
+        coverage) echo $common coverage-floor.tsv $(awk '/^[^#]/ && $1 != "shared" {print "lily-design-system-" $1}' coverage-floor.tsv) ;;
         dotnet) echo $common $(ls -d lily-design-system-blazor-* 2>/dev/null) ;;
         a11y-*) echo $common "${lane#a11y-}" ;;
         *) echo "" ;;

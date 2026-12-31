@@ -304,7 +304,7 @@ for (const impl of ["lily-design-system-svelte-headless", "lily-design-system-sv
         fileSize(path.join(dir, `${name}.stories.svelte`));
         fileSize(path.join(dir, `${name}.test.ts`));
         const legacyMd = path.join(dir, `${name}.md`);
-        if (fs.existsSync(legacyMd)) fs.rmSync(legacyMd, { force: true });
+        if (fs.existsSync(legacyMd)) err(`${path.relative(top, legacyMd)} should not exist: a component's page is index.md`);
     }
 }
 
@@ -607,7 +607,7 @@ const isSite = (f) => f.startsWith("lilydesignsystem.github.io/");
 const isTheme = (f) => f.startsWith("themes/") || f.startsWith("brand-overlays/") || f.startsWith("lily-design-system-themes/");
 const isCatalog = (f) => f === "components.tsv" || f === "components-categories.tsv" || f === "components-purposes.tsv" || f === "css-style-sheet-template.css";
 const isCompDocs = (f) => f.startsWith("components/") || isCatalog(f);
-const isHelperPkg = (f) => /^lily-design-system-[^/]+\//.test(f) && !isHeadless(f) && !isExample(f) && !f.endsWith("-skill/");
+const isHelperPkg = (f) => /^lily-design-system-[^/]+\//.test(f) && !isHeadless(f) && !isExample(f) && !/^lily-design-system-[^/]+-skill\//.test(f);
 
 // Helper for building a matcher from path prefixes, predicate functions, and regexes.
 const matchAny = (...preds) => (f) =>

@@ -58,5 +58,7 @@ for v in CENTRAL_USERNAME CENTRAL_PASSWORD SIGNING_KEY SIGNING_PASSWORD; do
   [ -n "$val" ] || { echo "$v is not set: a real publish needs the Central Portal token and the signing key (see the header of this script)" >&2; exit 1; }
 done
 [ -n "${CI:-}" ] || "$ROOT/bin/ci" --verify-receipt || exit 1
+# ci.yml and the local receipt leave out the Kotlin tests; mobile.yml runs them, so a real publish always asks about it.
+"$ROOT/bin/check-ci-green" --workflow mobile.yml || exit 1
 (cd "$KOTLIN" && ./gradlew publishAllPublicationsToCentralRepository)
 echo "uploaded to the Central Portal staging API; confirm the release in the Portal"

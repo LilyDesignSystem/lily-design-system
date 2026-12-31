@@ -6306,3 +6306,28 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       adding its trusted publisher; then remove it from `bin/release-holds.json` and `UNPUBLISHED` in `bin/sync-special-files`.
       Svelte first, then React, then the other TypeScript catalogs, one release each. Verify: each package's tests unchanged and
       green; `npm ls @lilydesignsystem/core` shows one copy in an application with several helpers; `bin/smoke-packages` installs them.
+
+## Phase 108 — Audit of 31 December (2026-12-31)
+
+From [docs/audits/2026-12-31.md](docs/audits/2026-12-31.md), which has the evidence for each. Test first: each fix has a check that
+fails on the old code.
+
+- [ ] **P108-T1 (P0) The Blazor helpers work without `'unsafe-eval'`.** 16 packages run browser code through `eval`, and a strict
+      policy stops them silently. Move each one's code to a script module, as the headless components do, and catch only the
+      prerender and disconnect errors. Theme picker first, then the other pickers, the editors, and the grid-like helpers. Verify:
+      a browser test of the Blazor example app under `script-src 'self'` picks a theme and finds it applied and saved; no `"eval"`
+      call is left in `lily-design-system-blazor-*`, checked by `bin/test`; the policy page says so.
+- [x] **P108-T2 (P1) The mobile release gate asks about the mobile tests.** _(Done 2026-12-31: `bin/check-ci-green --workflow
+  mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `scheduled-results.yml` watches `mobile`.)_
+- [x] **P108-T3 (P1) The policy page names what needs `'unsafe-eval'`.** _(Done 2026-12-31: the Blazor helpers and Alpine.)_
+- [ ] **P108-T4 (P2) Test Alpine under a strict policy.** Try `@alpinejs/csp` with Lily's snippets, in a browser test, and say on the
+      policy page which work.
+- [x] **P108-T5 (P1) Every package's tests run in a CI job.** _(Done 2026-12-31: `shared-tests` runs `locale-translations` and
+      `pattern-testers`, `dotnet-tests` runs MAUI's; `bin/check-tests-run` fails for a tested package that no job runs.)_
+- [ ] **P108-T6 (P1) Check the identifiers packages' examples.** Install them in the React and Solid jobs, make a missing `tsc` fail
+      in CI, cover Vue and Svelte, and rewrite the five Vue pages that show Svelte code.
+- [x] **P108-T7 (P1) `bin/test` deletes nothing.** _(Done 2026-12-31: a stray `{Name}.md` is an error, and stays.)_
+- [x] **P108-T8 (P1) A cached local pass ends when a check changes.** _(Done 2026-12-31: every lane's key includes `bin/`.)_
+- [ ] **P108-T9 (P2) The audit's P2 list.** P2-2 and P2-8 are done. Left: pin `shadcn`, `cspell` and the publish job's actions; a missing
+      page fails, not skips; `wcag21a` in Alpine's two sweeps; the contrast of `five-star-rating-view`; the dialog scan that waits for
+      its fade; the out-of-date text; and warnings that can be read.
