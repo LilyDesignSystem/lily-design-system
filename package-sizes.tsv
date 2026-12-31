@@ -107,7 +107,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/solid-calendar	163846	902589
 @lilydesignsystem/solid-color-picker	35888	141541
 @lilydesignsystem/solid-data-grid	252992	1073930
-@lilydesignsystem/solid-date-time-picker	105415	450314
+@lilydesignsystem/solid-date-time-picker	118024	493206
 @lilydesignsystem/solid-filter	70999	301825
 @lilydesignsystem/solid-gantt-chart	217990	1175587
 @lilydesignsystem/solid-headless	560482	2600984
@@ -131,7 +131,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-calendar	61013	224670
 @lilydesignsystem/svelte-color-picker	14494	47214
 @lilydesignsystem/svelte-data-grid	96081	338644
-@lilydesignsystem/svelte-date-time-picker	41009	141301
+@lilydesignsystem/svelte-date-time-picker	46840	157686
 @lilydesignsystem/svelte-filter	27618	101242
 @lilydesignsystem/svelte-gantt-chart	74851	264396
 @lilydesignsystem/svelte-headless	544751	2495074
@@ -156,7 +156,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/vue-calendar	39253	130585
 @lilydesignsystem/vue-color-picker	13631	39384
 @lilydesignsystem/vue-data-grid	64105	213931
-@lilydesignsystem/vue-date-time-picker	25764	80959
+@lilydesignsystem/vue-date-time-picker	28908	90601
 @lilydesignsystem/vue-filter	20452	67119
 @lilydesignsystem/vue-gantt-chart	49920	163129
 @lilydesignsystem/vue-headless	199367	1087732

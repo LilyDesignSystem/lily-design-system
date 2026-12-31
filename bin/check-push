@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// bin/check-push — the two checks that a push most often fails on GitHub, on the changed files only (tasks.md P85-T27).
+// bin/check-push — the three checks that a push most often fails on GitHub, for the changed files (tasks.md P85-T27).
 //
 // A CI run takes about twenty minutes, and a file that Prettier would change, or a component that breaks its catalog's
 // browser tests, used to be found at the end of one. .githooks/pre-push runs this after bin/ci --fast:
 //   - Prettier, on the changed files that the root "format:check" script covers;
+//   - the root "lint" script (ESLint, cached: about ten seconds), when a file it covers changes. It has a limit on warnings, which
+//     a warning in a shared module passes ten times over, once per copy;
 //   - for a catalog with a browser-tests/ directory whose components or browser tests change, its server-render and browser
 //     tests, in the order bin/ci runs them.
 // It reads the files on disk, so an uncommitted fix hides an unformatted commit. A check whose tool is not installed is
@@ -20,11 +22,12 @@ const top = path.resolve(__dirname, "..");
 
 /** What to check for these changed files: the ones Prettier covers, and the catalogs whose browser tests they need. */
 function plan(files, { globs, catalogs }) {
+    const lint = files.some((file) => /^(lily-design-system-|shared\/|eslint\.config\.)/.test(file) && /\.(js|mjs|cjs|ts|tsx|vue|svelte)$/.test(file));
     const format = files.filter((file) => globs.some((glob) => path.matchesGlob(file, glob)));
     const browser = catalogs.filter((dir) =>
         files.some((file) => /^(components|browser-tests|ssr-tests)\/|^[^/]+\.config\.ts$/.test(file.slice(dir.length + 1)) && file.startsWith(`${dir}/`) && !file.endsWith(".md")),
     );
-    return { format, browser };
+    return { format, lint, browser };
 }
 
 /** The globs of the root "format:check" script, so that there is one list. */
@@ -53,8 +56,8 @@ function main(args) {
         return 2;
     }
     const files = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", from, "HEAD").split("\0").filter((file) => file && fs.existsSync(path.join(top, file)));
-    const { format, browser } = plan(files, { globs: formatGlobs(), catalogs: browserCatalogs() });
-    console.log(`check-push: ${files.length} changed files since ${from.slice(0, 10)}; ${format.length} to format-check; browser tests: ${browser.join(", ") || "none needed"}`);
+    const { format, lint, browser } = plan(files, { globs: formatGlobs(), catalogs: browserCatalogs() });
+    console.log(`check-push: ${files.length} changed files since ${from.slice(0, 10)}; ${format.length} to format-check; lint: ${lint ? "yes" : "no"}; browser tests: ${browser.join(", ") || "none needed"}`);
     if (list) return 0;
 
     const failed = [];
@@ -66,6 +69,8 @@ function main(args) {
     else
         for (let i = 0; i < format.length; i += 500)
             run("prettier (fix with: npx prettier --write <file>)", prettier, ["-c", "--log-level", "warn", ...format.slice(i, i + 500)], top);
+    if (lint && !fs.existsSync(path.join(top, "node_modules/.bin/eslint"))) console.log("check-push: eslint is not installed (pnpm install); lint skipped");
+    else if (lint) run("eslint", "pnpm", ["--silent", "run", "lint", "--quiet"], top);
     for (const dir of browser) {
         const cwd = path.join(top, dir);
         const { scripts } = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));

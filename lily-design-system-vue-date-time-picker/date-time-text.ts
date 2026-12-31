@@ -8,7 +8,7 @@
  */
 
 import { calendarLocale } from "./calendar-system";
-import { gregorian, parseIsoDate, parseIsoTime, splitValue, type DateTimeMode } from "./civil-date";
+import { gregorian, parseIsoDate, splitValue, type DateTimeMode } from "./civil-date";
 
 /** Writes dates in the grid's calendar, for example `{ month: "long" }` for a month's name. Throws for a malformed tag. */
 export function calendarFormatter(

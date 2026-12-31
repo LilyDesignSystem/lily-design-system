@@ -464,12 +464,12 @@ function parseSeparatedDate(text: string, locale?: string): string | null {
         }
     }
 
-    let day = 0;
-    let year = 0;
+    let day: number;
+    let year: number;
 
     // Every number is checked as written before it is converted (tasks.md P72-T5): digits only, a day or month of at most
     // two, a year of at most four. `Number()` alone read `2e3` as 2000 and kept a five-digit year.
-    let yearText = "";
+    let yearText: string;
     if (monthIndex >= 0) {
         const rest = parts.filter((_, i) => i !== monthIndex);
         if (!rest.every((p) => /^\d+$/.test(p))) return null;

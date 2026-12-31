@@ -20,11 +20,13 @@ assert.ok(catalogs.includes(svelte) && catalogs.includes(react), catalogs.join("
 
 const check = (...files) => plan(files, { globs, catalogs });
 assert.deepStrictEqual(check("tasks.md", "shared/civil-date.ts", "components.tsv", "bin/test", "themes/light.css").format, ["tasks.md", "shared/civil-date.ts"]);
-assert.deepStrictEqual(check(`${svelte}/components/Button/Button.svelte`), { format: [`${svelte}/components/Button/Button.svelte`], browser: [svelte] });
+assert.deepStrictEqual(check(`${svelte}/components/Button/Button.svelte`), { format: [`${svelte}/components/Button/Button.svelte`], lint: true, browser: [svelte] });
 assert.deepStrictEqual(check(`${react}/browser-tests/x.browser.tsx`, `${svelte}/ssr-tests/cases.ts`).browser.sort(), [react, svelte]);
 assert.deepStrictEqual(check(`${svelte}/vitest.browser.config.ts`).browser, [svelte]);
 // Neither documentation nor another package with a name that starts the same runs a catalog's browser.
 assert.deepStrictEqual(check(`${svelte}/components/Button/index.md`, `${svelte}/README.md`, `${svelte}-identifiers/components/A/A.svelte`, "shared/listbox-machine.ts").browser, []);
+
+assert.deepStrictEqual([["shared/civil-date.ts"], ["shared/listbox.test.mjs"], ["eslint.config.mjs"], ["tasks.md"], ["bin/test"], [`${svelte}/README.md`]].map((files) => check(...files).lint), [true, true, true, false, false, false]);
 
 const run = (...args) => spawnSync(path.join(top, "bin/check-push"), args, { cwd: top, encoding: "utf8" });
 assert.strictEqual(run("--list", "HEAD").status, 0);
