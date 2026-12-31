@@ -14,6 +14,8 @@
 //   5. an entry reads a custom property, with no fallback, that only a later entry declares;
 //   6. the tokens or controls entry holds a rule for the Record Editor, a data grid or another helper (a search field
 //      must not pull them in);
+//      or an entry other than foundations sets more than a smallest size on a bare <button>, which is the host page's
+//      own (forced colours and higher contrast excepted);
 //   7. light and dark, or DHCW Light and Dark, differ in any entry but tokens (one copy of the structure serves both);
 //   8. lily-design-system-themes/entry-sizes.tsv is stale: a row missing or extra, a byte count different, or a gzip
 //      size more than 3% off (zlib may differ across Node releases and OSes while raw bytes are exact);

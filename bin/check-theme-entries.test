@@ -113,6 +113,13 @@ case_scheme_diff() {
     refuses_in "$dir" "light and dark: the controls entry differs" "two schemes with different structure" --themes "$themes"
 }
 
+case_bare_button() {
+    local dir="$scratch/case10" themes="$scratch/case10/themes"
+    reset_themes "$themes"
+    plant "$themes/light.css" "Buttons" ':where(.button, button:not(.link)) { min-block-size: 2rem; color: red; }'
+    refuses_in "$dir" "light/content: sets color on a bare button" "a look for a host page's own button" --themes "$themes"
+}
+
 cases=(
     case1:case_sizes_bytes
     case2:case_sizes_missing
@@ -123,6 +130,7 @@ cases=(
     case7:case_record_editor_in_controls
     case8:case_late_token
     case9:case_scheme_diff
+    case10:case_bare_button
 )
 max_jobs="${LILY_TEST_JOBS:-4}"
 for entry in "${cases[@]}"; do

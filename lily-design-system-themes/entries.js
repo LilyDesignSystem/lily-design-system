@@ -789,6 +789,39 @@ export function checkSplit(css, slugs, slug = "theme") {
                     ", which a search field must not pull in",
             );
     }
+    // A host page's own <button> gets a smallest size (WCAG 2.5.8) and no look, except from foundations, which is
+    // optional and sets page defaults: an application that loads the other entries beside its own styles keeps its buttons (tasks.md P93-T2).
+    const FLOOR = /^(min-(block|inline)-size|min-(height|width))$/;
+    const bare = (item) => {
+        const own = item
+            .trim()
+            .replace(/^:(where|is)\(/, "")
+            .replace(/:not\([^()]*\)/g, "");
+        return /^button(?![\w-])/.test(own) && !/[.[]/.test(own);
+    };
+    const visit = (nodes, name) => {
+        for (const node of nodes) {
+            // Forced colours and higher contrast are the reader's own settings, so they reach every control.
+            if (/\((forced-colors|prefers-contrast)/.test(node.prelude)) continue;
+            if (node.children) visit(node.children, name);
+            if (node.type !== "rule") continue;
+            const { items, rebuild } = selectorItems(node.prelude);
+            // A button inside a Lily hook (".card button") is the component's, not the page's own.
+            if (/[.[]/.test(rebuild([])) || !items.some(bare)) continue;
+            for (const [, property] of stripComments(node.body).matchAll(/(?:^|;)\s*([\w-]+)\s*:/g))
+                if (!FLOOR.test(property))
+                    problems.push(
+                        slug +
+                            "/" +
+                            name +
+                            ": sets " +
+                            property +
+                            " on a bare button: " +
+                            node.prelude.slice(0, 60),
+                    );
+        }
+    };
+    for (const [name, text] of entries) if (name !== "foundations") visit(parseCss(text), name);
     return problems;
 }
 

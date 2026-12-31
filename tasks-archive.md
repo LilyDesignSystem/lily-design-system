@@ -7567,3 +7567,15 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
 - [x] **P108-T9 (P2) The audit's P2 list.** _(Done 2026-12-31. ESLint's 11,425 warnings are 954, and `pnpm lint` fails if they rise. The
       `wcag21a` rules found 42 Alpine demos whose name differed from their text; fixed. Dependency actions outside the publish
       workflow still use movable tags: they hold no publishing right.)_
+
+## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
+
+From [spec/roadmaps-adoption](spec/roadmaps-adoption/index.md). The rest of the blueprint is already in P87-T14 to T16,
+P88-T2, P90-T1 and P90-T3.
+
+- [x] P93-T1 **Tokens tier.** Closed 2026-12-31: shipped by P96-T3 as `@lilydesignsystem/themes/{theme}/tokens.css`, all 74 themes, with a
+      size row each; `bin/check-dtcg-tokens` rule 14 is the parity check.
+- [x] P93-T2 **Controls tier.** Closed 2026-12-31: shipped by P96-T3 as `{theme}/controls.css` and twelve more entries. The last clause,
+      a bare `<button>`, is now checked by `bin/check-theme-entries`: a smallest size only, for the reader's target size.
+
+_Done, now in [tasks-archive.md](tasks-archive.md): P93-T3, P93-T4, P93-T5, P93-T6, P93-T7._

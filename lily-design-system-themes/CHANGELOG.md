@@ -7,6 +7,8 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Checked:** no entry but `foundations` gives a `<button>` without a Lily class more than a smallest size, so a theme's entries can
+  be loaded beside another framework (tasks.md P93-T2).
 - **Fixed (looks, can change layout):** about 90 hooks (`segment-group-item`, `call-to-action`, `sortable-list-item-*`, the
   `*-trigger` buttons, the colour and date-time pickers' fields and others) now have the theme's focus ring in place of the
   browser's own, and so have date and time fields in Safari. The table sort buttons' ring takes `--lily-focus-ring` in place of the
