@@ -7467,6 +7467,11 @@ cycle). The consumer reorders the rows. [spec/headless-improvements](spec/headle
 - [x] **P107-T12 (P3) Keep the AI context within its limit.** _(Done 2026-12-31: 78.7 KB to 59.4 KB. The long compositions moved to
       `AGENTS/compositions.md`, with their key rules still in `AGENTS/components.md`; the two reference lists are linked, not
       loaded. `bin/test` fails over 60 KB.)_
+- [x] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
+      choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
+      green; under 1,500 lines.
+      _(2026-12-31: done. Dates and typed text are `shared/civil-date.ts`, what is shown `shared/date-time-text.ts` and what is offered
+      `shared/date-time-choice.ts`, in all eight JavaScript catalogs. Svelte is at 1,497 lines, Blazor at 1,495, its tests unchanged.)_
 
 ## Phase 108 — Audit of 31 December (2026-12-31)
 

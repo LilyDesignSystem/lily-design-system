@@ -36,38 +36,44 @@ import { IconButton } from "@lilydesignsystem/angular-headless";
 
 import {
     calendarAddMonths,
-    calendarAddYears,
     calendarDay,
-    calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
-    calendarYearMonths,
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
 import { pickerKeyAvailable } from "./date-time-keys";
 import {
+    type DateTimeMode,
     addDays,
     addMonths,
-    type DateTimeMode,
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    isoWeek,
     joinValue,
     pad,
-    parseDateInput,
-    parseDateTimeInput,
     parseIsoDate,
     parseIsoTime,
-    parseTimeInput,
+    parseTyped,
     splitValue,
-    weekdayOf,
+    timeNow,
+    todayIso,
     withinRange,
 } from "./civil-date";
 import {
-    calendarText,
+    clampDay,
+    gridKeyDay,
+    hourChoices,
+    minuteChoices,
+    monthChoices,
+    nearestSelectable,
+    sameDayIn,
+    sameMonthIn,
+    weekNumberOf,
+    yearChoices,
+} from "./date-time-choice";
+import {
     dayLabel,
     dayPeriodName,
     defaultFormatValue,
@@ -200,19 +206,6 @@ export type ShortcutEvent = {
     /** The ISO date the shortcut resolved to. */
     isoDate: string;
 };
-
-/** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
-const YEARS_EACH_WAY = 100;
-
-/** The host's current calendar day, read via the *local* getters. */
-function todayIso(): string {
-    const now = new Date();
-    return formatIsoDate({
-        year: now.getFullYear(),
-        month: now.getMonth() + 1,
-        day: now.getDate(),
-    });
-}
 
 let uid = 0;
 /** Stable per-instance id prefix; SSR-safe (no Math.random / Date.now). */
@@ -1062,35 +1055,11 @@ export class DateTimePicker {
         () => parseIsoTime(this.pendingTime())?.minute ?? 0,
     );
 
-    /**
-     * The hours offered.
-     *
-     * On a 12-hour clock this lists only the half of the day the meridiem
-     * select is currently on, so the two controls together name exactly one
-     * hour. Listing 1-12 once and letting the meridiem reinterpret it is
-     * the same thing, but it makes "12 AM" ambiguous at precisely the point
-     * where users already get it wrong.
-     */
-    protected readonly hourOptions = computed(() => {
-        const clock12 = this.clock12();
-        const pendingHour = this.pendingHour();
-        const out: { value: number; label: string }[] = [];
-        for (let h = 0; h < 24; h++) {
-            if (clock12 && h < 12 !== pendingHour < 12) continue;
-            out.push({
-                value: h,
-                label: clock12 ? String(((h + 11) % 12) + 1) : pad(h),
-            });
-        }
-        return out;
-    });
+    protected readonly hourOptions = computed(() =>
+        hourChoices(this.clock12(), this.pendingHour()),
+    );
 
-    protected readonly minuteOptions = computed(() => {
-        const step = Math.max(1, this.minuteStep());
-        const out: number[] = [];
-        for (let m = 0; m < 60; m += step) out.push(m);
-        return out;
-    });
+    protected readonly minuteOptions = computed(() => minuteChoices(this.minuteStep()));
 
     protected readonly childContext = computed(() => {
         const args: ChildArgs = {
@@ -1164,10 +1133,7 @@ export class DateTimePicker {
         return pad(n);
     }
 
-    /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
-    protected weekNumberOf(week: string[]): number {
-        return isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
-    }
+    protected readonly weekNumberOf = weekNumberOf;
 
     /** Per-cell derived values for the grid template's `@let`. */
     protected parseCell(isoDate: string): { day: string; outside: boolean } {
@@ -1201,30 +1167,6 @@ export class DateTimePicker {
         return this.isDateDisabled()?.(isoDate) === true;
     }
 
-    /** `isoDate`, or the limit it is past. */
-    private clampDay(isoDate: string): string {
-        const min = this.min();
-        const max = this.max();
-        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
-        return parseIsoDate(limit) ? limit : isoDate;
-    }
-
-    /**
-     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
-     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
-     */
-    private nearestSelectable(isoDate: string): string {
-        const from = this.clampDay(isoDate);
-        // Bounded: an unbounded search would hang on a predicate that disables everything.
-        for (let delta = 0; delta <= 366; delta++) {
-            const after = addDays(from, delta);
-            if (!this.dayDisabled(after)) return after;
-            const before = addDays(from, -delta);
-            if (!this.dayDisabled(before)) return before;
-        }
-        return "";
-    }
-
     // ---------------------------------------------------------------
     // Open / close / commit
     // ---------------------------------------------------------------
@@ -1254,10 +1196,14 @@ export class DateTimePicker {
         this.limitMessage.set("");
         this.deviceToday.set(todayIso());
         const today = this.shownToday();
-        const pendingDate = this.committed().date || this.nearestSelectable(today);
+        const pendingDate =
+            this.committed().date ||
+            nearestSelectable(today, (day) => this.dayDisabled(day), this.min(), this.max());
         this.pendingDate.set(pendingDate);
-        this.pendingTime.set(this.committed().time || this.defaultTime());
-        const cursor = pendingDate || this.clampDay(today);
+        this.pendingTime.set(
+            this.committed().time || (this.usesTime() ? timeNow(this.minuteStep()) : ""),
+        );
+        const cursor = pendingDate || clampDay(today, this.min(), this.max());
         this.cursor.set(cursor);
         const anchor = parseIsoDate(cursor);
         if (anchor) {
@@ -1269,17 +1215,6 @@ export class DateTimePicker {
         // is a no-op in a real browser.
         this.cdr.detectChanges();
         this.focusInitial();
-    }
-
-    /** Where an unset time starts: now, snapped down to the step. */
-    private defaultTime(): string {
-        if (!this.usesTime()) return "";
-        const now = new Date();
-        const step = Math.max(1, this.minuteStep());
-        return formatIsoTime({
-            hour: now.getHours(),
-            minute: Math.floor(now.getMinutes() / step) * step,
-        });
     }
 
     /** Focus the grid cursor, or the first control when there is no grid. */
@@ -1444,13 +1379,7 @@ export class DateTimePicker {
      * that is no longer rendered, and never past `min` or `max`.
      */
     private showMonth(start: string, focus = false): void {
-        const dayOfMonth = parseIsoDate(this.cursor())
-            ? Math.min(
-                  calendarDay(this.cursor(), this.calendar()),
-                  calendarMonthLength(start, this.calendar()),
-              )
-            : 1;
-        this.placeCursor(this.landOn(addDays(start, dayOfMonth - 1)), focus);
+        this.placeCursor(this.landOn(sameDayIn(start, this.cursor(), this.calendar())), focus);
     }
 
     // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
@@ -1460,48 +1389,29 @@ export class DateTimePicker {
         calendarYearStart(this.viewStart(), this.calendar()),
     );
 
-    private monthName(start: string): string {
-        return calendarText(start, { month: "long" }, this.locale() || undefined, this.calendar());
-    }
+    protected readonly monthOptions = computed(() =>
+        this.open() && this.labels().month
+            ? monthChoices(
+                  this.yearStart(),
+                  this.locale() || undefined,
+                  this.calendar(),
+                  this.min(),
+                  this.max(),
+              )
+            : [],
+    );
 
-    protected readonly monthOptions = computed(() => {
-        if (!this.open() || !this.labels().month) return [];
-        const min = this.min();
-        const max = this.max();
-        const calendar = this.calendar();
-        return calendarYearMonths(this.yearStart(), calendar).map((start) => ({
-            value: start,
-            label: this.monthName(start),
-            disabled:
-                (!!max && start > max) || (!!min && calendarAddMonths(start, 1, calendar) <= min),
-        }));
-    });
-
-    protected readonly yearOptions = computed(() => {
-        if (!this.open() || !this.labels().year) return [];
-        const min = this.min();
-        const max = this.max();
-        const calendar = this.calendar();
-        const years = [this.yearStart()];
-        for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
-            if (min && years[0] <= min) break;
-            years.unshift(calendarAddYears(years[0], -1, calendar));
-        }
-        for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
-            const next = calendarAddYears(years[years.length - 1], 1, calendar);
-            if (max && next > max) break;
-            years.push(next);
-        }
-        return years.map((start) => ({
-            value: start,
-            label: calendarText(
-                start,
-                { year: "numeric" },
-                this.locale() || undefined,
-                this.calendar(),
-            ),
-        }));
-    });
+    protected readonly yearOptions = computed(() =>
+        this.open() && this.labels().year
+            ? yearChoices(
+                  this.yearStart(),
+                  this.locale() || undefined,
+                  this.calendar(),
+                  this.min(),
+                  this.max(),
+              )
+            : [],
+    );
 
     protected onMonthSelect(event: Event): void {
         this.showMonth((event.target as HTMLSelectElement).value);
@@ -1510,14 +1420,8 @@ export class DateTimePicker {
     /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
     protected onYearSelect(event: Event): void {
         const start = (event.target as HTMLSelectElement).value;
-        const months = calendarYearMonths(start, this.calendar());
-        const place = calendarYearMonths(this.yearStart(), this.calendar()).indexOf(
-            this.viewStart(),
-        );
-        const name = this.monthName(this.viewStart());
         this.showMonth(
-            months.find((month) => this.monthName(month) === name) ??
-                months[Math.min(place, months.length - 1)],
+            sameMonthIn(start, this.viewStart(), this.locale() || undefined, this.calendar()),
         );
     }
 
@@ -1571,35 +1475,14 @@ export class DateTimePicker {
 
     protected onGridKeydown(event: KeyboardEvent): void {
         if (!pickerKeyAvailable(event)) return;
-        switch (logicalKey(event.key, isRtl(this.gridRef()?.nativeElement))) {
-            case "ArrowLeft":
-                event.preventDefault();
-                this.moveCursor(addDays(this.cursor(), -1));
-                break;
-            case "ArrowRight":
-                event.preventDefault();
-                this.moveCursor(addDays(this.cursor(), 1));
-                break;
-            case "ArrowUp":
-                event.preventDefault();
-                this.moveCursor(addDays(this.cursor(), -7));
-                break;
-            case "ArrowDown":
-                event.preventDefault();
-                this.moveCursor(addDays(this.cursor(), 7));
-                break;
-            case "Home": {
-                event.preventDefault();
-                const offset = (weekdayOf(this.cursor()) - this.weekStart() + 7) % 7;
-                this.moveCursor(addDays(this.cursor(), -offset));
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                const offset = (weekdayOf(this.cursor()) - this.weekStart() + 7) % 7;
-                this.moveCursor(addDays(this.cursor(), 6 - offset));
-                break;
-            }
+        const key = logicalKey(event.key, isRtl(this.gridRef()?.nativeElement));
+        const day = gridKeyDay(key, this.cursor(), this.weekStart());
+        if (day !== null) {
+            event.preventDefault();
+            this.moveCursor(day);
+            return;
+        }
+        switch (key) {
             case "PageUp":
                 event.preventDefault();
                 if (event.shiftKey) this.shiftYear(-1);
@@ -1673,14 +1556,6 @@ export class DateTimePicker {
     // Text field
     // ---------------------------------------------------------------
 
-    /** Default text parsing, per mode. */
-    private parseTypedForMode(text: string): string | null {
-        if (this.mode() === "time") return parseTimeInput(text, this.locale() || undefined);
-        if (this.mode() === "date") return parseDateInput(text, this.locale() || undefined);
-        // datetime: both halves, split by parseDateTimeInput (tasks.md P72-T7).
-        return parseDateTimeInput(text, this.locale() || undefined);
-    }
-
     protected onInput(event: Event): void {
         if (this.disabled() || this.readOnly()) return;
         const text = (event.target as HTMLInputElement).value;
@@ -1691,7 +1566,9 @@ export class DateTimePicker {
     private readTyped(text: string): string | null {
         if (!text.trim()) return "";
         const parser = this.parseInput();
-        const parsed = parser ? parser(text) : this.parseTypedForMode(text);
+        const parsed = parser
+            ? parser(text)
+            : parseTyped(text, this.mode(), this.locale() || undefined);
         if (!parsed) return null;
         // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
         // invalid, rather than being silently snapped to some nearby legal date the user never typed.

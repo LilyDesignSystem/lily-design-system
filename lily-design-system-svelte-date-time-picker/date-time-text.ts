@@ -10,17 +10,27 @@
 import { calendarLocale } from "./calendar-system";
 import { gregorian, parseIsoDate, parseIsoTime, splitValue, type DateTimeMode } from "./civil-date";
 
-/** One date in the grid's calendar, for example `{ month: "long" }` for a month's name. Throws for a malformed tag. */
+/** Writes dates in the grid's calendar, for example `{ month: "long" }` for a month's name. Throws for a malformed tag. */
+export function calendarFormatter(
+    options: Intl.DateTimeFormatOptions,
+    locale?: string,
+    calendar = "gregory",
+): (isoDate: string) => string {
+    const format = new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
+        ...options,
+        timeZone: "UTC",
+    });
+    return (isoDate) => format.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** One date in the grid's calendar. For many dates, make one `calendarFormatter`. */
 export function calendarText(
     isoDate: string,
     options: Intl.DateTimeFormatOptions,
     locale?: string,
     calendar = "gregory",
 ): string {
-    return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-        ...options,
-        timeZone: "UTC",
-    }).format(new Date(`${isoDate}T00:00:00Z`));
+    return calendarFormatter(options, locale, calendar)(isoDate);
 }
 
 /** Does this locale write times on a 12-hour clock? */

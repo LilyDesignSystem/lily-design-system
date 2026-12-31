@@ -15,6 +15,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Components.Web;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
@@ -555,4 +556,32 @@ public partial class DateTimePicker
     /// <summary>Does this locale write times on a 12-hour clock?</summary>
     private static bool LocaleUsesHour12(string? locale)
         => ResolveCulture(locale).DateTimeFormat.ShortTimePattern.Contains('h');
+
+    // -------------------------------------------------------------------
+    // Grid rows, limits and keys.
+    // -------------------------------------------------------------------
+
+    /// <summary>The row's Thursday decides its number: a row that starts on Sunday starts in the week before.</summary>
+    private static int RowWeek(string[] week)
+        => IsoWeek(week.FirstOrDefault(day => WeekdayOf(day) == 4) ?? week[0]);
+
+    private static bool IsAfter(string isoDate, string? limit)
+        => !string.IsNullOrEmpty(limit) && string.CompareOrdinal(isoDate, limit) > 0;
+
+    /// <summary>The key to act on once reading direction is taken into account: in RTL, ArrowLeft and ArrowRight swap.</summary>
+    public static string LogicalKey(string key, bool rtl)
+    {
+        if (!rtl) return key;
+        return key switch
+        {
+            "ArrowLeft" => "ArrowRight",
+            "ArrowRight" => "ArrowLeft",
+            _ => key,
+        };
+    }
+
+    // Matches shared/date-time-keys.ts. Only the field uses Alt+Down.
+    private static bool PickerKeyAvailable(KeyboardEventArgs args, bool field = false)
+        => !args.IsComposing && !args.CtrlKey && !args.MetaKey
+            && (!args.AltKey || (field && args.Key == "ArrowDown"));
 }

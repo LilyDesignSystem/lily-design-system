@@ -670,3 +670,31 @@ export function parseTimeInput(text: string, locale?: string): string | null {
     if (hour > 23 || minute > 59) return null;
     return formatIsoTime({ hour, minute });
 }
+
+/** Default text parsing for `mode`: an ISO value, or `null` when the text is not one. */
+export function parseTyped(text: string, mode: DateTimeMode, locale?: string): string | null {
+    if (mode === "time") return parseTimeInput(text, locale);
+    if (mode === "datetime") return parseDateTimeInput(text, locale);
+    return parseDateInput(text, locale);
+}
+
+/**
+ * The host's current calendar day, read through the *local* getters, because "today" is a wall-clock question: someone in
+ * Auckland at 09:00 on the 5th is not having the 4th, whatever UTC says.
+ */
+export function todayIso(now = new Date()): string {
+    return formatIsoDate({
+        year: now.getFullYear(),
+        month: now.getMonth() + 1,
+        day: now.getDate(),
+    });
+}
+
+/** The time now, snapped down to `minuteStep`: where an unset time starts. */
+export function timeNow(minuteStep: number, now = new Date()): string {
+    const step = Math.max(1, minuteStep);
+    return formatIsoTime({
+        hour: now.getHours(),
+        minute: Math.floor(now.getMinutes() / step) * step,
+    });
+}

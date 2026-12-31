@@ -228,12 +228,9 @@
     import { untrack } from "svelte";
     import {
         calendarAddMonths,
-        calendarAddYears,
         calendarDay,
-        calendarMonthLength,
         calendarMonthMatrix,
         calendarMonthStart,
-        calendarYearMonths,
         calendarYearStart,
     } from "./calendar-system";
     import { isRtl, logicalKey } from "./direction";
@@ -245,20 +242,29 @@
         firstDayOfWeekFor,
         formatIsoDate,
         formatIsoTime,
-        isoWeek,
         joinValue,
         pad,
-        parseDateInput,
-        parseDateTimeInput,
         parseIsoDate,
         parseIsoTime,
-        parseTimeInput,
+        parseTyped,
         splitValue,
-        weekdayOf,
+        timeNow,
+        todayIso,
         withinRange,
     } from "./civil-date";
     import {
-        calendarText,
+        clampDay,
+        gridKeyDay,
+        hourChoices,
+        minuteChoices,
+        monthChoices,
+        nearestSelectable,
+        sameDayIn,
+        sameMonthIn,
+        weekNumberOf,
+        yearChoices,
+    } from "./date-time-choice";
+    import {
         dayLabel,
         dayPeriodName,
         defaultFormatValue,
@@ -474,22 +480,6 @@
     const usesTime = $derived(mode !== "date");
     const fieldId = $derived(inputId ?? `${baseId}-input`);
 
-    /**
-     * The host's current calendar day.
-     *
-     * Read through the *local* getters, because "today" is a wall-clock
-     * question: someone in Auckland at 09:00 on the 5th is not having the
-     * 4th, whatever UTC says.
-     */
-    function todayIso(): string {
-        const now = new Date();
-        return formatIsoDate({
-            year: now.getFullYear(),
-            month: now.getMonth() + 1,
-            day: now.getDate(),
-        });
-    }
-
     // ---------------------------------------------------------------
     // Formatting — every visible string comes from Intl or from a prop
     // ---------------------------------------------------------------
@@ -521,9 +511,6 @@
     const weekdays = $derived(weekdayNames(weekStart, locale));
 
     const weeks = $derived(calendarMonthMatrix(viewStart, weekStart, calendar));
-    /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
-    const weekNumberOf = (week: string[]): number =>
-        isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
     const viewEnd = $derived(calendarAddMonths(viewStart, 1, calendar));
 
     // ---------------------------------------------------------------
@@ -533,28 +520,6 @@
     function dayDisabled(isoDate: string): boolean {
         if (!withinRange(isoDate, min, max)) return true;
         return isDateDisabled?.(isoDate) === true;
-    }
-
-    /** `isoDate`, or the limit it is past. */
-    function clampDay(isoDate: string): string {
-        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
-        return parseIsoDate(limit) ? limit : isoDate;
-    }
-
-    /**
-     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
-     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
-     */
-    function nearestSelectable(isoDate: string): string {
-        const from = clampDay(isoDate);
-        // Bounded: an unbounded search would hang on a predicate that disables everything.
-        for (let delta = 0; delta <= 366; delta++) {
-            const after = addDays(from, delta);
-            if (!dayDisabled(after)) return after;
-            const before = addDays(from, -delta);
-            if (!dayDisabled(before)) return before;
-        }
-        return "";
     }
 
     // ---------------------------------------------------------------
@@ -578,24 +543,13 @@
         openerEl =
             active instanceof HTMLElement && rootEl?.contains(active) ? active : (buttonEl ?? null);
         deviceToday = todayIso();
-        pendingDate = committed.date || nearestSelectable(today);
-        pendingTime = committed.time || defaultTime();
-        cursor = pendingDate || clampDay(today);
+        pendingDate = committed.date || nearestSelectable(today, dayDisabled, min, max);
+        pendingTime = committed.time || (usesTime ? timeNow(minuteStep) : "");
+        cursor = pendingDate || clampDay(today, min, max);
         const anchor = parseIsoDate(cursor);
         if (anchor) viewStart = calendarMonthStart(formatIsoDate(anchor), calendar);
         open = true;
         queueMicrotask(() => focusInitial());
-    }
-
-    /** Where an unset time starts: now, snapped down to the step. */
-    function defaultTime(): string {
-        if (!usesTime) return "";
-        const now = new Date();
-        const step = Math.max(1, minuteStep);
-        return formatIsoTime({
-            hour: now.getHours(),
-            minute: Math.floor(now.getMinutes() / step) * step,
-        });
     }
 
     /** Focus the grid cursor, or the first control when there is no grid. */
@@ -767,63 +721,26 @@
      * that is no longer rendered, and never past `min` or `max`.
      */
     function showMonth(start: string): void {
-        const day = parseIsoDate(cursor)
-            ? Math.min(calendarDay(cursor, calendar), calendarMonthLength(start, calendar))
-            : 1;
-        cursor = landOn(addDays(start, day - 1));
+        cursor = landOn(sameDayIn(start, cursor, calendar));
         viewStart = calendarMonthStart(cursor, calendar);
     }
 
     // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
     // until the dialog is open and their labels are given.
 
-    /** How far the years go either side of the one shown, where `min` or `max` does not say. */
-    const YEARS_EACH_WAY = 100;
-
     const yearStart = $derived(calendarYearStart(viewStart, calendar));
 
-    const monthName = (start: string): string =>
-        calendarText(start, { month: "long" }, locale, calendar);
-
     const monthOptions = $derived(
-        open && labels.month
-            ? calendarYearMonths(yearStart, calendar).map((start) => ({
-                  value: start,
-                  label: monthName(start),
-                  disabled:
-                      (!!max && start > max) ||
-                      (!!min && calendarAddMonths(start, 1, calendar) <= min),
-              }))
-            : [],
+        open && labels.month ? monthChoices(yearStart, locale, calendar, min, max) : [],
     );
 
-    const yearOptions = $derived.by(() => {
-        if (!open || !labels.year) return [];
-        const years = [yearStart];
-        for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
-            if (min && years[0] <= min) break;
-            years.unshift(calendarAddYears(years[0], -1, calendar));
-        }
-        for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
-            const next = calendarAddYears(years[years.length - 1], 1, calendar);
-            if (max && next > max) break;
-            years.push(next);
-        }
-        return years.map((start) => ({
-            value: start,
-            label: calendarText(start, { year: "numeric" }, locale, calendar),
-        }));
-    });
+    const yearOptions = $derived(
+        open && labels.year ? yearChoices(yearStart, locale, calendar, min, max) : [],
+    );
 
     /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
     function chooseYear(start: string): void {
-        const months = calendarYearMonths(start, calendar);
-        const place = calendarYearMonths(yearStart, calendar).indexOf(viewStart);
-        const name = monthName(viewStart);
-        showMonth(
-            months.find((month) => monthName(month) === name) ??
-                months[Math.min(place, months.length - 1)],
-        );
+        showMonth(sameMonthIn(start, viewStart, locale, calendar));
     }
 
     function shiftYear(delta: number): void {
@@ -869,35 +786,14 @@
     function onGridKeydown(event: KeyboardEvent): void {
         if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
-        switch (logicalKey(event.key, isRtl(gridEl))) {
-            case "ArrowLeft":
-                event.preventDefault();
-                moveCursor(addDays(cursor, -1));
-                break;
-            case "ArrowRight":
-                event.preventDefault();
-                moveCursor(addDays(cursor, 1));
-                break;
-            case "ArrowUp":
-                event.preventDefault();
-                moveCursor(addDays(cursor, -7));
-                break;
-            case "ArrowDown":
-                event.preventDefault();
-                moveCursor(addDays(cursor, 7));
-                break;
-            case "Home": {
-                event.preventDefault();
-                const offset = (weekdayOf(cursor) - weekStart + 7) % 7;
-                moveCursor(addDays(cursor, -offset));
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                const offset = (weekdayOf(cursor) - weekStart + 7) % 7;
-                moveCursor(addDays(cursor, 6 - offset));
-                break;
-            }
+        const key = logicalKey(event.key, isRtl(gridEl));
+        const day = gridKeyDay(key, cursor, weekStart);
+        if (day !== null) {
+            event.preventDefault();
+            moveCursor(day);
+            return;
+        }
+        switch (key) {
             case "PageUp":
                 event.preventDefault();
                 if (event.shiftKey) shiftYear(-1);
@@ -974,18 +870,10 @@
         edit = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
     }
 
-    /** Default text parsing, per mode. */
-    function parseTypedForMode(text: string): string | null {
-        if (mode === "time") return parseTimeInput(text, locale);
-        if (mode === "date") return parseDateInput(text, locale);
-        // datetime: both halves, split by parseDateTimeInput (tasks.md P72-T7).
-        return parseDateTimeInput(text, locale);
-    }
-
     /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
     function readTyped(text: string): string | null {
         if (!text.trim()) return "";
-        const parsed = parseInput ? parseInput(text) : parseTypedForMode(text);
+        const parsed = parseInput ? parseInput(text) : parseTyped(text, mode, locale);
         if (!parsed) return null;
         // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
         // invalid, rather than being silently snapped to some nearby legal date the user never typed.
@@ -1040,32 +928,9 @@
     const pendingHour = $derived(parseIsoTime(pendingTime)?.hour ?? 0);
     const pendingMinute = $derived(parseIsoTime(pendingTime)?.minute ?? 0);
 
-    /**
-     * The hours offered.
-     *
-     * On a 12-hour clock this lists only the half of the day the meridiem
-     * select is currently on, so the two controls together name exactly one
-     * hour. Listing 1-12 once and letting the meridiem reinterpret it is
-     * the same thing, but it makes "12 AM" ambiguous at precisely the point
-     * where users already get it wrong.
-     */
-    const hourOptions = $derived.by(() => {
-        const out: { value: number; label: string }[] = [];
-        for (let h = 0; h < 24; h++) {
-            if (clock12 && h < 12 !== pendingHour < 12) continue;
-            out.push({
-                value: h,
-                label: clock12 ? String(((h + 11) % 12) + 1) : pad(h),
-            });
-        }
-        return out;
-    });
+    const hourOptions = $derived(hourChoices(clock12, pendingHour));
 
-    const minuteOptions = $derived.by(() => {
-        const out: number[] = [];
-        for (let m = 0; m < 60; m += Math.max(1, minuteStep)) out.push(m);
-        return out;
-    });
+    const minuteOptions = $derived(minuteChoices(minuteStep));
 
     function setHour(hour: number): void {
         pendingTime = formatIsoTime({ hour, minute: pendingMinute });

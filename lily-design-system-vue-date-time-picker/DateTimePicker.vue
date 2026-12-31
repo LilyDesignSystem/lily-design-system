@@ -209,38 +209,44 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { IconButton } from "@lilydesignsystem/vue-headless";
 import {
     calendarAddMonths,
-    calendarAddYears,
     calendarDay,
-    calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
-    calendarYearMonths,
     calendarYearStart,
 } from "./calendar-system";
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
 import { pickerKeyAvailable } from "./date-time-keys";
 import {
+    type DateTimeMode,
     addDays,
     addMonths,
-    type DateTimeMode,
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    isoWeek,
     joinValue,
     pad,
-    parseDateInput,
-    parseDateTimeInput,
     parseIsoDate,
     parseIsoTime,
-    parseTimeInput,
+    parseTyped,
     splitValue,
-    weekdayOf,
+    timeNow,
+    todayIso,
     withinRange,
 } from "./civil-date";
 import {
-    calendarText,
+    clampDay,
+    gridKeyDay,
+    hourChoices,
+    minuteChoices,
+    monthChoices,
+    nearestSelectable,
+    sameDayIn,
+    sameMonthIn,
+    weekNumberOf,
+    yearChoices,
+} from "./date-time-choice";
+import {
     dayLabel,
     dayPeriodName,
     defaultFormatValue,
@@ -513,22 +519,6 @@ const usesDate = computed(() => (props.mode ?? "date") !== "time");
 const usesTime = computed(() => (props.mode ?? "date") !== "date");
 const fieldId = computed(() => props.inputId ?? `${baseId}-input`);
 
-/**
- * The host's current calendar day.
- *
- * Read through the *local* getters, because "today" is a wall-clock
- * question: someone in Auckland at 09:00 on the 5th is not having the
- * 4th, whatever UTC says.
- */
-function todayIso(): string {
-    const now = new Date();
-    return formatIsoDate({
-        year: now.getFullYear(),
-        month: now.getMonth() + 1,
-        day: now.getDate(),
-    });
-}
-
 // ---------------------------------------------------------------
 // Formatting — every visible string comes from Intl or from a prop
 // ---------------------------------------------------------------
@@ -564,9 +554,6 @@ const periodText = computed(() => monthHeading(viewStart.value, props.locale, pr
 const weekdays = computed(() => weekdayNames(weekStart.value, props.locale));
 
 const weeks = computed(() => calendarMonthMatrix(viewStart.value, weekStart.value, props.calendar));
-/** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
-const weekNumberOf = (week: string[]): number =>
-    isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
 const viewEnd = computed(() => calendarAddMonths(viewStart.value, 1, props.calendar));
 
 // ---------------------------------------------------------------
@@ -576,33 +563,6 @@ const viewEnd = computed(() => calendarAddMonths(viewStart.value, 1, props.calen
 function dayDisabled(isoDate: string): boolean {
     if (!withinRange(isoDate, props.min, props.max)) return true;
     return props.isDateDisabled?.(isoDate) === true;
-}
-
-/** `isoDate`, or the limit it is past. */
-function clampDay(isoDate: string): string {
-    const limit =
-        props.min && isoDate < props.min
-            ? props.min
-            : props.max && isoDate > props.max
-              ? props.max
-              : isoDate;
-    return parseIsoDate(limit) ? limit : isoDate;
-}
-
-/**
- * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
- * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
- */
-function nearestSelectable(isoDate: string): string {
-    const from = clampDay(isoDate);
-    // Bounded: an unbounded search would hang on a predicate that disables everything.
-    for (let delta = 0; delta <= 366; delta++) {
-        const after = addDays(from, delta);
-        if (!dayDisabled(after)) return after;
-        const before = addDays(from, -delta);
-        if (!dayDisabled(before)) return before;
-    }
-    return "";
 }
 
 // ---------------------------------------------------------------
@@ -631,9 +591,11 @@ async function openDialog(): Promise<void> {
             ? active
             : (buttonEl.value?.el ?? null);
     deviceToday.value = todayIso();
-    pendingDate.value = committed.value.date || nearestSelectable(today.value);
-    pendingTime.value = committed.value.time || defaultTime();
-    cursor.value = pendingDate.value || clampDay(today.value);
+    pendingDate.value =
+        committed.value.date || nearestSelectable(today.value, dayDisabled, props.min, props.max);
+    pendingTime.value =
+        committed.value.time || (usesTime.value ? timeNow(props.minuteStep ?? 1) : "");
+    cursor.value = pendingDate.value || clampDay(today.value, props.min, props.max);
     const anchor = parseIsoDate(cursor.value);
     if (anchor) {
         viewStart.value = calendarMonthStart(formatIsoDate(anchor), props.calendar);
@@ -642,17 +604,6 @@ async function openDialog(): Promise<void> {
     // A `hidden` element cannot take focus until the DOM has flushed.
     await nextTick();
     focusInitial();
-}
-
-/** Where an unset time starts: now, snapped down to the step. */
-function defaultTime(): string {
-    if (!usesTime.value) return "";
-    const now = new Date();
-    const step = Math.max(1, props.minuteStep ?? 1);
-    return formatIsoTime({
-        hour: now.getHours(),
-        minute: Math.floor(now.getMinutes() / step) * step,
-    });
 }
 
 /** Focus the grid cursor, or the first control when there is no grid. */
@@ -810,67 +761,30 @@ async function shiftMonth(delta: number): Promise<void> {
  * that is no longer rendered, and never past `min` or `max`.
  */
 function showMonth(start: string): void {
-    const dayOfMonth = parseIsoDate(cursor.value)
-        ? Math.min(
-              calendarDay(cursor.value, props.calendar),
-              calendarMonthLength(start, props.calendar),
-          )
-        : 1;
-    cursor.value = landOn(addDays(start, dayOfMonth - 1));
+    cursor.value = landOn(sameDayIn(start, cursor.value, props.calendar));
     viewStart.value = calendarMonthStart(cursor.value, props.calendar);
 }
 
 // The month and year selects, in the picker's own calendar, limited by `min` and `max`. Nothing is worked out
 // until the dialog is open and their labels are given.
 
-/** How far the years go either side of the one shown, where `min` or `max` does not say. */
-const YEARS_EACH_WAY = 100;
-
 const yearStart = computed(() => calendarYearStart(viewStart.value, props.calendar));
-
-const monthName = (start: string): string =>
-    calendarText(start, { month: "long" }, props.locale, props.calendar);
 
 const monthOptions = computed(() =>
     open.value && props.labels.month
-        ? calendarYearMonths(yearStart.value, props.calendar).map((start) => ({
-              value: start,
-              label: monthName(start),
-              disabled:
-                  (!!props.max && start > props.max) ||
-                  (!!props.min && calendarAddMonths(start, 1, props.calendar) <= props.min),
-          }))
+        ? monthChoices(yearStart.value, props.locale, props.calendar, props.min, props.max)
         : [],
 );
 
-const yearOptions = computed(() => {
-    if (!open.value || !props.labels.year) return [];
-    const { min, max, calendar } = props;
-    const years = [yearStart.value];
-    for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
-        if (min && years[0] <= min) break;
-        years.unshift(calendarAddYears(years[0], -1, calendar));
-    }
-    for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
-        const next = calendarAddYears(years[years.length - 1], 1, calendar);
-        if (max && next > max) break;
-        years.push(next);
-    }
-    return years.map((start) => ({
-        value: start,
-        label: calendarText(start, { year: "numeric" }, props.locale, props.calendar),
-    }));
-});
+const yearOptions = computed(() =>
+    open.value && props.labels.year
+        ? yearChoices(yearStart.value, props.locale, props.calendar, props.min, props.max)
+        : [],
+);
 
 /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
 function chooseYear(start: string): void {
-    const months = calendarYearMonths(start, props.calendar);
-    const place = calendarYearMonths(yearStart.value, props.calendar).indexOf(viewStart.value);
-    const name = monthName(viewStart.value);
-    showMonth(
-        months.find((month) => monthName(month) === name) ??
-            months[Math.min(place, months.length - 1)],
-    );
+    showMonth(sameMonthIn(start, viewStart.value, props.locale, props.calendar));
 }
 
 function onMonthChange(event: Event): void {
@@ -928,35 +842,14 @@ function onTimeZoneChange(event: Event): void {
 function onGridKeydown(event: KeyboardEvent): void {
     if (!pickerKeyAvailable(event)) return;
     // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
-    switch (logicalKey(event.key, isRtl(gridEl.value))) {
-        case "ArrowLeft":
-            event.preventDefault();
-            void moveCursor(addDays(cursor.value, -1));
-            break;
-        case "ArrowRight":
-            event.preventDefault();
-            void moveCursor(addDays(cursor.value, 1));
-            break;
-        case "ArrowUp":
-            event.preventDefault();
-            void moveCursor(addDays(cursor.value, -7));
-            break;
-        case "ArrowDown":
-            event.preventDefault();
-            void moveCursor(addDays(cursor.value, 7));
-            break;
-        case "Home": {
-            event.preventDefault();
-            const offset = (weekdayOf(cursor.value) - weekStart.value + 7) % 7;
-            void moveCursor(addDays(cursor.value, -offset));
-            break;
-        }
-        case "End": {
-            event.preventDefault();
-            const offset = (weekdayOf(cursor.value) - weekStart.value + 7) % 7;
-            void moveCursor(addDays(cursor.value, 6 - offset));
-            break;
-        }
+    const key = logicalKey(event.key, isRtl(gridEl.value));
+    const day = gridKeyDay(key, cursor.value, weekStart.value);
+    if (day !== null) {
+        event.preventDefault();
+        void moveCursor(day);
+        return;
+    }
+    switch (key) {
         case "PageUp":
             event.preventDefault();
             if (event.shiftKey) shiftYear(-1);
@@ -1033,20 +926,12 @@ function onInput(event: Event): void {
     edit.value = { text: (event.currentTarget as HTMLInputElement).value, checked: false };
 }
 
-/** Default text parsing, per mode. */
-function parseTypedForMode(text: string): string | null {
-    if (props.mode === "time") return parseTimeInput(text, props.locale);
-    if (props.mode === "datetime") {
-        // Both halves, split by parseDateTimeInput (tasks.md P72-T7); see `commit` on why half is refused.
-        return parseDateTimeInput(text, props.locale);
-    }
-    return parseDateInput(text, props.locale);
-}
-
 /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
 function readTyped(text: string): string | null {
     if (!text.trim()) return "";
-    const parsed = props.parseInput ? props.parseInput(text) : parseTypedForMode(text);
+    const parsed = props.parseInput
+        ? props.parseInput(text)
+        : parseTyped(text, props.mode ?? "date", props.locale);
     if (!parsed) return null;
     // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
     // invalid, rather than being silently snapped to some nearby legal date the user never typed.
@@ -1102,32 +987,9 @@ function onFieldKeydown(event: KeyboardEvent): void {
 const pendingHour = computed(() => parseIsoTime(pendingTime.value)?.hour ?? 0);
 const pendingMinute = computed(() => parseIsoTime(pendingTime.value)?.minute ?? 0);
 
-/**
- * The hours offered.
- *
- * On a 12-hour clock this lists only the half of the day the meridiem
- * select is currently on, so the two controls together name exactly one
- * hour. Listing 1-12 once and letting the meridiem reinterpret it is the
- * same thing, but it makes "12 AM" ambiguous at precisely the point where
- * users already get it wrong.
- */
-const hourOptions = computed(() => {
-    const out: { value: number; label: string }[] = [];
-    for (let h = 0; h < 24; h++) {
-        if (clock12.value && h < 12 !== pendingHour.value < 12) continue;
-        out.push({
-            value: h,
-            label: clock12.value ? String(((h + 11) % 12) + 1) : pad(h),
-        });
-    }
-    return out;
-});
+const hourOptions = computed(() => hourChoices(clock12.value, pendingHour.value));
 
-const minuteOptions = computed(() => {
-    const out: number[] = [];
-    for (let m = 0; m < 60; m += Math.max(1, props.minuteStep ?? 1)) out.push(m);
-    return out;
-});
+const minuteOptions = computed(() => minuteChoices(props.minuteStep ?? 1));
 
 function setHour(hour: number): void {
     pendingTime.value = formatIsoTime({ hour, minute: pendingMinute.value });

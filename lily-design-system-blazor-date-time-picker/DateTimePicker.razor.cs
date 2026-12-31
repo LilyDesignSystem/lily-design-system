@@ -542,10 +542,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
     }
 
-    /// <summary>The row's Thursday decides its number: a row that starts on Sunday starts in the week before.</summary>
-    private static int RowWeek(string[] week)
-        => IsoWeek(week.FirstOrDefault(day => WeekdayOf(day) == 4) ?? week[0]);
-
     // -------------------------------------------------------------------
     // The month and year selects, in the picker's own calendar.
     // -------------------------------------------------------------------
@@ -968,9 +964,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // Grid navigation.
     // -------------------------------------------------------------------
 
-    private static bool IsAfter(string isoDate, string? limit)
-        => !string.IsNullOrEmpty(limit) && string.CompareOrdinal(isoDate, limit) > 0;
-
     /// <summary>
     /// Whether the week and day buttons, or with <paramref name="month"/> the month and year buttons, can go no further
     /// towards the "min" or "max" limit. They are then <c>aria-disabled</c>, never <c>disabled</c>, so they keep focus.
@@ -1138,23 +1131,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
             return ResolveCulture(Locale).TextInfo.IsRightToLeft;
         }
     }
-
-    /// <summary>The key to act on once reading direction is taken into account: in RTL, ArrowLeft and ArrowRight swap.</summary>
-    public static string LogicalKey(string key, bool rtl)
-    {
-        if (!rtl) return key;
-        return key switch
-        {
-            "ArrowLeft" => "ArrowRight",
-            "ArrowRight" => "ArrowLeft",
-            _ => key,
-        };
-    }
-
-    // Matches shared/date-time-keys.ts. Only the field uses Alt+Down.
-    private static bool PickerKeyAvailable(KeyboardEventArgs args, bool field = false)
-        => !args.IsComposing && !args.CtrlKey && !args.MetaKey
-            && (!args.AltKey || (field && args.Key == "ArrowDown"));
 
     private async Task OnGridKeyDownAsync(KeyboardEventArgs args)
     {

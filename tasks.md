@@ -1973,11 +1973,6 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       _(2026-12-31: `index.md` is 134 lines, was 1,100: what Lily is, an install command per framework, "I need… / install…", and what is
       proven and what is not. The lists of components and helper packages, some of them stale, are now written to
       `docs/catalog.md` by `bin/generate-registries`. Left: a reader who is new to Lily (P50-T12).)_
-- [ ] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
-      choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
-      green; under 1,500 lines.
-      _(2026-12-31: dates and typed text are `shared/civil-date.ts` and what is shown is `shared/date-time-text.ts`, in all eight JavaScript catalogs; Svelte is at
-      1632 lines. Blazor's are `DateTimePicker.Dates.cs`, which leaves 1,519 lines. Left: the choice of a day, month and year, in eight copies.)_
 - [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
       packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
       carry no provenance and are not for production. Verify: one adopter installs one and reports.
@@ -1991,4 +1986,4 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       Advice: do this first of all: it unblocks the most work.
       Blocks: the move of nine catalogs' helpers to one core.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P107-T6, P107-T7, P107-T9, P107-T11, P107-T12._
+_Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P107-T6, P107-T7, P107-T9, P107-T11, P107-T12, P107-T10._

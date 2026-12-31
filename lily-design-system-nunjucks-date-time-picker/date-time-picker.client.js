@@ -37,17 +37,12 @@
 
 import {
     calendarAddMonths,
-    calendarAddYears,
     calendarDay,
-    calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
-    calendarYearMonths,
     calendarYearStart,
 } from "./calendar-system";
 
-/** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
-const YEARS_EACH_WAY = 100;
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
 import { pickerKeyAvailable } from "./date-time-keys";
@@ -57,20 +52,29 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    isoWeek,
     joinValue,
     pad,
-    parseDateInput,
-    parseDateTimeInput,
     parseIsoDate,
     parseIsoTime,
-    parseTimeInput,
+    parseTyped,
     splitValue,
-    weekdayOf,
+    timeNow,
+    todayIso,
     withinRange,
 } from "./civil-date";
 import {
-    calendarText,
+    clampDay,
+    gridKeyDay,
+    hourChoices,
+    minuteChoices,
+    monthChoices,
+    nearestSelectable,
+    sameDayIn,
+    sameMonthIn,
+    weekNumberOf,
+    yearChoices,
+} from "./date-time-choice";
+import {
     dayLabel,
     dayPeriodName,
     defaultFormatValue,
@@ -556,49 +560,6 @@ export function initDateTimePicker(root, opts = {}) {
         return splitValue(state.value, mode);
     }
 
-    function todayIso() {
-        if (givenToday) return givenToday;
-        const now = new Date();
-        return formatIsoDate({
-            year: now.getFullYear(),
-            month: now.getMonth() + 1,
-            day: now.getDate(),
-        });
-    }
-
-    /** `isoDate`, or the limit it is past. */
-    function clampDay(isoDate) {
-        const limit = min && isoDate < min ? min : max && isoDate > max ? max : isoDate;
-        return parseIsoDate(limit) ? limit : isoDate;
-    }
-
-    /**
-     * The selectable day nearest to `isoDate`, or `""` when there is none within a year of it. No day is offered then:
-     * Confirm must never commit one the calendar refuses (tasks.md P98-T3).
-     */
-    function nearestSelectable(isoDate) {
-        const from = clampDay(isoDate);
-        // Bounded: an unbounded search would hang on a predicate that disables everything.
-        for (let delta = 0; delta <= 366; delta++) {
-            const after = addDays(from, delta);
-            if (!dayDisabled(after)) return after;
-            const before = addDays(from, -delta);
-            if (!dayDisabled(before)) return before;
-        }
-        return "";
-    }
-
-    /** Where an unset time starts: now, snapped down to the step. */
-    function defaultTime() {
-        if (!usesTime) return "";
-        const now = new Date();
-        const step = Math.max(1, minuteStep);
-        return formatIsoTime({
-            hour: now.getHours(),
-            minute: Math.floor(now.getMinutes() / step) * step,
-        });
-    }
-
     function formatForDisplay(isoValue) {
         if (typeof opts.formatValue === "function") return opts.formatValue(isoValue);
         return defaultFormatValue(isoValue, mode, locale, hour12);
@@ -697,8 +658,7 @@ export function initDateTimePicker(root, opts = {}) {
                 const th = document.createElement("th");
                 th.className = "date-time-picker-week";
                 th.setAttribute("scope", "row");
-                // The row's Thursday decides: a row that starts on Sunday starts in the week before.
-                const number = isoWeek(week.find((d) => weekdayOf(d) === 4) ?? week[0]);
+                const number = weekNumberOf(week);
                 th.textContent = String(number);
                 const name = weekNumberName && weekNumberName(number);
                 if (name) th.setAttribute("aria-label", name);
@@ -809,22 +769,6 @@ export function initDateTimePicker(root, opts = {}) {
     // by `min` and `max`. Nothing is worked out until the dialog is open.
     // -------------------------------------------------------------
 
-    const monthName = (start) => calendarText(start, { month: "long" }, locale, calendar);
-
-    function yearStarts(yearStart) {
-        const years = [yearStart];
-        for (let i = 0; i < YEARS_EACH_WAY || min; i++) {
-            if (min && years[0] <= min) break;
-            years.unshift(calendarAddYears(years[0], -1, calendar));
-        }
-        for (let i = 0; i < YEARS_EACH_WAY || max; i++) {
-            const next = calendarAddYears(years[years.length - 1], 1, calendar);
-            if (max && next > max) break;
-            years.push(next);
-        }
-        return years;
-    }
-
     // What the year options were last built from: two hundred years are not worked out on every key press.
     let yearOptionsFor = "";
 
@@ -839,11 +783,9 @@ export function initDateTimePicker(root, opts = {}) {
         };
         if (monthSelect) {
             monthSelect.replaceChildren(
-                ...calendarYearMonths(yearStart, calendar).map((start) => {
-                    const el = option(start, monthName(start));
-                    el.disabled =
-                        (!!max && start > max) ||
-                        (!!min && calendarAddMonths(start, 1, calendar) <= min);
+                ...monthChoices(yearStart, locale, calendar, min, max).map((month) => {
+                    const el = option(month.value, month.label);
+                    el.disabled = month.disabled;
                     return el;
                 }),
             );
@@ -853,8 +795,8 @@ export function initDateTimePicker(root, opts = {}) {
             if (yearOptionsFor !== yearStart) {
                 yearOptionsFor = yearStart;
                 yearSelect.replaceChildren(
-                    ...yearStarts(yearStart).map((start) =>
-                        option(start, calendarText(start, { year: "numeric" }, locale, calendar)),
+                    ...yearChoices(yearStart, locale, calendar, min, max).map((year) =>
+                        option(year.value, year.label),
                     ),
                 );
             }
@@ -864,14 +806,7 @@ export function initDateTimePicker(root, opts = {}) {
 
     /** The same month in another year: by name, because a leap year moves the numbers; by place when it has no such month. */
     function chooseYear(start) {
-        const months = calendarYearMonths(start, calendar);
-        const shown = calendarYearStart(state.viewStart, calendar);
-        const place = calendarYearMonths(shown, calendar).indexOf(state.viewStart);
-        const name = monthName(state.viewStart);
-        showMonth(
-            months.find((month) => monthName(month) === name) ??
-                months[Math.min(place, months.length - 1)],
-        );
+        showMonth(sameMonthIn(start, state.viewStart, locale, calendar));
     }
 
     function focusCursor() {
@@ -931,10 +866,7 @@ export function initDateTimePicker(root, opts = {}) {
      * that is no longer rendered, and never past `min` or `max`.
      */
     function showMonth(start, focus = false) {
-        const dayOfMonth = parseIsoDate(state.cursor)
-            ? Math.min(calendarDay(state.cursor, calendar), calendarMonthLength(start, calendar))
-            : 1;
-        placeCursor(landOn(addDays(start, dayOfMonth - 1)), focus);
+        placeCursor(landOn(sameDayIn(start, state.cursor, calendar)), focus);
     }
 
     function shiftYear(delta) {
@@ -1010,22 +942,18 @@ export function initDateTimePicker(root, opts = {}) {
 
         if (hourSelect) {
             hourSelect.innerHTML = "";
-            for (let h = 0; h < 24; h++) {
-                // On a 12-hour clock, list only the half of the day the
-                // meridiem select is currently on.
-                if (hour12 && h < 12 !== pendingHour < 12) continue;
+            for (const { value, label } of hourChoices(hour12, pendingHour)) {
                 const option = document.createElement("option");
-                option.value = String(h);
-                option.textContent = hour12 ? String(((h + 11) % 12) + 1) : pad(h);
-                if (h === pendingHour) option.selected = true;
+                option.value = String(value);
+                option.textContent = label;
+                if (value === pendingHour) option.selected = true;
                 hourSelect.appendChild(option);
             }
         }
 
         if (minuteSelect) {
             minuteSelect.innerHTML = "";
-            const step = Math.max(1, minuteStep);
-            for (let m = 0; m < 60; m += step) {
+            for (const m of minuteChoices(minuteStep)) {
                 const option = document.createElement("option");
                 option.value = String(m);
                 option.textContent = pad(m);
@@ -1112,12 +1040,12 @@ export function initDateTimePicker(root, opts = {}) {
         if (button.disabled || input.disabled || input.readOnly) return;
         const active = document.activeElement;
         openerEl = active && root.contains(active) ? active : button;
-        state.today = todayIso();
+        state.today = givenToday || todayIso();
         state.limitMessage = "";
         const c = committed();
-        state.pendingDate = c.date || nearestSelectable(state.today);
-        state.pendingTime = c.time || defaultTime();
-        state.cursor = state.pendingDate || clampDay(state.today);
+        state.pendingDate = c.date || nearestSelectable(state.today, dayDisabled, min, max);
+        state.pendingTime = c.time || (usesTime ? timeNow(minuteStep) : "");
+        state.cursor = state.pendingDate || clampDay(state.today, min, max);
         const anchor = parseIsoDate(state.cursor);
         if (anchor) {
             state.viewStart = calendarMonthStart(formatIsoDate(anchor), calendar);
@@ -1195,35 +1123,14 @@ export function initDateTimePicker(root, opts = {}) {
     function onGridKeydown(event) {
         if (!pickerKeyAvailable(event)) return;
         // ArrowLeft and ArrowRight are visual: in a right-to-left layout the next day is on the left.
-        switch (logicalKey(event.key, isRtl(calendarTable))) {
-            case "ArrowLeft":
-                event.preventDefault();
-                moveCursor(addDays(state.cursor, -1));
-                break;
-            case "ArrowRight":
-                event.preventDefault();
-                moveCursor(addDays(state.cursor, 1));
-                break;
-            case "ArrowUp":
-                event.preventDefault();
-                moveCursor(addDays(state.cursor, -7));
-                break;
-            case "ArrowDown":
-                event.preventDefault();
-                moveCursor(addDays(state.cursor, 7));
-                break;
-            case "Home": {
-                event.preventDefault();
-                const offset = (weekdayOf(state.cursor) - firstDayOfWeek + 7) % 7;
-                moveCursor(addDays(state.cursor, -offset));
-                break;
-            }
-            case "End": {
-                event.preventDefault();
-                const offset = (weekdayOf(state.cursor) - firstDayOfWeek + 7) % 7;
-                moveCursor(addDays(state.cursor, 6 - offset));
-                break;
-            }
+        const key = logicalKey(event.key, isRtl(calendarTable));
+        const day = gridKeyDay(key, state.cursor, firstDayOfWeek);
+        if (day !== null) {
+            event.preventDefault();
+            moveCursor(day);
+            return;
+        }
+        switch (key) {
             case "PageUp":
                 event.preventDefault();
                 if (event.shiftKey) shiftYear(-1);
@@ -1301,18 +1208,13 @@ export function initDateTimePicker(root, opts = {}) {
         } else syncSubmitted();
     }
 
-    function parseTypedForMode(text) {
-        if (mode === "time") return parseTimeInput(text, locale);
-        if (mode === "date") return parseDateInput(text, locale);
-        // datetime: both halves, split by parseDateTimeInput (tasks.md P72-T7).
-        return parseDateTimeInput(text, locale);
-    }
-
     /** Typed text as an ISO value: `""` when blank, `null` when it is not a date and time this picker takes. */
     function readTyped(text) {
         if (!text.trim()) return "";
         const parsed =
-            typeof opts.parseInput === "function" ? opts.parseInput(text) : parseTypedForMode(text);
+            typeof opts.parseInput === "function"
+                ? opts.parseInput(text)
+                : parseTyped(text, mode, locale);
         if (!parsed) return null;
         // Parseable but out of bounds has the same outcome as unparseable: the text stays put and the field is marked
         // invalid, rather than being silently snapped to some nearby legal date the user never typed.
@@ -1380,7 +1282,7 @@ export function initDateTimePicker(root, opts = {}) {
 
     function applyShortcut(shortcutId, days, months, date) {
         if (input.disabled || input.readOnly) return;
-        const base = todayIso();
+        const base = givenToday || todayIso();
         let target = date || base;
         if (days !== undefined && days !== null && days !== "")
             target = addDays(base, Number(days));
@@ -1532,7 +1434,7 @@ export function initDateTimePicker(root, opts = {}) {
     // -------------------------------------------------------------
 
     renderWeekdayHeader();
-    state.today = todayIso();
+    state.today = givenToday || todayIso();
     const initialAnchor = parseIsoDate(committed().date) || parseIsoDate(state.today);
     if (initialAnchor) {
         state.viewStart = calendarMonthStart(formatIsoDate(initialAnchor), calendar);

@@ -23,8 +23,11 @@ import {
     parseIsoDate,
     parseIsoTime,
     parseTimeInput,
+    parseTyped,
     splitValue,
+    timeNow,
     toEpochDay,
+    todayIso,
     weekdayOf,
     withinRange,
 } from "./civil-date";
@@ -342,4 +345,20 @@ describe("typed times", () => {
         expect(normalizeDigits("०१२ ٣٤ 5")).toBe("012 34 5");
         expect(normalizeDigits("x")).toBe("x");
     });
+});
+
+test("typed text is read for the picker's mode", () => {
+    expect(parseTyped("9:30", "time")).toBe("09:30");
+    expect(parseTyped("2026-12-07", "date")).toBe("2026-12-07");
+    expect(parseTyped("2026-12-07 9:30", "datetime")).toBe("2026-12-07T09:30");
+    expect(parseTyped("2026-12-07", "datetime")).toBeNull();
+});
+
+test("today and now are the wall clock's, and the time is snapped down to the step", () => {
+    const now = new Date(2026, 0, 5, 9, 44, 59);
+    expect(todayIso(now)).toBe("2026-01-05");
+    expect(timeNow(15, now)).toBe("09:30");
+    expect(timeNow(0, now)).toBe("09:44");
+    expect(todayIso()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(timeNow(1)).toMatch(/^\d{2}:\d{2}$/);
 });

@@ -28,8 +28,8 @@
 +import "@lilydesignsystem/web-components-headless";
  import {
      calendarAddMonths,
-     calendarAddYears,
-@@ -64,6 +74,10 @@
+     calendarDay,
+@@ -70,6 +80,10 @@
      weekdayNames,
  } from "./date-time-text.js";
  
@@ -40,7 +40,7 @@
  /** One quick-pick button in the dialog. */
  export type DateTimeShortcut = {
      /** Stable identifier, passed back on the `shortcut` event. */
-@@ -355,11 +369,73 @@
+@@ -348,11 +362,73 @@
  
      readonly #baseId = nextDateTimePickerId();
  
@@ -115,7 +115,7 @@
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
      #confirmEl: HTMLButtonElement | null = null;
-@@ -851,7 +927,7 @@
+@@ -844,7 +920,7 @@
          this.#renderController?.abort();
          this.#detachReset?.();
          this.#detachReset = undefined;
@@ -124,7 +124,7 @@
          document.removeEventListener("click", this.#onDocumentClick);
      }
  
-@@ -1550,7 +1626,7 @@
+@@ -1432,7 +1508,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -133,7 +133,7 @@
  
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -1815,32 +1891,121 @@
+@@ -1696,32 +1772,121 @@
          fieldEl.addEventListener("keydown", this.#onFieldKeydown, { signal });
          fieldWrap.appendChild(fieldEl);
  
@@ -276,7 +276,7 @@
  
          root.appendChild(fieldWrap);
  
-@@ -2225,7 +2390,6 @@
+@@ -2106,7 +2271,6 @@
  
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -284,7 +284,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2247,141 +2411,11 @@
+@@ -2128,141 +2292,11 @@
          this.#yearOptionsKey = "";
  
          this.replaceChildren(root);
