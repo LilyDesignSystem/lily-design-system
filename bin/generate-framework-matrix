@@ -166,7 +166,7 @@ function packageInfo(id) {
     const pkg = JSON.parse(read(`${dir}/package.json`));
     const peers = Object.entries(pkg.peerDependencies || {})
         .filter(([n]) => !/^(rxjs|react-dom|@solidjs\/web|@angular\/common)$/.test(n))
-        .map(([n, r]) => `${n} ${r}`)
+        .map(([n, r]) => `${n} ${r}${pkg.peerDependenciesMeta?.[n]?.optional ? " (optional)" : ""}`)
         .join(", ");
     return { name: pkg.name, version: pkg.version, supports: peers || "none (no framework)" };
 }
