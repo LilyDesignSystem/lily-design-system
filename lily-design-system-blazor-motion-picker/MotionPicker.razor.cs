@@ -101,6 +101,8 @@ public partial class MotionPicker : ComponentBase, IAsyncDisposable
     private readonly string _baseId = $"motion-picker-{Interlocked.Increment(ref _uid)}";
 
     private bool _initialised;
+    // Set by the first choice: start-up, which waits for the stored value, must not then undo it.
+    private bool _chosen;
 
     private string _keptValue = "";
     private bool _open;
@@ -196,16 +198,21 @@ public partial class MotionPicker : ComponentBase, IAsyncDisposable
             _initialised = true;
 
             var initial = await ResolveInitialAsync();
-            _keptValue = initial;
-            if (!string.IsNullOrEmpty(initial))
+
+            // A choice made while the stored one was being read stands (tasks.md P108-T1).
+            if (!_chosen)
             {
-                if (initial != Value)
+                _keptValue = initial;
+                if (!string.IsNullOrEmpty(initial))
                 {
-                    Value = initial;
-                    await ValueChanged.InvokeAsync(Value);
-                    StateHasChanged();
+                    if (initial != Value)
+                    {
+                        Value = initial;
+                        await ValueChanged.InvokeAsync(Value);
+                        StateHasChanged();
+                    }
+                    if (!_chosen) await ApplyMotionAsync(initial);
                 }
-                await ApplyMotionAsync(initial);
             }
         }
 
@@ -417,6 +424,7 @@ public partial class MotionPicker : ComponentBase, IAsyncDisposable
     public async Task SetMotionAsync(string slug)
     {
         if (string.IsNullOrEmpty(slug)) return;
+        _chosen = true;
         if (slug == Value)
         {
             await ApplyMotionAsync(slug);

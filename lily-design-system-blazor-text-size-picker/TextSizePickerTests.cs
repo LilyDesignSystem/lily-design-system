@@ -29,7 +29,34 @@ public class TextSizePickerTests : BunitContext
         Module.Mode = JSRuntimeMode.Loose;
     }
 
-    private IRenderedComponent<TextSizePicker> RenderDefault()
+    // The stored choice is read after the first render. A choice made while that read is under way stands: the starting
+    // value must not be applied, or kept, over it (tasks.md P108-T1).
+    [Fact]
+    public async Task A_Choice_Made_While_The_Stored_One_Is_Read_Stands()
+    {
+        var read = Module.Setup<string?>("readStorage", _ => true);
+        var cut = Render<TextSizePicker>(p => p
+            .Add(x => x.Label, "Text size")
+            .Add(x => x.Sizes, Sizes)
+            .Add(x => x.StorageKey, "kept"));
+
+        cut.Find(".text-size-picker-button").Click();
+        cut.FindAll(".text-size-picker-option")[1].Click();
+        var chosen = Assert.Single(Module.Invocations["applySize"]);
+        var value = cut.Instance.Value;
+
+        await cut.InvokeAsync(() => read.SetResult(null));
+        // Start-up resumes on the renderer's queue; nothing it does next is observable when it rightly does nothing.
+        await Task.Delay(250);
+        await cut.InvokeAsync(() => { });
+
+        Assert.Same(chosen.Arguments, Assert.Single(Module.Invocations["applySize"]).Arguments);
+        Assert.Equal(value, chosen.Arguments[0]?.ToString());
+        Assert.NotNull(chosen.Arguments[1]);
+        Assert.Equal(value, cut.Instance.Value);
+    }
+
+        private IRenderedComponent<TextSizePicker> RenderDefault()
         => Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes));

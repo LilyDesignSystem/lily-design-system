@@ -107,6 +107,8 @@ public partial class LocalePicker : ComponentBase, IAsyncDisposable
     private readonly string _baseId = $"locale-picker-{Interlocked.Increment(ref _uid)}";
 
     private bool _initialised;
+    // Set by the first choice: start-up, which waits for the stored value, must not then undo it.
+    private bool _chosen;
 
     private string _keptValue = "";
     private bool _open;
@@ -202,16 +204,21 @@ public partial class LocalePicker : ComponentBase, IAsyncDisposable
             _initialised = true;
 
             var initial = await ResolveInitialAsync();
-            _keptValue = initial;
-            if (!string.IsNullOrEmpty(initial))
+
+            // A choice made while the stored one was being read stands (tasks.md P108-T1).
+            if (!_chosen)
             {
-                if (initial != Value)
+                _keptValue = initial;
+                if (!string.IsNullOrEmpty(initial))
                 {
-                    Value = initial;
-                    await ValueChanged.InvokeAsync(Value);
-                    StateHasChanged();
+                    if (initial != Value)
+                    {
+                        Value = initial;
+                        await ValueChanged.InvokeAsync(Value);
+                        StateHasChanged();
+                    }
+                    if (!_chosen) await ApplyLocaleAsync(initial);
                 }
-                await ApplyLocaleAsync(initial);
             }
         }
 
@@ -418,6 +425,7 @@ public partial class LocalePicker : ComponentBase, IAsyncDisposable
     public async Task SetLocaleAsync(string code)
     {
         if (string.IsNullOrEmpty(code)) return;
+        _chosen = true;
         if (code == Value)
         {
             await ApplyLocaleAsync(code);

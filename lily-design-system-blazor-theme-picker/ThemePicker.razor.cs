@@ -175,6 +175,8 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
     private readonly string _baseId = $"theme-picker-{Interlocked.Increment(ref _uid)}";
 
     private bool _initialised;
+    // Set by the first choice: start-up, which waits for the stored value, must not then undo it.
+    private bool _chosen;
     private bool _open;
 
     /// <summary>Records an open or close the picker made, for <c>@bind-Open</c>.</summary>
@@ -400,17 +402,22 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
             _initialised = true;
 
             var initial = await ResolveInitialAsync();
-            if (!string.IsNullOrEmpty(initial))
+
+            // A choice made while the stored one was being read stands (tasks.md P108-T1).
+            if (!_chosen)
             {
-                if (initial != Value)
+                if (!string.IsNullOrEmpty(initial))
                 {
-                    Value = initial;
-                    await ValueChanged.InvokeAsync(Value);
-                    StateHasChanged();
+                    if (initial != Value)
+                    {
+                        Value = initial;
+                        await ValueChanged.InvokeAsync(Value);
+                        StateHasChanged();
+                    }
+                    // The starting choice is not written: nothing is stored until the choice changes.
+                    _keptChoice = initial;
+                    if (!_chosen) await ApplyThemeAsync(initial);
                 }
-                // The starting choice is not written: nothing is stored until the choice changes.
-                _keptChoice = initial;
-                await ApplyThemeAsync(initial);
             }
         }
 
@@ -627,6 +634,7 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
     public async Task SetThemeAsync(string slug)
     {
         if (string.IsNullOrEmpty(slug)) return;
+        _chosen = true;
         if (slug == Value)
         {
             await ApplyThemeAsync(slug);
@@ -658,6 +666,8 @@ public partial class ThemePicker : ComponentBase, IAsyncDisposable
         {
             _prefersDark ??= await ProbePrefersDarkAsync();
             await WatchColorSchemeAsync();
+            // Another choice was made while the device was asked: it has applied itself.
+            if (Value != choice) return;
             theme = ResolveTheme(choice, _prefersDark == true, SystemThemes);
         }
         else

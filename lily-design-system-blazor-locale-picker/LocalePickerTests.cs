@@ -28,7 +28,34 @@ public class LocalePickerTests : BunitContext
         Module.Mode = JSRuntimeMode.Loose;
     }
 
-    private IRenderedComponent<LocalePicker> RenderDefault()
+    // The stored choice is read after the first render. A choice made while that read is under way stands: the starting
+    // value must not be applied, or kept, over it (tasks.md P108-T1).
+    [Fact]
+    public async Task A_Choice_Made_While_The_Stored_One_Is_Read_Stands()
+    {
+        var read = Module.Setup<string?>("readStorage", _ => true);
+        var cut = Render<LocalePicker>(p => p
+            .Add(x => x.Label, "Language")
+            .Add(x => x.Locales, LocalesList)
+            .Add(x => x.StorageKey, "kept"));
+
+        cut.Find(".locale-picker-button").Click();
+        cut.FindAll(".locale-picker-option")[1].Click();
+        var chosen = Assert.Single(Module.Invocations["applyLocale"]);
+        var value = cut.Instance.Value;
+
+        await cut.InvokeAsync(() => read.SetResult(null));
+        // Start-up resumes on the renderer's queue; nothing it does next is observable when it rightly does nothing.
+        await Task.Delay(250);
+        await cut.InvokeAsync(() => { });
+
+        Assert.Same(chosen.Arguments, Assert.Single(Module.Invocations["applyLocale"]).Arguments);
+        Assert.Equal(value, chosen.Arguments[2]?.ToString());
+        Assert.NotNull(chosen.Arguments[3]);
+        Assert.Equal(value, cut.Instance.Value);
+    }
+
+        private IRenderedComponent<LocalePicker> RenderDefault()
         => Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList));

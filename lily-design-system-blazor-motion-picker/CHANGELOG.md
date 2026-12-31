@@ -4,6 +4,8 @@ All notable changes to this helper are documented in this file.
 
 ## Unreleased
 
+- **Fixed: a choice made in the first moments is kept** (tasks.md P108-T1). The picker reads the stored value after its first
+  render; a choice made before that read came back was replaced on the page, and in `Value`, by the default.
 - **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
   file of the package, `_content/LilyDesignSystem.Blazor.MotionPicker/MotionPicker.razor.js`, instead of text run through `eval`, which
   such a policy stopped without a word. Your app must serve static web assets, as the Blazor templates do. A script that cannot be

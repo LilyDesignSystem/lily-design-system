@@ -32,7 +32,34 @@ public class MotionPickerTests : BunitContext
         Module.Setup<bool>("prefersReducedMotion", _ => true).SetResult(false);
     }
 
-    private IRenderedComponent<MotionPicker> RenderDefault()
+    // The stored choice is read after the first render. A choice made while that read is under way stands: the starting
+    // value must not be applied, or kept, over it (tasks.md P108-T1).
+    [Fact]
+    public async Task A_Choice_Made_While_The_Stored_One_Is_Read_Stands()
+    {
+        var read = Module.Setup<string?>("readStorage", _ => true);
+        var cut = Render<MotionPicker>(p => p
+            .Add(x => x.Label, "Motion")
+            .Add(x => x.Motions, Motions)
+            .Add(x => x.StorageKey, "kept"));
+
+        cut.Find(".motion-picker-button").Click();
+        cut.FindAll(".motion-picker-option")[1].Click();
+        var chosen = Assert.Single(Module.Invocations["applyMotion"]);
+        var value = cut.Instance.Value;
+
+        await cut.InvokeAsync(() => read.SetResult(null));
+        // Start-up resumes on the renderer's queue; nothing it does next is observable when it rightly does nothing.
+        await Task.Delay(250);
+        await cut.InvokeAsync(() => { });
+
+        Assert.Same(chosen.Arguments, Assert.Single(Module.Invocations["applyMotion"]).Arguments);
+        Assert.Equal(value, chosen.Arguments[0]?.ToString());
+        Assert.NotNull(chosen.Arguments[1]);
+        Assert.Equal(value, cut.Instance.Value);
+    }
+
+        private IRenderedComponent<MotionPicker> RenderDefault()
         => Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions));
