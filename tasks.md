@@ -72,6 +72,7 @@ Codeberg repositories no longer answer ("Cannot find repository"). Confirm each 
 
 1. P50-T6, the rest: runners for Blazor (a C# reading of the table), Alpine.js, the Nunjucks client script, Swift and Kotlin; then
    running the table against the packed packages rather than source.
+
 2. P12-T11, the Blazor port of the grid rules (C#, no shared code).
 
 **Waiting for the maintainer:**
@@ -194,6 +195,7 @@ All items below are done and verified (suites green, `bin/test`, `bin/check-cove
       `spy` (P10-T15); `theme-toggle` and `native-select` are partly answered by the theme-picker's `variant="select"`
       (P18-T12). The rest have no design pass.)_
       Verify: each remaining name has a dated add / recipe / decline decision in this item.
+
 ---
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P9-T1, P9-T2, P9-T3, P9-T4, P9-T5, P9-T6, P9-T7, P9-T8, P9-T9, P9-T10, P9-T11, P9-T13, P9-T14, P9-T15, P9-T16._
@@ -303,9 +305,9 @@ closing a task.
   - Record both in `spec/free-open-source-funding`.
   - Spec item 8.
   - Verify: one application submitted, with its date and outcome recorded.
-      Action: Write any funding application yourself.
-      Advice: NLnet accepts no proposal written by AI, so an agent can only gather facts for it.
-      Blocks: a paid accessibility audit (P25-T13).
+    Action: Write any funding application yourself.
+    Advice: NLnet accepts no proposal written by AI, so an agent can only gather facts for it.
+    Blocks: a paid accessibility audit (P25-T13).
 - [ ] **P16-T9 Fill the screen-reader matrix.**
   - At least two combinations (for example VoiceOver with Safari on macOS, and VoiceOver on iOS) for all 20 rows of
     `docs/screen-reader-matrix.md`, with versions and an issue or PR per cell.
@@ -415,6 +417,7 @@ below was built when the phase was written. Marked unverified in that topic: re-
       Decision: Try Angular's own accessibility package, `@angular/aria`, for one component?
       Advice: yes, as a measured trial only, once it is marked stable.
       Blocks: nothing.
+
 Notes for P22-T11, T15, T16, T17, T19, T23, T26 and the P16 support policy are in
 [the topic](spec/lessons/design-system-survey/index.md#notes-for-existing-tasks); read them when picking up those tasks.
 
@@ -768,14 +771,16 @@ Same order as Phase 44; the two can run side by side once P43 is done.
       on an emulator, ATF and the size sweep.)_
       _(2026-11-22: ATF runs. `AccessibilityChecksTest` (androidTest, `enableAccessibilityChecks()`) checks the catalog and every
       detail view on the `Pixel_10_API_37` emulator, and passes at font scale 1.0 and 2.0 (`adb shell settings put system
+
 font_scale 2.0`). Its first run found the catalog's search field 44dp tall; it now has the 48dp minimum. Still to do: the
       320dp and large-window size sweep, and running ATF on each component's own composable in `lily-compose`.)_
+
 - [ ] **P45-T6 Publish to Maven Central.** Prepared 2026-11-23: `maven-publish` and `signing` on `lily-core`, `lily-compose`, `lily-compose-themes` and `lily-compose-examples` (POM with name, description, url, the seven licences at the recipient's option, developer and scm; an empty javadoc jar; signing only when `SIGNING_KEY` is set), and `bin/publish-kotlin` (`--dry-run` builds every publication into `build/repo` and checks each POM, which passes; a real run needs `CENTRAL_USERNAME`, `CENTRAL_PASSWORD`, `SIGNING_KEY`, `SIGNING_PASSWORD` and a green receipt). Not done, and not mine to do: verify the `io.github.lilydesignsystem` namespace in the Central Portal, make a Portal token and a signing key. Original: Verify the `io.github.lilydesignsystem` namespace (or a domain the project owns),
       sign artifacts, add `bin/publish-kotlin` publishing from the monorepo like `bin/publish-helpers`, and extend
       `bin/check-package-metadata` and `bin/verify-published` to the POMs. Ask before the first publish.
       Verify: a fresh Android Studio project resolves the release from Maven Central and builds.
 - [ ] **P45-T7 Skill, docs and `bin/ci`.** `lily-design-system-kotlin-skill`; a Kotlin tab on the docs site; `bin/ci --job
-kotlin` (JVM) and `--job kotlin-emulator` (ATF); Android columns in the screen-reader matrix (TalkBack, Switch Access,
+    kotlin` (JVM) and `--job kotlin-emulator` (ATF); Android columns in the screen-reader matrix (TalkBack, Switch Access,
       Voice Access, hardware keyboard).
       Verify: both jobs pass locally.
       _(2026-12-28: `bin/ci --job kotlin` passes and runs in CI; `lily-design-system-kotlin-skill` added, its sample compiled
@@ -858,6 +863,7 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       and verify the dismissal callback. Four isolated faults failed as expected on iOS 26.1. Blank words failed
       HC-T5, a missed conflict HC-T6, a frozen status HC-T1 to HC-T3 and a constant card identity HC-T8.
       SwiftUI shares the HC-T6 step 3 exception with Android. Keep this open pending the decision above.)_
+
 ### Examples, privacy and release
 
 - [ ] **P50-T9 What replay and error tools receive.** An independent check of custom-element host attributes and DOM updates
@@ -870,11 +876,13 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
 - [ ] **P50-T11 Clinical users and assistive technology on a change.** A clinician and an assistive-technology user review a corrected
       result and an alert, by keyboard only, at high zoom, with a long translated label. With P49-T9. _(Needs people.)_
       Verify: what was identified, announced and misunderstood, and the retest.
+
 ### From the Mistral audits: open
 
 - [ ] **P50-T12 A quick start per framework.** `INSTALL.md` is generic. Verify: an outside reader renders a component in five minutes. _(2026-11-29: `INSTALL.md` now has a quick start for all ten catalogs (Solid, Web Components and Alpine.js added, each from its package's own documented usage), the requirements of each, and the published versions with their `next` tags as of today; the HTML section named the Alpine identifiers package and now names `html-headless-identifiers`. Open: the Verify, an outside reader timed on each.)_
 - [ ] **P50-T17 Screen-reader testing for newcomers.** Fold what is useful in the Mistral guide (one component, one combination) into
       `docs/screen-reader-session.md`, after checking its VoiceOver commands, some of which look wrong. Verify: followed once for real.
+
 ### For the maintainer
 
 - [ ] **P50-T26 Decide which of these to take up.** People or money: an external WCAG and security audit, grants and sponsors, a second
@@ -1065,6 +1073,7 @@ catalogs lack four parts the mobile catalog marks as Lily's.
       Decision: Build the clinician's half of the pre-operative assessment tutorial?
       Advice: after a reader has tried the patient's half.
       Blocks: nothing.
+
 ---
 
 Lily™ and Lily Design System™ are trademarks.
@@ -1137,6 +1146,7 @@ need a changelog entry; publishing waits for the maintainer.
       Decision: What should a Gantt chart do with an impossible date, such as 30 February?
       Advice: treat the task as unscheduled, as the critical path already does: no bar, no move, no variance.
       Blocks: Gantt charts that never move a task because of bad data.
+
 The report also listed what it did not cover: other browsers, assistive technology and native devices.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P65-T1, P65-T2, P65-T3, P65-T4, P65-T5, P65-T6, P65-T7, P65-T8, P65-T9, P65-T10, P65-T11, P65-T12, P65-T13, P65-T14, P65-T15, P65-T16, P65-T17, P65-T18, P65-T19, P65-T20, P65-T25, P65-T21, P65-T22, P65-T27, P65-T28, P65-T29, P65-T30, P65-T24._
@@ -1447,13 +1457,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
 - [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
       cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
       files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
-- [x] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
-      `bin/release` already reads) and the other jobs skip. `bin/check-ci-green` accepts a job skipped as unaffected, or a
-      release commit always gets the full run, so a publish still rests on full CI for what it ships.
-      Done 2026-12-31: `bin/affected-jobs` (tested by `bin/affected-jobs.test`), measured from the last commit that passed. A changed package
-      version, a run by hand and a weekly run need every job; `bin/check-ci-green` still refuses a run that skipped one.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P85-T1, P85-T2, P85-T3, P85-T4, P85-T5, P85-T6, P85-T7, P85-T8, P85-T9, P85-T10, P85-T11, P85-T12, P85-T14, P85-T15, P85-T16, P85-T17, P85-T18, P85-T34, P85-T35, P85-T36, P85-T19, P85-T20, P85-T23, P85-T24, P85-T37, P85-T25, P85-T26, P85-T31, P85-T29, P85-T30, P85-T22, P85-T21, P85-T13, P85-T32, P85-T33._
+_Done, now in [tasks-archive.md](tasks-archive.md): P85-T1, P85-T2, P85-T3, P85-T4, P85-T5, P85-T6, P85-T7, P85-T8, P85-T9, P85-T10, P85-T11, P85-T12, P85-T14, P85-T15, P85-T16, P85-T17, P85-T18, P85-T34, P85-T35, P85-T36, P85-T19, P85-T20, P85-T23, P85-T24, P85-T37, P85-T25, P85-T26, P85-T31, P85-T29, P85-T30, P85-T22, P85-T21, P85-T13, P85-T32, P85-T33, P85-T28._
 
 ## Phase 86 — Svelte review (2026-12-15)
 
@@ -1523,6 +1528,7 @@ Breaking work, before 1.0:
       `onsearch`) and half camel case (`onSelect`, `onDismiss`, `onAdd`, `onChange`, `onEscape`), and the same event has both:
       `ondismiss` on StickyPromoBanner, `onDismiss` on Coachmark and DecisionSupportCard; `onadd` on TagInputDiv, `onAdd`
       on RepeatableFieldset. Proposed: lower case throughout, before 1.0. It is breaking, so it waits for the maintainer.
+
 Quality, before the release candidate:
 
 - [ ] P87-T7 Clinical safety: P86-T8 (conflict rendered before hydration) and every open hazard in
@@ -1535,6 +1541,7 @@ Quality, before the release candidate:
 - [ ] P87-T9 Screen-reader record: VoiceOver with Safari, NVDA with Firefox and JAWS with Chrome over the composed example
       pages, per AGENTS/accessibility.md, with what was found. Checklist written 2026-12-16:
       docs/screen-reader-checklist.md (15 pages, keys, a record table); the sessions themselves need a person.
+
 Before the release candidate, from the Roadmaps plan A1 to A3 (2026-12-16; assessed against the code that day):
 
 Release:
@@ -1558,6 +1565,7 @@ first, then the other nine data-grid catalogs.
 - [ ] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
       for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
       TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort.
+
 Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
 model, fuzzy ranking, a feature registry with gated types, devtools.
 
@@ -1831,6 +1839,7 @@ other date-time-picker and calendar catalogs.
       browser test by touch, by keyboard and by mouse.
 - [ ] (the questions are in the script as rows 38 and 39, 2026-12-18; the sessions need a person) **P97-T7 Screen-reader sessions:** add two questions to `docs/screen-reader-session.md`: the day grid against a plain
       table of buttons, and how a date range's dash is read.
+
 Declined, with the reason in the lessons page: Cally as a dependency, English fallback words, a Monday default, `Date` objects
 in events.
 
@@ -1870,6 +1879,7 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P99-T1, P99-T2, P99-T3, P99-
 - [ ] **P102-T7 Reconcile dependency ranges.** `pnpm deps:check` still flags the TypeScript toolchains, the Eleventy
       Nunjucks alias, Svelte packaging pins and internal dependency ranges. Preserve documented compatibility when
       reconciling them. Check frozen installs and the packed consumers before tightening any public range.
+
 ### 0.10.0 release handoff — 27 December 2026
 
 - **P102-T4** — [Release and tag](https://github.com/LilyDesignSystem/lily-design-system/releases/tag/v0.10.0)
@@ -1938,6 +1948,7 @@ Phase 101 (all done), and most 25 December findings are fixed (see CHANGELOG). T
       Still open: `lily-alpine.js` had 35 uncovered lines for 36 in one loaded local run (floor `alpine-headless` 795,
       measured 794); eight more runs all gave 36.
       Verify: three CI runs of the same commit agree.
+
 Already tracked elsewhere: coverage floors (P99-T9) and the AngleSharp advisory in the Blazor test projects (P102-T2).
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P105-T1, P105-T2, P105-T3._

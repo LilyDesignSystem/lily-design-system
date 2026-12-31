@@ -65,7 +65,12 @@ function archive(tasks, archived) {
         }
         const [, number] = heading.match(PHASE);
         add(`## From Phase ${number} — ${heading.replace(PHASE, "")}`, movable.map((block) => trimmed(block.lines)).join("\n"));
-        const left = blocks.filter((block) => !movable.includes(block)).flatMap((block) => block.lines);
+        const left = [];
+        for (const block of blocks.filter((other) => !movable.includes(other))) {
+            // A paragraph straight after a task would belong to it: the empty line between them may have gone with a moved task.
+            if (block.done === undefined && left.at(-1)?.trim() && block.lines[0]?.trim()) left.push("");
+            left.push(...block.lines);
+        }
         const note = left.findIndex((line) => line.startsWith(NOTE));
         const before = note === -1 ? [] : left[note].slice(NOTE.length, -2).trim().split(", ");
         const line = `${NOTE} ${[...before, ...movable.map((block) => block.id)].join(", ")}._`;

@@ -3218,6 +3218,7 @@ autocomplete="off">` / `<span aria-label="…">`), plus real
   24-component one), and Web Components' own internal narrative docs
   (`index.md`/`AGENTS.md`/`INSTALL.md`/`spec/index.md`/`NEWS.md`)
   still stating a stale "456 of 491, no open backlog" framing.
+
 - [x] **P8-T15 Twelve more national personal identifiers, round two**
       (24 new components: 12 types × `-input`/`-view`), researched and
       sourced 2026-09-22, extending the 58-type / 116-component catalog
@@ -3317,6 +3318,7 @@ number-input.ts`/`view.ts` pattern, `index.ts` barrel regenerated
   — the same light-touch scope P8-T13 used, not chasing every
   skill-repo mention. Nothing committed to git; awaiting the user's
   go-ahead.
+
 - [x] **P8-T16 angular-headless's index.ts barrel is missing every
       national-identifier export.** Found 2026-09-25 while investigating
       Dependabot CI failures: unlike svelte/react/vue/web-components-
@@ -6152,6 +6154,11 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       declares `"sideEffects": false`; a test build drops from 5,499 to 475 bytes. `tree-shaking.test.ts` builds a consumer
       bundle: no `rebeccapurple` and no component for `normalizeHex`, the table kept for `nameOfColor` (bite-checked
       without each change).
+- [x] P85-T28 Faster CI, 2 of 4: a first CI job maps changed paths to the affected packages (the package graph
+      `bin/release` already reads) and the other jobs skip. `bin/check-ci-green` accepts a job skipped as unaffected, or a
+      release commit always gets the full run, so a publish still rests on full CI for what it ships.
+      Done 2026-12-31: `bin/affected-jobs` (tested by `bin/affected-jobs.test`), measured from the last commit that passed. A changed package
+      version, a run by hand and a weekly run need every job; `bin/check-ci-green` still refuses a run that skipped one.
 
 ## From Phase 86 — Svelte review (2026-12-15)
 

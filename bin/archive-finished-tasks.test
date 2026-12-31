@@ -54,4 +54,8 @@ assert.deepStrictEqual(later.moved, ["P2-T2"]);
 assert.ok(later.tasks.includes("P2-T1, P2-T3, P2-T5, P2-T2._"));
 assert.ok(later.archive.indexOf("P2-T2 Open") > later.archive.indexOf("P2-T3 Plain"));
 assert.ok(later.archive.indexOf("P2-T2 Open") < later.archive.indexOf("## Phase 9"));
+
+// A paragraph after a moved task does not become part of the open task that is now above it.
+const above = archive("# T\n\n## Phase 3 — P\n\n- [ ] **P3-T1 Open.** One\n- [x] **P3-T2 Done.** Two\n\nA remark.\n", "# A\n");
+assert.ok(above.tasks.includes("- [ ] **P3-T1 Open.** One\n\nA remark."), above.tasks);
 console.log("archive-finished-tasks.test: OK");
