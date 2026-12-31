@@ -98,7 +98,7 @@ actually live.
 - [components.tsv](https://github.com/LilyDesignSystem/lily-design-system/blob/main/components.tsv):
   the canonical 674-component catalog (slug, PascalCase name, description).
 - [Canonical monorepo](https://github.com/LilyDesignSystem/lily-design-system):
-  277 `lily-design-system-*` subprojects (10 web headless libraries, 10 national
+  278 `lily-design-system-*` subprojects (10 web headless libraries, 10 national
   identifier add-ons, 9 web + 2 native example apps, 202 helper packages, 3
   native mobile libraries, 3 framework-neutral packages, and 38 Claude Skills),
   the `bin/` tooling, and full change history.

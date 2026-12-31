@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 278 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 4 framework-neutral packages (`@lilydesignsystem/core`, `@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
+**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 278 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 4 framework-neutral packages (`@lilydesignsystem/core`, `@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 38 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
 
 ## Scope
 
@@ -47,11 +47,15 @@ lily-design-system/                              ← canonical catalog + tools
 ├── lily-design-system-themes/                   ← @lilydesignsystem/themes (npm): packages the root themes/
 ├── lily-design-system-locale-translations/      ← @lilydesignsystem/locale-translations (npm): label packs, zone names, locale data
 ├── lily-design-system-pattern-testers/          ← @lilydesignsystem/pattern-testers (npm): APG pattern testers
-├── lily-design-system-*-skill/                  ← 35 Claude Skill packages & task playbooks (see agent-skills)
+├── lily-design-system-*-skill/                  ← 38 Claude Skill packages & task playbooks (see agent-skills)
 └── lilydesignsystem.github.io/                  ← the docs site (SvelteKit, GitHub Pages)
 ```
 
 ## The 231 implementation subprojects
+
+[subprojects.tsv](../../subprojects.tsv) lists every subproject once: kind, framework, registry, published name and the subprojects it
+depends on. `bin/generate-subprojects` writes it from the directories and their manifests, so a new subproject needs no other edit; read
+it instead of matching directory names (P107-T7).
 
 | Framework | Headless library                           | Example app                                     |
 | --------- | ------------------------------------------ | ----------------------------------------------- |

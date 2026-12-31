@@ -89,15 +89,11 @@ const scriptFor = (dir) =>
 
 // Every published npm package at the top level, by directory.
 const all = new Map();
-for (const dir of fs
-    .readdirSync(top)
-    .filter((d) => d.startsWith("lily-design-system-"))
-    .sort()) {
-    const manifest = path.join(top, dir, "package.json");
-    if (!fs.existsSync(manifest)) continue;
-    const pkg = JSON.parse(fs.readFileSync(manifest, "utf8"));
-    if (pkg.private || !pkg.name?.startsWith("@lilydesignsystem/")) continue;
-    all.set(dir, { dir, name: pkg.name, version: pkg.version, pkg });
+for (const row of fs.readFileSync(path.join(top, "subprojects.tsv"), "utf8").trim().split("\n").slice(1)) {
+    const [dir, , , registry, name] = row.split("\t");
+    if (registry !== "npm") continue;
+    const pkg = JSON.parse(fs.readFileSync(path.join(top, dir, "package.json"), "utf8"));
+    all.set(dir, { dir, name, version: pkg.version, pkg });
 }
 if (only)
     for (const d of only)

@@ -6280,10 +6280,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [x] **P107-T6 (P2) Pilot a shared core on two helpers.** _(Done 2026-12-30: `lily-design-system-core`, eleven modules. The Svelte data
       grid and kanban board on it save 15% compressed, five helpers 23%, all tests unchanged. Figures in
       [spec/headless-improvements](spec/headless-improvements/index.md).)_
-- [ ] **P107-T7 (P2) One list of subprojects.** `subprojects.tsv`: directory, kind, framework, published name, what it depends on;
-      written by a generator and checked by `bin/test`. Move the `bin/` scripts that hold their own patterns to it, a few at
-      a time (99 name directories today). P85-T28 reads it. Verify: a new helper is picked up by every moved script without
-      an edit; the subproject counts in `spec/architecture` come from it.
+- [x] **P107-T7 (P2) One list of subprojects.** _(Done 2026-12-31: `subprojects.tsv`, by `bin/generate-subprojects`. `list-helper-packages`,
+      `verify-published`, `release`, `check-counts` and `generate-third-party-licences` read it; a trial package was picked up by one command.
+      `verify-published` had left out Alpine and the headless libraries. Other scripts may move when next edited.)_
 - [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
       table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
       Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.

@@ -30,7 +30,7 @@ const add = (eco, dep, by) => {
 };
 let npmCount = 0;
 let nugetCount = 0;
-const subprojects = fs.readdirSync(top).filter((d) => d.startsWith("lily-design-system-")).sort();
+const subprojects = read("subprojects.tsv").trim().split("\n").slice(1).map((row) => row.split("\t")[0]);
 for (const sub of subprojects) {
     const pj = path.join(sub, "package.json");
     if (fs.existsSync(path.join(top, pj))) {

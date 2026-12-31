@@ -1,0 +1,279 @@
+directory	kind	framework	registry	name	depends_on
+lily-design-system-add-component	skill	-	-	-	-
+lily-design-system-alpine-calendar	helper	alpine	npm	@lilydesignsystem/alpine-calendar	-
+lily-design-system-alpine-data-grid	helper	alpine	npm	@lilydesignsystem/alpine-data-grid	-
+lily-design-system-alpine-examples	example	alpine	-	-	-
+lily-design-system-alpine-gantt-chart	helper	alpine	npm	@lilydesignsystem/alpine-gantt-chart	-
+lily-design-system-alpine-headless	headless	alpine	npm	@lilydesignsystem/alpine-headless	-
+lily-design-system-alpine-headless-identifiers	identifiers	alpine	npm	@lilydesignsystem/alpine-headless-identifiers	-
+lily-design-system-alpine-headless-skill	skill	alpine	-	-	-
+lily-design-system-alpine-kanban-board	helper	alpine	npm	@lilydesignsystem/alpine-kanban-board	-
+lily-design-system-alpine-markdown-editor	helper	alpine	npm	@lilydesignsystem/alpine-markdown-editor	-
+lily-design-system-alpine-org-editor	helper	alpine	npm	@lilydesignsystem/alpine-org-editor	-
+lily-design-system-angular-calendar	helper	angular	npm	@lilydesignsystem/angular-calendar	lily-design-system-angular-date-time-picker lily-design-system-angular-headless
+lily-design-system-angular-color-picker	helper	angular	npm	@lilydesignsystem/angular-color-picker	-
+lily-design-system-angular-data-grid	helper	angular	npm	@lilydesignsystem/angular-data-grid	lily-design-system-angular-headless
+lily-design-system-angular-date-time-picker	helper	angular	npm	@lilydesignsystem/angular-date-time-picker	lily-design-system-angular-headless
+lily-design-system-angular-examples	example	angular	-	-	lily-design-system-angular-locale-picker lily-design-system-angular-locale-translations lily-design-system-angular-text-size-picker lily-design-system-angular-theme-picker
+lily-design-system-angular-filter	helper	angular	npm	@lilydesignsystem/angular-filter	-
+lily-design-system-angular-gantt-chart	helper	angular	npm	@lilydesignsystem/angular-gantt-chart	lily-design-system-angular-date-time-picker lily-design-system-angular-headless
+lily-design-system-angular-headless	headless	angular	npm	@lilydesignsystem/angular-headless	-
+lily-design-system-angular-headless-identifiers	identifiers	angular	npm	@lilydesignsystem/angular-headless-identifiers	-
+lily-design-system-angular-headless-skill	skill	angular	-	-	-
+lily-design-system-angular-helpers-skill	skill	angular	-	-	-
+lily-design-system-angular-kanban-board	helper	angular	npm	@lilydesignsystem/angular-kanban-board	lily-design-system-angular-headless
+lily-design-system-angular-link-picker	helper	angular	npm	@lilydesignsystem/angular-link-picker	lily-design-system-angular-headless
+lily-design-system-angular-locale-picker	helper	angular	npm	@lilydesignsystem/angular-locale-picker	lily-design-system-angular-headless
+lily-design-system-angular-locale-translations	helper	angular	npm	@lilydesignsystem/angular-locale-translations	-
+lily-design-system-angular-markdown-editor	helper	angular	npm	@lilydesignsystem/angular-markdown-editor	-
+lily-design-system-angular-menu-picker	helper	angular	npm	@lilydesignsystem/angular-menu-picker	lily-design-system-angular-headless
+lily-design-system-angular-motion-picker	helper	angular	npm	@lilydesignsystem/angular-motion-picker	lily-design-system-angular-headless
+lily-design-system-angular-org-editor	helper	angular	npm	@lilydesignsystem/angular-org-editor	-
+lily-design-system-angular-picker-bar	helper	angular	npm	@lilydesignsystem/angular-picker-bar	lily-design-system-angular-link-picker lily-design-system-angular-locale-picker lily-design-system-angular-search-picker lily-design-system-angular-share-picker lily-design-system-angular-text-size-picker lily-design-system-angular-theme-picker lily-design-system-angular-time-zone-picker
+lily-design-system-angular-record-editor	helper	angular	npm	@lilydesignsystem/angular-record-editor	-
+lily-design-system-angular-search-picker	helper	angular	npm	@lilydesignsystem/angular-search-picker	lily-design-system-angular-headless
+lily-design-system-angular-settings-picker	helper	angular	npm	@lilydesignsystem/angular-settings-picker	lily-design-system-angular-headless
+lily-design-system-angular-share-picker	helper	angular	npm	@lilydesignsystem/angular-share-picker	lily-design-system-angular-headless
+lily-design-system-angular-skill	skill	angular	-	-	-
+lily-design-system-angular-text-size-picker	helper	angular	npm	@lilydesignsystem/angular-text-size-picker	lily-design-system-angular-headless
+lily-design-system-angular-theme-picker	helper	angular	npm	@lilydesignsystem/angular-theme-picker	lily-design-system-angular-headless
+lily-design-system-angular-time-zone-picker	helper	angular	npm	@lilydesignsystem/angular-time-zone-picker	lily-design-system-angular-headless
+lily-design-system-blazor-calendar	helper	blazor	nuget	LilyDesignSystem.Blazor.Calendar	lily-design-system-blazor-data-grid lily-design-system-blazor-date-time-picker lily-design-system-blazor-headless
+lily-design-system-blazor-color-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.ColorPicker	-
+lily-design-system-blazor-data-grid	helper	blazor	nuget	LilyDesignSystem.Blazor.DataGrid	lily-design-system-blazor-headless
+lily-design-system-blazor-date-time-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.DateTimePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-filter	helper	blazor	nuget	LilyDesignSystem.Blazor.Filter	lily-design-system-blazor-data-grid
+lily-design-system-blazor-gantt-chart	helper	blazor	nuget	LilyDesignSystem.Blazor.GanttChart	lily-design-system-blazor-data-grid lily-design-system-blazor-date-time-picker lily-design-system-blazor-headless
+lily-design-system-blazor-headless	headless	blazor	nuget	LilyDesignSystem.Blazor.Headless	-
+lily-design-system-blazor-headless-identifiers	identifiers	blazor	nuget	LilyDesignSystem.Blazor.Headless.Identifiers	lily-design-system-blazor-headless
+lily-design-system-blazor-headless-skill	skill	blazor	-	-	-
+lily-design-system-blazor-helpers-skill	skill	blazor	-	-	-
+lily-design-system-blazor-kanban-board	helper	blazor	nuget	LilyDesignSystem.Blazor.KanbanBoard	lily-design-system-blazor-data-grid lily-design-system-blazor-headless
+lily-design-system-blazor-link-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.LinkPicker	lily-design-system-blazor-headless
+lily-design-system-blazor-locale-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.LocalePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-locale-translations	helper	blazor	nuget	LilyDesignSystem.Blazor.LocaleTranslations	lily-design-system-locale-translations
+lily-design-system-blazor-markdown-editor	helper	blazor	nuget	LilyDesignSystem.Blazor.MarkdownEditor	-
+lily-design-system-blazor-menu-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.MenuPicker	lily-design-system-blazor-headless
+lily-design-system-blazor-motion-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.MotionPicker	lily-design-system-blazor-headless
+lily-design-system-blazor-org-editor	helper	blazor	nuget	LilyDesignSystem.Blazor.OrgEditor	-
+lily-design-system-blazor-picker-bar	helper	blazor	nuget	LilyDesignSystem.Blazor.PickerBar	lily-design-system-blazor-link-picker lily-design-system-blazor-locale-picker lily-design-system-blazor-search-picker lily-design-system-blazor-share-picker lily-design-system-blazor-text-size-picker lily-design-system-blazor-theme-picker lily-design-system-blazor-time-zone-picker
+lily-design-system-blazor-search-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.SearchPicker	lily-design-system-blazor-headless
+lily-design-system-blazor-settings-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.SettingsPicker	lily-design-system-blazor-headless
+lily-design-system-blazor-share-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.SharePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-skill	skill	blazor	-	-	-
+lily-design-system-blazor-text-size-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.TextSizePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-theme-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.ThemePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-time-zone-picker	helper	blazor	nuget	LilyDesignSystem.Blazor.TimeZonePicker	lily-design-system-blazor-headless
+lily-design-system-blazor-web-examples	example	blazor	-	-	lily-design-system-blazor-headless lily-design-system-blazor-headless-identifiers lily-design-system-blazor-locale-picker lily-design-system-blazor-locale-translations lily-design-system-blazor-text-size-picker lily-design-system-blazor-theme-picker
+lily-design-system-compose-journey	skill	-	-	-	-
+lily-design-system-core	neutral	-	npm	@lilydesignsystem/core	-
+lily-design-system-html-calendar	helper	html	npm	@lilydesignsystem/html-calendar	lily-design-system-html-date-time-picker
+lily-design-system-html-color-picker	helper	html	npm	@lilydesignsystem/html-color-picker	-
+lily-design-system-html-css-js-examples	example	html	-	-	lily-design-system-html-locale-translations
+lily-design-system-html-data-grid	helper	html	npm	@lilydesignsystem/html-data-grid	-
+lily-design-system-html-date-time-picker	helper	html	npm	@lilydesignsystem/html-date-time-picker	-
+lily-design-system-html-filter	helper	html	npm	@lilydesignsystem/html-filter	-
+lily-design-system-html-gantt-chart	helper	html	npm	@lilydesignsystem/html-gantt-chart	lily-design-system-html-date-time-picker
+lily-design-system-html-headless	headless	html	npm	@lilydesignsystem/html-headless	-
+lily-design-system-html-headless-identifiers	identifiers	html	npm	@lilydesignsystem/html-headless-identifiers	-
+lily-design-system-html-headless-skill	skill	html	-	-	-
+lily-design-system-html-helpers-skill	skill	html	-	-	-
+lily-design-system-html-kanban-board	helper	html	npm	@lilydesignsystem/html-kanban-board	lily-design-system-html-headless
+lily-design-system-html-link-picker	helper	html	npm	@lilydesignsystem/html-link-picker	-
+lily-design-system-html-locale-picker	helper	html	npm	@lilydesignsystem/html-locale-picker	lily-design-system-html-headless
+lily-design-system-html-locale-translations	helper	html	npm	@lilydesignsystem/html-locale-translations	-
+lily-design-system-html-markdown-editor	helper	html	npm	@lilydesignsystem/html-markdown-editor	-
+lily-design-system-html-menu-picker	helper	html	npm	@lilydesignsystem/html-menu-picker	-
+lily-design-system-html-motion-picker	helper	html	npm	@lilydesignsystem/html-motion-picker	lily-design-system-html-headless
+lily-design-system-html-org-editor	helper	html	npm	@lilydesignsystem/html-org-editor	-
+lily-design-system-html-picker-bar	helper	html	npm	@lilydesignsystem/html-picker-bar	lily-design-system-html-link-picker lily-design-system-html-locale-picker lily-design-system-html-search-picker lily-design-system-html-share-picker lily-design-system-html-text-size-picker lily-design-system-html-theme-picker lily-design-system-html-time-zone-picker
+lily-design-system-html-search-picker	helper	html	npm	@lilydesignsystem/html-search-picker	-
+lily-design-system-html-settings-picker	helper	html	npm	@lilydesignsystem/html-settings-picker	-
+lily-design-system-html-share-picker	helper	html	npm	@lilydesignsystem/html-share-picker	-
+lily-design-system-html-skill	skill	html	-	-	-
+lily-design-system-html-text-size-picker	helper	html	npm	@lilydesignsystem/html-text-size-picker	lily-design-system-html-headless
+lily-design-system-html-theme-picker	helper	html	npm	@lilydesignsystem/html-theme-picker	lily-design-system-html-headless
+lily-design-system-html-time-zone-picker	helper	html	npm	@lilydesignsystem/html-time-zone-picker	lily-design-system-html-headless
+lily-design-system-install	skill	-	-	-	-
+lily-design-system-kotlin	mobile	kotlin	maven	com.lilydesignsystem	-
+lily-design-system-kotlin-skill	skill	kotlin	-	-	-
+lily-design-system-locale-translations	neutral	-	npm	@lilydesignsystem/locale-translations	-
+lily-design-system-maintainer-skill	skill	-	-	-	-
+lily-design-system-maui	mobile	maui	nuget	LilyDesignSystem.Maui	-
+lily-design-system-maui-examples	example	maui	-	-	lily-design-system-blazor-headless lily-design-system-maui
+lily-design-system-maui-skill	skill	maui	-	-	-
+lily-design-system-migrate-from-bootstrap	skill	-	-	-	-
+lily-design-system-nunjucks-calendar	helper	nunjucks	npm	@lilydesignsystem/nunjucks-calendar	lily-design-system-nunjucks-date-time-picker lily-design-system-nunjucks-headless
+lily-design-system-nunjucks-color-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-color-picker	-
+lily-design-system-nunjucks-data-grid	helper	nunjucks	npm	@lilydesignsystem/nunjucks-data-grid	-
+lily-design-system-nunjucks-date-time-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-date-time-picker	-
+lily-design-system-nunjucks-eleventy-examples	example	nunjucks	-	-	lily-design-system-nunjucks-locale-translations
+lily-design-system-nunjucks-filter	helper	nunjucks	npm	@lilydesignsystem/nunjucks-filter	-
+lily-design-system-nunjucks-gantt-chart	helper	nunjucks	npm	@lilydesignsystem/nunjucks-gantt-chart	lily-design-system-nunjucks-date-time-picker lily-design-system-nunjucks-headless
+lily-design-system-nunjucks-headless	headless	nunjucks	npm	@lilydesignsystem/nunjucks-headless	-
+lily-design-system-nunjucks-headless-identifiers	identifiers	nunjucks	npm	@lilydesignsystem/nunjucks-headless-identifiers	-
+lily-design-system-nunjucks-headless-skill	skill	nunjucks	-	-	-
+lily-design-system-nunjucks-helpers-skill	skill	nunjucks	-	-	-
+lily-design-system-nunjucks-kanban-board	helper	nunjucks	npm	@lilydesignsystem/nunjucks-kanban-board	lily-design-system-nunjucks-headless lily-design-system-nunjucks-listbox-behavior
+lily-design-system-nunjucks-link-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-link-picker	-
+lily-design-system-nunjucks-listbox-behavior	helper	nunjucks	npm	@lilydesignsystem/nunjucks-listbox-behavior	-
+lily-design-system-nunjucks-locale-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-locale-picker	lily-design-system-nunjucks-listbox-behavior
+lily-design-system-nunjucks-locale-translations	helper	nunjucks	npm	@lilydesignsystem/nunjucks-locale-translations	-
+lily-design-system-nunjucks-markdown-editor	helper	nunjucks	npm	@lilydesignsystem/nunjucks-markdown-editor	-
+lily-design-system-nunjucks-menu-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-menu-picker	-
+lily-design-system-nunjucks-motion-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-motion-picker	lily-design-system-nunjucks-listbox-behavior
+lily-design-system-nunjucks-org-editor	helper	nunjucks	npm	@lilydesignsystem/nunjucks-org-editor	-
+lily-design-system-nunjucks-picker-bar	helper	nunjucks	npm	@lilydesignsystem/nunjucks-picker-bar	lily-design-system-nunjucks-link-picker lily-design-system-nunjucks-locale-picker lily-design-system-nunjucks-search-picker lily-design-system-nunjucks-share-picker lily-design-system-nunjucks-text-size-picker lily-design-system-nunjucks-theme-picker lily-design-system-nunjucks-time-zone-picker
+lily-design-system-nunjucks-search-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-search-picker	-
+lily-design-system-nunjucks-settings-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-settings-picker	-
+lily-design-system-nunjucks-share-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-share-picker	-
+lily-design-system-nunjucks-skill	skill	nunjucks	-	-	-
+lily-design-system-nunjucks-text-size-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-text-size-picker	lily-design-system-nunjucks-listbox-behavior
+lily-design-system-nunjucks-theme-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-theme-picker	lily-design-system-nunjucks-listbox-behavior
+lily-design-system-nunjucks-time-zone-picker	helper	nunjucks	npm	@lilydesignsystem/nunjucks-time-zone-picker	lily-design-system-nunjucks-listbox-behavior
+lily-design-system-pattern-testers	neutral	-	npm	@lilydesignsystem/pattern-testers	-
+lily-design-system-react-calendar	helper	react	npm	@lilydesignsystem/react-calendar	lily-design-system-react-date-time-picker lily-design-system-react-headless
+lily-design-system-react-color-picker	helper	react	npm	@lilydesignsystem/react-color-picker	-
+lily-design-system-react-data-grid	helper	react	npm	@lilydesignsystem/react-data-grid	lily-design-system-react-headless
+lily-design-system-react-date-time-picker	helper	react	npm	@lilydesignsystem/react-date-time-picker	lily-design-system-react-headless
+lily-design-system-react-filter	helper	react	npm	@lilydesignsystem/react-filter	-
+lily-design-system-react-gantt-chart	helper	react	npm	@lilydesignsystem/react-gantt-chart	lily-design-system-react-date-time-picker lily-design-system-react-headless
+lily-design-system-react-headless	headless	react	npm	@lilydesignsystem/react-headless	-
+lily-design-system-react-headless-identifiers	identifiers	react	npm	@lilydesignsystem/react-headless-identifiers	-
+lily-design-system-react-headless-skill	skill	react	-	-	-
+lily-design-system-react-helpers-skill	skill	react	-	-	-
+lily-design-system-react-kanban-board	helper	react	npm	@lilydesignsystem/react-kanban-board	lily-design-system-react-headless
+lily-design-system-react-link-picker	helper	react	npm	@lilydesignsystem/react-link-picker	lily-design-system-react-headless
+lily-design-system-react-locale-picker	helper	react	npm	@lilydesignsystem/react-locale-picker	lily-design-system-react-headless
+lily-design-system-react-locale-translations	helper	react	npm	@lilydesignsystem/react-locale-translations	-
+lily-design-system-react-markdown-editor	helper	react	npm	@lilydesignsystem/react-markdown-editor	-
+lily-design-system-react-menu-picker	helper	react	npm	@lilydesignsystem/react-menu-picker	lily-design-system-react-headless
+lily-design-system-react-motion-picker	helper	react	npm	@lilydesignsystem/react-motion-picker	lily-design-system-react-headless
+lily-design-system-react-next-examples	example	react	-	-	lily-design-system-react-locale-picker lily-design-system-react-locale-translations lily-design-system-react-text-size-picker lily-design-system-react-theme-picker
+lily-design-system-react-org-editor	helper	react	npm	@lilydesignsystem/react-org-editor	-
+lily-design-system-react-picker-bar	helper	react	npm	@lilydesignsystem/react-picker-bar	lily-design-system-react-link-picker lily-design-system-react-locale-picker lily-design-system-react-search-picker lily-design-system-react-share-picker lily-design-system-react-text-size-picker lily-design-system-react-theme-picker lily-design-system-react-time-zone-picker
+lily-design-system-react-record-editor	helper	react	npm	@lilydesignsystem/react-record-editor	-
+lily-design-system-react-search-picker	helper	react	npm	@lilydesignsystem/react-search-picker	lily-design-system-react-headless
+lily-design-system-react-settings-picker	helper	react	npm	@lilydesignsystem/react-settings-picker	lily-design-system-react-headless
+lily-design-system-react-share-picker	helper	react	npm	@lilydesignsystem/react-share-picker	lily-design-system-react-headless
+lily-design-system-react-skill	skill	react	-	-	-
+lily-design-system-react-text-size-picker	helper	react	npm	@lilydesignsystem/react-text-size-picker	lily-design-system-react-headless
+lily-design-system-react-theme-picker	helper	react	npm	@lilydesignsystem/react-theme-picker	lily-design-system-react-headless
+lily-design-system-react-time-zone-picker	helper	react	npm	@lilydesignsystem/react-time-zone-picker	lily-design-system-react-headless
+lily-design-system-skill	skill	-	-	-	-
+lily-design-system-solid-calendar	helper	solid	npm	@lilydesignsystem/solid-calendar	lily-design-system-solid-date-time-picker lily-design-system-solid-headless
+lily-design-system-solid-color-picker	helper	solid	npm	@lilydesignsystem/solid-color-picker	-
+lily-design-system-solid-data-grid	helper	solid	npm	@lilydesignsystem/solid-data-grid	lily-design-system-solid-headless
+lily-design-system-solid-date-time-picker	helper	solid	npm	@lilydesignsystem/solid-date-time-picker	lily-design-system-solid-headless
+lily-design-system-solid-examples	example	solid	-	-	lily-design-system-solid-headless lily-design-system-solid-headless-identifiers lily-design-system-solid-locale-picker lily-design-system-solid-locale-translations lily-design-system-solid-text-size-picker lily-design-system-solid-theme-picker
+lily-design-system-solid-filter	helper	solid	npm	@lilydesignsystem/solid-filter	-
+lily-design-system-solid-gantt-chart	helper	solid	npm	@lilydesignsystem/solid-gantt-chart	lily-design-system-solid-date-time-picker lily-design-system-solid-headless
+lily-design-system-solid-headless	headless	solid	npm	@lilydesignsystem/solid-headless	-
+lily-design-system-solid-headless-identifiers	identifiers	solid	npm	@lilydesignsystem/solid-headless-identifiers	-
+lily-design-system-solid-headless-skill	skill	solid	-	-	-
+lily-design-system-solid-helpers-skill	skill	solid	-	-	-
+lily-design-system-solid-kanban-board	helper	solid	npm	@lilydesignsystem/solid-kanban-board	lily-design-system-solid-headless
+lily-design-system-solid-link-picker	helper	solid	npm	@lilydesignsystem/solid-link-picker	lily-design-system-solid-headless
+lily-design-system-solid-locale-picker	helper	solid	npm	@lilydesignsystem/solid-locale-picker	lily-design-system-solid-headless
+lily-design-system-solid-locale-translations	helper	solid	npm	@lilydesignsystem/solid-locale-translations	-
+lily-design-system-solid-markdown-editor	helper	solid	npm	@lilydesignsystem/solid-markdown-editor	-
+lily-design-system-solid-menu-picker	helper	solid	npm	@lilydesignsystem/solid-menu-picker	lily-design-system-solid-headless
+lily-design-system-solid-motion-picker	helper	solid	npm	@lilydesignsystem/solid-motion-picker	lily-design-system-solid-headless
+lily-design-system-solid-org-editor	helper	solid	npm	@lilydesignsystem/solid-org-editor	-
+lily-design-system-solid-picker-bar	helper	solid	npm	@lilydesignsystem/solid-picker-bar	lily-design-system-solid-link-picker lily-design-system-solid-locale-picker lily-design-system-solid-search-picker lily-design-system-solid-share-picker lily-design-system-solid-text-size-picker lily-design-system-solid-theme-picker lily-design-system-solid-time-zone-picker
+lily-design-system-solid-record-editor	helper	solid	npm	@lilydesignsystem/solid-record-editor	-
+lily-design-system-solid-search-picker	helper	solid	npm	@lilydesignsystem/solid-search-picker	lily-design-system-solid-headless
+lily-design-system-solid-settings-picker	helper	solid	npm	@lilydesignsystem/solid-settings-picker	lily-design-system-solid-headless
+lily-design-system-solid-share-picker	helper	solid	npm	@lilydesignsystem/solid-share-picker	lily-design-system-solid-headless
+lily-design-system-solid-skill	skill	solid	-	-	-
+lily-design-system-solid-text-size-picker	helper	solid	npm	@lilydesignsystem/solid-text-size-picker	lily-design-system-solid-headless
+lily-design-system-solid-theme-picker	helper	solid	npm	@lilydesignsystem/solid-theme-picker	lily-design-system-solid-headless
+lily-design-system-solid-time-zone-picker	helper	solid	npm	@lilydesignsystem/solid-time-zone-picker	lily-design-system-solid-headless
+lily-design-system-svelte-calendar	helper	svelte	npm	@lilydesignsystem/svelte-calendar	lily-design-system-svelte-date-time-picker lily-design-system-svelte-headless
+lily-design-system-svelte-color-picker	helper	svelte	npm	@lilydesignsystem/svelte-color-picker	-
+lily-design-system-svelte-data-grid	helper	svelte	npm	@lilydesignsystem/svelte-data-grid	lily-design-system-svelte-headless
+lily-design-system-svelte-date-time-picker	helper	svelte	npm	@lilydesignsystem/svelte-date-time-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-filter	helper	svelte	npm	@lilydesignsystem/svelte-filter	-
+lily-design-system-svelte-gantt-chart	helper	svelte	npm	@lilydesignsystem/svelte-gantt-chart	lily-design-system-svelte-date-time-picker lily-design-system-svelte-headless
+lily-design-system-svelte-headless	headless	svelte	npm	@lilydesignsystem/svelte-headless	-
+lily-design-system-svelte-headless-identifiers	identifiers	svelte	npm	@lilydesignsystem/svelte-headless-identifiers	-
+lily-design-system-svelte-headless-skill	skill	svelte	-	-	-
+lily-design-system-svelte-helpers-skill	skill	svelte	-	-	-
+lily-design-system-svelte-kanban-board	helper	svelte	npm	@lilydesignsystem/svelte-kanban-board	lily-design-system-svelte-headless
+lily-design-system-svelte-link-picker	helper	svelte	npm	@lilydesignsystem/svelte-link-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-locale-picker	helper	svelte	npm	@lilydesignsystem/svelte-locale-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-locale-translations	helper	svelte	npm	@lilydesignsystem/svelte-locale-translations	-
+lily-design-system-svelte-markdown-editor	helper	svelte	npm	@lilydesignsystem/svelte-markdown-editor	-
+lily-design-system-svelte-menu-picker	helper	svelte	npm	@lilydesignsystem/svelte-menu-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-motion-picker	helper	svelte	npm	@lilydesignsystem/svelte-motion-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-org-editor	helper	svelte	npm	@lilydesignsystem/svelte-org-editor	-
+lily-design-system-svelte-picker-bar	helper	svelte	npm	@lilydesignsystem/svelte-picker-bar	lily-design-system-svelte-headless lily-design-system-svelte-link-picker lily-design-system-svelte-locale-picker lily-design-system-svelte-search-picker lily-design-system-svelte-share-picker lily-design-system-svelte-text-size-picker lily-design-system-svelte-theme-picker lily-design-system-svelte-time-zone-picker
+lily-design-system-svelte-record-editor	helper	svelte	npm	@lilydesignsystem/svelte-record-editor	-
+lily-design-system-svelte-search-picker	helper	svelte	npm	@lilydesignsystem/svelte-search-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-settings-picker	helper	svelte	npm	@lilydesignsystem/svelte-settings-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-share-picker	helper	svelte	npm	@lilydesignsystem/svelte-share-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-skill	skill	svelte	-	-	-
+lily-design-system-svelte-sveltekit-examples	example	svelte	-	-	lily-design-system-svelte-headless lily-design-system-svelte-kanban-board lily-design-system-svelte-locale-picker lily-design-system-svelte-locale-translations lily-design-system-svelte-text-size-picker lily-design-system-svelte-theme-picker
+lily-design-system-svelte-text-size-picker	helper	svelte	npm	@lilydesignsystem/svelte-text-size-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-theme-picker	helper	svelte	npm	@lilydesignsystem/svelte-theme-picker	lily-design-system-svelte-headless
+lily-design-system-svelte-time-zone-picker	helper	svelte	npm	@lilydesignsystem/svelte-time-zone-picker	lily-design-system-svelte-headless
+lily-design-system-swift	mobile	swift	swift	lily-design-system-swift	-
+lily-design-system-swift-examples	example	swift	-	-	lily-design-system-swift
+lily-design-system-swift-skill	skill	swift	-	-	-
+lily-design-system-theme	skill	-	-	-	-
+lily-design-system-themes	neutral	-	npm	@lilydesignsystem/themes	-
+lily-design-system-vue-calendar	helper	vue	npm	@lilydesignsystem/vue-calendar	lily-design-system-vue-date-time-picker lily-design-system-vue-headless
+lily-design-system-vue-color-picker	helper	vue	npm	@lilydesignsystem/vue-color-picker	-
+lily-design-system-vue-data-grid	helper	vue	npm	@lilydesignsystem/vue-data-grid	lily-design-system-vue-headless
+lily-design-system-vue-date-time-picker	helper	vue	npm	@lilydesignsystem/vue-date-time-picker	lily-design-system-vue-headless
+lily-design-system-vue-filter	helper	vue	npm	@lilydesignsystem/vue-filter	-
+lily-design-system-vue-gantt-chart	helper	vue	npm	@lilydesignsystem/vue-gantt-chart	lily-design-system-vue-date-time-picker lily-design-system-vue-headless
+lily-design-system-vue-headless	headless	vue	npm	@lilydesignsystem/vue-headless	-
+lily-design-system-vue-headless-identifiers	identifiers	vue	npm	@lilydesignsystem/vue-headless-identifiers	-
+lily-design-system-vue-headless-skill	skill	vue	-	-	-
+lily-design-system-vue-helpers-skill	skill	vue	-	-	-
+lily-design-system-vue-kanban-board	helper	vue	npm	@lilydesignsystem/vue-kanban-board	lily-design-system-vue-headless
+lily-design-system-vue-link-picker	helper	vue	npm	@lilydesignsystem/vue-link-picker	lily-design-system-vue-headless
+lily-design-system-vue-locale-picker	helper	vue	npm	@lilydesignsystem/vue-locale-picker	lily-design-system-vue-headless
+lily-design-system-vue-locale-translations	helper	vue	npm	@lilydesignsystem/vue-locale-translations	-
+lily-design-system-vue-markdown-editor	helper	vue	npm	@lilydesignsystem/vue-markdown-editor	-
+lily-design-system-vue-menu-picker	helper	vue	npm	@lilydesignsystem/vue-menu-picker	lily-design-system-vue-headless
+lily-design-system-vue-motion-picker	helper	vue	npm	@lilydesignsystem/vue-motion-picker	lily-design-system-vue-headless
+lily-design-system-vue-nuxt-examples	example	vue	-	-	lily-design-system-vue-locale-picker lily-design-system-vue-locale-translations lily-design-system-vue-text-size-picker lily-design-system-vue-theme-picker
+lily-design-system-vue-org-editor	helper	vue	npm	@lilydesignsystem/vue-org-editor	-
+lily-design-system-vue-picker-bar	helper	vue	npm	@lilydesignsystem/vue-picker-bar	lily-design-system-vue-link-picker lily-design-system-vue-locale-picker lily-design-system-vue-search-picker lily-design-system-vue-share-picker lily-design-system-vue-text-size-picker lily-design-system-vue-theme-picker lily-design-system-vue-time-zone-picker
+lily-design-system-vue-record-editor	helper	vue	npm	@lilydesignsystem/vue-record-editor	-
+lily-design-system-vue-search-picker	helper	vue	npm	@lilydesignsystem/vue-search-picker	lily-design-system-vue-headless
+lily-design-system-vue-settings-picker	helper	vue	npm	@lilydesignsystem/vue-settings-picker	lily-design-system-vue-headless
+lily-design-system-vue-share-picker	helper	vue	npm	@lilydesignsystem/vue-share-picker	lily-design-system-vue-headless
+lily-design-system-vue-skill	skill	vue	-	-	-
+lily-design-system-vue-text-size-picker	helper	vue	npm	@lilydesignsystem/vue-text-size-picker	lily-design-system-vue-headless
+lily-design-system-vue-theme-picker	helper	vue	npm	@lilydesignsystem/vue-theme-picker	lily-design-system-vue-headless
+lily-design-system-vue-time-zone-picker	helper	vue	npm	@lilydesignsystem/vue-time-zone-picker	lily-design-system-vue-headless
+lily-design-system-web-components-calendar	helper	web-components	npm	@lilydesignsystem/web-components-calendar	lily-design-system-web-components-date-time-picker
+lily-design-system-web-components-color-picker	helper	web-components	npm	@lilydesignsystem/web-components-color-picker	-
+lily-design-system-web-components-data-grid	helper	web-components	npm	@lilydesignsystem/web-components-data-grid	-
+lily-design-system-web-components-date-time-picker	helper	web-components	npm	@lilydesignsystem/web-components-date-time-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-filter	helper	web-components	npm	@lilydesignsystem/web-components-filter	-
+lily-design-system-web-components-gantt-chart	helper	web-components	npm	@lilydesignsystem/web-components-gantt-chart	lily-design-system-web-components-date-time-picker lily-design-system-web-components-headless
+lily-design-system-web-components-headless	headless	web-components	npm	@lilydesignsystem/web-components-headless	-
+lily-design-system-web-components-headless-identifiers	identifiers	web-components	npm	@lilydesignsystem/web-components-headless-identifiers	-
+lily-design-system-web-components-headless-skill	skill	web-components	-	-	-
+lily-design-system-web-components-helpers-skill	skill	web-components	-	-	-
+lily-design-system-web-components-kanban-board	helper	web-components	npm	@lilydesignsystem/web-components-kanban-board	lily-design-system-web-components-headless
+lily-design-system-web-components-link-picker	helper	web-components	npm	@lilydesignsystem/web-components-link-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-locale-picker	helper	web-components	npm	@lilydesignsystem/web-components-locale-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-locale-translations	helper	web-components	npm	@lilydesignsystem/web-components-locale-translations	-
+lily-design-system-web-components-markdown-editor	helper	web-components	npm	@lilydesignsystem/web-components-markdown-editor	-
+lily-design-system-web-components-menu-picker	helper	web-components	npm	@lilydesignsystem/web-components-menu-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-motion-picker	helper	web-components	npm	@lilydesignsystem/web-components-motion-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-org-editor	helper	web-components	npm	@lilydesignsystem/web-components-org-editor	-
+lily-design-system-web-components-picker-bar	helper	web-components	npm	@lilydesignsystem/web-components-picker-bar	lily-design-system-web-components-link-picker lily-design-system-web-components-locale-picker lily-design-system-web-components-search-picker lily-design-system-web-components-share-picker lily-design-system-web-components-text-size-picker lily-design-system-web-components-theme-picker lily-design-system-web-components-time-zone-picker
+lily-design-system-web-components-record-editor	helper	web-components	npm	@lilydesignsystem/web-components-record-editor	-
+lily-design-system-web-components-search-picker	helper	web-components	npm	@lilydesignsystem/web-components-search-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-settings-picker	helper	web-components	npm	@lilydesignsystem/web-components-settings-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-share-picker	helper	web-components	npm	@lilydesignsystem/web-components-share-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-skill	skill	web-components	-	-	-
+lily-design-system-web-components-text-size-picker	helper	web-components	npm	@lilydesignsystem/web-components-text-size-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-theme-picker	helper	web-components	npm	@lilydesignsystem/web-components-theme-picker	lily-design-system-web-components-headless
+lily-design-system-web-components-time-zone-picker	helper	web-components	npm	@lilydesignsystem/web-components-time-zone-picker	lily-design-system-web-components-headless

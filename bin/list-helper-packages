@@ -3,48 +3,24 @@
 
 Usage: bin/list-helper-packages <framework> [<framework> ...]     e.g. bin/list-helper-packages svelte
 
-Each helper package is a top-level `lily-design-system-{framework}-*`
-subproject with its own package.json (or, for Blazor, its own .csproj,
-whose sibling ProjectReferences are its dependencies) (the per-framework *-helpers catalogs
-were dissolved into them, Svelte first, on 2026-10-10). A package that
-depends on a sibling (picker-bar on six pickers, gantt-chart and
-calendar on date-time-picker) resolves it in local dev/test from the
-sibling's built dist/, so siblings must build first: this prints every
-package after the siblings it depends on, ties broken by name. The headless
-library, example apps and *-skill packages are not helper packages and are
-never listed.
+The packages and what they depend on come from subprojects.tsv, which
+bin/generate-subprojects writes from the directories and their manifests
+(tasks.md P107-T7); run it after adding a package. A package that depends on
+a sibling (picker-bar on six pickers, gantt-chart and calendar on
+date-time-picker) resolves it in local dev/test from the sibling's built
+dist/, so siblings must build first: this prints every package after the
+siblings it depends on, ties broken by name.
 """
-import json, os, re, sys
+import csv, os, sys
 
 if len(sys.argv) < 2:
     sys.exit("usage: bin/list-helper-packages <framework> [<framework> ...]")
-frameworks = sys.argv[1:]
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-skip = ("-headless", "-headless-identifiers", "-helpers", "-skill", "-examples")
-entries = sorted(os.listdir(root))
+with open(os.path.join(root, "subprojects.tsv"), encoding="utf-8", newline="") as fh:
+    rows = list(csv.DictReader(fh, delimiter="\t"))
 
-for fw in frameworks:
-    prefix = f"lily-design-system-{fw}-"
-    pkgs = {}
-    for d in entries:
-        if not d.startswith(prefix) or d.endswith(skip):
-            continue
-        path = os.path.join(root, d, "package.json")
-        if os.path.isfile(path):
-            with open(path, encoding="utf-8") as fh:
-                deps = json.load(fh).get("dependencies", {})
-            pkgs[d] = {"lily-design-system-" + k.split("/", 1)[1]
-                       for k in deps if k.startswith("@lilydesignsystem/")}
-            continue
-        # A .NET (Blazor) package: a .csproj at its top level; its sibling
-        # dependencies are ProjectReferences into ../lily-design-system-*/.
-        dirpath = os.path.join(root, d)
-        projs = [f for f in os.listdir(dirpath) if f.endswith(".csproj")] if os.path.isdir(dirpath) else []
-        if projs:
-            with open(os.path.join(dirpath, projs[0]), encoding="utf-8") as fh:
-                text = fh.read()
-            pkgs[d] = set(re.findall(r'ProjectReference Include="\.\.[\\/](lily-design-system-[a-z0-9-]+)[\\/]', text))
-
+for fw in sys.argv[1:]:
+    pkgs = {r["directory"]: set(r["depends_on"].split()) for r in rows if r["kind"] == "helper" and r["framework"] == fw}
     done, out = set(), []
     while len(out) < len(pkgs):
         ready = [d for d in pkgs if d not in done and pkgs[d] & pkgs.keys() <= done]

@@ -14,15 +14,15 @@ the canonical monorepo with `spec/index.md` as the living specification and
 
 ## Repository shape
 
-- **275 `lily-design-system-*` subprojects** (re-check with `bin/list-implementations` and `bin/list-helper-packages <framework>`):
+- **278 `lily-design-system-*` subprojects**, listed with their kind, framework and dependencies in `subprojects.tsv`:
   8 full-catalog headless libraries (HTML, Svelte, React, Vue, Angular, Blazor, Nunjucks, Solid), Web Components
   at 639/674, Alpine.js at 674/674 as snippets, a `-headless-identifiers` add-on for each (the 188 national identifiers are
   separate from the 486 core components), 9 web + 2 native example apps and 202 helper packages (one top-level subproject
-  each), plus `swift`, `kotlin`, `maui`, 3 framework-neutral packages, and 36 Claude Skills. Packages publish from this monorepo; the per-subproject subtree mirrors were deleted
+  each), plus `swift`, `kotlin`, `maui`, 4 framework-neutral packages, and 38 Claude Skills. Packages publish from this monorepo; the per-subproject subtree mirrors were deleted
   2026-10-10 and only the docs site (`lilydesignsystem.github.io`) is still pushed to its own repository (`make publish-github-pages`).
   Directory names start with `lily-design-system-`, which is what `bin/list-implementations` and `bin/sync-special-files` scope on.
 - **Skills live at the repo root** as `lily-design-system-*-skill` directories (see `spec/agent-skills/index.md`), plus five task playbooks
-  (`-install`, `-add-component`, `-theme`, `-migrate-from-bootstrap`, `-compose-journey`; 36 total). Each is a subproject, so `bin/sync-special-files` copies the 14 special
+  (`-install`, `-add-component`, `-theme`, `-migrate-from-bootstrap`, `-compose-journey`; 38 total). Each is a subproject, so `bin/sync-special-files` copies the 14 special
   files into it; only its `SKILL.md` carries skill content.
 - **674 catalog entries** in `components.tsv` (one row per component, no header); one directory each under `components/{slug}/`.
 - **Root canon**: `components.tsv`, `components-categories.tsv`, `components-purposes.tsv`, `css-style-sheet-template.css`

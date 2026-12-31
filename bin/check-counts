@@ -13,7 +13,6 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const { execFileSync } = require("node:child_process");
 
 const top = path.resolve(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(top, rel), "utf8");
@@ -24,13 +23,12 @@ const national = read("components-categories.tsv")
     .filter((l) => l.split("\t")[2] === "national").length;
 const themes = fs.readdirSync(path.join(top, "themes")).filter((f) => f.endsWith(".css")).length;
 const packs = fs.readdirSync(path.join(top, "shared/label-packs")).filter((f) => f.endsWith(".json")).length;
-const helpers = execFileSync(
-    path.join(top, "bin/list-helper-packages"),
-    ["svelte", "react", "vue", "angular", "html", "web-components", "nunjucks", "blazor", "solid", "alpine"],
-    { encoding: "utf8" },
-)
-    .split("\n")
-    .filter(Boolean).length;
+const subprojects = read("subprojects.tsv").trim().split("\n").slice(1).map((row) => row.split("\t"));
+const ofKind = (...kinds) => subprojects.filter(([, kind]) => kinds.includes(kind)).length;
+const helpers = ofKind("helper");
+const skills = ofKind("skill");
+// The web and Blazor packages and apps: no native platform, no framework-neutral package, no skill.
+const implementations = subprojects.filter(([, kind, framework]) => !["skill", "neutral"].includes(kind) && !["swift", "kotlin", "maui"].includes(framework)).length;
 
 const RULES = [
     { name: "components", want: components, re: /(?<![\w-])(\d+)(?: (?:named )?components\b|-component(?: catalog|\s*$)| accessible components)|catalog of (\d+)(?: accessible)? components|catalog \((\d+) entries\)|catalog of (\d+)\s*$|"component_count":\s*(\d+)/g },
@@ -42,6 +40,9 @@ const RULES = [
     // The site pages' other wording for themes.
     { name: "themes", want: themes, only: /src\/lib\/pages\//, re: /(\d+) plain (?:themes\b|stylesheets)/g },
     { name: "label packs", want: packs, re: /(\d+) (?:per-locale )?label packs|(\d+) per-locale/g },
+    { name: "subprojects", want: subprojects.length, re: /(\d+) `lily-design-system-\*` subprojects/g },
+    { name: "implementation subprojects", want: implementations, re: /(\d+) implementation subprojects/g },
+    { name: "Claude Skill packages", want: skills, re: /(\d+) (?:\[)?Claude Skill(?:s\b| packages)/g },
     { name: "helper packages", want: helpers, re: /(\d+) (?:top-level )?helper packages/g },
 ];
 
@@ -63,6 +64,7 @@ const files = [
     "spec/frameworks/index.md",
     "spec/components/index.md",
     "spec/helpers/index.md",
+    "spec/agent-skills/index.md",
     "lily-design-system-skill/SKILL.md",
     "lily-design-system-maintainer-skill/SKILL.md",
     ...fs.readdirSync(path.join(top, "AGENTS")).filter((f) => f.endsWith(".md")).map((f) => "AGENTS/" + f),
@@ -127,6 +129,6 @@ for (const af of agentsSizeFiles) {
 }
 for (const f of failures) console.log("FAIL " + f);
 console.log(
-    `check-counts: ${components} components (${components - national} core, ${national} national), ${themes} themes, ${packs} label packs, ${helpers} helper packages; ${failures.length ? failures.length + " stale" : "OK"}`,
+    `check-counts: ${components} components (${components - national} core, ${national} national), ${themes} themes, ${packs} label packs, ${subprojects.length} subprojects (${helpers} helper packages, ${skills} skills); ${failures.length ? failures.length + " stale" : "OK"}`,
 );
 process.exit(failures.length ? 1 : 0);

@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Write subprojects.tsv: every lily-design-system-* directory, once, for the scripts and people that need the list
+// (tasks.md P107-T7). A row holds:
+//
+//   directory    lily-design-system-svelte-data-grid
+//   kind         headless | identifiers | helper | example | mobile | neutral | skill
+//   framework    svelte, react, ... or "-" for a package of no framework
+//   registry     npm | nuget | swift | maven | - (not published; a skill is copied, an example app is run)
+//   name         the published name, or "-"
+//   depends_on   the subprojects its manifest names (dependencies of every type, project references), or "-"
+//
+// Everything comes from the directory's name and its manifest, so a new subproject needs only this command.
+//
+// Usage:
+//   bin/generate-subprojects            write subprojects.tsv
+//   bin/generate-subprojects --check    exit 1 when it is stale (in bin/test)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+
+const top = path.resolve(__dirname, "..");
+const PREFIX = "lily-design-system-";
+const FRAMEWORKS = ["web-components", "svelte", "react", "solid", "vue", "angular", "html", "nunjucks", "alpine", "blazor"];
+const MOBILE = ["swift", "kotlin", "maui"];
+const NEUTRAL = ["core", "locale-translations", "pattern-testers", "themes"];
+
+// Tracked and new files, never ignored ones, so a leftover build directory is not a subproject.
+const files = execFileSync(
+    "git",
+    ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", `${PREFIX}*`],
+    { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 },
+)
+    .split("\0")
+    .filter((file) => file && fs.existsSync(path.join(top, file)));
+const manifests = new Map();
+for (const file of files) {
+    const dir = file.slice(0, file.indexOf("/"));
+    if (!manifests.has(dir)) manifests.set(dir, []);
+    if (/\.csproj$/.test(file) || file === `${dir}/package.json` || /(^|\/)project\.pbxproj$/.test(file))
+        manifests.get(dir).push(file);
+}
+const read = (file) => fs.readFileSync(path.join(top, file), "utf8");
+const directories = [...manifests.keys()].sort();
+const byName = new Map();
+
+const rows = directories.map((directory) => {
+    const rest = directory.slice(PREFIX.length);
+    const framework = [...FRAMEWORKS, ...MOBILE].find((f) => rest === f || rest.startsWith(`${f}-`)) ?? "-";
+    const part = framework === "-" ? rest : rest.slice(framework.length + 1);
+    const kind = files.includes(`${directory}/SKILL.md`)
+        ? "skill"
+        : /(^|-)examples$/.test(part)
+          ? "example"
+          : part === "headless"
+            ? "headless"
+            : part === "headless-identifiers"
+              ? "identifiers"
+              : MOBILE.includes(rest)
+                ? "mobile"
+                : NEUTRAL.includes(rest)
+                  ? "neutral"
+                  : FRAMEWORKS.includes(framework) && part
+                    ? "helper"
+                    : null;
+    if (!kind) throw new Error(`${directory}: no kind; name it as its neighbours are named, or add it to bin/generate-subprojects`);
+
+    let registry = "-";
+    let name = "-";
+    const depends = new Set();
+    for (const file of manifests.get(directory)) {
+        const text = read(file);
+        if (file.endsWith("package.json")) {
+            const pkg = JSON.parse(text);
+            if (!pkg.private && pkg.name?.startsWith("@lilydesignsystem/")) [registry, name] = ["npm", pkg.name];
+            for (const field of ["dependencies", "peerDependencies", "optionalDependencies", "devDependencies"])
+                for (const dep of Object.keys(pkg[field] ?? {})) if (dep.startsWith("@lilydesignsystem/")) depends.add(dep);
+        } else if (file.endsWith(".csproj")) {
+            const id = /<PackageId>([^<]+)</.exec(text)?.[1];
+            if (id && !/<IsPackable>false</.test(text)) [registry, name] = ["nuget", id];
+            for (const m of text.matchAll(/(?:Include|Project)="[^"]*?(lily-design-system-[a-z0-9-]+)[\\/]/g)) depends.add(m[1]);
+        } else {
+            for (const m of text.matchAll(/relativePath = "?\.\.\/(lily-design-system-[a-z0-9-]+)/g)) depends.add(m[1]);
+        }
+    }
+    if (rest === "swift") [registry, name] = ["swift", "lily-design-system-swift"];
+    if (rest === "kotlin") {
+        const group = /^\s*group\s*=\s*"([^"]+)"/m.exec(read(`${directory}/build.gradle.kts`))?.[1];
+        if (!group) throw new Error(`${directory}: no group in build.gradle.kts`);
+        [registry, name] = ["maven", group];
+    }
+    if (name !== "-") byName.set(name, directory);
+    return { directory, kind, framework, registry, name, depends };
+});
+
+const lines = rows.map((row) => {
+    const depends = [...row.depends]
+        .map((dep) => {
+            const directory = dep.startsWith("@") ? byName.get(dep) : dep;
+            if (!directory || !manifests.has(directory)) throw new Error(`${row.directory}: depends on ${dep}, which is not here`);
+            return directory;
+        })
+        .filter((directory) => directory !== row.directory)
+        .sort();
+    return [row.directory, row.kind, row.framework, row.registry, row.name, [...new Set(depends)].join(" ") || "-"].join("\t");
+});
+const text = ["directory\tkind\tframework\tregistry\tname\tdepends_on", ...lines, ""].join("\n");
+const out = path.join(top, "subprojects.tsv");
+if (process.argv.includes("--check")) {
+    if (!fs.existsSync(out) || fs.readFileSync(out, "utf8") !== text) {
+        console.error("subprojects.tsv is stale; run bin/generate-subprojects");
+        process.exit(1);
+    }
+    console.log(`generate-subprojects: ${rows.length} current`);
+} else {
+    fs.writeFileSync(out, text);
+    console.log(`generate-subprojects: ${rows.length} subprojects`);
+}
