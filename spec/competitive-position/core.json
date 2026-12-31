@@ -3111,6 +3111,7 @@
           "lily-design-system-html-css-js-examples/e2e/theme-switching.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/site-preferences.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/theme-switching.spec.ts",
+          "lily-design-system-blazor-web-examples/e2e/csp.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/site-preferences.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/theme-switching.spec.ts",
           "lilydesignsystem.github.io/tests/components-helpers.spec.ts",
@@ -3238,7 +3239,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-blazor-locale-picker/LocalePickerPatternTests.cs",
-              "lily-design-system-blazor-locale-picker/LocalePickerTests.cs"
+              "lily-design-system-blazor-locale-picker/LocalePickerTests.cs",
+              "lily-design-system-blazor-locale-picker/tests/js/locale-picker.test.mjs"
             ],
             "keyEvent": "lily-design-system-blazor-locale-picker/LocalePickerPatternTests.cs",
             "ariaAssertion": "lily-design-system-blazor-locale-picker/LocalePickerPatternTests.cs"
@@ -3260,6 +3262,7 @@
           "lily-design-system-html-css-js-examples/e2e/picker-names.spec.ts",
           "lily-design-system-html-css-js-examples/e2e/site-preferences.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/site-preferences.spec.ts",
+          "lily-design-system-blazor-web-examples/e2e/csp.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/site-preferences.spec.ts",
           "lilydesignsystem.github.io/tests/header-popups.spec.ts"
         ]
@@ -3383,7 +3386,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-blazor-text-size-picker/TextSizePickerPatternTests.cs",
-              "lily-design-system-blazor-text-size-picker/TextSizePickerTests.cs"
+              "lily-design-system-blazor-text-size-picker/TextSizePickerTests.cs",
+              "lily-design-system-blazor-text-size-picker/tests/js/text-size-picker.test.mjs"
             ],
             "keyEvent": "lily-design-system-blazor-text-size-picker/TextSizePickerPatternTests.cs",
             "ariaAssertion": "lily-design-system-blazor-text-size-picker/TextSizePickerPatternTests.cs"
@@ -3405,6 +3409,7 @@
           "lily-design-system-html-css-js-examples/e2e/picker-names.spec.ts",
           "lily-design-system-html-css-js-examples/e2e/site-preferences.spec.ts",
           "lily-design-system-nunjucks-eleventy-examples/e2e/site-preferences.spec.ts",
+          "lily-design-system-blazor-web-examples/e2e/csp.spec.ts",
           "lily-design-system-blazor-web-examples/e2e/site-preferences.spec.ts",
           "lilydesignsystem.github.io/tests/header-popups.spec.ts"
         ]

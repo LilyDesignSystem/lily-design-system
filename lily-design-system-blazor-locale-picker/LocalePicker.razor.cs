@@ -29,7 +29,7 @@ public sealed class LocalePickerContext
     public required Func<string, string> LabelFor { get; init; }
 }
 
-public partial class LocalePicker : ComponentBase
+public partial class LocalePicker : ComponentBase, IAsyncDisposable
 {
     // Default button icon: a bundled SVG (globe outline), not a Unicode
     // character. Reversed 2026-09-16 from the font-dependent-glyph
@@ -253,30 +253,18 @@ public partial class LocalePicker : ComponentBase
 
         if (!string.IsNullOrEmpty(StorageKey))
         {
-            try
-            {
-                var stored = await JS.InvokeAsync<string?>(
-                    "eval",
-                    $"(function(){{try{{return localStorage.getItem({JsonString(StorageKey!)});}}catch(e){{return null;}}}})()");
-                if (!string.IsNullOrEmpty(stored) && Locales.Contains(stored)) return stored!;
-            }
-            catch { /* prerender / interop unavailable */ }
+            var stored = await Script.CallAsync<string?>("readStorage", StorageKey);
+            if (!string.IsNullOrEmpty(stored) && Locales.Contains(stored)) return stored!;
         }
 
         if (DetectFromNavigator)
         {
-            try
+            var langs = await Script.CallAsync<string[]?>("languages");
+            if (langs is not null)
             {
-                var langs = await JS.InvokeAsync<string[]?>(
-                    "eval",
-                    "(function(){try{if(navigator.languages&&navigator.languages.length>0)return Array.from(navigator.languages);if(navigator.language)return [navigator.language];return [];}catch(e){return [];}})()");
-                if (langs is not null)
-                {
-                    var match = Helpers.Locales.MatchNavigatorLanguage(langs, Locales);
-                    if (!string.IsNullOrEmpty(match)) return match;
-                }
+                var match = Helpers.Locales.MatchNavigatorLanguage(langs, Locales);
+                if (!string.IsNullOrEmpty(match)) return match;
             }
-            catch { /* prerender / interop unavailable */ }
         }
 
         if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
@@ -447,62 +435,20 @@ public partial class LocalePicker : ComponentBase
         // so a first visit stores nothing until the person chooses.
         var keep = code != _keptValue;
         if (keep) _keptValue = code;
-        var script = BuildApplyScript(code, ApplyDir, keep ? StorageKey : null);
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        var dir = Helpers.Locales.IsRtlLocale(code) ? "rtl" : "ltr";
+        await Script.CallVoidAsync("applyLocale", Helpers.Locales.Bcp47LocaleTag(code), ApplyDir ? dir : null, code,
+            keep ? StorageKey : null);
         await OnChange.InvokeAsync(code);
     }
 
-    /// <summary>Build the JS snippet that mutates the DOM. Exposed for tests.</summary>
-    internal static string BuildApplyScript(string code, bool applyDir, string? storageKey)
-    {
-        var tag = Helpers.Locales.Bcp47LocaleTag(code);
-        var dir = Helpers.Locales.IsRtlLocale(code) ? "rtl" : "ltr";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.LocalePicker/LocalePicker.razor.js";
 
-        var tagLit = JsonString(tag);
-        var codeLit = JsonString(code);
-        var dirLine = applyDir
-            ? $"document.documentElement.setAttribute('dir',{JsonString(dir)});"
-            : "";
-        var storageLine = string.IsNullOrEmpty(storageKey)
-            ? ""
-            : $"try{{localStorage.setItem({JsonString(storageKey!)},{codeLit});}}catch(e){{}}";
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
 
-        return "(function(){"
-            + $"document.documentElement.setAttribute('lang',{tagLit});"
-            + dirLine
-            + storageLine
-            + "})();";
-    }
-
-    private static string JsonString(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    /// <summary>Lets the picker's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

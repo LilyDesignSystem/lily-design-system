@@ -17,17 +17,19 @@ public class MotionPickerTests : BunitContext
 {
     private static readonly string[] Motions = { "no-preference", "reduce" };
 
+    private readonly BunitJSModuleInterop Module;
+
     public MotionPickerTests()
     {
-        // bUnit JSInterop defaults to Strict; relax so the eval call and the
+        // bUnit JSInterop defaults to Strict; relax so the module calls and the
         // FocusAsync interop do not throw during render. Tests inspect
         // invocations.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(MotionPicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
         // Default: OS reports no reduced-motion preference. Individual
         // tests override this to exercise the OS-preference branch.
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module.Setup<bool>("prefersReducedMotion", _ => true).SetResult(false);
     }
 
     private IRenderedComponent<MotionPicker> RenderDefault()
@@ -40,7 +42,7 @@ public class MotionPickerTests : BunitContext
 
     /// <summary>Reconfigure the mocked (prefers-reduced-motion: reduce) answer.</summary>
     private void MockReducedMotion(bool matches)
-        => JSInterop.Setup<bool>("eval", _ => true).SetResult(matches);
+        => Module.Setup<bool>("prefersReducedMotion", _ => true).SetResult(matches);
 
     // =================================================================
     // Markup contract — §7.1–§7.8
@@ -355,7 +357,7 @@ public class MotionPickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("reduce", changed);
-        Assert.True(SawEvalApplying("reduce"), "Expected the chosen motion to be applied");
+        Assert.True(SawApplied("reduce"), "Expected the chosen motion to be applied");
         Assert.Equal("reduce", cut.Find("input[type='hidden']").GetAttribute("value"));
     }
 
@@ -397,7 +399,7 @@ public class MotionPickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("", changed);
         Assert.Equal("no-preference", cut.Find("input[type='hidden']").GetAttribute("value"));
-        Assert.False(SawEvalApplying("reduce"), "Escape must not apply the active option");
+        Assert.False(SawApplied("reduce"), "Escape must not apply the active option");
     }
 
     // -----------------------------------------------------------------
@@ -439,7 +441,7 @@ public class MotionPickerTests : BunitContext
         // miss the options.
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("reduce", valueChanged);
-        Assert.True(SawEvalApplying("reduce"), "Expected the clicked motion to be applied");
+        Assert.True(SawApplied("reduce"), "Expected the clicked motion to be applied");
         Assert.Equal("Reduce", cut.Find("li[aria-selected='true']").TextContent.Trim());
     }
 
@@ -508,7 +510,7 @@ public class MotionPickerTests : BunitContext
     }
 
     // -----------------------------------------------------------------
-    // §7.19 — The interop eval call sets data-motion on the document
+    // §7.19 — The module call sets data-motion on the document
     //         root after first render.
     // -----------------------------------------------------------------
     [Fact]
@@ -517,34 +519,24 @@ public class MotionPickerTests : BunitContext
         RenderDefault();
         await Task.Yield();
 
-        Assert.True(SawEvalApplying("no-preference"),
-            "Expected an interop eval call setting data-motion=no-preference");
-
-        // The pure builder embeds the slug the same way.
-        Assert.Contains("setAttribute('data-motion',\"reduce\")",
-            MotionPicker.BuildApplyScript("reduce", storageKey: null));
+        Assert.True(SawApplied("no-preference"),
+            "Expected an module call setting data-motion=no-preference");
     }
 
     // -----------------------------------------------------------------
-    // §7.20 — When StorageKey is set, the apply script carries the key.
+    // §7.20 — When StorageKey is set, a choice is stored under it.
     // -----------------------------------------------------------------
     [Fact]
-    public async Task Section_7_20_StorageKey_Embedded_In_Apply_Script()
+    public async Task Section_7_20_StorageKey_Reaches_The_Script_When_A_Choice_Is_Made()
     {
-        var with = MotionPicker.BuildApplyScript("reduce", storageKey: "lily-motion");
-        Assert.Contains("localStorage.setItem(\"lily-motion\",\"reduce\")", with);
-
-        var without = MotionPicker.BuildApplyScript("reduce", storageKey: null);
-        Assert.DoesNotContain("localStorage.setItem", without);
-
-        Render<MotionPicker>(p => p
+        var cut = Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions)
             .Add(x => x.StorageKey, "lily-motion"));
         await Task.Yield();
+        await cut.InvokeAsync(() => cut.Instance.SetMotionAsync("reduce"));
 
-        Assert.True(SawEvalContaining("\"lily-motion\""),
-            "Expected an eval interop call carrying the storage key");
+        Assert.Equal(new object?[] { "reduce", "lily-motion" }, Module.Invocations.Last(i => i.Identifier == "applyMotion").Arguments);
     }
 
     // -----------------------------------------------------------------
@@ -563,8 +555,8 @@ public class MotionPickerTests : BunitContext
             .Add(x => x.StorageKey, "lily-motion"));
         await Task.Yield();
 
-        Assert.True(SawEvalApplying("no-preference"), "Expected Value='no-preference' to be applied");
-        Assert.False(SawEvalApplying("reduce"));
+        Assert.True(SawApplied("no-preference"), "Expected Value='no-preference' to be applied");
+        Assert.False(SawApplied("reduce"));
     }
 
     // -----------------------------------------------------------------
@@ -802,9 +794,9 @@ public class MotionPickerTests : BunitContext
         Assert.False(await cut.Instance.PrefersReducedMotionAsync());
     }
 
-    /// <summary>True when some eval interop call applied the given slug.</summary>
-    private bool SawEvalApplying(string slug)
-        => SawEvalContaining($"setAttribute('data-motion',\"{slug}\")");
+    /// <summary>True when some module call applied the given slug.</summary>
+    private bool SawApplied(string slug)
+        => Module.Invocations.Any(i => i.Identifier == "applyMotion" && (string?)i.Arguments[0] == slug);
 
     // -----------------------------------------------------------------
     // §7.30 — Every FocusAsync interop call the component makes on its
@@ -827,20 +819,6 @@ public class MotionPickerTests : BunitContext
         var focusCalls = JSInterop.Invocations.Where(i => i.Identifier == FocusIdentifier);
         Assert.NotEmpty(focusCalls);
         Assert.All(focusCalls, i => Assert.True((bool)i.Arguments[1]!));
-    }
-
-    /// <summary>True when some eval interop call carried the given substring.</summary>
-    private bool SawEvalContaining(string needle)
-    {
-        foreach (var inv in JSInterop.Invocations)
-        {
-            if (inv.Identifier == "eval" && inv.Arguments.Count > 0
-                && inv.Arguments[0] is string s && s.Contains(needle))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     // =================================================================
@@ -988,21 +966,22 @@ public class MotionPickerTests : BunitContext
     {
         var cut = Render<MotionPicker>(p => p.Add(x => x.Label, "Motion").Add(x => x.Motions, Motions).Add(x => x.StorageKey, "lily-motion"));
         await Task.Yield();
-        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        Assert.False(Module.Invocations.Any(i => i.Identifier == "applyMotion" && i.Arguments[1] is not null), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetMotionAsync("reduce"));
-        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+        Assert.True(Module.Invocations.Any(i => i.Identifier == "applyMotion" && i.Arguments[1] is not null), "a choice was not stored");
     }
 
 }
 
 public class MotionPickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public MotionPickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(MotionPicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<MotionPicker> Render(Action<ComponentParameterCollectionBuilder<MotionPicker>>? configure = null)

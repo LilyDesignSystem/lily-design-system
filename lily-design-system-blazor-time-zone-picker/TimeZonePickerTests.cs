@@ -32,11 +32,14 @@ public class TimeZonePickerTests : BunitContext
         ["Asia/Tokyo"] = ("Japan Standard Time", null),
     };
 
+    private readonly BunitJSModuleInterop Module;
+
     public TimeZonePickerTests()
     {
         // Loose: an unmatched interop call (focus, a string eval) returns its default instead of throwing.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Module = JSInterop.SetupModule(TimeZonePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<TimeZonePicker> Render(
@@ -300,7 +303,7 @@ public class TimeZonePickerTests : BunitContext
     {
         var cut = Render(p => p.Add(x => x.DefaultValue, "UTC"));
         Pick(cut, "Asia/Tokyo");
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains("data-time-zone") && i.Arguments[0]!.ToString()!.Contains("Asia/Tokyo"));
+        Assert.Contains(Module.Invocations, i => i.Identifier == "applyZone" && (string?)i.Arguments[0] == "Asia/Tokyo");
     }
 
     [Fact]
@@ -317,12 +320,11 @@ public class TimeZonePickerTests : BunitContext
     }
 
     [Fact]
-    public void BuildApplyScript_Sets_The_Attribute_And_Stores_Under_The_Key()
+    public void A_Chosen_Zone_Is_Stored_Under_The_Key()
     {
-        var script = TimeZonePicker.BuildApplyScript("Asia/Tokyo", "tz");
-        Assert.Contains("data-time-zone", script);
-        Assert.Contains("localStorage.setItem(\"tz\",\"Asia/Tokyo\")", script);
-        Assert.DoesNotContain("localStorage", TimeZonePicker.BuildApplyScript("Asia/Tokyo", null));
+        var cut = Render(p => p.Add(x => x.DefaultValue, "UTC").Add(x => x.StorageKey, "tz"));
+        Pick(cut, "Asia/Tokyo");
+        Assert.Equal(new object?[] { "Asia/Tokyo", "tz" }, Module.Invocations.Last(i => i.Identifier == "applyZone").Arguments);
     }
 
     // =================================================================
@@ -341,14 +343,14 @@ public class TimeZonePickerTests : BunitContext
     [InlineData("Nowhere/Land", "UTC")]
     public void The_Readers_Own_Zone_Is_Used_When_Listed_Else_UTC(string system, string expected)
     {
-        JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("resolvedOptions") == true).SetResult(system);
+        Module.Setup<string?>("systemZone", _ => true).SetResult(system);
         Assert.Equal(expected, Hidden(Render()));
     }
 
     [Fact]
     public void A_Zone_That_Is_Not_Listed_Is_Matched_To_Its_Listed_Twin()
     {
-        JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("resolvedOptions") == true).SetResult("Europe/Berlin");
+        Module.Setup<string?>("systemZone", _ => true).SetResult("Europe/Berlin");
         var names = new Dictionary<string, (string Standard, string? Daylight)>(Names) { ["Europe/Berlin"] = ("Central European Standard Time", null) };
         Assert.Equal("Europe/Paris", Hidden(Render(names: names)));
     }
@@ -364,12 +366,13 @@ public class TimeZonePickerTests : BunitContext
     [Fact]
     public void A_Stored_Zone_Is_Restored_And_One_No_Longer_Offered_Is_Not()
     {
-        JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("getItem") == true).SetResult("Asia/Kolkata");
+        Module.Setup<string?>("readStorage", _ => true).SetResult("Asia/Kolkata");
         Assert.Equal("Asia/Kolkata", Hidden(Render(p => p.Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"))));
         using var other = new BunitContext();
         other.JSInterop.Mode = JSRuntimeMode.Loose;
-        other.JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        other.JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("getItem") == true).SetResult("Pacific/Auckland");
+        var module = other.JSInterop.SetupModule(TimeZonePicker.ModulePath);
+        module.Mode = JSRuntimeMode.Loose;
+        module.Setup<string?>("readStorage", _ => true).SetResult("Pacific/Auckland");
         var cut = other.Render<TimeZonePicker>(p => p
             .Add(x => x.Label, "Time zone").Add(x => x.Locale, "en").Add(x => x.Zones, Zones).Add(x => x.Date, Winter).Add(x => x.Names, Names)
             .Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"));
@@ -483,8 +486,8 @@ public class TimeZonePickerTests : BunitContext
     {
         var cut = Render(p => p.Add(x => x.StorageKey, "tz").Add(x => x.DefaultValue, "UTC"));
         await Task.Yield();
-        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        Assert.False(Module.Invocations.Any(i => i.Identifier == "applyZone" && i.Arguments[1] is not null), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetZoneAsync("Asia/Tokyo"));
-        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+        Assert.True(Module.Invocations.Any(i => i.Identifier == "applyZone" && i.Arguments[1] is not null), "a choice was not stored");
     }
 }

@@ -28,12 +28,10 @@ public class PickerBarTests : BunitContext
 
     public PickerBarTests()
     {
-        // The wrapped pickers reach the browser through IJSRuntime "eval";
+        // The wrapped pickers reach the browser through their own modules;
         // Loose mode returns default(T) for any unmatched call instead of
         // throwing, matching the sibling pickers' own test harnesses.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
     }
 
     private IRenderedComponent<PickerBar> RenderBar(

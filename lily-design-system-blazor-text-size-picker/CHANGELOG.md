@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
+  file of the package, `_content/LilyDesignSystem.Blazor.TextSizePicker/TextSizePicker.razor.js`, instead of text run through `eval`, which
+  such a policy stopped without a word. Your app must serve static web assets, as the Blazor templates do. A script that cannot be
+  loaded, or that fails, now raises a `JSException` instead of being ignored.
+
 ## 0.6.0 — 2026-12-24
 
 - **Added:** `TextSizeSteps`, the themes' ten steps, and `UserChosenSizes`, the three below 75% (`tiny`, `tinier`, `tiniest`), which a person may choose and an author may not make the default (tasks.md P96-T40).

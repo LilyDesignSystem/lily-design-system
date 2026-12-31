@@ -4,6 +4,13 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
+  file of the package, `_content/LilyDesignSystem.Blazor.TimeZonePicker/TimeZonePicker.razor.js`, instead of text run through `eval`, which
+  such a policy stopped without a word. Your app must serve static web assets, as the Blazor templates do. A script that cannot be
+  loaded, or that fails, now raises a `JSException` instead of being ignored.
+
 ## 0.2.0 — 2026-12-08
 
 - **Behaviour change (tasks.md P48-T14b):** with `storageKey`, the starting value is no longer written to `localStorage`: nothing

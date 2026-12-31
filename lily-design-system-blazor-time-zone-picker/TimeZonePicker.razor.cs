@@ -29,7 +29,7 @@ public sealed class TimeZonePickerContext
     public required Func<string, ZoneEntry?> InfoFor { get; init; }
 }
 
-public partial class TimeZonePicker : ComponentBase
+public partial class TimeZonePicker : ComponentBase, IAsyncDisposable
 {
     /// <summary>Monotonic instance counter; SSR-safe (no randomness, no clock).</summary>
     private static int _uid;
@@ -238,29 +238,16 @@ public partial class TimeZonePicker : ComponentBase
         // A stored zone that is no longer offered is not restored.
         if (!string.IsNullOrEmpty(StorageKey))
         {
-            try
-            {
-                var stored = await JS.InvokeAsync<string?>(
-                    "eval",
-                    $"(function(){{try{{return localStorage.getItem({JsonString(StorageKey!)});}}catch(e){{return null;}}}})()");
-                if (!string.IsNullOrEmpty(stored) && ids.Contains(stored!)) return stored!;
-            }
-            catch { /* prerender / interop unavailable */ }
+            var stored = await Script.CallAsync<string?>("readStorage", StorageKey);
+            if (!string.IsNullOrEmpty(stored) && ids.Contains(stored!)) return stored!;
         }
 
         if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
         if (ids.Count == 0) return "";
 
         // The reader's own zone (the browser's, not the server's) when it is listed, or its listed twin.
-        try
-        {
-            var system = await JS.InvokeAsync<string?>(
-                "eval",
-                "(function(){try{return new Intl.DateTimeFormat().resolvedOptions().timeZone||null;}catch(e){return null;}})()");
-            var matched = TimeZones.MatchZone(system, _infos, When, Names);
-            if (!string.IsNullOrEmpty(matched)) return matched!;
-        }
-        catch { /* prerender / interop unavailable */ }
+        var matched = TimeZones.MatchZone(await Script.CallAsync<string?>("systemZone"), _infos, When, Names);
+        if (!string.IsNullOrEmpty(matched)) return matched!;
 
         return ids.Contains("UTC") ? "UTC" : ids[0];
     }
@@ -423,54 +410,18 @@ public partial class TimeZonePicker : ComponentBase
         // so a first visit stores nothing until the person chooses.
         var keep = slug != _keptValue;
         if (keep) _keptValue = slug;
-        var script = BuildApplyScript(slug, keep ? StorageKey : null);
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Script.CallVoidAsync("applyZone", slug, keep ? StorageKey : null);
         await OnChange.InvokeAsync(slug);
     }
 
-    /// <summary>Build the JS snippet that mutates the DOM. Exposed for tests.</summary>
-    internal static string BuildApplyScript(string slug, string? storageKey)
-    {
-        var slugLit = JsonString(slug);
-        var storageLine = string.IsNullOrEmpty(storageKey)
-            ? ""
-            : $"try{{localStorage.setItem({JsonString(storageKey!)},{slugLit});}}catch(e){{}}";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.TimeZonePicker/TimeZonePicker.razor.js";
 
-        return "(function(){"
-            + $"document.documentElement.setAttribute('data-time-zone',{slugLit});"
-            + storageLine
-            + "})();";
-    }
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
 
-    private static string JsonString(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    /// <summary>Lets the picker's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

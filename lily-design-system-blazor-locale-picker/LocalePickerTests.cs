@@ -16,15 +16,16 @@ public class LocalePickerTests : BunitContext
 {
     private static readonly string[] LocalesList = { "en", "en_US", "fr", "fr_CA", "ar" };
 
+    private readonly BunitJSModuleInterop Module;
+
     public LocalePickerTests()
     {
-        // Loose JSInterop: the apply-script eval, the localStorage /
+        // Loose JSInterop: the applyLocale call, the localStorage /
         // navigator probes, and the FocusAsync interop should not block
         // render.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<string[]?>("eval", _ => true).SetResult(System.Array.Empty<string>());
+        Module = JSInterop.SetupModule(LocalePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<LocalePicker> RenderDefault()
@@ -370,8 +371,8 @@ public class LocalePickerTests : BunitContext
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("en_US", changed);
         Assert.Equal("en_US", valueChanged);
-        Assert.True(SawEvalContaining("setAttribute('lang',\"en-US\")"),
-            "Expected an interop eval call setting lang=en-US");
+        Assert.True(Applied().Any(a => a.Lang == "en-US"),
+            "Expected a module call setting lang=en-US");
         Assert.Equal("en_US", cut.Find("input[type='hidden']").GetAttribute("value"));
     }
 
@@ -390,7 +391,7 @@ public class LocalePickerTests : BunitContext
 
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("ar", cut.Find("input[type='hidden']").GetAttribute("value"));
-        Assert.True(SawEvalContaining("setAttribute('dir',\"rtl\")"),
+        Assert.True(Applied().Any(a => a.Dir == "rtl"),
             "Expected the RTL locale to set dir=rtl");
     }
 
@@ -415,7 +416,7 @@ public class LocalePickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("", changed);
         Assert.Equal("en", cut.Find("input[type='hidden']").GetAttribute("value"));
-        Assert.False(SawEvalContaining("setAttribute('lang',\"en-US\")"),
+        Assert.False(Applied().Any(a => a.Lang == "en-US"),
             "Escape must not apply the active option");
     }
 
@@ -476,7 +477,7 @@ public class LocalePickerTests : BunitContext
         // miss the options.
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("fr_CA", valueChanged);
-        Assert.True(SawEvalContaining("setAttribute('lang',\"fr-CA\")"),
+        Assert.True(Applied().Any(a => a.Lang == "fr-CA"),
             "Expected the clicked locale to be applied");
         Assert.Equal("fr-CA", cut.Find("li[aria-selected='true']").GetAttribute("lang"));
     }
@@ -541,39 +542,43 @@ public class LocalePickerTests : BunitContext
     public void Section_7_22_LocaleName_From_Builtin_Table()
         => Assert.Equal("English (United States)", Locales.LocaleName("en_US"));
 
-    // §7.23 — Apply-script sets lang to the BCP 47 form and normalises.
-    [Fact]
-    public void Section_7_23_Apply_Script_Sets_Lang_To_Bcp47_Tag()
+    private IRenderedComponent<LocalePicker> RenderFor(string code, bool applyDir = true, string? storageKey = null)
+        => Render<LocalePicker>(p => p
+            .Add(x => x.Label, "Language")
+            .Add(x => x.Locales, new[] { "en", code })
+            .Add(x => x.Value, code)
+            .Add(x => x.ApplyDir, applyDir)
+            .Add(x => x.StorageKey, storageKey));
+
+    // §7.23 — lang is the BCP 47 form.
+    [Theory]
+    [InlineData("en_US", "en-US")]
+    [InlineData("zh_Hant_TW", "zh-Hant-TW")]
+    public void Section_7_23_Sets_Lang_To_Bcp47_Tag(string code, string lang)
     {
-        Assert.Contains("setAttribute('lang',\"en-US\")",
-            LocalePicker.BuildApplyScript("en_US", applyDir: true, storageKey: null));
-        Assert.Contains("setAttribute('lang',\"zh-Hant-TW\")",
-            LocalePicker.BuildApplyScript("zh_Hant_TW", applyDir: true, storageKey: null));
+        RenderFor(code);
+        Assert.Equal(lang, Applied().Last().Lang);
     }
 
-    // §7.24 — Apply-script sets dir from RTL detection, and omits the dir
-    //         write when ApplyDir is false.
-    [Fact]
-    public void Section_7_24_Apply_Script_Dir_Handling()
+    // §7.24 — dir comes from RTL detection, and is left alone when ApplyDir is false.
+    [Theory]
+    [InlineData("ar", true, "rtl")]
+    [InlineData("fr", true, "ltr")]
+    [InlineData("ar", false, null)]
+    public void Section_7_24_Dir_Handling(string code, bool applyDir, string? dir)
     {
-        Assert.Contains("setAttribute('dir',\"rtl\")",
-            LocalePicker.BuildApplyScript("ar", applyDir: true, storageKey: null));
-        Assert.Contains("setAttribute('dir',\"ltr\")",
-            LocalePicker.BuildApplyScript("en", applyDir: true, storageKey: null));
-
-        var noDir = LocalePicker.BuildApplyScript("ar", applyDir: false, storageKey: null);
-        Assert.DoesNotContain("setAttribute('dir'", noDir);
-        Assert.Contains("setAttribute('lang',\"ar\")", noDir);
+        RenderFor(code, applyDir);
+        Assert.Equal((code, dir), (Applied().Last().Lang, Applied().Last().Dir));
     }
 
-    // §7.25 — When StorageKey is set, the apply-script writes to localStorage.
+    // §7.25 — When StorageKey is set, a choice is stored under it, as the locale code and not the language tag.
     [Fact]
-    public void Section_7_25_StorageKey_Embedded_In_Apply_Script()
+    public async Task Section_7_25_StorageKey_Reaches_The_Script_When_A_Choice_Is_Made()
     {
-        Assert.Contains("localStorage.setItem(\"lily-locale\",\"fr\")",
-            LocalePicker.BuildApplyScript("fr", applyDir: true, storageKey: "lily-locale"));
-        Assert.DoesNotContain("localStorage.setItem",
-            LocalePicker.BuildApplyScript("fr", applyDir: true, storageKey: null));
+        var cut = RenderFor("fr_CA", storageKey: "lily-locale");
+        await cut.InvokeAsync(() => cut.Instance.SetLocaleAsync("en"));
+        await cut.InvokeAsync(() => cut.Instance.SetLocaleAsync("fr_CA"));
+        Assert.Equal(("fr_CA", "lily-locale"), (Applied().Last().Code, Applied().Last().StorageKey));
     }
 
     // §7.26 — Navigator detection: exact match, then language-only fallback.
@@ -606,7 +611,7 @@ public class LocalePickerTests : BunitContext
             .Add(x => x.StorageKey, "lily-locale"));
         await Task.Yield();
 
-        Assert.True(SawEvalContaining("setAttribute('lang',\"fr-CA\")"),
+        Assert.True(Applied().Any(a => a.Lang == "fr-CA"),
             "Expected Value=fr_CA to be applied as lang=fr-CA");
     }
 
@@ -867,19 +872,11 @@ public class LocalePickerTests : BunitContext
         Assert.All(focusCalls, i => Assert.True((bool)i.Arguments[1]!));
     }
 
-    /// <summary>True when some eval interop call carried the given substring.</summary>
-    private bool SawEvalContaining(string needle)
-    {
-        foreach (var inv in JSInterop.Invocations)
-        {
-            if (inv.Identifier == "eval" && inv.Arguments.Count > 0
-                && inv.Arguments[0] is string s && s.Contains(needle))
-            {
-                return true;
-            }
-        }
-        return false;
-    }
+    /// <summary>The locales applied so far, oldest first.</summary>
+    private List<(string? Lang, string? Dir, string? Code, string? StorageKey)> Applied() => Module.Invocations
+        .Where(i => i.Identifier == "applyLocale")
+        .Select(i => ((string?)i.Arguments[0], (string?)i.Arguments[1], (string?)i.Arguments[2], (string?)i.Arguments[3]))
+        .ToList();
 
     // =================================================================
     // Tooltip — §7.35–§7.40 (spec §4.2 "Tooltip"). Method names carry a
@@ -1026,21 +1023,22 @@ public class LocalePickerTests : BunitContext
     {
         var cut = Render<LocalePicker>(p => p.Add(x => x.Label, "Language").Add(x => x.Locales, LocalesList).Add(x => x.StorageKey, "lily-locale"));
         await Task.Yield();
-        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        Assert.False(Module.Invocations.Any(i => i.Identifier == "applyLocale" && i.Arguments[3] is not null), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetLocaleAsync("fr"));
-        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+        Assert.True(Module.Invocations.Any(i => i.Identifier == "applyLocale" && i.Arguments[3] is not null), "a choice was not stored");
     }
 
 }
 
 public class LocalePickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public LocalePickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(LocalePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<LocalePicker> Render(Action<ComponentParameterCollectionBuilder<LocalePicker>>? configure = null)

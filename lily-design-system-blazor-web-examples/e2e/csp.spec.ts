@@ -42,15 +42,27 @@ test("the policy is in force: eval is refused", async ({ page }) => {
     expect(outcome).toBe("refused");
 });
 
-test("the theme picker applies a theme and keeps it", async ({ page }) => {
-    const refused = await openStrict(page, "/");
-    const button = page.getByRole("button", { name: "Themes" });
-    await expect(async () => {
-        await button.click();
-        await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
-    }).toPass({ timeout: 15_000 });
-    await page.getByRole("option", { name: "Dark", exact: true }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    expect(await page.evaluate(() => Object.values(localStorage))).toContain("dark");
-    expect(refused).toEqual([]);
-});
+// The header's pickers: each sets an attribute on <html> and keeps the choice.
+for (const { picker, option, attribute, value } of [
+    { picker: "theme-picker", option: "Dark", attribute: "data-theme", value: "dark" },
+    { picker: "text-size-picker", option: "Large", attribute: "data-text-size", value: "large" },
+    { picker: "locale-picker", option: "العربية", attribute: "dir", value: "rtl" },
+]) {
+    test(`the ${picker} applies a choice and keeps it`, async ({ page }) => {
+        const refused = await openStrict(page, "/");
+        const button = page.locator(`.${picker}-button`);
+        await expect(async () => {
+            await button.click();
+            await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+        }).toPass({ timeout: 15_000 });
+        await page
+            .locator(`.${picker}-option`)
+            .filter({ hasText: new RegExp(`^\\s*${option}`) })
+            .first()
+            .click();
+        await expect(page.locator("html")).toHaveAttribute(attribute, value);
+        await page.reload();
+        await expect(page.locator("html")).toHaveAttribute(attribute, value);
+        expect(refused).toEqual([]);
+    });
+}

@@ -29,7 +29,7 @@ public sealed class MotionPickerContext
     public required Func<string, string> LabelFor { get; init; }
 }
 
-public partial class MotionPicker : ComponentBase
+public partial class MotionPicker : ComponentBase, IAsyncDisposable
 {
     // Default button icon: a bundled SVG (two pause bars), not a Unicode
     // character. Reversed 2026-09-16 from the font-dependent-glyph
@@ -247,14 +247,8 @@ public partial class MotionPicker : ComponentBase
 
         if (!string.IsNullOrEmpty(StorageKey))
         {
-            try
-            {
-                var stored = await JS.InvokeAsync<string?>(
-                    "eval",
-                    $"(function(){{try{{return localStorage.getItem({JsonString(StorageKey!)});}}catch(e){{return null;}}}})()");
-                if (!string.IsNullOrEmpty(stored) && Motions.Contains(stored)) return stored!;
-            }
-            catch { /* prerender / interop unavailable */ }
+            var stored = await Script.CallAsync<string?>("readStorage", StorageKey);
+            if (!string.IsNullOrEmpty(stored) && Motions.Contains(stored)) return stored!;
         }
 
         if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
@@ -280,19 +274,7 @@ public partial class MotionPicker : ComponentBase
     /// which returns <c>false</c> when <c>window</c>/<c>matchMedia</c> are
     /// absent on the server).
     /// </summary>
-    public async Task<bool> PrefersReducedMotionAsync()
-    {
-        try
-        {
-            return await JS.InvokeAsync<bool>(
-                "eval",
-                "(function(){try{return typeof window!=='undefined'&&typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})()");
-        }
-        catch
-        {
-            return false;
-        }
-    }
+    public Task<bool> PrefersReducedMotionAsync() => Script.CallAsync<bool>("prefersReducedMotion");
 
     // -------------------------------------------------------------------
     // Open / close.
@@ -452,54 +434,18 @@ public partial class MotionPicker : ComponentBase
         // so a first visit stores nothing until the person chooses.
         var keep = slug != _keptValue;
         if (keep) _keptValue = slug;
-        var script = BuildApplyScript(slug, keep ? StorageKey : null);
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Script.CallVoidAsync("applyMotion", slug, keep ? StorageKey : null);
         await OnChange.InvokeAsync(slug);
     }
 
-    /// <summary>Build the JS snippet that mutates the DOM. Exposed for tests.</summary>
-    internal static string BuildApplyScript(string slug, string? storageKey)
-    {
-        var slugLit = JsonString(slug);
-        var storageLine = string.IsNullOrEmpty(storageKey)
-            ? ""
-            : $"try{{localStorage.setItem({JsonString(storageKey!)},{slugLit});}}catch(e){{}}";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.MotionPicker/MotionPicker.razor.js";
 
-        return "(function(){"
-            + $"document.documentElement.setAttribute('data-motion',{slugLit});"
-            + storageLine
-            + "})();";
-    }
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
 
-    private static string JsonString(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    /// <summary>Lets the picker's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

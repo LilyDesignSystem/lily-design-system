@@ -17,14 +17,16 @@ public class TextSizePickerTests : BunitContext
 {
     private static readonly string[] Sizes = { "small", "medium", "large", "x-large" };
 
+    private readonly BunitJSModuleInterop Module;
+
     public TextSizePickerTests()
     {
-        // bUnit JSInterop defaults to Strict; relax so the eval call and the
+        // bUnit JSInterop defaults to Strict; relax so the module calls and the
         // FocusAsync interop do not throw during render. Tests inspect
         // invocations.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(TextSizePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<TextSizePicker> RenderDefault()
@@ -346,7 +348,7 @@ public class TextSizePickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("large", changed);
-        Assert.True(SawEvalApplying("large"), "Expected the chosen size to be applied");
+        Assert.True(SawApplied("large"), "Expected the chosen size to be applied");
         Assert.Equal("large", cut.Find("input[type='hidden']").GetAttribute("value"));
     }
 
@@ -388,7 +390,7 @@ public class TextSizePickerTests : BunitContext
         Assert.True(cut.Find("ul").HasAttribute("hidden"));
         Assert.Equal("", changed);
         Assert.Equal("medium", cut.Find("input[type='hidden']").GetAttribute("value"));
-        Assert.False(SawEvalApplying("large"), "Escape must not apply the active option");
+        Assert.False(SawApplied("large"), "Escape must not apply the active option");
     }
 
     // -----------------------------------------------------------------
@@ -438,7 +440,7 @@ public class TextSizePickerTests : BunitContext
         // miss the options.
         Assert.Equal("false", cut.Find("button").GetAttribute("aria-expanded"));
         Assert.Equal("x-large", valueChanged);
-        Assert.True(SawEvalApplying("x-large"), "Expected the clicked size to be applied");
+        Assert.True(SawApplied("x-large"), "Expected the clicked size to be applied");
         Assert.Equal("X Large", cut.Find("li[aria-selected='true']").TextContent.Trim());
     }
 
@@ -494,7 +496,7 @@ public class TextSizePickerTests : BunitContext
     }
 
     // -----------------------------------------------------------------
-    // §7.19 — The interop eval call sets data-text-size on the document
+    // §7.19 — The module call sets data-text-size on the document
     //         root after first render.
     // -----------------------------------------------------------------
     [Fact]
@@ -503,34 +505,24 @@ public class TextSizePickerTests : BunitContext
         RenderDefault();
         await Task.Yield();
 
-        Assert.True(SawEvalApplying("medium"),
-            "Expected an interop eval call setting data-text-size=medium");
-
-        // The pure builder embeds the slug the same way.
-        Assert.Contains("setAttribute('data-text-size',\"large\")",
-            TextSizePicker.BuildApplyScript("large", storageKey: null));
+        Assert.True(SawApplied("medium"),
+            "Expected an module call setting data-text-size=medium");
     }
 
     // -----------------------------------------------------------------
-    // §7.20 — When StorageKey is set, the apply script carries the key.
+    // §7.20 — When StorageKey is set, a choice is stored under it.
     // -----------------------------------------------------------------
     [Fact]
-    public async Task Section_7_20_StorageKey_Embedded_In_Apply_Script()
+    public async Task Section_7_20_StorageKey_Reaches_The_Script_When_A_Choice_Is_Made()
     {
-        var with = TextSizePicker.BuildApplyScript("large", storageKey: "lily-text-size");
-        Assert.Contains("localStorage.setItem(\"lily-text-size\",\"large\")", with);
-
-        var without = TextSizePicker.BuildApplyScript("large", storageKey: null);
-        Assert.DoesNotContain("localStorage.setItem", without);
-
-        Render<TextSizePicker>(p => p
+        var cut = Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes)
             .Add(x => x.StorageKey, "lily-text-size"));
         await Task.Yield();
+        await cut.InvokeAsync(() => cut.Instance.SetSizeAsync("large"));
 
-        Assert.True(SawEvalContaining("\"lily-text-size\""),
-            "Expected an eval interop call carrying the storage key");
+        Assert.Equal(new object?[] { "large", "lily-text-size" }, Module.Invocations.Last(i => i.Identifier == "applySize").Arguments);
     }
 
     // -----------------------------------------------------------------
@@ -547,8 +539,8 @@ public class TextSizePickerTests : BunitContext
             .Add(x => x.StorageKey, "lily-text-size"));
         await Task.Yield();
 
-        Assert.True(SawEvalApplying("large"), "Expected Value='large' to be applied");
-        Assert.False(SawEvalApplying("small"));
+        Assert.True(SawApplied("large"), "Expected Value='large' to be applied");
+        Assert.False(SawApplied("small"));
     }
 
     // -----------------------------------------------------------------
@@ -786,7 +778,7 @@ public class TextSizePickerTests : BunitContext
         Assert.Null(cut.Find("ul").GetAttribute("aria-activedescendant"));
     }
 
-    /// <summary>True when some eval interop call applied the given slug.</summary>
+    /// <summary>True when some module call applied the given slug.</summary>
     // =================================================================
     // User-chosen small text — tasks.md P96-T40
     // =================================================================
@@ -810,16 +802,14 @@ public class TextSizePickerTests : BunitContext
         await Task.Yield();
         cut.Find("button").Click();
         cut.FindAll("li")[Array.IndexOf(sizes, "tiniest")].Click();
-        Assert.True(SawEvalApplying("tiniest"), "Expected the chosen size to be applied");
-        Assert.True(SawEvalContaining("localStorage.setItem(\"lily-text-size\",\"tiniest\")"),
-            "Expected the user-chosen size to be kept for the next visit");
+        Assert.True(SawApplied("tiniest"), "Expected the chosen size to be applied");
+        Assert.Equal(new object?[] { "tiniest", "lily-text-size" }, Module.Invocations.Last(i => i.Identifier == "applySize").Arguments);
     }
 
     [Fact]
     public async Task P96_T40_A_Stored_User_Chosen_Step_Is_Restored()
     {
-        JSInterop.Setup<string?>("eval", inv => inv.Arguments.Count > 0
-                && inv.Arguments[0] is string s && s.Contains("localStorage.getItem"))
+        Module.Setup<string?>("readStorage", _ => true)
             .SetResult("tiniest");
         var observed = "";
         Render<TextSizePicker>(p => p
@@ -829,7 +819,7 @@ public class TextSizePickerTests : BunitContext
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
         await Task.Yield();
         Assert.Equal("tiniest", observed);
-        Assert.True(SawEvalApplying("tiniest"));
+        Assert.True(SawApplied("tiniest"));
     }
 
     [Fact]
@@ -843,7 +833,7 @@ public class TextSizePickerTests : BunitContext
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
         await Task.Yield();
         Assert.Equal("smallest", observed);
-        Assert.False(SawEvalApplying("tiniest"));
+        Assert.False(SawApplied("tiniest"));
     }
 
     [Fact]
@@ -868,7 +858,7 @@ public class TextSizePickerTests : BunitContext
             .Add(x => x.ValueChanged, EventCallback.Factory.Create<string>(this, v => observed = v)));
         await Task.Yield();
         Assert.Equal("", observed);
-        Assert.False(SawEvalContaining("setAttribute('data-text-size'"));
+        Assert.DoesNotContain(Module.Invocations, i => i.Identifier == "applySize");
     }
 
     [Fact]
@@ -892,7 +882,7 @@ public class TextSizePickerTests : BunitContext
             .Add(x => x.Sizes, TextSizePicker.TextSizeSteps.ToArray())
             .Add(x => x.Value, "tinier"));
         await Task.Yield();
-        Assert.True(SawEvalApplying("tinier"));
+        Assert.True(SawApplied("tinier"));
     }
 
     [Fact]
@@ -911,8 +901,8 @@ public class TextSizePickerTests : BunitContext
         Assert.Equal(new[] { "bach iawn", "llai iawn", "lleiaf oll" }, names.TakeLast(3));
     }
 
-    private bool SawEvalApplying(string slug)
-        => SawEvalContaining($"setAttribute('data-text-size',\"{slug}\")");
+    private bool SawApplied(string slug)
+        => Module.Invocations.Any(i => i.Identifier == "applySize" && (string?)i.Arguments[0] == slug);
 
     // -----------------------------------------------------------------
     // §7.29 — Every FocusAsync interop call the component makes on its
@@ -935,20 +925,6 @@ public class TextSizePickerTests : BunitContext
         var focusCalls = JSInterop.Invocations.Where(i => i.Identifier == FocusIdentifier);
         Assert.NotEmpty(focusCalls);
         Assert.All(focusCalls, i => Assert.True((bool)i.Arguments[1]!));
-    }
-
-    /// <summary>True when some eval interop call carried the given substring.</summary>
-    private bool SawEvalContaining(string needle)
-    {
-        foreach (var inv in JSInterop.Invocations)
-        {
-            if (inv.Identifier == "eval" && inv.Arguments.Count > 0
-                && inv.Arguments[0] is string s && s.Contains(needle))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 
     // =================================================================
@@ -1096,21 +1072,22 @@ public class TextSizePickerTests : BunitContext
     {
         var cut = Render<TextSizePicker>(p => p.Add(x => x.Label, "Text size").Add(x => x.Sizes, Sizes).Add(x => x.StorageKey, "lily-text-size"));
         await Task.Yield();
-        Assert.False(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a first visit wrote to localStorage");
+        Assert.False(Module.Invocations.Any(i => i.Identifier == "applySize" && i.Arguments[1] is not null), "a first visit wrote to localStorage");
         await cut.InvokeAsync(() => cut.Instance.SetSizeAsync("large"));
-        Assert.True(JSInterop.Invocations.Any(i => i.Identifier == "eval" && i.Arguments.Count > 0 && (i.Arguments[0] as string ?? "").Contains("localStorage.setItem")), "a choice was not stored");
+        Assert.True(Module.Invocations.Any(i => i.Identifier == "applySize" && i.Arguments[1] is not null), "a choice was not stored");
     }
 
 }
 
 public class TextSizePickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public TextSizePickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(TextSizePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<TextSizePicker> Render(Action<ComponentParameterCollectionBuilder<TextSizePicker>>? configure = null)

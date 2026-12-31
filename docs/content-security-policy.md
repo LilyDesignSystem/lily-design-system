@@ -16,11 +16,11 @@ own server-rendered or static markup for the components below.
 
 ## Catalogs that need `'unsafe-eval'`
 
-| Catalog                | What needs it                                                                                                                                                                  | Without it                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| Blazor helper packages | 15 of them, the pickers except the theme picker (fixed, not yet released), the editors, the grid, the board, the chart and the calendar, run their browser code through `eval` | That part does nothing and reports no error: a theme is not applied and not saved |
-| Alpine                 | The standard `alpinejs` build turns each `x-` expression into code in the browser                                                                                              | The expressions do not run, and the console reports an `EvalError`                |
-| Every other catalog    | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)                                                                                               |                                                                                   |
+| Catalog                | What needs it                                                                                                                                                               | Without it                                                                        |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Blazor helper packages | 11 of them, the search, share, colour and date-time pickers, the filter, the editors, the grid, the board, the chart and the calendar run their browser code through `eval` | That part does nothing and reports no error: a theme is not applied and not saved |
+| Alpine                 | The standard `alpinejs` build turns each `x-` expression into code in the browser                                                                                           | The expressions do not run, and the console reports an `EvalError`                |
+| Every other catalog    | Nothing, and nor do Blazor's own components (`LilyDesignSystem.Blazor.Headless`)                                                                                            |                                                                                   |
 
 `script-src 'self' 'unsafe-eval'` still blocks inline scripts and other origins, but it weakens the policy: a flaw that lets an
 attacker's text reach `eval` can then run it. The Blazor helpers are being moved to script files, which need no exception
