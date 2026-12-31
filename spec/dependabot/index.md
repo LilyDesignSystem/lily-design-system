@@ -64,12 +64,12 @@ All 213 lockfiles updated in one batch: every package to its newest minor or pat
 
 ### The round of 2026-12-31 (tasks.md P102-T3)
 
-Ten PRs, applied in one batch:
+Twenty PRs (#636 to #655), applied in one batch:
 
 - **`@sveltejs/package` 4** (#636, #641) writes `dist/src` and `dist/types`. Each Svelte build moves both back into `dist/`, renaming
   `Name.d.svelte.ts` to `Name.svelte.d.ts`, so the published paths are unchanged. It prints that an export "does not exist" because
   it checks before the move. It asks for Node 26.9 to build; 26.8.1 builds the same files. Using a package needs neither.
-- **`glob` 14.0.9** (#643 to #645) and the **time zone pickers** (#637 to #640, #642) are lockfile updates, applied to every lockfile
+- **`glob` 14.0.9**, **`ws` 8.23.4**, **`js-yaml`** and the **time zone pickers** (#637 to #640, #642) are lockfile updates, applied to every lockfile
   that had the old version, not only the directories Dependabot had reached.
 
 ## Vulnerability audit (2026-11-19, tasks.md P38-T10)
