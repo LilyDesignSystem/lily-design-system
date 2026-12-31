@@ -97,7 +97,8 @@ for (const lock of lockfiles) {
                     );
             }
             for (const name of Object.keys(have))
-                if (!(name in want))
+                // pnpm locks a peer that no devDependency supplies as a dependency (autoInstallPeers).
+                if (!(name in want) && have[name] !== pkg.peerDependencies?.[name])
                     problems.push(
                         `${where}: ${lock} locks ${section}.${name}, which package.json no longer has`,
                     );

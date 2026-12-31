@@ -41,8 +41,6 @@
   "main": "./index.js",
   "exports": {
     ".": "./index.js",
-    "./plugin": "./lily-alpine.js",
-    "./page-check": "./page-check.js",
     "./components/*": "./components/*",
     "./package.json": "./package.json"
   },

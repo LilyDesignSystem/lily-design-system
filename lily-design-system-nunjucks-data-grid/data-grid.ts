@@ -522,8 +522,11 @@ const controlsInCell = (cell: Element): HTMLElement[] => [
 /** A control inside a cell, named by its record and column so it is found again wherever they are drawn next. */
 type ControlPlace = { row: string | null; column: string | null; index: number; tag: string };
 
+// Nunjucks renders in Node, which has no HTMLElement: importing this package there must not throw (tasks.md P73-T2).
+const ElementBase = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
+
 /** Custom-element class implementing `<data-grid>`. */
-export class DataGrid extends HTMLElement {
+export class DataGrid extends ElementBase {
     static get observedAttributes(): string[] {
         return [
             "label",

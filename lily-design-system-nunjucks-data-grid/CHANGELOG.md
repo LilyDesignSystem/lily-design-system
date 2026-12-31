@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** importing the package in Node, where Nunjucks renders, no longer throws `HTMLElement is not defined` (tasks.md P73-T2).
+
 ## 0.12.2 — 2026-12-29
 
 - The code is unchanged from 0.12.1. Released straight to npm `latest`.

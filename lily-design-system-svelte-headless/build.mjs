@@ -173,6 +173,23 @@ for (const part of ["src", "types"]) {
     fs.rmSync(from, { recursive: true });
 }
 
+// Write the whole name of each file that a built module or declaration imports. The sources leave out ".js", which Vite allows;
+// webpack and Node, reading a package with "type": "module", do not (tasks.md P73-T2).
+for (const file of fs.readdirSync(distDir, { recursive: true })) {
+    if (!/\.(js|svelte|d\.ts)$/.test(file)) continue;
+    const end = file.endsWith(".d.ts") ? ".d.ts" : ".js";
+    const at = path.join(distDir, file);
+    const text = fs.readFileSync(at, "utf8");
+    const named = text.replace(
+        /(\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"'\n]+)\2/g,
+        (all, before, quote, to) =>
+            !/\.(js|svelte|json)$/.test(to) && fs.existsSync(path.join(path.dirname(at), to + end))
+                ? `${before}${quote}${to}.js${quote}`
+                : all,
+    );
+    if (named !== text) fs.writeFileSync(at, named);
+}
+
 for (const artifact of [
     "index.js",
     "index.d.ts",

@@ -794,22 +794,20 @@ job_alpine_examples() { step "alpine-examples" alpine_examples; }
 
 # The directories consumer-smoke installs into and then empties, one per line.
 consumer_smoke_dirs() {
-    local dir framework
-    for dir in angular svelte react vue solid web-components; do echo "lily-design-system-$dir-headless"; done
-    for dir in angular svelte react vue solid web-components; do echo "lily-design-system-$dir-headless-identifiers"; done
-    for framework in svelte react vue angular solid html nunjucks web-components; do bin/list-helper-packages "$framework"; done
+    bin/check-packed-packages --build-dirs
 }
 
 consumer_smoke() {
     # npm, not the projects' pnpm, to install as a real consumer would. --legacy-peer-deps sidesteps an npm Arborist crash
     # ("Cannot read properties of null (reading 'edgesOut')") seen on every run since 2026-09-07. Each build removes its
     # node_modules once the dist exists: npm pack needs the dist and the manifest, and ten dependency trees crowd a runner.
-    # bin/smoke-packages packs these built: every headless package with a build, and its identifiers add-on (45ee4f62b added
-    # Solid, Web Components and the identifiers to the smoke without building them here, and the job failed).
+    # The list is every published package with a build, from their package.json (tasks.md P73-T2).
     # Several at once, each after the siblings it needs (bin/build-packages; tasks.md P85-T29).
     bin/build-packages $(consumer_smoke_dirs)
     # Every package just built packs no larger than package-sizes.tsv records, give or take 10% (tasks.md P50-T19).
     bin/check-package-sizes
+    # Every package loads as npm delivers it; then some of the components are rendered.
+    bin/check-packed-packages --load --all
     bin/smoke-packages
 }
 

@@ -1,0 +1,377 @@
+#!/usr/bin/env node
+// bin/check-packed-packages — every published npm package, as npm would deliver it, can be loaded (tasks.md P73-T2).
+//
+// bin/smoke-packages renders components from about half of the packages, each named by hand. This covers all of them, found from
+// their package.json, so a new package is checked without an edit. It packs each one (npm pack), unpacks the tarball beside the
+// others in one node_modules, and fails when:
+//
+//   1. a target of "exports", "main", "module", "types", "svelte" or "bin" is not in the tarball, or a pattern matches nothing;
+//   2. a file imports another of its own package that is not in the tarball (Alpine 0.3.0 could not load for this reason);
+//   3. a file imports a package that its package.json names in neither "dependencies" nor "peerDependencies": it works here,
+//      where the package is installed for the tests, and not for an adopter;
+//   4. a file imports a path that the other Lily package does not export.
+//
+// With --load it also installs the outside packages that they need, and imports every JavaScript entry in Node: with no DOM, as
+// a server does, but with jsdom for the three catalogs whose build is for a browser (HTML, Web Components and Solid). A .svelte
+// file is compiled on the way in.
+// A package whose dist/ is not built is named and skipped, or fails with --all.
+//
+// Usage: bin/check-packed-packages [--load] [--all] [--only NAME[,NAME]]
+//        bin/check-packed-packages --build-dirs    the directory of each package that has a build, one per line (bin/ci)
+"use strict";
+
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { builtinModules } = require("node:module");
+const { promisify } = require("node:util");
+const execFile = promisify(require("node:child_process").execFile);
+
+const top = path.resolve(__dirname, "..");
+const SCOPE = "@lilydesignsystem/";
+const CODE = /\.(js|mjs|cjs|jsx|ts|mts|tsx|svelte|vue)$/;
+
+/** Every string in an exports value, whatever its conditions. */
+const targets = (value) =>
+    typeof value === "string"
+        ? [value]
+        : value && typeof value === "object"
+          ? Object.values(value).flatMap(targets)
+          : [];
+
+const matches = (pattern, name) => {
+    // Every * of a target stands for the same text, as Node reads it.
+    const [first, ...rest] = pattern
+        .split("*")
+        .map((part) => part.replace(/[\\^$.+?()[\]{}|]/g, (sign) => "\\" + sign));
+    return new RegExp(
+        "^" + first + rest.map((part, i) => (i ? "\\1" : "(.+)") + part).join("") + "$",
+    ).test(name);
+};
+
+/** The modules a file imports. Comments are left out: the components' headers show example imports. */
+function imports(text) {
+    const code = text
+        .replace(/<!--[^]*?-->/g, "")
+        .replace(/\/\*[^]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "");
+    const found = [];
+    for (const re of [
+        /(?:^|[\n;}>])\s*(?:import|export)\s[^"'`;=()]*?\bfrom\s*["']([^"'\n]+)["']/g,
+        /(?:^|[\n;}>])\s*import\s*["']([^"'\n]+)["']/g,
+        /\bimport\(\s*["']([^"'\n]+)["']\s*\)/g,
+        /\brequire\(\s*["']([^"'\n]+)["']\s*\)/g,
+    ])
+        for (const match of code.matchAll(re)) found.push(match[1]);
+    return [...new Set(found)];
+}
+
+/** The file that a relative import means, as Node, a bundler or TypeScript finds it. */
+function resolves(files, from, to, bundled, loose) {
+    const at = path.posix.normalize(path.posix.join(path.posix.dirname(from), to));
+    if (files.has(at)) return true;
+    const types = /\.d\.[mc]?ts$/.test(from) || /\.ts$/.test(from);
+    const stem = at.replace(/\.[mc]?js$/, "");
+    if (
+        types &&
+        (loose || stem !== at) &&
+        [".d.ts", ".ts", ".d.mts", "/index.d.ts", "/index.ts"].some((end) => files.has(stem + end))
+    )
+        return true;
+    // Only a bundler adds an extension.
+    return (
+        bundled && [".js", ".jsx", ".ts", ".tsx", "/index.js"].some((end) => files.has(at + end))
+    );
+}
+
+/** The files under these conditions' targets, and every .svelte or .vue file, are read by a bundler, never by Node. */
+const forBundler = (value) =>
+    value && typeof value === "object"
+        ? Object.entries(value).flatMap(([key, inner]) =>
+              key === "solid" ? targets(inner) : forBundler(inner),
+          )
+        : [];
+
+/** What is wrong with one unpacked package. `others` holds the package.json of every Lily package, by name. */
+function problems(manifest, files, read, others = new Map()) {
+    const found = [];
+    const strip = (file) => file.replace(/^\.\//, "");
+    const declared = new Set([
+        manifest.name,
+        ...Object.keys(manifest.dependencies ?? {}),
+        ...Object.keys(manifest.peerDependencies ?? {}),
+    ]);
+    const entries = [
+        manifest.main,
+        manifest.module,
+        manifest.types,
+        manifest.typings,
+        manifest.svelte,
+        ...targets(manifest.exports),
+        ...targets(manifest.bin),
+    ];
+    for (const entry of new Set(entries.filter(Boolean).map(strip)))
+        if (![...files].some((file) => matches(entry, file)))
+            found.push(`package.json names ${entry}, which is not in the package`);
+    // vue-tsc writes declarations without file extensions, which TypeScript's "nodenext" cannot follow (tasks.md P73-T2).
+    const loose = declared.has("vue") && !declared.has("react");
+    const sources = forBundler(manifest.exports).map(
+        (file) => path.posix.dirname(strip(file)) + "/",
+    );
+    for (const file of files) {
+        if (!CODE.test(file)) continue;
+        for (const to of imports(read(file))) {
+            if (/^\.{1,2}(\/|$)/.test(to)) {
+                if (
+                    !resolves(
+                        files,
+                        file,
+                        to,
+                        /\.(svelte|vue)$/.test(file) || sources.some((dir) => file.startsWith(dir)),
+                        loose,
+                    )
+                )
+                    found.push(`${file} imports ${to}, which is not in the package`);
+                continue;
+            }
+            if (/^(node:|https?:|#|\/|virtual:|\$)/.test(to) || builtinModules.includes(to))
+                continue;
+            const name = to
+                .split("/")
+                .slice(0, to.startsWith("@") ? 2 : 1)
+                .join("/");
+            if (!declared.has(name) && !declared.has(`@types/${name}`))
+                found.push(
+                    `${file} imports ${name}, which package.json does not name as a dependency or a peer`,
+                );
+            const other = others.get(name);
+            if (!other?.exports) continue;
+            const wanted = "." + to.slice(name.length);
+            const keys =
+                typeof other.exports === "string" || !Object.keys(other.exports)[0]?.startsWith(".")
+                    ? ["."]
+                    : Object.keys(other.exports);
+            if (!keys.some((key) => matches(key, wanted)))
+                found.push(`${file} imports ${to}, which ${name} does not export`);
+        }
+    }
+    return [...new Set(found)];
+}
+
+/** The published npm packages, each with the directory that npm packs: Angular's is its dist/. */
+function published() {
+    return fs
+        .readdirSync(top)
+        .filter(
+            (dir) =>
+                dir.startsWith("lily-design-system-") &&
+                fs.existsSync(path.join(top, dir, "package.json")),
+        )
+        .flatMap((dir) => {
+            const manifest = JSON.parse(
+                fs.readFileSync(path.join(top, dir, "package.json"), "utf8"),
+            );
+            if (manifest.private || !manifest.name?.startsWith(SCOPE)) return [];
+            const fromDist = fs.existsSync(path.join(top, dir, "ng-package.json"));
+            const needsDist =
+                fromDist || (manifest.files ?? []).some((file) => /^(\.\/)?dist(\/|$)/.test(file));
+            const from = path.join(top, dir, fromDist ? "dist" : "");
+            return [
+                {
+                    dir,
+                    name: manifest.name,
+                    from,
+                    needsDist,
+                    built:
+                        !needsDist ||
+                        fs.existsSync(path.join(top, dir, "dist", fromDist ? "package.json" : "")),
+                },
+            ];
+        });
+}
+
+/** Run in a new Node for each package: imports it as a server would. Svelte's compiler stands in for the bundler. */
+const LOADER = `
+import { readFileSync } from "node:fs";
+import { registerHooks } from "node:module";
+import { fileURLToPath } from "node:url";
+const name = process.argv[2];
+if (name.includes("/svelte-")) {
+    const { compile, compileModule } = await import("svelte/compiler");
+    registerHooks({
+        load(url, context, next) {
+            const filename = url.startsWith("file:") ? fileURLToPath(url) : "";
+            const made = filename.endsWith(".svelte") ? compile : filename.endsWith(".svelte.js") ? compileModule : null;
+            if (!made) return next(url, context);
+            return { format: "module", shortCircuit: true, source: made(readFileSync(filename, "utf8"), { filename, generate: "server" }).js.code };
+        },
+    });
+}
+if (/\\/(html|web-components|solid)-/.test(name)) {
+    const { window } = new (await import("jsdom")).JSDOM("<!doctype html><body></body>", { url: "https://example.org/" });
+    for (const key of Object.getOwnPropertyNames(window))
+        if (!(key in globalThis) || ["Event", "CustomEvent", "EventTarget", "navigator"].includes(key))
+            Object.defineProperty(globalThis, key, { value: window[key], configurable: true, writable: true });
+}
+if (name.includes("/angular-")) await import("@angular/compiler");
+const loaded = await import(name);
+if (!Object.keys(loaded).length) throw new Error("it exports nothing");
+`;
+
+/** The names by which an adopter imports a package's JavaScript: its main entry and each named one, not the patterns. */
+function modules({ name, main, exports: map }) {
+    const entries = !map
+        ? { ".": main }
+        : typeof map === "string" || !Object.keys(map)[0]?.startsWith(".")
+          ? { ".": map }
+          : map;
+    return Object.entries(entries)
+        .filter(
+            ([key, value]) =>
+                !key.includes("*") && targets(value).some((file) => /\.(js|mjs)$/.test(file)),
+        )
+        .map(([key]) => name + key.slice(1));
+}
+
+/** The outside packages that these need, with the first range named for each. */
+function outside(list) {
+    const wanted = {};
+    for (const { manifest } of list)
+        for (const [name, range] of [
+            ...Object.entries(manifest.dependencies ?? {}),
+            ...Object.entries(manifest.peerDependencies ?? {}),
+        ])
+            if (!name.startsWith(SCOPE)) wanted[name] ??= range;
+    return wanted;
+}
+
+async function each(list, work) {
+    let next = 0;
+    await Promise.all(
+        Array.from({ length: Math.min(8, os.availableParallelism()) }, async () => {
+            while (next < list.length) await work(list[next++]);
+        }),
+    );
+}
+
+const walk = (dir, base = dir) =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const file = path.join(dir, entry.name);
+        return entry.isDirectory()
+            ? walk(file, base)
+            : [path.relative(base, file).split(path.sep).join("/")];
+    });
+
+async function main(args) {
+    if (args.includes("--build-dirs")) {
+        for (const p of published()) if (p.needsDist) console.log(p.dir);
+        return 0;
+    }
+    const at = args.indexOf("--only");
+    const only = at < 0 ? null : (args[at + 1] ?? "").split(",");
+    const all = published();
+    const known = all.filter((p) => !only || only.includes(p.name) || only.includes(p.dir));
+    if (only && known.length !== only.length) {
+        console.error(
+            "check-packed-packages: --only names something that is not a published package",
+        );
+        return 2;
+    }
+    const chosen = known.filter((p) => p.built);
+    const skipped = known.filter((p) => !p.built).map((p) => p.name);
+    const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "lily-packed-"));
+    const failed = [];
+    try {
+        const unpacked = path.join(scratch, "node_modules");
+        await each(chosen, async (p) => {
+            const tarballs = path.join(scratch, "tarballs", p.dir);
+            p.at = path.join(unpacked, p.name);
+            fs.mkdirSync(tarballs, { recursive: true });
+            fs.mkdirSync(p.at, { recursive: true });
+            await execFile("npm", ["pack", "--ignore-scripts", "--pack-destination", tarballs], {
+                cwd: p.from,
+                maxBuffer: 1 << 28,
+            });
+            await execFile("tar", [
+                "-xzf",
+                path.join(tarballs, fs.readdirSync(tarballs)[0]),
+                "-C",
+                p.at,
+                "--strip-components=1",
+            ]);
+            p.manifest = JSON.parse(fs.readFileSync(path.join(p.at, "package.json"), "utf8"));
+        });
+        const others = new Map(chosen.map((p) => [p.name, p.manifest]));
+        for (const p of chosen)
+            for (const problem of problems(
+                p.manifest,
+                new Set(walk(p.at)),
+                (file) => fs.readFileSync(path.join(p.at, file), "utf8"),
+                others,
+            ))
+                failed.push(`${p.name}: ${problem}`);
+        if (args.includes("--load")) {
+            // npm removes what it did not install, so the Lily packages step aside while it runs.
+            const loadable = chosen.flatMap((p) =>
+                modules(p.manifest).map((entry) => ({ name: p.name, entry })),
+            );
+            fs.writeFileSync(
+                path.join(scratch, "package.json"),
+                JSON.stringify({
+                    private: true,
+                    type: "module",
+                    dependencies: {
+                        "@angular/compiler": outside(chosen)["@angular/core"] ?? "*",
+                        jsdom: "*",
+                        ...outside(chosen),
+                    },
+                }),
+            );
+            const lily = path.join(scratch, "lily");
+            fs.renameSync(path.join(unpacked, "@lilydesignsystem"), lily);
+            await execFile(
+                "npm",
+                ["install", "--no-audit", "--no-fund", "--ignore-scripts", "--legacy-peer-deps"],
+                { cwd: scratch, maxBuffer: 1 << 28 },
+            );
+            fs.renameSync(lily, path.join(unpacked, "@lilydesignsystem"));
+            fs.writeFileSync(path.join(scratch, "load.mjs"), LOADER);
+            await each(loadable, async (p) => {
+                try {
+                    await execFile(
+                        process.execPath,
+                        [
+                            ...(p.name.includes("/solid-") ? ["--conditions=browser"] : []),
+                            "load.mjs",
+                            p.entry,
+                        ],
+                        { cwd: scratch, maxBuffer: 1 << 28 },
+                    );
+                } catch (error) {
+                    const why =
+                        String(error.stderr)
+                            .split("\n")
+                            .filter((line) => /Error/.test(line))[0] ?? error.message;
+                    failed.push(`${p.name}: importing ${p.entry} fails: ${why.trim()}`);
+                }
+            });
+            console.log(`imported ${loadable.length} entries in Node`);
+        }
+    } finally {
+        fs.rmSync(scratch, { recursive: true, force: true });
+    }
+    for (const line of failed.slice(0, 100)) console.error("FAIL " + line);
+    if (failed.length > 100) console.error(`and ${failed.length - 100} more`);
+    if (skipped.length)
+        console.log(
+            `not built, ${args.includes("--all") ? "so failed" : "skipped"}: ${skipped.join(", ")}`,
+        );
+    console.log(
+        `check-packed-packages: ${chosen.length} of ${known.length} packages checked: ${failed.length ? failed.length + " problem(s)" : "OK"}`,
+    );
+    return failed.length || (args.includes("--all") && skipped.length) ? 1 : 0;
+}
+
+if (require.main === module) main(process.argv.slice(2)).then((code) => process.exit(code));
+
+module.exports = { imports, matches, modules, problems, published, targets };

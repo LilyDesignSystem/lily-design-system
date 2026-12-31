@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Removed:** the `./plugin` and `./page-check` entries, which named files the package never had. Both are in `@lilydesignsystem/alpine-headless` (tasks.md P73-T2).
+
 ## 0.4.1 — 2026-12-24
 
 - **Fixed (accessibility):** the space between a view's hidden label and its number is a no-break space. Orca drops a plain one, and read the two as one word (tasks.md P96-T41).

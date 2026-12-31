@@ -1204,12 +1204,6 @@ P3-1. P1-6 (no human screen-reader or clinical review) is already P16-T9 and P49
 count check first (done), then the smoke test, because a package that does not load is the failure a consumer meets first;
 the architecture decision last, as a written choice rather than a rewrite.
 
-- [ ] **P73-T2 Smoke-test every published npm package** (audit P2-4). `bin/smoke-packages` installs 73 of the 196 published
-      `@lilydesignsystem/*` packages (the nine headless libraries, the nine identifier add-ons and nine pickers in six catalogs).
-      It does not load `search-picker`, `time-zone-picker`, `color-picker`, `picker-bar`, `data-grid`, `kanban-board`,
-      `gantt-chart`, `calendar`, `filter`, `markdown-editor`, `org-editor` or `locale-translations` in any catalog. Add them,
-      generated from `bin/list-helper-packages` so a new helper is covered without an edit. Verify: the script's package count
-      equals the published count; a package with a broken `exports` entry fails it.
 - [ ] **P73-T3 One locale-translations payload, not ten** (audit P2-2). Ten `*-locale-translations` packages each ship the same
       ~1.7 MB of JSON. Decide, in `spec/helpers`, whether they depend on one framework-neutral package or keep the copies (the
       copy model keeps each subproject publishable on its own, which the audit's 2.2 acknowledges). Verify: the decision and
@@ -1233,7 +1227,7 @@ the architecture decision last, as a written choice rather than a rewrite.
       Advice: an agent confirmed on 2026-12-31 that `production` needs your review; the registries' own pages need your login.
       Blocks: nothing.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P73-T1._
+_Done, now in [tasks-archive.md](tasks-archive.md): P73-T1, P73-T2._
 
 ## Phase 74 — Dependency follow-ups from the 2026-12-10 update
 

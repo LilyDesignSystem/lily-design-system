@@ -6,7 +6,7 @@
  "identifiersPackage": "@lilydesignsystem/web-components-headless-identifiers",
  "version": "0.23.2",
  "identifiersVersion": "0.7.1",
- "supports": "",
+ "supports": "solid-js >=1.0.0",
  "registry": "npm",
  "components": {
   "accordion-checkbox": {

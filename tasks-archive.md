@@ -5387,6 +5387,12 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       architecture, frameworks, components and helpers topics, and matches "N accessible components", "(N entries)" and a
       count split across a line break; a range ("100–200 components") is exempt. Verify: `bin/check-counts` OK; setting any
       one of those back to 666 fails it.
+- [x] P73-T2 **Smoke-test every published npm package** (audit P2-4). `bin/smoke-packages` installs 73 of the 196 published
+      `@lilydesignsystem/*` packages (the nine headless libraries, the nine identifier add-ons and nine pickers in six catalogs).
+      It does not load `search-picker`, `time-zone-picker`, `color-picker`, `picker-bar`, `data-grid`, `kanban-board`,
+      `gantt-chart`, `calendar`, `filter`, `markdown-editor`, `org-editor` or `locale-translations` in any catalog. Add them,
+      generated from `bin/list-helper-packages` so a new helper is covered without an edit. Verify: the script's package count
+      equals the published count; a package with a broken `exports` entry fails it. _(Done 2026-12-31: `bin/check-packed-packages --load --all`, all 203 packages and 218 entries, found from their package.json; `consumer-smoke` builds from the same list. `bin/smoke-packages` still renders its own 73.)_
 
 ## From Phase 74 — Dependency follow-ups from the 2026-12-10 update
 

@@ -5,6 +5,8 @@ All notable changes to this helper are documented in this file. The format is lo
 
 ## Unreleased
 
+- **Fixed:** the built files name each file they import in full (`./search-text.js`). Without the extension webpack and Node refused them; Vite did not (tasks.md P73-T2).
+
 ## 0.2.3 — 2026-12-29
 
 - The code is unchanged from 0.2.2. Released straight to npm `latest`.

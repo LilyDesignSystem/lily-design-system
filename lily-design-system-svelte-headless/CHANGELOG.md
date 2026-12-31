@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the built files name each file they import in full (`./search-text.js`). Without the extension webpack and Node refused them; Vite did not (tasks.md P73-T2).
+
 - **Changed:** the components no longer use `use:` actions, which Svelte 5.62 deprecates, so a build of them is without that warning. Focus, dismissal and form reset are as before, and the `svelte` peer is still `^5.29.0`. Importing a popup, dialog or tree costs about 90 gzipped bytes more (tasks.md P99-T14).
 
 - **Added:** `sort`, `sortOrder` and `onsort` on the five table header cells. `onsort` makes the header a button.

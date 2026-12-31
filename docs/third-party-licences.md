@@ -15,7 +15,7 @@ installs each under its own licence. A dependency is allowed when its licence is
 | npm | `react` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/react-calendar` to `@lilydesignsystem/react-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `react-dom` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/react-calendar` to `@lilydesignsystem/react-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `rxjs` | Apache-2.0 | 2026-11-28 | `@lilydesignsystem/angular-headless`, `@lilydesignsystem/angular-headless-identifiers` | Angular's peer, installed by the consumer |
-| npm | `solid-js` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/solid-calendar` to `@lilydesignsystem/solid-time-zone-picker` | framework peer, installed by the consumer |
+| npm | `solid-js` | MIT | 2026-11-28 | 25 packages, from `@lilydesignsystem/solid-calendar` to `@lilydesignsystem/web-components-headless-identifiers` | framework peer, installed by the consumer |
 | npm | `svelte` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/svelte-calendar` to `@lilydesignsystem/svelte-time-zone-picker` | framework peer, installed by the consumer |
 | npm | `vue` | MIT | 2026-11-28 | 23 packages, from `@lilydesignsystem/vue-calendar` to `@lilydesignsystem/vue-time-zone-picker` | framework peer, installed by the consumer |
 | nuget | `Microsoft.AspNetCore.Components.Web` | MIT | 2026-11-28 | 22 packages, from `LilyDesignSystem.Blazor.Calendar` to `LilyDesignSystem.Blazor.TimeZonePicker` | the Blazor framework |

@@ -11,6 +11,10 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Svelte packages):** the built files name each file they import in full, so webpack and Node can load them, not only Vite.
+
+- **Fixed (Web Components headless and identifiers):** `solid-js`, which the `./solid` typings import, is named as an optional peer.
+
 - **Added (not yet published):** `@lilydesignsystem/core`, the logic several helper packages share, so an application with several helpers bundles it once. No helper uses it yet.
 
 - **Added (themes):** `components.css` once and a small `{theme}/theme.css` for 68 themes: a theme change downloads about 0.8 KB in place of 62 KB, and a section of a page can wear another theme. The full theme files are unchanged.

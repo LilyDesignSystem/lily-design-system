@@ -1,6 +1,6 @@
 package	packed bytes	unpacked bytes
 @lilydesignsystem/alpine-calendar	8200	25323
-@lilydesignsystem/alpine-data-grid	19388	63662
+@lilydesignsystem/alpine-data-grid	21813	71560
 @lilydesignsystem/alpine-gantt-chart	11315	34200
 @lilydesignsystem/alpine-headless	157558	685089
 @lilydesignsystem/alpine-headless-identifiers	18109	127219
@@ -31,6 +31,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-text-size-picker	17052	66173
 @lilydesignsystem/angular-theme-picker	37243	136357
 @lilydesignsystem/angular-time-zone-picker	25295	94014
+@lilydesignsystem/core	36300	117057
 @lilydesignsystem/html-calendar	45725	168347
 @lilydesignsystem/html-color-picker	14580	44244
 @lilydesignsystem/html-data-grid	65434	237828
@@ -152,7 +153,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/svelte-text-size-picker	9813	30859
 @lilydesignsystem/svelte-theme-picker	25479	80188
 @lilydesignsystem/svelte-time-zone-picker	14954	47569
-@lilydesignsystem/themes	5377837	36185541
+@lilydesignsystem/themes	5979991	39098189
 @lilydesignsystem/vue-calendar	39253	130585
 @lilydesignsystem/vue-color-picker	13631	39384
 @lilydesignsystem/vue-data-grid	64105	213931
