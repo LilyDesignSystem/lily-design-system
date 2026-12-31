@@ -7480,6 +7480,9 @@ cycle). The consumer reorders the rows. [spec/headless-improvements](spec/headle
       green; under 1,500 lines.
       _(2026-12-31: done. Dates and typed text are `shared/civil-date.ts`, what is shown `shared/date-time-text.ts` and what is offered
       `shared/date-time-choice.ts`, in all eight JavaScript catalogs. Svelte is at 1,497 lines, Blazor at 1,495, its tests unchanged.)_
+- [x] **P107-T5 (P2) Stop committing theme copies.** Eight example apps and the docs site each hold all 74. Copy them from
+      `themes/` before `dev`, `build` and test, into an ignored directory. Verify: each app's browser suite and the site build
+      pass from a clean clone; the working tree is about 190 MB smaller. _(2026-12-31: each app's themes directory is now a link to `themes/`, which needs no copy step. All eight build, their dev servers serve the themes, and their theme and accessibility browser tests pass in three engines. The docs site keeps its copy: it is built from a repository of its own.)_
 
 ## Phase 108 — Audit of 31 December (2026-12-31)
 

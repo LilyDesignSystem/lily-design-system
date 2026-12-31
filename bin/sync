@@ -24,7 +24,7 @@ vendored_dir="$top/lily-design-system-html-css-js-examples/assets/js"
 
 # The theme directories, the vendored scripts, and both modes' comparison live in Python: one process, not thousands of cmp.
 copies() {
-    AGENTS_TARGETS="$agents_targets" THEME_TARGETS="$theme_targets" VENDORED="$vendored_dir" python3 - "$top" "$1" <<'PY'
+    AGENTS_TARGETS="$agents_targets" THEME_LINKS="$theme_links" VENDORED="$vendored_dir" python3 - "$top" "$1" <<'PY'
 import hashlib, os, re, subprocess, sys
 from pathlib import Path
 
@@ -79,13 +79,10 @@ agents = [f for f in tree(top / "AGENTS") if not any(part.startswith(".") for pa
 for target in os.environ["AGENTS_TARGETS"].split():
     for f in agents:
         same(top / "AGENTS" / f, top / target / "AGENTS" / f)
-for line in os.environ["THEME_TARGETS"].split():
-    target = top / line
-    themes = [f for f in tree(top / "themes") if f.parts[0] != "shared"]  # a source, not a stylesheet to serve
-    for f in themes:
-        same(top / "themes" / f, target / f)
-    for f in set(tree(target)) - set(themes):
-        problems.append(f"not in themes/: {(target / f).relative_to(top)}")
+for line in os.environ["THEME_LINKS"].split():
+    link = top / line
+    if not (link.is_symlink() and link.resolve() == top / "themes"):
+        problems.append(f"not a link to themes/: {line} (Windows: git config core.symlinks true, then check it out again)")
 site = top / "lilydesignsystem.github.io/static/assets/themes"
 css = [f for f in tree(top / "themes", "*.css") if len(f.parts) == 1]
 for f in css:
@@ -129,11 +126,11 @@ print("sync: every copy matches")
 PY
 }
 
-# The reference themes are canonical at the repo root; the example apps
-# serve them as static assets so the theme-picker helper can swap the
-# managed <link> href at runtime (spec/theme, plan P3). rsync, not
-# symlinks: a copy stays correct when a subproject is packaged or copied out on its own.
-theme_targets="lily-design-system-svelte-sveltekit-examples/static/themes
+# The reference themes are canonical at the repo root. Each example app serves them as static files, so that the theme-picker
+# helper can swap the managed <link> href at runtime (spec/theme, plan P3), through a link to themes/. Until 2026-12-31 each
+# had a copy, 592 more files to every change of the shared rules (tasks.md P107-T5). The docs site still has one: it is built
+# from a repository of its own.
+theme_links="lily-design-system-svelte-sveltekit-examples/static/themes
 lily-design-system-react-next-examples/public/themes
 lily-design-system-solid-examples/public/themes
 lily-design-system-vue-nuxt-examples/public/themes
@@ -149,10 +146,6 @@ fi
 
 for implementation in $agents_targets; do
     rsync -av --exclude='.*' "$top/AGENTS/" "$top/$implementation/AGENTS/"
-done
-for themes_dest in $theme_targets; do
-    mkdir -p "$top/$themes_dest"
-    rsync -a --delete --exclude=/shared "$top/themes/" "$top/$themes_dest/"
 done
 
 # The docs site loads the same themes at runtime (static/assets/themes/, via

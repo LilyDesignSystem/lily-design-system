@@ -33,7 +33,7 @@ It is a single-page app on [Solid Router](https://github.com/solidjs/solid-route
 - The catalog, the demo markup and the usage examples are generated: `src/data/components.ts` and
   `src/data/component-demos.ts` by `bin/generate-registries`, `src/data/component-examples.ts` by
   `bin/generate-examples`. Never edit them by hand.
-- `public/themes/` is a copy of the repository's `themes/`, made by `bin/sync`.
+- `public/themes` is a link to the repository's `themes/`.
 - Usage examples are the React ones with `className` and `htmlFor` as `class` and `for`; one that uses a React-only API
   falls back to the demo's own markup.
 

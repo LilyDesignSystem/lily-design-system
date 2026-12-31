@@ -53,8 +53,8 @@ import { PaginationListItem } from "../components/PaginationListItem";
 //    unfixed here as a separate, larger cleanup than this route. The
 //    real, live stylesheet is the same one the Svelte app uses: the
 //    runtime-swapped root themes/*.css the theme-picker manages via
-//    `<link data-lily-theme-picker="theme">`, copied into this app's
-//    own public/themes/ for serving.
+//    `<link data-lily-theme-picker="theme">`, served through this
+//    app's public/themes, a link to them.
 // 2. The shared default theme
 //    (themes/united-kingdom-national-health-service-england-for-patients.css)
 //    was already verified to use logical properties for breadcrumb

@@ -18,6 +18,9 @@ bin/test          # required files, catalog/registry consistency, themes
 bin/check-links   # every relative markdown link resolves
 ```
 
+On Windows, first allow symbolic links (Developer Mode, then `git config --global core.symlinks true`): each example app's
+themes directory is a link to the root `themes/`.
+
 Node 26+ with pnpm for the JavaScript subprojects (`pnpm install`
 per subproject — each is standalone; see
 [spec/node-current-version](../spec/node-current-version/index.md)); .NET 11 for the Blazor pair.

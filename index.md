@@ -38,7 +38,7 @@ The names are for Svelte. For another framework, change `svelte` to its name; fo
 | a form with labels, hints and errors                  | nothing more: `Form`, `Field`, `TextInput`, `ErrorSummary`                   |
 | a page that already looks finished                    | `@lilydesignsystem/themes`, then import `@lilydesignsystem/themes/light.css` |
 | a menu for the reader's theme, language or text size  | `@lilydesignsystem/svelte-picker-bar`                                        |
-| a table to read                                       | nothing more: `DataTable` and its parts                                      |
+| a table to read                                       | nothing more: `Table` and its parts                                          |
 | a table to sort, filter, edit and page through        | `@lilydesignsystem/svelte-data-grid`                                         |
 | Lily tables on a TanStack Table you already have      | [a recipe](docs/patterns/tanstack-table/index.md)                            |
 | a date or time field with a calendar                  | `@lilydesignsystem/svelte-date-time-picker`                                  |

@@ -32,7 +32,7 @@ deep on the first two.
 - **Routes**: `/`, `/components` (searchable, with category and suffix-pattern filters) and `/components/{slug}` (the
   live demo, its markup, more examples, details, a usage example and the import line). The React app's composed pages
   are not ported yet.
-- **Data**: generated (`bin/generate-registries`, `bin/generate-examples`); the themes are copied by `bin/sync`. The
+- **Data**: generated (`bin/generate-registries`, `bin/generate-examples`); `public/themes` is a link to the root `themes/`. The
   theme is applied before first paint by a script in `index.html`.
 - **Running it**: `pnpm install`, `pnpm dev`; `pnpm build` and `pnpm preview` for production; `pnpm test:e2e` runs the
   Playwright specs (catalog search, axe, the responsive sweep) in Chromium, Firefox and WebKit.

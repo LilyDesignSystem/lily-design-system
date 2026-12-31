@@ -1961,9 +1961,6 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       subproject a short pointer to the root, and add the files a published package needs when it is packed. Decide first
       which ones a reader of an installed package uses. Verify: `npm pack` file lists before and after match for the files
       kept; `bin/test` checks the pointer.
-- [ ] **P107-T5 (P2) Stop committing theme copies.** Eight example apps and the docs site each hold all 74. Copy them from
-      `themes/` before `dev`, `build` and test, into an ignored directory. Verify: each app's browser suite and the site build
-      pass from a clean clone; the working tree is about 190 MB smaller.
 - [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
       table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
       Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.
@@ -1983,4 +1980,4 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       Advice: do this first of all: it unblocks the most work.
       Blocks: the move of nine catalogs' helpers to one core.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P107-T6, P107-T7, P107-T9, P107-T11, P107-T12, P107-T10._
+_Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P107-T6, P107-T7, P107-T9, P107-T11, P107-T12, P107-T10, P107-T5._
