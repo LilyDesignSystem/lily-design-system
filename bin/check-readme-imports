@@ -96,7 +96,9 @@ function resolvePackage(spec) {
                 }
             }
         if (target === null) return { error: `${name}'s exports have no "${key}"` };
-        const file = fromDist(pkg.dir, target);
+        // The core package has no source of its own: build.js compiles shared/ (tasks.md P12-T10).
+        const inCore = name === "@lilydesignsystem/core" && path.join(top, "shared", path.basename(target, ".js") + ".ts");
+        const file = fromDist(pkg.dir, target) ?? (inCore && fs.existsSync(inCore) ? inCore : null);
         return file
             ? { file }
             : {
