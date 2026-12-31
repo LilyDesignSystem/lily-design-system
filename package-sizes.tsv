@@ -10,7 +10,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/angular-calendar	106959	448012
 @lilydesignsystem/angular-color-picker	24805	95268
 @lilydesignsystem/angular-data-grid	163498	669359
-@lilydesignsystem/angular-date-time-picker	71436	300689
+@lilydesignsystem/angular-date-time-picker	76334	318858
 @lilydesignsystem/angular-filter	48736	201110
 @lilydesignsystem/angular-gantt-chart	130917	518955
 @lilydesignsystem/angular-headless	669224	5300564
@@ -34,7 +34,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/html-calendar	45725	168347
 @lilydesignsystem/html-color-picker	14580	44244
 @lilydesignsystem/html-data-grid	65434	237828
-@lilydesignsystem/html-date-time-picker	33974	127264
+@lilydesignsystem/html-date-time-picker	35758	133444
 @lilydesignsystem/html-filter	21779	78893
 @lilydesignsystem/html-gantt-chart	56340	201658
 @lilydesignsystem/html-headless	465262	1889013
@@ -58,7 +58,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/nunjucks-calendar	33171	128019
 @lilydesignsystem/nunjucks-color-picker	17052	51662
 @lilydesignsystem/nunjucks-data-grid	64773	234986
-@lilydesignsystem/nunjucks-date-time-picker	28413	109563
+@lilydesignsystem/nunjucks-date-time-picker	31435	119962
 @lilydesignsystem/nunjucks-filter	21435	77044
 @lilydesignsystem/nunjucks-gantt-chart	52094	192089
 @lilydesignsystem/nunjucks-headless	348564	1602321
@@ -83,7 +83,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/react-calendar	39729	153934
 @lilydesignsystem/react-color-picker	13879	44780
 @lilydesignsystem/react-data-grid	55570	205809
-@lilydesignsystem/react-date-time-picker	26337	98319
+@lilydesignsystem/react-date-time-picker	27221	101488
 @lilydesignsystem/react-filter	19986	73916
 @lilydesignsystem/react-gantt-chart	48128	182070
 @lilydesignsystem/react-headless	196708	1020548
@@ -180,7 +180,7 @@ package	packed bytes	unpacked bytes
 @lilydesignsystem/web-components-calendar	45760	168473
 @lilydesignsystem/web-components-color-picker	14665	44539
 @lilydesignsystem/web-components-data-grid	65197	236104
-@lilydesignsystem/web-components-date-time-picker	34848	130138
+@lilydesignsystem/web-components-date-time-picker	36617	136325
 @lilydesignsystem/web-components-filter	21809	79038
 @lilydesignsystem/web-components-gantt-chart	55824	200776
 @lilydesignsystem/web-components-headless	165559	997944
