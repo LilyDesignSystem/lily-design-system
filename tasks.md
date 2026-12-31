@@ -1559,14 +1559,11 @@ first, then the other nine data-grid catalogs.
       it; a test fails when a skill's component count, package list or import paths differ from the catalog and the
       package's `exports`. Decide whether the separate skill packages stay as aliases. Verify: `npm pack --dry-run` lists
       the skill; the test fails on a wrong count.
-- [ ] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
-      for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
-      TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort.
 
 Declined, with the reason in the lessons page: cell spanning in `data-grid`, cell range selection, the worker row
 model, fuzzy ranking, a feature registry with gated types, devtools.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P88-T1, P88-T1b, P88-T4, P88-T4b, P88-T4c, P88-T5, P88-T6, P88-T6b, P88-T6c, P88-T6d, P88-T7._
+_Done, now in [tasks-archive.md](tasks-archive.md): P88-T1, P88-T1b, P88-T4, P88-T4b, P88-T4c, P88-T5, P88-T6, P88-T6b, P88-T6c, P88-T6d, P88-T7, P88-T3._
 
 ## Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
 

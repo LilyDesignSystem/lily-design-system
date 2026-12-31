@@ -73,7 +73,7 @@ Nothing here is built yet. The tasks are in [tasks.md](../../../../tasks.md#phas
 2. **Skills shipped inside each package (P88-T2).** This session found the Svelte skill packages stale (a wrong
    component count, old imports): guidance kept apart from the code drifts. Put each package's `SKILL.md` in its own
    npm `files`, versioned with it, and test it against the catalog.
-3. **A recipe: TanStack Table state with Lily markup (P88-T3).** Teams already on TanStack Table can render its rows with
+3. **A recipe: TanStack Table state with Lily markup (P88-T3; [written](../../../../docs/patterns/tanstack-table/index.md)).** Teams already on TanStack Table can render its rows with
    Lily's `DataTable` parts and get `aria-sort`, the caption, the labelled region and the pager nav that TanStack
    leaves to them. It positions Lily as the accessible half rather than a rival.
 4. **Facets in the shared pipeline (P88-T4)**: unique values with counts (sorted with `Intl.Collator` in the grid's

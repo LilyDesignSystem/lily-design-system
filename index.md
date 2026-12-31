@@ -40,6 +40,7 @@ The names are for Svelte. For another framework, change `svelte` to its name; fo
 | a menu for the reader's theme, language or text size  | `@lilydesignsystem/svelte-picker-bar`                                        |
 | a table to read                                       | nothing more: `DataTable` and its parts                                      |
 | a table to sort, filter, edit and page through        | `@lilydesignsystem/svelte-data-grid`                                         |
+| Lily tables on a TanStack Table you already have      | [a recipe](docs/patterns/tanstack-table/index.md)                            |
 | a date or time field with a calendar                  | `@lilydesignsystem/svelte-date-time-picker`                                  |
 | a calendar, a Gantt chart or a kanban board           | `@lilydesignsystem/svelte-calendar`, `-gantt-chart` or `-kanban-board`       |
 | the components' words in 64 languages (mostly drafts) | `@lilydesignsystem/svelte-locale-translations`                               |

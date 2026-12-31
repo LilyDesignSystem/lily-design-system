@@ -6403,6 +6403,9 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       ship only with screen-reader sessions and an adopter asking. _(2026-12-29: Recorded in
       `lily-design-system-svelte-data-grid/spec/index.md` §9 alongside the EliteGrid aggregation/export rules and a link
       to `recipes/table/row-details.html`.)_
+- [x] **P88-T3 Recipe: TanStack Table state with Lily markup.** `docs/patterns/tanstack-table/`: `@tanstack/svelte-table`
+      for state and row models, Lily's `DataTable`, `DataTableTH` and `PaginationNav` for markup, `aria-sort` from
+      TanStack's sort state. Verify in a scratch SvelteKit app with an axe test and a keyboard sort. _(2026-12-31: [docs/patterns/tanstack-table](docs/patterns/tanstack-table/index.md), tested in Chromium, Firefox and WebKit.)_
 
 ## From Phase 89 — Lessons from the MUI X Data Grid (2026-12-16)
 
