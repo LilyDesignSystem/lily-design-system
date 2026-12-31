@@ -10,6 +10,8 @@
 //
 //   bin/check-solid-docs          check; exit 1 on any finding
 //   bin/check-solid-docs --keep   leave the generated files in each package's .docs-check
+//   bin/check-solid-docs lily-design-system-solid-headless-identifiers
+//                                 check one package; without tsc installed there, exit 1 (its CI job runs this)
 "use strict";
 
 const fs = require("node:fs");
@@ -24,6 +26,7 @@ const KEYWORDS = new Set(
 );
 const REACT_WORDS = /\b(ReactNode|useState|useEffect|useId|useRef)\b/;
 
+const named = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const findings = [];
 let blockCount = 0;
 
@@ -162,6 +165,8 @@ function checkPackage(pkgName) {
             );
         }
         if (!process.argv.includes("--keep")) fs.rmSync(work, { recursive: true, force: true });
+    } else if (named.length) {
+        findings.push("tsc is not installed in " + pkgName + ", so its examples were not checked");
     } else {
         console.log("check-solid-docs: tsc is not installed in " + pkgName + ", types not checked");
     }
@@ -169,11 +174,9 @@ function checkPackage(pkgName) {
     blockCount += blocks.length;
 }
 
-for (const pkgName of [
-    "lily-design-system-solid-headless",
-    "lily-design-system-solid-headless-identifiers",
-])
-    checkPackage(pkgName);
+const packages = ["lily-design-system-solid-headless", "lily-design-system-solid-headless-identifiers"];
+for (const name of named) if (!packages.includes(name)) throw new Error("Not a solid package with examples: " + name);
+for (const pkgName of named.length ? named : packages) checkPackage(pkgName);
 
 for (const f of findings) console.log("Error: " + f);
 console.log("check-solid-docs: " + blockCount + " tsx blocks, " + findings.length + " finding(s)");

@@ -18,54 +18,51 @@ screen readers.
 - Pattern: `[0-9]{1} [0-9]{2} [0-9]{2} [0-9]{2} [0-9]{3} [0-9]{3} [0-9]{2}` (X XX XX XX XXX XXX XX)
 - `inputmode="numeric"` for numeric keyboard on mobile
 - `autocomplete="off"` to protect sensitive health identifiers
-- Supports `bind:value` for two-way binding via `$bindable()`
-- Pattern is defined as a constant to avoid Svelte template expression parsing of curly braces
+- Supports `v-model` for two-way binding, through `defineModel()`
+- Pattern is defined as a constant so that its curly braces stay out of the template
 
 ## Props
 
 - `label`: string (required) -- accessible label via aria-label
-- `value`: string (default: "") -- bindable input value
+- `v-model`: string (default: "") -- the input's value
 - `required`: boolean (default: false) -- form validation
 - `disabled`: boolean (default: false) -- disabled state
-- `...restProps`: Any additional HTML attributes spread onto the `<input>`
+- Any other attribute falls through to the `<input>`
 
 ## Usage
 
-```svelte
-<script>
-  import FranceNumeroDIdentificationAuRepertoireInput from "./FranceNumeroDIdentificationAuRepertoireInput.svelte";
-
-  let nir = $state("");
-</script>
-
+```vue
 <FranceNumeroDIdentificationAuRepertoireInput label="NIR" />
 ```
 
 With two-way binding:
 
-```svelte
-<FranceNumeroDIdentificationAuRepertoireInput
-  label="NIR"
-  bind:value={nir}
-/>
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import FranceNumeroDIdentificationAuRepertoireInput from "./FranceNumeroDIdentificationAuRepertoireInput.vue";
+
+const nir = ref("");
+</script>
+
+<template>
+  <FranceNumeroDIdentificationAuRepertoireInput
+    label="NIR"
+    v-model="nir"
+  />
+</template>
 ```
 
 Required field in a form:
 
-```svelte
-<FranceNumeroDIdentificationAuRepertoireInput
-  label="NIR"
-  required
-/>
+```vue
+<FranceNumeroDIdentificationAuRepertoireInput label="NIR" required />
 ```
 
 Disabled state:
 
-```svelte
-<FranceNumeroDIdentificationAuRepertoireInput
-  label="NIR"
-  disabled
-/>
+```vue
+<FranceNumeroDIdentificationAuRepertoireInput label="NIR" disabled />
 ```
 
 ## Keyboard Interactions

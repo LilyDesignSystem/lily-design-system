@@ -13,6 +13,8 @@
 //
 //   bin/check-react-docs          check; exit 1 on any finding
 //   bin/check-react-docs --keep   leave the generated files in each package's .docs-check
+//   bin/check-react-docs lily-design-system-react-headless-identifiers
+//                                 check one package; without tsc installed there, exit 1 (its CI job runs this)
 "use strict";
 
 const fs = require("node:fs");
@@ -26,6 +28,7 @@ const KEYWORDS = new Set(
     ),
 );
 
+const named = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
 const findings = [];
 const statementFindings = [];
 let blockCount = 0;
@@ -167,6 +170,8 @@ function checkPackage(pkgName) {
             );
         }
         if (!process.argv.includes("--keep")) fs.rmSync(work, { recursive: true, force: true });
+    } else if (named.length) {
+        findings.push("tsc is not installed in " + pkgName + ", so its examples were not checked");
     } else {
         console.log("check-react-docs: tsc is not installed in " + pkgName + ", types not checked");
     }
@@ -174,11 +179,9 @@ function checkPackage(pkgName) {
     blockCount += blocks.length;
 }
 
-for (const pkgName of [
-    "lily-design-system-react-headless",
-    "lily-design-system-react-headless-identifiers",
-])
-    checkPackage(pkgName);
+const packages = ["lily-design-system-react-headless", "lily-design-system-react-headless-identifiers"];
+for (const name of named) if (!packages.includes(name)) throw new Error("Not a react package with examples: " + name);
+for (const pkgName of named.length ? named : packages) checkPackage(pkgName);
 
 findings.push(...new Set(statementFindings));
 for (const f of findings) console.log("Error: " + f);

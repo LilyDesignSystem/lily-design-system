@@ -83,10 +83,8 @@ Pass a required localized `label` and optionally bind `value`. The consumer rend
 
 ```svelte
 <script lang="ts">
-  import Form from "../Form/Form.svelte";
-  import Field from "../Field/Field.svelte";
+  import { Button, Field, Form } from "@lilydesignsystem/svelte-headless";
   import FranceNumeroDIdentificationAuRepertoireInput from "./FranceNumeroDIdentificationAuRepertoireInput.svelte";
-  import Button from "../Button/Button.svelte";
   let nir = $state("");
 </script>
 

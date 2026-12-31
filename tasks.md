@@ -6323,8 +6323,8 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
       policy page which work.
 - [x] **P108-T5 (P1) Every package's tests run in a CI job.** _(Done 2026-12-31: `shared-tests` runs `locale-translations` and
       `pattern-testers`, `dotnet-tests` runs MAUI's; `bin/check-tests-run` fails for a tested package that no job runs.)_
-- [ ] **P108-T6 (P1) Check the identifiers packages' examples.** Install them in the React and Solid jobs, make a missing `tsc` fail
-      in CI, cover Vue and Svelte, and rewrite the five Vue pages that show Svelte code.
+- [x] **P108-T6 (P1) Check the identifiers packages' examples.** _(Done 2026-12-31: each package's own CI job names it to its docs check,
+      which fails when the type checker is missing; Vue and Svelte are covered; five Vue and six Svelte pages corrected.)_
 - [x] **P108-T7 (P1) `bin/test` deletes nothing.** _(Done 2026-12-31: a stray `{Name}.md` is an error, and stays.)_
 - [x] **P108-T8 (P1) A cached local pass ends when a check changes.** _(Done 2026-12-31: every lane's key includes `bin/`.)_
 - [ ] **P108-T9 (P2) The audit's P2 list.** P2-2 and P2-8 are done. Left: pin `shadcn`, `cspell` and the publish job's actions; a missing

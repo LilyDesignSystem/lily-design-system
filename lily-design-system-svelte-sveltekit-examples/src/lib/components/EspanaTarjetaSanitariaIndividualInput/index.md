@@ -57,6 +57,12 @@ Provide a required `label` and bind the value.
 ### 1. Basic input
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualInput from "./EspanaTarjetaSanitariaIndividualInput.svelte";
+
+  let tsi = $state("");
+</script>
+
 <EspanaTarjetaSanitariaIndividualInput
   label="TSI"
   bind:value={tsi}
@@ -66,6 +72,12 @@ Provide a required `label` and bind the value.
 ### 2. Required
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualInput from "./EspanaTarjetaSanitariaIndividualInput.svelte";
+
+  let tsi = $state("");
+</script>
+
 <EspanaTarjetaSanitariaIndividualInput
   label="TSI"
   bind:value={tsi}
@@ -76,6 +88,10 @@ Provide a required `label` and bind the value.
 ### 3. Disabled (for previewing a pre-filled value)
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualInput from "./EspanaTarjetaSanitariaIndividualInput.svelte";
+</script>
+
 <EspanaTarjetaSanitariaIndividualInput
   label="TSI"
   value="BBBB12345678"
@@ -86,6 +102,13 @@ Provide a required `label` and bind the value.
 ### 4. Inside a Field
 
 ```svelte
+<script lang="ts">
+  import { Field } from "@lilydesignsystem/svelte-headless";
+  import EspanaTarjetaSanitariaIndividualInput from "./EspanaTarjetaSanitariaIndividualInput.svelte";
+
+  let tsi = $state("");
+</script>
+
 <Field
   label="Tarjeta Sanitaria Individual"
   description="Formato variable por CCAA"
@@ -100,6 +123,13 @@ Provide a required `label` and bind the value.
 ### 5. With paired view for confirm screens
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualInput from "./EspanaTarjetaSanitariaIndividualInput.svelte";
+  import EspanaTarjetaSanitariaIndividualView from "../EspanaTarjetaSanitariaIndividualView/EspanaTarjetaSanitariaIndividualView.svelte";
+
+  let tsi = $state("");
+</script>
+
 <EspanaTarjetaSanitariaIndividualInput
   label="TSI"
   bind:value={tsi}

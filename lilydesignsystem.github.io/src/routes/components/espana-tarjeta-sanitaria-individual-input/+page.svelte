@@ -5,7 +5,7 @@
   // BEGIN auto-generated component example consts
   const demoHtml: string = "<label class=\"label\" for=\"demo-input\">Label</label><input class=\"espana-tarjeta-sanitaria-individual-input\" id=\"demo-input\" aria-label=\"an input for entering an España Tarjeta Sanitaria Individual (TSI) unique national healthcare identifier\" />";
   const svelteSource: string = "// In your Svelte component:\nimport EspanaTarjetaSanitariaIndividualInput from \"lily-design-system-svelte-headless/components/EspanaTarjetaSanitariaIndividualInput/EspanaTarjetaSanitariaIndividualInput.svelte\";\n\n<EspanaTarjetaSanitariaIndividualInput label=\"Label\" />\n";
-  const usageCode: string = "<EspanaTarjetaSanitariaIndividualInput\n  label=\"TSI\"\n  bind:value={tsi}\n/>\n";
+  const usageCode: string = "<script lang=\"ts\">\n  import EspanaTarjetaSanitariaIndividualInput from \"./EspanaTarjetaSanitariaIndividualInput.svelte\";\n\n  let tsi = $state(\"\");\n<\/script>\n\n<EspanaTarjetaSanitariaIndividualInput\n  label=\"TSI\"\n  bind:value={tsi}\n/>\n";
   const variants: { title: string; html: string }[] = [];
   // END auto-generated component example consts
 </script>

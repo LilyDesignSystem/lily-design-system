@@ -32,9 +32,8 @@ A headless read-only display for a Tuaisceart Eireann Health and Care (H&C) Numb
 
 Import and render with the required `label`. The `value` prop is rendered verbatim between the `<span>` tags.
 
-```svelte
-import TuaisceartEireannHealthAndCareNumberView from
-'./TuaisceartEireannHealthAndCareNumberView.svelte';
+```ts
+import TuaisceartEireannHealthAndCareNumberView from "./TuaisceartEireannHealthAndCareNumberView.svelte";
 ```
 
 ## Props
@@ -117,6 +116,10 @@ import TuaisceartEireannHealthAndCareNumberView from
 ### With extra attributes
 
 ```svelte
+<script lang="ts">
+  import TuaisceartEireannHealthAndCareNumberView from "./TuaisceartEireannHealthAndCareNumberView.svelte";
+</script>
+
 <TuaisceartEireannHealthAndCareNumberView
   label="H&C Number"
   value="320 000 0001"

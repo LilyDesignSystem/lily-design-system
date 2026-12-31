@@ -505,10 +505,17 @@ headless_one() {
     local dir="$1"
     (cd "$dir" && pnpm install --frozen-lockfile --prefer-offline && pnpm run check) || return 1
     # Type-check the usage examples against the installed framework packages.
-    if test "$dir" = lily-design-system-svelte-headless; then bin/check-svelte-docs || return 1; fi
-    if test "$dir" = lily-design-system-vue-headless; then bin/check-vue-docs || return 1; fi
-    if test "$dir" = lily-design-system-solid-headless; then bin/check-solid-docs || return 1; fi
-    if test "$dir" = lily-design-system-react-headless; then bin/check-react-docs || return 1; fi
+    # Each package names itself, so a missing type checker fails (tasks.md P108-T6).
+    case "$dir" in
+        lily-design-system-svelte-headless*)
+            # The identifiers' examples put an input in a Form and a Field of the main catalog, whose types need its packages.
+            (cd lily-design-system-svelte-headless && pnpm install --frozen-lockfile --prefer-offline) || return 1
+            bin/check-svelte-docs "$dir" || return 1
+            ;;
+        lily-design-system-vue-headless*) bin/check-vue-docs "$dir" || return 1 ;;
+        lily-design-system-solid-headless*) bin/check-solid-docs "$dir" || return 1 ;;
+        lily-design-system-react-headless*) bin/check-react-docs "$dir" || return 1 ;;
+    esac
     case "$dir" in lily-design-system-html-headless | lily-design-system-alpine-headless | lily-design-system-html-headless-identifiers | lily-design-system-alpine-headless-identifiers) bin/check-html-docs || return 1 ;; esac
     cached_build "$dir" || return 1
     # A bundle that imports one component holds only it (React, Vue and Solid; others are skipped, tasks.md P50-T19).

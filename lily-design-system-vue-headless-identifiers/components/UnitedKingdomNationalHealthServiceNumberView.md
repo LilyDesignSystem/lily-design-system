@@ -9,7 +9,7 @@ This component renders the NHS number as an inline `<span>` element with an acce
 - Renders as a `<span>` element with `aria-label` for accessible naming
 - Displays the NHS number value as inline text content
 - Read-only display component (not an input); pairs with an Input component for editing
-- Uses Svelte 5 `$props()` for prop destructuring with rest props spread
+- Declares its props with `defineProps`; other attributes fall through to the `<span>`
 - No formatting or validation logic; the consumer provides the value pre-formatted
 - No hardcoded strings; all text comes through props for internationalization
 
@@ -17,22 +17,27 @@ This component renders the NHS number as an inline `<span>` element with an acce
 
 - `label`: string (required) -- accessible label for screen readers via `aria-label`
 - `value`: string (default: `""`) -- the NHS number string to display
-- `...restProps`: any -- additional HTML attributes spread onto the `<span>` element
+- Any other attribute falls through to the `<span>` element
 
 ## Usage
 
-```svelte
-<UnitedKingdomNationalHealthServiceNumberView
-  label="NHS Number"
-  value="123 456 7890"
-/>
+```vue
+<UnitedKingdomNationalHealthServiceNumberView label="NHS Number" value="123 456 7890" />
 ```
 
-```svelte
-<UnitedKingdomNationalHealthServiceNumberView
-  label="Patient NHS Number"
-  value={nhsNumber}
-/>
+```vue
+<script setup lang="ts">
+import UnitedKingdomNationalHealthServiceNumberView from "./UnitedKingdomNationalHealthServiceNumberView.vue";
+
+const nhsNumber = "123 456 7890";
+</script>
+
+<template>
+  <UnitedKingdomNationalHealthServiceNumberView
+    label="Patient NHS Number"
+    :value="nhsNumber"
+  />
+</template>
 ```
 
 ## Keyboard Interactions

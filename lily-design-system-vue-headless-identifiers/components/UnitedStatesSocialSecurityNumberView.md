@@ -9,7 +9,7 @@ This component renders the SSN as an inline `<span>` element with an accessible 
 - Renders as a `<span>` element with `aria-label` for accessible naming
 - Displays the SSN value as inline text content
 - Read-only display component (not an input); pairs with an Input component for editing
-- Uses Svelte 5 `$props()` for prop destructuring with rest props spread
+- Declares its props with `defineProps`; other attributes fall through to the `<span>`
 - No formatting, masking, or validation logic; the consumer provides the value pre-formatted
 - No hardcoded strings; all text comes through props for internationalization
 
@@ -17,22 +17,27 @@ This component renders the SSN as an inline `<span>` element with an accessible 
 
 - `label`: string (required) -- accessible label for screen readers via `aria-label`
 - `value`: string (default: `""`) -- the SSN string to display (e.g., "123-45-6789")
-- `...restProps`: any -- additional HTML attributes spread onto the `<span>` element
+- Any other attribute falls through to the `<span>` element
 
 ## Usage
 
-```svelte
-<UnitedStatesSocialSecurityNumberView
-  label="SSN"
-  value="123-45-6789"
-/>
+```vue
+<UnitedStatesSocialSecurityNumberView label="SSN" value="123-45-6789" />
 ```
 
-```svelte
-<UnitedStatesSocialSecurityNumberView
-  label="Social Security Number"
-  value={ssn}
-/>
+```vue
+<script setup lang="ts">
+import UnitedStatesSocialSecurityNumberView from "./UnitedStatesSocialSecurityNumberView.vue";
+
+const ssn = "123-45-6789";
+</script>
+
+<template>
+  <UnitedStatesSocialSecurityNumberView
+    label="Social Security Number"
+    :value="ssn"
+  />
+</template>
 ```
 
 ## Keyboard Interactions

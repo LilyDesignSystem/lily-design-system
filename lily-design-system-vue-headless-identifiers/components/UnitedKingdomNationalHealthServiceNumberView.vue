@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Display patient NHS number -->
-//   <UnitedKingdomNationalHealthServiceNumberView label="Patient NHS Number" value={nhsNumber} />
+//   <UnitedKingdomNationalHealthServiceNumberView label="Patient NHS Number" :value="nhsNumber" />
 //
 // Keyboard:
 //   - None -- passive display-only component

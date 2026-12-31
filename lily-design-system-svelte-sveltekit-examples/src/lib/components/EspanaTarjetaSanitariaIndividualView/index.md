@@ -52,6 +52,10 @@ Pass the TSI string and an accessible label.
 ### 1. Basic display
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualView from "./EspanaTarjetaSanitariaIndividualView.svelte";
+</script>
+
 <EspanaTarjetaSanitariaIndividualView
   label="TSI"
   value="BBBB12345678"
@@ -61,7 +65,14 @@ Pass the TSI string and an accessible label.
 ### 2. In a summary list
 
 ```svelte
-<SummaryList>
+<script lang="ts">
+  import { SummaryList, SummaryListItem } from "@lilydesignsystem/svelte-headless";
+  import EspanaTarjetaSanitariaIndividualView from "./EspanaTarjetaSanitariaIndividualView.svelte";
+
+  const patient = { tsi: "BBBB12345678" };
+</script>
+
+<SummaryList label="Patient">
   <SummaryListItem term="TSI">
     <EspanaTarjetaSanitariaIndividualView
       label="TSI"
@@ -74,6 +85,12 @@ Pass the TSI string and an accessible label.
 ### 3. Localised label
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualView from "./EspanaTarjetaSanitariaIndividualView.svelte";
+
+  const patient = { tsi: "BBBB12345678" };
+</script>
+
 <EspanaTarjetaSanitariaIndividualView
   label="Tarjeta Sanitaria Individual"
   value={patient.tsi}
@@ -83,6 +100,13 @@ Pass the TSI string and an accessible label.
 ### 4. Paired with input for confirmation
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualInput from "../EspanaTarjetaSanitariaIndividualInput/EspanaTarjetaSanitariaIndividualInput.svelte";
+  import EspanaTarjetaSanitariaIndividualView from "./EspanaTarjetaSanitariaIndividualView.svelte";
+
+  let tsi = $state("");
+</script>
+
 <EspanaTarjetaSanitariaIndividualInput
   label="TSI"
   bind:value={tsi}
@@ -98,6 +122,12 @@ Pass the TSI string and an accessible label.
 ### 5. Styled via class
 
 ```svelte
+<script lang="ts">
+  import EspanaTarjetaSanitariaIndividualView from "./EspanaTarjetaSanitariaIndividualView.svelte";
+
+  const patient = { tsi: "BBBB12345678" };
+</script>
+
 <EspanaTarjetaSanitariaIndividualView
   label="TSI"
   value={patient.tsi}

@@ -114,7 +114,7 @@ Import and bind `value`. Pass a translated `label`. Mark `required` when the for
 <UnitedStatesSocialSecurityNumberInput
   label="SSN"
   bind:value={ssn}
-  oninput={(e) => validate((e.currentTarget as HTMLInputElement).value)}
+  oninput={(e: Event) => validate((e.currentTarget as HTMLInputElement).value)}
   aria-describedby="ssn-err"
   required
 />

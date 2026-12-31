@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Display SSN with descriptive label -->
-//   <UnitedStatesSocialSecurityNumberView label="Social Security Number" value={ssn} />
+//   <UnitedStatesSocialSecurityNumberView label="Social Security Number" :value="ssn" />
 //
 // Keyboard:
 //   - None -- passive display-only component

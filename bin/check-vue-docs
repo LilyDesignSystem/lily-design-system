@@ -2,7 +2,7 @@
 """check-vue-docs: type-check every `vue` block in the Vue component docs against the components (tasks.md P65-T28).
 
 A usage example that names a prop, model or event the component does not have misleads a reader, and a `svelte` block, or
-prose about Svelte's syntax, is another framework's documentation. Each block becomes a .vue file under lily-design-system-vue-headless/.docs-check/
+prose about Svelte's syntax, is another framework's documentation. Each block becomes a .vue file under its package's .docs-check/
 and vue-tsc checks them all with strictTemplates.
 
 A block with no <script> is markup: the components it names are imported for it, and the identifiers it leaves to the
@@ -10,6 +10,8 @@ reader (`@click="onSave"`) are not errors. A block with a <script> must be compl
 
     bin/check-vue-docs            check; exit 1 on any finding
     bin/check-vue-docs --keep     leave the generated files for inspection
+    bin/check-vue-docs lily-design-system-vue-headless-identifiers
+                                  check one package; without vue-tsc installed there, exit 1 (its CI job runs this)
 """
 import pathlib
 import re
@@ -18,9 +20,7 @@ import subprocess
 import sys
 
 top = pathlib.Path(__file__).resolve().parent.parent
-package = top / "lily-design-system-vue-headless"
-components = package / "components"
-work = package / ".docs-check"
+PACKAGES = ("lily-design-system-vue-headless", "lily-design-system-vue-headless-identifiers")
 FENCE = re.compile(r"^```([\w-]*)\n(.*?)^```", re.M | re.S)
 TAG = re.compile(r"<([A-Z][A-Za-z0-9]*)")
 # Components an example leaves to the reader's own app.
@@ -46,7 +46,7 @@ def svelte_prose(text):
             yield n, line.strip()
 
 
-def block_file(name, code):
+def block_file(components, code):
     """The .vue source for one block, and whether it is markup only."""
     if "<script" in code:
         return code.replace('from "./', 'from "../components/'), False
@@ -61,7 +61,7 @@ def block_file(name, code):
 SVELTE_IN_COMMENT = re.compile(r"\s[A-Za-z][\w:-]*=\{|\{[#/][a-z]")
 
 
-def svelte_comments():
+def svelte_comments(components):
     for source in sorted(components.glob("*.vue")):
         for n, line in enumerate(source.read_text().splitlines(), 1):
             stripped = line.lstrip()
@@ -69,11 +69,14 @@ def svelte_comments():
                 yield f"{source.name}:{n}: Svelte syntax in a comment: {stripped[:120]}"
 
 
-def main():
+def check(package, named):
+    """(number of blocks, findings) for one package."""
+    components = package / "components"
+    work = package / ".docs-check"
     vue_tsc = package / "node_modules/.bin/vue-tsc"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir()
-    findings, blocks = list(svelte_comments()), {}
+    findings, blocks = list(svelte_comments(components)), {}
     for doc in sorted(components.glob("*.md")):
         text = doc.read_text()
         findings += [f"{doc.name}:{n}: describes Svelte: {line[:120]}" for n, line in svelte_prose(text)]
@@ -84,12 +87,12 @@ def main():
                 findings.append(f"{doc.name}:{line}: a svelte block in a Vue doc")
             if lang != "vue":
                 continue
-            source, markup = block_file(doc.stem, code)
+            source, markup = block_file(components, code)
             name = f"{doc.stem}-{n}.vue"
             (work / name).write_text(source)
             blocks[name] = (f"{doc.name}:{line}", markup)
     (work / "tsconfig.json").write_text(
-        '{ "extends": "../tsconfig.types.json", "include": ["*.vue"], '
+        '{ "extends": "../tsconfig.lib.json", "compilerOptions": { "noEmit": true, "emitDeclarationOnly": false }, "include": ["*.vue"], '
         '"vueCompilerOptions": { "strictTemplates": true, "fallthroughAttributes": true, "dataAttributes": ["data-*", "aria-*"] } }\n'
     )
     if vue_tsc.exists():
@@ -97,8 +100,11 @@ def main():
             [str(vue_tsc), "--noEmit", "--pretty", "false", "-p", str(work / "tsconfig.json")],
             cwd=package, capture_output=True, text=True,
         )
-    else:  # the language check above still holds; CI's Vue job installs the package and checks the types
-        print("check-vue-docs: vue-tsc is not installed, types not checked")
+    else:  # the language check above still holds; the package's own CI job names it, and has vue-tsc
+        if named:
+            findings.append(f"vue-tsc is not installed in {package.name}, so its examples were not checked")
+        else:
+            print(f"check-vue-docs: vue-tsc is not installed in {package.name}, types not checked")
         run = subprocess.CompletedProcess([], 0, "", "")
     seen = 0
     for entry in re.split(r"\n(?=\S)", run.stdout.strip()):
@@ -119,9 +125,21 @@ def main():
         findings.append("vue-tsc failed:\n" + (run.stdout + run.stderr)[-2000:])
     if "--keep" not in sys.argv:
         shutil.rmtree(work)
+    return len(blocks), [f"{package.name}: {finding}" for finding in findings]
+
+
+def main():
+    named = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
+    if unknown := set(named) - set(PACKAGES):
+        sys.exit(f"check-vue-docs: not a Vue package with examples: {', '.join(sorted(unknown))}")
+    blocks, findings = 0, []
+    for name in named or PACKAGES:
+        count, found = check(top / name, bool(named))
+        blocks += count
+        findings += found
     for f in findings:
         print("Error:", f)
-    print(f"check-vue-docs: {len(blocks)} vue blocks, {len(findings)} finding(s)")
+    print(f"check-vue-docs: {blocks} vue blocks, {len(findings)} finding(s)")
     sys.exit(1 if findings else 0)
 
 

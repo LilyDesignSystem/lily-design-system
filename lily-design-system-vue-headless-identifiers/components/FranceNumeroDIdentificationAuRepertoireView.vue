@@ -19,7 +19,7 @@
 //
 // Examples:
 //   <!-- Display patient NIR -->
-//   <FranceNumeroDIdentificationAuRepertoireView label="Numéro de sécurité sociale" value={nir} />
+//   <FranceNumeroDIdentificationAuRepertoireView label="Numéro de sécurité sociale" :value="nir" />
 //
 // Keyboard:
 //   - None -- passive display-only component

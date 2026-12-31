@@ -34,9 +34,8 @@ A headless input for entering a Tuaisceart Eireann Health and Care (H&C) Number 
 
 Import the component from its directory and bind a string value. Text containing spaces between the 3-3-4 groups passes the pattern validator.
 
-```svelte
-import TuaisceartEireannHealthAndCareNumberInput from
-'./TuaisceartEireannHealthAndCareNumberInput.svelte';
+```ts
+import TuaisceartEireannHealthAndCareNumberInput from "./TuaisceartEireannHealthAndCareNumberInput.svelte";
 ```
 
 ## Props
