@@ -36,7 +36,7 @@ public class TimeZonePickerTests : BunitContext
 
     public TimeZonePickerTests()
     {
-        // Loose: an unmatched interop call (focus, a string eval) returns its default instead of throwing.
+        // Loose: an unmatched interop call (focus) returns its default instead of throwing.
         JSInterop.Mode = JSRuntimeMode.Loose;
         Module = JSInterop.SetupModule(TimeZonePicker.ModulePath);
         Module.Mode = JSRuntimeMode.Loose;

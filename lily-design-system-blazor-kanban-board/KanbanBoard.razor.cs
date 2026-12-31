@@ -5,7 +5,7 @@
 // translated to this catalog's own idioms: partial-class code-behind,
 // AdditionalAttributes splatting instead of a headless `active` prop (the
 // Blazor KanbanTable family has none — see the "role override" note below),
-// and JS-eval-by-id focus calls where no component exposes an
+// and focus calls by id where no component exposes an
 // ElementReference (mirrors DateTimePicker's own established pattern for
 // exactly this situation).
 
@@ -265,7 +265,6 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     public const string ModulePath = "./_content/LilyDesignSystem.Blazor.KanbanBoard/KanbanBoard.razor.js";
 
     private ElementReference _rootRef;
-    private IJSObjectReference? _module;
     private IJSObjectReference? _edgeScroll;
 
     /// <summary>
@@ -273,17 +272,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     /// the browser module. Chromium scrolls on its own; WebKit and Firefox do not. Static rendering has no module.
     /// </summary>
     private async Task AttachEdgeScrollAsync()
-    {
-        try
-        {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", ModulePath);
-            if (_module is not null) _edgeScroll = await _module.InvokeAsync<IJSObjectReference>("attach", _rootRef);
-        }
-        catch (Exception error) when (error is JSException or InvalidOperationException or JSDisconnectedException)
-        {
-            // prerender, or a renderer with no browser
-        }
-    }
+        => _edgeScroll = await Board.CallAsync<IJSObjectReference>("attach", _rootRef);
 
     /// <summary>Removes the browser module's listener.</summary>
     public async ValueTask DisposeAsync()
@@ -295,12 +284,13 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
                 await _edgeScroll.InvokeVoidAsync("dispose");
                 await _edgeScroll.DisposeAsync();
             }
-            if (_module is not null) await _module.DisposeAsync();
         }
         catch (JSDisconnectedException)
         {
             // the circuit is gone, and the page with it
         }
+        if (_board is not null) await _board.DisposeAsync();
+        if (_dom is not null) await _dom.DisposeAsync();
         GC.SuppressFinalize(this);
     }
 
@@ -373,7 +363,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     [Parameter] public IReadOnlyList<string> Selected { get; set; } = Array.Empty<string>();
     [Parameter] public EventCallback<IReadOnlyList<string>> SelectedChanged { get; set; }
 
-    /// <summary>Text for the drag preview (one card, or the whole selection). Rendered as <c>data-kanban-drag-preview</c> on the card's title; a one-time document listener (installed through JS eval, as the focus calls are) hands it to <c>setDragImage</c> — Blazor's own drag event cannot.</summary>
+    /// <summary>Text for the drag preview (one card, or the whole selection). Rendered as <c>data-kanban-drag-preview</c> on the card's title; a one-time document listener (in KanbanBoard.razor.js) hands it to <c>setDragImage</c> — Blazor's own drag event cannot.</summary>
     [Parameter] public Func<IReadOnlyList<KanbanCard>, string>? DragPreviewText { get; set; }
 
     /// <summary>Remember successful moves so Ctrl/Cmd+Z (and <c>Labels.Undo</c>'s button) can take them back. A selection move is one undo step.</summary>
@@ -501,6 +491,10 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
+    private ScriptModule? _dom;
+    private ScriptModule Dom => _dom ??= new ScriptModule(JS, DataGrid.ModulePath);
+    private ScriptModule? _board;
+    private ScriptModule Board => _board ??= new ScriptModule(JS, ModulePath);
 
     // -------------------------------------------------------------------
     // Instance state — mirrors the Svelte $state fields one for one.
@@ -546,7 +540,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     internal string? MoveButtonReferenceId(string cardId)
         => _moveButtonComponents.TryGetValue(cardId, out var button) ? button.Element.Id : null;
 
-    /// <summary>The root id used to scope the JS-eval cell-focus query.</summary>
+    /// <summary>The root id used to scope the cell-focus query.</summary>
     internal string RootId => $"{_baseId}-root";
 
     // -------------------------------------------------------------------
@@ -615,14 +609,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
     private async Task OnScrollAsync()
     {
         if (Virtualize is null) return;
-        try
-        {
-            _scrollTop = await JS.InvokeAsync<double>("eval", $"document.getElementById({JsonString(ScrollId)})?.scrollTop ?? 0");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        _scrollTop = await Dom.CallAsync<double>("readScroll", ScrollId);
     }
 
     private bool IsCollapsed(string columnId) => CollapsedColumns.Contains(columnId);
@@ -916,14 +903,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private async Task PutSelectBackAsync()
     {
-        try
-        {
-            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e)e.value={JsonString(_fieldEditing?.Draft ?? "")};}})()");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("setValue", EditorId, _fieldEditing?.Draft ?? "");
     }
 
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
@@ -1015,20 +995,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private async Task DownloadAsync(DataGridExport file)
     {
-        var script =
-            "(function(){var b=atob(" + JsonString(Convert.ToBase64String(file.Bytes)) + ");var a=new Uint8Array(b.length);" +
-            "for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);" +
-            "var u=URL.createObjectURL(new Blob([a],{type:" + JsonString(file.MimeType) + "}));" +
-            "var l=document.createElement('a');l.href=u;l.download=" + JsonString(file.Filename) + ";document.body.appendChild(l);l.click();l.remove();" +
-            "setTimeout(function(){URL.revokeObjectURL(u)},0);})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("saveFile", file.Filename, file.MimeType, file.Bytes);
     }
 
     // -------------------------------------------------------------------
@@ -1362,16 +1329,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     private async Task FocusActiveCellAsync()
     {
-        var script = $"document.getElementById({JsonString(CellId(_focusedRow, _focusedCol))})?.focus({{preventScroll:true}})";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure — see DateTimePicker's own
-            // TryFocusAsync for the same pattern.
-        }
+        await Dom.CallVoidAsync("focusOn", CellId(_focusedRow, _focusedCol));
     }
 
     private void MoveFocus(int row, int col, Layout layout)
@@ -1379,7 +1337,7 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         (_focusedRow, _focusedCol) = layout.Clamp(row, col);
         RevealRow(_focusedRow, layout);
         // Deferred to OnAfterRenderAsync (mirrors DateTimePicker's
-        // _focusCursorAfterRender): the JS-eval focus call must run AFTER
+        // _focusCursorAfterRender): the focus call must run AFTER
         // the render that flips tabindex to "0" on the new cell has been
         // flushed to the client, not inline during this synchronous
         // handler — otherwise a Blazor Server round trip could dispatch
@@ -1595,48 +1553,27 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (await _saves.EditorLeftAfterRenderAsync(JS, _titleEditing is not null ? TitleEditorId : EditorId))
+        if (await _saves.EditorLeftAfterRenderAsync(Dom, _titleEditing is not null ? TitleEditorId : EditorId))
         {
             await (_titleEditing is not null ? OnTitleEditorBlurAsync() : OnFieldEditorBlurAsync());
             StateHasChanged();
         }
-        if (firstRender && DragPreviewText is not null) await InstallDragPreviewListenerAsync();
+        if (firstRender && DragPreviewText is not null) await Board.CallVoidAsync("previewDrags");
         if (firstRender && !Readonly) await AttachEdgeScrollAsync();
         if (_scrollToPending is { } scrollTo)
         {
             _scrollToPending = null;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(ScrollId)});if(e)e.scrollTop={scrollTo.ToString(System.Globalization.CultureInfo.InvariantCulture)};}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("setScroll", ScrollId, scrollTo);
         }
         if (_focusTitlePending)
         {
             _focusTitlePending = false;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(TitleEditorId)});if(e){{e.focus();e.select();}}}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("focusEditor", TitleEditorId);
         }
         if (_focusEditorPending)
         {
             _focusEditorPending = false;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text')e.select();}}}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("focusEditor", EditorId);
         }
         if (_focusListPending)
         {
@@ -1677,28 +1614,6 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         }
     }
 
-    /// <summary>
-    /// Blazor's drag event cannot call <c>setDragImage</c> (it is a serialized copy, and an interop call would land after
-    /// the browser has already taken the drag image), so one document-level listener, installed once, reads the preview
-    /// text off the card's <c>data-kanban-drag-preview</c> attribute synchronously.
-    /// </summary>
-    private async Task InstallDragPreviewListenerAsync()
-    {
-        const string script = "(function(){if(window.__lilyKanbanDragPreview)return;window.__lilyKanbanDragPreview=true;"
-            + "document.addEventListener('dragstart',function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-kanban-drag-preview]');"
-            + "if(!t||!e.dataTransfer||!e.dataTransfer.setDragImage)return;var p=document.createElement('div');p.className='kanban-board-drag-preview';"
-            + "p.textContent=t.getAttribute('data-kanban-drag-preview');p.style.position='absolute';p.style.top='-1000px';"
-            + "(t.closest('.kanban-board')||document.body).appendChild(p);e.dataTransfer.setDragImage(p,0,0);setTimeout(function(){p.remove();},0);},true);})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
-    }
-
     private static async Task TryFocusAsync(ElementReference element)
     {
         try
@@ -1711,5 +1626,4 @@ public partial class KanbanBoard : ComponentBase, IAsyncDisposable
         }
     }
 
-    private static string JsonString(string s) => System.Text.Json.JsonSerializer.Serialize(s);
 }

@@ -323,7 +323,7 @@ The data grid's cell types and export, applied to tasks; ported from the Svelte 
 
 ## 17. Weekend shading and dependency arrows (0.6.0, 2026-10-17)
 
-Tests §17.1–§17.11. In Blazor the parameters are `Weekends` (`IReadOnlyList<int>`) and `DependencyArrows`; the arrows are measured with **one** `eval` call per change (the first and last in-range cell of each row, returned as JSON) and the paths are computed in C# (`DependencyArrowGeometry.Path`, a line-for-line port of the Svelte `dependencyPath`, tested against the same expected strings). The overlay is rebuilt only when the measured JSON changes, so it cannot loop. Typed dependencies come from `GanttTask.Dependencies`; plain `DependsOn` ids are `e2s`.
+Tests §17.1–§17.11. In Blazor the parameters are `Weekends` (`IReadOnlyList<int>`) and `DependencyArrows`; the arrows are measured with **one** `measureBars` call per change (the first and last in-range cell of each row, returned as JSON) and the paths are computed in C# (`DependencyArrowGeometry.Path`, a line-for-line port of the Svelte `dependencyPath`, tested against the same expected strings). The overlay is rebuilt only when the measured JSON changes, so it cannot loop. Typed dependencies come from `GanttTask.Dependencies`; plain `DependsOn` ids are `e2s`.
 
 - **Weekend shading**: `weekends` is a list of weekdays (0 or 7 = Sunday, 1 = Monday … 6 = Saturday), for example `[0, 6]` or `[5, 6]`. A **day** column whose date falls on one gets `data-weekend` on its header and on every body cell
   (week and month columns are never marked: a column is not a day). It is never defaulted — the weekend is the consumer's locale — and it combines with `isNonWorking` (a holiday on a weekday is `data-non-working`;

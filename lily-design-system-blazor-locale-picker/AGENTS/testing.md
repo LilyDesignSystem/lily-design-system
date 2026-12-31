@@ -21,18 +21,19 @@ namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
 public class LocalePickerTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public LocalePickerTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<string[]?>("eval", _ => true).SetResult(System.Array.Empty<string>());
+        Module = JSInterop.SetupModule(LocalePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 }
 ```
 
-The third `JSInterop.Setup` covers the `navigator.languages` query
-the select makes when `DetectFromNavigator=true`. Loose mode also
+`Module` stands in for `LocalePicker.razor.js`. Set up `languages`
+for a test of `DetectFromNavigator=true`. Loose mode also
 absorbs the `ElementReference.FocusAsync` interop the open / close
 lifecycle performs, so focus moves never block a render.
 
@@ -137,55 +138,18 @@ test that opens the list must call `FocusOut()` twice to close it.
 
 ## Asserting interop calls
 
-bUnit records every interop call. After `await Task.Yield()`,
-inspect `JSInterop.Invocations`:
+bUnit records every call of the module. After `await Task.Yield()`,
+inspect `Module.Invocations`. The arguments of `applyLocale` are the
+`lang` value, the `dir` value (null when `ApplyDir` is off), the
+consumer's own code, and the storage key:
 
 ```csharp
-private bool SawEvalContaining(string needle)
-{
-    foreach (var inv in JSInterop.Invocations)
-    {
-        if (inv.Identifier == "eval" && inv.Arguments.Count > 0
-            && inv.Arguments[0] is string s && s.Contains(needle))
-        {
-            return true;
-        }
-    }
-    return false;
-}
-
-Assert.True(SawEvalContaining("setAttribute('lang',\"en-US\")"));
+var applied = Module.Invocations["applyLocale"][^1];
+Assert.Equal(new object?[] { "en-US", "ltr", "en_US", null }, applied.Arguments);
 ```
 
-The attribute _name_ is single-quoted and the _value_ is emitted as a
-JSON string literal, so the needle mixes both quote styles.
-
-## BuildApplyScript tests
-
-The internal `BuildApplyScript` helper is exposed to the test
-assembly via `InternalsVisibleTo` and tested in isolation:
-
-```csharp
-[Fact]
-public void Section_7_24_Apply_Script_Dir_Handling()
-{
-    Assert.Contains("setAttribute('dir',\"rtl\")",
-        LocalePicker.BuildApplyScript("ar", applyDir: true, storageKey: null));
-
-    var noDir = LocalePicker.BuildApplyScript("ar", applyDir: false, storageKey: null);
-    Assert.DoesNotContain("setAttribute('dir'", noDir);
-    Assert.Contains("setAttribute('lang',\"ar\")", noDir);
-}
-
-[Fact]
-public void Section_7_25_StorageKey_Embedded_In_Apply_Script()
-{
-    Assert.Contains("localStorage.setItem(\"lily-locale\",\"fr\")",
-        LocalePicker.BuildApplyScript("fr", applyDir: true, storageKey: "lily-locale"));
-    Assert.DoesNotContain("localStorage.setItem",
-        LocalePicker.BuildApplyScript("fr", applyDir: true, storageKey: null));
-}
-```
+What the script then does to the page is tested in
+`tests/js/locale-picker.test.mjs` (`bin/test-blazor-modules`).
 
 ## @bind-Value emulation
 

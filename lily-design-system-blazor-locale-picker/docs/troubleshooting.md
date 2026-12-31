@@ -276,13 +276,13 @@ mode:
 
 ```csharp
 JSInterop.Mode = JSRuntimeMode.Loose;
-JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-JSInterop.Setup<string[]?>("eval", _ => true).SetResult(Array.Empty<string>());
+var module = JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.LocalePicker/LocalePicker.razor.js");
+module.Mode = JSRuntimeMode.Loose;
+module.Setup<string[]?>("languages").SetResult(new[] { "fr-CA" });
 ```
 
-The `string[]?` setup is the `navigator.languages` probe; without it a
-`DetectFromNavigator` test throws under strict mode.
+The `languages` setup is what the browser prefers, for a test of
+`DetectFromNavigator`.
 
 ## "`JSInterop.Invocations` is empty after first render"
 
@@ -292,7 +292,7 @@ completed when the assertion runs. Yield first:
 ```csharp
 var cut = Render<LocalePicker>(/* … */);
 await Task.Yield();
-Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval");
+Assert.Contains(JSInterop.Invocations, i => i.Identifier == "applyLocale");
 ```
 
 ## "Works in Blazor Server but not WebAssembly"

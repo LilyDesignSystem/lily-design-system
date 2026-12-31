@@ -52,8 +52,6 @@ public class GanttChartFeaturesTests : BunitContext
     public GanttChartFeaturesTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
     }
 
     private IRenderedComponent<GanttChart> Render(Action<ComponentParameterCollectionBuilder<GanttChart>>? configure = null, IReadOnlyList<GanttTask>? tasks = null)

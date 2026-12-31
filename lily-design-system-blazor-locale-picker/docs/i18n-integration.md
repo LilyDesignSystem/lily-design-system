@@ -209,8 +209,8 @@ private void SetCulture(string code)
 Then in `Program.cs` of the WASM app:
 
 ```csharp
-var culture = await js.InvokeAsync<string>("eval",
-    "new URL(window.location).searchParams.get('culture') ?? 'en'");
+var uri = new Uri(host.Services.GetRequiredService<NavigationManager>().Uri);
+var culture = System.Web.HttpUtility.ParseQueryString(uri.Query)["culture"] ?? "en";
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo(culture);
 CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo(culture);
 ```

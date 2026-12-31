@@ -67,7 +67,7 @@
   </ItemGroup>
 
   <!-- This package's test project (tests/) exercises internal static helpers
-       (e.g. BuildNativeShareScript) directly. -->
+       (e.g. the sentinel constants) directly. -->
   <ItemGroup>
     <InternalsVisibleTo Include="LilyDesignSystem.Blazor.SharePicker.Tests" />
   </ItemGroup>

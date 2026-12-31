@@ -219,14 +219,19 @@ and drive the component:
     {
         if (!firstRender) return;
         var self = DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("eval", @"
-            window.addEventListener('storage', function (e) {
-                if (e.key === 'lily-locale' && e.newValue) {
-                    window.__lilyLocaleRef.invokeMethodAsync('OnStorageLocale', e.newValue);
-                }
-            });");
-        // assign self to window.__lilyLocaleRef via your own interop
+        var module = await JS.InvokeAsync<IJSObjectReference>("import", "./locale-sync.js");
+        await module.InvokeVoidAsync("watch", self);
     }
+}
+```
+
+```js
+// wwwroot/locale-sync.js
+export function watch(picker) {
+  addEventListener("storage", (event) => {
+    if (event.key === "lily-locale" && event.newValue)
+      picker.invokeMethodAsync("OnStorageLocale", event.newValue);
+  });
 }
 ```
 
@@ -257,22 +262,24 @@ class-hook convention, matching monochrome glyphs.
 
 ## Test the applied lang and dir
 
-The component writes through `IJSRuntime`, so assert on the interop
-call rather than on a real DOM:
+The component writes through its script file, so assert on the call
+rather than on a real DOM:
 
 ```csharp
 [Fact]
 public async Task Applies_Rtl_For_Arabic()
 {
-    var script = LocalePicker.BuildApplyScript("ar", applyDir: true, storageKey: null);
-    Assert.Contains("setAttribute('lang',\"ar\")", script);
-    Assert.Contains("setAttribute('dir',\"rtl\")", script);
+    JSInterop.Mode = JSRuntimeMode.Loose;
+    var module = JSInterop.SetupModule("./_content/LilyDesignSystem.Blazor.LocalePicker/LocalePicker.razor.js");
+    module.Mode = JSRuntimeMode.Loose;
+    Render<LocalePicker>(p => p.Add(x => x.Label, "Language").Add(x => x.Locales, new[] { "ar" }));
+    await Task.Yield();
+    var applied = module.Invocations["applyLocale"][^1];
+    Assert.Equal(new object?[] { "ar", "rtl" }, applied.Arguments.Take(2));
 }
 ```
 
-`BuildApplyScript` is `internal` and exposed to the test project, which
-keeps the DOM-mutation logic testable without a browser. More in
-[`ssr.md`](ssr.md#tests-for-ssr).
+More in [`ssr.md`](ssr.md#tests-for-ssr).
 
 ## See also
 

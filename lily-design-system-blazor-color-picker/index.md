@@ -122,7 +122,7 @@ Class hooks: `color-picker`, `color-picker-recent`, `color-picker-separator`, `c
 
 - `@bind-Value` and `@bind-Recent` replace Svelte's bindable `value` and `recent`; `CssClass` replaces `class`.
 - `Labels` is a `ColorPickerLabels` record with required `init` properties, so a missing word is a compile error.
-- Blazor cannot decide `preventDefault` per key, so one small listener, installed through `IJSRuntime` `"eval"` after the first render, stops the browser's own ArrowUp and ArrowDown on a palette radio and Enter in the hex and name fields. No JS file ships.
+- Blazor cannot decide `preventDefault` per key, so one small listener, installed by `ColorPicker.razor.js` after the first render, stops the browser's own ArrowUp and ArrowDown on a palette radio and Enter in the hex and name fields.
 - No form-reset handling: Blazor forms reset by setting the bound value.
 - The colour model is `Colors.cs`, a port of `shared/colors.ts`, checked against values the TypeScript module computes.
 

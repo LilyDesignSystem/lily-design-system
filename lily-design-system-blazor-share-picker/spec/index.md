@@ -47,9 +47,6 @@ Give a Blazor 10 application a drop-in, headless share control that:
   the user chose via `OnShare`; what you do with that is yours.
 - **Persistence.** Unlike the `*-select` helpers, this control has no
   state to remember. Nothing is written to `localStorage`.
-- **Shipping a JS file.** Everything the browser must do is reached
-  through `IJSRuntime` `eval` from event handlers. No static web asset,
-  no `_content/` path, no module import for consumers to wire up.
 
 ## 3. Architectural decisions
 
@@ -239,9 +236,8 @@ than throwing.
 Public instance methods `ActivateAsync()`, `CopyAsync()` and
 `ShareNativelyAsync()` let a consumer drive the control from its own UI.
 
-Internal statics, visible to the test project: `CanShareScript`,
-`CanCopyScript`, `BuildNativeShareScript(url, title, text)`,
-`BuildCopyScript(url)`, and the `SharedSentinel` / `DismissedSentinel` /
+`SharePicker.razor.js` exports `canShare`, `canCopy`, `share(url, title, text)`
+and `copy(url)`. Internal, visible to the test project: the `SharedSentinel` / `DismissedSentinel` /
 `UnsupportedSentinel` constants.
 
 ## 5. Behaviour
@@ -372,7 +368,7 @@ browser to focus. Clauses 15, 16 and 17 rest on this.
 ### 7.2 How the browser APIs are stubbed
 
 `navigator.share` and `navigator.clipboard` are reached through
-`IJSRuntime` `eval`. bUnit's Loose mode returns `default(T)` for any
+`SharePicker.razor.js`. bUnit's Loose mode returns `default(T)` for any
 unmatched call, so the no-setup baseline is `null` (→ `Unsupported`) for
 the share script and `false` for the copy script: a browser with neither
 API. That is deliberately the same baseline the Svelte suite establishes

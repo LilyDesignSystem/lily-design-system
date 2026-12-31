@@ -79,7 +79,8 @@ Give a Blazor application a drop-in, headless text-size picker that:
   (`text-size-picker-{n}`) — stable and SSR-safe, never `Random` or a
   clock read.
 - **`IJSRuntime` for all DOM writes.** The `data-text-size` attribute
-  is set via `IJSRuntime.InvokeVoidAsync("eval", …)`.
+  is set by `applySize` in `TextSizePicker.razor.js`, the package's own
+  script file.
 - **SSR-safe**. No DOM access occurs before `OnAfterRenderAsync`.
 
 ## 4. Public API
@@ -389,8 +390,8 @@ an option does not blur the listbox before the click handler runs.
     `"normal"`, else the first size that is not user-chosen, and
     `ValueChanged` fires with it (P96-T40).
 19. §7.19 — `data-text-size` is applied on first render;
-    `BuildApplyScript` embeds the slug.
-20. §7.20 — When `StorageKey` is set, the apply script writes to
+    `applySize` is called with the slug.
+20. §7.20 — When `StorageKey` is set, `applySize` writes to
     `localStorage`; without it there is no `setItem`.
 21. §7.21 — An explicit `Value` wins over storage and defaults.
 22. §7.22 — `SizeName` is the single public title-casing rule and the

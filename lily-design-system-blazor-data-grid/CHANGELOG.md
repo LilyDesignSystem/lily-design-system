@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the grid works under a Content Security Policy without `'unsafe-eval'`. Moving focus, a saved view, virtual scrolling, the mixed select-all box and saving a file run from `grid-dom.js`, a static web asset of this package, not `eval`. A script error now reaches your app; it used to be hidden (tasks.md P108-T1).
+
 ## 0.12.2 — 2026-12-29
 
 - Descending sort now reverses custom comparers that return `int.MinValue`.

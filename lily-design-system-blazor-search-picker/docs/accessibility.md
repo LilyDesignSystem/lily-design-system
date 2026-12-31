@@ -46,7 +46,7 @@ text is cleared as the panel closes. The canonical Svelte helper keeps
 it. See spec §9.
 
 **Closing on an outside click relies on focus.** There is no standing
-document-level click listener (no JS file ships). An outside click is
+document-level click listener. An outside click is
 detected from the blur it causes: the component asks the browser where
 focus went, and when it went to `<body>` it waits for the click and
 closes only if that click landed outside the picker. So Safari's

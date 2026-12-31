@@ -36,7 +36,14 @@ public class GanttChartSlowSaveTests : BunitContext
     private TaskCompletionSource _server = new();
     private IRenderedComponent<GanttChart> _cut = null!;
 
-    public GanttChartSlowSaveTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+    private readonly BunitJSModuleInterop Dom;
+
+    public GanttChartSlowSaveTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
+    }
 
     private static GanttTask[] Data(DataGridRow values, string title = "T") => new[]
     {
@@ -70,8 +77,7 @@ public class GanttChartSlowSaveTests : BunitContext
     private string Status => _cut.Find(".gantt-chart-status").TextContent;
     private static KeyboardEventArgs Key(string key, bool ctrl = false) => new() { Key = key, CtrlKey = ctrl };
     private void Undo() => _cut.Find("td[data-row='0'][data-col='0']").KeyDown(Key("z", ctrl: true));
-    private int Scripts(string part) => JSInterop.Invocations.Count(i => i.Arguments.Any(a => a is string js && js.Contains(part)));
-    private int FocusMoves => Scripts("focus({preventScroll:true})");
+    private int FocusMoves => Dom.Invocations.Count(i => i.Identifier is "focusOn" or "focusIfLost");
 
     private void Type(string text)
     {
@@ -153,7 +159,7 @@ public class GanttChartSlowSaveTests : BunitContext
         Editor.Change("b");
         Assert.Equal("true", Editor.GetAttribute("aria-disabled"));
         Editor.Change("a");
-        Assert.Equal(1, Scripts("e.value=\"b\""));
+        Assert.Equal("b", Assert.Single(Dom.Invocations["setValue"]).Arguments[1]);
         Assert.Equal(2, _asked.Count);
         await AnswerAsync(s => s.SetException(new InvalidOperationException("x")));
         Assert.Equal("b", Editor.GetAttribute("value"));
@@ -230,7 +236,7 @@ public class GanttChartSlowSaveTests : BunitContext
     [InlineData(false)]
     public async Task P89_T1b_New_Data_While_Typing_Commits_Only_When_The_Person_Has_Left(bool inEditor)
     {
-        var where = JSInterop.Setup<bool>("eval", i => i.Arguments[0] is string js && js.EndsWith("return !!e&&d.activeElement===e;})()"));
+        var where = Dom.Setup<bool>("keepEditor", _ => true);
         Mount();
         Button("points").Click();
         Editor.Input("8");
@@ -508,9 +514,9 @@ public class GanttChartSlowSaveTests : BunitContext
         MountDates();
         OpenRegion();
         SaveButton.Click();
-        var before = Scripts("!a||a===document.body");
+        var before = Dom.Invocations["focusIfLost"].Count;
         await AnswerAsync(server => server.SetResult());
         _cut.WaitForState(() => !RegionOpen);
-        _cut.WaitForAssertion(() => Assert.Equal(before + 1, Scripts("!a||a===document.body")));
+        _cut.WaitForAssertion(() => Assert.Equal(before + 1, Dom.Invocations["focusIfLost"].Count));
     }
 }

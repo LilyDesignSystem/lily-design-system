@@ -32,10 +32,13 @@ public class DataGridServerTests : BunitContext
         ExportCsv = "CSV",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public DataGridServerTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, bool server = true, int? total = 40, int? pageSize = 3)
@@ -228,7 +231,7 @@ public class DataGridServerTests : BunitContext
     [Fact]
     public void Section_8_183_A_Saved_Sort_Is_Reported_When_It_Is_Restored()
     {
-        JSInterop.Setup<string?>("eval", _ => true).SetResult("""{"version":1,"sort":{"columnId":"ward","direction":"descending"}}""");
+        Dom.Setup<string?>("readStorage", _ => true).SetResult("""{"version":1,"sort":{"columnId":"ward","direction":"descending"}}""");
         var asked = new List<DataGridSort>();
         var cut = Render(p => p.Add(x => x.StorageKey, "k").Add(x => x.SortChanged, s => asked.Add(s)));
         Assert.Equal(new[] { new DataGridSort("ward", DataGridSortDirection.Descending) }, asked);

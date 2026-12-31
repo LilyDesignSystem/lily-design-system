@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the calendar works under a Content Security Policy without `'unsafe-eval'`. Moving focus and saving a file run from script files, not `eval`: it needs the data grid's release with `grid-dom.js` (tasks.md P108-T1).
+
 ## 0.10.0 — 2026-12-29
 
 - Long events now appear throughout their span, including dates more than 10,000 days after the start. The grid and agenda expand only the days on screen. Exports skip invalid dates and keep the original dates of overlapping events.

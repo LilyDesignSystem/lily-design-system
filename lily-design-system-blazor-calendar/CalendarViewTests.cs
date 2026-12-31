@@ -41,7 +41,6 @@ public class CalendarViewTests : BunitContext
     public CalendarViewTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<CalendarView> Render(

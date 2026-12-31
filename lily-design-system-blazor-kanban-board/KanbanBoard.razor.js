@@ -1,4 +1,4 @@
-// KanbanBoard.razor.js — scrolling while dragging (tasks.md P81-T4).
+// KanbanBoard.razor.js — scrolling while dragging (tasks.md P81-T4), and the picture of a dragged card (previewDrags, below).
 //
 // Blazor runs the board's dragover handler on the server, so the edge scrolling runs here, in the browser: while a card is
 // dragged (its cell carries data-dragging), each dragover on a cell scrolls the nearest container whose edge the pointer
@@ -90,4 +90,31 @@ export function attach(root) {
             root.removeEventListener("dragover", onDragOver);
         },
     };
+}
+
+let previewing = false;
+
+/**
+ * While a card with data-kanban-drag-preview is dragged, shows that text in place of the browser's picture of the cell. Blazor's
+ * own drag event is a copy, and a call back from it comes after the browser has taken the picture, so this listens here.
+ */
+export function previewDrags() {
+    if (previewing) return; // one listener serves every board on the page
+    previewing = true;
+    document.addEventListener(
+        "dragstart",
+        (event) => {
+            const cell = event.target.closest?.("[data-kanban-drag-preview]");
+            if (!cell || !event.dataTransfer?.setDragImage) return;
+            const picture = document.createElement("div");
+            picture.className = "kanban-board-drag-preview";
+            picture.textContent = cell.dataset.kanbanDragPreview;
+            picture.style.position = "absolute";
+            picture.style.top = "-1000px";
+            (cell.closest(".kanban-board") ?? document.body).append(picture);
+            event.dataTransfer.setDragImage(picture, 0, 0);
+            setTimeout(() => picture.remove());
+        },
+        true,
+    );
 }

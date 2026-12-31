@@ -36,7 +36,14 @@ public class CalendarViewSlowSaveTests : BunitContext
     private TaskCompletionSource _server = new();
     private IRenderedComponent<CalendarView> _cut = null!;
 
-    public CalendarViewSlowSaveTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+    private readonly BunitJSModuleInterop Dom;
+
+    public CalendarViewSlowSaveTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
+    }
 
     private static CalendarEvent[] Data(DataGridRow values, string title = "T") => new[]
     {
@@ -71,8 +78,7 @@ public class CalendarViewSlowSaveTests : BunitContext
     private string Status => _cut.Find(".calendar-view-status").TextContent;
     private static KeyboardEventArgs Key(string key, bool ctrl = false) => new() { Key = key, CtrlKey = ctrl };
     private void Undo() => _cut.Find("[data-field='owner']").KeyDown(Key("z", ctrl: true));
-    private int Scripts(string part) => JSInterop.Invocations.Count(i => i.Arguments.Any(a => a is string js && js.Contains(part)));
-    private int FocusMoves => Scripts("focus({preventScroll:true})");
+    private int FocusMoves => Dom.Invocations["focusOn"].Count;
 
     private void Type(string text)
     {
@@ -154,7 +160,7 @@ public class CalendarViewSlowSaveTests : BunitContext
         Editor.Change("b");
         Assert.Equal("true", Editor.GetAttribute("aria-disabled"));
         Editor.Change("a");
-        Assert.Equal(1, Scripts("e.value=\"b\""));
+        Assert.Equal("b", Assert.Single(Dom.Invocations["setValue"]).Arguments[1]);
         Assert.Equal(2, _asked.Count);
         await AnswerAsync(s => s.SetException(new InvalidOperationException("x")));
         Assert.Equal("b", Editor.GetAttribute("value"));
@@ -231,7 +237,7 @@ public class CalendarViewSlowSaveTests : BunitContext
     [InlineData(false)]
     public async Task P89_T1b_New_Data_While_Typing_Commits_Only_When_The_Person_Has_Left(bool inEditor)
     {
-        var where = JSInterop.Setup<bool>("eval", i => i.Arguments[0] is string js && js.EndsWith("return !!e&&d.activeElement===e;})()"));
+        var where = Dom.Setup<bool>("keepEditor", _ => true);
         Mount();
         Button("points").Click();
         Editor.Input("8");

@@ -10,7 +10,7 @@ outline-arrow SVG, not a Unicode character -- reversed 2026-09-16)
 that uses the **native share sheet** when the browser has one, and
 otherwise opens a disclosure list of consumer-supplied destinations plus
 a built-in copy-the-URL action. Ships no CSS, no bundled fonts or
-images, no JS file, and no third-party endpoints.
+images, and no third-party endpoints.
 
 The canonical implementation is the Svelte helper
 [`@lilydesignsystem/svelte-share-picker`](../lily-design-system-svelte-share-picker/);
@@ -46,9 +46,8 @@ for the deviations that could not be avoided.
   `ShareNativelyAsync()` — public so consumers can drive the control
   from their own UI via a `@ref`.
 - Required parameter: `Label`.
-- Internal statics (visible to the test project): `CanShareScript`,
-  `CanCopyScript`, `BuildNativeShareScript(url, title, text)`,
-  `BuildCopyScript(url)`, and the sentinel constants.
+- `SharePicker.razor.js` exports `canShare`, `canCopy`, `share` and `copy`. The
+  sentinel constants are internal, visible to the test project.
 - **No persistence and no `StorageKey`.** Unlike the three `*-select`
   helpers, this one owns an action, not a preference: it applies nothing
   to the document and writes nothing to `localStorage`.
@@ -116,7 +115,7 @@ bUnit has no live focus model, so the suite asserts focus by watching the
 `Blazor._internal.domWrapper.focus` interop call and mapping its
 `ElementReference` GUID back to an element via the
 `blazor:elementReference` attributes in the first render's markup. The
-browser APIs are stubbed by matching on the generated `eval` script;
+browser APIs are stubbed by setting up the module's functions;
 Loose mode's `default(T)` is the "no share sheet, no clipboard" baseline.
 Both mechanisms are documented in
 [spec/index.md §7.1–§7.2](./spec/index.md#71-how-focus-is-asserted).

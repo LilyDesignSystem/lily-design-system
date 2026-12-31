@@ -50,18 +50,20 @@ namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
 public class ThemePickerTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public ThemePickerTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Module = JSInterop.SetupModule(ThemePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 }
 ```
 
 `JSRuntimeMode.Loose` lets unmatched interop calls return their
-default value instead of throwing. The two explicit setups make
-sure `eval`-based DOM mutations don't blow up.
+default value instead of throwing. `Module` stands in for the
+helper's script file.
 
 ## Standard mount
 
@@ -203,28 +205,16 @@ Assert.Equal("light", captured);
 
 ## Inspecting interop calls
 
-bUnit records every `JS.InvokeAsync` / `InvokeVoidAsync` call in
-`JSInterop.Invocations`. Inspect them after `await Task.Yield()`:
+bUnit records every call of the module in `Module.Invocations`.
+Inspect them after `await Task.Yield()`:
 
 ```csharp
-var sawDark = false;
-foreach (var inv in JSInterop.Invocations)
-{
-    if (inv.Identifier == "eval"
-        && inv.Arguments.Count > 0
-        && inv.Arguments[0] is string s
-        && s.Contains("/assets/themes/dark.css"))
-    {
-        sawDark = true;
-        break;
-    }
-}
-Assert.True(sawDark);
+Assert.Contains(Module.Invocations["applyTheme"],
+    call => call.Arguments.Contains("/assets/themes/dark.css"));
 ```
 
-The helpers build their own JS snippets via internal static
-`Build*Script` methods so each script is unit-testable in isolation
-without a `BunitContext`.
+bUnit runs no script. Each script file is tested against a DOM in the
+package's `tests/js/`; run those with `bin/test-blazor-modules`.
 
 ## RenderFragment<TContext> tests
 
@@ -271,10 +261,9 @@ There isn't an isolated "render under static SSR" mode in bUnit
 1. **No exceptions during first render.** Use bUnit with a
    permissive interop mock; the markup is identical to what static
    SSR would emit.
-2. **Pure-helper tests.** All DOM-touching logic is encapsulated
-   in private methods that produce a JS string (`BuildApplyScript`).
-   Unit-test those strings — they're SSR-irrelevant by construction
-   because they're just strings until they reach `IJSRuntime`.
+2. **Module calls.** Everything that touches the page is a call to
+   the script module, and only after a render. Assert the calls and
+   their arguments.
 
 ## One test per spec § acceptance
 
@@ -321,10 +310,8 @@ public async Task Section_7_7_Interop_Fires_With_Constructed_Href()
 
     await Task.Yield();  // let OnAfterRenderAsync continuations run
 
-    Assert.Contains(JSInterop.Invocations,
-        inv => inv.Identifier == "eval"
-               && inv.Arguments[0] is string s
-               && s.Contains("/assets/themes/light.css"));
+    Assert.Contains(Module.Invocations["applyTheme"],
+        call => call.Arguments.Contains("/assets/themes/light.css"));
 }
 ```
 

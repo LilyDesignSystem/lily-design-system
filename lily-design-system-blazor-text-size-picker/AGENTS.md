@@ -42,8 +42,7 @@ real typography.
 - Method: `SetSizeAsync(string slug)`.
 - Required parameters: `Label`, `Sizes`.
 - Two-way binding: `@bind-Value` (string slug).
-- Internal statics (visible to the test project):
-  `BuildApplyScript(string, string?)`.
+- The page is changed by `applySize(size, storageKey)` in `TextSizePicker.razor.js`.
 - **No `DetectFromSystem`.** Unlike ThemePicker and LocalePicker, there
   is no OS "preferred text size" signal to detect — no media query
   equivalent to `prefers-color-scheme` / `navigator.languages` exists.

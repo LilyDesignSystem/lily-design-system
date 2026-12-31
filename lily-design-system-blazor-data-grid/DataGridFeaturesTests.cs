@@ -37,7 +37,6 @@ public class DataGridFeaturesTests : BunitContext
     public DataGridFeaturesTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, IReadOnlyList<DataGridColumn>? columns = null, IReadOnlyList<DataGridRow>? rows = null)

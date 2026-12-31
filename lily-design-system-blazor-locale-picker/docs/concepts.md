@@ -137,7 +137,7 @@ Three layers, mirroring the lifecycle:
    `Locales.MatchNavigatorLanguage` are pure functions.
    Unit-test them in isolation with plain xUnit.
 2. **DOM contract** — after mount, inspect
-   `JSInterop.Invocations` for the `eval` call that sets `lang`
+   `JSInterop.Invocations` for the `applyLocale` call that sets `lang`
    and `dir`. Click the trigger button, click an
    `<li role="option">`, and inspect again.
 3. **Bindable + OnChange** — drive `Value` programmatically

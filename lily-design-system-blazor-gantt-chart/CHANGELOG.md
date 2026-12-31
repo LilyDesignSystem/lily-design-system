@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the chart works under a Content Security Policy without `'unsafe-eval'`. Moving focus, virtual scrolling, the dependency arrows and saving a file run from script files, not `eval`: it needs the data grid's release with `grid-dom.js` (tasks.md P108-T1).
+
 ## 0.11.0 — 2026-12-29
 
 - Added `Filter`, `Compare` and `SearchText`. Search shows matching tasks with their ancestors, including tasks under collapsed parents. Clearing the search restores collapse. Copy and export include all tasks by default and follow the chart order.

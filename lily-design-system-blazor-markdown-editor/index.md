@@ -68,7 +68,7 @@ Blazor cannot decide `preventDefault` per key without a script, and ships none:
 
 - **No `Ctrl`/`Cmd` + `B` / `I` / `K` shortcuts.** In Firefox those keys open the bookmarks sidebar, page info and the search bar, and the component cannot stop them. Every tool is still on the toolbar.
 - **`Home` / `End` on the toolbar also scroll the page.** They still move focus to the first and last button.
-- The selection is read, and the edited text applied, through `IJSRuntime` `"eval"` on click — no JS file ships. The browser applies the edit through `execCommand("insertText")`, so native undo and redo keep working.
+- The selection is read, and the edited text applied, through `MarkdownEditor.razor.js` on click. The browser applies the edit through `execCommand("insertText")`, so native undo and redo keep working.
 
 ## Behaviour
 

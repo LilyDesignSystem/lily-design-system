@@ -17,7 +17,7 @@ When the two disagree, the Svelte side wins.
   open record; `Title` feeds the default event button.
 - `CalendarTableTD` has no `Selected`/`Today` parameters in this catalog, so
   `tabindex`, `aria-selected` and `aria-current` are ordinary attributes splatted
-  through it. Focus follows the cursor via a JS-eval `focus()` after render, as in
+  through it. Focus follows the cursor via `focusOn` in the data grid's `grid-dom.js` after render, as in
   `KanbanBoard`; bUnit asserts intent, not real focus.
 - Blazor cannot conditionally `preventDefault` a keydown; Arrow/Page keys may
   also scroll the page.

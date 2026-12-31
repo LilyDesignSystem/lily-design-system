@@ -31,10 +31,11 @@ OnAfterRenderAsync(firstRender: true) ─► resolve initial value
   │
   ▼
 ApplyLocaleAsync(code):
-  1. JS eval: document.documentElement.setAttribute('lang', Bcp47LocaleTag(code))
-  2. JS eval: if ApplyDir: document.documentElement.setAttribute('dir', IsRtlLocale(code) ? 'rtl' : 'ltr')
-  3. JS eval: if StorageKey: localStorage.setItem(StorageKey, code)
-  4. await OnChange.InvokeAsync(code)  — consumer-form, not BCP 47 normalised
+  1. JS applyLocale(tag, dir, code, storageKey), one call that
+     sets <html lang> to Bcp47LocaleTag(code),
+     sets <html dir> if ApplyDir,
+     and stores the code if StorageKey and the choice is new
+  2. await OnChange.InvokeAsync(code)  — consumer-form, not BCP 47 normalised
 
 user activates the button (click, ArrowDown / ArrowUp / Enter / Space)
   │
@@ -90,28 +91,18 @@ private async Task<string> ResolveInitialAsync()
 
     if (!string.IsNullOrEmpty(StorageKey))
     {
-        try
-        {
-            var stored = await JS.InvokeAsync<string?>("eval",
-                $"(function(){{try{{return localStorage.getItem({JsonString(StorageKey!)});}}catch(e){{return null;}}}})()");
-            if (!string.IsNullOrEmpty(stored)) return stored!;
-        }
-        catch { }
+        var stored = await Script.CallAsync<string?>("readStorage", StorageKey);
+        if (!string.IsNullOrEmpty(stored) && Locales.Contains(stored)) return stored!;
     }
 
     if (DetectFromNavigator)
     {
-        try
+        var langs = await Script.CallAsync<string[]?>("languages");
+        if (langs is not null)
         {
-            var langs = await JS.InvokeAsync<string[]?>("eval",
-                "(function(){try{if(navigator.languages&&navigator.languages.length>0)return Array.from(navigator.languages);if(navigator.language)return [navigator.language];return [];}catch(e){return [];}})()");
-            if (langs is not null)
-            {
-                var match = Locales.MatchNavigatorLanguage(langs, Locales);
-                if (!string.IsNullOrEmpty(match)) return match;
-            }
+            var match = Locales.MatchNavigatorLanguage(langs, Locales);
+            if (!string.IsNullOrEmpty(match)) return match;
         }
-        catch { }
     }
 
     if (!string.IsNullOrEmpty(DefaultValue)) return DefaultValue!;
@@ -136,8 +127,11 @@ public async Task SetLocaleAsync(string code)
 
 private async Task ApplyLocaleAsync(string code)
 {
-    var script = BuildApplyScript(code, ApplyDir, StorageKey);
-    try { await JS.InvokeVoidAsync("eval", script); } catch { }
+    var keep = code != _keptValue; // the starting value is not stored
+    if (keep) _keptValue = code;
+    var dir = Locales.IsRtlLocale(code) ? "rtl" : "ltr";
+    await Script.CallVoidAsync("applyLocale", Locales.Bcp47LocaleTag(code), ApplyDir ? dir : null, code,
+        keep ? StorageKey : null);
     await OnChange.InvokeAsync(code);
 }
 ```
@@ -147,11 +141,11 @@ their own UI — hold a `@ref` to the component and call it. It is not
 reachable from `LocalePickerContext`, which now carries only `Value`,
 `Open`, and `LabelFor`.
 
-## Why one giant `eval` call per change
+## Why one call per change
 
-Each `InvokeVoidAsync` call is a round-trip over SignalR (Blazor
+Each interop call is a round-trip over SignalR (Blazor
 Server) or a WASM boundary crossing (Blazor WebAssembly). Bundling
-three DOM mutations into one JS evaluation makes the change atomic
+three DOM mutations into one function makes the change atomic
 and cheap:
 
 1. Set `lang` on `<html>`.

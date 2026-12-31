@@ -92,7 +92,7 @@ Blazor cannot decide `preventDefault` per key without a script, and ships none:
 - **No `Ctrl`/`Cmd` + `B` / `I` / `U` / `K` shortcuts.** In Firefox some of those keys open browser UI, and the component cannot stop them. Every tool is still on the toolbar.
 - **`Home` / `End` on the toolbar also scroll the page.** They still move focus to the first and last button.
 - A tool with nothing to do (planning with no heading above) returns before asking the browser to do anything, so it does not refocus the textarea.
-- The selection is read, and the edited text applied, through `IJSRuntime` `"eval"` on click — no JS file ships. The browser applies the edit through `execCommand("insertText")`, so native undo and redo keep working.
+- The selection is read, and the edited text applied, through `OrgEditor.razor.js` on click. The browser applies the edit through `execCommand("insertText")`, so native undo and redo keep working.
 - The optional parameters are `TodoKeywords`, `Priorities`, `Today`, `PropertyKey`, `DrawerName`, `ContactProperties` and `HeadingLevel` (PascalCase of the Svelte props).
 
 ## Behaviour

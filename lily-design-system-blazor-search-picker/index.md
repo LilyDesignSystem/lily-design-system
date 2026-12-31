@@ -6,7 +6,7 @@ field and, at its right, a submit button labelled `⏎`. Pressing Return
 in the field, or the `⏎` button, navigates to `/?<query>` — a search
 for `foo` goes to `/?foo`.
 
-Ships no CSS and no JS file.
+Ships no CSS. Its one script file is a static web asset of the package.
 
 The single source of truth is [spec/index.md](./spec/index.md). This file
 is the human-readable guide.

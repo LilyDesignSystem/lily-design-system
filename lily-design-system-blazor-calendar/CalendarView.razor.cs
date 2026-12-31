@@ -4,7 +4,7 @@
 // translated to this catalog's own idioms: partial-class code-behind, bindable
 // parameters as Value + ValueChanged pairs, AdditionalAttributes splatting for
 // the roving-tabindex attributes the headless CalendarTableTD does not expose,
-// and JS-eval-by-id focus calls (mirrors KanbanBoard and DateTimePicker).
+// and focus calls by id (mirrors KanbanBoard and DateTimePicker).
 
 using System;
 using System.Collections.Generic;
@@ -220,7 +220,7 @@ public sealed record CalendarViewLabels
     public string? CopyFailed { get; init; }
 }
 
-public partial class CalendarView : ComponentBase
+public partial class CalendarView : ComponentBase, IAsyncDisposable
 {
     private static int _uid;
 
@@ -384,6 +384,15 @@ public partial class CalendarView : ComponentBase
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
+    private ScriptModule? _dom;
+    private ScriptModule Dom => _dom ??= new ScriptModule(JS, DataGrid.ModulePath);
+
+    /// <summary>Lets the script module go when the component leaves the page.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_dom is not null) await _dom.DisposeAsync();
+        GC.SuppressFinalize(this);
+    }
 
     // -------------------------------------------------------------------
     // State
@@ -735,14 +744,7 @@ public partial class CalendarView : ComponentBase
 
     private async Task PutSelectBackAsync()
     {
-        try
-        {
-            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({System.Text.Json.JsonSerializer.Serialize(EditorId)});if(e)e.value={System.Text.Json.JsonSerializer.Serialize(_fieldEditing?.Draft ?? "")};}})()");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("setValue", EditorId, _fieldEditing?.Draft ?? "");
     }
 
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
@@ -812,20 +814,7 @@ public partial class CalendarView : ComponentBase
 
     private async Task DownloadAsync(DataGridExport file)
     {
-        var script =
-            "(function(){var b=atob(" + System.Text.Json.JsonSerializer.Serialize(Convert.ToBase64String(file.Bytes)) + ");var a=new Uint8Array(b.length);" +
-            "for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);" +
-            "var u=URL.createObjectURL(new Blob([a],{type:" + System.Text.Json.JsonSerializer.Serialize(file.MimeType) + "}));" +
-            "var l=document.createElement('a');l.href=u;l.download=" + System.Text.Json.JsonSerializer.Serialize(file.Filename) + ";document.body.appendChild(l);l.click();l.remove();" +
-            "setTimeout(function(){URL.revokeObjectURL(u)},0);})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("saveFile", file.Filename, file.MimeType, file.Bytes);
     }
 
     private bool IsDisabledDay(string isoDate)
@@ -1178,7 +1167,7 @@ public partial class CalendarView : ComponentBase
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (await _saves.EditorLeftAfterRenderAsync(JS, EditorId))
+        if (await _saves.EditorLeftAfterRenderAsync(Dom, EditorId))
         {
             await OnFieldEditorBlurAsync();
             StateHasChanged();
@@ -1186,38 +1175,16 @@ public partial class CalendarView : ComponentBase
         if (_focusEditorPending)
         {
             _focusEditorPending = false;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({System.Text.Json.JsonSerializer.Serialize(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text')e.select();}}}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("focusEditor", EditorId);
         }
         if (_focusFieldPending is { } pending)
         {
             _focusFieldPending = null;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"document.getElementById({System.Text.Json.JsonSerializer.Serialize(FieldButtonId(pending.EventId, pending.FieldId))})?.focus({{preventScroll:true}})");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("focusOn", FieldButtonId(pending.EventId, pending.FieldId));
         }
         if (!_focusCursorPending) return;
         _focusCursorPending = false;
         var cursor = EffectiveCursor(Days);
-        var script = $"document.getElementById({System.Text.Json.JsonSerializer.Serialize(CellId(cursor))})?.focus({{preventScroll:true}})";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure — see KanbanBoard's FocusActiveCellAsync.
-        }
+        await Dom.CallVoidAsync("focusOn", CellId(cursor));
     }
 }

@@ -4,7 +4,7 @@
 // translated to this catalog's idioms: partial-class code-behind, bindable
 // parameters as a value plus a <Name>Changed EventCallback, AdditionalAttributes
 // splatting instead of a headless `active` prop (the Blazor DataTable family has
-// none), and JS-eval-by-id focus calls where no component exposes an
+// none), and focus calls by id where no component exposes an
 // ElementReference (the same pattern KanbanBoard and DateTimePicker use).
 //
 // Deviations from the Svelte reference, all forced by Blazor (see spec/index.md § Blazor idioms):
@@ -41,8 +41,11 @@ public sealed record DataGridFooterContext(
 }
 
 /// <summary>An interactive data grid over the headless DataTable family. See <c>spec/index.md</c>.</summary>
-public partial class DataGrid : ComponentBase
+public partial class DataGrid : ComponentBase, IAsyncDisposable
 {
+    /// <summary>The script module, a static web asset of this package. The kanban board, the calendar and the Gantt chart use it too.</summary>
+    public const string ModulePath = "./_content/LilyDesignSystem.Blazor.DataGrid/grid-dom.js";
+
     private static int _uid;
 
     // -------------------------------------------------------------------
@@ -231,6 +234,15 @@ public partial class DataGrid : ComponentBase
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
+    private ScriptModule? _dom;
+    private ScriptModule Dom => _dom ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the script module go when the component leaves the page.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_dom is not null) await _dom.DisposeAsync();
+        GC.SuppressFinalize(this);
+    }
 
     // -------------------------------------------------------------------
     // State
@@ -268,7 +280,7 @@ public partial class DataGrid : ComponentBase
     // What a cell with no editor says when its save failed (a radio choice, an undo).
     private (string Row, string Column, string Text)? _saveError;
     private bool _editorLeft; // the person moved on, so the focus is not brought back
-    private string? _focusIf; // focus the active cell after the next render, but only when this is true in the browser
+    private bool _focusIfAway; // focus the active cell after the next render, but only when the window is not in use
 
     // A mouse or finger leaves the editor as it presses another control, before that control's click has come. Closing the editor
     // then would move the rows from under the pointer, and the click would be lost or reach another record (tasks.md P89-T1g). So the
@@ -692,14 +704,7 @@ public partial class DataGrid : ComponentBase
     private async Task OnScrollAsync()
     {
         if (Virtualize is null) return;
-        try
-        {
-            _scrollTop = await JS.InvokeAsync<double>("eval", $"document.getElementById({JsonString(ScrollId)})?.scrollTop ?? 0");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        _scrollTop = await Dom.CallAsync<double>("readScroll", ScrollId);
     }
 
     private void RevealRow(int index)
@@ -805,20 +810,7 @@ public partial class DataGrid : ComponentBase
 
     private async Task DownloadAsync(DataGridExport file)
     {
-        var script =
-            "(function(){var b=atob(" + JsonString(Convert.ToBase64String(file.Bytes)) + ");var a=new Uint8Array(b.length);" +
-            "for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);" +
-            "var u=URL.createObjectURL(new Blob([a],{type:" + JsonString(file.MimeType) + "}));" +
-            "var l=document.createElement('a');l.href=u;l.download=" + JsonString(file.Filename) + ";document.body.appendChild(l);l.click();l.remove();" +
-            "setTimeout(function(){URL.revokeObjectURL(u)},0);})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("saveFile", file.Filename, file.MimeType, file.Bytes);
     }
 
     // -------------------------------------------------------------------
@@ -978,7 +970,7 @@ public partial class DataGrid : ComponentBase
     /// </summary>
     private void FocusAfterEdit()
     {
-        if (_editorLeft) _focusIf = "!document.hasFocus()";
+        if (_editorLeft) _focusIfAway = true;
         else _focusPending = true;
     }
 
@@ -1077,7 +1069,7 @@ public partial class DataGrid : ComponentBase
         _focusedRowId = _focusedRow >= 0 ? _pageEntries[_focusedRow].Id : null;
         _focusedCol = Math.Min(Math.Max(col, 0), LastCol);
         RevealRow(_focusedRow);
-        // Deferred to OnAfterRenderAsync: the JS-eval focus call must run AFTER the render that flips tabindex to "0" on
+        // Deferred to OnAfterRenderAsync: the focus call must run AFTER the render that flips tabindex to "0" on
         // the new cell has been flushed to the client.
         _focusPending = true;
     }
@@ -1269,7 +1261,7 @@ public partial class DataGrid : ComponentBase
         if (string.IsNullOrEmpty(StorageKey)) return;
         try
         {
-            var raw = await JS.InvokeAsync<string?>("eval", $"localStorage.getItem({JsonString(StorageKey)})");
+            var raw = await Dom.CallAsync<string?>("readStorage", StorageKey);
             // Checked entry by entry (P80-T5): one bad entry no longer costs the whole saved view.
             var hidable = Columns.Count == 0 ? null : Columns.Where(c => c.Hidable && Labels.ColumnVisibility is not null).Select(c => c.Id).ToList();
             var (saved, report) = DataGridViewStates.Check(raw, Columns.Select(c => c.Id).ToList(), hidable, StorageUpgrade);
@@ -1309,7 +1301,7 @@ public partial class DataGrid : ComponentBase
                 sort = new { columnId = Sort.ColumnId, direction = Sort.Direction.ToString().ToLowerInvariant() },
                 columnOrder = ColumnOrder,
             });
-            await JS.InvokeVoidAsync("eval", $"localStorage.setItem({JsonString(StorageKey)}, {JsonString(snapshot)})");
+            await Dom.CallVoidAsync("writeStorage", StorageKey, snapshot);
         }
         catch
         {
@@ -1329,48 +1321,39 @@ public partial class DataGrid : ComponentBase
             _reportedPending = _pending;
             await OnPendingRows.InvokeAsync(_pending);
         }
-        try
+        if (_scrollToPending is { } scrollTo)
         {
-            if (_scrollToPending is { } scrollTo)
-            {
-                _scrollToPending = null;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(ScrollId)});if(e)e.scrollTop={scrollTo.ToString(CultureInfo.InvariantCulture)};}})()");
-            }
-            if (_focusEditorPending)
-            {
-                _focusEditorPending = false;
-                var place = _caretAtEnd ? "e.setSelectionRange(e.value.length,e.value.length)" : "e.select()";
-                _caretAtEnd = false;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text'){place};}}}})()");
-            }
-            else if (_focusRadioCell is { } radioCell)
-            {
-                _focusRadioCell = null;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var c=document.getElementById({JsonString(radioCell)});if(c)(c.querySelector('input[type=radio]:checked:enabled')||c.querySelector('input[type=radio]:enabled'))?.focus({{preventScroll:true}});}})()");
-            }
-            else if (_focusPending)
-            {
-                _focusPending = false;
-                await JS.InvokeVoidAsync("eval", $"document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})");
-            }
-            else if (_focusIf is { } condition)
-            {
-                await JS.InvokeVoidAsync("eval", $"if({condition})document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})");
-            }
-            _focusIf = null;
-            if (_indeterminateDirty && SelectionMode == DataGridSelectionMode.Multiple)
-            {
-                _indeterminateDirty = false;
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(_gridId + "-select-all")});if(e)e.indeterminate={(_selectionCoverage.Mixed ? "true" : "false")};}})()");
-            }
+            _scrollToPending = null;
+            await Dom.CallVoidAsync("setScroll", ScrollId, scrollTo);
         }
-        catch
+        if (_focusEditorPending)
         {
-            // ignore prerender / interop failure
+            _focusEditorPending = false;
+            var caretAtEnd = _caretAtEnd;
+            _caretAtEnd = false;
+            await Dom.CallVoidAsync("focusEditor", EditorId, caretAtEnd);
+        }
+        else if (_focusRadioCell is { } radioCell)
+        {
+            _focusRadioCell = null;
+            await Dom.CallVoidAsync("focusRadio", radioCell);
+        }
+        else if (_focusPending)
+        {
+            _focusPending = false;
+            await Dom.CallVoidAsync("focusOn", CellId(ActiveRow, ActiveCol));
+        }
+        else if (_focusIfAway)
+        {
+            await Dom.CallVoidAsync("focusIfAway", CellId(ActiveRow, ActiveCol));
+        }
+        _focusIfAway = false;
+        if (_indeterminateDirty && SelectionMode == DataGridSelectionMode.Multiple)
+        {
+            _indeterminateDirty = false;
+            await Dom.CallVoidAsync("setIndeterminate", _gridId + "-select-all", _selectionCoverage.Mixed);
         }
     }
-
-    private static string JsonString(string text) => JsonSerializer.Serialize(text);
 
     // -------------------------------------------------------------------
     // Markup helpers

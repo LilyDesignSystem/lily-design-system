@@ -230,7 +230,7 @@ public sealed record GanttFlatRow
 /// <summary>An ISO date span. See <see cref="GanttChart.EffectiveRange"/>.</summary>
 public readonly record struct GanttDateRange(string Start, string End);
 
-public partial class GanttChart : ComponentBase
+public partial class GanttChart : ComponentBase, IAsyncDisposable
 {
     /// <summary>Monotonic instance counter; SSR-safe (no randomness, no clock).</summary>
     private static int _uid;
@@ -371,6 +371,15 @@ public partial class GanttChart : ComponentBase
     public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     [Inject] private IJSRuntime JS { get; set; } = default!;
+    private ScriptModule? _dom;
+    private ScriptModule Dom => _dom ??= new ScriptModule(JS, DataGrid.ModulePath);
+
+    /// <summary>Lets the script module go when the component leaves the page.</summary>
+    public async ValueTask DisposeAsync()
+    {
+        if (_dom is not null) await _dom.DisposeAsync();
+        GC.SuppressFinalize(this);
+    }
 
     // -------------------------------------------------------------------
     // Instance state — mirrors the Svelte $state fields one for one.
@@ -716,14 +725,7 @@ public partial class GanttChart : ComponentBase
 
     private async Task PutSelectBackAsync()
     {
-        try
-        {
-            await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({System.Text.Json.JsonSerializer.Serialize(EditorId)});if(e)e.value={System.Text.Json.JsonSerializer.Serialize(_fieldEditing?.Draft ?? "")};}})()");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("setValue", EditorId, _fieldEditing?.Draft ?? "");
     }
 
     private async Task OnFieldSelectChangedAsync(ChangeEventArgs e)
@@ -807,20 +809,7 @@ public partial class GanttChart : ComponentBase
 
     private async Task DownloadAsync(DataGridExport file)
     {
-        var script =
-            "(function(){var b=atob(" + JsonString(Convert.ToBase64String(file.Bytes)) + ");var a=new Uint8Array(b.length);" +
-            "for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);" +
-            "var u=URL.createObjectURL(new Blob([a],{type:" + JsonString(file.MimeType) + "}));" +
-            "var l=document.createElement('a');l.href=u;l.download=" + JsonString(file.Filename) + ";document.body.appendChild(l);l.click();l.remove();" +
-            "setTimeout(function(){URL.revokeObjectURL(u)},0);})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("saveFile", file.Filename, file.MimeType, file.Bytes);
     }
 
     // ---- Windowing (Virtualize) ----
@@ -841,14 +830,7 @@ public partial class GanttChart : ComponentBase
     private async Task OnScrollAsync()
     {
         if (Virtualize is null) return;
-        try
-        {
-            _scrollTop = await JS.InvokeAsync<double>("eval", $"document.getElementById({JsonString(ScrollId)})?.scrollTop ?? 0");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        _scrollTop = await Dom.CallAsync<double>("readScroll", ScrollId);
     }
 
     // -------------------------------------------------------------------
@@ -1013,15 +995,7 @@ public partial class GanttChart : ComponentBase
 
     private async Task FocusByIdAsync(string id)
     {
-        var script = $"document.getElementById({JsonString(id)})?.focus({{preventScroll:true}})";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("focusOn", id);
     }
 
     private void MoveFocus(int row, int col, int columnCount, int rowCount)
@@ -1201,15 +1175,7 @@ public partial class GanttChart : ComponentBase
             }
             return;
         }
-        string? json;
-        try
-        {
-            json = await JS.InvokeAsync<string?>("eval", $"(function(){{var h=document.getElementById({JsonString(ScrollId)});if(!h)return null;var r=h.getBoundingClientRect(),dx=h.scrollLeft-r.left,dy=h.scrollTop-r.top,b={{}};h.querySelectorAll('tr[data-task-id]').forEach(function(tr){{var c=tr.querySelectorAll('td[data-in-range]');if(!c.length)return;var f=c[0].getBoundingClientRect(),l=c[c.length-1].getBoundingClientRect();b[tr.getAttribute('data-task-id')]=[f.left+dx,l.right+dx,f.top+dy,f.bottom+dy];}});return JSON.stringify({{w:h.scrollWidth,h:h.scrollHeight,b:b}});}})()");
-        }
-        catch
-        {
-            return; // prerender / interop failure
-        }
+        var json = await Dom.CallAsync<string?>("measureBars", ScrollId);
         if (string.IsNullOrEmpty(json) || json == _arrowSignature) return;
         _arrowSignature = json;
         using var doc = System.Text.Json.JsonDocument.Parse(json);
@@ -1239,7 +1205,7 @@ public partial class GanttChart : ComponentBase
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (await _saves.EditorLeftAfterRenderAsync(JS, EditorId))
+        if (await _saves.EditorLeftAfterRenderAsync(Dom, EditorId))
         {
             await OnFieldEditorBlurAsync();
             StateHasChanged();
@@ -1248,26 +1214,12 @@ public partial class GanttChart : ComponentBase
         if (_scrollToPending is { } scrollTo)
         {
             _scrollToPending = null;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(ScrollId)});if(e)e.scrollTop={scrollTo.ToString(System.Globalization.CultureInfo.InvariantCulture)};}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("setScroll", ScrollId, scrollTo);
         }
         if (_focusEditorPending)
         {
             _focusEditorPending = false;
-            try
-            {
-                await JS.InvokeVoidAsync("eval", $"(function(){{var e=document.getElementById({JsonString(EditorId)});if(e){{e.focus();if(e.tagName==='INPUT'&&e.type==='text')e.select();}}}})()");
-            }
-            catch
-            {
-                // ignore prerender / interop failure
-            }
+            await Dom.CallVoidAsync("focusEditor", EditorId);
         }
         if (_focusEditPending)
         {
@@ -1289,16 +1241,7 @@ public partial class GanttChart : ComponentBase
     /// <summary>The edit region is gone, taking any focus in it: put it back on the grid, but not over somewhere the person went.</summary>
     private async Task FocusActiveCellIfLostAsync()
     {
-        var script = $"(function(){{var a=document.activeElement;if(!a||a===document.body)document.getElementById({JsonString(CellId(ActiveRow, ActiveCol))})?.focus({{preventScroll:true}})}})()";
-        try
-        {
-            await JS.InvokeVoidAsync("eval", script);
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Dom.CallVoidAsync("focusIfLost", CellId(ActiveRow, ActiveCol));
     }
 
-    private static string JsonString(string s) => System.Text.Json.JsonSerializer.Serialize(s);
 }

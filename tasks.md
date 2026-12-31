@@ -6312,13 +6312,12 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 From [docs/audits/2026-12-31.md](docs/audits/2026-12-31.md), which has the evidence for each. Test first: each fix has a check that
 fails on the old code.
 
-- [ ] **P108-T1 (P0) The Blazor helpers work without `'unsafe-eval'`.** 16 packages run browser code through `eval`, and a strict
-      policy stops them silently. Move each one's code to a script module, as the headless components do, and catch only the
-      prerender and disconnect errors. Theme picker first, then the other pickers, the editors, and the grid-like helpers. Verify:
-      a browser test of the Blazor example app under `script-src 'self'` picks a theme and finds it applied and saved; no `"eval"`
-      call is left in `lily-design-system-blazor-*`, checked by `bin/test`; the policy page says so.
+- [x] **P108-T1 (P0) The Blazor helpers work without `'unsafe-eval'`.** _(Done 2026-12-31, unreleased: each helper's browser code is a
+      script file it ships, called through `shared/ScriptModule.cs`; the kanban board, calendar and Gantt chart share the data grid's
+      `grid-dom.js`. `bin/check-blazor-interop` keeps `eval` out, `bin/test-blazor-modules` tests the scripts, and the Blazor example
+      app's `e2e/csp.spec.ts` runs them under a strict policy. The NuGet releases wait for the maintainer.)_
 - [x] **P108-T2 (P1) The mobile release gate asks about the mobile tests.** _(Done 2026-12-31: `bin/check-ci-green --workflow
-  mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `scheduled-results.yml` watches `mobile`.)_
+mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `scheduled-results.yml` watches `mobile`.)_
 - [x] **P108-T3 (P1) The policy page names what needs `'unsafe-eval'`.** _(Done 2026-12-31: the Blazor helpers and Alpine.)_
 - [ ] **P108-T4 (P2) Test Alpine under a strict policy.** Try `@alpinejs/csp` with Lily's snippets, in a browser test, and say on the
       policy page which work.

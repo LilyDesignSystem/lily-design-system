@@ -56,7 +56,6 @@ public class KanbanBoardFeaturesTests : BunitContext
     public KanbanBoardFeaturesTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<KanbanBoard> Render(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null, IReadOnlyList<KanbanCard>? cards = null)

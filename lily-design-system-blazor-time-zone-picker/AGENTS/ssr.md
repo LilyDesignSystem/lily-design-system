@@ -260,9 +260,9 @@ production.
 
 If the helpers don't seem to apply their changes:
 
-1. Check the browser console for the `eval` call. The helpers log
-   nothing themselves but their interop appears as a single
-   `eval(…)` evaluation in DevTools.
+1. Check the browser's network panel for the helper's script
+   (`_content/{package}/{Component}.razor.js`). A 404 means the app
+   does not serve static web assets.
 2. Confirm the component is actually rendered with an interactive
    render-mode. Static-rendered components don't get
    `OnAfterRenderAsync(true)`.

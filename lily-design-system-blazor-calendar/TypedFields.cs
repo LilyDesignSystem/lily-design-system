@@ -7,8 +7,6 @@
 // Ported from the canonical Svelte package's typed-fields.ts.
 
 using System.Globalization;
-using System.Text.Json;
-using Microsoft.JSInterop;
 
 namespace LilyDesignSystem.Blazor.Helpers;
 
@@ -58,19 +56,11 @@ internal sealed class FieldSaves
     }
 
     /// <summary>After a render: puts a dropped focus back in the editor. Returns whether the held blur was real, so its commit is due.</summary>
-    internal async Task<bool> EditorLeftAfterRenderAsync(IJSRuntime js, string editorId)
+    internal async Task<bool> EditorLeftAfterRenderAsync(ScriptModule dom, string editorId)
     {
         if (!_keepPending) return false;
         _keepPending = false;
-        var inEditor = false;
-        try
-        {
-            inEditor = await js.InvokeAsync<bool>("eval", $"(function(){{var d=document,e=d.getElementById({JsonSerializer.Serialize(editorId)}),a=d.activeElement;if(e&&(!a||a===d.body))e.focus({{preventScroll:true}});return !!e&&d.activeElement===e;}})()");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        var inEditor = await dom.CallAsync<bool>("keepEditor", editorId);
         _keeping--;
         if (_keeping > 0) return false;
         var left = _blurHeld && !inEditor;

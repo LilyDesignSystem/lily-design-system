@@ -88,8 +88,7 @@ headless rules.
 - **Svelte, React, Vue, Angular, HTML, Web Components.** An effect/lifecycle hook creates one observer and tears it
   down; all SSR-safe (nothing runs on the server).
 - **Nunjucks.** A client script, like the other Nunjucks helpers; the macro renders the links.
-- **Blazor.** Needs JS interop for the observer. Existing Blazor components avoid it or use `eval`; this one is the
-  first that cannot work without a small module, so it would be a documented deviation.
+- **Blazor.** Needs JS interop for the observer. It needs a small script module, as the Blazor helpers have.
 - **Cost.** A catalog component is implemented in 8 libraries with tests, stories, docs, demos and a docs-site page;
   `bin/new-component` scaffolds the placeholders.
 

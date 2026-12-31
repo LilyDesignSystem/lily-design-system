@@ -512,7 +512,7 @@ Blazor has no module barrel, so the Svelte package's re-exports become
 
 Internal, visible to the test project via `InternalsVisibleTo`:
 `NowProvider` (the testable-clock seam, replacing `vi.useFakeTimers()`),
-`BuildInstallFocusTrapScript` (the Tab-trap script builder), and the
+and the
 focus-assertion seams `FieldReferenceId` / `TriggerReferenceId` /
 `DayReferenceId(iso)` — bUnit has no live `document.activeElement`, so
 the §7.49–§7.55 tests compare these ids against the `FocusAsync` interop
@@ -853,7 +853,7 @@ Stored ISO dates and times use ASCII digits. The typed-input parsers normalize n
   browser, and Blazor's `@onkeydown:preventDefault` is a static, per-render
   declaration that cannot vary per key or per condition. `DateTimePicker`
   installs one small keydown listener directly on the dialog element (via
-  `IJSRuntime` `eval`, idempotent, guarded by a marker property) that
+  `trapFocus` in `DateTimePicker.razor.js`, once per dialog) that
   moves every Tab, as the canonical Svelte `onDialogKeydown` does, because
   Safari's Tab skips buttons and passed the last one without stopping there
   (tasks.md P97-T12). It needs no callback into .NET, because it only ever

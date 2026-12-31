@@ -15,7 +15,7 @@
 //    own cursorDate() helper works, by reading the tabbable day's
 //    data-date rather than document.activeElement. bUnit has no live focus
 //    model in the first place; JSInterop.Mode = Loose lets the
-//    ElementReference.FocusAsync() calls (and the eval-based focus-trap
+//    ElementReference.FocusAsync() calls (and the focus-trap
 //    install) resolve harmlessly with no explicit setup.
 
 using System;

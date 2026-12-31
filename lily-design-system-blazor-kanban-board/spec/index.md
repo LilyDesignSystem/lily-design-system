@@ -162,10 +162,10 @@ implementation's `event.target.closest(...)` check can.
 
 **Focus.** No component in this catalog's headless `KanbanTable` family
 exposes an `ElementReference` for its `<td>`. Grid-cell focus is
-therefore driven by `IJSRuntime.InvokeVoidAsync("eval", …)` targeting a
+therefore driven by `focusOn` in the data grid's `grid-dom.js`, targeting a
 per-cell `id`, deferred to `OnAfterRenderAsync` so the DOM the browser
 focuses already reflects the new `tabindex` state — the
-same "id-targeted eval, deferred to after render" idiom `DateTimePicker`
+same "id-targeted focus, deferred to after render" idiom `DateTimePicker`
 and `ThemePicker` already use for cases with no `ElementReference`.
 Move-button/listbox focus uses real `ElementReference`s (both
 `IconButton` and `Listbox` expose one), keyed per card id.
@@ -282,7 +282,7 @@ Ported from the Svelte canonical spec (§13 there; clauses §8.31–§8.47): `fi
 
 Ported from the Svelte canonical spec (§15 there; clauses §8.63–§8.83): multi-select and group move, undo, column reordering, swimlanes, drag preview and virtualization. See the Svelte spec for the contract; idiom differences (prop casing, event vs callback, async hooks) follow this package's earlier parity sections.
 
-Blazor differences: `Selected` / `ColumnOrder` bind with `@bind-`; `OnMoveToLane` is raised in addition to `OnMove` (as `OnMoveAt` is for the drop index), so `MoveHandler`'s signature is unchanged; `DragPreviewText` is delivered as `data-kanban-drag-preview` read by a one-time document listener installed through JS eval, because Blazor's drag event cannot call `setDragImage`; `Virtualize` reads `scrollTop` through a JS-eval call in its `onscroll` handler.
+Blazor differences: `Selected` / `ColumnOrder` bind with `@bind-`; `OnMoveToLane` is raised in addition to `OnMove` (as `OnMoveAt` is for the drop index), so `MoveHandler`'s signature is unchanged; `DragPreviewText` is delivered as `data-kanban-drag-preview` read by a one-time document listener in `KanbanBoard.razor.js`, because Blazor's drag event cannot call `setDragImage`; `Virtualize` reads `scrollTop` through `grid-dom.js` in its `onscroll` handler.
 
 ### Layout and move rules (P12-T11)
 

@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""bin/check-blazor-interop — the Blazor packages run in a page that forbids 'unsafe-eval' (tasks.md P108-T1).
+
+A strict Content Security Policy stops eval without an error, so focus was not moved and a choice was not saved. This fails when:
+
+  eval    a Blazor package's code or guide passes text to the browser's eval, or builds a Function from text
+  module  a ModulePath names a package other than its own, or a script file the package does not have
+
+Usage: bin/check-blazor-interop
+"""
+
+import re
+import sys
+from pathlib import Path
+
+top = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
+EVAL = re.compile(r"""["']eval["']|\beval\(|\bnew Function\(""")
+MODULE = re.compile(r'const string \w*ModulePath\s*=\s*"\./_content/([^/"]+)/([^"]+)"')
+SKIP = {"bin", "obj", "node_modules", "e2e", "test-results"}
+problems = []
+modules = 0
+
+for package in sorted(top.glob("lily-design-system-blazor-*")):
+    # A project is published under its PackageId, or its file name; its static web assets are beside it or in wwwroot.
+    projects = {}
+    for project in package.rglob("*.csproj"):
+        named = re.search(r"<PackageId>([^<]+)</PackageId>", project.read_text(encoding="utf-8"))
+        projects[named[1] if named else project.stem] = project.parent
+    for path in sorted(package.rglob("*")):
+        inside = path.relative_to(package)
+        if path.suffix not in {".cs", ".razor", ".js", ".md"} or SKIP & set(inside.parts) or path.name == "CHANGELOG.md":
+            continue
+        if not path.is_file() or path.name.endswith((".min.js", ".lib.module.js")):
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for number, line in enumerate(text.splitlines(), 1):
+            if EVAL.search(line):
+                problems.append(f"eval: {path.relative_to(top)}:{number}: {line.strip()[:120]}")
+        if path.suffix != ".cs":
+            continue
+        for owner, script in MODULE.findall(text):
+            modules += 1
+            if owner not in projects:
+                problems.append(f"module: {path.relative_to(top)} names the package {owner}, which is not its own")
+            elif not any((projects[owner] / folder / script).is_file() for folder in ("", "wwwroot")):
+                problems.append(f"module: {path.relative_to(top)} names {script}, which the package does not have")
+
+if problems:
+    print("\n".join(problems))
+    sys.exit(1)
+if modules == 0:
+    print("module: no ModulePath was found, so nothing was checked")
+    sys.exit(1)
+print(f"checked: {modules} script modules, no eval")

@@ -73,4 +73,9 @@
     <InternalsVisibleTo Include="LilyDesignSystem.Blazor.KanbanBoard.Tests" />
   </ItemGroup>
 
+  <!-- One script module wrapper for every Blazor helper (tasks.md P108-T1). -->
+  <ItemGroup>
+    <Compile Include="..\shared\ScriptModule.cs" Link="ScriptModule.cs" />
+  </ItemGroup>
+
 </Project>

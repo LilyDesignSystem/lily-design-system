@@ -37,7 +37,14 @@ public class DataGridSlowSaveTests : BunitContext
     private TaskCompletionSource _server = new();
     private IRenderedComponent<DataGrid> _cut = null!;
 
-    public DataGridSlowSaveTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+    private readonly BunitJSModuleInterop Dom;
+
+    public DataGridSlowSaveTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
+    }
 
     /// <summary>A grid whose saves wait for Answer, and whose rows change only once one has succeeded.</summary>
     private void Mount(Func<DataGridCellEdit, Task>? handler = null)
@@ -64,7 +71,7 @@ public class DataGridSlowSaveTests : BunitContext
     private string Status => _cut.Find(".data-grid-status").TextContent;
     private IElement Radio(string id) => Cell(2).QuerySelector($"input[value='{id}']")!;
     private static KeyboardEventArgs Key(string key, bool ctrl = false) => new() { Key = key, CtrlKey = ctrl };
-    private int FocusMoves => JSInterop.Invocations.Count(i => i.Arguments.Any(a => a is string js && js.StartsWith("document.getElementById(") && js.Contains("focus({preventScroll:true})")));
+    private int FocusMoves => Dom.Invocations["focusOn"].Count;
 
     private void Type(int col, string text)
     {
@@ -167,7 +174,7 @@ public class DataGridSlowSaveTests : BunitContext
         Radio("iv").Change("iv");
         Assert.Equal("true", Cell(2).GetAttribute("aria-busy"));
         // The browser has moved the dot already: the group is drawn again on the old choice, and the focus put back in it.
-        Assert.Contains(JSInterop.Invocations, i => i.Arguments.Any(a => a is string js && js.Contains("input[type=radio]:checked")));
+        Assert.NotEmpty(Dom.Invocations["focusRadio"]);
         Assert.True(Radio("oral").HasAttribute("checked"));
         Answer(s => s.SetException(new InvalidOperationException("x")));
         Assert.True(Radio("oral").HasAttribute("checked"));

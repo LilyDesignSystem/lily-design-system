@@ -69,7 +69,7 @@
   </ItemGroup>
 
   <!-- This package's test project (tests/) exercises internal static helpers
-       (e.g. NowProvider, BuildInstallFocusTrapScript) directly. -->
+       (e.g. NowProvider) directly. -->
   <ItemGroup>
     <InternalsVisibleTo Include="LilyDesignSystem.Blazor.DateTimePicker.Tests" />
   </ItemGroup>

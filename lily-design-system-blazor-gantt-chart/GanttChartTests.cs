@@ -58,11 +58,13 @@ public class GanttChartTests : BunitContext
         CollapseButton = (task, collapsed) => collapsed ? $"Expand {task.Label}" : $"Collapse {task.Label}",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public GanttChartTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<GanttChart> RenderDefault(
@@ -447,8 +449,8 @@ public class GanttChartTests : BunitContext
     // Focus, tab stop, hierarchy and edit edge cases
     // =====================================================================
 
-    private IEnumerable<string> EvalScripts()
-        => JSInterop.Invocations.Where(i => i.Identifier == "eval").Select(i => (string)i.Arguments[0]!);
+    /// <summary>The ids the focus was moved to, in order.</summary>
+    private List<string> FocusedIds => Dom.Invocations.Where(i => i.Identifier.StartsWith("focus")).Select(i => (string)i.Arguments[0]!).ToList();
 
     [Fact]
     public void Section_8_17_Depth_Is_A_Data_Depth_Attribute_Never_An_Inline_Style()
@@ -512,7 +514,7 @@ public class GanttChartTests : BunitContext
 
         var startId = cut.Instance.EditStartInputId;
         Assert.NotNull(cut.Find($"#{startId}"));
-        Assert.Contains(EvalScripts(), script => script.Contains(startId));
+        Assert.Contains(startId, FocusedIds);
     }
 
     [Fact]
@@ -522,14 +524,14 @@ public class GanttChartTests : BunitContext
         var cellId = TabbableCells(cut).Single().GetAttribute("id")!;
 
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
-        var before = EvalScripts().Count();
+        var before = FocusedIds.Count;
         await cut.Find(".gantt-chart-save-button").ClickAsync(new MouseEventArgs());
-        Assert.Contains(EvalScripts().Skip(before), script => script.Contains(cellId));
+        Assert.Contains(cellId, FocusedIds.Skip(before));
 
         TabbableCells(cut).Single().KeyDown(new KeyboardEventArgs { Key = "Enter" });
-        before = EvalScripts().Count();
+        before = FocusedIds.Count;
         await cut.Find(".gantt-chart-cancel-button").ClickAsync(new MouseEventArgs());
-        Assert.Contains(EvalScripts().Skip(before), script => script.Contains(cellId));
+        Assert.Contains(cellId, FocusedIds.Skip(before));
     }
 
     [Fact]
@@ -886,7 +888,6 @@ public class GanttChartExtrasTests : BunitContext
     public GanttChartExtrasTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<GanttChart> Render(
@@ -1352,15 +1353,18 @@ public class GanttChartWeekendAndArrowTests : BunitContext
         DependencySummary = preds => $"Blocked by: {string.Join(", ", preds)}",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public GanttChartWeekendAndArrowTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
     /// <summary>What the browser's measuring call would return: design ends at x=60, build starts at x=60 one row down.</summary>
     private void Measured(string json)
-        => JSInterop.Setup<string?>("eval", i => i.Arguments[0]?.ToString()?.Contains("getBoundingClientRect") == true).SetResult(json);
+        => Dom.Setup<string?>("measureBars", _ => true).SetResult(json);
 
     private const string TwoBars = "{\"w\":400,\"h\":100,\"b\":{\"design\":[0,60,0,20],\"build\":[60,120,20,40]}}";
 

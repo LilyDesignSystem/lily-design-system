@@ -57,7 +57,7 @@
   </ItemGroup>
 
   <!-- This package's test project (tests/) exercises internal static helpers
-       (e.g. BuildKeysScript) directly. -->
+       directly. -->
   <ItemGroup>
     <InternalsVisibleTo Include="LilyDesignSystem.Blazor.ColorPicker.Tests" />
   </ItemGroup>

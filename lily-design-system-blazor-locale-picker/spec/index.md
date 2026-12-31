@@ -74,7 +74,8 @@ Give a Blazor application a drop-in, headless locale select that:
   to the BCP 47 hyphen form (`en-US`). The bindable `Value` mirrors
   back the original consumer form, so round-trips are lossless.
 - **`IJSRuntime` for all DOM writes.** The `lang` and `dir`
-  attributes are set via `IJSRuntime.InvokeVoidAsync("eval", …)`.
+  attributes are set by `applyLocale` in `LocalePicker.razor.js`, the
+  package's own script file.
 - **SSR-safe**. No DOM access occurs before `OnAfterRenderAsync`.
 - **Pure helper functions in `Locales.cs`** so consumers can reuse
   them outside the component: `Bcp47LocaleTag`, `IsRtlLocale`,

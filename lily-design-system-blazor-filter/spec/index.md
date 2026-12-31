@@ -4,7 +4,7 @@
 
 ## Component
 
-`<FilterBuilder Label Fields @bind-Value Labels Format Dialect MaxDepth Readonly CssClass />` renders the Svelte markup exactly (same classes, roles, `data-*` hooks), recursively through `RenderFragment`s. `Value` is an immutable `FilterGroup` record tree (`with` expressions edit it); every change calls `ValueChanged` with a new object. Rest attributes land on the root `div.filter`. Focus after add or remove runs by JS eval after the render; the polite status announcements follow the Svelte contract.
+`<FilterBuilder Label Fields @bind-Value Labels Format Dialect MaxDepth Readonly CssClass />` renders the Svelte markup exactly (same classes, roles, `data-*` hooks), recursively through `RenderFragment`s. `Value` is an immutable `FilterGroup` record tree (`with` expressions edit it); every change calls `ValueChanged` with a new object. Rest attributes land on the root `div.filter`. Focus after add or remove runs in `FilterBuilder.razor.js` after the render; the polite status announcements follow the Svelte contract.
 
 The model is `FilterModel` (static): `OperatorsFor`, `ArityOf`, `CreateRule`, `CreateGroup`, `AddNode`, `UpdateNode`, `RemoveNode`, `ChangeField`, `ChangeOperator`, `RulesOf`, `RuleIssueOf`, `Normalise`, `ToJson` / `FromJson` (`System.Text.Json.Nodes`), `ToSql` (`SqlResult(Sql, Params)`), `ToMongo` (a `JsonObject`), `ToOData`, `ToPredicate` and `FormatFilter`. Operators are the string ids in `FilterOperators` (`FilterOperators.All` lists them).
 

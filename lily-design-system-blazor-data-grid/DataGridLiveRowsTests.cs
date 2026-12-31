@@ -36,13 +36,16 @@ public class DataGridLiveRowsTests : BunitContext
         ExportCsv = "CSV",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public DataGridLiveRowsTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
-    private void Saved(string view) => JSInterop.Setup<string?>("eval", _ => true).SetResult(view);
+    private void Saved(string view) => Dom.Setup<string?>("readStorage", _ => true).SetResult(view);
 
     private IRenderedComponent<DataGrid> Render(Action<ComponentParameterCollectionBuilder<DataGrid>>? configure = null, DataGridColumn[]? columns = null, DataGridLabels? labels = null)
         => Render<DataGrid>(p =>
@@ -170,8 +173,7 @@ public class DataGridLiveRowsTests : BunitContext
     {
         var cut = Render(p => p.Add(x => x.SelectionMode, DataGridSelectionMode.Multiple)
             .Add(x => x.PageSize, 2));
-        bool Mixed() => JSInterop.Invocations.SelectMany(i => i.Arguments).OfType<string>()
-            .Last(s => s.Contains("e.indeterminate=")).Contains("e.indeterminate=true");
+        bool Mixed() => (bool)Dom.Invocations["setIndeterminate"][^1].Arguments[1]!;
 
         Assert.False(Mixed());
         cut.Render(p => p.Add(x => x.Selected, new[] { "a" }));
@@ -265,15 +267,15 @@ public class DataGridLiveRowsTests : BunitContext
         Assert.Equal("Cy|Bo|Ann", Names(cut));
         Assert.Contains("99", cut.Find(".data-table-body .data-table-row").TextContent);
         Assert.Equal(new[] { new DataGridPendingRows(1, 1, 0) }, pending);
-        var focusCalls = JSInterop.Invocations.Count(i => ((string)i.Arguments[0]!).Contains("focus("));
+        var focusCalls = Dom.Invocations["focusOn"].Count;
         cut.Render(p => p.Add(x => x.HoldOrder, false));
         Assert.Equal("Di|Bo|Ann|Cy", Names(cut));
         Assert.Equal(DataGridPendingRows.None, pending[^1]);
         Assert.Equal(2, pending.Count);
         // The record that held the focus has moved, so the focus is put back on its new cell.
         Assert.Contains("Cy", cut.FindAll(".data-table-body [tabindex='0']").Single().TextContent);
-        Assert.Equal(focusCalls + 1, JSInterop.Invocations.Count(i => ((string)i.Arguments[0]!).Contains("focus(")));
-        Assert.Contains("-cell-3-0", (string)JSInterop.Invocations.Last(i => ((string)i.Arguments[0]!).Contains("focus(")).Arguments[0]!);
+        Assert.Equal(focusCalls + 1, Dom.Invocations["focusOn"].Count);
+        Assert.Contains("-cell-3-0", (string)Dom.Invocations["focusOn"][^1].Arguments[0]!);
     }
 
     [Fact]
@@ -293,7 +295,7 @@ public class DataGridLiveRowsTests : BunitContext
         cut.Find(".data-table-body [data-row='2'][data-col='0']").FocusOut(new FocusEventArgs());
         cut.Find(".data-grid-search").Input("cy");
         Assert.Equal("Cy", Names(cut));
-        Assert.DoesNotContain(JSInterop.Invocations, i => ((string)i.Arguments[0]!).Contains("focus("));
+        Assert.DoesNotContain(Dom.Invocations, i => i.Identifier.StartsWith("focus"));
     }
 
     private static string? IdOf(DataGridRow row) => (string)row["id"]!;

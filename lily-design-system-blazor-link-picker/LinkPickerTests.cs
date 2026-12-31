@@ -380,9 +380,6 @@ public class LinkPickerOpenStateTests : BunitContext
     public LinkPickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
     }
 
     private IRenderedComponent<LinkPicker> Render(Action<ComponentParameterCollectionBuilder<LinkPicker>>? configure = null)

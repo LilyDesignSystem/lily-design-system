@@ -142,9 +142,8 @@ All pure functions are side-effect-free; consumers can call them
 from tests, server code, or other components without instantiating
 the select.
 
-The internal `BuildApplyScript(code, applyDir, storageKey)` helper
-builds the JS snippet that does the DOM mutation; it's `internal`
-so the test suite can assert against its output.
+The page itself is changed by `applyLocale(tag, dir, code, storageKey)` in
+`LocalePicker.razor.js`, the package's script file.
 
 ## DOM contract
 

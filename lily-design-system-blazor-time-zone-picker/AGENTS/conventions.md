@@ -267,24 +267,20 @@ preserves component instances).
 
 DOM mutation (managed `<link>` swap, `data-theme`, `lang`, `dir`,
 `localStorage`) goes through `IJSRuntime`. The helpers use
-`JS.InvokeVoidAsync("eval", "(function() { … })();")` with a
-pre-built JS snippet rather than a separate `.js` module file —
-this keeps the helpers single-file-droppable and avoids a static
-asset dependency.
-
-Errors are swallowed in try/catch so a prerender circuit that
-hasn't yet established interactivity doesn't throw:
+`shared/ScriptModule.cs`, which imports the helper's own script file (`{Component}.razor.js`, a static web asset of the
+package) on first use and calls the functions it exports. Never pass text to `eval`: a Content Security Policy without
+`'unsafe-eval'` stops it (tasks.md P108-T1; `bin/check-blazor-interop`).
 
 ```csharp
-try
-{
-    await JS.InvokeVoidAsync("eval", script);
-}
-catch
-{
-    // prerender / interop unavailable
-}
+private ScriptModule? _script;
+private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+await Script.CallVoidAsync("applyTheme", slug);
 ```
+
+With no page to act on (prerendering, or a circuit that has gone) a call does nothing and returns the type's default. Any
+other error reaches the app. The component implements `IAsyncDisposable` and lets the module go. The script's own tests are
+in `tests/js/`; run them with `bin/test-blazor-modules`.
 
 ## SSR safety
 

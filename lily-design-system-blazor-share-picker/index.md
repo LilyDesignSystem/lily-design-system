@@ -5,7 +5,7 @@ outline-arrow SVG, not a Unicode character) that opens the **native
 share sheet** where the browser has one, and otherwise shows a list
 of destinations you supply, plus **copy the page URL**.
 
-Ships no CSS, no JS file, and no third-party endpoints.
+Ships no CSS and no third-party endpoints. Its one script file is a static web asset of the package.
 
 The single source of truth is [spec/index.md](./spec/index.md). This file
 is the human-readable guide.

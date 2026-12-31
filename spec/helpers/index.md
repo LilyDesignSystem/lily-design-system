@@ -531,7 +531,7 @@ Every word is in a required `labels` object. The colour model is [`shared/colors
 `bin/sync-shared-modules` (types stripped for Nunjucks) and ported to C# for Blazor, where `ColorsTests.cs` checks it against
 values the TypeScript module computes. Full contract: the Svelte package's
 [spec](../../lily-design-system-svelte-color-picker/spec/index.md); each port's `spec/index.md` lists its idiom differences
-(Blazor installs one `eval` key listener and does not handle form reset).
+(Blazor installs one key listener and does not handle form reset).
 
 ## data-grid contract
 

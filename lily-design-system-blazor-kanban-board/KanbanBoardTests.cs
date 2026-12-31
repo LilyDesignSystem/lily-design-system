@@ -44,13 +44,16 @@ public class KanbanBoardTests : BunitContext
         MoveAnnouncement = (title, column) => $"{title} moved to {column}",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public KanbanBoardTests()
     {
-        // bUnit JSInterop defaults to Strict; relax so the eval-based
+        // bUnit JSInterop defaults to Strict; relax so the
         // cell-focus call does not throw during render. See
         // ThemePickerTests for the same setup.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<KanbanBoard> RenderDefault(KanbanLabels? labels = null, EventCallback<(string, string)>? onMove = null)
@@ -467,9 +470,7 @@ public class KanbanBoardTests : BunitContext
         cut.Find("ul.kanban-board-move-list").KeyDown(new KeyboardEventArgs { Key = "Escape" });
         // No button to return to: focus goes back to the card's own cell.
         var cellId = TabbableCells(cut).Single().GetAttribute("id")!;
-        Assert.Contains(
-            JSInterop.Invocations.Where(i => i.Identifier == "eval"),
-            i => ((string)i.Arguments[0]!).Contains(cellId));
+        Assert.Contains(Dom.Invocations["focusOn"], i => (string)i.Arguments[0]! == cellId);
     }
 
     [Fact]
@@ -526,7 +527,6 @@ public class KanbanBoardInteractionTests : BunitContext
     public KanbanBoardInteractionTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<KanbanBoard> Render(Action<ComponentParameterCollectionBuilder<KanbanBoard>>? configure = null)

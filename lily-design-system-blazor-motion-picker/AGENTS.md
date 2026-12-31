@@ -45,7 +45,7 @@ back to a fixed default — the one behaviour difference from
 - Method: `SetMotionAsync(string slug)`.
 - Required parameters: `Label`, `Motions`.
 - Two-way binding: `@bind-Value` (string slug).
-- Internal statics (visible to the test project): `BuildApplyScript(string, string?)`.
+- The page is changed by `applyMotion(motion, storageKey)` in `MotionPicker.razor.js`.
 
 ## Behaviour contract (one paragraph)
 
@@ -147,9 +147,7 @@ runs after the browser's default Tab has already proceeded) — see
 here unchanged.
 
 One MotionPicker-specific addition: the OS preference check
-(`PrefersReducedMotionAsync`) runs through `IJSRuntime.InvokeAsync<bool>("eval", …)`
-rather than a bundled JS module, matching this catalog's existing
-`localStorage` read pattern in `ResolveInitialAsync`. It is checked
+(`PrefersReducedMotionAsync`) calls `prefersReducedMotion` in `MotionPicker.razor.js`. It is checked
 **unconditionally** as part of initial-value resolution — not behind
 an opt-in flag — because motion has a real accessibility signal the
 canonical Svelte contract treats as the default to defer to.

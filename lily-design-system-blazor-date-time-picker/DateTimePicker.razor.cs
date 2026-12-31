@@ -1241,7 +1241,7 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
 
     // -------------------------------------------------------------------
     // Dialog keys. Tab-trapping is real, but lives in JS — see
-    // BuildInstallFocusTrapScript — because Blazor cannot conditionally
+    // trapFocus in DateTimePicker.razor.js — because Blazor cannot conditionally
     // preventDefault a key from a server round trip. Escape needs no
     // preventDefault (a plain <div role="dialog"> has no native action to
     // cancel), so it stays a normal Razor handler.

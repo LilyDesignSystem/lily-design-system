@@ -45,8 +45,6 @@ Give a Blazor 10 application a drop-in, headless site-search control that:
   to `localStorage`.
 - **A named query parameter.** The contract is the bare query string
   (`/?foo`), not `/?q=foo`; see §3.
-- **Shipping a JS file.** The one browser question the component asks is
-  reached through `IJSRuntime` `eval` from an event handler.
 
 ## 3. Architectural decisions
 
@@ -325,7 +323,8 @@ rest on this — the same mechanism `SharePickerTests` documents.
 
 bUnit registers a `FakeNavigationManager`, which records every
 `NavigateTo` call (URI and `ForceLoad`) in `History` — clause 14. The
-root's focusout asks the browser through `eval`; bUnit's Loose mode
+root's focusout asks the browser through `focusLeft` in
+`SearchPicker.razor.js`; bUnit's Loose mode
 returns `default(bool)` (`false`, "focus went outside") for an unmatched
 call, and clause 18 stubs it `true` to model a move between the root's
 own controls.
@@ -348,9 +347,9 @@ Each of these is forced by the framework, not chosen.
 
 - **No standing document-level click listener.** The Svelte version
   closes on an outside click via `<svelte:document onclick>`. This
-  package ships no JS file and installs no permanent listener; an
+  package installs no permanent listener; an
   outside click is detected from the `focusout` it causes, by the
-  focus-left script below. Clause 17 is asserted that way.
+  `focusLeft` function below. Clause 17 is asserted that way.
 - **`FocusEventArgs` has no `relatedTarget`.** Blazor does not surface
   it, so the component cannot apply the canonical rule ("close only
   when `relatedTarget` is a known element outside the root; a null
@@ -358,8 +357,8 @@ Each of these is forced by the framework, not chosen.
   `SharePicker` — whose list items only move focus under the
   component's own control, so a suppress-next-focusout flag suffices —
   this panel has native Tab order between the field, `⏎`, and the
-  trigger. So on `focusout` it asks the browser, through `eval`
-  (`FocusLeftScript`), after a `setTimeout(0)` while focus settles:
+  trigger. So on `focusout` it asks the browser, through
+  `focusLeft` in `SearchPicker.razor.js`, after a `setTimeout(0)` while focus settles:
   - the active element is a real element → "left" exactly when it is
     outside the root (clause 18; Tab between the root's own controls
     stays open);

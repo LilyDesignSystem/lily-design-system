@@ -55,11 +55,14 @@ public class DataGridTests : BunitContext
         SelectionAnnouncement = count => $"{count} selected",
     };
 
+    private readonly BunitJSModuleInterop Dom;
+
     public DataGridTests()
     {
-        // bUnit JSInterop defaults to Strict; relax so the eval-based focus call does not throw during render.
+        // bUnit JSInterop defaults to Strict; relax so the focus call does not throw during render.
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<DataGrid> Render(
@@ -476,8 +479,6 @@ public class DataGridTests : BunitContext
     [Fact]
     public void Section_8_14_StorageKey_Persists_Widths_Hidden_Columns_And_Sort_Never_Rows_Or_Selection()
     {
-        var writes = new List<string>();
-        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
         var cut = Render(configure: p =>
         {
             p.Add(x => x.StorageKey, "lily-dg-1");
@@ -486,13 +487,16 @@ public class DataGridTests : BunitContext
         });
         cut.Find(".data-grid-sort-button").Click();
         cut.Find("[role='separator']").KeyDown(Key("ArrowRight"));
-        Assert.NotEmpty(writes);
-        var last = writes.Last();
+        Assert.NotEmpty(Writes);
+        var last = Writes.Last();
         Assert.Contains("columnWidths", last);
         Assert.Contains("ascending", last);
         Assert.DoesNotContain("selected", last);
         Assert.DoesNotContain("bob@example.com", last);
     }
+
+    /// <summary>What was saved, oldest first: the key, then the view.</summary>
+    private List<string> Writes => Dom.Invocations["writeStorage"].Select(i => string.Join(" ", i.Arguments)).ToList();
 
     private static readonly IReadOnlyList<DataGridColumn> MoneyColumns = new[]
     {
@@ -551,17 +555,15 @@ public class DataGridTests : BunitContext
     [Fact]
     public void StorageKey_Remembers_The_Column_Order()
     {
-        var writes = new List<string>();
-        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
         Render(configure: p =>
         {
             p.Add(x => x.StorageKey, "lily-dg-order");
             p.Add(x => x.ColumnOrder, new[] { "email", "name" });
         });
-        Assert.Contains("columnOrder", writes.Last());
-        Assert.Contains("email", writes.Last());
+        Assert.Contains("columnOrder", Writes.Last());
+        Assert.Contains("email", Writes.Last());
 
-        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem")).SetResult("{\"columnOrder\":[\"email\",\"name\"]}");
+        Dom.Setup<string?>("readStorage", _ => true).SetResult("{\"columnOrder\":[\"email\",\"name\"]}");
         var restored = Render(configure: p => p.Add(x => x.StorageKey, "lily-dg-order"));
         Assert.Equal("bob@example.com", Text(BodyRows(restored)[0].QuerySelectorAll(".data-table-td")[0]));
     }
@@ -569,9 +571,7 @@ public class DataGridTests : BunitContext
     [Fact]
     public void P98_T16_A_New_StorageKey_Loads_The_View_Saved_Under_It_And_Writes_Over_Neither()
     {
-        var writes = new List<string>();
-        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
-        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem(\"lily-key-b\")"))
+        Dom.Setup<string?>("readStorage", "lily-key-b")
             .SetResult("""{"version":1,"columnWidths":{"name":200},"columnOrder":["email","name"]}""");
         var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-key-a"));
         string FirstCell() => Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]);
@@ -579,35 +579,32 @@ public class DataGridTests : BunitContext
 
         cut.Render(p => p.Add(x => x.StorageKey, "lily-key-b"));
         Assert.Equal("bob@example.com", FirstCell());
-        Assert.All(writes.Where(w => w.Contains("lily-key-b")), w => Assert.Contains("200", w));
-        Assert.All(writes.Where(w => w.Contains("lily-key-a")), w => Assert.DoesNotContain("200", w));
+        Assert.All(Writes.Where(w => w.Contains("lily-key-b")), w => Assert.Contains("200", w));
+        Assert.All(Writes.Where(w => w.Contains("lily-key-a")), w => Assert.DoesNotContain("200", w));
 
         // Nothing is saved under this one, so the view on screen stays and is saved.
         cut.Render(p => p.Add(x => x.StorageKey, "lily-key-c"));
         Assert.Equal("bob@example.com", FirstCell());
-        Assert.Contains("lily-key-c", writes.Last());
-        Assert.Contains("200", writes.Last());
+        Assert.Contains("lily-key-c", Writes.Last());
+        Assert.Contains("200", Writes.Last());
     }
 
     [Fact]
     public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
     {
-        var writes = new List<string>();
-        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("setItem")) writes.Add(s); return true; }).SetVoidResult();
-        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem"))
+        Dom.Setup<string?>("readStorage", _ => true)
             .SetResult("""{"columnWidths":{"name":"wide","email":150,"gone":300},"hiddenColumnIds":["gone"],"sort":{"columnId":"gone","direction":"ascending"},"columnOrder":["email","name"]}""");
         var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-p80-t5"));
         Assert.Equal("bob@example.com", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
         Assert.Contains("150px", cut.Markup);
-        Assert.DoesNotContain("gone", writes.Last());
-        Assert.Contains("version", writes.Last());
+        Assert.DoesNotContain("gone", Writes.Last());
+        Assert.Contains("version", Writes.Last());
     }
 
     [Fact]
     public void P80_T5_Unreadable_Saved_Text_Is_Ignored()
     {
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem")).SetResult("{ not json");
+        Dom.Setup<string?>("readStorage", _ => true).SetResult("{ not json");
         var cut = Render(configure: p => p.Add(x => x.StorageKey, "lily-p80-t5"));
         Assert.Equal("Bob", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
     }
@@ -615,8 +612,7 @@ public class DataGridTests : BunitContext
     [Fact]
     public void P80_T5_An_Old_Shape_Goes_Through_StorageUpgrade()
     {
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("getItem")).SetResult("""{"order":["email","name"]}""");
+        Dom.Setup<string?>("readStorage", _ => true).SetResult("""{"order":["email","name"]}""");
         var versions = new List<int>();
         var cut = Render(configure: p =>
         {
@@ -634,11 +630,9 @@ public class DataGridTests : BunitContext
     [Fact]
     public void Section_8_14_With_No_StorageKey_Nothing_Is_Written()
     {
-        var touched = false;
-        JSInterop.SetupVoid("eval", i => { if ((i.Arguments[0]?.ToString() ?? "").Contains("localStorage")) touched = true; return true; }).SetVoidResult();
         var cut = Render(configure: p => p.Add(x => x.Labels, Labels));
         cut.Find(".data-grid-sort-button").Click();
-        Assert.False(touched);
+        Assert.DoesNotContain(Dom.Invocations, i => i.Identifier is "readStorage" or "writeStorage");
     }
 
     // ---- Row identity (§8.17) ----
@@ -1247,7 +1241,7 @@ public class DataGridTests : BunitContext
         var input = cut.Find("input.data-grid-cell-editor");
         Assert.Equal("B", input.GetAttribute("value"));
         Assert.Equal("0", input.Closest("[data-row]")!.GetAttribute("data-row"));
-        Assert.Contains(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("setSelectionRange"));
+        Assert.Equal(true, Dom.Invocations["focusEditor"][^1].Arguments[1]); // the caret goes to the end
         input.Input("Bea");
         input.KeyDown(Key("Enter"));
         var edit = Assert.Single(edits);
@@ -1287,8 +1281,7 @@ public class DataGridTests : BunitContext
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         Press(DataCell(cut, 0, 0), "F2");
         Assert.Equal("Ann", cut.Find("input.data-grid-cell-editor").GetAttribute("value"));
-        Assert.Contains(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("e.select()"));
-        Assert.DoesNotContain(JSInterop.Invocations, i => i.Arguments.FirstOrDefault() is string s && s.Contains("setSelectionRange"));
+        Assert.Equal(false, Assert.Single(Dom.Invocations["focusEditor"]).Arguments[1]);
     }
 
     [Fact]
@@ -1560,7 +1553,7 @@ public class DataGridTests : BunitContext
     [Fact]
     public async Task Section_8_55_Scrolling_Moves_The_Window()
     {
-        JSInterop.Setup<double>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("scrollTop ??")).SetResult(1000);
+        Dom.Setup<double>("readScroll", _ => true).SetResult(1000);
         var cut = Render(rows: ManyRows(200), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(20, 100, 0)));
         await cut.Find(".data-grid-scroll").TriggerEventAsync("onscroll", EventArgs.Empty);
         Assert.Equal("Row 50", Text(BodyRows(cut)[0].QuerySelector("[data-col='0']")!));
@@ -1569,7 +1562,7 @@ public class DataGridTests : BunitContext
     [Fact]
     public async Task Section_8_56_The_Roving_Tab_Stops_Row_Stays_Rendered_Outside_The_Window()
     {
-        JSInterop.Setup<double>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("scrollTop ??")).SetResult(2000);
+        Dom.Setup<double>("readScroll", _ => true).SetResult(2000);
         var cut = Render(rows: ManyRows(200), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(20, 100, 0)));
         DataCell(cut, 0, 0).FocusIn(new FocusEventArgs());
         await cut.Find(".data-grid-scroll").TriggerEventAsync("onscroll", EventArgs.Empty);
@@ -1580,7 +1573,7 @@ public class DataGridTests : BunitContext
     [Fact]
     public async Task Filtering_After_Scrolling_To_The_End_Keeps_The_Matches_Visible()
     {
-        JSInterop.Setup<double>("eval", i => (i.Arguments[0]?.ToString() ?? "").Contains("scrollTop ??")).SetResult(3000);
+        Dom.Setup<double>("readScroll", _ => true).SetResult(3000);
         var cut = Render(rows: ManyRows(200), configure: p => p.Add(x => x.Virtualize, new DataGridVirtualize(20, 100, 0)));
         await cut.Find(".data-grid-scroll").TriggerEventAsync("onscroll", EventArgs.Empty);
         cut.Render(p => p.Add(x => x.Filter, "Row 199"));
@@ -1724,11 +1717,11 @@ public class DataGridTests : BunitContext
     [Fact]
     public void Section_8_74_Saves_The_File_And_Announces_Unless_The_Handler_Returns_False_Buttons_Disable_With_Nothing()
     {
-        var saved = new List<string>();
-        JSInterop.SetupVoid("eval", i => { var s = i.Arguments[0]?.ToString() ?? ""; if (s.Contains("createObjectURL")) saved.Add(s); return true; }).SetVoidResult();
         var cut = Render(ExportColumns, ExportRows, p => p.Add(x => x.Labels, ExportLabels));
         cut.Find("[data-grid-export-format='csv']").Click();
-        Assert.Single(saved);
+        var file = Assert.Single(Dom.Invocations["saveFile"]);
+        Assert.Equal("data-grid.csv", file.Arguments[0]);
+        Assert.NotEmpty(Assert.IsType<byte[]>(file.Arguments[2]));
         Assert.Equal("3 rows as Csv: data-grid.csv", Status(cut));
         Assert.True(Render(ExportColumns, Array.Empty<DataGridRow>(), p => p.Add(x => x.Labels, ExportLabels)).Find("[data-grid-export-format='csv']").HasAttribute("disabled"));
     }
@@ -1974,7 +1967,7 @@ public class DataGridTests : BunitContext
         Assert.Empty(cut.FindAll(".data-grid-cell-editor"));
         Assert.Equal(3, cut.FindAll(".data-grid-radio-group input").Count);
         if (key == "Enter")
-            Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]?.ToString()?.Contains("radio") == true);
+            Assert.NotEmpty(Dom.Invocations["focusRadio"]);
     }
 
     [Fact]

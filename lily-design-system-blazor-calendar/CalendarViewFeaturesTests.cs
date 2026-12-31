@@ -48,7 +48,6 @@ public class CalendarViewFeaturesTests : BunitContext
     public CalendarViewFeaturesTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
     }
 
     private IRenderedComponent<CalendarView> Render(Action<ComponentParameterCollectionBuilder<CalendarView>>? configure = null, CalendarViewMode view = CalendarViewMode.Week, IReadOnlyList<CalendarEvent>? events = null)

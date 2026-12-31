@@ -59,7 +59,7 @@ and persists nothing.
 - `Value` + `ValueChanged` (two-way binding, `@bind-Value`) plus `OnChange`
   (fires alongside, matching the Svelte canonical's `onChange`).
 - Internal, visible to the test project: `NowProvider` (testable-clock
-  seam), `BuildInstallFocusTrapScript` (the Tab-trap script builder), and
+  seam) and
   the focus-assertion seams `FieldReferenceId` / `TriggerReferenceId` /
   `DayReferenceId(iso)` (bUnit has no `document.activeElement`; the suite
   compares these against the recorded `FocusAsync` interop targets).

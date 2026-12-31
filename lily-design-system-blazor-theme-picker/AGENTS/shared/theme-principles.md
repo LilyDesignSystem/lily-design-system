@@ -79,12 +79,16 @@ sent by the client, or client-side via JS interop):
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        var prefersDark = await JS.InvokeAsync<bool>(
-            "eval",
-            "window.matchMedia?.('(prefers-color-scheme: dark)').matches === true");
+        await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./prefers-dark.js");
+        var prefersDark = await module.InvokeAsync<bool>("prefersDark");
         if (prefersDark) defaultTheme = "dark";
     }
 }
+```
+
+```js
+// wwwroot/prefers-dark.js
+export const prefersDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 ```
 
 Pass `defaultTheme` as `DefaultValue`. See

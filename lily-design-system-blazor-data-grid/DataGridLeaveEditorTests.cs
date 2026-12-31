@@ -25,7 +25,14 @@ public class DataGridLeaveEditorTests : BunitContext
     };
     private IRenderedComponent<DataGrid> _cut = null!;
 
-    public DataGridLeaveEditorTests() => JSInterop.Mode = JSRuntimeMode.Loose;
+    private readonly BunitJSModuleInterop Dom;
+
+    public DataGridLeaveEditorTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Dom = JSInterop.SetupModule(DataGrid.ModulePath);
+        Dom.Mode = JSRuntimeMode.Loose;
+    }
 
     /// <summary>A grid sorted by dose, so an edited dose can move its row.</summary>
     private void Mount()
@@ -64,9 +71,8 @@ public class DataGridLeaveEditorTests : BunitContext
     private string Names => string.Join(" ", Enumerable.Range(0, 3).Select(row => Cell(row, 1).TextContent.Trim()));
     private static KeyboardEventArgs Key(string key) => new() { Key = key };
 
-    /// <summary>The scripts sent to the browser that move the focus to a cell.</summary>
-    private List<string> FocusScripts => JSInterop.Invocations.SelectMany(i => i.Arguments).OfType<string>()
-        .Where(js => js.Contains("-cell-") && js.Contains("focus({preventScroll:true})")).ToList();
+    /// <summary>The calls that move the focus to a cell, as the function and the cell's id.</summary>
+    private List<string> FocusCalls => Dom.Invocations.Where(i => i.Identifier is "focusOn" or "focusIfAway").Select(i => $"{i.Identifier} {i.Arguments[0]}").ToList();
 
     private void Open(string draft)
     {
@@ -80,14 +86,14 @@ public class DataGridLeaveEditorTests : BunitContext
     {
         Mount();
         Open("9");
-        var before = FocusScripts.Count;
+        var before = FocusCalls.Count;
         Editor.Blur();
         Assert.False(IsOpen);
         Assert.Equal("Bo Cy Ann", Names);
         // Only for another window that took the focus: the cell has it on the way back.
-        var script = Assert.Single(FocusScripts.Skip(before));
-        Assert.StartsWith("if(!document.hasFocus())", script);
-        Assert.Contains("-cell-2-2", script);
+        var call = Assert.Single(FocusCalls.Skip(before));
+        Assert.StartsWith("focusIfAway ", call);
+        Assert.EndsWith("-cell-2-2", call);
     }
 
     [Theory]
@@ -99,8 +105,8 @@ public class DataGridLeaveEditorTests : BunitContext
         Open("9");
         Editor.KeyDown(Key(key));
         Assert.False(IsOpen);
-        Assert.StartsWith("document.getElementById(", FocusScripts[^1]);
-        Assert.Contains(cell, FocusScripts[^1]);
+        Assert.StartsWith("focusOn ", FocusCalls[^1]);
+        Assert.EndsWith(cell, FocusCalls[^1]);
     }
 
     [Fact]

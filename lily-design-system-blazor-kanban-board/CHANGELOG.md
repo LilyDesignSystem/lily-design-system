@@ -6,6 +6,8 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the board works under a Content Security Policy without `'unsafe-eval'`. Moving focus, virtual scrolling, the picture of a dragged card and saving a file run from script files, not `eval`: it needs the data grid's release with `grid-dom.js` (tasks.md P108-T1).
+
 ## 0.10.1 — 2026-12-29
 
 - Moving selected cards into a column with a strict work-in-progress limit now fills the remaining spaces even when the first move is still saving.

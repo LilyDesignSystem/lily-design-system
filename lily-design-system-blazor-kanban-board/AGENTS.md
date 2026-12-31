@@ -85,7 +85,7 @@ renders inline near the focused card.
 - bUnit has no live browser focus model (a documented, pre-existing
   limitation — see the project memory note on a prior picker bug
   "invisible to jsdom/bUnit"). This suite verifies focus _intent_
-  (which id/`ElementReference` a `FocusAsync`/`eval` interop call
+  (which id/`ElementReference` a `FocusAsync`/`focusOn` interop call
   targeted), the same technique `ThemePickerTests`/`DateTimePickerTests`
   already use — real regressions in "did we ask to focus the right
   thing" are still caught; a browser-only focus bug would not be.

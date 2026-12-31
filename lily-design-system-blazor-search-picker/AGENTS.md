@@ -9,7 +9,7 @@ A Blazor 10 headless site-search control. A single-icon button (a
 bundled magnifying-glass SVG) opens a disclosure panel holding a real
 `<form role="search">`: a `type="search"` field and a `⏎` submit button.
 Submitting navigates to `{Action}?{encodeURIComponent(query.Trim())}` —
-by default `/?<query>`. Ships no CSS and no JS file.
+by default `/?<query>`. Ships no CSS.
 
 The canonical implementation is the Svelte helper
 [`@lilydesignsystem/svelte-search-picker`](../lily-design-system-svelte-search-picker/);
@@ -69,7 +69,7 @@ those five back. There is a dedicated test; keep it.
 `FocusEventArgs` has no `relatedTarget`, and Tab between the field, `⏎`
 and the trigger is native (not component-driven), so a suppress flag like
 `SharePicker`'s cannot tell an internal move from a departure. The
-focusout handler asks the browser via `eval` (`FocusLeftScript`), after
+focusout handler asks the browser with `focusLeft` in `SearchPicker.razor.js`, after
 `setTimeout(0)`: a real active element outside the root is "left";
 `<body>`/none is the null-`relatedTarget` case and is **not** a
 departure — the script waits for the click that caused it and calls it
