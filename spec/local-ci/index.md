@@ -129,6 +129,9 @@ _Built 2026-11-10 (tasks.md P24-T3)._ `.githooks/pre-push` and `bin/setup-hooks`
 removes it). The hook skips a push that only deletes branches. It runs `bin/ci --fast`, about a minute and a half, not a
 separate flag of `bin/test`.
 
+_Extended 2026-12-31 (tasks.md P85-T27)._ The hook then runs `bin/check-push`: Prettier on the files the push changes, and the server-render
+and browser tests of a catalog whose components change. Both used to fail only on GitHub.
+
 ### 4. Cheaper GitHub runs, whatever else happens
 
 Add `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }`, `timeout-minutes` on every job, and `paths`

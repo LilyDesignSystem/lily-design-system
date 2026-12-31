@@ -1454,11 +1454,8 @@ Source: the Roadmaps staff editor team's `lily-integration-feedback.md` (2026-12
       Decision: Should Angular without zone.js and Blazor listen for clicks, so that Safari gets its focus back when a dialog closes?
       Advice: no: document `returnFocus`, which already works there.
       Blocks: keyboard focus after a dialog in Safari, in those two.
-- [ ] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
-      cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
-      files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P85-T1, P85-T2, P85-T3, P85-T4, P85-T5, P85-T6, P85-T7, P85-T8, P85-T9, P85-T10, P85-T11, P85-T12, P85-T14, P85-T15, P85-T16, P85-T17, P85-T18, P85-T34, P85-T35, P85-T36, P85-T19, P85-T20, P85-T23, P85-T24, P85-T37, P85-T25, P85-T26, P85-T31, P85-T29, P85-T30, P85-T22, P85-T21, P85-T13, P85-T32, P85-T33, P85-T28._
+_Done, now in [tasks-archive.md](tasks-archive.md): P85-T1, P85-T2, P85-T3, P85-T4, P85-T5, P85-T6, P85-T7, P85-T8, P85-T9, P85-T10, P85-T11, P85-T12, P85-T14, P85-T15, P85-T16, P85-T17, P85-T18, P85-T34, P85-T35, P85-T36, P85-T19, P85-T20, P85-T23, P85-T24, P85-T37, P85-T25, P85-T26, P85-T31, P85-T29, P85-T30, P85-T22, P85-T21, P85-T13, P85-T32, P85-T33, P85-T28, P85-T27._
 
 ## Phase 86 — Svelte review (2026-12-15)
 

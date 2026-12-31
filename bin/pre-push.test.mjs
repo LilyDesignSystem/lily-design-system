@@ -29,7 +29,10 @@ test("pre-push runs bin/ci for monorepo commits and tags, not for exports or del
         new URL("../.githooks/pre-push", import.meta.url),
         join(root, ".githooks/pre-push"),
     );
-    writeFileSync(join(root, "bin/ci"), "#!/bin/sh\nexit 7\n", { mode: 0o755 });
+    const standIn = (name, status) =>
+        writeFileSync(join(root, "bin", name), `#!/bin/sh\nexit ${status}\n`, { mode: 0o755 });
+    standIn("ci", 7);
+    standIn("check-push", 0);
     mkdirSync(join(root, "package"));
     writeFileSync(join(root, "package/index.md"), "export");
     git("add", ".");
@@ -50,4 +53,10 @@ test("pre-push runs bin/ci for monorepo commits and tags, not for exports or del
     assert.equal(push(exported, monorepo), 1);
     assert.equal(push(exported), 0);
     assert.equal(push(zero), 0);
+    // bin/check-push stops a push too, and a push that both pass goes out.
+    standIn("ci", 0);
+    assert.equal(push(monorepo), 0);
+    standIn("check-push", 1);
+    assert.equal(push(monorepo), 1);
+    assert.equal(push(exported), 0);
 });

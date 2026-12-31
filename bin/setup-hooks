@@ -4,7 +4,7 @@
 #   bin/setup-hooks          point core.hooksPath at .githooks (safe to run again)
 #   bin/setup-hooks --undo   go back to git's own .git/hooks
 #
-# The hooks: .githooks/pre-push runs `bin/ci --fast` before every push. Skip one push with `git push --no-verify`.
+# The hooks: .githooks/pre-push runs `bin/ci --fast` and `bin/check-push` before every push. Skip one push with `git push --no-verify`.
 set -eu
 
 top="$(git rev-parse --show-toplevel)"

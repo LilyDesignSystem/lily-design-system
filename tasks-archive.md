@@ -6159,6 +6159,11 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       release commit always gets the full run, so a publish still rests on full CI for what it ships.
       Done 2026-12-31: `bin/affected-jobs` (tested by `bin/affected-jobs.test`), measured from the last commit that passed. A changed package
       version, a run by hand and a weekly run need every job; `bin/check-ci-green` still refuses a run that skipped one.
+- [x] P85-T27 Faster CI, 1 of 4 (asked 2026-12-15: the last green run took 22 minutes, and two commits that day each
+      cost a full run for a failure a local check would have caught): the pre-push hook runs `prettier --check` on the
+      files the push changes, and a catalog's browser tests (`browser-tests/`) when its components change.
+      Done 2026-12-31: `bin/check-push`, run by the hook after `bin/ci --fast`. Formatting 44 files takes two seconds, Svelte's
+      server-render and browser tests about forty, and a push that changes neither costs nothing.
 
 ## From Phase 86 — Svelte review (2026-12-15)
 

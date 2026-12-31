@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+// bin/check-push picks the files and the catalogs that a push changes, and the pre-push hook runs it (tasks.md P85-T27).
+"use strict";
+
+const assert = require("node:assert");
+const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+const { plan, formatGlobs, browserCatalogs } = require("./check-push");
+
+const top = path.resolve(__dirname, "..");
+const svelte = "lily-design-system-svelte-headless";
+const react = "lily-design-system-react-headless";
+
+// The list of formatted files is the root script's own, and the catalogs are those with browser tests.
+const globs = formatGlobs();
+assert.ok(globs.length >= 4 && globs.every((glob) => !glob.startsWith("-")), globs.join(" "));
+const catalogs = browserCatalogs();
+assert.ok(catalogs.includes(svelte) && catalogs.includes(react), catalogs.join(" "));
+
+const check = (...files) => plan(files, { globs, catalogs });
+assert.deepStrictEqual(check("tasks.md", "shared/civil-date.ts", "components.tsv", "bin/test", "themes/light.css").format, ["tasks.md", "shared/civil-date.ts"]);
+assert.deepStrictEqual(check(`${svelte}/components/Button/Button.svelte`), { format: [`${svelte}/components/Button/Button.svelte`], browser: [svelte] });
+assert.deepStrictEqual(check(`${react}/browser-tests/x.browser.tsx`, `${svelte}/ssr-tests/cases.ts`).browser.sort(), [react, svelte]);
+assert.deepStrictEqual(check(`${svelte}/vitest.browser.config.ts`).browser, [svelte]);
+// Neither documentation nor another package with a name that starts the same runs a catalog's browser.
+assert.deepStrictEqual(check(`${svelte}/components/Button/index.md`, `${svelte}/README.md`, `${svelte}-identifiers/components/A/A.svelte`, "shared/listbox-machine.ts").browser, []);
+
+const run = (...args) => spawnSync(path.join(top, "bin/check-push"), args, { cwd: top, encoding: "utf8" });
+assert.strictEqual(run("--list", "HEAD").status, 0);
+assert.match(run("--list", "HEAD").stdout, /0 changed files .* none needed/);
+assert.strictEqual(run("--list", "no-such-commit").status, 2);
+assert.strictEqual(run("--wrong").status, 2);
+
+const hook = fs.readFileSync(path.join(top, ".githooks/pre-push"), "utf8");
+assert.match(hook, /^if ! bin\/check-push; then$/m, "the pre-push hook runs bin/check-push");
+console.log("check-push.test: passed");

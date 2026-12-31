@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// bin/check-push — the two checks that a push most often fails on GitHub, on the changed files only (tasks.md P85-T27).
+//
+// A CI run takes about twenty minutes, and a file that Prettier would change, or a component that breaks its catalog's
+// browser tests, used to be found at the end of one. .githooks/pre-push runs this after bin/ci --fast:
+//   - Prettier, on the changed files that the root "format:check" script covers;
+//   - for a catalog with a browser-tests/ directory whose components or browser tests change, its server-render and browser
+//     tests, in the order bin/ci runs them.
+// It reads the files on disk, so an uncommitted fix hides an unformatted commit. A check whose tool is not installed is
+// skipped, and says so; CI still runs everything.
+//
+// Usage: bin/check-push [--list] [<base>]     <base> defaults to origin/main; --list shows the checks and runs nothing
+"use strict";
+
+const { execFileSync, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+
+/** What to check for these changed files: the ones Prettier covers, and the catalogs whose browser tests they need. */
+function plan(files, { globs, catalogs }) {
+    const format = files.filter((file) => globs.some((glob) => path.matchesGlob(file, glob)));
+    const browser = catalogs.filter((dir) =>
+        files.some((file) => /^(components|browser-tests|ssr-tests)\/|^[^/]+\.config\.ts$/.test(file.slice(dir.length + 1)) && file.startsWith(`${dir}/`) && !file.endsWith(".md")),
+    );
+    return { format, browser };
+}
+
+/** The globs of the root "format:check" script, so that there is one list. */
+function formatGlobs() {
+    const script = JSON.parse(fs.readFileSync(path.join(top, "package.json"), "utf8")).scripts["format:check"];
+    const words = script.match(/"[^"]+"|\S+/g).map((word) => word.replaceAll('"', ""));
+    return words.slice(words.indexOf("node_modules/.cache/prettier-check") + 1);
+}
+
+const browserCatalogs = () =>
+    fs.readdirSync(top).filter((dir) => dir.startsWith("lily-design-system-") && fs.existsSync(path.join(top, dir, "browser-tests")));
+
+function main(args) {
+    const list = args.includes("--list");
+    const [base = "origin/main", ...rest] = args.filter((arg) => arg !== "--list");
+    if (rest.length || base.startsWith("-")) {
+        console.error("usage: bin/check-push [--list] [<base>]");
+        return 2;
+    }
+    const git = (...words) => execFileSync("git", words, { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 });
+    let from;
+    try {
+        from = git("merge-base", base, "HEAD").trim();
+    } catch {
+        console.error(`check-push: ${base} is not a commit here; run git fetch`);
+        return 2;
+    }
+    const files = git("diff", "--name-only", "--no-renames", "--diff-filter=d", "-z", from, "HEAD").split("\0").filter((file) => file && fs.existsSync(path.join(top, file)));
+    const { format, browser } = plan(files, { globs: formatGlobs(), catalogs: browserCatalogs() });
+    console.log(`check-push: ${files.length} changed files since ${from.slice(0, 10)}; ${format.length} to format-check; browser tests: ${browser.join(", ") || "none needed"}`);
+    if (list) return 0;
+
+    const failed = [];
+    const run = (what, command, words, cwd) => {
+        if (spawnSync(command, words, { cwd, stdio: "inherit" }).status !== 0) failed.push(what);
+    };
+    const prettier = path.join(top, "node_modules/.bin/prettier");
+    if (format.length && !fs.existsSync(prettier)) console.log("check-push: prettier is not installed (pnpm install); format check skipped");
+    else
+        for (let i = 0; i < format.length; i += 500)
+            run("prettier (fix with: npx prettier --write <file>)", prettier, ["-c", "--log-level", "warn", ...format.slice(i, i + 500)], top);
+    for (const dir of browser) {
+        const cwd = path.join(top, dir);
+        const { scripts } = JSON.parse(fs.readFileSync(path.join(cwd, "package.json"), "utf8"));
+        if (!fs.existsSync(path.join(cwd, "node_modules"))) {
+            console.log(`check-push: ${dir} is not installed; its browser tests are skipped`);
+            continue;
+        }
+        for (const script of ["test:ssr", "test:browser"].filter((name) => scripts[name])) run(`${dir} ${script}`, "pnpm", ["--silent", "run", script], cwd);
+    }
+    for (const what of new Set(failed)) console.error(`check-push: failed: ${what}`);
+    return failed.length ? 1 : 0;
+}
+
+if (require.main === module) process.exit(main(process.argv.slice(2)));
+
+module.exports = { plan, formatGlobs, browserCatalogs };
