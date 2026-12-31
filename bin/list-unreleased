@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+// bin/list-unreleased — what is finished but not released (tasks.md P107-T2).
+//
+// An adopter found on 2026-12-30 that two features on main were not on npm. bin/check-registry-versions sees a version that was
+// set and never published; this sees work that has no version yet: every published package with entries under "## Unreleased"
+// in its CHANGELOG.md, oldest first. It reports and never fails.
+//
+//   bin/list-unreleased              a table for a person
+//   bin/list-unreleased --markdown   the same for a GitHub job summary
+//
+// Ages come from git blame, so it needs the full history. "changes" marks a package with an entry that says it can change
+// layout, looks or behaviour, or is breaking: release that one with a note, not in passing.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const git = (...args) => execFileSync("git", args, { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 });
+
+/** The entries under "## Unreleased": each one's 1-based line and its text with any continuation lines. */
+export function entries(changelog) {
+    const found = [];
+    let inside = false;
+    changelog.split("\n").forEach((line, index) => {
+        if (/^## /.test(line)) inside = /^## \[?Unreleased\b/i.test(line);
+        else if (inside && /^- /.test(line)) found.push({ line: index + 1, text: line.slice(2) });
+        else if (inside && found.length > 0 && /^\s+\S/.test(line)) found.at(-1).text += " " + line.trim();
+    });
+    return found;
+}
+
+/** Does an entry's bold label say that an upgrade can change what someone already has? */
+export const canChange = (text) => /^\*\*[^*]*(breaking|chang|removed|renamed|looks|layout)[^*]*\*\*/i.test(text);
+
+/** The first bold label and words of an entry, short enough for a table. */
+export function brief(text, length = 90) {
+    const plain = text.replace(/\*\*|`|\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ").trim();
+    return plain.length > length ? plain.slice(0, length - 1).trimEnd() + "…" : plain;
+}
+
+/** Oldest first; a package with nothing waiting is left out. linesAt gives a file's line times in milliseconds. */
+export function waiting(packages, { now, linesAt }) {
+    return packages
+        .map((p) => ({ ...p, entries: entries(p.changelog) }))
+        .filter((p) => p.entries.length > 0)
+        .map((p) => {
+            const at = linesAt(p.file);
+            const oldest = p.entries.reduce((a, b) => (at(b.line) < at(a.line) ? b : a));
+            return {
+                id: p.id,
+                version: p.version,
+                count: p.entries.length,
+                days: Math.floor((now - at(oldest.line)) / 86_400_000),
+                changes: p.entries.some((e) => canChange(e.text)),
+                oldest: brief(oldest.text),
+            };
+        })
+        .sort((a, b) => b.days - a.days || a.id.localeCompare(b.id, "en"));
+}
+
+function blame(file) {
+    const times = [];
+    let time = 0;
+    for (const line of git("blame", "--line-porcelain", "--", file).split("\n")) {
+        if (line.startsWith("committer-time ")) time = Number(line.slice(15)) * 1000;
+        else if (line.startsWith("\t")) times.push(time);
+    }
+    return (line) => times[line - 1];
+}
+
+async function main() {
+    const markdown = process.argv.includes("--markdown");
+    if (process.argv.slice(2).some((a) => a !== "--markdown")) {
+        console.error("usage: bin/list-unreleased [--markdown]");
+        process.exit(2);
+    }
+    if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
+        console.error("list-unreleased: this checkout has no history, so an entry's age is unknown (fetch-depth: 0)");
+        process.exit(2);
+    }
+    const { packages } = await import("./check-registry-versions");
+    const seen = new Set();
+    const list = packages()
+        .map((p) => ({ ...p, file: path.join(p.file.split("/")[0], "CHANGELOG.md") }))
+        .filter((p) => fs.existsSync(path.join(top, p.file)) && !seen.has(p.file) && seen.add(p.file))
+        .map((p) => ({ ...p, changelog: fs.readFileSync(path.join(top, p.file), "utf8") }));
+    const rows = waiting(list, { now: Date.now(), linesAt: blame });
+    if (markdown) {
+        console.log(`## Finished, not released: ${rows.length} of ${list.length} packages\n`);
+        if (rows.length > 0) console.log("| Package | Version | Entries | Oldest | Can change things | Oldest entry |\n| --- | --- | ---: | ---: | --- | --- |");
+        for (const r of rows)
+            console.log(`| ${r.id} | ${r.version} | ${r.count} | ${r.days} days | ${r.changes ? "yes" : "no"} | ${r.oldest.replaceAll("|", "\\|")} |`);
+        return;
+    }
+    for (const r of rows)
+        console.log(`${String(r.days).padStart(4)} days  ${r.id} ${r.version}, ${r.count} waiting${r.changes ? ", changes" : ""}\n           ${r.oldest}`);
+    console.log(`list-unreleased: ${rows.length} of ${list.length} packages have work that is not released`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) await main();

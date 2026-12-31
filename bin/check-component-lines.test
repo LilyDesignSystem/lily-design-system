@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+// bin/check-component-lines.test — growth past a record and a new large file fail; shrinking passes and lowers the record.
+"use strict";
+const assert = require("node:assert/strict");
+const { isComponent, judge, update } = require("./check-component-lines");
+
+const m = (o) => new Map(Object.entries(o));
+assert.deepEqual(judge(m({ a: 1200, b: 900 }), m({ a: 1200 })), []);
+assert.deepEqual(judge(m({ a: 1100 }), m({ a: 1200 })), []);
+assert.deepEqual(judge(m({ a: 1224 }), m({ a: 1200 })), []); // within 2%
+assert.match(judge(m({ a: 1225 }), m({ a: 1200 }))[0], /a: 1225 lines, was 1200/);
+assert.match(judge(m({ b: 1001 }), m({}))[0], /b: 1001 lines and no record/);
+assert.match(judge(m({}), m({ a: 1200 }))[0], /not there/);
+
+assert.deepEqual([...update(m({ a: 1100, b: 1300, c: 900, d: 1500 }), m({ a: 1200, b: 1250, c: 1100 }), false)], [["a", 1100], ["b", 1250]]);
+assert.deepEqual([...update(m({ b: 1300, d: 1500 }), m({ b: 1250 }), true)], [["b", 1300], ["d", 1500]]);
+
+const shared = new Set(["filter-model.ts"]);
+for (const file of ["lily-design-system-svelte-data-grid/DataGrid.svelte", "lily-design-system-blazor-data-grid/DataGrid.razor.cs"])
+    assert.ok(isComponent(file, shared), file);
+for (const file of [
+    "lily-design-system-svelte-data-grid/DataGrid.test.ts",
+    "lily-design-system-svelte-filter/filter-model.ts",
+    "lily-design-system-svelte-sveltekit-examples/src/a.svelte",
+    "shared/record-draft.ts",
+    "lily-design-system-alpine-headless/filter-model.js",
+    "lily-design-system-web-components-headless/index.ts",
+])
+    assert.ok(!isComponent(file, shared), file);
+console.log("check-component-lines.test: OK");

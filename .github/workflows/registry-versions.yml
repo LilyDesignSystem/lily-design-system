@@ -22,4 +22,6 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
+      # What is finished but has no version yet, in the run's summary (tasks.md P107-T2). It never fails the run.
+      - run: bin/list-unreleased --markdown >> "$GITHUB_STEP_SUMMARY"
       - run: bin/check-registry-versions

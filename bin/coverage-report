@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // bin/coverage-report — measure production sources and enforce coverage-floor.tsv.
 // Run without flags to refresh docs/coverage.md and its badge. --update-floor records
-// new packages and improvements. --floor-only [--only key,key] checks without writing.
+// new packages and improvements. --floor-only [--only key,key] checks without writing: a loss fails, and a gain not yet
+// recorded is a notice (tasks.md P107-T1), or a failure with --strict-gains, as the weekly coverage-gains.yml runs it.
 
 import { parseArgs } from "node:util";
 import { sharedSources } from "../shared/coverage-sources.mjs";
@@ -444,6 +445,7 @@ try {
     args = parseArgs({
         options: {
             "floor-only": { type: "boolean" },
+            "strict-gains": { type: "boolean" },
             "update-floor": { type: "boolean" },
             only: { type: "string", multiple: true },
         },
@@ -454,6 +456,7 @@ try {
 const writeDocs = !args["floor-only"];
 const updateFloor = args["update-floor"];
 if (updateFloor && !writeDocs) fail("--update-floor cannot be used with --floor-only", 2);
+if (args["strict-gains"] && writeDocs) fail("--strict-gains requires --floor-only", 2);
 const keys = args.only?.flatMap((value) => value.split(","));
 if (keys && writeDocs) fail("--only requires --floor-only", 2);
 const valid = new Set(PACKAGES.map((p) => p.key));
@@ -499,6 +502,7 @@ const measured = rows.map(({ key, lines, branches, uncoveredByFile }) => ({
     branches: branches.total - branches.covered,
 }));
 const problems = [];
+const gains = [];
 for (const m of measured) {
     const f = floor.get(m.key);
     if (!f) {
@@ -513,11 +517,13 @@ for (const m of measured) {
         if (m[kind] > f[kind])
             problems.push(`${m.key}: ${m[kind]} uncovered ${kind}, above the floor of ${f[kind]}`);
         else if (!updateFloor && m[kind] < f[kind])
-            problems.push(
+            (writeDocs || args["strict-gains"] ? problems : gains).push(
                 `${m.key}: ${m[kind]} uncovered ${kind}, below the floor of ${f[kind]}. Record the gain with --update-floor`,
             );
     }
 }
+for (const g of gains)
+    console.log((process.env.GITHUB_ACTIONS === "true" ? "::notice title=coverage gain::" : "coverage gain: ") + g);
 if (problems.length) {
     for (const p of problems) console.error("coverage floor: " + p);
     process.exit(1);
@@ -627,8 +633,8 @@ if (updateFloor) {
         floorFile,
         [
             "# package\tmax uncovered lines\tmax uncovered branches",
-            "# Written by bin/coverage-report --update-floor. A package may not go above its floor, and must lower it",
-            "# (--update-floor) when it goes below, so a gain is kept. 100% coverage is a floor of 0.",
+            "# Written by bin/coverage-report --update-floor. A package may not go above its floor. Record a gain",
+            "# with --update-floor; the weekly coverage-gains.yml fails until it is. 100% coverage is a floor of 0.",
             ...measured.map((m) => `${m.key}\t${m.lines}\t${m.branches}`),
         ].join("\n") + "\n",
     );

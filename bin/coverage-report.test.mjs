@@ -369,17 +369,30 @@ test("a filtered run needs only its catalog and excludes identical shared copies
     assert.ok(!args.includes("--coverage.exclude=components/different.ts"));
 });
 
-test("a floor catches lost coverage and requires improvements to be recorded", (t) => {
+test("a floor catches lost coverage, and a gain is a notice unless gains are strict", (t) => {
     const { run, write } = fixture(t);
-    for (const [lines, expected] of [
-        [0, /above the floor/],
-        [2, /below the floor/],
-    ]) {
-        write("coverage-floor.tsv", "shared\t" + lines + "\t0\n");
-        const result = run("--only", "shared");
-        assert.equal(result.status, 1);
-        assert.match(result.stderr, expected);
-    }
+    write("coverage-floor.tsv", "shared\t0\t0\n");
+    const loss = run("--only", "shared");
+    assert.equal(loss.status, 1);
+    assert.match(loss.stderr, /above the floor/);
+    write("coverage-floor.tsv", "shared\t2\t0\n");
+    const gain = run("--only", "shared");
+    assert.equal(gain.status, 0, gain.stderr);
+    assert.match(gain.stdout, /coverage gain.*shared: 1 uncovered lines, below the floor of 2/);
+    const strict = run("--only", "shared", "--strict-gains");
+    assert.equal(strict.status, 1);
+    assert.match(strict.stderr, /below the floor/);
+    // A gain in one package does not excuse a loss in another.
+    write("coverage-floor.tsv", "shared\t2\t0\nreact-headless\t0\t0\n");
+    const both = run("--only", "shared,react-headless");
+    assert.equal(both.status, 1);
+    assert.match(both.stderr, /react-headless: 1 uncovered lines, above the floor of 0/);
+    assert.doesNotMatch(both.stderr, /shared/);
+});
+
+test("strict gains apply to a check, not to a refresh", (t) => {
+    const { invoke } = fixture(t);
+    assert.equal(invoke("--strict-gains").status, 2);
 });
 
 test("a green total cannot hide a never-imported production module", (t) => {

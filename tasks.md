@@ -6261,13 +6261,10 @@ and refactoring". Findings, order and recommended decisions: [spec/codebase-revi
 open and needed by it: P22-T13, P90-T1, P93-T1 (themes); P12-T10, P73-T3, P73-T4 (shared code and data); P12-T8 (versions);
 P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components).
 
-- [ ] **P107-T1 (P1) A coverage gain does not fail CI.** `bin/coverage-report --floor-only` prints a gain as a notice and exits 0;
-      a loss still fails. The weekly run still fails on a gain not recorded, so floors keep tightening. Verify: a test of
-      each case, a gain, a loss, and one of each together. Eases P105-T4, and does not close it.
-- [ ] **P107-T2 (P1) Show what is waiting for release.** `bin/list-unreleased`: each published package with an "Unreleased"
-      changelog entry, the version on npm, the age of the oldest entry, and whether anything is marked as changing layout or
-      behaviour. A summary in the weekly run. Verify: on `5c088841b8` it lists `svelte-data-grid` (`SortableTable`) and
-      `themes` (`preferences.css`).
+- [x] **P107-T1 (P1) A coverage gain does not fail CI.** _(Done 2026-12-31: a gain is a notice; a loss fails. The weekly
+      `coverage-gains.yml` runs `--strict-gains` and fails until the gain is recorded. Tested: gain, loss, and one of each.)_
+- [x] **P107-T2 (P1) Show what is waiting for release.** _(Done 2026-12-31: `bin/list-unreleased`, and daily in the summary of the
+      registry versions run. First run: 24 of 227 packages, `svelte-data-grid` and `themes` among them.)_
 - [x] **P107-T3 (P1) Split the theme source, same output.** _(Done 2026-12-30 with P22-T13: 68 themes are written from
       `themes/shared/components.css` by `bin/generate-theme-bodies`. 64 files are byte-identical; four moved a comment. The six
       standalone themes are still edited by hand.)_
@@ -6288,9 +6285,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
       table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
       Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.
-- [ ] **P107-T9 (P2) Large components do not grow.** `component-lines.tsv` records each component file over 1,000 lines;
-      `bin/test` fails when one grows past its record and says to move logic into `shared/`. Shrinking updates the record
-      without failing. Verify: a planted growth fails.
+- [x] **P107-T9 (P2) Large components do not grow.** _(Done 2026-12-31: `component-lines.tsv` records each component file over
+      1,000 lines, and `bin/check-component-lines`, in `bin/test`, fails when one is more than 2% over its record or a new one passes
+      1,000.)_
 - [ ] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
       choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
       green; under 1,500 lines.

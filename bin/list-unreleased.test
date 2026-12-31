@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// bin/list-unreleased.test — unreleased work is found, aged by its oldest entry, and marked when it can change things.
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+(async () => {
+    const { brief, canChange, entries, waiting } = await import(pathToFileURL(path.join(__dirname, "list-unreleased")).href);
+    const log = "# C\n\n## Unreleased\n\n- **Added:** one\n  and more\n\n- **Changed:** two\n\n## 0.1.0 — 2026-01-01\n\n- **Added:** old\n";
+    assert.deepEqual(entries(log), [
+        { line: 5, text: "**Added:** one and more" },
+        { line: 8, text: "**Changed:** two" },
+    ]);
+    assert.deepEqual(entries("## 0.1.0\n\n- **Added:** old\n"), []);
+    assert.deepEqual(entries("## Unreleased\n\n## 0.1.0\n\n- old\n"), []);
+
+    for (const text of ["**Changed:** x", "**Fixed (looks, can change layout):** x", "**Breaking:** x", "**Removed:** x"])
+        assert.ok(canChange(text), text);
+    for (const text of ["**Added:** a layout that changes", "**Fixed:** x", "plain, changed"]) assert.ok(!canChange(text), text);
+    assert.equal(brief("**Added:** `x` in [docs](a/b.md)"), "Added: x in docs");
+    assert.equal(brief("a".repeat(200)).length, 90);
+
+    const day = 86_400_000;
+    const times = { a: { 5: 90, 8: 97 }, b: { 3: 80 } };
+    const rows = waiting(
+        [
+            { id: "a", version: "1", file: "a", changelog: log },
+            { id: "none", version: "1", file: "none", changelog: "## 0.1.0\n\n- old\n" },
+            { id: "b", version: "2", file: "b", changelog: "## Unreleased\n\n- **Added:** b\n" },
+        ],
+        { now: 100 * day, linesAt: (file) => (line) => times[file][line] * day },
+    );
+    assert.deepEqual(
+        rows.map((r) => [r.id, r.days, r.count, r.changes, r.oldest]),
+        [
+            ["b", 20, 1, false, "Added: b"],
+            ["a", 10, 2, true, "Added: one and more"],
+        ],
+    );
+    console.log("list-unreleased.test: OK");
+})().catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+});

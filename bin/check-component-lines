@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+// bin/check-component-lines — a large component does not grow (tasks.md P107-T9).
+//
+// The data grid was cut to 1,854 lines and was back at 2,150 within a month. component-lines.tsv records every published
+// component file over 1,000 lines. This fails when one is longer than its record, or when a file passes 1,000 lines and has no
+// record: move the logic into a tested module in shared/ (spec/helpers), then run it again. A file may be up to 2% longer than
+// its record, so a small fix is never blocked; the record does not move, so the creep stops there. A shorter file is fine, and
+// --update lowers its record. Only --allow-growth raises one, and the commit says why.
+//
+// Usage: bin/check-component-lines [--update | --allow-growth]
+"use strict";
+
+const { execFileSync } = require("node:child_process");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const LIMIT = 1000;
+const SLACK = 1.02;
+const HEADER = "file\tlines";
+const SOURCE = /\.(svelte|tsx|vue|razor|razor\.cs|component\.ts|element\.ts|swift|kt|js|ts|njk)$/;
+const NOT = /(\.(test|spec|stories|bench|d)\.|[.-](config|setup)\.|\/(tests?|Tests|e2e|examples?|dist|spec|node_modules|locales?|label-packs|zone-names|wwwroot|assets)\/|-examples\/|\/index\.ts$|\/generate-|\.razor\.js$|-skill\/|TestHost|Tests?\.(swift|kt)$)/;
+
+/** Published component source, by path: not a test, an example app, generated data, or a copy of a shared/ module. */
+function isComponent(file, shared) {
+    return file.startsWith("lily-design-system-") && SOURCE.test(file) && !NOT.test(file) && !shared.has(path.basename(file).replace(/\.js$/, ".ts"));
+}
+
+/** What is wrong, given each file's lines and the records. */
+function judge(sizes, recorded) {
+    const problems = [];
+    for (const [file, lines] of sizes) {
+        const was = recorded.get(file);
+        if (was === undefined && lines > LIMIT) problems.push(`${file}: ${lines} lines and no record; keep a component under ${LIMIT}`);
+        else if (was !== undefined && lines > was * SLACK) problems.push(`${file}: ${lines} lines, was ${was}; move logic into shared/`);
+    }
+    for (const file of recorded.keys()) if (!sizes.has(file)) problems.push(`${file}: recorded, but not there; run with --update`);
+    return problems;
+}
+
+/** The new records: a large file keeps the smaller of its record and its lines, unless growth is allowed. */
+function update(sizes, recorded, allowGrowth) {
+    const next = new Map();
+    for (const [file, lines] of sizes) {
+        if (lines <= LIMIT) continue;
+        const was = recorded.get(file);
+        if (was === undefined && !allowGrowth && recorded.size > 0) continue;
+        next.set(file, was === undefined || allowGrowth ? lines : Math.min(was, lines));
+    }
+    return next;
+}
+
+module.exports = { isComponent, judge, update };
+
+if (require.main === module) {
+    const top = path.resolve(__dirname, "..");
+    const table = path.join(top, "component-lines.tsv");
+    const args = process.argv.slice(2);
+    if (args.length > 1 || (args[0] && !["--update", "--allow-growth"].includes(args[0]))) {
+        console.error("usage: bin/check-component-lines [--update | --allow-growth]");
+        process.exit(2);
+    }
+    const shared = new Set(fs.readdirSync(path.join(top, "shared")));
+    const files = execFileSync("git", ["ls-files", "lily-design-system-*"], { cwd: top, encoding: "utf8", maxBuffer: 1 << 28 }).split("\n");
+    const sizes = new Map();
+    for (const file of files) {
+        if (!isComponent(file, shared) || !fs.existsSync(path.join(top, file))) continue;
+        sizes.set(file, fs.readFileSync(path.join(top, file), "utf8").split("\n").length - 1);
+    }
+    const recorded = new Map();
+    if (fs.existsSync(table))
+        for (const line of fs.readFileSync(table, "utf8").trimEnd().split("\n").slice(1)) {
+            const [file, lines] = line.split("\t");
+            recorded.set(file, Number(lines));
+        }
+    if (args[0]) {
+        const next = update(sizes, recorded, args[0] === "--allow-growth");
+        const rows = [...next].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map((r) => r.join("\t"));
+        fs.writeFileSync(table, [HEADER, ...rows, ""].join("\n"));
+        console.log(`check-component-lines: ${next.size} files over ${LIMIT} lines recorded`);
+        process.exit(0);
+    }
+    const problems = judge(sizes, recorded);
+    for (const p of problems) console.error("Error: " + p);
+    if (problems.length) process.exit(1);
+    const smaller = [...recorded].filter(([file, lines]) => sizes.get(file) < lines).length;
+    console.log(`check-component-lines: OK (${recorded.size} files over ${LIMIT} lines, none grew${smaller ? "; " + smaller + " are shorter, record it with --update" : ""})`);
+}

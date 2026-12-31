@@ -1,6 +1,6 @@
 # package	max uncovered lines	max uncovered branches
-# Written by bin/coverage-report --update-floor. A package may not go above its floor, and must lower it
-# (--update-floor) when it goes below, so a gain is kept. 100% coverage is a floor of 0.
+# Written by bin/coverage-report --update-floor. A package may not go above its floor. Record a gain
+# with --update-floor; the weekly coverage-gains.yml fails until it is. 100% coverage is a floor of 0.
 shared	0	0
 svelte-headless	0	0
 react-headless	34	176

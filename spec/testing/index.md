@@ -359,7 +359,9 @@ set of floors with the CI matrix.
 
 Run `bin/ci --job coverage-floor` to check all measured packages or append a comma-separated list of keys from
 `coverage-floor.tsv` to check a subset. Each package has separate limits for uncovered lines and branches.
-An increase fails the check. A decrease also fails until `bin/coverage-report --update-floor` records the improvement.
+An increase fails the check. A decrease is a notice in the log, so better tests never
+stop a push (since 2026-12-31). The weekly `coverage-gains.yml` runs `--floor-only --strict-gains`, which fails until
+`bin/coverage-report --update-floor` records the improvement.
 That command runs every suite, refuses regressions and regenerates the report and badge. A filtered run cannot change them.
 
 Run `pnpm coverage` in `shared/` for a faster check. Vitest requires 100% coverage of lines, branches, functions and
