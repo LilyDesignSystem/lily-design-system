@@ -403,6 +403,26 @@ input; the dark line carries the contrast, and buttons and links keep DHCW's yel
 `outline` given a colour alone, and the Nunjucks app's `e2e/focus-visible.spec.ts` focuses an input under each theme and
 checks the ring, and the inner line where a theme has one.
 
+### Every control, and a ring that is never cut off (2026-12-31, tasks.md P90-T3)
+
+Measured over the 674 demos and the SvelteKit app's pages: about 90 hooks whose names end in no known family, such as
+`segment-group-item`, `call-to-action`, `sortable-list-item-up` and the colour picker's fields, had only the browser's own ring, and
+the table sort buttons had a ring in the accent colour, which no contrast check covers. The rule now names them all, and
+`bin/check-theme` rule 36 reads the Svelte sources and fails a link, button or field whose class the rule does not match. Safari
+matches `:focus` but not `:focus-visible` on a date or time field, so those fields take the ring on `:focus`.
+
+Where the ring goes:
+
+- **Outside** the control everywhere, also in a joined set, whose focused button is raised above its neighbours. A control's fill may be
+  the ring's own colour, so a ring inside it could vanish.
+- **Inside** a table cell (3px, offset -3px), because a cell is flush with the edge of the grid that scrolls it. On the selected date it
+  takes the cell's text colour. File-tree items and a picker's keyboard cursor were already inside.
+- **Room** in a box that clips: the data grid, board, Gantt chart and calendar have 0.25rem of padding, and so has a scroller, scroll
+  area, carousel or resizable box with a control as its direct child.
+
+`browser-tests/focus-ring-themed.browser.ts` checks the demos, the cells and the toolbar in three engines. An adopter's own plain
+elements keep the browser's ring.
+
 ## Link colour and hero content (2026-11-21, tasks.md P42-T2 to P42-T4)
 
 Found by two consumers of the International Patient Summary projects (`spec/lessons/international-patient-summary`, items 6 to 8):

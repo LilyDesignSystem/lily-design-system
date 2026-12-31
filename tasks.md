@@ -1539,16 +1539,12 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P89-T1, P89-T1b, P89-T1c, P8
 
 From [spec/lessons/mui](spec/lessons/mui/index.md), in priority order. Nothing built yet.
 
-- [ ] **P90-T3 Where the focus ring goes inside.** Decide which controls draw the ring inside (`outline-offset` below 0):
-      tabs, segment groups, data-grid cells, joined buttons, anything in an `overflow`-clipped container. A shared theme
-      section, a `bin/check-theme` rule and a browser test that the ring is fully visible. With P87-T15's joined-button
-      case.
 - [ ] **P90-T4 Say what is tested where.** After P87-T9, the accessibility statement links each component's
       screen-reader results from the matrix, and says plainly which combinations have none.
 
 Declined, with the reason in the lessons page: a Material Design theme, per-component density props.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P90-T2, P90-T1._
+_Done, now in [tasks-archive.md](tasks-archive.md): P90-T2, P90-T1, P90-T3._
 
 ## Phase 91 — OpenEMR, second review (2026-12-16)
 

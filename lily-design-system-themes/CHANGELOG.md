@@ -7,6 +7,11 @@ anything that can change how an existing page lays out. The monorepo's root
 
 ## Unreleased
 
+- **Fixed (looks, can change layout):** about 90 hooks (`segment-group-item`, `call-to-action`, `sortable-list-item-*`, the
+  `*-trigger` buttons, the colour and date-time pickers' fields and others) now have the theme's focus ring in place of the
+  browser's own, and so have date and time fields in Safari. The table sort buttons' ring takes `--lily-focus-ring` in place of the
+  accent colour. A focused table cell draws its ring inside, where the grid's edge cut it off. The data grid, kanban board, Gantt chart
+  and calendar view have 0.25rem of padding, so the ring of a control at their edge is whole (tasks.md P90-T3).
 - **Changed (can change how a page looks):** every rule of every theme is now in a cascade layer. About 170 blocks of each theme
   (reflow guards, target sizes, density, writing systems, text size and motion, forced colours, print) were in no layer, and are now
   in `lily-shared`, after `lily`. A page without layers of its own looks the same. In a page with them, a layer you name after

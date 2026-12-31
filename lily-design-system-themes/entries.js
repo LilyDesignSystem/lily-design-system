@@ -313,6 +313,7 @@ const SECTIONS = [
     [/^Print/, "foundations", true],
     [/^Group fieldsets/, "controls"],
     [/^Joined buttons/, "controls", true],
+    [/^Focus ring inside a clipping box/, "tables"],
     [/^WCAG 2\.2 target-size/, "controls", true],
     [/^Coarse pointer targets/, "controls", true],
     [/^(Brand colour|Link colour)/, "tokens"],

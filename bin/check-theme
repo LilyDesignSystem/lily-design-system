@@ -192,6 +192,12 @@ Asserts the contracts a theme stylesheet must honour (plan P3-T5):
      slider's fill) has no logical form, so a twin rule with :dir(rtl)
      mirrors it. browser-tests/rtl-mirror-themed.browser.ts checks the result.
 
+ 36. Every control has the theme's focus ring (tasks.md P90-T3). A class that
+     a Svelte component or helper writes on a button, link, field or select
+     is matched by the "Focus ring" rule, by its name's family (`-button`,
+     `-input` ...) or by name; without it only the browser's own ring shows,
+     whose contrast no check covers.
+
 Exits non-zero listing every violation. Wired into bin/test.
 
 `bin/check-theme --contrast` (plan P10-T4) is a separate pass, report-only unless `--gate` is added (P22-T20: exit 1 on any pair below AA or unparsed, and since P22-T10a on a focus ring below 3:1 against the page, and since P76-T1 on a field border or a value-bearing fill below 3:1 against what is beside it, a translucent colour being composited first, and since P82-T1 on muted text (`--lily-text-muted`, composited over each base surface) below 4.5:1; since 2026-11-15 only in the light and dark themes, the others being the user's choice; `bin/test` runs it with `--gate`) (`--suggest` adds, for a pair below AA, the black or white text colour that would reach it):
@@ -303,6 +309,7 @@ SHARED_SECTIONS = (
     "Clinical value floor",
     "Joined buttons",
     "Print status colours",
+    "Focus ring inside a clipping box",
 )
 
 COMPONENT_SCOPED_VARIABLES = {
@@ -419,6 +426,36 @@ def selector_classes(css: str):
     for m in re.finditer(r"(?:^|})([^{}]*)\{", css, re.S):
         out.update(re.findall(r"\.([a-z][a-z0-9-]*)", m.group(1)))
     return out
+
+
+CONTROL_TAG = re.compile(r"<(a|button|input|select|textarea)\b((?:\"[^\"]*\"|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[^>\"{])*)>")
+
+
+def control_hooks():
+    """The first class of every link, button and field in the Svelte components and helpers: hook -> source file."""
+    hooks = {}
+    paths = glob.glob(os.path.join(TOP, "lily-design-system-svelte-headless", "components", "*", "*.svelte"))
+    paths += [p for p in glob.glob(os.path.join(TOP, "lily-design-system-svelte-*", "*.svelte")) if "TestHost" not in p]
+    for path in paths:
+        if path.endswith(".stories.svelte"):
+            continue
+        with open(path, encoding="utf-8") as f:
+            text = re.sub(r"<script.*?</script>", "", f.read(), flags=re.S).replace("=>", "==")
+        for tag in CONTROL_TAG.finditer(text):
+            if 'type="hidden"' in tag.group(2):
+                continue
+            name = re.search(r'\bclass=(?:"|\{\["|\{`|\{")([a-z][a-z0-9-]*)', tag.group(2))
+            if name and not name.group(1).endswith("-"):  # a name built from a value: the browser test covers it
+                hooks.setdefault(name.group(1), os.path.relpath(path, TOP))
+    return hooks
+
+
+def ring_matches(rule: str, hook: str) -> bool:
+    """Whether the Focus ring rule's selector list matches a control with this one class."""
+    if re.search(r"\." + re.escape(hook) + r"(?![\w-])", rule):
+        return True
+    return any(hook.endswith(s) for s in re.findall(r'\[class\$="([^"]+)"\]', rule)) \
+        or any(hook.startswith(s) for s in re.findall(r'\[class\^="([^"]+)"\]', rule))
 
 
 def unwrapped_rules(css: str):
@@ -900,6 +937,9 @@ def main() -> int:
 
     # 5. shared sections pinned across all themes
     sections = {name: {} for name in SHARED_SECTIONS}
+    controls = control_hooks()
+    if len(controls) < 100:
+        errors.append(f"only {len(controls)} controls found in the Svelte sources; bin/check-theme rule 36 reads them wrongly")
     for f in files:
         raw = open(f).read()
         for name in SHARED_SECTIONS:
@@ -1273,6 +1313,15 @@ def main() -> int:
                     and "[hidden]" not in sel:
                 errors.append(f"{base}: `{' '.join(sel.split())[:80]}` sets display on a class family; add :not([hidden])")
                 break
+
+        # 36. every control has the theme's focus ring (tasks.md P90-T3)
+        ring = re.search(r":where\(([^{}]*\.record-editor-error-summary\s*)\):focus-visible\s*\{", css)
+        if not ring:
+            errors.append(f"{base}: no \"Focus ring\" rule")
+        else:
+            for hook, source in sorted(controls.items()):
+                if not ring_matches(ring.group(1), hook):
+                    errors.append(f"{base}: .{hook} ({source}) has no theme focus ring; add it to the \"Focus ring\" rule")
 
         # 28. a theme's token layers never set what the shared sections set (tasks.md P86-T2): the lily-shared layer
         # beats the token layers, so NHS Wales for patients and for practitioners lost #005AA8 to the shared

@@ -6549,6 +6549,9 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       after `lily`, in all 74 themes (not in `lily` itself, where they would lose to component rules). `bin/check-theme` rule 2 fails
       a rule in no layer. All 674 demos keep their computed styles in four themes and three modes. Tailwind 4.3.5 utilities beat a
       linked theme in three engines. Ships in the next themes minor release.
+- [x] P90-T3 **Where the focus ring goes inside.** Done 2026-12-31: inside table cells only; other controls keep it outside and the box that
+      clips them leaves room (spec/theme). About 90 hooks had no theme ring at all, and now have it. `bin/check-theme` rule 36 and
+      `focus-ring-themed.browser.ts` keep both.
 
 ## From Phase 91 — OpenEMR, second review (2026-12-16)
 

@@ -428,9 +428,101 @@
         .signature-pad,
         .editable,
         summary,
+        .call-to-action,
+        .go-to-next-section,
+        .go-to-previous-section,
+        .go-to-top,
+        .segment-group-item,
+        .slider,
+        .multi-select,
+        .theme-select,
+        .action-bar-clear,
+        .action-group-overflow-trigger,
+        .cascader-trigger,
+        .contextual-help-trigger,
+        .dropdown-menu-trigger,
+        .split-button-menu-trigger,
+        .split-button-primary,
+        .tree-select-trigger,
+        .coachmark-dismiss,
+        .cookie-banner-accept,
+        .cookie-banner-hide,
+        .cookie-banner-reject,
+        .decision-support-card-dismiss,
+        .decision-support-card-override-reason,
+        .decision-support-card-suggestion,
+        .government-banner-toggle,
+        .rail-nav-toggle,
+        .lightbox-dialog-close,
+        .lightbox-dialog-next,
+        .lightbox-dialog-previous,
+        .newsletter-signup-submit,
+        .page-feedback-no,
+        .page-feedback-yes,
+        .popconfirm-dialog-cancel,
+        .popconfirm-dialog-confirm,
+        .repeatable-fieldset-add,
+        .repeatable-fieldset-remove,
+        .sticky-promo-banner-dismiss,
+        .sortable-list-item-down,
+        .sortable-list-item-first,
+        .sortable-list-item-last,
+        .sortable-list-item-up,
+        .input-with-mask-control,
+        .mentions-input-control,
+        .quantity-input-div-magnitude,
+        .quantity-input-div-unit,
+        .range-fieldset-maximum,
+        .range-fieldset-minimum,
+        .tag-input-div-field,
+        .markdown-editor-textarea,
+        .org-editor-textarea,
+        .record-editor-cancel,
+        .record-editor-confirm,
+        .record-editor-dialog-close,
+        .calendar-view-event,
+        .calendar-view-field-editor,
+        .gantt-chart-field-editor,
+        .kanban-board-field-editor,
+        .kanban-board-lane-toggle,
+        .kanban-board-title-editor,
+        .data-grid-cell-editor,
+        .data-grid-file-remove,
+        .data-grid-page-next,
+        .data-grid-page-previous,
+        .data-grid-search-field,
+        .filter-clear-all,
+        .filter-combinator,
+        .filter-field,
+        .filter-operator,
+        .filter-undo-clear-all,
+        .filter-value,
+        .search-picker-submit,
+        .share-picker-copy,
+        .share-picker-target,
+        .theme-picker-select,
+        .dial,
+        .horizontal-scroller,
+        .scroll-area,
+        .scroll-bar,
+        .data-grid-scroll,
+        .splitter,
+        .split-view-divider,
+        .tab-panel,
+        .tree-menu,
+        :is([class^="color-picker-"], [class*=" color-picker-"], [class^="date-time-picker-"], [class*=" date-time-picker-"]):is(button, input, select),
         .error-summary,
+        .expander-trigger,
+        .record-editor-select,
+        .record-editor-textarea,
         .record-editor-error-summary
     ):focus-visible {
+        outline: 2px solid var(--lily-focus-ring);
+        outline-offset: 2px;
+    }
+
+    /* Safari moves focus to a part inside a date or time field, and the field itself then matches :focus only. */
+    :where(input:is([class$="-input"], [class*="-input "]):is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"])):focus {
         outline: 2px solid var(--lily-focus-ring);
         outline-offset: 2px;
     }
@@ -1458,10 +1550,6 @@
         font: inherit;
         text-align: start;
         cursor: pointer;
-    }
-    :where(:is(.data-grid-sort-button, .table-th-sort-button, .data-table-th-sort-button, .calendar-table-th-sort-button, .kanban-table-th-sort-button, .gantt-table-th-sort-button):focus-visible) {
-        outline: 2px solid var(--color-accent);
-        outline-offset: 2px;
     }
     :where([aria-sort="none"] :is(.data-grid-sort-button, .table-th-sort-button, .data-table-th-sort-button, .calendar-table-th-sort-button, .kanban-table-th-sort-button, .gantt-table-th-sort-button))::after {
         content: " \21C5";
@@ -7817,5 +7905,43 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
+}
+
+/* ============================================================================
+ * Focus ring inside a clipping box — shared verbatim by all themes (tasks.md P90-T3).
+ *
+ * A box that scrolls or clips cuts off whatever is drawn outside its edge, and
+ * a ring sits outside its control. A table cell is flush with that edge, so its
+ * ring is drawn inside the cell, with a theme's dark inner line inside that. On
+ * the selected date the ring takes the cell's own text colour, because the
+ * ring's usual colour is close to the fill. A control is not a cell: its fill
+ * may be the ring's colour, so its ring stays outside, and the box leaves room.
+ * ========================================================================= */
+
+:where(
+    .table-td, .table-th, .data-table-td, .data-table-th, .calendar-table-td, .calendar-table-th,
+    .kanban-table-td:not([data-drop-target], [data-drop-blocked]), .kanban-table-th, .gantt-table-td, .gantt-table-th
+):focus-visible {
+    outline: 3px solid var(--lily-focus-ring);
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px var(--lily-focus-ring-inner, transparent);
+}
+
+:where(.calendar-table-td[aria-selected="true"]):focus-visible {
+    outline-color: currentColor;
+}
+
+@media (forced-colors: active) {
+    :where(
+        .table-td, .table-th, .data-table-td, .data-table-th, .calendar-table-td, .calendar-table-th,
+        .kanban-table-td, .kanban-table-th, .gantt-table-td, .gantt-table-th
+    ):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+:where(.data-grid, .kanban-board, .gantt-chart, .calendar-view),
+:where(.horizontal-scroller, .scroll-area, .resizable, .carousel):has(> :is(a, button, input, select, textarea)) {
+    padding: 0.25rem;
 }
 }

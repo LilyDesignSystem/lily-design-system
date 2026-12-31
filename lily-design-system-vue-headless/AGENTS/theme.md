@@ -88,7 +88,7 @@ write the outline shorthand with a colour alone (`outline: var(--lily-focus-ring
 draws nothing. The ring meets WCAG 2.4.7 and the 2px of 2.4.13, and 3:1 against the page (1.4.11), which `bin/test` gates for the light and dark themes with
 `bin/check-theme --contrast --gate`. A theme whose primary is too pale mixes the ring toward `--color-base-content`;
 a theme bound to an upstream colour that cannot reach it draws a dark inner line, `--lily-focus-ring-inner` (NHS Wales).
-`bin/check-theme` rule 16 fails an `outline` given a colour alone. Details: [spec/theme](../spec/theme/index.md#focus-ring-contract-2026-11-07-tasksmd-p22-t10).
+`bin/check-theme` rule 16 fails an `outline` given a colour alone, and rule 36 a control whose hook has no ring. A table cell draws its ring inside. Details: [spec/theme](../spec/theme/index.md#focus-ring-contract-2026-11-07-tasksmd-p22-t10).
 
 ### State selectors
 
