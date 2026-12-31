@@ -459,6 +459,11 @@ test -s "$top/AGENTS/visual-identity.md" && test -s "$top/spec/visual-identity/i
     && grep -q '^@AGENTS/visual-identity.md$' "$top/AGENTS.md" \
     || err "AGENTS/visual-identity.md or spec/visual-identity/index.md is missing, or AGENTS.md does not load it"
 
+# AGENTS.md and what it loads into every AI session stay under 60 KB (tasks.md P107-T12): link a long reference, do not load it.
+loaded=$(cd "$top" && cat AGENTS.md $(sed -n 's/^@//p' AGENTS.md) | wc -c | tr -d ' ')
+test "$loaded" -le 61440 \
+    || err "AGENTS.md loads $loaded bytes into every session, over 61440; move reference text to a page it links to"
+
 # No example app but SvelteKit's shows Svelte as its usage (tasks.md P65-T27).
 grep -l '"usage":{"lang":"svelte"' \
     "$top/lily-design-system-react-next-examples/app/data/component-examples.ts" \

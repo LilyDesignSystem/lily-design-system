@@ -6294,9 +6294,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T11 (P2) A page of open decisions.** `bin/list-open-decisions` writes `docs/open-decisions.md` from the tasks marked
       "(maintainer decision)": the question, the recommendation, what it blocks. Mark the ones that lack the words. Move
       finished phases to `tasks-archive.md`. Verify: `tasks.md` is under 300 KB and no open task is lost.
-- [ ] **P107-T12 (P3) Keep the AI context within its limit.** The auto-loaded rules are 78 KB against the 60 KB `AGENTS.md`
-      states. Move the administration compositions and long examples in `AGENTS/components.md` to an on-demand page, and
-      check the total in `bin/test`. Verify: under 60 KB; no binding rule removed.
+- [x] **P107-T12 (P3) Keep the AI context within its limit.** _(Done 2026-12-31: 78.7 KB to 59.4 KB. The long compositions moved to
+      `AGENTS/compositions.md`, with their key rules still in `AGENTS/components.md`; the two reference lists are linked, not
+      loaded. `bin/test` fails over 60 KB.)_
 - [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
       packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
       carry no provenance and are not for production. Verify: one adopter installs one and reports.

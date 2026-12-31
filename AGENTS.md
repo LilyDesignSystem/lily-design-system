@@ -13,17 +13,17 @@ The living specification is the [spec/](spec/index.md) directory
 @AGENTS/visual-identity.md
 @AGENTS/components.md
 @AGENTS/examples.md
-@AGENTS/citations.md
-@AGENTS/nhs-uk-design-system-references.md
 
 ## On-demand reference docs (read when working in that area)
 
 These larger inventories and references are intentionally linked rather than
-`@`-imported on every turn to keep default session context under 60 KB:
+`@`-imported on every turn to keep default session context under 60 KB (`bin/test` checks it):
 
 - [spec/index.md](spec/index.md) — living specification, catalog status, and topic index
 - [AGENTS/lily.md](AGENTS/lily.md) — monorepo directory map and subproject inventory
 - [AGENTS/tools.md](AGENTS/tools.md) — `bin/` CLI tools, CI checks, and release commands
+- [AGENTS/compositions.md](AGENTS/compositions.md) — charts, whole-card and whole-item links, mobile navigation, administration screens
+- [AGENTS/citations.md](AGENTS/citations.md) and [AGENTS/nhs-uk-design-system-references.md](AGENTS/nhs-uk-design-system-references.md) — the design systems Lily learns from
 - [AGENTS/helpers.md](AGENTS/helpers.md) — helper package architecture and picker contracts
 
 ---

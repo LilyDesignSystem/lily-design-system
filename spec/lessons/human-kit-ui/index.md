@@ -120,7 +120,7 @@ about focus after a move.
 human-kit charts are one tab stop, the arrows move over the points, and each point is named with all its values. Decide
 whether Lily offers this as a recipe on top of the data table, without `role="application"` (for example a focusable
 `<table>`-backed list of points, or `role="graphics-document"` with focusable `graphics-symbol` points). Record the
-decision beside the chart pattern in [components.md](../../../AGENTS/components.md) with a screen-reader test plan.
+decision beside the chart pattern in [compositions.md](../../../AGENTS/compositions.md) with a screen-reader test plan.
 
 **Decided 2026-12-13 (tasks.md P75-T7): a recipe on the data table, no new role.**
 

@@ -29,7 +29,7 @@ routes and build are in the site's own `AGENTS.md` and [monorepo-github-pages](.
   The tiles keep a minimum inline size of about 14rem with 1.5rem between them, so the starting points are: one column below about 30rem; two from 30rem;
   three from 46rem; six from 92rem. Tune the numbers, keep the column counts.
 - **A tile is a whole-card link.** One link in the heading makes the whole tile its target (the
-  [whole-card link pattern](../../AGENTS/components.md)); the tile holds a heading and one short description, and nothing else that
+  [whole-card link pattern](../../AGENTS/compositions.md)); the tile holds a heading and one short description, and nothing else that
   can be focused.
 - **No icon carries meaning alone.** If a tile has an icon, it is decoration (`aria-hidden`); the heading is the name.
 - **All text is localised.** A tile's heading and description come from the site's per-language strings, like the hero's. A language
@@ -92,7 +92,7 @@ Accessibility. `/` is its own page, not `LocaleHome`, so it renders `HomeTiles` 
 
 - The home page component: [`LocaleHome.svelte`](../../lilydesignsystem.github.io/src/lib/components/LocaleHome.svelte)
 - The grid: [`style.css`](../../lilydesignsystem.github.io/static/assets/style.css) (`.card-grid`)
-- The whole-card link pattern: [AGENTS/components.md](../../AGENTS/components.md)
+- The whole-card link pattern: [AGENTS/compositions.md](../../AGENTS/compositions.md)
 
 ---
 
