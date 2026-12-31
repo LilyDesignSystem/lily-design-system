@@ -36,7 +36,7 @@ public sealed class SearchPickerContext
     public required string Query { get; init; }
 }
 
-public partial class SearchPicker : ComponentBase
+public partial class SearchPicker : ComponentBase, IAsyncDisposable
 {
     /// <summary>
     /// The submit button's visible content: U+23CE RETURN SYMBOL, a bare
@@ -308,16 +308,7 @@ public partial class SearchPicker : ComponentBase
     private async Task OnRootFocusOutAsync()
     {
         if (!_open) return;
-        bool left;
-        try
-        {
-            left = await JS.InvokeAsync<bool>("eval", FocusLeftScript(PanelId));
-        }
-        catch
-        {
-            left = false;
-        }
-        if (left) ClosePanel(false);
+        if (await Script.CallAsync<bool>("focusLeft", PanelId, ClickWaitMilliseconds)) ClosePanel(false);
     }
 
     /// <summary>
@@ -346,58 +337,14 @@ public partial class SearchPicker : ComponentBase
     /// panel open).</summary>
     internal const int ClickWaitMilliseconds = 5000;
 
-    /// <summary>
-    /// Resolves whether focus has really left the root — the C# side of the
-    /// canonical rule "close only when focus moves to a known element
-    /// outside; a focusout with no <c>relatedTarget</c> never closes, and
-    /// clicking outside is handled separately". After a <c>setTimeout(0)</c>
-    /// (during <c>focusout</c> the active element is not yet settled):
-    /// <list type="bullet">
-    /// <item>Active element is a real element: <c>true</c> exactly when it
-    /// is outside the root (canonical §7.18).</item>
-    /// <item>Active element is <c>&lt;body&gt;</c> / none — Safari's click on
-    /// a button, or a click on a non-focusable area: not a departure by
-    /// itself (canonical §7.24). The script waits for the click that caused
-    /// it and resolves <c>true</c> only if that click landed outside the
-    /// root (canonical §7.17, the document click listener's job in Svelte).
-    /// A click on the icon button is inside, so the trigger's own click
-    /// handler toggles the panel closed. No click within
-    /// <see cref="ClickWaitMilliseconds"/> resolves <c>false</c>.</item>
-    /// </list>
-    /// </summary>
-    internal static string FocusLeftScript(string panelId)
-        => "new Promise(function(r){setTimeout(function(){try{"
-            + $"var p=document.getElementById({JsonString(panelId)});"
-            + "var root=p&&p.parentElement;"
-            + "if(!root){r(false);return;}"
-            + "var a=document.activeElement;"
-            + "if(a&&a!==document.body&&a!==document.documentElement){r(!root.contains(a));return;}"
-            + "var done=false;"
-            + "function finish(v){if(done)return;done=true;document.removeEventListener('click',h,true);r(v);}"
-            + "function h(e){finish(!!(e.target&&!root.contains(e.target)));}"
-            + "document.addEventListener('click',h,true);"
-            + $"setTimeout(function(){{finish(false);}},{ClickWaitMilliseconds});"
-            + "}catch(e){r(false);}},0);})";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.SearchPicker/SearchPicker.razor.js";
 
-    private static string JsonString(string s)
-    {
-        var sb = new StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the component's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

@@ -17,9 +17,9 @@
     /?name=value) and the component navigates to the bare-query URL itself.
 
     Focus moves are deferred to OnAfterRenderAsync and the one browser
-    question the component asks (is focus still inside me?) goes through
-    IJSRuntime "eval" from an event handler, so the component is SSR /
-    prerender safe and ships no JS file.
+    question the component asks (is focus still inside me?) goes to
+    SearchPicker.razor.js from an event handler, so the component is SSR /
+    prerender safe.
 *@
 
 <div class="@RootClass"

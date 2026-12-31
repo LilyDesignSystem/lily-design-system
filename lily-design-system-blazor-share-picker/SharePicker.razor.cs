@@ -93,7 +93,7 @@ public sealed class SharePickerContext
     public required string Url { get; init; }
 }
 
-public partial class SharePicker : ComponentBase
+public partial class SharePicker : ComponentBase, IAsyncDisposable
 {
     // Default button icon: a bundled SVG (outline right arrow), not a
     // Unicode character. Reversed 2026-09-16 from the font-dependent-glyph
@@ -259,14 +259,8 @@ public partial class SharePicker : ComponentBase
     /// </summary>
     public static async Task<bool> CanShareNativelyAsync(IJSRuntime js)
     {
-        try
-        {
-            return await js.InvokeAsync<bool>("eval", CanShareScript);
-        }
-        catch
-        {
-            return false;
-        }
+        await using var script = new ScriptModule(js, ModulePath);
+        return await script.CallAsync<bool>("canShare");
     }
 
     /// <summary>
@@ -275,14 +269,8 @@ public partial class SharePicker : ComponentBase
     /// </summary>
     public static async Task<bool> CanCopyAsync(IJSRuntime js)
     {
-        try
-        {
-            return await js.InvokeAsync<bool>("eval", CanCopyScript);
-        }
-        catch
-        {
-            return false;
-        }
+        await using var script = new ScriptModule(js, ModulePath);
+        return await script.CallAsync<bool>("canCopy");
     }
 
     /// <summary>
@@ -553,17 +541,8 @@ public partial class SharePicker : ComponentBase
     public async Task<NativeShareOutcome> ShareNativelyAsync()
     {
         var url = CurrentUrl();
-        string? outcome;
-        try
-        {
-            outcome = await JS.InvokeAsync<string?>("eval", BuildNativeShareScript(url, Title, Text));
-        }
-        catch
-        {
-            // Interop itself failed: prerender, or JS disabled. Treated as an
-            // absent sheet so the list still works.
-            return NativeShareOutcome.Unsupported;
-        }
+        // No answer means no page: prerendering. Treated as an absent sheet, so the list still works.
+        var outcome = await Script.CallAsync<string?>("share", url, Title, Text);
 
         switch (outcome)
         {
@@ -596,15 +575,7 @@ public partial class SharePicker : ComponentBase
     public async Task CopyAsync()
     {
         var url = CurrentUrl();
-        bool copied;
-        try
-        {
-            copied = await JS.InvokeAsync<bool>("eval", BuildCopyScript(url));
-        }
-        catch
-        {
-            copied = false;
-        }
+        var copied = await Script.CallAsync<bool>("copy", url);
 
         if (copied)
         {
@@ -620,77 +591,21 @@ public partial class SharePicker : ComponentBase
     }
 
     // -------------------------------------------------------------------
-    // Interop scripts. Exposed to the test project for direct assertion.
+    // The script module, and what its share() answers.
     // -------------------------------------------------------------------
 
     internal const string SharedSentinel = "shared";
     internal const string DismissedSentinel = "dismissed";
     internal const string UnsupportedSentinel = "unsupported";
 
-    internal const string CanShareScript =
-        "(function(){try{return typeof navigator!=='undefined'"
-        + "&&typeof navigator.share==='function';}catch(e){return false;}})()";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.SharePicker/SharePicker.razor.js";
 
-    internal const string CanCopyScript =
-        "(function(){try{return typeof navigator!=='undefined'&&!!navigator.clipboard"
-        + "&&typeof navigator.clipboard.writeText==='function';}catch(e){return false;}})()";
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
 
-    /// <summary>
-    /// Build the JS snippet that opens the native sheet. It resolves — never
-    /// rejects — to one of three sentinels, so the .NET side can tell an
-    /// absent sheet from a dismissed one.
-    /// </summary>
-    internal static string BuildNativeShareScript(string url, string title, string text)
-        => "(function(){"
-            + "try{"
-            + "if(typeof navigator==='undefined'||typeof navigator.share!=='function')"
-            + $"return {JsonString(UnsupportedSentinel)};"
-            + $"return navigator.share({{url:{JsonString(url)},title:{JsonString(title)},text:{JsonString(text)}}})"
-            + $".then(function(){{return {JsonString(SharedSentinel)};}})"
-            // A rejection here is almost always the user dismissing the sheet,
-            // which is not an error and must not fall through to the list.
-            + $".catch(function(){{return {JsonString(DismissedSentinel)};}});"
-            + $"}}catch(e){{return {JsonString(UnsupportedSentinel)};}}"
-            + "})()";
-
-    /// <summary>
-    /// Build the JS snippet that writes the URL to the clipboard. Resolves to
-    /// <c>true</c> or <c>false</c>; an absent clipboard is <c>false</c>, not a
-    /// throw.
-    /// </summary>
-    internal static string BuildCopyScript(string url)
-        => "(function(){"
-            + "try{"
-            + "if(typeof navigator==='undefined'||!navigator.clipboard"
-            + "||typeof navigator.clipboard.writeText!=='function')return false;"
-            + $"return navigator.clipboard.writeText({JsonString(url)})"
-            + ".then(function(){return true;})"
-            + ".catch(function(){return false;});"
-            + "}catch(e){return false;}"
-            + "})()";
-
-    private static string JsonString(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
+    /// <summary>Lets the component's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

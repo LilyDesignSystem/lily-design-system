@@ -24,15 +24,17 @@ internal sealed class ScriptModule(IJSRuntime js, string path) : IAsyncDisposabl
         catch (Exception error) when (HasNoPage(error)) { return default; }
     }
 
-    /// <summary>Calls a function of the module for its effect.</summary>
-    public async Task CallVoidAsync(string name, params object?[] args)
+    /// <summary>Calls a function of the module for its effect. True when there was a page to run it.</summary>
+    public async Task<bool> CallVoidAsync(string name, params object?[] args)
     {
         try
         {
             var module = await LoadAsync();
-            if (module is not null) await module.InvokeVoidAsync(name, args);
+            if (module is null) return false;
+            await module.InvokeVoidAsync(name, args);
+            return true;
         }
-        catch (Exception error) when (HasNoPage(error)) { }
+        catch (Exception error) when (HasNoPage(error)) { return false; }
     }
 
     /// <summary>Lets the module go. A module that was never used was never loaded.</summary>

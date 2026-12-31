@@ -1,11 +1,10 @@
 // OrgEditor tests — one [Fact] per spec/index.md §6 clause.
 //
-// bUnit has no browser: the textarea's selection and the edited text travel over IJSRuntime
-// "eval". The selection script is answered with a canned [start, end]; the apply script is
-// recorded, and its argument is what the tests assert on.
+// bUnit has no browser: the textarea's selection and the edited text travel through the
+// component's module. readSelection is answered with a canned [start, end]; applyEdit is recorded, and its
+// arguments are what the tests assert on. What it does in the page: tests/js/.
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Bunit;
 using Microsoft.AspNetCore.Components;
@@ -16,6 +15,15 @@ namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
 public class OrgEditorTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
+    public OrgEditorTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(OrgEditor.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
+    }
+
     private static readonly Dictionary<string, string> AllLabels = new()
     {
         ["heading"] = "Heading",
@@ -45,9 +53,8 @@ public class OrgEditorTests : BunitContext
 
     private IRenderedComponent<OrgEditor> Render(Action<ComponentParameterCollectionBuilder<OrgEditor>>? more = null, string value = "hello world", int[]? selection = null, Dictionary<string, string>? labels = null)
     {
-        JSInterop.Mode = JSRuntimeMode.Loose;
         var sel = selection ?? new[] { 0, 5 };
-        JSInterop.Setup<int[]?>("eval", s => s.Arguments.Count > 0 && ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(sel);
+        Module.Setup<int[]?>("readSelection", _ => true).SetResult(sel);
         return Render<OrgEditor>(p =>
         {
             p.Add(c => c.Label, "Notes")
@@ -59,17 +66,18 @@ public class OrgEditorTests : BunitContext
         });
     }
 
-    private string? LastApplied() =>
-        JSInterop.Invocations.Where(i => i.Identifier == "eval" && ((string)i.Arguments[0]!).Contains("insertText"))
-            .Select(i => (string)i.Arguments[0]!).LastOrDefault();
-
-    private static string EscapeForScript(string text) => JsonSerializer.Serialize(text).Trim('"');
+    /// <summary>The last edit sent to the browser, or null: its text and the selection after it.</summary>
+    private (string Text, int Start, int End)? LastApplied() => Module.Invocations
+        .Where(i => i.Identifier == "applyEdit")
+        .Select(i => ((string, int, int)?)((string)i.Arguments[1]!, (int)i.Arguments[2]!, (int)i.Arguments[3]!))
+        .LastOrDefault();
 
     // Under Blazor Server the browser can go while a tool runs (tasks.md P99-T12).
     [Fact]
     public void A_circuit_that_drops_while_a_tool_runs_is_not_an_error()
     {
-        JSInterop.Setup<int[]?>("eval", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        Module.Setup<int[]?>("readSelection", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        Module.SetupVoid("applyEdit", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
         var changed = 0;
         var cut = Render<OrgEditor>(p => p
             .Add(c => c.Label, "Notes").Add(c => c.ToolbarLabel, "Formatting").Add(c => c.Labels, AllLabels)
@@ -172,8 +180,8 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=bold]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("*hello* world") + "\"", LastApplied());
-        Assert.Contains("setSelectionRange(1, 6)", LastApplied());
+        Assert.Equal("*hello* world", LastApplied()?.Text);
+        Assert.Equal((1, 6), (LastApplied()?.Start, LastApplied()?.End));
     }
 
     [Fact]
@@ -181,7 +189,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=italic]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("/hello/ world") + "\"", LastApplied());
+        Assert.Equal("/hello/ world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -189,7 +197,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=underline]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("_hello_ world") + "\"", LastApplied());
+        Assert.Equal("_hello_ world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -197,7 +205,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=strikethrough]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("+hello+ world") + "\"", LastApplied());
+        Assert.Equal("+hello+ world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -205,7 +213,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=code]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("~hello~ world") + "\"", LastApplied());
+        Assert.Equal("~hello~ world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -213,7 +221,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=verbatim]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("=hello= world") + "\"", LastApplied());
+        Assert.Equal("=hello= world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -221,8 +229,8 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "hello world", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=link]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("[[https://][hello]] world") + "\"", LastApplied());
-        Assert.Contains("setSelectionRange(2, 10)", LastApplied());
+        Assert.Equal("[[https://][hello]] world", LastApplied()?.Text);
+        Assert.Equal((2, 10), (LastApplied()?.Start, LastApplied()?.End));
     }
 
     [Fact]
@@ -230,7 +238,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.HeadingLevel, 2), value: "hello world", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=heading]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("** hello world") + "\"", LastApplied());
+        Assert.Equal("** hello world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -238,7 +246,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "* a", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=demote]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("** a") + "\"", LastApplied());
+        Assert.Equal("** a", LastApplied()?.Text);
     }
 
     [Fact]
@@ -247,7 +255,7 @@ public class OrgEditorTests : BunitContext
         var cut = Render(null, value: "* a", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=demote]").ClickAsync(new MouseEventArgs());
         await cut.Find("button[data-tool=promote]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* a") + "\"", LastApplied());
+        Assert.Equal("* a", LastApplied()?.Text);
     }
 
     [Fact]
@@ -255,7 +263,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* TODO Ship") + "\"", LastApplied());
+        Assert.Equal("* TODO Ship", LastApplied()?.Text);
     }
 
     [Fact]
@@ -264,7 +272,7 @@ public class OrgEditorTests : BunitContext
         var cut = Render(null, value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* DONE Ship") + "\"", LastApplied());
+        Assert.Equal("* DONE Ship", LastApplied()?.Text);
     }
 
     [Fact]
@@ -274,7 +282,7 @@ public class OrgEditorTests : BunitContext
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ship") + "\"", LastApplied());
+        Assert.Equal("* Ship", LastApplied()?.Text);
     }
 
     [Fact]
@@ -282,7 +290,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.TodoKeywords, new[] { "NEXT", "DONE" }), value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=todo]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* NEXT Ship") + "\"", LastApplied());
+        Assert.Equal("* NEXT Ship", LastApplied()?.Text);
     }
 
     [Fact]
@@ -290,7 +298,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=priority]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* [#A] Ship") + "\"", LastApplied());
+        Assert.Equal("* [#A] Ship", LastApplied()?.Text);
     }
 
     [Fact]
@@ -298,8 +306,8 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "* Ship\nbody", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=scheduled]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ship\nSCHEDULED: <2026-10-24 Sat>\nbody") + "\"", LastApplied());
-        Assert.Contains("setSelectionRange(19, 33)", LastApplied());
+        Assert.Equal("* Ship\nSCHEDULED: <2026-10-24 Sat>\nbody", LastApplied()?.Text);
+        Assert.Equal((19, 33), (LastApplied()?.Start, LastApplied()?.End));
     }
 
     [Fact]
@@ -308,7 +316,7 @@ public class OrgEditorTests : BunitContext
         var cut = Render(null, value: "* Ship\nbody", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=scheduled]").ClickAsync(new MouseEventArgs());
         await cut.Find("button[data-tool=scheduled]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ship\nbody") + "\"", LastApplied());
+        Assert.Equal("* Ship\nbody", LastApplied()?.Text);
     }
 
     [Fact]
@@ -316,7 +324,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=deadline]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ship\nDEADLINE: <2026-10-24 Sat>") + "\"", LastApplied());
+        Assert.Equal("* Ship\nDEADLINE: <2026-10-24 Sat>", LastApplied()?.Text);
     }
 
     [Fact]
@@ -324,7 +332,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "due ", selection: new[] { 4, 4 });
         await cut.Find("button[data-tool=timestamp]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("due <2026-10-24 Sat>") + "\"", LastApplied());
+        Assert.Equal("due <2026-10-24 Sat>", LastApplied()?.Text);
     }
 
     [Fact]
@@ -332,7 +340,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "a\nb", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=bulletList]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("- a\n- b") + "\"", LastApplied());
+        Assert.Equal("- a\n- b", LastApplied()?.Text);
     }
 
     [Fact]
@@ -340,7 +348,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "a\nb", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=numberedList]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("1. a\n2. b") + "\"", LastApplied());
+        Assert.Equal("1. a\n2. b", LastApplied()?.Text);
     }
 
     [Fact]
@@ -348,8 +356,8 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "x", selection: new[] { 0, 1 });
         await cut.Find("button[data-tool=quote]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("#+BEGIN_QUOTE\nx\n#+END_QUOTE") + "\"", LastApplied());
-        Assert.Contains("setSelectionRange(14, 15)", LastApplied());
+        Assert.Equal("#+BEGIN_QUOTE\nx\n#+END_QUOTE", LastApplied()?.Text);
+        Assert.Equal((14, 15), (LastApplied()?.Start, LastApplied()?.End));
     }
 
     [Fact]
@@ -357,7 +365,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "x = 1", selection: new[] { 0, 5 });
         await cut.Find("button[data-tool=sourceBlock]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("#+BEGIN_SRC\nx = 1\n#+END_SRC") + "\"", LastApplied());
+        Assert.Equal("#+BEGIN_SRC\nx = 1\n#+END_SRC", LastApplied()?.Text);
     }
 
     [Fact]
@@ -365,7 +373,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.PropertyKey, "CUSTOM_ID"), value: "* Ship", selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=property]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ship\n:PROPERTIES:\n:CUSTOM_ID: \n:END:") + "\"", LastApplied());
+        Assert.Equal("* Ship\n:PROPERTIES:\n:CUSTOM_ID: \n:END:", LastApplied()?.Text);
     }
 
     [Fact]
@@ -373,7 +381,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.DrawerName, "NOTES"), value: "note", selection: new[] { 0, 4 });
         await cut.Find("button[data-tool=drawer]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript(":NOTES:\nnote\n:END:") + "\"", LastApplied());
+        Assert.Equal(":NOTES:\nnote\n:END:", LastApplied()?.Text);
     }
 
     [Fact]
@@ -381,7 +389,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(null, value: "Ada Lovelace", selection: new[] { 0, 12 });
         await cut.Find("button[data-tool=contact]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ada Lovelace\n:PROPERTIES:\n:EMAIL: \n:PHONE: \n:ADDRESS: \n:BIRTHDAY: \n:END:") + "\"", LastApplied());
+        Assert.Equal("* Ada Lovelace\n:PROPERTIES:\n:EMAIL: \n:PHONE: \n:ADDRESS: \n:BIRTHDAY: \n:END:", LastApplied()?.Text);
     }
 
     [Fact]
@@ -389,7 +397,7 @@ public class OrgEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.ContactProperties, new[] { "NICKNAME" }), value: "Ada", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=contact]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"" + EscapeForScript("* Ada\n:PROPERTIES:\n:NICKNAME: \n:END:") + "\"", LastApplied());
+        Assert.Equal("* Ada\n:PROPERTIES:\n:NICKNAME: \n:END:", LastApplied()?.Text);
     }
 
     [Fact]
@@ -413,14 +421,6 @@ public class OrgEditorTests : BunitContext
     }
 
     [Fact]
-    public async Task The_apply_script_asks_the_browser_to_keep_native_undo()
-    {
-        var cut = Render();
-        await cut.Find("button[data-tool=italic]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("execCommand('insertText'", LastApplied());
-    }
-
-    [Fact]
     public async Task Typing_updates_the_value_and_reports_it()
     {
         string? reported = null;
@@ -432,21 +432,10 @@ public class OrgEditorTests : BunitContext
     [Fact]
     public async Task Without_Today_the_date_is_the_local_date()
     {
-        JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.Setup<int[]?>("eval", s => ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(new[] { 0, 0 });
+        Module.Setup<int[]?>("readSelection", _ => true).SetResult(new[] { 0, 0 });
         var cut = Render<OrgEditor>(p => p.Add(c => c.Label, "N").Add(c => c.ToolbarLabel, "F").Add(c => c.Labels, AllLabels).Add(c => c.Value, "x"));
         await cut.Find("button[data-tool=timestamp]").ClickAsync(new MouseEventArgs());
-        Assert.Matches(@"<\d{4}-\d{2}-\d{2} (Sun|Mon|Tue|Wed|Thu|Fri|Sat)>x", LastApplied()!.Replace("\\u003C", "<").Replace("\\u003E", ">"));
-    }
-
-    [Fact]
-    public async Task The_script_text_is_escaped_as_a_JavaScript_string()
-    {
-        var cut = Render(value: "say \"hi\"\n</script>", selection: new[] { 0, 0 });
-        await cut.Find("button[data-tool=quote]").ClickAsync(new MouseEventArgs());
-        var script = LastApplied()!;
-        Assert.Contains("\\u0022hi\\u0022", script);
-        Assert.DoesNotContain("</script>", script);
+        Assert.Matches(@"<\d{4}-\d{2}-\d{2} (Sun|Mon|Tue|Wed|Thu|Fri|Sat)>x", LastApplied()!.Value.Text);
     }
 
     // ---- keyboard ----
@@ -528,7 +517,7 @@ public class OrgEditorTests : BunitContext
     public async Task ToolbarReadsInheritedDirectionWhenNoDirIsSet()
     {
         var cut = Render();
-        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true).SetResult(true);
+        Module.Setup<bool>("toolbarIsRtl", _ => true).SetResult(true);
         await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowLeft" });
         Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
     }
@@ -537,7 +526,7 @@ public class OrgEditorTests : BunitContext
     public async Task ToolbarKeepsWorkingWhenDirectionLookupIsUnavailable()
     {
         var cut = Render();
-        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true)
+        Module.Setup<bool>("toolbarIsRtl", _ => true)
             .SetException(new Microsoft.JSInterop.JSException("Script execution blocked"));
         await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
         Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));

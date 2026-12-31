@@ -6,7 +6,7 @@ using Microsoft.JSInterop;
 namespace LilyDesignSystem.Blazor.Helpers;
 
 /// <summary>Code-behind for <c>OrgEditor.razor</c>. Contract: <c>spec/index.md</c>.</summary>
-public partial class OrgEditor : ComponentBase
+public partial class OrgEditor : ComponentBase, IAsyncDisposable
 {
     private static int _counter;
     private readonly string _generatedId;
@@ -125,38 +125,29 @@ public partial class OrgEditor : ComponentBase
 
     private static string IconPath(string tool) => Icons.TryGetValue(tool, out var d) ? d : "";
 
-    // ---- Browser access (IJSRuntime "eval", from event handlers only) ----
+    // ---- Browser access, from event handlers only ----
 
-    internal static string BuildSelectionScript(string id) =>
-        $"(() => {{ const e = document.getElementById({JsonSerializer.Serialize(id)}); return e ? [e.selectionStart, e.selectionEnd] : null; }})()";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.OrgEditor/OrgEditor.razor.js";
 
-    /// <summary>
-    /// Replace the text through the editing pipeline where the browser has one, so native undo / redo
-    /// keeps working; otherwise set it directly; then restore the selection.
-    /// </summary>
-    internal static string BuildApplyScript(string id, string text, int start, int end) =>
-        "(() => { const e = document.getElementById(" + JsonSerializer.Serialize(id) + "); if (!e) return;" +
-        " const t = " + JsonSerializer.Serialize(text) + "; e.focus(); e.select();" +
-        " let ok = false; try { ok = typeof document.execCommand === 'function' && document.execCommand('insertText', false, t); } catch (_) {}" +
-        " if (!ok || e.value !== t) { e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }" +
-        " e.setSelectionRange(" + start + ", " + end + "); })()";
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the component's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     private async Task RunAsync(string tool)
     {
         if (Disabled || ReadOnly) return;
-        try
-        {
-            var selection = await JS.InvokeAsync<int[]?>("eval", BuildSelectionScript(TextareaId));
-            var text = Value ?? "";
-            var start = selection is { Length: 2 } ? Math.Clamp(selection[0], 0, text.Length) : text.Length;
-            var end = selection is { Length: 2 } ? Math.Clamp(selection[1], start, text.Length) : text.Length;
-            var edit = OrgFormat.ApplyTool(tool, text, start, end, Options());
-            if (edit.Text == text && edit.Start == start && edit.End == end) return;
-            await JS.InvokeVoidAsync("eval", BuildApplyScript(TextareaId, edit.Text, edit.Start, edit.End));
-            await SetValueAsync(edit.Text);
-        }
+        var selection = await Script.CallAsync<int[]?>("readSelection", TextareaId);
+        var text = Value ?? "";
+        var start = selection is { Length: 2 } ? Math.Clamp(selection[0], 0, text.Length) : text.Length;
+        var end = selection is { Length: 2 } ? Math.Clamp(selection[1], start, text.Length) : text.Length;
+        var edit = OrgFormat.ApplyTool(tool, text, start, end, Options());
+        if (edit.Text == text && edit.Start == start && edit.End == end) return;
+        var applied = await Script.CallVoidAsync("applyEdit", TextareaId, edit.Text, edit.Start, edit.End);
         // Under Blazor Server the browser can go while a tool runs: no page is left to update (tasks.md P99-T12).
-        catch (JSDisconnectedException) { }
+        if (applied) await SetValueAsync(edit.Text);
     }
 
     private async Task OnInputAsync(ChangeEventArgs e) => await SetValueAsync(e.Value?.ToString() ?? "");
@@ -179,12 +170,10 @@ public partial class OrgEditor : ComponentBase
             if (!rtl && !string.Equals(dir, "ltr", StringComparison.OrdinalIgnoreCase))
             {
                 // The page may supply direction through an ancestor or a stylesheet.
-                var id = JsonSerializer.Serialize(TextareaId);
                 try
                 {
-                    rtl = await JS.InvokeAsync<bool>("eval", $"(() => {{ const bar = document.getElementById({id})?.previousElementSibling; return !!bar && getComputedStyle(bar).direction === 'rtl'; }})()");
+                    rtl = await Script.CallAsync<bool>("toolbarIsRtl", TextareaId);
                 }
-                catch (JSDisconnectedException) { return; }
                 // If the browser blocks the lookup, retain the default arrow behavior.
                 catch (JSException) { rtl = false; }
             }

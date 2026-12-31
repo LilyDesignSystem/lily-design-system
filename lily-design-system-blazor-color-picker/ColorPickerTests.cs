@@ -1,7 +1,7 @@
 // ColorPicker tests — one or more [Fact] per spec/index.md rule.
 //
-// bUnit has no browser: the one listener the component installs (BuildKeysScript) travels over IJSRuntime "eval"
-// and is recorded, not run; focus moves are recorded as FocusAsync invocations.
+// bUnit has no browser: the one listener the component installs (watchKeys in its module) is recorded,
+// not run, and is tested in tests/js/color-picker.test.mjs; focus moves are recorded as FocusAsync invocations.
 using System.Collections.Generic;
 using System.Linq;
 using AngleSharp.Dom;
@@ -14,6 +14,15 @@ namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
 public class ColorPickerTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
+    public ColorPickerTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(ColorPicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
+    }
+
     private static readonly ColorPickerLabels Words = new()
     {
         Picker = "Text colour",
@@ -146,11 +155,7 @@ public class ColorPickerTests : BunitContext
     public void InstallsTheKeyListenerOnceAfterTheFirstRender()
     {
         var cut = Render();
-        var scripts = JSInterop.Invocations.Where(i => i.Identifier == "eval").Select(i => (string)i.Arguments[0]!).ToList();
-        Assert.Single(scripts);
-        Assert.Contains(Root(cut).GetAttribute("id")!, scripts[0]);
-        Assert.Contains("'ArrowDown'", scripts[0]);
-        Assert.Contains("'Enter'", scripts[0]);
+        Assert.Equal(Root(cut).GetAttribute("id"), Assert.Single(Module.Invocations, i => i.Identifier == "watchKeys").Arguments[0]);
     }
 
     [Fact]

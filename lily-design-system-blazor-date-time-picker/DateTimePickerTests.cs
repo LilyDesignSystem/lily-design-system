@@ -64,10 +64,14 @@ public class DateTimePickerTests : BunitContext, IDisposable
         Meridiem = "Half",
     };
 
+    private readonly BunitJSModuleInterop Module;
+
     public DateTimePickerTests()
     {
         DateTimePicker.NowProvider = () => Today;
         JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(DateTimePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     public new void Dispose()
@@ -1537,9 +1541,7 @@ public class DateTimePickerTests : BunitContext, IDisposable
         // tasks.md P72-T1: the field's custom validity is set from the rejected edit, so the form will not submit.
         var cut = Render(p => p.Add(x => x.Value, "2026-12-07"));
         string Validity() => cut.Instance.ValidityMessage;
-        bool Sent(string message) => JSInterop.Invocations.Any(i => i.Identifier == "eval"
-            && i.Arguments.Count > 0 && i.Arguments[0] is string s && s.Contains("setCustomValidity")
-            && s.Contains(System.Text.Json.JsonSerializer.Serialize(message)));
+        bool Sent(string message) => Module.Invocations.Any(i => i.Identifier == "setValidity" && (string?)i.Arguments[1] == message);
         Assert.Equal("", Validity());
         await Field(cut).InputAsync(new ChangeEventArgs { Value = "31/02/2026" });
         await Field(cut).BlurAsync(new FocusEventArgs());
@@ -1553,7 +1555,7 @@ public class DateTimePickerTests : BunitContext, IDisposable
         await Field(cut).InputAsync(new ChangeEventArgs { Value = "08/12/2026" });
         await Field(cut).BlurAsync(new FocusEventArgs());
         Assert.Equal("", Validity());
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0] is string s && s.EndsWith("setCustomValidity(\"\")"));
+        Assert.True(Sent(""));
     }
 
     [Theory]
@@ -1826,7 +1828,7 @@ public class DateTimePickerTests : BunitContext, IDisposable
     [Fact]
     public async Task Section_7_107_Focus_Moving_Inside_The_Picker_Does_Not_Close_The_Dialog_And_Leaving_It_Does()
     {
-        var left = JSInterop.Setup<bool>("eval", i => i.Arguments[0] is string s && s.Contains("root.contains(document.activeElement)"));
+        var left = Module.Setup<bool>("focusLeft", _ => true);
         left.SetResult(false);
         var cut = Render(p => p.Add(x => x.Value, "2026-03-18"));
         await OpenAsync(cut);
@@ -1840,14 +1842,10 @@ public class DateTimePickerTests : BunitContext, IDisposable
     [Fact]
     public async Task Section_7_109_Every_Tab_Is_Moved_By_The_Trap_Not_Only_Those_At_The_Two_Ends()
     {
-        // bUnit has no focus model, so the script is pinned here and its behaviour is checked in browsers.
+        // What the listener does with each Tab: tests/js/date-time-picker.test.mjs.
         var cut = Render(p => p.Add(x => x.Value, "2026-03-18"));
         await OpenAsync(cut);
-        var script = JSInterop.Invocations["eval"].Select(i => i.Arguments[0] as string).First(s => s!.Contains("__lilyDateTimePickerTrap"))!;
-        Assert.Contains("e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey", script);
-        Assert.Contains("e.preventDefault();var n=focusable.length", script);
-        Assert.Contains("if(document.activeElement===focusable[index])return;", script);
-        Assert.DoesNotContain("active===last", script);
+        Assert.Equal(Dialog(cut).Id, Assert.Single(Module.Invocations, i => i.Identifier == "trapFocus").Arguments[0]);
     }
 
     /// <summary>What a form would send for the picker now: the date, then the time zone; null when its input is disabled.</summary>

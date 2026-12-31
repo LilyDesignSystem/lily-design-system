@@ -5,6 +5,11 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
+  file of the package, `_content/LilyDesignSystem.Blazor.ColorPicker/ColorPicker.razor.js`, instead of text run through `eval`,
+  which such a policy stopped. Your app must serve static web assets, as the Blazor templates do. A script that cannot be loaded,
+  or that fails, now raises a `JSException` instead of being ignored.
+
 ## 0.2.0 — 2026-12-16
 
 - Released to NuGet with the changes made in `lily-design-system-blazor-color-picker/` since 0.1.1; see the monorepo history for this directory.

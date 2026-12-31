@@ -827,32 +827,14 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         var message = ValidityMessage;
         if (message == _sentValidity) return;
         _sentValidity = message;
-        try
-        {
-            await JS.InvokeVoidAsync("eval", BuildSetValidityScript(FieldId, message));
-        }
-        catch
-        {
-            // Prerender, or JS interop unavailable: aria-invalid still marks the field.
-        }
+        await Script.CallVoidAsync("setValidity", FieldId, message);
     }
-
-    internal static string BuildSetValidityScript(string fieldId, string message)
-        => $"document.getElementById({JsonString(fieldId)})?.setCustomValidity({JsonString(message)})";
 
     private async Task InstallFocusTrapAsync()
     {
         if (_trapInstalled) return;
         _trapInstalled = true;
-        try
-        {
-            await JS.InvokeVoidAsync("eval", BuildInstallFocusTrapScript(DialogId));
-        }
-        catch
-        {
-            // Prerender, or JS interop unavailable. The dialog still works
-            // by keyboard; only the Tab wraparound is unavailable.
-        }
+        await Script.CallVoidAsync("trapFocus", DialogId);
     }
 
     private static async Task TryFocusAsync(ElementReference element)
@@ -868,9 +850,14 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
         }
     }
 
-    /// <summary>No persistent interop to release; the Tab-trap listener is
-    /// scoped to the dialog element and is garbage-collected with it.</summary>
-    public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.DateTimePicker/DateTimePicker.razor.js";
+
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the script module go; the Tab listener goes with the dialog element.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     // -------------------------------------------------------------------
     // Today / default time — routed through NowProvider for testability.
@@ -1273,24 +1260,8 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     private async Task OnRootFocusOutAsync()
     {
         if (!_open) return;
-        bool left;
-        try
-        {
-            left = await JS.InvokeAsync<bool>("eval", BuildFocusLeftScript(RootId));
-        }
-        catch
-        {
-            // JS interop has gone (the circuit is closing): nothing to dismiss.
-            left = false;
-        }
-        if (left) CloseDialog(false);
+        if (await Script.CallAsync<bool>("focusLeft", RootId)) CloseDialog(false);
     }
-
-    internal static string BuildFocusLeftScript(string rootId)
-        => "new Promise(function(done){setTimeout(function(){"
-            + $"var root=document.getElementById({JsonString(rootId)});"
-            + "done(!!root&&!root.contains(document.activeElement));"
-            + "},0);})";
 
     // -------------------------------------------------------------------
     // Text field.
@@ -2025,58 +1996,6 @@ public partial class DateTimePicker : ComponentBase, IAsyncDisposable
     // -------------------------------------------------------------------
     // JS interop scripts. Exposed to the test project for direct assertion.
     // -------------------------------------------------------------------
-
-    /// <summary>
-    /// Build the script that installs a real Tab focus trap on the dialog.
-    /// This is the one piece of behaviour Blazor's declarative
-    /// <c>@onkeydown</c> genuinely cannot provide: whether Tab's default
-    /// action should be prevented depends on <c>document.activeElement</c>
-    /// at the moment of the keypress, which is only knowable synchronously
-    /// in the browser. Idempotent per dialog element (guarded by a marker
-    /// property), and needs no callback into .NET: it only ever moves focus.
-    /// It moves every Tab, not only those at the two ends, as the canonical
-    /// Svelte <c>onDialogKeydown</c> does: Safari's Tab skips buttons, so it
-    /// passed the last button without stopping there and left the dialog. A
-    /// control hidden with CSS takes no focus, so the next one is tried.
-    /// </summary>
-    internal static string BuildInstallFocusTrapScript(string dialogId)
-        => "(function(){"
-            + $"var dialog=document.getElementById({JsonString(dialogId)});"
-            + "if(!dialog||dialog.__lilyDateTimePickerTrap)return;"
-            + "dialog.__lilyDateTimePickerTrap=true;"
-            + "dialog.addEventListener('keydown',function(e){"
-            + "if(e.key!=='Tab'||e.defaultPrevented||e.isComposing||e.keyCode===229||e.altKey||e.ctrlKey||e.metaKey)return;"
-            + "var focusable=dialog.querySelectorAll('button:not([disabled]):not([tabindex=\"-1\"]), select:not([disabled])');"
-            + "if(focusable.length===0)return;"
-            + "e.preventDefault();"
-            + "var n=focusable.length,step=e.shiftKey?-1:1,index=Array.prototype.indexOf.call(focusable,document.activeElement);"
-            + "if(index<0&&e.shiftKey)index=0;"
-            + "for(var i=0;i<n;i++){index=(index+step+n)%n;focusable[index].focus();if(document.activeElement===focusable[index])return;}"
-            + "});"
-            + "})()";
-
-    private static string JsonString(string s)
-    {
-        var sb = new StringBuilder(s.Length + 2);
-        sb.Append('"');
-        foreach (var c in s)
-        {
-            switch (c)
-            {
-                case '"': sb.Append("\\\""); break;
-                case '\\': sb.Append("\\\\"); break;
-                case '\n': sb.Append("\\n"); break;
-                case '\r': sb.Append("\\r"); break;
-                case '\t': sb.Append("\\t"); break;
-                default:
-                    if (c < 0x20) sb.Append($"\\u{(int)c:X4}");
-                    else sb.Append(c);
-                    break;
-            }
-        }
-        sb.Append('"');
-        return sb.ToString();
-    }
 
     // -------------------------------------------------------------------
     // Tooltip — spec/index.md §4.2 "Tooltip". Purely visual; the text is

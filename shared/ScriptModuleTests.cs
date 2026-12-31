@@ -74,8 +74,9 @@ public class ScriptModuleTests
         var js = new Runtime(() => ready ? new Module(() => "yes") : throw error);
         var script = new ScriptModule(js, "./x.js");
         Assert.Null(await script.CallAsync<string>("a"));
-        await script.CallVoidAsync("a");
+        Assert.False(await script.CallVoidAsync("a"));
         ready = true;
+        Assert.True(await script.CallVoidAsync("a"));
         Assert.Equal("yes", await script.CallAsync<string>("a"));
     }
 
@@ -85,7 +86,7 @@ public class ScriptModuleTests
     {
         var script = new ScriptModule(new Runtime(() => new Module(() => throw error)), "./x.js");
         Assert.False(await script.CallAsync<bool>("a"));
-        await script.CallVoidAsync("a");
+        Assert.False(await script.CallVoidAsync("a"));
     }
 
     [Fact]

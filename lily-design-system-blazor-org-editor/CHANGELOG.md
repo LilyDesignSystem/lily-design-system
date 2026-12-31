@@ -5,6 +5,12 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
+  file of the package, `_content/LilyDesignSystem.Blazor.OrgEditor/OrgEditor.razor.js`, instead of text run through `eval`,
+  which such a policy stopped. Your app must serve static web assets, as the Blazor templates do. A script that cannot be loaded,
+  or that fails, now raises a `JSException` instead of being ignored.
+- A tool used after the browser has gone changes nothing, whichever step the page was lost at.
+
 ## 0.2.1 — 2026-12-27
 
 - **Fixed:** Modified toolbar navigation keys remain available to the browser.

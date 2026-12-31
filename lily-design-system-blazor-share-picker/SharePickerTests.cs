@@ -13,7 +13,7 @@
 //    See RefMap below.
 //
 // 2. The browser APIs. The component reaches navigator.share and
-//    navigator.clipboard through IJSRuntime "eval". bUnit's Loose mode returns
+//    navigator.clipboard through its module. bUnit's Loose mode returns
 //    default(T) for any unmatched call, so the baseline with no setup is
 //    null (-> Unsupported) for the share script and false for the copy script:
 //    a browser with neither API. That is deliberately the same baseline the
@@ -58,42 +58,34 @@ public class SharePickerTests : BunitContext
         },
     };
 
+    private readonly BunitJSModuleInterop Module;
+
     public SharePickerTests()
     {
-        // Loose so the eval and focus calls do not throw. With no explicit
-        // setup, eval yields default(T): no share sheet, no clipboard.
+        // Loose so the module and focus calls do not throw. With no explicit
+        // setup, a call yields default(T): no share sheet, no clipboard.
         JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(SharePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     // =================================================================
     // Harness
     // =================================================================
 
-    private static bool IsShareScript(JSRuntimeInvocation inv)
-        => inv.Identifier == "eval"
-            && inv.Arguments.Count > 0
-            && inv.Arguments[0] is string s
-            && s.Contains("navigator.share(");
-
-    private static bool IsCopyScript(JSRuntimeInvocation inv)
-        => inv.Identifier == "eval"
-            && inv.Arguments.Count > 0
-            && inv.Arguments[0] is string s
-            && s.Contains("navigator.clipboard.writeText(");
-
     /// <summary>Install a fake native share sheet resolving to a sentinel.</summary>
     private void StubNativeShare(string sentinel)
-        => JSInterop.Setup<string?>("eval", IsShareScript).SetResult(sentinel);
+        => Module.Setup<string?>("share", _ => true).SetResult(sentinel);
 
     /// <summary>Install a fake async clipboard that succeeds or fails.</summary>
     private void StubClipboard(bool succeed)
-        => JSInterop.Setup<bool>("eval", IsCopyScript).SetResult(succeed);
+        => Module.Setup<bool>("copy", _ => true).SetResult(succeed);
 
     private IReadOnlyList<JSRuntimeInvocation> ShareCalls()
-        => JSInterop.Invocations.Where(IsShareScript).ToList();
+        => Module.Invocations.Where(i => i.Identifier == "share").ToList();
 
     private IReadOnlyList<JSRuntimeInvocation> CopyCalls()
-        => JSInterop.Invocations.Where(IsCopyScript).ToList();
+        => Module.Invocations.Where(i => i.Identifier == "copy").ToList();
 
     private IReadOnlyList<string> FocusedRefIds()
         => JSInterop.Invocations
@@ -362,9 +354,7 @@ public class SharePickerTests : BunitContext
         cut.Find("button.share-picker-copy").Click();
 
         var call = Assert.Single(CopyCalls());
-        // The script the component sent carries the URL it meant to write.
-        Assert.Equal(SharePicker.BuildCopyScript(UrlUnderTest), (string)call.Arguments[0]!);
-        Assert.Contains($"\"{UrlUnderTest}\"", (string)call.Arguments[0]!);
+        Assert.Equal(UrlUnderTest, call.Arguments[0]);
 
         Assert.Equal(UrlUnderTest, copied);
     }
@@ -417,7 +407,7 @@ public class SharePickerTests : BunitContext
     {
         // No StubClipboard: the copy script is unmatched, so it resolves
         // false — a browser with no navigator.clipboard at all.
-        JSInterop.Setup<bool>("eval", inv => (string)inv.Arguments[0]! == SharePicker.CanCopyScript)
+        Module.Setup<bool>("canCopy", _ => true)
             .SetResult(false);
         Assert.False(await SharePicker.CanCopyAsync(JSInterop.JSRuntime));
 
@@ -444,7 +434,7 @@ public class SharePickerTests : BunitContext
         // Unmatched -> false: no sheet.
         Assert.False(await SharePicker.CanShareNativelyAsync(JSInterop.JSRuntime));
 
-        JSInterop.Setup<bool>("eval", inv => (string)inv.Arguments[0]! == SharePicker.CanShareScript)
+        Module.Setup<bool>("canShare", _ => true)
             .SetResult(true);
 
         Assert.True(await SharePicker.CanShareNativelyAsync(JSInterop.JSRuntime));
@@ -468,10 +458,7 @@ public class SharePickerTests : BunitContext
         cut.Find("button.share-picker-button").Click();
 
         var call = Assert.Single(ShareCalls());
-        var script = (string)call.Arguments[0]!;
-        Assert.Contains($"url:\"{UrlUnderTest}\"", script);
-        Assert.Contains("title:\"Hello\"", script);
-        Assert.Contains("text:\"Body\"", script);
+        Assert.Equal(new object?[] { UrlUnderTest, "Hello", "Body" }, call.Arguments);
 
         Assert.Equal(UrlUnderTest, shared);
         // The list must NOT also open.
@@ -1001,12 +988,13 @@ public class SharePickerTests : BunitContext
 
 public class SharePickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public SharePickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(SharePicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<SharePicker> Render(Action<ComponentParameterCollectionBuilder<SharePicker>>? configure = null)

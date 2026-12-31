@@ -14,9 +14,9 @@
     role override, so middle-click, open-in-new-tab and copy-link-address
     keep working. Copy is a genuine action, so it is a <button>.
 
-    All browser APIs are reached through IJSRuntime "eval" from event
+    All browser APIs are reached through SharePicker.razor.js from event
     handlers, and focus moves are deferred to OnAfterRenderAsync, so the
-    component is SSR / prerender safe and ships no JS file.
+    component is SSR / prerender safe.
 *@
 
 <div class="@RootClass"

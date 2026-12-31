@@ -1,5 +1,5 @@
 // FilterBuilder tests — the C# port of the canonical Svelte Filter.test.ts (§8.1–§8.29). Selectors are read from the rendered markup.
-// What Blazor cannot do is not tested (no conditional preventDefault; focus moves by JS eval, which bUnit only records).
+// What Blazor cannot do is not tested (no conditional preventDefault; focus moves in the module, which bUnit only records).
 
 using System.Collections.Generic;
 using System.Linq;
@@ -77,10 +77,13 @@ public class FilterBuilderTests : BunitContext
     private static FilterRule Rule(string field, string op, object? value = null, object? value2 = null) => new($"r-{field}-{op}", field, op, value, value2);
     private static FilterGroup Start(params FilterNode[] children) => new("root", "and", false, children);
 
+    private readonly BunitJSModuleInterop Module;
+
     public FilterBuilderTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
+        Module = JSInterop.SetupModule(FilterBuilder.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<FilterBuilder> Render(FilterGroup? value = null, Action<ComponentParameterCollectionBuilder<FilterBuilder>>? configure = null, List<FilterGroup>? changes = null, IReadOnlyList<FilterField>? fields = null, FilterLabels? labels = null)
@@ -180,7 +183,7 @@ public class FilterBuilderTests : BunitContext
         Assert.Single(added);
         Assert.Equal(("name", "contains"), (added[0].Field, added[0].Operator));
         Assert.Equal("Condition 1 added", Status(cut));
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains("data-filter-field"));
+        Assert.Contains(Module.Invocations, i => i.Identifier == "focusOn" && i.Arguments[0]!.ToString()!.Contains("data-filter-field"));
     }
 
     [Fact]
@@ -264,7 +267,7 @@ public class FilterBuilderTests : BunitContext
         ByText(cut, "Remove condition 1").Click();
         Assert.Single(FilterModel.RulesOf(changes[0]));
         Assert.Equal("Condition 1 removed", Status(cut));
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains("data-filter-add-rule"));
+        Assert.Contains(Module.Invocations, i => i.Identifier == "focusOn" && i.Arguments[0]!.ToString()!.Contains("data-filter-add-rule"));
     }
 
     [Fact]
@@ -502,7 +505,7 @@ public class FilterBuilderTests : BunitContext
         Assert.Equal("Conditions: 0", cut.Find(".filter-summary").TextContent);
         Assert.Equal("All conditions removed", Status(cut));
         Assert.Empty(cut.FindAll(".filter-clear-all"));
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains("data-filter-add-rule") && i.Arguments[0]!.ToString()!.Contains("root"));
+        Assert.Contains(Module.Invocations, i => i.Identifier == "focusOn" && i.Arguments[0]!.ToString()!.Contains("data-filter-add-rule") && i.Arguments[0]!.ToString()!.Contains("root"));
     }
 
     [Fact]
@@ -534,7 +537,7 @@ public class FilterBuilderTests : BunitContext
         Assert.Equal("Conditions restored", Status(cut));
         Assert.Empty(cut.FindAll(".filter-undo-clear-all"));
         Assert.Single(cut.FindAll(".filter-clear-all"));
-        Assert.Contains(JSInterop.Invocations, i => i.Identifier == "eval" && i.Arguments[0]!.ToString()!.Contains(".filter-clear-all"));
+        Assert.Contains(Module.Invocations, i => i.Identifier == "focusOn" && i.Arguments[0]!.ToString()!.Contains(".filter-clear-all"));
     }
 
     [Fact]

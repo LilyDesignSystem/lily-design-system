@@ -61,6 +61,11 @@
     <ProjectReference Include="..\lily-design-system-blazor-headless\src\LilyBlazorHeadless\LilyBlazorHeadless.csproj" />
   </ItemGroup>
 
+  <!-- Loads SharePicker.razor.js; the same file in every helper with a script (tasks.md P108-T1). -->
+  <ItemGroup>
+    <Compile Include="..\shared\ScriptModule.cs" Link="ScriptModule.cs" />
+  </ItemGroup>
+
   <!-- This package's test project (tests/) exercises internal static helpers
        (e.g. BuildNativeShareScript) directly. -->
   <ItemGroup>

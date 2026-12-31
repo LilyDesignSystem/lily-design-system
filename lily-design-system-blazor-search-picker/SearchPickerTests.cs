@@ -18,13 +18,13 @@
 //    stubbing location.assign.
 //
 // 3. "Has focus really left?" The root's focusout asks the browser through
-//    IJSRuntime "eval" (SearchPicker.FocusLeftScript). Loose mode returns
+//    its module's focusLeft. Loose mode returns
 //    default(bool) = false for an unmatched call — "not a confirmed
 //    departure", which keeps the panel open, exactly like the canonical
 //    rule for a focusout with no relatedTarget — and individual tests stub
 //    it true to model a confirmed departure. What the script itself
 //    decides (real element outside → left; <body> → wait for the causing
-//    click) runs in a browser, not in bUnit; the tests pin its shape.
+//    click) is tested against a DOM in tests/js/search-picker.test.mjs.
 
 using System.Threading.Tasks;
 using System;
@@ -52,25 +52,23 @@ public class SearchPickerTests : BunitContext
     /// <summary>The interop identifier ElementReference.FocusAsync() uses.</summary>
     private const string FocusIdentifier = "Blazor._internal.domWrapper.focus";
 
+    private readonly BunitJSModuleInterop Module;
+
     public SearchPickerTests()
     {
-        // Loose so the focus and eval calls do not throw.
+        // Loose so the focus and module calls do not throw.
         JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(SearchPicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     // =================================================================
     // Harness
     // =================================================================
 
-    private static bool IsFocusLeftScript(JSRuntimeInvocation inv)
-        => inv.Identifier == "eval"
-            && inv.Arguments.Count > 0
-            && inv.Arguments[0] is string s
-            && s.Contains("document.activeElement");
-
     /// <summary>Make the browser answer whether focus has really left the root.</summary>
     private void StubFocusLeft(bool left)
-        => JSInterop.Setup<bool>("eval", IsFocusLeftScript).SetResult(left);
+        => Module.Setup<bool>("focusLeft", _ => true).SetResult(left);
 
     private IReadOnlyList<JSRuntimeInvocation> FocusCalls()
         => JSInterop.Invocations.Where(i => i.Identifier == FocusIdentifier).ToList();
@@ -475,7 +473,7 @@ public class SearchPickerTests : BunitContext
     // §7.17 — Clicking outside closes the panel.
     //
     // DEVIATION (spec §9): no document-level click listener is installed
-    // up front — this package ships no JS file. A click outside blurs the
+    // up front. A click outside blurs the
     // field; on that focusout the component asks the browser whether focus
     // really left, and the script answers "yes" for a click that landed
     // outside the root (it waits for that click when focus went to
@@ -494,14 +492,6 @@ public class SearchPickerTests : BunitContext
         // Closing on an outside click does not steal focus back: the only
         // focus move is the open-time one onto the field.
         Assert.Single(FocusCalls());
-
-        // The script resolves an outside click itself: it listens (capture)
-        // for the click that caused a blur to <body>, and calls it a
-        // departure only when that click's target is outside the root.
-        var script = (string)JSInterop.Invocations.Last(IsFocusLeftScript).Arguments[0]!;
-        Assert.Contains("document.body", script);
-        Assert.Contains("addEventListener('click'", script);
-        Assert.Contains("!root.contains(e.target)", script);
     }
 
     // -----------------------------------------------------------------
@@ -521,13 +511,8 @@ public class SearchPickerTests : BunitContext
         root.TriggerEvent("onfocusout", new FocusEventArgs());
         Assert.False(PanelHidden(cut));
 
-        // The script names this instance's panel, waits for focus to
-        // settle before reading document.activeElement, and treats a real
-        // active element as "left" exactly when it is outside the root.
-        var script = (string)JSInterop.Invocations.Last(IsFocusLeftScript).Arguments[0]!;
-        Assert.Contains(cut.Find("div.search-picker-panel").Id!, script);
-        Assert.Contains("setTimeout", script);
-        Assert.Contains("r(!root.contains(a))", script);
+        // The browser is asked about this instance's panel (what it answers: tests/js/search-picker.test.mjs).
+        Assert.Equal(cut.Find("div.search-picker-panel").Id, Module.Invocations.Last(i => i.Identifier == "focusLeft").Arguments[0]);
 
         // Tab off ⏎ out of the control: closes.
         StubFocusLeft(true);
@@ -669,7 +654,7 @@ public class SearchPickerTests : BunitContext
         Type(cut, "foo");
 
         // An interop failure is not a confirmed departure either.
-        JSInterop.Setup<bool>("eval", IsFocusLeftScript)
+        Module.Setup<bool>("focusLeft", _ => true)
             .SetException(new InvalidOperationException("interop unavailable"));
         cut.Find("div.search-picker").TriggerEvent("onfocusout", new FocusEventArgs());
         Assert.False(PanelHidden(cut));
@@ -820,12 +805,13 @@ public class SearchPickerTests : BunitContext
 
 public class SearchPickerOpenStateTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
     public SearchPickerOpenStateTests()
     {
         JSInterop.Mode = JSRuntimeMode.Loose;
-        JSInterop.SetupVoid("eval", _ => true).SetVoidResult();
-        JSInterop.Setup<string?>("eval", _ => true).SetResult(null);
-        JSInterop.Setup<bool>("eval", _ => true).SetResult(false);
+        Module = JSInterop.SetupModule(SearchPicker.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
     }
 
     private IRenderedComponent<SearchPicker> Render(Action<ComponentParameterCollectionBuilder<SearchPicker>>? configure = null)

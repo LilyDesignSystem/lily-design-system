@@ -6,6 +6,11 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed: works under a Content Security Policy without `'unsafe-eval'`** (tasks.md P108-T1). The browser code is now a script
+  file of the package, `_content/LilyDesignSystem.Blazor.Filter/FilterBuilder.razor.js`, instead of text run through `eval`,
+  which such a policy stopped. Your app must serve static web assets, as the Blazor templates do. A script that cannot be loaded,
+  or that fails, now raises a `JSException` instead of being ignored.
+
 ## 0.4.1 — 2026-12-27
 
 - Fixed: `FilterModel.ToPredicate` compared a `DateOnly`, `DateTime` or `DateTimeOffset` cell as "03/01/2026", so "on or after 1 January 2026" rejected 1 March 2026. It now compares the ISO date (tasks.md P88-T4c). ISO text is read as before.

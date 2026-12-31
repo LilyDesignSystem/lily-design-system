@@ -7,7 +7,7 @@ using Microsoft.JSInterop;
 namespace LilyDesignSystem.Blazor.Helpers;
 
 /// <summary>Code-behind for <c>ColorPicker.razor</c>. Contract: <c>spec/index.md</c>.</summary>
-public partial class ColorPicker : ComponentBase
+public partial class ColorPicker : ComponentBase, IAsyncDisposable
 {
     private static int _counter;
     private readonly string _id;
@@ -131,22 +131,19 @@ public partial class ColorPicker : ComponentBase
         _nameInvalid = false;
     }
 
-    /// <summary>
-    /// The one listener the component installs: it stops the browser's own ArrowUp / ArrowDown on a palette radio,
-    /// and Enter in the hex and name fields, which Blazor cannot prevent per key.
-    /// </summary>
-    internal static string BuildKeysScript(string id) =>
-        "(() => { const root = document.getElementById(" + JsonSerializer.Serialize(id) + ");" +
-        " if (!root || root.dataset.lilyKeys) return; root.dataset.lilyKeys = '';" +
-        " root.addEventListener('keydown', (e) => { const t = e.target;" +
-        " if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && t.type === 'radio' && t.closest('.color-picker-palette')) e.preventDefault();" +
-        " else if (e.key === 'Enter' && t.matches('.color-picker-hex, .color-picker-name')) e.preventDefault(); }); })()";
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.ColorPicker/ColorPicker.razor.js";
+
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the component's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        try { await JS.InvokeVoidAsync("eval", BuildKeysScript(_id)); }
-        catch (Exception ex) when (ex is JSException or InvalidOperationException or JSDisconnectedException) { }
+        await Script.CallVoidAsync("watchKeys", _id);
     }
 
     private async Task ChooseAsync(string color)

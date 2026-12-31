@@ -69,7 +69,7 @@ public sealed record FilterLabels
     public string? AllRestored { get; init; }
 }
 
-public partial class FilterBuilder : ComponentBase
+public partial class FilterBuilder : ComponentBase, IAsyncDisposable
 {
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
@@ -258,13 +258,15 @@ public partial class FilterBuilder : ComponentBase
     {
         if (_focusSelector is not { } selector) return;
         _focusSelector = null;
-        try
-        {
-            await JS.InvokeVoidAsync("eval", $"document.querySelector({System.Text.Json.JsonSerializer.Serialize(selector)})?.focus()");
-        }
-        catch
-        {
-            // ignore prerender / interop failure
-        }
+        await Script.CallVoidAsync("focusOn", selector);
     }
+
+    /// <summary>The module's address, relative to the app base: a static web asset of this package.</summary>
+    internal const string ModulePath = "./_content/LilyDesignSystem.Blazor.Filter/FilterBuilder.razor.js";
+
+    private ScriptModule? _script;
+    private ScriptModule Script => _script ??= new ScriptModule(JS, ModulePath);
+
+    /// <summary>Lets the component's script module go.</summary>
+    public ValueTask DisposeAsync() => _script?.DisposeAsync() ?? ValueTask.CompletedTask;
 }

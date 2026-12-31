@@ -1,8 +1,8 @@
 // MarkdownEditor tests — one [Fact] per spec/index.md §6 clause.
 //
-// bUnit has no browser: the textarea's selection and the edited text travel over IJSRuntime
-// "eval". The selection script is answered with a canned [start, end]; the apply script is
-// recorded, and its argument is what the tests assert on.
+// bUnit has no browser: the textarea's selection and the edited text travel through the
+// component's module. readSelection is answered with a canned [start, end]; applyEdit is recorded, and its
+// arguments are what the tests assert on. What it does in the page: tests/js/.
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -15,6 +15,15 @@ namespace LilyDesignSystem.Blazor.Helpers.Tests;
 
 public class MarkdownEditorTests : BunitContext
 {
+    private readonly BunitJSModuleInterop Module;
+
+    public MarkdownEditorTests()
+    {
+        JSInterop.Mode = JSRuntimeMode.Loose;
+        Module = JSInterop.SetupModule(MarkdownEditor.ModulePath);
+        Module.Mode = JSRuntimeMode.Loose;
+    }
+
     private static readonly Dictionary<string, string> AllLabels = new()
     {
         ["heading"] = "Heading",
@@ -30,9 +39,8 @@ public class MarkdownEditorTests : BunitContext
 
     private IRenderedComponent<MarkdownEditor> Render(Action<ComponentParameterCollectionBuilder<MarkdownEditor>>? more = null, string value = "hello world", int[]? selection = null, Dictionary<string, string>? labels = null)
     {
-        JSInterop.Mode = JSRuntimeMode.Loose;
         var sel = selection ?? new[] { 0, 5 };
-        JSInterop.Setup<int[]?>("eval", s => s.Arguments.Count > 0 && ((string?)s.Arguments[0])!.Contains("selectionStart")).SetResult(sel);
+        Module.Setup<int[]?>("readSelection", _ => true).SetResult(sel);
         return Render<MarkdownEditor>(p =>
         {
             p.Add(c => c.Label, "Message")
@@ -43,15 +51,18 @@ public class MarkdownEditorTests : BunitContext
         });
     }
 
-    private string? LastApplied() =>
-        JSInterop.Invocations.Where(i => i.Identifier == "eval" && ((string)i.Arguments[0]!).Contains("insertText"))
-            .Select(i => (string)i.Arguments[0]!).LastOrDefault();
+    /// <summary>The last edit sent to the browser, or null: its text and the selection after it.</summary>
+    private (string Text, int Start, int End)? LastApplied() => Module.Invocations
+        .Where(i => i.Identifier == "applyEdit")
+        .Select(i => ((string, int, int)?)((string)i.Arguments[1]!, (int)i.Arguments[2]!, (int)i.Arguments[3]!))
+        .LastOrDefault();
 
     // Under Blazor Server the browser can go while a tool runs (tasks.md P99-T12).
     [Fact]
     public void A_circuit_that_drops_while_a_tool_runs_is_not_an_error()
     {
-        JSInterop.Setup<int[]?>("eval", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        Module.Setup<int[]?>("readSelection", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
+        Module.SetupVoid("applyEdit", _ => true).SetException(new Microsoft.JSInterop.JSDisconnectedException("The circuit has gone."));
         var changed = 0;
         var cut = Render<MarkdownEditor>(p => p
             .Add(c => c.Label, "Message").Add(c => c.ToolbarLabel, "Formatting").Add(c => c.Labels, AllLabels)
@@ -152,17 +163,7 @@ public class MarkdownEditorTests : BunitContext
         var cut = Render(p => p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => reported = v)));
         await cut.Find("button[data-tool=bold]").ClickAsync(new MouseEventArgs());
         Assert.Equal("**hello** world", reported);
-        var script = LastApplied()!;
-        Assert.Contains("\"**hello** world\"", script);
-        Assert.Contains("setSelectionRange(2, 7)", script);
-    }
-
-    [Fact]
-    public async Task The_apply_script_asks_the_browser_to_keep_native_undo()
-    {
-        var cut = Render();
-        await cut.Find("button[data-tool=italic]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("execCommand('insertText'", LastApplied());
+        Assert.Equal(("**hello** world", 2, 7), LastApplied());
     }
 
     [Fact]
@@ -170,7 +171,7 @@ public class MarkdownEditorTests : BunitContext
     {
         var cut = Render(value: "a\nb", selection: new[] { 0, 3 });
         await cut.Find("button[data-tool=numberedList]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"1. a\\n2. b\"", LastApplied());
+        Assert.Equal("1. a\n2. b", LastApplied()?.Text);
     }
 
     [Fact]
@@ -178,8 +179,8 @@ public class MarkdownEditorTests : BunitContext
     {
         var cut = Render();
         await cut.Find("button[data-tool=link]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"[hello](https://) world\"", LastApplied());
-        Assert.Contains("setSelectionRange(8, 16)", LastApplied());
+        Assert.Equal("[hello](https://) world", LastApplied()?.Text);
+        Assert.Equal((8, 16), (LastApplied()?.Start, LastApplied()?.End));
     }
 
     [Fact]
@@ -187,7 +188,7 @@ public class MarkdownEditorTests : BunitContext
     {
         var cut = Render(p => p.Add(c => c.HeadingLevel, 3), selection: new[] { 0, 0 });
         await cut.Find("button[data-tool=heading]").ClickAsync(new MouseEventArgs());
-        Assert.Contains("\"### hello world\"", LastApplied());
+        Assert.Equal("### hello world", LastApplied()?.Text);
     }
 
     [Fact]
@@ -197,17 +198,6 @@ public class MarkdownEditorTests : BunitContext
         var cut = Render(p => p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string>(this, v => reported = v)), value: "");
         await cut.Find("textarea").InputAsync(new ChangeEventArgs { Value = "ab" });
         Assert.Equal("ab", reported);
-    }
-
-    [Fact]
-    public async Task The_script_text_is_escaped_as_a_JavaScript_string()
-    {
-        var cut = Render(value: "say \"hi\"\n</script>", selection: new[] { 0, 0 });
-        await cut.Find("button[data-tool=quote]").ClickAsync(new MouseEventArgs());
-        var script = LastApplied()!;
-        Assert.Contains("\\u0022hi\\u0022", script);
-        Assert.DoesNotContain("</script>", script);
-        Assert.Contains("\\n", script);
     }
 
     // ---- keyboard ----
@@ -288,7 +278,7 @@ public class MarkdownEditorTests : BunitContext
     public async Task ToolbarReadsInheritedDirectionWhenNoDirIsSet()
     {
         var cut = Render();
-        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true).SetResult(true);
+        Module.Setup<bool>("toolbarIsRtl", _ => true).SetResult(true);
         await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowLeft" });
         Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));
     }
@@ -297,7 +287,7 @@ public class MarkdownEditorTests : BunitContext
     public async Task ToolbarKeepsWorkingWhenDirectionLookupIsUnavailable()
     {
         var cut = Render();
-        JSInterop.Setup<bool>("eval", call => call.Arguments[0]?.ToString()?.Contains("getComputedStyle") == true)
+        Module.Setup<bool>("toolbarIsRtl", _ => true)
             .SetException(new Microsoft.JSInterop.JSException("Script execution blocked"));
         await cut.FindAll("button")[0].KeyDownAsync(new KeyboardEventArgs { Key = "ArrowRight" });
         Assert.Equal("0", cut.FindAll("button")[1].GetAttribute("tabindex"));

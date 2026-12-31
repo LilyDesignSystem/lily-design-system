@@ -3533,7 +3533,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-blazor-share-picker/SharePickerPatternTests.cs",
-              "lily-design-system-blazor-share-picker/SharePickerTests.cs"
+              "lily-design-system-blazor-share-picker/SharePickerTests.cs",
+              "lily-design-system-blazor-share-picker/tests/js/share-picker.test.mjs"
             ],
             "keyEvent": "lily-design-system-blazor-share-picker/SharePickerPatternTests.cs",
             "ariaAssertion": "lily-design-system-blazor-share-picker/SharePickerPatternTests.cs"
@@ -3672,7 +3673,8 @@
             "met": true,
             "testFiles": [
               "lily-design-system-blazor-date-time-picker/DateTimePickerCalendarTests.cs",
-              "lily-design-system-blazor-date-time-picker/DateTimePickerTests.cs"
+              "lily-design-system-blazor-date-time-picker/DateTimePickerTests.cs",
+              "lily-design-system-blazor-date-time-picker/tests/js/date-time-picker.test.mjs"
             ],
             "keyEvent": "lily-design-system-blazor-date-time-picker/DateTimePickerTests.cs",
             "ariaAssertion": "lily-design-system-blazor-date-time-picker/DateTimePickerTests.cs"

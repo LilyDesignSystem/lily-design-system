@@ -51,8 +51,13 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="11.0.1" />
   </ItemGroup>
 
+  <!-- Loads MarkdownEditor.razor.js; the same file in every helper with a script (tasks.md P108-T1). -->
+  <ItemGroup>
+    <Compile Include="..\shared\ScriptModule.cs" Link="ScriptModule.cs" />
+  </ItemGroup>
+
   <!-- This package's test project (tests/) exercises internal static helpers
-       (e.g. BuildApplyScript) directly. -->
+      (e.g. ModulePath) directly. -->
   <ItemGroup>
     <InternalsVisibleTo Include="LilyDesignSystem.Blazor.MarkdownEditor.Tests" />
   </ItemGroup>

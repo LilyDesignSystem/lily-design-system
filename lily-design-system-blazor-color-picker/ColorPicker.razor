@@ -6,9 +6,9 @@
     CMYK. It holds a form value: it applies nothing to the document and persists nothing (@bind-Recent keeps the
     recent colours).
 
-    Blazor cannot decide preventDefault per key, so one small listener, installed through IJSRuntime "eval" after the
+    Blazor cannot decide preventDefault per key, so one small listener, installed by ColorPicker.razor.js after the
     first render, stops the browser's own ArrowUp / ArrowDown on a palette radio (the component moves a whole row
-    instead) and Enter in the hex and name fields (which would submit the form). It ships no JS file.
+    instead) and Enter in the hex and name fields (which would submit the form).
 *@
 
 <div class="@RootClass" role="group" aria-label="@Labels.Picker" data-value="@(string.IsNullOrEmpty(Value) ? null : Value)" id="@_id" @attributes="AdditionalAttributes">
