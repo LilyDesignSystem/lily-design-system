@@ -1,0 +1,4 @@
+directory	kind	framework	registry	name	depends_on
+lily-design-system-react-data-grid	helper	react	npm	@lilydesignsystem/react-data-grid	-
+lily-design-system-svelte-data-grid	helper	svelte	npm	@lilydesignsystem/svelte-data-grid	-
+lily-design-system-svelte-headless	headless	svelte	npm	@lilydesignsystem/svelte-headless	-

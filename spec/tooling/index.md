@@ -42,7 +42,7 @@ names a Lily dependency missing from the registry.
 
 | Script                           | Purpose                                                                                                                                                                    | In `bin/test`             |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| `generate-registries`            | Example-app registries, `component-demos.ts` copies, the site's component list, the listing in the root `index.md`, and the shadcn registry `static/r/react/`.             | Gate (`--check`)          |
+| `generate-registries`            | Example-app registries, `component-demos.ts` copies, the site's component list, `docs/catalog.md`, and the shadcn registry `static/r/react/`.                              | Gate (`--check`)          |
 | `generate-examples`              | Per-component usage examples (from the docs) and rendered variants (`component-variants.json`) for every demonstration page.                                               | No `--check`              |
 | `generate-site-pages`            | Rebuild placeholder docs-site component pages from `components/{slug}/index.md` and refresh every page's Example section.                                                  | No `--check`              |
 | `generate-api-docs`              | Canonical-contract sections on site pages, `/r/{slug}.json`, `/r/index.json` and `/components/{slug}.md`, from `components/*/AGENTS.md`.                                   | Gate (`--check`)          |

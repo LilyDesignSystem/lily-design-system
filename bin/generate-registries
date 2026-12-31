@@ -22,7 +22,7 @@
 //   - blazor-web ComponentData.cs (slug/name/description/tag/category + demo HTML)
 //   - html-css-js assets/js/pages/{components-index,component}.js embedded arrays
 //   - lilydesignsystem.github.io/src/lib/components.ts
-//   - root index.md component listing section
+//   - docs/catalog.md, every component and helper package
 //
 // Run bin/generate-component-categories first if components-categories.tsv
 // is stale (bin/test checks it isn't).
@@ -404,59 +404,77 @@ const htmlEntry = (c, indent) => {
   write(p, t);
 }
 
-// ---------- root index.md listing ----------
+// ---------- docs/catalog.md ----------
 //
-// Special-purpose identifier components (category "national" — national
-// personal identifiers such as government health-insurance or national-ID
-// numbers) are listed in their own "## Special-Purpose Identifiers"
-// section, immediately after "## Components", rather than interleaved
-// alphabetically among general-purpose components. Both blocks stay
-// sorted by slug within themselves.
+// Every component and helper package on one page. Special-purpose
+// identifier components (category "national" — national personal
+// identifiers such as government health-insurance or national-ID numbers)
+// have their own section rather than being interleaved among the
+// general-purpose components. The helper packages come from subprojects.tsv
+// (bin/generate-subprojects).
 
 {
-  const p = "index.md";
-  const lines = read(p).split("\n");
-  const first = lines.findIndex((l) => /^- \[.*\]\(components\//.test(l));
-  if (first < 0) throw new Error("index.md listing not found");
-  // Walk to the end of the WHOLE listing region, not just the first
-  // contiguous run of bullets: a prior run already wrote a "##
-  // Special-Purpose Identifiers" heading, its intro prose, and its own
-  // bullet list right after the general list, all of which must be
-  // replaced too on a second run -- stopping at the first contiguous
-  // bullet run (the original logic) left that second heading/list in
-  // place and prepended a fresh copy in front of it, duplicating the
-  // section every time this script ran. Only a heading OTHER than that
-  // one (e.g. "## Design Principles") ends the region.
-  let last = first;
-  for (let i = first; i < lines.length; i++) {
-    if (/^## /.test(lines[i]) && lines[i].trim() !== "## Special-Purpose Identifiers") break;
-    last = i;
-  }
-
-  const generalComponents = components.filter((c) => c.category !== "national");
-  const specialPurposeComponents = components
-    .filter((c) => c.category === "national")
-    .sort((a, b) => a.slug.localeCompare(b.slug));
-
+  const national = (c) => c.category === "national";
   const listingFor = (list) =>
-    list.map((c) => `- [${c.slug}](components/${c.slug}): ${c.description}`);
+    list.map((c) => `- [${c.slug}](../components/${c.slug}/index.md): ${c.description}`);
 
-  const block = [
-    ...listingFor(generalComponents),
+  const titles = {
+    svelte: "Svelte",
+    react: "React",
+    vue: "Vue",
+    angular: "Angular",
+    solid: "Solid",
+    "web-components": "Web Components",
+    html: "HTML",
+    nunjucks: "Nunjucks",
+    alpine: "Alpine.js",
+    blazor: "Blazor"
+  };
+  const helpers = new Map();
+  for (const row of read("subprojects.tsv").trim().split("\n").slice(1)) {
+    const [directory, kind, framework] = row.split("\t");
+    if (kind !== "helper") continue;
+    const name = directory.slice(`lily-design-system-${framework}-`.length);
+    if (!helpers.has(name)) helpers.set(name, new Map());
+    helpers.get(name).set(framework, directory);
+  }
+  const packages = [...helpers].sort(([a], [b]) => (a < b ? -1 : 1));
+  const count = packages.reduce((sum, [, by]) => sum + by.size, 0);
+
+  write("docs/catalog.md", [
+    "# Catalog",
     "",
-    "## Special-Purpose Identifiers",
+    "<!-- Written by bin/generate-registries from components.tsv and subprojects.tsv. Do not edit. -->",
     "",
-    "National personal identifier components — government health-insurance,",
-    "national-ID, tax, and passport identifiers — kept separate from the",
-    "general-purpose catalog above. See",
-    "[spec/national-identifiers](spec/national-identifiers/index.md) for the",
-    "full contract.",
+    `Every component and every helper package. To search and try them, use [lilydesignsystem.com/components](https://lilydesignsystem.com/components/).`,
     "",
-    ...listingFor(specialPurposeComponents),
+    "- [Helper packages](#helper-packages)",
+    "- [Components](#components)",
+    "- [Special-purpose identifiers](#special-purpose-identifiers)",
+    "",
+    "## Helper packages",
+    "",
+    `${count} helper packages, each for one framework and one whole interaction. What each does: [spec/helpers](../spec/helpers/index.md).`,
+    "",
+    ...packages.map(([name, by]) => {
+      const links = Object.keys(titles)
+        .filter((framework) => by.has(framework))
+        .map((framework) => `[${titles[framework]}](../${by.get(framework)}/index.md)`);
+      return `- **${name}**: ${links.join(", ")}`;
+    }),
+    "",
+    "## Components",
+    "",
+    ...listingFor(components.filter((c) => !national(c))),
+    "",
+    "## Special-purpose identifiers",
+    "",
+    "National personal identifiers, such as health-insurance, national-ID, tax and passport numbers. They are in each framework's",
+    "`*-headless-identifiers` package. Contract: [spec/national-identifiers](../spec/national-identifiers/index.md).",
+    "",
+    ...listingFor(components.filter(national).sort((a, b) => a.slug.localeCompare(b.slug))),
     ""
-  ];
-
-  write(p, [...lines.slice(0, first), ...block, ...lines.slice(last + 1)].join("\n"));
+  ].join("\n"));
 }
 
 // ---------- shadcn registry for React headless (P16-T5) ----------

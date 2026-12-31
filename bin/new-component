@@ -62,7 +62,7 @@ SHARED_FILES="
 components.tsv
 components-categories.tsv
 css-style-sheet-template.css
-index.md
+docs/catalog.md
 lily-design-system-svelte-sveltekit-examples/src/lib/data/components.ts
 lily-design-system-svelte-sveltekit-examples/src/lib/data/component-demos.ts
 lily-design-system-react-next-examples/app/data/components.ts

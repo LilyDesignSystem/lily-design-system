@@ -1957,6 +1957,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
       table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
       Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.
+      _(2026-12-31: `index.md` is 134 lines, was 1,100: what Lily is, an install command per framework, "I need… / install…", and what is
+      proven and what is not. The lists of components and helper packages, some of them stale, are now written to
+      `docs/catalog.md` by `bin/generate-registries`. Left: a reader who is new to Lily (P50-T12).)_
 - [ ] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
       choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
       green; under 1,500 lines.

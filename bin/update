@@ -22,7 +22,7 @@ improve every existing important file in every existing subdirectory:
 read components.tsv (the source of truth) then:
 
 - regenerate AGENTS/components.md 
-- update root index.md components section.
+- run bin/generate-registries, which writes docs/catalog.md.
 
 run bin/sync tu update all subproject AGENTS/ directories
   

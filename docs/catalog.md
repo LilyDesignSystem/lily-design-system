@@ -1,0 +1,720 @@
+# Catalog
+
+<!-- Written by bin/generate-registries from components.tsv and subprojects.tsv. Do not edit. -->
+
+Every component and every helper package. To search and try them, use [lilydesignsystem.com/components](https://lilydesignsystem.com/components/).
+
+- [Helper packages](#helper-packages)
+- [Components](#components)
+- [Special-purpose identifiers](#special-purpose-identifiers)
+
+## Helper packages
+
+202 helper packages, each for one framework and one whole interaction. What each does: [spec/helpers](../spec/helpers/index.md).
+
+- **calendar**: [Svelte](../lily-design-system-svelte-calendar/index.md), [React](../lily-design-system-react-calendar/index.md), [Vue](../lily-design-system-vue-calendar/index.md), [Angular](../lily-design-system-angular-calendar/index.md), [Solid](../lily-design-system-solid-calendar/index.md), [Web Components](../lily-design-system-web-components-calendar/index.md), [HTML](../lily-design-system-html-calendar/index.md), [Nunjucks](../lily-design-system-nunjucks-calendar/index.md), [Alpine.js](../lily-design-system-alpine-calendar/index.md), [Blazor](../lily-design-system-blazor-calendar/index.md)
+- **color-picker**: [Svelte](../lily-design-system-svelte-color-picker/index.md), [React](../lily-design-system-react-color-picker/index.md), [Vue](../lily-design-system-vue-color-picker/index.md), [Angular](../lily-design-system-angular-color-picker/index.md), [Solid](../lily-design-system-solid-color-picker/index.md), [Web Components](../lily-design-system-web-components-color-picker/index.md), [HTML](../lily-design-system-html-color-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-color-picker/index.md), [Blazor](../lily-design-system-blazor-color-picker/index.md)
+- **data-grid**: [Svelte](../lily-design-system-svelte-data-grid/index.md), [React](../lily-design-system-react-data-grid/index.md), [Vue](../lily-design-system-vue-data-grid/index.md), [Angular](../lily-design-system-angular-data-grid/index.md), [Solid](../lily-design-system-solid-data-grid/index.md), [Web Components](../lily-design-system-web-components-data-grid/index.md), [HTML](../lily-design-system-html-data-grid/index.md), [Nunjucks](../lily-design-system-nunjucks-data-grid/index.md), [Alpine.js](../lily-design-system-alpine-data-grid/index.md), [Blazor](../lily-design-system-blazor-data-grid/index.md)
+- **date-time-picker**: [Svelte](../lily-design-system-svelte-date-time-picker/index.md), [React](../lily-design-system-react-date-time-picker/index.md), [Vue](../lily-design-system-vue-date-time-picker/index.md), [Angular](../lily-design-system-angular-date-time-picker/index.md), [Solid](../lily-design-system-solid-date-time-picker/index.md), [Web Components](../lily-design-system-web-components-date-time-picker/index.md), [HTML](../lily-design-system-html-date-time-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-date-time-picker/index.md), [Blazor](../lily-design-system-blazor-date-time-picker/index.md)
+- **filter**: [Svelte](../lily-design-system-svelte-filter/index.md), [React](../lily-design-system-react-filter/index.md), [Vue](../lily-design-system-vue-filter/index.md), [Angular](../lily-design-system-angular-filter/index.md), [Solid](../lily-design-system-solid-filter/index.md), [Web Components](../lily-design-system-web-components-filter/index.md), [HTML](../lily-design-system-html-filter/index.md), [Nunjucks](../lily-design-system-nunjucks-filter/index.md), [Blazor](../lily-design-system-blazor-filter/index.md)
+- **gantt-chart**: [Svelte](../lily-design-system-svelte-gantt-chart/index.md), [React](../lily-design-system-react-gantt-chart/index.md), [Vue](../lily-design-system-vue-gantt-chart/index.md), [Angular](../lily-design-system-angular-gantt-chart/index.md), [Solid](../lily-design-system-solid-gantt-chart/index.md), [Web Components](../lily-design-system-web-components-gantt-chart/index.md), [HTML](../lily-design-system-html-gantt-chart/index.md), [Nunjucks](../lily-design-system-nunjucks-gantt-chart/index.md), [Alpine.js](../lily-design-system-alpine-gantt-chart/index.md), [Blazor](../lily-design-system-blazor-gantt-chart/index.md)
+- **kanban-board**: [Svelte](../lily-design-system-svelte-kanban-board/index.md), [React](../lily-design-system-react-kanban-board/index.md), [Vue](../lily-design-system-vue-kanban-board/index.md), [Angular](../lily-design-system-angular-kanban-board/index.md), [Solid](../lily-design-system-solid-kanban-board/index.md), [Web Components](../lily-design-system-web-components-kanban-board/index.md), [HTML](../lily-design-system-html-kanban-board/index.md), [Nunjucks](../lily-design-system-nunjucks-kanban-board/index.md), [Alpine.js](../lily-design-system-alpine-kanban-board/index.md), [Blazor](../lily-design-system-blazor-kanban-board/index.md)
+- **link-picker**: [Svelte](../lily-design-system-svelte-link-picker/index.md), [React](../lily-design-system-react-link-picker/index.md), [Vue](../lily-design-system-vue-link-picker/index.md), [Angular](../lily-design-system-angular-link-picker/index.md), [Solid](../lily-design-system-solid-link-picker/index.md), [Web Components](../lily-design-system-web-components-link-picker/index.md), [HTML](../lily-design-system-html-link-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-link-picker/index.md), [Blazor](../lily-design-system-blazor-link-picker/index.md)
+- **listbox-behavior**: [Nunjucks](../lily-design-system-nunjucks-listbox-behavior/index.md)
+- **locale-picker**: [Svelte](../lily-design-system-svelte-locale-picker/index.md), [React](../lily-design-system-react-locale-picker/index.md), [Vue](../lily-design-system-vue-locale-picker/index.md), [Angular](../lily-design-system-angular-locale-picker/index.md), [Solid](../lily-design-system-solid-locale-picker/index.md), [Web Components](../lily-design-system-web-components-locale-picker/index.md), [HTML](../lily-design-system-html-locale-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-locale-picker/index.md), [Blazor](../lily-design-system-blazor-locale-picker/index.md)
+- **locale-translations**: [Svelte](../lily-design-system-svelte-locale-translations/index.md), [React](../lily-design-system-react-locale-translations/index.md), [Vue](../lily-design-system-vue-locale-translations/index.md), [Angular](../lily-design-system-angular-locale-translations/index.md), [Solid](../lily-design-system-solid-locale-translations/index.md), [Web Components](../lily-design-system-web-components-locale-translations/index.md), [HTML](../lily-design-system-html-locale-translations/index.md), [Nunjucks](../lily-design-system-nunjucks-locale-translations/index.md), [Blazor](../lily-design-system-blazor-locale-translations/index.md)
+- **markdown-editor**: [Svelte](../lily-design-system-svelte-markdown-editor/index.md), [React](../lily-design-system-react-markdown-editor/index.md), [Vue](../lily-design-system-vue-markdown-editor/index.md), [Angular](../lily-design-system-angular-markdown-editor/index.md), [Solid](../lily-design-system-solid-markdown-editor/index.md), [Web Components](../lily-design-system-web-components-markdown-editor/index.md), [HTML](../lily-design-system-html-markdown-editor/index.md), [Nunjucks](../lily-design-system-nunjucks-markdown-editor/index.md), [Alpine.js](../lily-design-system-alpine-markdown-editor/index.md), [Blazor](../lily-design-system-blazor-markdown-editor/index.md)
+- **menu-picker**: [Svelte](../lily-design-system-svelte-menu-picker/index.md), [React](../lily-design-system-react-menu-picker/index.md), [Vue](../lily-design-system-vue-menu-picker/index.md), [Angular](../lily-design-system-angular-menu-picker/index.md), [Solid](../lily-design-system-solid-menu-picker/index.md), [Web Components](../lily-design-system-web-components-menu-picker/index.md), [HTML](../lily-design-system-html-menu-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-menu-picker/index.md), [Blazor](../lily-design-system-blazor-menu-picker/index.md)
+- **motion-picker**: [Svelte](../lily-design-system-svelte-motion-picker/index.md), [React](../lily-design-system-react-motion-picker/index.md), [Vue](../lily-design-system-vue-motion-picker/index.md), [Angular](../lily-design-system-angular-motion-picker/index.md), [Solid](../lily-design-system-solid-motion-picker/index.md), [Web Components](../lily-design-system-web-components-motion-picker/index.md), [HTML](../lily-design-system-html-motion-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-motion-picker/index.md), [Blazor](../lily-design-system-blazor-motion-picker/index.md)
+- **org-editor**: [Svelte](../lily-design-system-svelte-org-editor/index.md), [React](../lily-design-system-react-org-editor/index.md), [Vue](../lily-design-system-vue-org-editor/index.md), [Angular](../lily-design-system-angular-org-editor/index.md), [Solid](../lily-design-system-solid-org-editor/index.md), [Web Components](../lily-design-system-web-components-org-editor/index.md), [HTML](../lily-design-system-html-org-editor/index.md), [Nunjucks](../lily-design-system-nunjucks-org-editor/index.md), [Alpine.js](../lily-design-system-alpine-org-editor/index.md), [Blazor](../lily-design-system-blazor-org-editor/index.md)
+- **picker-bar**: [Svelte](../lily-design-system-svelte-picker-bar/index.md), [React](../lily-design-system-react-picker-bar/index.md), [Vue](../lily-design-system-vue-picker-bar/index.md), [Angular](../lily-design-system-angular-picker-bar/index.md), [Solid](../lily-design-system-solid-picker-bar/index.md), [Web Components](../lily-design-system-web-components-picker-bar/index.md), [HTML](../lily-design-system-html-picker-bar/index.md), [Nunjucks](../lily-design-system-nunjucks-picker-bar/index.md), [Blazor](../lily-design-system-blazor-picker-bar/index.md)
+- **record-editor**: [Svelte](../lily-design-system-svelte-record-editor/index.md), [React](../lily-design-system-react-record-editor/index.md), [Vue](../lily-design-system-vue-record-editor/index.md), [Angular](../lily-design-system-angular-record-editor/index.md), [Solid](../lily-design-system-solid-record-editor/index.md), [Web Components](../lily-design-system-web-components-record-editor/index.md)
+- **search-picker**: [Svelte](../lily-design-system-svelte-search-picker/index.md), [React](../lily-design-system-react-search-picker/index.md), [Vue](../lily-design-system-vue-search-picker/index.md), [Angular](../lily-design-system-angular-search-picker/index.md), [Solid](../lily-design-system-solid-search-picker/index.md), [Web Components](../lily-design-system-web-components-search-picker/index.md), [HTML](../lily-design-system-html-search-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-search-picker/index.md), [Blazor](../lily-design-system-blazor-search-picker/index.md)
+- **settings-picker**: [Svelte](../lily-design-system-svelte-settings-picker/index.md), [React](../lily-design-system-react-settings-picker/index.md), [Vue](../lily-design-system-vue-settings-picker/index.md), [Angular](../lily-design-system-angular-settings-picker/index.md), [Solid](../lily-design-system-solid-settings-picker/index.md), [Web Components](../lily-design-system-web-components-settings-picker/index.md), [HTML](../lily-design-system-html-settings-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-settings-picker/index.md), [Blazor](../lily-design-system-blazor-settings-picker/index.md)
+- **share-picker**: [Svelte](../lily-design-system-svelte-share-picker/index.md), [React](../lily-design-system-react-share-picker/index.md), [Vue](../lily-design-system-vue-share-picker/index.md), [Angular](../lily-design-system-angular-share-picker/index.md), [Solid](../lily-design-system-solid-share-picker/index.md), [Web Components](../lily-design-system-web-components-share-picker/index.md), [HTML](../lily-design-system-html-share-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-share-picker/index.md), [Blazor](../lily-design-system-blazor-share-picker/index.md)
+- **text-size-picker**: [Svelte](../lily-design-system-svelte-text-size-picker/index.md), [React](../lily-design-system-react-text-size-picker/index.md), [Vue](../lily-design-system-vue-text-size-picker/index.md), [Angular](../lily-design-system-angular-text-size-picker/index.md), [Solid](../lily-design-system-solid-text-size-picker/index.md), [Web Components](../lily-design-system-web-components-text-size-picker/index.md), [HTML](../lily-design-system-html-text-size-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-text-size-picker/index.md), [Blazor](../lily-design-system-blazor-text-size-picker/index.md)
+- **theme-picker**: [Svelte](../lily-design-system-svelte-theme-picker/index.md), [React](../lily-design-system-react-theme-picker/index.md), [Vue](../lily-design-system-vue-theme-picker/index.md), [Angular](../lily-design-system-angular-theme-picker/index.md), [Solid](../lily-design-system-solid-theme-picker/index.md), [Web Components](../lily-design-system-web-components-theme-picker/index.md), [HTML](../lily-design-system-html-theme-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-theme-picker/index.md), [Blazor](../lily-design-system-blazor-theme-picker/index.md)
+- **time-zone-picker**: [Svelte](../lily-design-system-svelte-time-zone-picker/index.md), [React](../lily-design-system-react-time-zone-picker/index.md), [Vue](../lily-design-system-vue-time-zone-picker/index.md), [Angular](../lily-design-system-angular-time-zone-picker/index.md), [Solid](../lily-design-system-solid-time-zone-picker/index.md), [Web Components](../lily-design-system-web-components-time-zone-picker/index.md), [HTML](../lily-design-system-html-time-zone-picker/index.md), [Nunjucks](../lily-design-system-nunjucks-time-zone-picker/index.md), [Blazor](../lily-design-system-blazor-time-zone-picker/index.md)
+
+## Components
+
+- [accordion-checkbox](../components/accordion-checkbox/index.md): a checkbox option that reveals an accordion panel when checked
+- [accordion-link](../components/accordion-link/index.md): an accordion link
+- [accordion-list](../components/accordion-list/index.md): an accordion ordered list of list item components
+- [accordion-list-item](../components/accordion-list-item/index.md): an accordion list item component
+- [accordion-nav](../components/accordion-nav/index.md): an accordion navigation area for collapsible accordion information
+- [action-bar](../components/action-bar/index.md): a contextual action bar that appears when items are selected, showing the selection count and bulk action buttons
+- [action-bar-button](../components/action-bar-button/index.md): one action button inside an action bar
+- [action-group](../components/action-group/index.md): a group of action buttons that can collapse to an overflow menu when space is constrained
+- [action-link](../components/action-link/index.md): a hyperlink styled as an action trigger
+- [address-input](../components/address-input/index.md): an input for searching or manually entering an address
+- [addressograph-box](../components/addressograph-box/index.md): a box that shows a person's identification details, such as name, tracking information, and salient notations
+- [affix](../components/affix/index.md): a wrapper that pins its content to a viewport position while the page scrolls
+- [ai-label](../components/ai-label/index.md): an indicator of AI instances that is a pathway to AI explainability
+- [alert](../components/alert/index.md): a status message for important information or feedback
+- [alert-dialog](../components/alert-dialog/index.md): a modal dialog for urgent messages requiring user acknowledgment
+- [angle-slider-range-input](../components/angle-slider-range-input/index.md): a range input for selecting an angle in degrees
+- [announcement-banner](../components/announcement-banner/index.md): a banner highlighting important messages for all users
+- [answer](../components/answer/index.md): an answer is anything that responds to a question, request, action, etc.
+- [area-chart](../components/area-chart/index.md): an area chart visualization showing sized components in continuous data
+- [article-layout](../components/article-layout/index.md): a top-level article wrapper that sets CSS custom properties for content column widths
+- [aspect-ratio-container](../components/aspect-ratio-container/index.md): a container that maintains a fixed aspect ratio
+- [autosuggest](../components/autosuggest/index.md): a text input that proposes matching options as users type
+- [avatar](../components/avatar/index.md): an avatar indicator that shows an avatar image or avatar text
+- [avatar-group](../components/avatar-group/index.md): a group of avatar components
+- [avatar-image](../components/avatar-image/index.md): an avatar indicator inside image such as a user photo
+- [avatar-text](../components/avatar-text/index.md): an avatar indicator inner text such as a user name
+- [back-link](../components/back-link/index.md): a navigation link to return to a previous page
+- [badge](../components/badge/index.md): a small label for counts, statuses, or categories
+- [banner](../components/banner/index.md): a prominent message bar across the top of a page
+- [banner-box](../components/banner-box/index.md): a banner box that is inside a banner component, using flexbox horizontal
+- [bar-chart](../components/bar-chart/index.md): a horizontal bar chart visualization for displaying data
+- [barcode-image](../components/barcode-image/index.md): a visual machine-readable symbolic code image, such as for a scanner
+- [beach-ball](../components/beach-ball/index.md): a decorative animated beach ball element
+- [blockquote](../components/blockquote/index.md): a block-level quotation with optional source citation
+- [body-text](../components/body-text/index.md): a rendered text block within a content width container
+- [breadcrumb-link](../components/breadcrumb-link/index.md): one breadcrumb link in the trail
+- [breadcrumb-list](../components/breadcrumb-list/index.md): an ordered list of breadcrumb list items
+- [breadcrumb-list-item](../components/breadcrumb-list-item/index.md): one breadcrumb list item in the trail
+- [breadcrumb-nav](../components/breadcrumb-nav/index.md): a navigation container for breadcrumb trail links
+- [button](../components/button/index.md): a generic clickable button element
+- [button-group](../components/button-group/index.md): a wrapper that groups related buttons together
+- [button-input](../components/button-input/index.md): an input element of type button for form actions <input type="button">
+- [byline](../components/byline/index.md): an author attribution with publish and update timestamps
+- [calendar-range-picker](../components/calendar-range-picker/index.md): a picker for selecting a date range on a calendar
+- [calendar-table](../components/calendar-table/index.md): a calendar table interactive grid for managing dates, days, etc. <table>
+- [calendar-table-body](../components/calendar-table-body/index.md): a calendar table interactive grid tbody for managing dates, days, etc. <tbody>
+- [calendar-table-foot](../components/calendar-table-foot/index.md): a calendar table interactive grid tfoot for managing dates, days, etc. <tfoot>
+- [calendar-table-head](../components/calendar-table-head/index.md): a calendar table interactive grid thead for managing dates, days, etc. <thead>
+- [calendar-table-row](../components/calendar-table-row/index.md): a calendar table interactive grid row for managing dates, days, etc. <tr>
+- [calendar-table-td](../components/calendar-table-td/index.md): a calendar table interactive grid data cell for managing dates, days, etc. <td>
+- [calendar-table-th](../components/calendar-table-th/index.md): a calendar table interactive grid header cell for managing dates, days, etc. <th>
+- [call-to-action](../components/call-to-action/index.md): a prominent prompt encouraging user action
+- [caption](../components/caption/index.md): a caption for a figure element
+- [card](../components/card/index.md): a grouped content container with header, body, and footer areas
+- [care-card](../components/care-card/index.md): a medical care instruction card with urgency levels
+- [carousel](../components/carousel/index.md): a slideshow for cycling through content items
+- [cascader](../components/cascader/index.md): a multi-level dropdown for selecting a value from a hierarchy
+- [character](../components/character/index.md): a single character display element
+- [character-counter](../components/character-counter/index.md): a counter showing remaining or used characters in a text field
+- [chat-list](../components/chat-list/index.md): an ordered list of chat list item components
+- [chat-list-item](../components/chat-list-item/index.md): one chat list item component, typically containing one chat message component
+- [chat-message](../components/chat-message/index.md): a chat message shows one chat conversation message entry and all its data, including the author avatar, author name, time, etc.
+- [chat-nav](../components/chat-nav/index.md): a navigation container for chat information
+- [check-list](../components/check-list/index.md): an ordered list of check list item components
+- [check-list-item](../components/check-list-item/index.md): one check list item component with a checkbox
+- [checkbox-group](../components/checkbox-group/index.md): a group component that manages a collection of checkboxes with shared state
+- [checkbox-input](../components/checkbox-input/index.md): a checkbox input for toggling a boolean value <input type="checkbox">
+- [citation](../components/citation/index.md): a citation acknowledges the relevance of a work of another to the topic of discussion
+- [clamp-text](../components/clamp-text/index.md): a text container that truncates content to a maximum number of lines
+- [clipboard-copy-button](../components/clipboard-copy-button/index.md): a button that copies text to the clipboard
+- [coachmark](../components/coachmark/index.md): an anchored popover that spotlights and explains a single feature
+- [code](../components/code/index.md): an inline code span for displaying short code snippets within surrounding text
+- [code-block](../components/code-block/index.md): a block of formatted code with optional line numbers and line highlighting
+- [collapsible](../components/collapsible/index.md): a container that can be expanded or collapsed
+- [collection-list](../components/collection-list/index.md): a compact list of multiple related items such as articles or events
+- [collection-list-item](../components/collection-list-item/index.md): one item in a collection list with optional image, heading, meta, and description
+- [color-input](../components/color-input/index.md): an input for selecting a color value <input type="color">
+- [color-radio-group](../components/color-radio-group/index.md): a fieldset radio group for selecting a color swatch
+- [color-radio-input](../components/color-radio-input/index.md): a radio input for one choice of a color swatch <input type="radio">
+- [column-chart](../components/column-chart/index.md): a vertical column chart visualization for displaying data
+- [combobox](../components/combobox/index.md): a text input combined with a dropdown list for filtering options
+- [command](../components/command/index.md): a command palette for searching and executing actions
+- [comment](../components/comment/index.md): a comment is anything that expresses an opinion, observation, explanation, etc.
+- [container](../components/container/index.md): a generic block-level content container
+- [container-with-fixed-width](../components/container-with-fixed-width/index.md): a centered content wrapper with a fixed max-width breakpoint
+- [container-with-fluid-width](../components/container-with-fluid-width/index.md): a full-width content wrapper with horizontal padding
+- [content-block](../components/content-block/index.md): a content width constraint container with named column widths
+- [contents-link](../components/contents-link/index.md): one table of contents link
+- [contents-list](../components/contents-list/index.md): an contents ordered list of contents list item components
+- [contents-list-item](../components/contents-list-item/index.md): one contents list item
+- [contents-nav](../components/contents-nav/index.md): a contents navigation area
+- [context-menu](../components/context-menu/index.md): a menu that appears on right-click or long-press
+- [context-menu-item](../components/context-menu-item/index.md): one item in a context menu
+- [contextual-help](../components/contextual-help/index.md): a help button that opens a popover with explanatory content
+- [currency-input](../components/currency-input/index.md): a text input for a money amount in a stated currency; formatting and locale parsing are the consumer's
+- [data-filter-form](../components/data-filter-form/index.md): a form for filtering data by criteria
+- [data-table](../components/data-table/index.md): a data table interactive grid for displaying and sorting tabular data <table>
+- [data-table-body](../components/data-table-body/index.md): a data table interactive grid tbody for displaying and sorting tabular data <tbody>
+- [data-table-foot](../components/data-table-foot/index.md): a data table interactive grid tfoot for displaying and sorting tabular data <tfoot>
+- [data-table-head](../components/data-table-head/index.md): a data table interactive grid thead for displaying and sorting tabular data <thead>
+- [data-table-row](../components/data-table-row/index.md): a data table interactive grid row for displaying and sorting tabular data <tr>
+- [data-table-td](../components/data-table-td/index.md): a data table interactive grid data cell for displaying and sorting tabular data <td>
+- [data-table-th](../components/data-table-th/index.md): a data table interactive grid header cell for displaying and sorting tabular data <th>
+- [date-field](../components/date-field/index.md): a structured field for entering date components
+- [date-input](../components/date-input/index.md): an input for entering a date value <input type="date">
+- [date-range](../components/date-range/index.md): paired start and end date inputs
+- [date-time-local-input](../components/date-time-local-input/index.md): an input for entering a date and time without time zone <input type="datetime-local">
+- [date-time-now-input](../components/date-time-now-input/index.md): an input for entering a date and time and "now" button <input type="date"><input type="time"><button type="button">
+- [date-time-view](../components/date-time-view/index.md): a read-only display of a formatted date and time
+- [description-list](../components/description-list/index.md): a definition list displaying information in key-value format <dl>
+- [description-list-item](../components/description-list-item/index.md): one key-value pair in a description list using dt and dd elements
+- [details](../components/details/index.md): a disclosure widget that shows and hides content
+- [dial](../components/dial/index.md): a rotary dial control for selecting a value
+- [dial-group](../components/dial-group/index.md): a group of dial components
+- [dialog](../components/dialog/index.md): a modal or non-modal dialog window
+- [diff](../components/diff/index.md): a side-by-side comparison of two items
+- [digital-object-identifier-link](../components/digital-object-identifier-link/index.md): a permanent hyperlink for a Digital Object Identifier (DOI) to an electronic source
+- [do-list](../components/do-list/index.md): a guideline list of encouraged do-list-item components
+- [do-list-item](../components/do-list-item/index.md): an encouraged-practice item in a do-list guideline list
+- [document-list](../components/document-list/index.md): a list displaying documents with titles and metadata
+- [document-list-item](../components/document-list-item/index.md): one document entry in a document list
+- [dont-list](../components/dont-list/index.md): a guideline list of discouraged dont-list-item components
+- [dont-list-item](../components/dont-list-item/index.md): a discouraged-practice item in a dont-list guideline list
+- [download-button](../components/download-button/index.md): a download link styled as a button, with optional file size and format metadata
+- [draft](../components/draft/index.md): an early preliminary version of content such as an article, email, report, etc.
+- [drawer](../components/drawer/index.md): a panel that slides in from the edge of the screen
+- [dropdown-menu](../components/dropdown-menu/index.md): a menu that opens below a trigger button
+- [editable](../components/editable/index.md): an inline-editable text element that toggles between view and edit modes
+- [inline-edit-form](../components/inline-edit-form/index.md): a form wrapper for inline editing of content
+- [email-input](../components/email-input/index.md): an input for entering an email address <input type="email">
+- [email-link](../components/email-link/index.md): a mailto hyperlink for an email address
+- [emoji](../components/emoji/index.md): a single emoji character with accessible name
+- [emoji-character-radio-group](../components/emoji-character-radio-group/index.md): a fieldset radio group for selecting an emoji character
+- [emoji-character-radio-input](../components/emoji-character-radio-input/index.md): a radio input for one choice of an emoji character <input type="radio">
+- [end-notes](../components/end-notes/index.md): a section of titled endnote items at the end of an article
+- [error-message](../components/error-message/index.md): an error message associated with a form field
+- [error-summary](../components/error-summary/index.md): a summary of all validation errors on a form
+- [event](../components/event/index.md): an event component that contains other event-related information
+- [expander](../components/expander/index.md): a control that expands to reveal more content
+- [feature-card](../components/feature-card/index.md): a large content card with a prominent image positioned alongside or above the text
+- [feature-photo](../components/feature-photo/index.md): a responsive photo with lazy loading and alt text validation
+- [field](../components/field/index.md): a form field wrapper with label, input, and error message
+- [fieldset](../components/fieldset/index.md): a group of related form fields with a legend
+- [figure](../components/figure/index.md): a self-contained figure with optional caption
+- [file-dialog](../components/file-dialog/index.md): a dialog for browsing and selecting files
+- [file-input](../components/file-input/index.md): an input for selecting files from the file system <input type="file">
+- [file-manager](../components/file-manager/index.md): a file browser for navigating and managing files
+- [file-upload](../components/file-upload/index.md): a drag-and-drop area for uploading files
+- [five-face-rating-radio-group](../components/five-face-rating-radio-group/index.md): a fieldset radio group for selecting a 1-5 satisfaction rating using face labels
+- [five-face-rating-radio-input](../components/five-face-rating-radio-input/index.md): a radio input for one choice of a 1-5 satisfaction rating <input type="radio">
+- [five-face-rating-view](../components/five-face-rating-view/index.md): a read-only display of a five-face satisfaction rating
+- [five-star-rating-radio-group](../components/five-star-rating-radio-group/index.md): a fieldset radio group for selecting a 1-5 star rating
+- [five-star-rating-radio-input](../components/five-star-rating-radio-input/index.md): a radio input for one choice of a 1-5 star rating <input type="radio">
+- [five-star-rating-view](../components/five-star-rating-view/index.md): a read-only display of a five-star rating
+- [flair](../components/flair/index.md): a decorative highlight or emphasis element
+- [flex-stack](../components/flex-stack/index.md): a flex layout container for vertical or horizontal stacking with consistent gap
+- [float-button](../components/float-button/index.md): a floating action button anchored to a viewport corner
+- [floating-panel](../components/floating-panel/index.md): a panel that floats above page content
+- [footer](../components/footer/index.md): a page or section footer area
+- [footnote](../components/footnote/index.md): a footnote reference and content element
+- [form](../components/form/index.md): a form element for collecting and submitting user data
+- [framer](../components/framer/index.md): a container for framed content display with decorative border
+- [gantt-table](../components/gantt-table/index.md): a Gantt chart table interactive grid for planning schedule visualization <table>
+- [gantt-table-tbody](../components/gantt-table-tbody/index.md): a Gantt chart table interactive grid tbody for planning schedule visualization <tbody>
+- [gantt-table-td](../components/gantt-table-td/index.md): a Gantt chart table interactive grid data cell for planning schedule visualization <td>
+- [gantt-table-tfoot](../components/gantt-table-tfoot/index.md): a Gantt chart table interactive grid tfoot for planning schedule visualization <tfoot>
+- [gantt-table-th](../components/gantt-table-th/index.md): a Gantt chart table interactive grid header cell for planning schedule visualization <th>
+- [gantt-table-thead](../components/gantt-table-thead/index.md): a Gantt chart table interactive grid thead for planning schedule visualization <thead>
+- [gantt-table-tr](../components/gantt-table-tr/index.md): a Gantt chart table interactive grid row for planning schedule visualization <tr>
+- [go-to-next-section](../components/go-to-next-section/index.md): a link that takes users to the next section of the current page
+- [go-to-previous-section](../components/go-to-previous-section/index.md): a link that takes users to the previous section of the current page
+- [go-to-top](../components/go-to-top/index.md): a link that returns users to the top of a long page
+- [government-banner](../components/government-banner/index.md): a banner identifying a website as belonging to a government, with an expandable details panel
+- [government-identifier](../components/government-identifier/index.md): an identifier section with a parent agency logo, agency name, and required government links
+- [grail-layout](../components/grail-layout/index.md): a responsive web design structure with header, left aside, center main, right aside, footer
+- [grail-layout-bottom-footer](../components/grail-layout-bottom-footer/index.md): grail layout bottom footer full width with <footer> tag
+- [grail-layout-center-main](../components/grail-layout-center-main/index.md): grail layout center main content with <main> tag
+- [grail-layout-left-aside](../components/grail-layout-left-aside/index.md): grail layout left aside sidebar with <aside> tag
+- [grail-layout-right-aside](../components/grail-layout-right-aside/index.md): grail layout right aside sidebar with <aside> tag
+- [grail-layout-top-header](../components/grail-layout-top-header/index.md): grail layout top header full width with <header> tag
+- [graphic-block](../components/graphic-block/index.md): a wrapper for charts and graphics with title, description, notes, and ARIA description
+- [grid](../components/grid/index.md): a CSS grid layout container with configurable columns and gap
+- [hamburger-menu](../components/hamburger-menu/index.md): a toggle button that opens a mobile navigation menu
+- [header](../components/header/index.md): a page or section header area
+- [headline](../components/headline/index.md): a page headline with heading, subtitle, and byline area
+- [hero](../components/hero/index.md): a large box or image with a title and description
+- [hero-headline](../components/hero-headline/index.md): a full-bleed hero section with headline overlaid on media
+- [hidden-input](../components/hidden-input/index.md): a hidden input for including data in form submission <input type="hidden">
+- [hint](../components/hint/index.md): hint text providing guidance for a form field
+- [horizontal-scroller](../components/horizontal-scroller/index.md): a horizontally scrollable content container
+- [hover-card](../components/hover-card/index.md): a card that appears on hover over a trigger element
+- [iban-input](../components/iban-input/index.md): an input for entering an International Bank Account Number (IBAN)
+- [iban-view](../components/iban-view/index.md): a read-only display of an International Bank Account Number (IBAN)
+- [icon](../components/icon/index.md): a container for displaying an icon
+- [icon-button](../components/icon-button/index.md): a button containing only an icon with a required accessible label
+- [icon-list](../components/icon-list/index.md): an ordered list of icon list item components
+- [icon-list-item](../components/icon-list-item/index.md): one item in an icon list with a leading icon slot
+- [image](../components/image/index.md): an image element with alt text
+- [image-cropper](../components/image-cropper/index.md): a container for cropping and resizing an image to a selected region
+- [image-file-input](../components/image-file-input/index.md): an input for selecting image files with preview
+- [image-input](../components/image-input/index.md): a graphical submit button that displays an image <input type="image">
+- [info-state](../components/info-state/index.md): a composition of illustration, title, description, and action for empty, error, or info states
+- [information-callout](../components/information-callout/index.md): a callout box highlighting informational content
+- [input](../components/input/index.md): a generic HTML input element
+- [input-group](../components/input-group/index.md): a group wrapping an input with prefix and suffix addons
+- [input-with-mask](../components/input-with-mask/index.md): an input displaying a format mask placeholder for the user to fill in
+- [inset-text](../components/inset-text/index.md): indented text to distinguish it from surrounding content
+- [international-patient-summary](../components/international-patient-summary/index.md): an International Patient Summary (HL7 FHIR IPS) laid out for a clinician: patient banner, contents, sections and document details, never silently missing a required section
+- [international-patient-summary-section](../components/international-patient-summary-section/index.md): one section of an International Patient Summary, with its LOINC code and a status that is never blank
+- [kanban-table](../components/kanban-table/index.md): a kanban board table interactive grid for organizing items by status <table>
+- [kanban-table-body](../components/kanban-table-body/index.md): a kanban board table interactive grid tbody for organizing items by status <tbody>
+- [kanban-table-foot](../components/kanban-table-foot/index.md): a kanban board table interactive grid tfoot for organizing items by status <tfoot>
+- [kanban-table-head](../components/kanban-table-head/index.md): a kanban board table interactive grid thead for organizing items by status <thead>
+- [kanban-table-row](../components/kanban-table-row/index.md): a kanban board table interactive grid row for organizing items by status <tr>
+- [kanban-table-td](../components/kanban-table-td/index.md): kanban board table interactive grid data cell for organizing items by status <td>
+- [kanban-table-th](../components/kanban-table-th/index.md): a kanban board table interactive grid header cell for organizing items by status <th>
+- [kbd](../components/kbd/index.md): show keyboard shortcuts and key combinations in a styled inline element
+- [label](../components/label/index.md): a label associated with a form input
+- [line-chart](../components/line-chart/index.md): a line chart visualization connecting data points to display data
+- [listbox](../components/listbox/index.md): a list of selectable options with keyboard navigation
+- [loading](../components/loading/index.md): a loading indicator, such as text, or image, or animation
+- [masonry](../components/masonry/index.md): a masonry layout container for variable-height items
+- [measurement-instance-input](../components/measurement-instance-input/index.md): an input for entering a measurement value and unit
+- [measurement-instance-view](../components/measurement-instance-view/index.md): a read-only display of a measurement value and unit
+- [measurement-system-input](../components/measurement-system-input/index.md): an input for selecting a measurement system
+- [measurement-system-view](../components/measurement-system-view/index.md): a read-only display of a measurement system
+- [measurement-unit-input](../components/measurement-unit-input/index.md): an input for selecting a measurement unit
+- [measurement-unit-view](../components/measurement-unit-view/index.md): a read-only display of a measurement unit
+- [medical-banner](../components/medical-banner/index.md): a prominent message bar across the top of a page, with medical information
+- [medical-banner-box](../components/medical-banner-box/index.md): a medical banner box that is inside a medical-banner component, using flexbox horizontal, with medical information
+- [medical-banner-box-for-advice](../components/medical-banner-box-for-advice/index.md): a medical record banner box for advice information e.g. contacts, contexts, plans, etc.
+- [medical-banner-box-for-danger](../components/medical-banner-box-for-danger/index.md): a medical record banner box for danger information e.g. reactions, warnings, alarms, etc.
+- [mentions-input](../components/mentions-input/index.md): a text input with at-mention autocomplete suggestions
+- [menu](../components/menu/index.md): a list of actions or options triggered by a button
+- [menu-bar](../components/menu-bar/index.md): a horizontal bar of menu triggers
+- [menu-bar-button](../components/menu-bar-button/index.md): one item in a menu bar
+- [menu-group](../components/menu-group/index.md): a labeled section of menu items within a menu
+- [menu-item](../components/menu-item/index.md): one item in a menu
+- [meter](../components/meter/index.md): a gauge displaying a scalar value within a known range
+- [mockup-browser](../components/mockup-browser/index.md): a box area that looks like a web browser
+- [mockup-laptop](../components/mockup-laptop/index.md): a box area that looks like a laptop computer
+- [mockup-phone-landscape](../components/mockup-phone-landscape/index.md): a box area that looks like a mobile phone in landscape orientation
+- [mockup-phone-portrait](../components/mockup-phone-portrait/index.md): a box area that looks like a mobile phone
+- [mockup-shell](../components/mockup-shell/index.md): a box area that looks like a terminal shell
+- [mockup-tablet-landscape](../components/mockup-tablet-landscape/index.md): a box area that looks like a tablet computer in landscape mode
+- [mockup-tablet-portrait](../components/mockup-tablet-portrait/index.md): a box area that looks like a tablet computer in portrait mode
+- [mockup-watch](../components/mockup-watch/index.md): a box area that looks like a smart watch
+- [mockup-window](../components/mockup-window/index.md): a box area that looks like a desktop window
+- [month-input](../components/month-input/index.md): an input for selecting a month and year <input type="month">
+- [navigation-menu](../components/navigation-menu/index.md): a site-wide navigation menu with links
+- [net-promoter-score-radio-group](../components/net-promoter-score-radio-group/index.md): a fieldset radio group for selecting a 0-10 Net Promoter Score
+- [net-promoter-score-radio-input](../components/net-promoter-score-radio-input/index.md): a radio input for one choice of a 0-10 Net Promoter Score <input type="radio">
+- [net-promoter-score-view](../components/net-promoter-score-view/index.md): a read-only display of a Net Promoter Score
+- [newsletter-signup](../components/newsletter-signup/index.md): an email subscription form composition with idle, submitting, success, and error states
+- [notification](../components/notification/index.md): a brief message about an event or update
+- [number-input](../components/number-input/index.md): an input for entering a numeric value with validation <input type="number">
+- [option](../components/option/index.md): an option element within a select dropdown
+- [organization](../components/organization/index.md): an organization component that contains other organization-related information
+- [overlay-container](../components/overlay-container/index.md): a full-viewport overlay backdrop for modals and sheets
+- [padding-reset](../components/padding-reset/index.md): a container that resets padding inside fluid-width containers
+- [pagination-link](../components/pagination-link/index.md): one pagination link in the trail
+- [pagination-list](../components/pagination-list/index.md): an ordered list of pagination list items
+- [pagination-list-item](../components/pagination-list-item/index.md): one pagination list item in the trail
+- [pagination-nav](../components/pagination-nav/index.md): an ordered list of page navigation links
+- [panel](../components/panel/index.md): a generic content panel with optional heading
+- [password-input](../components/password-input/index.md): an input for entering a password with obscured text <input type="password">
+- [password-input-or-text-input-div](../components/password-input-or-text-input-div/index.md): an input for entering a password <input type="password"> or text <input type="text"> with show/hide toggle
+- [person](../components/person/index.md): a person component that contains other person-related information
+- [phase-banner](../components/phase-banner/index.md): a banner showing service development phase and inviting feedback
+- [photo-pack](../components/photo-pack/index.md): a collection of photos displayed together as a group
+- [pictogram](../components/pictogram/index.md): an icon-based component pairing an icon with a title and description in a centered or side layout
+- [pin-input-div](../components/pin-input-div/index.md): a series of single-digit inputs for entering a PIN or OTP code
+- [place](../components/place/index.md): a place component that contains other place-related information
+- [popconfirm-dialog](../components/popconfirm-dialog/index.md): a popover dialog with confirm and cancel buttons
+- [popover](../components/popover/index.md): a floating content box anchored to a trigger element
+- [popup](../components/popup/index.md): a temporary overlay that appears above page content
+- [postal-code-input](../components/postal-code-input/index.md): an input for entering a postal or ZIP code
+- [postal-code-view](../components/postal-code-view/index.md): a read-only display of a postal or ZIP code
+- [product-card](../components/product-card/index.md): a specialized card for displaying a product with image, title, price, and actions
+- [progress](../components/progress/index.md): a horizontal progress bar showing completion
+- [progress-bar](../components/progress-bar/index.md): a horizontal progress indicator
+- [progress-circle](../components/progress-circle/index.md): a circular progress indicator
+- [progress-spinner](../components/progress-spinner/index.md): an indeterminate spinning progress indicator
+- [qr-code-image](../components/qr-code-image/index.md): a QR code image generated from text or URL data
+- [question](../components/question/index.md): a question is anything that asks for information, invites a response, tests knowledge, etc.
+- [radio-group](../components/radio-group/index.md): a group of radio buttons for selecting one option
+- [radio-input](../components/radio-input/index.md): a single radio button input <input type="radio">
+- [range-input](../components/range-input/index.md): a slider input for selecting a value within a range <input type="range">
+- [red-amber-green-radio-group](../components/red-amber-green-radio-group/index.md): a fieldset radio group for selecting a red/amber/green status
+- [red-amber-green-radio-input](../components/red-amber-green-radio-input/index.md): a radio input for one choice of a red/amber/green status <input type="radio">
+- [red-amber-green-view](../components/red-amber-green-view/index.md): a read-only display of a red/amber/green status
+- [red-orange-yellow-green-blue-radio-group](../components/red-orange-yellow-green-blue-radio-group/index.md): a fieldset radio group for selecting a five-level color status
+- [red-orange-yellow-green-blue-radio-input](../components/red-orange-yellow-green-blue-radio-input/index.md): a radio input for one choice of a five-level color status <input type="radio">
+- [red-orange-yellow-green-blue-view](../components/red-orange-yellow-green-blue-view/index.md): a read-only display of a five-level color status
+- [related-content](../components/related-content/index.md): a section providing links to related or supporting information
+- [reset-input](../components/reset-input/index.md): a button input that resets a form to default values <input type="reset">
+- [resizable](../components/resizable/index.md): a container that the user can resize by dragging
+- [review-date](../components/review-date/index.md): a display of a content review date
+- [scatter-chart](../components/scatter-chart/index.md): a scatter chart visualization using dots to display data
+- [screen-reader-span](../components/screen-reader-span/index.md): a visually hidden span of text intended for screen readers to provide more descriptive labels
+- [scroll-area](../components/scroll-area/index.md): a scrollable container with custom scrollbar support
+- [scroll-bar](../components/scroll-bar/index.md): a custom scrollbar element
+- [scroller](../components/scroller/index.md): a scrollytelling container with step-based foreground and background composition
+- [scroller-base](../components/scroller-base/index.md): a low-level scroll position tracking primitive for scrollytelling
+- [scroller-video](../components/scroller-video/index.md): a video-driven scrollytelling component with frame-by-frame scrubbing
+- [search-input](../components/search-input/index.md): an input for entering a search query <input type="search">
+- [section-heading](../components/section-heading/index.md): a styled heading introducing a major content section, with optional eyebrow and subtitle
+- [section-link](../components/section-link/index.md): one section link in the navigation
+- [section-list](../components/section-list/index.md): a list of section navigation items
+- [section-list-item](../components/section-list-item/index.md): one section navigation item
+- [section-nav](../components/section-nav/index.md): a navigation container for section navigation links
+- [segment-group](../components/segment-group/index.md): a group of mutually exclusive segment options
+- [segment-group-item](../components/segment-group-item/index.md): one selectable segment in a segment group
+- [select](../components/select/index.md): a dropdown select element for choosing one option
+- [select-with-extras](../components/select-with-extras/index.md): a select dropdown with additional features like search or groups
+- [separator](../components/separator/index.md): a horizontal or vertical divider between content sections
+- [share-page](../components/share-page/index.md): a component for sharing the page on social media
+- [sheet](../components/sheet/index.md): a panel that slides in from a screen edge as an overlay
+- [sidebar](../components/sidebar/index.md): a side panel for navigation or supplementary content
+- [signature-pad](../components/signature-pad/index.md): a drawing area for capturing a handwritten signature
+- [skeleton](../components/skeleton/index.md): a placeholder loading animation for content
+- [skip-link](../components/skip-link/index.md): a hidden link for keyboard users to skip to main content
+- [slide-out-drawer](../components/slide-out-drawer/index.md): a drawer that slides out from the side of the page
+- [slider](../components/slider/index.md): a draggable control for selecting a value along a track
+- [slider-button](../components/slider-button/index.md): a button with a slider that the user needs to slide to confirm
+- [sonner](../components/sonner/index.md): a toast notification manager
+- [sparkline](../components/sparkline/index.md): a small inline chart showing a data trend
+- [split-button](../components/split-button/index.md): a button with a primary action and a dropdown for related actions
+- [split-view](../components/split-view/index.md): a two-panel resizable layout container with a draggable divider between them
+- [splitter](../components/splitter/index.md): a draggable divider for resizing adjacent panels
+- [statistic](../components/statistic/index.md): a numeric value display with title, prefix, and suffix
+- [status-light](../components/status-light/index.md): a small colored dot status indicator paired with a status label
+- [status-tag](../components/status-tag/index.md): a tag showing the current status of a task
+- [step-list](../components/step-list/index.md): an ordered list of step items showing progress through a multi-step process
+- [step-list-item](../components/step-list-item/index.md): one step in a step list with status of waiting, in progress, finished, or error
+- [sticky-promo-banner](../components/sticky-promo-banner/index.md): a fixed-position promotional banner with a dismiss button
+- [submit-input](../components/submit-input/index.md): a button input that submits a form <input type="submit">
+- [success-panel](../components/success-panel/index.md): a panel confirming a task has been completed
+- [summary-box](../components/summary-box/index.md): a boxed callout highlighting key takeaways or next steps from a longer page
+- [summary-list](../components/summary-list/index.md): a description list of key-value summary pairs
+- [summary-list-item](../components/summary-list-item/index.md): one key-value pair in a summary list
+- [super-banner](../components/super-banner/index.md): a super-banner communicates a high-priority state that affects an entire app, experience, process, or system
+- [switch-button](../components/switch-button/index.md): a toggle switch for turning a setting on or off
+- [tab-bar](../components/tab-bar/index.md): a group of tabs for switching between content panels
+- [tab-bar-button](../components/tab-bar-button/index.md): one tab button in a tab group
+- [tab-panel](../components/tab-panel/index.md): a content panel associated with a tab in a tab bar
+- [table](../components/table/index.md): a table with rows and columns <table>
+- [table-body](../components/table-body/index.md): a table interactive grid tbody <tbody>
+- [table-foot](../components/table-foot/index.md): a table interactive grid tfoot <tfoot>
+- [table-head](../components/table-head/index.md): a table interactive grid thead <thead>
+- [table-row](../components/table-row/index.md): a table interactive grid row <tr>
+- [table-td](../components/table-td/index.md): a table interactive grid data cell <td>
+- [table-th](../components/table-th/index.md): a table interactive grid header cell <th>
+- [tag](../components/tag/index.md): a keyword label for categorizing content
+- [tag-group](../components/tag-group/index.md): a group of tag elements
+- [tag-input-div](../components/tag-input-div/index.md): an input for adding and removing tags
+- [task-bar](../components/task-bar/index.md): a horizontal bar of task shortcuts or actions
+- [task-bar-button](../components/task-bar-button/index.md): one item in a task bar
+- [task-list](../components/task-list/index.md): an ordered list of task list items
+- [task-list-item](../components/task-list-item/index.md): one task item with a checkbox and label
+- [tel-input](../components/tel-input/index.md): an input for entering a telephone number <input type="tel">
+- [tel-link](../components/tel-link/index.md): a tel hyperlink for a telephone number
+- [text-area-input](../components/text-area-input/index.md): a multi-line text input area
+- [text-area-input-with-character-counter](../components/text-area-input-with-character-counter/index.md): a multi-line text area input with a caption below that is a character counter "[number] of [maximum] characters"
+- [text-input](../components/text-input/index.md): a single-line text input field <input type="text">
+- [text-input-with-search](../components/text-input-with-search/index.md): a single-line text input field <input type="text"> with search capability
+- [theme-provider](../components/theme-provider/index.md): a container that applies CSS custom properties from a theme object to its children
+- [theme-select](../components/theme-select/index.md): a select dropdown for choosing a theme
+- [theme-select-option](../components/theme-select-option/index.md): one option in a theme select dropdown
+- [theme-view](../components/theme-view/index.md): a read-only display of the current theme
+- [tile](../components/tile/index.md): a grouping container that presents related content in a structured format, often as a single clickable area
+- [tile-map](../components/tile-map/index.md): a tile cartogram map with configurable layers for geographic data visualization
+- [time-input](../components/time-input/index.md): an input for entering a time value <input type="time">
+- [time-picker-input](../components/time-picker-input/index.md): an input with a dropdown for picking a time
+- [timeline-list](../components/timeline-list/index.md): an ordered list of chronological events or milestones
+- [timeline-list-item](../components/timeline-list-item/index.md): one event in a timeline list
+- [timeout-dialog](../components/timeout-dialog/index.md): a modal dialog warning users before session timeout
+- [timer](../components/timer/index.md): a countdown or elapsed time display
+- [timer-button](../components/timer-button/index.md): a button with a timer that will automatically click after a given amount of time
+- [toast](../components/toast/index.md): a brief auto-dismissing notification message
+- [toggle-button](../components/toggle-button/index.md): a button that toggles between pressed and unpressed states
+- [toggle-group](../components/toggle-group/index.md): a group of toggle buttons for selecting options
+- [tool-bar](../components/tool-bar/index.md): a horizontal bar of tool actions
+- [tool-bar-button](../components/tool-bar-button/index.md): one action button in a tool bar
+- [tooltip](../components/tooltip/index.md): a small popup showing descriptive text on hover or focus
+- [tour](../components/tour/index.md): a tour guide, such as for sightseeing, or pathways, or demonstrations, etc.
+- [tour-list](../components/tour-list/index.md): an ordered list of tour guide steps
+- [tour-list-item](../components/tour-list-item/index.md): one step in a tour guide list
+- [transfer-list](../components/transfer-list/index.md): a dual list box for moving items between two lists
+- [tree-link](../components/tree-link/index.md): one link in the tree
+- [tree-list](../components/tree-list/index.md): a hierarchical list with nested expandable items
+- [tree-list-item](../components/tree-list-item/index.md): one item in a tree navigation list
+- [tree-menu](../components/tree-menu/index.md): a hierarchical tree menu with expandable branches
+- [tree-nav](../components/tree-nav/index.md): a hierarchical navigation with expandable branches
+- [tree-select](../components/tree-select/index.md): a select dropdown showing a tree of hierarchical options
+- [url-input](../components/url-input/index.md): an input for entering a URL <input type="url">
+- [validation-list](../components/validation-list/index.md): a live-feedback list of input validation rules with pending, passed, and failed states
+- [validation-list-item](../components/validation-list-item/index.md): one validation rule in a validation list with a status of pending, passed, or failed
+- [video-player](../components/video-player/index.md): a video player with play-in-view behavior, custom controls, and IntersectionObserver support
+- [visible](../components/visible/index.md): an IntersectionObserver wrapper that exposes element visibility state
+- [warning-callout](../components/warning-callout/index.md): a callout box highlighting a warning message
+- [watermark](../components/watermark/index.md): a decorative repeating overlay text or image marking a page
+- [week-input](../components/week-input/index.md): an input for selecting a week and year <input type="week">
+- [one-time-password-input](../components/one-time-password-input/index.md): a single one-time-password input with a numeric keypad, SMS autofill, and a fixed length
+- [multi-select](../components/multi-select/index.md): a native select that allows choosing several options at once
+- [multi-select-with-extras](../components/multi-select-with-extras/index.md): a multiple-choice select with additional features like search, groups, or selected-value chips
+- [empty-state](../components/empty-state/index.md): a placeholder shown when a list, table, or view has nothing to display yet, with room for guidance and an action
+- [show-more](../components/show-more/index.md): a content region clamped to a shorter height with a button that reveals the rest
+- [kbd-shortcut](../components/kbd-shortcut/index.md): a keyboard shortcut made of one or more key caps, for example Ctrl plus K
+- [calendar-year-table](../components/calendar-year-table/index.md): a calendar grid showing the twelve months of one year
+- [calendar-month-table](../components/calendar-month-table/index.md): a calendar grid showing the days of one month
+- [calendar-week-table](../components/calendar-week-table/index.md): a calendar grid showing the seven days of one week
+- [calendar-day-table](../components/calendar-day-table/index.md): a calendar grid showing the time slots of one day
+- [thinking](../components/thinking/index.md): a collapsible block that shows an AI agent's reasoning or thinking, closed by default
+- [gauge-chart](../components/gauge-chart/index.md): a dial chart showing one value within a range, with optional thresholds
+- [heatmap-chart](../components/heatmap-chart/index.md): a grid chart where cell colour encodes the value at each row and column
+- [radar-chart](../components/radar-chart/index.md): a chart plotting several axes from a shared centre as a polygon
+- [sankey-chart](../components/sankey-chart/index.md): a flow chart where link width encodes the quantity moving between nodes
+- [file-tree](../components/file-tree/index.md): a hierarchical tree of folders and files with expandable folders
+- [pie-chart](../components/pie-chart/index.md): a circular chart divided into slices that show each part of a whole
+- [ring-chart](../components/ring-chart/index.md): a pie chart with a hollow centre, often used to show progress or a share of a total
+- [funnel-chart](../components/funnel-chart/index.md): a chart of stages narrowing from top to bottom, showing how a quantity drops at each step
+- [candlestick-chart](../components/candlestick-chart/index.md): a financial chart showing open, high, low and close values for each period as candles
+- [composed-chart](../components/composed-chart/index.md): a chart that combines several chart types, such as bars and a line, on shared axes
+- [choropleth-chart](../components/choropleth-chart/index.md): a map chart that shades regions by the value of a measure
+- [sunburst-chart](../components/sunburst-chart/index.md): a radial chart showing a hierarchy as concentric rings of arcs
+- [streaming-text](../components/streaming-text/index.md): text that arrives in chunks, as an AI answer streams in, announced once to screen readers when complete
+- [tool-call](../components/tool-call/index.md): a collapsible record of one tool invocation by an AI agent, with a name, a status word, and its input, output or error
+- [tool-call-name](../components/tool-call-name/index.md): the name of the tool in a tool call, shown in the summary
+- [tool-call-status](../components/tool-call-status/index.md): the status of a tool call as a word, such as pending, running, done or error
+- [tool-call-input](../components/tool-call-input/index.md): the input or arguments passed to a tool in a tool call
+- [tool-call-output](../components/tool-call-output/index.md): the output or result returned by a tool in a tool call
+- [tool-call-error](../components/tool-call-error/index.md): the error shown when a tool call fails
+- [mark](../components/mark/index.md): an inline highlight marking text as relevant or referenced, such as a search match, using the native mark element
+- [chat-composer](../components/chat-composer/index.md): a chat input form with a text area that grows with its content, sends on Enter, and turns its send button into a stop button while a reply is in progress
+- [heatmap-chart-with-year-of-days](../components/heatmap-chart-with-year-of-days/index.md): a heatmap chart of one year of days, one cell per day in week columns and weekday rows
+- [middle-truncation](../components/middle-truncation/index.md): a string shortened in the middle to fit its width, keeping the start and the end
+- [wheel-picker](../components/wheel-picker/index.md): a single-select listbox, vertical by default, where the selection follows the cursor, for choosing one of a short list by scrolling or typing
+- [convert-div](../components/convert-div/index.md): a group that converts a value from one unit into another, such as dollars into euros or miles into kilometres
+- [convert-from-div](../components/convert-from-div/index.md): the source side of a conversion, holding the value and unit to convert from
+- [convert-from-value-div](../components/convert-from-value-div/index.md): the value to convert from, such as a text input holding the number of dollars
+- [convert-from-unit-div](../components/convert-from-unit-div/index.md): the unit to convert from, such as a select box of currencies or lengths
+- [convert-into-div](../components/convert-into-div/index.md): the target side of a conversion, holding the value and unit to convert into
+- [convert-into-value-div](../components/convert-into-value-div/index.md): the converted value, such as a text input showing the number of euros
+- [convert-into-unit-div](../components/convert-into-unit-div/index.md): the unit to convert into, such as a select box of currencies or lengths
+- [picture](../components/picture/index.md): a responsive image wrapper that lets the browser choose among several sources, using the native picture element
+- [warning-text](../components/warning-text/index.md): a short warning shown as an icon and a bold line of text, with a visually hidden prefix supplied by the consumer
+- [observation-view](../components/observation-view/index.md): a read-only display of a clinical observation or test result, with its unit, reference range and interpretation flag
+- [allergy-record-list](../components/allergy-record-list/index.md): a list of a patient's allergies and intolerances, whose status is never blank
+- [allergy-record-list-item](../components/allergy-record-list-item/index.md): one allergy or intolerance in an allergy record list, with substance, reaction, severity, criticality and status
+- [medication-view](../components/medication-view/index.md): a read-only display of a medicine, with its name, strength, form, route and frequency
+- [decision-support-card](../components/decision-support-card/index.md): a clinical decision support card with a summary, urgency indicator, source, suggestions and override reasons
+- [early-warning-score-view](../components/early-warning-score-view/index.md): a read-only display of an early warning score, with its band and escalation text
+- [age-view](../components/age-view/index.md): a read-only display of a person's age, in the units suited to it
+- [numeric-rating-scale-picker](../components/numeric-rating-scale-picker/index.md): a picker for a 0 to 10 rating, such as pain, with the consumer's words at each end
+- [body-map](../components/body-map/index.md): a picker for marking regions of the body on a consumer-supplied drawing, with a checkbox for each region
+- [record-list](../components/record-list/index.md): a list of records from one section of a patient's record, whose status is never blank
+- [medication-record-list](../components/medication-record-list/index.md): a list of a patient's medicines, whose status is never blank
+- [problem-record-list](../components/problem-record-list/index.md): a list of a patient's problems and conditions, whose status is never blank
+- [immunization-record-list](../components/immunization-record-list/index.md): a list of a patient's immunizations, whose status is never blank
+- [procedure-record-list](../components/procedure-record-list/index.md): a list of a patient's procedures, whose status is never blank
+- [device-record-list](../components/device-record-list/index.md): a list of a patient's medical devices, whose status is never blank
+- [record-list-item](../components/record-list-item/index.md): one record in a record list, with its status and last update around the consumer's content
+- [medication-record-list-item](../components/medication-record-list-item/index.md): one medicine in a medication record list, with its status and when it applies
+- [problem-record-list-item](../components/problem-record-list-item/index.md): one problem or condition in a problem record list, with its clinical and verification status, severity, onset and resolution
+- [immunization-record-list-item](../components/immunization-record-list-item/index.md): one immunization in an immunization record list, with vaccine, date, dose and status
+- [procedure-record-list-item](../components/procedure-record-list-item/index.md): one procedure in a procedure record list, with its status and when it was performed
+- [device-record-list-item](../components/device-record-list-item/index.md): one medical device in a device record list, with its status and when it was used
+- [duration-view](../components/duration-view/index.md): a length of time, as an ISO 8601 duration in a <time> element, shown in the consumer's words
+- [quantity-input-div](../components/quantity-input-div/index.md): a quantity entered as a number and a unit, each unit with its own limits
+- [record-provenance-view](../components/record-provenance-view/index.md): who recorded a record, where it came from and whether it is signed, in the consumer's words
+- [repeatable-fieldset](../components/repeatable-fieldset/index.md): a group of identical fieldsets that a person adds to and removes from ("add another")
+- [range-fieldset](../components/range-fieldset/index.md): a fieldset of two range inputs for a minimum and a maximum that cannot cross
+- [nest-nav](../components/nest-nav/index.md): a navigation area that shows one level of a hierarchy at a time, with a way back
+- [nest-list](../components/nest-list/index.md): one level of a nest navigation, as an ordered list
+- [nest-list-item](../components/nest-list-item/index.md): one row of a nest list, holding a link, or a nest button and the list it opens
+- [nest-button](../components/nest-button/index.md): a button that moves a nest navigation one level deeper
+- [nest-back-button](../components/nest-back-button/index.md): a button that moves a nest navigation one level back
+- [rail-nav](../components/rail-nav/index.md): a named navigation rail that folds to icons and expands again
+- [rail-link](../components/rail-link/index.md): a link in a navigation rail: an icon or initials with its label, one native link in both states
+- [quick-exit-link](../components/quick-exit-link/index.md): a link that leaves the page at once for a safe site, by activating it or by pressing Shift three times
+- [cookie-banner](../components/cookie-banner/index.md): a labelled region that asks for consent to non-essential cookies, with accept and reject as equal buttons, then confirms the choice
+- [lightbox-dialog](../components/lightbox-dialog/index.md): a modal dialog that shows one picture at full size, with a close button and optional previous and next buttons for a gallery
+- [sortable-list](../components/sortable-list/index.md): an ordered list the person can reorder with move up and move down buttons, without dragging
+- [sortable-list-item](../components/sortable-list-item/index.md): one item in a sortable list, with move up and move down buttons
+- [page-feedback](../components/page-feedback/index.md): a short question asking whether the page was useful, with yes and no buttons
+
+## Special-purpose identifiers
+
+National personal identifiers, such as health-insurance, national-ID, tax and passport numbers. They are in each framework's
+`*-headless-identifiers` package. Contract: [spec/national-identifiers](../spec/national-identifiers/index.md).
+
+- [al-imarat-raqm-al-huwiyah-input](../components/al-imarat-raqm-al-huwiyah-input/index.md): an input for entering the United Arab Emirates' Emirates ID number
+- [al-imarat-raqm-al-huwiyah-view](../components/al-imarat-raqm-al-huwiyah-view/index.md): a read-only display of the United Arab Emirates' Emirates ID number
+- [alba-community-health-index-input](../components/alba-community-health-index-input/index.md): an input for entering Scotland's Community Health Index (CHI)
+- [alba-community-health-index-view](../components/alba-community-health-index-view/index.md): a read-only display of Scotland's Community Health Index (CHI)
+- [aotearoa-national-health-index-input](../components/aotearoa-national-health-index-input/index.md): an input for entering New Zealand's National Health Index (NHI) Number
+- [aotearoa-national-health-index-view](../components/aotearoa-national-health-index-view/index.md): a read-only display of New Zealand's National Health Index (NHI) Number
+- [argentina-codigo-unico-de-identificacion-laboral-input](../components/argentina-codigo-unico-de-identificacion-laboral-input/index.md): an input for entering Argentina's Codigo Unico de Identificacion Laboral (CUIL)
+- [argentina-codigo-unico-de-identificacion-laboral-view](../components/argentina-codigo-unico-de-identificacion-laboral-view/index.md): a read-only display of Argentina's Codigo Unico de Identificacion Laboral (CUIL)
+- [as-saudiyah-raqm-al-huwiyah-al-wataniyah-input](../components/as-saudiyah-raqm-al-huwiyah-al-wataniyah-input/index.md): an input for entering Saudi Arabia's National Identification Number
+- [as-saudiyah-raqm-al-huwiyah-al-wataniyah-view](../components/as-saudiyah-raqm-al-huwiyah-al-wataniyah-view/index.md): a read-only display of Saudi Arabia's National Identification Number
+- [australia-individual-healthcare-identifier-input](../components/australia-individual-healthcare-identifier-input/index.md): an input for entering Australia's Individual Healthcare Identifier (IHI)
+- [australia-individual-healthcare-identifier-view](../components/australia-individual-healthcare-identifier-view/index.md): a read-only display of Australia's Individual Healthcare Identifier (IHI)
+- [australia-tax-file-number-input](../components/australia-tax-file-number-input/index.md): an input for entering Australia's Tax File Number (TFN)
+- [australia-tax-file-number-view](../components/australia-tax-file-number-view/index.md): a read-only display of Australia's Tax File Number (TFN)
+- [bangladesh-national-identity-card-input](../components/bangladesh-national-identity-card-input/index.md): an input for entering Bangladesh's National ID (NID) number
+- [bangladesh-national-identity-card-view](../components/bangladesh-national-identity-card-view/index.md): a read-only display of Bangladesh's National ID (NID) number
+- [belgique-numero-de-registre-national-input](../components/belgique-numero-de-registre-national-input/index.md): an input for entering Belgium's Numéro de Registre National / Rijksregisternummer (NRN)
+- [belgique-numero-de-registre-national-view](../components/belgique-numero-de-registre-national-view/index.md): a read-only display of Belgium's Numéro de Registre National / Rijksregisternummer (NRN)
+- [bharat-aadhaar-input](../components/bharat-aadhaar-input/index.md): an input for entering India's Aadhaar number
+- [bharat-aadhaar-view](../components/bharat-aadhaar-view/index.md): a read-only display of India's Aadhaar number
+- [brasil-cartao-nacional-de-saude-input](../components/brasil-cartao-nacional-de-saude-input/index.md): an input for entering Brazil's Cartao Nacional de Saude (CNS)
+- [brasil-cartao-nacional-de-saude-view](../components/brasil-cartao-nacional-de-saude-view/index.md): a read-only display of Brazil's Cartao Nacional de Saude (CNS)
+- [bulgaria-edinen-grazhdanski-nomer-input](../components/bulgaria-edinen-grazhdanski-nomer-input/index.md): an input for entering Bulgaria's Единен граждански номер / Edinen grazhdanski nomer (EGN)
+- [bulgaria-edinen-grazhdanski-nomer-view](../components/bulgaria-edinen-grazhdanski-nomer-view/index.md): a read-only display of Bulgaria's Единен граждански номер / Edinen grazhdanski nomer (EGN)
+- [canada-social-insurance-number-input](../components/canada-social-insurance-number-input/index.md): an input for entering Canada's Social Insurance Number (SIN)
+- [canada-social-insurance-number-view](../components/canada-social-insurance-number-view/index.md): a read-only display of Canada's Social Insurance Number (SIN)
+- [cesko-cestovni-pas-input](../components/cesko-cestovni-pas-input/index.md): an input for entering Czech Republic's Cestovní pas
+- [cesko-cestovni-pas-view](../components/cesko-cestovni-pas-view/index.md): a read-only display of Czech Republic's Cestovní pas
+- [cesko-rodne-cislo-input](../components/cesko-rodne-cislo-input/index.md): an input for entering Czech Republic's Rodné číslo (RČ)
+- [cesko-rodne-cislo-view](../components/cesko-rodne-cislo-view/index.md): a read-only display of Czech Republic's Rodné číslo (RČ)
+- [chile-rol-unico-nacional-input](../components/chile-rol-unico-nacional-input/index.md): an input for entering Chile's Rol Unico Nacional (RUN)
+- [chile-rol-unico-nacional-view](../components/chile-rol-unico-nacional-view/index.md): a read-only display of Chile's Rol Unico Nacional (RUN)
+- [colombia-cedula-de-ciudadania-input](../components/colombia-cedula-de-ciudadania-input/index.md): an input for entering Colombia's Cedula de Ciudadania Number
+- [colombia-cedula-de-ciudadania-view](../components/colombia-cedula-de-ciudadania-view/index.md): a read-only display of Colombia's Cedula de Ciudadania Number
+- [costa-rica-cedula-de-identidad-input](../components/costa-rica-cedula-de-identidad-input/index.md): an input for entering Costa Rica's Cédula de Identidad
+- [costa-rica-cedula-de-identidad-view](../components/costa-rica-cedula-de-identidad-view/index.md): a read-only display of Costa Rica's Cédula de Identidad
+- [cymru-rhif-y-gwasanaeth-iechyd-gwladol-input](../components/cymru-rhif-y-gwasanaeth-iechyd-gwladol-input/index.md): an input for entering Wales's Rhif y Gwasanaeth Iechyd Gwladol (Rhif GIG)
+- [cymru-rhif-y-gwasanaeth-iechyd-gwladol-view](../components/cymru-rhif-y-gwasanaeth-iechyd-gwladol-view/index.md): a read-only display of Wales's Rhif y Gwasanaeth Iechyd Gwladol (Rhif GIG)
+- [danmark-personnummer-input](../components/danmark-personnummer-input/index.md): an input for entering Denmark's Personnummer (CPR-nummer) (CPR)
+- [danmark-personnummer-view](../components/danmark-personnummer-view/index.md): a read-only display of Denmark's Personnummer (CPR-nummer) (CPR)
+- [deutschland-krankenversichertennummer-input](../components/deutschland-krankenversichertennummer-input/index.md): an input for entering Germany's Krankenversichertennummer (KVNR)
+- [deutschland-krankenversichertennummer-view](../components/deutschland-krankenversichertennummer-view/index.md): a read-only display of Germany's Krankenversichertennummer (KVNR)
+- [ecuador-cedula-de-identidad-input](../components/ecuador-cedula-de-identidad-input/index.md): an input for entering Ecuador's Cedula de Identidad Number
+- [ecuador-cedula-de-identidad-view](../components/ecuador-cedula-de-identidad-view/index.md): a read-only display of Ecuador's Cedula de Identidad Number
+- [eesti-isikukood-input](../components/eesti-isikukood-input/index.md): an input for entering Estonia's Isikukood (IK)
+- [eesti-isikukood-view](../components/eesti-isikukood-view/index.md): a read-only display of Estonia's Isikukood (IK)
+- [eire-individual-health-identifier-input](../components/eire-individual-health-identifier-input/index.md): an input for entering Eire Individual Health Identifier (IHI) unique national healthcare identifier
+- [eire-individual-health-identifier-view](../components/eire-individual-health-identifier-view/index.md): a read-only display of Eire Individual Health Identifier (IHI) unique national healthcare identifier
+- [ellada-dematerialised-securities-system-input](../components/ellada-dematerialised-securities-system-input/index.md): an input for entering Greece's Dematerialised Securities System (DSS)
+- [ellada-dematerialised-securities-system-view](../components/ellada-dematerialised-securities-system-view/index.md): a read-only display of Greece's Dematerialised Securities System (DSS)
+- [england-national-health-service-number-input](../components/england-national-health-service-number-input/index.md): an input for entering England's National Health Service Number (NHS)
+- [england-national-health-service-number-view](../components/england-national-health-service-number-view/index.md): a read-only display of England's National Health Service Number (NHS)
+- [espana-codigo-de-identificacion-fiscal-input](../components/espana-codigo-de-identificacion-fiscal-input/index.md): an input for entering Spain's Código de Identificación Fiscal (CIF)
+- [espana-codigo-de-identificacion-fiscal-view](../components/espana-codigo-de-identificacion-fiscal-view/index.md): a read-only display of Spain's Código de Identificación Fiscal (CIF)
+- [espana-tarjeta-sanitaria-individual-input](../components/espana-tarjeta-sanitaria-individual-input/index.md): an input for entering an España Tarjeta Sanitaria Individual (TSI) unique national healthcare identifier
+- [espana-tarjeta-sanitaria-individual-view](../components/espana-tarjeta-sanitaria-individual-view/index.md): a read-only display of an España Tarjeta Sanitaria Individual (TSI) unique national healthcare identifier
+- [france-numero-d-identification-au-repertoire-input](../components/france-numero-d-identification-au-repertoire-input/index.md): an input for entering a France numéro d'identification au répertoire (NIR) unique national healthcare identifier
+- [france-numero-d-identification-au-repertoire-view](../components/france-numero-d-identification-au-repertoire-view/index.md): a read-only display of a France numéro d'identification au répertoire (NIR) unique national healthcare identifier
+- [ghana-card-personal-identification-number-input](../components/ghana-card-personal-identification-number-input/index.md): an input for entering Ghana's Ghana Card PIN
+- [ghana-card-personal-identification-number-view](../components/ghana-card-personal-identification-number-view/index.md): a read-only display of Ghana's Ghana Card PIN
+- [guatemala-codigo-unico-de-identificacion-input](../components/guatemala-codigo-unico-de-identificacion-input/index.md): an input for entering Guatemala's Código Único de Identificación (CUI)
+- [guatemala-codigo-unico-de-identificacion-view](../components/guatemala-codigo-unico-de-identificacion-view/index.md): a read-only display of Guatemala's Código Único de Identificación (CUI)
+- [hanguk-jumin-deungnok-beonho-input](../components/hanguk-jumin-deungnok-beonho-input/index.md): an input for entering South Korea's Resident Registration Number
+- [hanguk-jumin-deungnok-beonho-view](../components/hanguk-jumin-deungnok-beonho-view/index.md): a read-only display of South Korea's Resident Registration Number
+- [hong-kong-identity-card-input](../components/hong-kong-identity-card-input/index.md): an input for entering Hong Kong's Identity Card Number
+- [hong-kong-identity-card-view](../components/hong-kong-identity-card-view/index.md): a read-only display of Hong Kong's Identity Card Number
+- [hrvatska-osobni-identifikacijski-broj-input](../components/hrvatska-osobni-identifikacijski-broj-input/index.md): an input for entering Croatia's Osobni identifikacijski broj (OIB)
+- [hrvatska-osobni-identifikacijski-broj-view](../components/hrvatska-osobni-identifikacijski-broj-view/index.md): a read-only display of Croatia's Osobni identifikacijski broj (OIB)
+- [indonesia-nomor-induk-kependudukan-input](../components/indonesia-nomor-induk-kependudukan-input/index.md): an input for entering Indonesia's Nomor Induk Kependudukan (NIK)
+- [indonesia-nomor-induk-kependudukan-view](../components/indonesia-nomor-induk-kependudukan-view/index.md): a read-only display of Indonesia's Nomor Induk Kependudukan (NIK)
+- [iran-kod-e-melli-input](../components/iran-kod-e-melli-input/index.md): an input for entering Iran's National Code (Kod-e Melli)
+- [iran-kod-e-melli-view](../components/iran-kod-e-melli-view/index.md): a read-only display of Iran's National Code (Kod-e Melli)
+- [island-kennitala-input](../components/island-kennitala-input/index.md): an input for entering Iceland's Kennitala
+- [island-kennitala-view](../components/island-kennitala-view/index.md): a read-only display of Iceland's Kennitala
+- [italia-codice-fiscale-input](../components/italia-codice-fiscale-input/index.md): an input for entering Italy's Codice fiscale (CF)
+- [italia-codice-fiscale-view](../components/italia-codice-fiscale-view/index.md): a read-only display of Italy's Codice fiscale (CF)
+- [ityopya-fayda-identification-number-input](../components/ityopya-fayda-identification-number-input/index.md): an input for entering Ethiopia's Fayda Identification Number (FIN)
+- [ityopya-fayda-identification-number-view](../components/ityopya-fayda-identification-number-view/index.md): a read-only display of Ethiopia's Fayda Identification Number (FIN)
+- [kypros-national-passport-number-input](../components/kypros-national-passport-number-input/index.md): an input for entering Kypros's National Passport Number
+- [kypros-national-passport-number-view](../components/kypros-national-passport-number-view/index.md): a read-only display of Kypros's National Passport Number
+- [latvija-personas-kods-input](../components/latvija-personas-kods-input/index.md): an input for entering Latvia's Personas kods
+- [latvija-personas-kods-view](../components/latvija-personas-kods-view/index.md): a read-only display of Latvia's Personas kods
+- [liechtenstein-national-identity-card-number-input](../components/liechtenstein-national-identity-card-number-input/index.md): an input for entering Liechtenstein's Liechtenstein National Identity Card Number
+- [liechtenstein-national-identity-card-number-view](../components/liechtenstein-national-identity-card-number-view/index.md): a read-only display of Liechtenstein's Liechtenstein National Identity Card Number
+- [liechtenstein-passport-number-input](../components/liechtenstein-passport-number-input/index.md): an input for entering Liechtenstein's Liechtenstein Passport Number
+- [liechtenstein-passport-number-view](../components/liechtenstein-passport-number-view/index.md): a read-only display of Liechtenstein's Liechtenstein Passport Number
+- [lietuva-asmens-kodas-input](../components/lietuva-asmens-kodas-input/index.md): an input for entering Lithuania's Asmens kodas
+- [lietuva-asmens-kodas-view](../components/lietuva-asmens-kodas-view/index.md): a read-only display of Lithuania's Asmens kodas
+- [lietuva-pasas-input](../components/lietuva-pasas-input/index.md): an input for entering Lithuania's Pasas
+- [lietuva-pasas-view](../components/lietuva-pasas-view/index.md): a read-only display of Lithuania's Pasas
+- [luxembourg-matricule-input](../components/luxembourg-matricule-input/index.md): an input for entering Luxembourg's Numero d'Identification Nationale (Matricule)
+- [luxembourg-matricule-view](../components/luxembourg-matricule-view/index.md): a read-only display of Luxembourg's Numero d'Identification Nationale (Matricule)
+- [magyarorszag-taj-szam-input](../components/magyarorszag-taj-szam-input/index.md): an input for entering Hungary's Tarsadalombiztositasi Azonosito Jel (TAJ)
+- [magyarorszag-taj-szam-view](../components/magyarorszag-taj-szam-view/index.md): a read-only display of Hungary's Tarsadalombiztositasi Azonosito Jel (TAJ)
+- [malaysia-kad-pengenalan-input](../components/malaysia-kad-pengenalan-input/index.md): an input for entering Malaysia's MyKad Number (NRIC)
+- [malaysia-kad-pengenalan-view](../components/malaysia-kad-pengenalan-view/index.md): a read-only display of Malaysia's MyKad Number (NRIC)
+- [malta-national-identification-number-input](../components/malta-national-identification-number-input/index.md): an input for entering Malta's Malta National Identification Number
+- [malta-national-identification-number-view](../components/malta-national-identification-number-view/index.md): a read-only display of Malta's Malta National Identification Number
+- [malta-passport-number-input](../components/malta-passport-number-input/index.md): an input for entering Malta's Malta Passport Number
+- [malta-passport-number-view](../components/malta-passport-number-view/index.md): a read-only display of Malta's Malta Passport Number
+- [mauritius-national-identity-card-number-input](../components/mauritius-national-identity-card-number-input/index.md): an input for entering Mauritius's National Identity Card number
+- [mauritius-national-identity-card-number-view](../components/mauritius-national-identity-card-number-view/index.md): a read-only display of Mauritius's National Identity Card number
+- [mexico-clave-unica-de-registro-de-poblacion-input](../components/mexico-clave-unica-de-registro-de-poblacion-input/index.md): an input for entering Mexico's Clave Unica de Registro de Poblacion (CURP)
+- [mexico-clave-unica-de-registro-de-poblacion-view](../components/mexico-clave-unica-de-registro-de-poblacion-view/index.md): a read-only display of Mexico's Clave Unica de Registro de Poblacion (CURP)
+- [misr-al-raqm-al-qawmi-input](../components/misr-al-raqm-al-qawmi-input/index.md): an input for entering Egypt's National Number
+- [misr-al-raqm-al-qawmi-view](../components/misr-al-raqm-al-qawmi-view/index.md): a read-only display of Egypt's National Number
+- [nederland-burgerservice-nummer-input](../components/nederland-burgerservice-nummer-input/index.md): an input for entering Netherlands's Burgerservicenummer (BSN)
+- [nederland-burgerservice-nummer-view](../components/nederland-burgerservice-nummer-view/index.md): a read-only display of Netherlands's Burgerservicenummer (BSN)
+- [nederland-identiteitskaart-nummer-input](../components/nederland-identiteitskaart-nummer-input/index.md): an input for entering Netherlands's Identiteitskaart Nummer
+- [nederland-identiteitskaart-nummer-view](../components/nederland-identiteitskaart-nummer-view/index.md): a read-only display of Netherlands's Identiteitskaart Nummer
+- [nederland-paspoort-nummer-input](../components/nederland-paspoort-nummer-input/index.md): an input for entering Netherlands's Paspoort Nummer
+- [nederland-paspoort-nummer-view](../components/nederland-paspoort-nummer-view/index.md): a read-only display of Netherlands's Paspoort Nummer
+- [nigeria-national-identification-number-input](../components/nigeria-national-identification-number-input/index.md): an input for entering Nigeria's National Identification Number (NIN)
+- [nigeria-national-identification-number-view](../components/nigeria-national-identification-number-view/index.md): a read-only display of Nigeria's National Identification Number (NIN)
+- [nihon-kojin-bango-input](../components/nihon-kojin-bango-input/index.md): an input for entering Japan's Individual Number (My Number)
+- [nihon-kojin-bango-view](../components/nihon-kojin-bango-view/index.md): a read-only display of Japan's Individual Number (My Number)
+- [norge-fodselsnummer-input](../components/norge-fodselsnummer-input/index.md): an input for entering Norway's Fødselsnummer
+- [norge-fodselsnummer-view](../components/norge-fodselsnummer-view/index.md): a read-only display of Norway's Fødselsnummer
+- [osterreich-sozialversicherungsnummer-input](../components/osterreich-sozialversicherungsnummer-input/index.md): an input for entering Austria's Sozialversicherungsnummer (SVNR)
+- [osterreich-sozialversicherungsnummer-view](../components/osterreich-sozialversicherungsnummer-view/index.md): a read-only display of Austria's Sozialversicherungsnummer (SVNR)
+- [ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-input](../components/ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-input/index.md): an input for entering Uzbekistan's Personal identification number (JShShIR / PINFL)
+- [ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view](../components/ozbekiston-jismoniy-shaxsning-shaxsiy-identifikatsion-raqami-view/index.md): a read-only display of Uzbekistan's Personal identification number (JShShIR / PINFL)
+- [pakistan-computerized-national-identity-card-input](../components/pakistan-computerized-national-identity-card-input/index.md): an input for entering Pakistan's Computerized National Identity Card Number (CNIC)
+- [pakistan-computerized-national-identity-card-view](../components/pakistan-computerized-national-identity-card-view/index.md): a read-only display of Pakistan's Computerized National Identity Card Number (CNIC)
+- [peru-documento-nacional-de-identidad-input](../components/peru-documento-nacional-de-identidad-input/index.md): an input for entering Peru's Documento Nacional de Identidad (DNI)
+- [peru-documento-nacional-de-identidad-view](../components/peru-documento-nacional-de-identidad-view/index.md): a read-only display of Peru's Documento Nacional de Identidad (DNI)
+- [pilipinas-philhealth-identification-number-input](../components/pilipinas-philhealth-identification-number-input/index.md): an input for entering the Philippines' PhilHealth Identification Number (PIN)
+- [pilipinas-philhealth-identification-number-view](../components/pilipinas-philhealth-identification-number-view/index.md): a read-only display of the Philippines' PhilHealth Identification Number (PIN)
+- [polska-numer-identyfikacji-podatkowej-input](../components/polska-numer-identyfikacji-podatkowej-input/index.md): an input for entering Poland's Numer Identyfikacji Podatkowej (NIP)
+- [polska-numer-identyfikacji-podatkowej-view](../components/polska-numer-identyfikacji-podatkowej-view/index.md): a read-only display of Poland's Numer Identyfikacji Podatkowej (NIP)
+- [polska-pesel-input](../components/polska-pesel-input/index.md): an input for entering Poland's PESEL
+- [polska-pesel-view](../components/polska-pesel-view/index.md): a read-only display of Poland's PESEL
+- [portugal-numero-de-identificacao-fiscal-input](../components/portugal-numero-de-identificacao-fiscal-input/index.md): an input for entering Portugal's Número de Identificação Fiscal (NIF)
+- [portugal-numero-de-identificacao-fiscal-view](../components/portugal-numero-de-identificacao-fiscal-view/index.md): a read-only display of Portugal's Número de Identificação Fiscal (NIF)
+- [portugal-passaporte-input](../components/portugal-passaporte-input/index.md): an input for entering Portugal's Passaporte
+- [portugal-passaporte-view](../components/portugal-passaporte-view/index.md): a read-only display of Portugal's Passaporte
+- [prathet-thai-lek-prajam-tua-prachachon-input](../components/prathet-thai-lek-prajam-tua-prachachon-input/index.md): an input for entering Thailand's National Identification Number
+- [prathet-thai-lek-prajam-tua-prachachon-view](../components/prathet-thai-lek-prajam-tua-prachachon-view/index.md): a read-only display of Thailand's National Identification Number
+- [qazaqstan-zheke-saikestendiru-nomiri-input](../components/qazaqstan-zheke-saikestendiru-nomiri-input/index.md): an input for entering Kazakhstan's Individual Identification Number (IIN)
+- [qazaqstan-zheke-saikestendiru-nomiri-view](../components/qazaqstan-zheke-saikestendiru-nomiri-view/index.md): a read-only display of Kazakhstan's Individual Identification Number (IIN)
+- [republica-dominicana-cedula-de-identidad-y-electoral-input](../components/republica-dominicana-cedula-de-identidad-y-electoral-input/index.md): an input for entering the Dominican Republic's Cédula de Identidad y Electoral
+- [republica-dominicana-cedula-de-identidad-y-electoral-view](../components/republica-dominicana-cedula-de-identidad-y-electoral-view/index.md): a read-only display of the Dominican Republic's Cédula de Identidad y Electoral
+- [romania-cod-numeric-personal-input](../components/romania-cod-numeric-personal-input/index.md): an input for entering Romania's Cod Numeric Personal (CNP)
+- [romania-cod-numeric-personal-view](../components/romania-cod-numeric-personal-view/index.md): a read-only display of Romania's Cod Numeric Personal (CNP)
+- [romania-pasaport-input](../components/romania-pasaport-input/index.md): an input for entering Romania's Paşaport
+- [romania-pasaport-view](../components/romania-pasaport-view/index.md): a read-only display of Romania's Paşaport
+- [rossiya-snils-input](../components/rossiya-snils-input/index.md): an input for entering Russia's SNILS Individual Insurance Account Number
+- [rossiya-snils-view](../components/rossiya-snils-view/index.md): a read-only display of Russia's SNILS Individual Insurance Account Number
+- [schweiz-ahv-nummer-input](../components/schweiz-ahv-nummer-input/index.md): an input for entering Switzerland's AHV-Nummer / Numero AVS
+- [schweiz-ahv-nummer-view](../components/schweiz-ahv-nummer-view/index.md): a read-only display of Switzerland's AHV-Nummer / Numero AVS
+- [singapore-national-registration-identity-card-input](../components/singapore-national-registration-identity-card-input/index.md): an input for entering Singapore's National Registration Identity Card number (NRIC/FIN)
+- [singapore-national-registration-identity-card-view](../components/singapore-national-registration-identity-card-view/index.md): a read-only display of Singapore's National Registration Identity Card number (NRIC/FIN)
+- [slovenija-emso-input](../components/slovenija-emso-input/index.md): an input for entering Slovenia's Enotna Matična Številka Občana (EMŠO)
+- [slovenija-emso-view](../components/slovenija-emso-view/index.md): a read-only display of Slovenia's Enotna Matična Številka Občana (EMŠO)
+- [slovensko-pas-input](../components/slovensko-pas-input/index.md): an input for entering Slovakia's Pas
+- [slovensko-pas-view](../components/slovensko-pas-view/index.md): a read-only display of Slovakia's Pas
+- [slovensko-rodne-cislo-input](../components/slovensko-rodne-cislo-input/index.md): an input for entering Slovakia's Rodné číslo (RČ)
+- [slovensko-rodne-cislo-view](../components/slovensko-rodne-cislo-view/index.md): a read-only display of Slovakia's Rodné číslo (RČ)
+- [south-africa-identity-number-input](../components/south-africa-identity-number-input/index.md): an input for entering South Africa's Identity Number
+- [south-africa-identity-number-view](../components/south-africa-identity-number-view/index.md): a read-only display of South Africa's Identity Number
+- [sri-lanka-national-identity-card-input](../components/sri-lanka-national-identity-card-input/index.md): an input for entering Sri Lanka's National Identity Card (NIC) number
+- [sri-lanka-national-identity-card-view](../components/sri-lanka-national-identity-card-view/index.md): a read-only display of Sri Lanka's National Identity Card (NIC) number
+- [suomi-henkilotunnus-input](../components/suomi-henkilotunnus-input/index.md): an input for entering Finland's Henkilötunnus (HETU)
+- [suomi-henkilotunnus-view](../components/suomi-henkilotunnus-view/index.md): a read-only display of Finland's Henkilötunnus (HETU)
+- [sverige-personnummer-input](../components/sverige-personnummer-input/index.md): an input for entering Sweden's Personnummer
+- [sverige-personnummer-view](../components/sverige-personnummer-view/index.md): a read-only display of Sweden's Personnummer
+- [taiwan-guomin-shenfenzheng-tongyi-bianhao-input](../components/taiwan-guomin-shenfenzheng-tongyi-bianhao-input/index.md): an input for entering Taiwan's National Identification Card Number
+- [taiwan-guomin-shenfenzheng-tongyi-bianhao-view](../components/taiwan-guomin-shenfenzheng-tongyi-bianhao-view/index.md): a read-only display of Taiwan's National Identification Card Number
+- [tuaisceart-eireann-health-and-care-number-input](../components/tuaisceart-eireann-health-and-care-number-input/index.md): an input for entering Tuaisceart Eireann Health and Care (H&C) Number unique national healthcare identifier
+- [tuaisceart-eireann-health-and-care-number-view](../components/tuaisceart-eireann-health-and-care-number-view/index.md): a read-only display of Tuaisceart Eireann Health and Care (H&C) Number unique national healthcare identifier
+- [turkiye-tc-kimlik-numarasi-input](../components/turkiye-tc-kimlik-numarasi-input/index.md): an input for entering Turkey's T.C. Kimlik Numarasi
+- [turkiye-tc-kimlik-numarasi-view](../components/turkiye-tc-kimlik-numarasi-view/index.md): a read-only display of Turkey's T.C. Kimlik Numarasi
+- [ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input](../components/ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-input/index.md): an input for entering Ukraine's Taxpayer Registration Card Number (RNOKPP)
+- [ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view](../components/ukrayina-reyestratsiyniy-nomer-oblikovoyi-kartky-platnyka-podatkiv-view/index.md): a read-only display of Ukraine's Taxpayer Registration Card Number (RNOKPP)
+- [united-kingdom-national-health-service-number-input](../components/united-kingdom-national-health-service-number-input/index.md): an input for entering a UK NHS number
+- [united-kingdom-national-health-service-number-view](../components/united-kingdom-national-health-service-number-view/index.md): a read-only display of a UK NHS number
+- [united-kingdom-national-insurance-number-input](../components/united-kingdom-national-insurance-number-input/index.md): an input for entering United Kingdom's National Insurance Number (NINO)
+- [united-kingdom-national-insurance-number-view](../components/united-kingdom-national-insurance-number-view/index.md): a read-only display of United Kingdom's National Insurance Number (NINO)
+- [united-states-social-security-number-input](../components/united-states-social-security-number-input/index.md): an input for entering a US Social Security number
+- [united-states-social-security-number-view](../components/united-states-social-security-number-view/index.md): a read-only display of a US Social Security number
+- [uruguay-cedula-de-identidad-input](../components/uruguay-cedula-de-identidad-input/index.md): an input for entering Uruguay's Cedula de Identidad Number
+- [uruguay-cedula-de-identidad-view](../components/uruguay-cedula-de-identidad-view/index.md): a read-only display of Uruguay's Cedula de Identidad Number
+- [viet-nam-can-cuoc-cong-dan-input](../components/viet-nam-can-cuoc-cong-dan-input/index.md): an input for entering Viet Nam's Citizen Identification Number (CCCD)
+- [viet-nam-can-cuoc-cong-dan-view](../components/viet-nam-can-cuoc-cong-dan-view/index.md): a read-only display of Viet Nam's Citizen Identification Number (CCCD)
+- [yisrael-teudat-zehut-input](../components/yisrael-teudat-zehut-input/index.md): an input for entering Israel's Teudat Zehut identity number
+- [yisrael-teudat-zehut-view](../components/yisrael-teudat-zehut-view/index.md): a read-only display of Israel's Teudat Zehut identity number
+- [zhongguo-jumin-shenfenzheng-haoma-input](../components/zhongguo-jumin-shenfenzheng-haoma-input/index.md): an input for entering China's Resident Identity Card Number
+- [zhongguo-jumin-shenfenzheng-haoma-view](../components/zhongguo-jumin-shenfenzheng-haoma-view/index.md): a read-only display of China's Resident Identity Card Number

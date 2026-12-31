@@ -34,25 +34,10 @@ Be aware of this before you plan around it: every package is pre-1.0, so a
 minor version may break things (see the support policy in
 [MAINTAINERS.md](MAINTAINERS.md#support-policy)). Pin exact versions.
 
-| Package                                         | Registry    | Latest (2026-11-29)      | `next` tag |
-| ----------------------------------------------- | ----------- | ------------------------ | ---------- |
-| `@lilydesignsystem/svelte-headless`             | npm         | **0.13.1**               | 0.14.0     |
-| `@lilydesignsystem/react-headless`              | npm         | **0.13.1**               | 0.14.0     |
-| `@lilydesignsystem/vue-headless`                | npm         | **0.13.1**               | 0.14.0     |
-| `@lilydesignsystem/solid-headless`              | npm         | **0.4.1**                | 0.5.0      |
-| `@lilydesignsystem/angular-headless`            | npm         | **0.15.1**               | 0.16.0     |
-| `@lilydesignsystem/html-headless`               | npm         | **0.14.0**               | 0.15.0     |
-| `@lilydesignsystem/web-components-headless`     | npm         | **0.15.1**               | 0.16.0     |
-| `@lilydesignsystem/nunjucks-headless`           | npm         | **0.12.0**               | 0.13.0     |
-| `@lilydesignsystem/alpine-headless`             | npm         | **0.4.1**                | 0.5.0      |
-| `LilyDesignSystem.Blazor.Headless`              | NuGet       | **0.12.0**               | —          |
-| Helper packages (pickers, data grid, kanban, …) | npm / NuGet | each has its own version | —          |
-
-Each helper package is versioned on its own. `bin/verify-published` checks every
-one against its registry; on 2026-11-13, 161 of 163 were published, and the
-two missing were `@lilydesignsystem/pattern-testers` and
-`LilyDesignSystem.Blazor.LocaleTranslations` 0.4.0. To see a package's current
-version, run `npm view @lilydesignsystem/<name> version`.
+Each package has its own version. [subprojects.tsv](subprojects.tsv) lists every package with its registry and published name;
+to see the version there today, run `npm view @lilydesignsystem/svelte-headless version` with that name, or look on
+[nuget.org](https://www.nuget.org/packages?q=LilyDesignSystem) for Blazor. `bin/verify-published` compares every package in this
+repository with its registry. An npm tag `next`, where a package has one, is a version still being tried.
 
 Path 1 always works regardless: nothing about Lily requires the registry.
 
@@ -176,7 +161,7 @@ import { BreadcrumbNav, BreadcrumbList, BreadcrumbListItem } from "@lilydesignsy
 npm install @lilydesignsystem/html-headless
 ```
 
-The payload is 473 annotated semantic-HTML snippet files (the identifiers are in
+The payload is annotated semantic-HTML snippet files, one per component (the identifiers are in
 `@lilydesignsystem/html-headless-identifiers`) under
 `components/*.html` — copy them or template them; a small node helper
 (`componentsDir`, `readComponent(slug)`, `listComponents()`) locates them from
@@ -290,9 +275,9 @@ unlike the headless layer it will write to the DOM (a `data-theme` attribute, a
 `lang`, a managed `<link>`) and optionally to `localStorage`. All are SSR-safe and
 still ship no CSS.
 
-The six helpers are `theme-picker`, `locale-picker`, `text-size-picker`,
-`motion-picker`, `share-picker`, and `date-time-picker`. The package name is
-`lily-design-system-{framework}-{helper}`.
+There are 202 helper packages: pickers for the theme, language, text size, motion and more, a date and time picker, a data grid,
+a calendar, a Gantt chart, a kanban board, a filter, editors and translations. [The catalog](docs/catalog.md) says which framework has
+which. The npm name is `@lilydesignsystem/{framework}-{helper}`.
 
 ```sh
 npm install @lilydesignsystem/react-theme-picker

@@ -45,7 +45,7 @@ accordion-list        AccordionList        an accordion ordered list of list ite
 - **name** — PascalCase identifier (e.g., `BreadcrumbListItem`), used for component symbols in every framework.
 - **description** — one-sentence summary; the same sentence opens each component's `index.md`.
 
-**Mirrors.** [`AGENTS/components.md`](../../AGENTS/components.md) carries the naming/mapping/composition rules (but points to the TSV for the listing); the repo-root `index.md` provides a linked listing. The seven headless libraries and seven example apps each implement all 608 entries.
+**Mirrors.** [`AGENTS/components.md`](../../AGENTS/components.md) carries the naming/mapping/composition rules (but points to the TSV for the listing); [`docs/catalog.md`](../../docs/catalog.md), written by `bin/generate-registries`, links every entry. What each library ships, and what it leaves out, is in [spec/frameworks](../frameworks/index.md).
 
 **Querying the catalog.** Use the `bin/` tools rather than re-parsing the TSV by hand:
 
