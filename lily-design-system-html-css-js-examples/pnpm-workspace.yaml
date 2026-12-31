@@ -15,7 +15,7 @@ overrides:
   "webdriverio>cheerio": "-"
   # Security fixes (2026-12-03): only the vulnerable range moves, to the first fixed release or later.
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.2"
-  "glob@>=13.0.5 <14.0.6": "^14.0.6"
+  "glob@>=9.2.0 <15.0.14": "^15.0.14"
   "minimatch@10": "^11.0.25"
   serialize-javascript: "7.1.3"
   "basic-ftp": "^6.2.6"

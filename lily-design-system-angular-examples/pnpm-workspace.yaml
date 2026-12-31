@@ -21,6 +21,7 @@ overrides:
   # tar 7.x has high-severity symlink-escape advisories fixed only in 8.0.0 (GHSA-25mm-r35j-6hgm and
   # others, 2026-12-02); it arrives through @mapbox/node-pre-gyp under nitro's file tracing.
   "tar@<8": "^8.0.2"
+  "glob@>=9.2.0 <15.0.14": "^15.0.14"
   "minimatch@<11.0.1": "^11.0.25"
   vite: "^8.4.6"
   esbuild: "0.28.2"
