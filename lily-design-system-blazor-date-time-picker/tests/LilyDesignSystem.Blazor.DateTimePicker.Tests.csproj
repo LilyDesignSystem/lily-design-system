@@ -29,6 +29,7 @@
   <ItemGroup>
     <Compile Include="..\DateTimePickerTests.cs" />
     <Compile Include="..\DateTimePickerCalendarTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

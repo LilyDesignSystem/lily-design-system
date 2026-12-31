@@ -28,6 +28,7 @@
 
   <ItemGroup>
     <Compile Include="..\TimeZonePickerTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

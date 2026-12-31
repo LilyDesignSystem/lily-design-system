@@ -35,6 +35,7 @@
     <Compile Include="..\KanbanBoardFeaturesTests.cs" />
     <Compile Include="..\KanbanBoardSlowSaveTests.cs" />
     <Compile Include="..\KanbanBoardEdgeScrollTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

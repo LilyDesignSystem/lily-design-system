@@ -35,6 +35,7 @@
     <Compile Include="..\GanttChartFeaturesTests.cs" />
     <Compile Include="..\GanttChartSlowSaveTests.cs" />
     <Compile Include="..\CriticalPathTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

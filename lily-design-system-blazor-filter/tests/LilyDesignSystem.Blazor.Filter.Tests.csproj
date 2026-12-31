@@ -32,6 +32,7 @@
     <Compile Include="..\FilterModelTests.cs" />
     <Compile Include="..\FilterModelPartialDateTests.cs" />
     <Compile Include="..\FilterBuilderTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

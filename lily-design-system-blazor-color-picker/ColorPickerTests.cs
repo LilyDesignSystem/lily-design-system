@@ -186,6 +186,22 @@ public class ColorPickerTests : BunitContext
     }
 
     [Fact]
+    public void AColourNameIsEnteredOnEnterAndAWrongOneIsMarkedInvalid()
+    {
+        var cut = Render();
+        cut.Find(".color-picker-name").Input("nonesuch");
+        cut.Find(".color-picker-name").KeyDown(new KeyboardEventArgs { Key = "Enter" });
+        var name = cut.Find(".color-picker-name");
+        Assert.Equal("true", name.GetAttribute("aria-invalid"));
+        Assert.Equal("Not a colour", cut.Find($"[id='{name.GetAttribute("aria-describedby")}']").TextContent);
+        Assert.Empty(_changes);
+        cut.Find(".color-picker-name").Input("Tomato");
+        cut.Find(".color-picker-name").KeyDown(new KeyboardEventArgs { Key = "Enter" });
+        Assert.Equal(new[] { "#ff6347" }, _changes);
+        Assert.False(cut.Find(".color-picker-name").HasAttribute("aria-invalid"));
+    }
+
+    [Fact]
     public void ACssColourNameIsEnteredOfferedFromADatalistOfAll148()
     {
         var cut = Render();

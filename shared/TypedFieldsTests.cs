@@ -42,4 +42,14 @@ public class TypedFieldsTests
         Assert.Equal(value.ToString(null, System.Globalization.CultureInfo.InvariantCulture),
             TypedFields.Draft(field with { Editor = DataGridEditor.Text }, row));
     }
+
+    [Fact]
+    public void A_link_draft_is_its_address()
+    {
+        var field = DateField() with { Type = DataGridCellType.Link };
+        string Draft(object? value) => TypedFields.Draft(field, new DataGridRow { ["day"] = value });
+        Assert.Equal("https://example.org/", Draft("https://example.org/"));
+        Assert.Equal("https://example.org/", Draft(new DataGridLink("https://example.org/", "Example")));
+        Assert.Equal("", Draft(""));
+    }
 }

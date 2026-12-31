@@ -17,9 +17,12 @@ public class ScriptModuleTests
     {
         public int Disposed { get; private set; }
 
-        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new((T)call()!);
+        // A call for its effect asks for a type of Blazor's own, which has no value to give.
+        private T Returned<T>() => call() is T value ? value : default!;
 
-        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancel, object?[]? args) => new((T)call()!);
+        public ValueTask<T> InvokeAsync<T>(string identifier, object?[]? args) => new(Returned<T>());
+
+        public ValueTask<T> InvokeAsync<T>(string identifier, CancellationToken cancel, object?[]? args) => new(Returned<T>());
 
         public ValueTask DisposeAsync()
         {

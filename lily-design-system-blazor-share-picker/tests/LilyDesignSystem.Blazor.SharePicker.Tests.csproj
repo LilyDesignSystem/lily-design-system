@@ -30,6 +30,7 @@
     <Compile Include="..\SharePickerTests.cs" />
     <Compile Include="..\SharePickerPatternTests.cs" />
     <Compile Include="..\..\shared\PatternTester.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

@@ -28,6 +28,7 @@
   <ItemGroup>
     <Compile Include="..\OrgEditorTests.cs" />
     <Compile Include="..\OrgFormatTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

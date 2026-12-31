@@ -43,6 +43,7 @@
     <Compile Include="..\ColumnFacetsTests.cs" />
     <Compile Include="..\LabelPacksTests.cs" />
     <Compile Include="..\PackFilesTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

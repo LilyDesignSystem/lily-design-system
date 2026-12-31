@@ -28,6 +28,7 @@
   <ItemGroup>
     <Compile Include="..\MarkdownEditorTests.cs" />
     <Compile Include="..\MarkdownFormatTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

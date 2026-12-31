@@ -30,6 +30,7 @@
     <Compile Include="..\LocalePickerTests.cs" />
     <Compile Include="..\LocalePickerPatternTests.cs" />
     <Compile Include="..\..\shared\PatternTester.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
   </ItemGroup>
 
 </Project>

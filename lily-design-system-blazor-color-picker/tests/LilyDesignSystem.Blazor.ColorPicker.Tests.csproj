@@ -28,6 +28,7 @@
   <ItemGroup>
     <Compile Include="..\ColorPickerTests.cs" />
     <Compile Include="..\ColorsTests.cs" />
+    <Compile Include="..\..\shared\ScriptModuleTests.cs" />
     <None Include="colors-parity.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
