@@ -325,7 +325,8 @@ test.describe("composite widgets", () => {
         await expect(menu).toBeVisible();
         await expect(menu).toHaveRole("menu");
         const items = menu.getByRole("menuitem");
-        await items.first().focus();
+        // The menu focuses its first item itself, just after it opens; a focus() here raced it.
+        await expect(items.first()).toBeFocused();
         await page.keyboard.press("ArrowDown");
         await expect(items.nth(1)).toBeFocused();
         await page.keyboard.press("Escape");
