@@ -927,7 +927,8 @@ job_spell_check() { step "spell-check" spell_check; }
 # The shared pure modules' own tests, example-based and fast-check properties (tasks.md P38-T5), in shared/ where
 # bin/sync-shared-modules copies them from. Before this job nothing in CI ran them; only bin/mutation-test did.
 shared_tests() {
-    cd shared && pnpm install --frozen-lockfile && pnpm test
+    ( cd shared && pnpm install --frozen-lockfile && pnpm test ) &&
+        cd lily-design-system-core && pnpm install --frozen-lockfile && pnpm test
 }
 
 job_shared_tests() { step "shared-tests" shared_tests; }
@@ -1114,7 +1115,7 @@ build_units() {
 
 # The directories and files a unit's result depends on, or nothing for a unit that is never cached.
 unit_inputs() {
-    local lane="$1" common="shared themes components.tsv components-categories.tsv bin/ci bin/list-helper-packages package.json pnpm-lock.yaml lily-design-system-locale-translations lily-design-system-themes lily-design-system-pattern-testers"
+    local lane="$1" common="shared themes components.tsv components-categories.tsv bin/ci bin/list-helper-packages package.json pnpm-lock.yaml lily-design-system-locale-translations lily-design-system-themes lily-design-system-pattern-testers lily-design-system-core"
     case "$lane" in
         nunjucks | html | alpine | svelte | react | vue | angular | web-components | solid)
             # shellcheck disable=SC2086

@@ -2,7 +2,7 @@
 
 > Lily Design System™ specification — topic doc. All topics: [spec index](../index.md).
 
-**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 277 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 3 framework-neutral packages (`@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
+**Summary.** Lily™ is a monorepo holding a canonical 674-component catalog and tools, plus 278 `lily-design-system-*` subprojects — 10 web headless libraries (8 full-catalog with Solid, Web Components at its full achievable scope, Alpine.js), their 10 national identifier add-ons (`-headless-identifiers`, 2026-11-18), 9 web + 2 native example apps, 202 helper packages (one top-level subproject each), 3 native mobile libraries (Swift, Kotlin, .NET MAUI), 4 framework-neutral packages (`@lilydesignsystem/core`, `@lilydesignsystem/themes`, `@lilydesignsystem/locale-translations`, `@lilydesignsystem/pattern-testers`), and 35 Claude Skill packages — together with the `lilydesignsystem.github.io` docs site. Packages publish from this monorepo; only the docs site and Swift export repo are pushed to separate repositories.
 
 ## Scope
 
@@ -43,6 +43,7 @@ lily-design-system/                              ← canonical catalog + tools
 ├── lily-design-system-alpine-examples/          ← examples: Alpine.js (static site)
 ├── lily-design-system-solid-examples/           ← examples: Solid (Vite SPA)
 ├── lily-design-system-{swift,kotlin,maui}/      ← 3 native mobile libraries (+ swift-examples, maui-examples)
+├── lily-design-system-core/                     ← @lilydesignsystem/core (npm, not yet published): logic the helpers share, built from shared/
 ├── lily-design-system-themes/                   ← @lilydesignsystem/themes (npm): packages the root themes/
 ├── lily-design-system-locale-translations/      ← @lilydesignsystem/locale-translations (npm): label packs, zone names, locale data
 ├── lily-design-system-pattern-testers/          ← @lilydesignsystem/pattern-testers (npm): APG pattern testers
@@ -89,7 +90,7 @@ of the nine full-helper frameworks (Svelte, React, Vue, Angular, HTML, Web Compo
 - `locale-translations`: the label packs, CLDR zone names and locale data for that framework.
 
 That is 189 packages; Nunjucks adds `nunjucks-listbox-behavior` (190), and Alpine.js ships six (196); `record-editor` in Svelte, React, Vue, Solid, Angular and Web Components makes 202 helper packages in all. The
-framework-neutral `lily-design-system-locale-translations`, `lily-design-system-pattern-testers`, and `lily-design-system-themes` packages are counted
+framework-neutral `lily-design-system-core`, `lily-design-system-locale-translations`, `lily-design-system-pattern-testers`, and `lily-design-system-themes` packages are counted
 separately. See [helpers](../helpers/index.md).
 
 Every framework's helpers are one top-level subproject per package instead of one catalog (Svelte first, the other seven the same day, 2026-10-10; see [helpers](../helpers/index.md#where-the-helpers-live)). For Svelte: `lily-design-system-svelte-data-grid` moved out of `lily-design-system-svelte-helpers` on 2026-10-09, the other fourteen on 2026-10-10, and the catalog was deleted ([list](../helpers/index.md#svelte-helper-packages)). Each has its own `package.json` devDependencies, `pnpm-lock.yaml`, vite/vitest config, `build.js` and `AGENTS/`; depends on `@lilydesignsystem/svelte-headless` and, for `picker-bar`, `gantt-chart` and `calendar`, on sibling packages, all resolved in local dev/test from their built `dist/`; is built in the order `bin/list-helper-packages svelte` prints; and is published by `bin/publish-helpers` and tested by the CI `helper-packages` job.

@@ -20,7 +20,7 @@ identifiers:
 repository-code: 'https://github.com/LilyDesignSystem/lily-design-system/tree/main/lily-design-system-pattern-testers'
 url: 'https://lilydesignsystem.com/'
 abstract: >-
-  This is a Lily Design System subproject.
+  This is the npm package that tests a widget against a WAI-ARIA keyboard contract.
   It is one subproject of Lily Design System, a free open-source headless
   design system whose canonical catalog of 674 components is implemented
   across ten frameworks. Its source is the lily-design-system-pattern-testers directory

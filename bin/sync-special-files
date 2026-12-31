@@ -173,6 +173,14 @@ def helper_package(name):
     return None
 
 
+NEUTRAL_PACKAGES = {
+    "lily-design-system-core": "the npm package with the framework-neutral logic the helper packages share",
+    "lily-design-system-locale-translations": "the npm package with the label packs, time zone names and locale data",
+    "lily-design-system-pattern-testers": "the npm package that tests a widget against a WAI-ARIA keyboard contract",
+}
+UNPUBLISHED = {"lily-design-system-core"}  # remove a package here when its first version is on npm
+
+
 def parts(name):
     """(framework, kind) for a subproject directory name."""
     if name == "lilydesignsystem.github.io":
@@ -184,6 +192,9 @@ def parts(name):
     # which is wrong for a CSS-only package.
     if name == "lily-design-system-themes":
         return None, "themes"
+    # npm packages of plain JavaScript or data for every framework: install them, there is no app to run.
+    if name in NEUTRAL_PACKAGES:
+        return None, "neutral"
     # The mobile packages: a Swift package, Kotlin Gradle modules and an Xcode app. None has a
     # package.json, so the catch-all's "npm install / npm run dev" would be wrong for each.
     if name in ("lily-design-system-swift", "lily-design-system-kotlin", "lily-design-system-swift-examples"):
@@ -237,6 +248,8 @@ def describe(name):
     label = FRAMEWORK.get(fw, "")
     if kind == "site":
         return "the Lily Design System documentation website"
+    if kind == "neutral":
+        return NEUTRAL_PACKAGES[name]
     if kind == "themes":
         return f"the npm package containing {THEME_COUNT} reference theme stylesheets"
     if kind == "swift":
@@ -421,6 +434,17 @@ helper sets — see
 selector is `:where(...)` or `@layer lily {{ ... }}` (zero specificity),
 so your own CSS always wins the cascade — see
 [AGENTS/theme.md]({CANONICAL}/blob/main/AGENTS/theme.md).
+"""
+    elif kind == "neutral":
+        lead = "**This package is not yet published to npm.** When it is:\n\n" if name in UNPUBLISHED else ""
+        body = f"""
+## Install
+
+{lead}```sh
+npm install {npm_name(name)}
+```
+
+It works with any framework and has no required peer. What it exports, with examples, is in [index.md](index.md).
 """
     elif kind in ("headless", "identifiers"):
         what = (f"the {CATALOG_NATIONAL} national identifier components" if kind == "identifiers"

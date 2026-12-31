@@ -1,28 +1,19 @@
 # Install
 
-This is a Lily Design System subproject.
+This is the npm package that tests a widget against a WAI-ARIA keyboard contract.
 
 Its source is the `lily-design-system-pattern-testers/` directory of the canonical Lily Design System™
 monorepo at <https://github.com/LilyDesignSystem/lily-design-system>. Issues and pull requests are handled there.
 
 Full documentation and the searchable component catalog: <https://lilydesignsystem.com/>
 
-## Run this example application
+## Install
 
 ```sh
-git clone https://github.com/LilyDesignSystem/lily-design-system.git
-cd lily-design-system/lily-design-system-pattern-testers
-npm install
-npm run dev
+npm install @lilydesignsystem/pattern-testers
 ```
 
-It ships three required routes — `/`, `/components` (the full searchable catalog),
-and `/components/{slug}` (a live demo per component) — plus composed-page
-demonstrations. The stylesheet targets Lily's kebab-case class names directly, with
-no CSS-framework dependency; the current visual reference is the NHS UK design
-system.
-
-Lily is not affiliated with or endorsed by NHS.
+It works with any framework and has no required peer. What it exports, with examples, is in [index.md](index.md).
 
 ## License
 

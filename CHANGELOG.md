@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (not yet published):** `@lilydesignsystem/core`, the logic several helper packages share, so an application with several helpers bundles it once. No helper uses it yet.
+
 - **Added (themes):** `components.css` once and a small `{theme}/theme.css` for 68 themes: a theme change downloads about 0.8 KB in place of 62 KB, and a section of a page can wear another theme. The full theme files are unchanged.
 
 - **Added (example):** patient flags in the `/patient-banner` example and pattern: each with its instruction as visible text, an expired one marked in words.

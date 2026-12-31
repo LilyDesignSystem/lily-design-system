@@ -79,7 +79,7 @@ if [ "$prev" = "--only" ]; then echo "--only needs a helper package directory" >
 BLAZOR_PACKAGES="$("$ROOT/bin/list-helper-packages" blazor)"
 if [ -n "$ONLY" ]; then
   known="$("$ROOT/bin/list-helper-packages" svelte react solid vue html web-components nunjucks alpine angular blazor
-    printf '%s\n' lily-design-system-pattern-testers lily-design-system-locale-translations)"
+    printf '%s\n' lily-design-system-core lily-design-system-pattern-testers lily-design-system-locale-translations)"
   if ! printf '%s\n' "$known" | grep -Fqx -- "$ONLY"; then
     echo "--only $ONLY names no package bin/publish-helpers publishes (bin/list-helper-packages <framework> lists them)" >&2
     exit 2
@@ -213,10 +213,16 @@ if [ -z "$NUGET_ONLY" ]; then
   # install and publish it in place (its `prepublishOnly` runs its own
   # build). --only names the package directory itself.
   # lily-design-system-locale-translations belongs to no framework (the label packs, one npm package for every catalog).
-  for d in $(for fw in svelte react solid vue html web-components nunjucks alpine; do "$ROOT/bin/list-helper-packages" "$fw"; done) lily-design-system-pattern-testers lily-design-system-locale-translations lily-design-system-angular-locale-translations; do
+  # Core comes first: a helper that depends on it cannot be installed until it is on npm.
+  for d in lily-design-system-core $(for fw in svelte react solid vue html web-components nunjucks alpine; do "$ROOT/bin/list-helper-packages" "$fw"; done) lily-design-system-pattern-testers lily-design-system-locale-translations lily-design-system-angular-locale-translations; do
     d="$ROOT/$d"
     [ -f "$d/package.json" ] || continue
     only_matches "$d" || continue
+    # A held package waits for a maintainer (bin/release-holds.json); a real run skips it, so the packages after it still go.
+    if [ -z "$DRY" ] && [ "$(node -p 'Object.hasOwn(require(process.argv[1]), process.argv[2])' "$ROOT/bin/release-holds.json" "$(basename "$d")")" = "true" ]; then
+      echo "--> $(basename "$d"): held, see bin/release-holds.json"
+      continue
+    fi
     ensure_installed "$d"
     echo "--> $(basename "$d")"
     publish_npm_package "$d"

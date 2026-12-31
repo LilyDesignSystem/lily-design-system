@@ -1320,7 +1320,7 @@ a task was measured on 2026-10-21; re-measure before closing it.
       Reviewed patches preserve genuine Web Components composition (`lily-icon-button`, the headless Gantt/Kanban table
       families, stable picker-bar children, and the self-built preference-picker lists); 1,588 focused tests pass.
       Verify: `--check` passes; a deliberate edit to a WC copy fails `bin/test`.
-- [ ] **P12-T10 Decide on `@lilydesignsystem/core`** (maintainer decision; `spec/headless-improvements` Tier 2.2). The
+- [x] **P12-T10 Decide on `@lilydesignsystem/core`** _(Done 2026-12-30: adopted by the maintainer; the package is built, held until its first publish. P107-T14 moves the helpers.)_ (maintainer decision; `spec/headless-improvements` Tier 2.2). The
       pure modules are copied into up to 39 packages each; a fix ships only when every package is re-released. Decide
       between a published zero-dependency core package and keeping `bin/sync-shared-modules`.
       Verify: decision recorded in `spec/headless-improvements/index.md` § Status.
@@ -6278,9 +6278,9 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T5 (P2) Stop committing theme copies.** Eight example apps and the docs site each hold all 74. Copy them from
       `themes/` before `dev`, `build` and test, into an ignored directory. Verify: each app's browser suite and the site build
       pass from a clean clone; the working tree is about 190 MB smaller.
-- [ ] **P107-T6 (P2) Pilot a shared core on two helpers.** An unpublished `@lilydesignsystem/core` used by the Svelte data grid and
-      kanban board in a branch. Measure an app with both, minified and compressed, before and after, and rehearse the
-      publishing order. Verify: figures in `spec/headless-improvements`, and P12-T10 decided from them.
+- [x] **P107-T6 (P2) Pilot a shared core on two helpers.** _(Done 2026-12-30: `lily-design-system-core`, eleven modules. The Svelte data
+      grid and kanban board on it save 15% compressed, five helpers 23%, all tests unchanged. Figures in
+      [spec/headless-improvements](spec/headless-improvements/index.md).)_
 - [ ] **P107-T7 (P2) One list of subprojects.** `subprojects.tsv`: directory, kind, framework, published name, what it depends on;
       written by a generator and checked by `bin/test`. Move the `bin/` scripts that hold their own patterns to it, a few at
       a time (99 name directories today). P85-T28 reads it. Verify: a new helper is picked up by every moved script without
@@ -6303,3 +6303,7 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
       packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
       carry no provenance and are not for production. Verify: one adopter installs one and reports.
+- [ ] **P107-T14 (P1) Move the helpers to core.** Blocked on the maintainer publishing `@lilydesignsystem/core` 0.1.0 once by hand and
+      adding its trusted publisher; then remove it from `bin/release-holds.json` and `UNPUBLISHED` in `bin/sync-special-files`.
+      Svelte first, then React, then the other TypeScript catalogs, one release each. Verify: each package's tests unchanged and
+      green; `npm ls @lilydesignsystem/core` shows one copy in an application with several helpers; `bin/smoke-packages` installs them.

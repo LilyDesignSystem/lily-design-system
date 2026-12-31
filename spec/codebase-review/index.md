@@ -85,7 +85,7 @@ Measured on commit `5c088841b8`, except where a row says otherwise.
 | Decision                                                                | Recommendation                                                      | What it costs                                                                           |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | P22-T13 one component sheet with token-only themes (adopted 2026-12-30) | Yes, after P107-T3; keep standalone files                           | Two files to load in the new form; nested themes need testing                           |
-| P12-T10 `@lilydesignsystem/core`                                        | Pilot first, then decide                                            | Core must be published before its dependants; one bad core release reaches every helper |
+| P12-T10 `@lilydesignsystem/core` (adopted 2026-12-30)                   | Pilot first, then decide                                            | Core must be published before its dependants; one bad core release reaches every helper |
 | P73-T3 one language payload                                             | Yes                                                                 | The same publishing order                                                               |
 | P73-T4 copying shared modules                                           | Keep until the core pilot is measured                               | Repeated code stays meanwhile                                                           |
 | P12-T8 dependency versions                                              | One pnpm workspace and version catalog, tried on the Svelte helpers | Subprojects no longer install alone from their own lockfile                             |
@@ -102,7 +102,8 @@ Measured on commit `5c088841b8`, except where a row says otherwise.
 ## Limits of this review
 
 - Counts come from scripts and from task text. The components were not read line by line, and no adopter was interviewed.
-- The repeated module bytes are source. The effect on a minified application is not known until P107-T6 measures it.
+- The repeated module bytes are source. P107-T6 then measured a minified application: 15% smaller with two helpers on a
+  shared core, 23% with five, no change with one.
 - CI failures were grouped by job name. How many coverage failures were gains, not losses, was not counted.
 
 ## Acceptance criteria

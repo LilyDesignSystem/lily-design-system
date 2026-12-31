@@ -88,11 +88,35 @@ Adoption needs checking against each helper's accessibility behaviour; where a h
       (P16-T3, P18-T10).
 - [ ] Tier 1: the additive table-part props (`sort`, row and column counts and indexes, `selected`, the day kinds, `pinned`,
       `dropAllowed`) in the headless table parts; not built, except `sort` and `sortOrder`, in Svelte 2026-12-30.
-- [ ] Tier 2.2: `@lilydesignsystem/core`, a decision (tasks.md P12-T10); today the copying model stands. Measured 2026-12-30: 52
-      modules in 673 package-root copies, and half the shared source repeated across the five grid-like helpers of one framework.
-      Advice: pilot on two Svelte helpers and decide on the bundle size (P107-T6, [codebase-review](../codebase-review/index.md)).
+- [ ] Tier 2.2: `@lilydesignsystem/core`: **adopted by the maintainer 2026-12-30** (tasks.md P12-T10). The package is built and
+      tested; the helpers move to it after its first publish. See [below](#the-core-package-decided-2026-12-30).
 - [ ] Tier 2.3 and 2.4: a windowing helper and a live-region primitive; not built.
 - [ ] Tier 3: `Tooltip`, `EmptyState`, `Editable` and `DataFilterForm` adopted, after each is improved in the headless libraries.
+
+## The core package (decided 2026-12-30)
+
+`lily-design-system-core` is `@lilydesignsystem/core`: eleven modules, no dependencies, one entry each, compiled from `shared/`. The rule
+for membership: two helper packages of one framework use the module. Only then does an application bundle it twice.
+
+Compressed size of the helpers' code in one Svelte application, Svelte itself left out (Vite 8, minified, gzip):
+
+| Helpers in the application                       |   Copied | One core | Saved |
+| ------------------------------------------------ | -------: | -------: | ----: |
+| Data grid                                        |  27.5 KB |  27.5 KB |    0% |
+| Data grid and kanban board                       |  50.5 KB |  42.7 KB | 15.6% |
+| Data grid, kanban board, Gantt, calendar, filter | 108.9 KB |  83.4 KB | 23.4% |
+
+- **Pilot.** The Svelte data grid and kanban board, changed to depend on core and installed from packed tarballs: npm installed core
+  once, the application went from 50.0 KB to 42.4 KB, and their 618 and 275 tests passed unchanged. The packages themselves shrank
+  from 97.8 KB to 70.6 KB and from 69.2 KB to 45.3 KB.
+- **How a helper moves.** Add `"@lilydesignsystem/core": "^0.1.0"` to its `dependencies` and run `bin/sync-shared-modules`: each core
+  module in that package becomes a one-line re-export. Its imports and public exports do not change. Delete the copied tests of
+  those modules, which run in `shared/`.
+- **Cost.** Core is published before its dependants, and a bad core release reaches every helper. While core is 0.x, `^0.1.0` accepts
+  patches only, so a changed module contract needs a new minor and a release of each helper.
+- **Not covered.** Blazor, Swift and Kotlin have ports of their own. `svelte-headless` keeps its copy of `search-text` and `typeahead`.
+- **Order.** First publish of core by the maintainer (npm's trusted publishing needs a package that exists); then the Svelte
+  helpers, one release, then React, then the rest (tasks.md P107-T14).
 
 ## Related topics
 

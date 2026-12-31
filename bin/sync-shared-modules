@@ -19,6 +19,7 @@ Usage:
 Edit shared/, then run this script; never edit a package's copy.
 """
 import filecmp
+import json
 import re
 import shutil
 import subprocess
@@ -31,15 +32,32 @@ drift = []
 # shared/ also holds its own tooling (the in-place test runner, StrykerJS, the benchmarks: tasks.md P35-T3, P35-T4). Those
 # are not modules, and copying them by name would overwrite every package's own vitest.config.ts, as happened once.
 TOOLING = re.compile(r"(^vitest(\..+)?\.config\.ts$)|(\.bench\.ts$)")
+# A package that depends on @lilydesignsystem/core gets a re-export of a module core holds, not a copy, so an application
+# with several helpers bundles that module once (tasks.md P12-T10). Its own imports and public exports stay as they were.
+CORE = {
+    path[2:] + ".ts": f'// From core, not a copy: bin/sync-shared-modules writes this line.\nexport * from "@lilydesignsystem/core/{path[2:]}";\n'
+    for path in json.loads((top / "lily-design-system-core/package.json").read_text())["exports"]
+    if path != "./package.json"
+}
+
+
+def uses_core(package):
+    manifest = package / "package.json"
+    return manifest.is_file() and "@lilydesignsystem/core" in json.loads(manifest.read_text()).get("dependencies", {})
+
+
 for source in sorted((top / "shared").glob("*.ts")):
     if TOOLING.search(source.name):
         continue
     for target in sorted(top.glob(f"lily-design-system-*/{source.name}")):
-        if filecmp.cmp(source, target, shallow=False):
+        want = source.read_bytes()
+        if source.name in CORE and uses_core(target.parent):
+            want = CORE[source.name].encode()
+        if target.read_bytes() == want:
             continue
         drift.append(target.relative_to(top))
         if not check:
-            shutil.copyfile(source, target)
+            target.write_bytes(want)
 
 # A shared module that a component (not a package root) imports is written to an explicit path. A ".js" target is the
 # module with its TypeScript types stripped (Node's own stripTypeScriptTypes), for packages that ship plain JavaScript.

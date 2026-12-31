@@ -1,3 +1,4 @@
 {
+  "lily-design-system-core": "A maintainer must publish the first version by hand and add the trusted publisher (spec/trusted-publishing).",
   "lily-design-system-maui": "The maintainer must publish both MAUI package IDs once before enabling trusted publishing."
 }

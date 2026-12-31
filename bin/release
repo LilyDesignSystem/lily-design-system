@@ -82,7 +82,7 @@ const helpers = new Set(
     ])
         .split(/\s+/)
         .filter(Boolean)
-        .concat(["lily-design-system-pattern-testers", "lily-design-system-locale-translations"]),
+        .concat(["lily-design-system-core", "lily-design-system-pattern-testers", "lily-design-system-locale-translations"]),
 );
 const scriptFor = (dir) =>
     headless.has(dir) ? "publish-headless" : helpers.has(dir) ? "publish-helpers" : null;
