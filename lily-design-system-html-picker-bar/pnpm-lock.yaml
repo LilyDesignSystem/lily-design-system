@@ -31,7 +31,7 @@ importers:
         version: 0.7.0(@lilydesignsystem/html-headless@0.18.0)
       '@lilydesignsystem/html-time-zone-picker':
         specifier: ^0.1.2 || ^0.2.0
-        version: 0.2.0(@lilydesignsystem/html-headless@0.18.0)
+        version: 0.2.1(@lilydesignsystem/html-headless@0.18.0)
     devDependencies:
       '@vitest/coverage-v8':
         specifier: 5.1.2
@@ -293,8 +293,8 @@ packages:
     peerDependencies:
       '@lilydesignsystem/html-headless': '>=0.13.0 <1.0.0'
 
-  '@lilydesignsystem/html-time-zone-picker@0.2.0':
-    resolution: {integrity: sha512-ZNZGdYoLpFvPITJDDrf2vDT4v1v5YCgbQN4IhE1nmpixwWWlu5Q7XBXSJwpRxHokrmuuOUqJhz95cgsNoSfW2g==}
+  '@lilydesignsystem/html-time-zone-picker@0.2.1':
+    resolution: {integrity: sha512-be3c8YBWOZFFADgi50I4crZoMjo7T6nosIJi769iPNXxhSquXM0XjzujpaDqft31YNe9KvUu9BLy5GfukDnGHw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/html-headless': '>=0.10.0 <1.0.0'
@@ -1273,7 +1273,7 @@ snapshots:
     dependencies:
       '@lilydesignsystem/html-headless': 0.18.0
 
-  '@lilydesignsystem/html-time-zone-picker@0.2.0(@lilydesignsystem/html-headless@0.18.0)':
+  '@lilydesignsystem/html-time-zone-picker@0.2.1(@lilydesignsystem/html-headless@0.18.0)':
     dependencies:
       '@lilydesignsystem/html-headless': 0.18.0
 

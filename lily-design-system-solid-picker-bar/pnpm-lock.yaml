@@ -32,7 +32,7 @@ importers:
         version: 0.4.0(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@lilydesignsystem/solid-time-zone-picker':
         specifier: ^0.1.0 || ^0.2.0
-        version: 0.2.0(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
+        version: 0.2.1(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
     devDependencies:
       '@babel/core':
         specifier: ^8.1.9
@@ -302,8 +302,8 @@ packages:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
 
-  '@lilydesignsystem/solid-time-zone-picker@0.2.0':
-    resolution: {integrity: sha512-GlYINAZEUGjBojOdalFXSD6OTpjTqOMZKJ9w9tZ7k4cWmRpwRl6FeixgpxsPx+GbdT4XIKid5+qCovr0Ijkk1g==}
+  '@lilydesignsystem/solid-time-zone-picker@0.2.1':
+    resolution: {integrity: sha512-D7JVw4J6XTSNX73NYTQj9C3EkWN0PqDnI80T2yTGUM8Sa0cZaTBbmu+hm6BoYLwc45Nn/jFpvjEKTwfAkO0jcA==}
     engines: {node: '>=26'}
     peerDependencies:
       '@lilydesignsystem/solid-headless': '>=0.1.0 <1.0.0'
@@ -1103,7 +1103,7 @@ snapshots:
 
   '@babel/code-frame@7.29.7':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.7
+      '@babel/helper-validator-identifier': 7.29.20
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
@@ -1322,7 +1322,7 @@ snapshots:
       '@solidjs/web': 2.0.6(solid-js@2.0.6)
       solid-js: 2.0.6
 
-  '@lilydesignsystem/solid-time-zone-picker@0.2.0(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
+  '@lilydesignsystem/solid-time-zone-picker@0.2.1(@lilydesignsystem/solid-headless@0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6))(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)':
     dependencies:
       '@lilydesignsystem/solid-headless': 0.8.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
       '@solidjs/web': 2.0.6(solid-js@2.0.6)

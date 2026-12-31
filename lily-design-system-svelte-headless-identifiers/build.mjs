@@ -112,6 +112,23 @@ try {
     fs.rmSync(path.join(root, ".svelte-kit"), { recursive: true, force: true });
 }
 
+// svelte-package 4 writes runtime files to dist/src and declarations to dist/types. The published paths are dist/ itself
+// (tasks.md P102-T3), and other packages, the tests and consumers' tools read them there, so put both back: the two trees mirror
+// each other, so relative imports still hold. Its warning that an export "does not exist" is about its own layout; ignore it.
+for (const part of ["src", "types"]) {
+    const from = path.join(distDir, part);
+    for (const file of fs.readdirSync(from, { recursive: true })) {
+        const source = path.join(from, file);
+        if (!fs.statSync(source).isFile()) continue;
+        // Name.d.svelte.ts is the same declaration as Name.svelte.d.ts, the name the exports use.
+        const target = path.join(distDir, file.replace(/\.d\.svelte\.ts$/, ".svelte.d.ts"));
+        if (fs.existsSync(target)) throw new Error(`two built files would be ${target}`);
+        fs.mkdirSync(path.dirname(target), { recursive: true });
+        fs.renameSync(source, target);
+    }
+    fs.rmSync(from, { recursive: true });
+}
+
 for (const artifact of [
     "index.js",
     "index.d.ts",

@@ -533,10 +533,6 @@ updates:
         patterns:
           - "*"
     ignore:
-      # @sveltejs/package 4 emits dist/src and dist/types, so sibling packages
-      # cannot import the build. Remove when tasks.md P102-T3 is done.
-      - dependency-name: "@sveltejs/package"
-        update-types: ["version-update:semver-major"]
       # TypeScript 7 is too new for parts of this ecosystem's build
       # tooling right now -- confirmed breakage in the Angular
       # directories (@analogjs/vite-plugin-angular's
@@ -560,10 +556,6 @@ updates:
         patterns:
           - "*"
     ignore:
-      # @sveltejs/package 4 emits dist/src and dist/types, so sibling packages
-      # cannot import the build. Remove when tasks.md P102-T3 is done.
-      - dependency-name: "@sveltejs/package"
-        update-types: ["version-update:semver-major"]
       # TypeScript 7 is too new for parts of this ecosystem's build
       # tooling right now -- confirmed breakage in the Angular
       # directories (@analogjs/vite-plugin-angular's
@@ -615,10 +607,6 @@ updates:
         patterns:
           - "*"
     ignore:
-      # @sveltejs/package 4 emits dist/src and dist/types, so sibling packages
-      # cannot import the build. Remove when tasks.md P102-T3 is done.
-      - dependency-name: "@sveltejs/package"
-        update-types: ["version-update:semver-major"]
       # TypeScript 7 is too new for parts of this ecosystem's build
       # tooling right now -- confirmed breakage in the Angular
       # directories (@analogjs/vite-plugin-angular's
@@ -642,10 +630,6 @@ updates:
         patterns:
           - "*"
     ignore:
-      # @sveltejs/package 4 emits dist/src and dist/types, so sibling packages
-      # cannot import the build. Remove when tasks.md P102-T3 is done.
-      - dependency-name: "@sveltejs/package"
-        update-types: ["version-update:semver-major"]
       # TypeScript 7 is too new for parts of this ecosystem's build
       # tooling right now -- confirmed breakage in the Angular
       # directories (@analogjs/vite-plugin-angular's
@@ -1117,11 +1101,6 @@ updates:
       lily:
         patterns:
           - "*"
-    ignore:
-      # @sveltejs/package 4 emits dist/src and dist/types, so sibling packages
-      # cannot import the build. Remove when tasks.md P102-T3 is done.
-      - dependency-name: "@sveltejs/package"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "nuget"
     # Blazor helper packages that had no entry of their own (2026-10-25 audit).

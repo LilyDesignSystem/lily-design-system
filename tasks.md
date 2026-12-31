@@ -6102,9 +6102,11 @@ Commit IDs identify where a behavior changed. The audit also covers older defect
       ([AngleSharp advisory](https://github.com/advisories/GHSA-pgww-w46g-26qg)). Overriding it to 1.5.0 breaks
       collection indexing and 1.11.4 breaks element wrappers. Update the context and rendering API together.
       Verify all Blazor tests and run `dotnet list package --vulnerable --include-transitive` for each test project.
-- [ ] **P102-T3 Adapt Svelte packaging to version 4.** The 4.0.1 trial emitted `dist/src` and `dist/types` and failed the
-      `dist/index.js` check. Preserve public imports in all 23 builds and verify packed consumers before upgrading.
-      Keep the TypeScript constraints until Angular and Vue toolchains support the upgrade. See P74-T1 for formatting.
+- [x] **P102-T3 Adapt Svelte packaging to version 4.** _(Done 2026-12-31: each of the 23 builds moves `dist/src` and
+      `dist/types` back into `dist/`, so no published path changes. Compared with a version 3 build of the same commit: the same
+      files, every runtime file identical, and declarations that differ only in local names and union order. The Dependabot ignore
+      rules are gone.)_ Keep the TypeScript constraints until Angular and Vue toolchains support the upgrade. See P74-T1 for
+      formatting.
 - [x] **P102-T4 Confirm the 0.10.0 package rollout.** Verify full CI and the tag dry run, obtain production approval for
       the headless and helper packages, and check all 89 npm and 10 NuGet versions with `bin/check-registry-versions --days 0`.
       Verify npm's `next` tag before promotion. The two MAUI IDs still require their first manual publication. Superseded by 0.11.0, which is published (P103-T1, P103-T2).

@@ -25,7 +25,7 @@ Enable GitHub Dependabot .github/dependabot.yml for scheduled update PRs.
 ## Ignore rules and how a round is closed (2026-10-18)
 
 `.github/dependabot.yml` carries `ignore` entries only where an update is known to break something, each with the reason in a comment:
-`typescript` major versions (Angular and Vue tooling) in the example and catalog entries, `@sveltejs/package` majors in the Svelte entries (version 4 changes the build layout; `tasks.md` P102-T3), (and, until 2026-10-18, `@axe-core/playwright` 4.14 in the Angular, Next and
+`typescript` major versions (Angular and Vue tooling) in the example and catalog entries, (and, until 2026-10-18, `@axe-core/playwright` 4.14 in the Angular, Next and
 SvelteKit examples: it found a real WCAG 2.5.3 defect in the headless `Editable`, fixed under `tasks.md` P11-T14, so the ignore is gone). `@11ty/eleventy` 3.1.8 had one from 2026-11-17 to 2026-12-24; an override replaced it (below).
 
 To close a round of grouped PRs without merging them one by one: apply every bump to the manifests in one pass (the same dependency across
@@ -61,6 +61,16 @@ All 213 lockfiles updated in one batch: every package to its newest minor or pat
 - **An exact override hides an update.** The 24 Angular packages pinned `vite: "8.3.8"`, so a new `vite` in `package.json` changed
   nothing and Dependabot proposed it again. They now say `^8.4.5`.
 - Held back still: Prettier 3.10 (P74-T1).
+
+### The round of 2026-12-31 (tasks.md P102-T3)
+
+Ten PRs, applied in one batch:
+
+- **`@sveltejs/package` 4** (#636, #641) writes `dist/src` and `dist/types`. Each Svelte build moves both back into `dist/`, renaming
+  `Name.d.svelte.ts` to `Name.svelte.d.ts`, so the published paths are unchanged. It prints that an export "does not exist" because
+  it checks before the move. It asks for Node 26.9 to build; 26.8.1 builds the same files. Using a package needs neither.
+- **`glob` 14.0.9** (#643 to #645) and the **time zone pickers** (#637 to #640, #642) are lockfile updates, applied to every lockfile
+  that had the old version, not only the directories Dependabot had reached.
 
 ## Vulnerability audit (2026-11-19, tasks.md P38-T10)
 
