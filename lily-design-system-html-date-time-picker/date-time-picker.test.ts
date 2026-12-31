@@ -2,6 +2,14 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import {
     DateTimePicker,
+    CALENDAR,
+    type DateTimePickerLabels,
+    type DateTimeShortcut,
+    type DateTimePickerChangeDetail,
+    type DateTimePickerShortcutDetail,
+    type DateTimePickerInvalidDetail,
+} from "./date-time-picker.js";
+import {
     addDays,
     addMonths,
     daysInMonth,
@@ -19,13 +27,7 @@ import {
     splitValue,
     toEpochDay,
     weekdayOf,
-    CALENDAR,
-    type DateTimePickerLabels,
-    type DateTimeShortcut,
-    type DateTimePickerChangeDetail,
-    type DateTimePickerShortcutDetail,
-    type DateTimePickerInvalidDetail,
-} from "./date-time-picker.js";
+} from "./civil-date.js";
 
 // Ensure the custom element is registered exactly once for the suite.
 if (typeof customElements !== "undefined" && !customElements.get("date-time-picker")) {

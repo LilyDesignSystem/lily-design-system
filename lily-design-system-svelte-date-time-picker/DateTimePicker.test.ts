@@ -1,7 +1,8 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/svelte";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import DateTimePicker, {
+import DateTimePicker from "./DateTimePicker.svelte";
+import {
     addDays,
     addMonths,
     daysInMonth,
@@ -20,7 +21,7 @@ import DateTimePicker, {
     splitValue,
     toEpochDay,
     weekdayOf,
-} from "./DateTimePicker.svelte";
+} from "./civil-date";
 
 /**
  * The six required strings. Deliberately not English-looking placeholders:

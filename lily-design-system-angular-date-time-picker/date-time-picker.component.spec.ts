@@ -6,6 +6,11 @@ import {
     CALENDAR,
     DateTimePicker,
     DateTimePickerIcon,
+    type DateTimePickerLabels,
+    type DateTimeShortcut,
+    type ShortcutEvent,
+} from "./date-time-picker.component";
+import {
     addDays,
     addMonths,
     daysInMonth,
@@ -23,10 +28,7 @@ import {
     splitValue,
     toEpochDay,
     weekdayOf,
-    type DateTimePickerLabels,
-    type DateTimeShortcut,
-    type ShortcutEvent,
-} from "./date-time-picker.component";
+} from "./civil-date";
 
 /**
  * The six required strings. Deliberately not English-looking placeholders:

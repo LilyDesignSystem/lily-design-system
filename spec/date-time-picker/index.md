@@ -231,6 +231,9 @@ heading and each day's accessible name. The default is `gregory`. The value stay
 one day 1 to the next, so Lily writes no calendar arithmetic, and lunar months, leap months and the short Ethiopic thirteenth month need no
 special case. The answers are the browser's ICU data.
 
+The dates themselves, and reading what a person types, are `shared/civil-date.ts`, one module that the eight JavaScript catalogs carry
+(2026-12-31, tasks.md P107-T10). Blazor has the same rules in C#.
+
 - **Blazor** has no `Intl`, so `CalendarSystem.cs` uses .NET's calendars: `gregory`, `persian`, `islamic`, `islamic-civil`, `islamic-umalqura`,
   `buddhist` and `hebrew`. An unknown id throws. The parameter is `CalendarId`, because `Calendar` is the glyph constant. Its heading uses month
   names only where .NET offers that calendar for the culture (Persian for `fa-IR`); otherwise it is numeric, such as `2569-02`.

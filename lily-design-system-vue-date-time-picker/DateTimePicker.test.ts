@@ -2,7 +2,8 @@ import { mount, type VueWrapper } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { h, nextTick } from "vue";
 
-import DateTimePicker, {
+import DateTimePicker from "./DateTimePicker.vue";
+import {
     addDays,
     addMonths,
     daysInMonth,
@@ -20,7 +21,7 @@ import DateTimePicker, {
     splitValue,
     toEpochDay,
     weekdayOf,
-} from "./DateTimePicker.vue";
+} from "./civil-date";
 
 /**
  * The six required strings. Deliberately not English-looking placeholders:

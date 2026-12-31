@@ -6,7 +6,8 @@
  * out.
  */
 import { createSignal, useMemo } from "solid-js";
-import DateTimePicker, { addDays, weekdayOf } from "../DateTimePicker";
+import DateTimePicker from "../DateTimePicker";
+import { addDays, weekdayOf } from "../civil-date";
 
 // A real service would take these from its translation bundle. They are
 // inline here so the example is self-contained.

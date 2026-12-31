@@ -2,6 +2,15 @@ export {
     DateTimePicker,
     DateTimePickerIcon,
     CALENDAR,
+    nextDateTimePickerId,
+} from "./date-time-picker.component";
+export type {
+    DateTimeShortcut,
+    DateTimePickerLabels,
+    ChildArgs,
+    ShortcutEvent,
+} from "./date-time-picker.component";
+export {
     // Civil-date arithmetic. Exported because a consumer wiring `min`,
     // `max`, `shortcuts` or `isDateDisabled` is doing date maths too, and
     // the alternative is that they reach for a `Date` and reintroduce the
@@ -29,14 +38,5 @@ export {
     parseTimeInput,
     normalizeDigits,
     gregorian,
-    nextDateTimePickerId,
-} from "./date-time-picker.component";
-export type {
-    CivilDate,
-    CivilTime,
-    DateTimeMode,
-    DateTimeShortcut,
-    DateTimePickerLabels,
-    ChildArgs,
-    ShortcutEvent,
-} from "./date-time-picker.component";
+} from "./civil-date";
+export type { CivilDate, CivilTime, DateTimeMode } from "./civil-date";

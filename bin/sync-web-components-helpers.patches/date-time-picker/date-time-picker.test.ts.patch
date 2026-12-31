@@ -1,18 +1,18 @@
---- /var/folders/zp/p2vtmfrj35b27yh4ns6h_6h40000gn/T/tmp.uG9FEfxLD6	2026-11-20 06:11:04.686467999 +0000
-+++ lily-design-system-web-components-date-time-picker/date-time-picker.test.ts	2026-11-20 06:10:53.339640231 +0000
-@@ -77,7 +77,7 @@
+--- date-time-picker.test.ts
++++ date-time-picker.test.ts
+@@ -79,7 +79,7 @@
  };
-
+ 
  function mount(attrs: Record<string, string>, opts: MountOptions = {}): DateTimePicker {
 -    const { tag = "date-time-picker", labels = LABELS } = opts;
 +    const { tag = "lily-date-time-picker", labels = LABELS } = opts;
      const el = document.createElement(tag) as DateTimePicker;
      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
      // labels / shortcuts / callbacks are property-only — see spec §4.3.
-@@ -1161,9 +1161,9 @@
-
+@@ -1163,9 +1163,9 @@
+ 
      // --- P8-T12 (2026-09-04): week/day step buttons and the time-zone select.
-
+ 
 -    test("§7.56 the header renders eight step buttons, coarse to fine, each named only by its label", async () => {
 +    test("§7.56 the header renders eight step buttons, coarse to fine, each named only by its label", () => {
          mount(base({ value: "2026-03-15" }));
@@ -21,10 +21,10 @@
          const header = document.querySelector(".date-time-picker-header") as HTMLElement;
          const buttons = Array.from(header.querySelectorAll("button"));
          expect(buttons.map((b) => b.className)).toEqual([
-@@ -1193,16 +1193,14 @@
+@@ -1195,16 +1195,14 @@
          ).toBe(true);
      });
-
+ 
 -    test("§7.57 day steps move the pending day by ±1 civil day, keep the grid on the shown month, and keep focus on the button", async () => {
 +    test("§7.57 day steps move the pending day by ±1 civil day, keep the grid on the shown month, and keep focus on the button", () => {
          const onChange = vi.fn();
@@ -40,7 +40,7 @@
          expect(cursorDate()).toBe("2026-03-17");
          expect(day("2026-03-17").dataset.selected).toBeDefined();
          expect(document.activeElement).toBe(nextDay);
-@@ -1210,60 +1208,52 @@
+@@ -1212,60 +1210,52 @@
          expect(hidden().value).toBe("2026-03-15");
          expect(onChange).not.toHaveBeenCalled();
          click(document.querySelector(".date-time-picker-previous-day") as HTMLButtonElement);
@@ -50,7 +50,7 @@
          expect(hidden().value).toBe("2026-03-16");
          expect(onChange).toHaveBeenCalledWith("2026-03-16");
      });
-
+ 
 -    test("§7.58 week steps move the pending day by ±7 civil days and page the grid only when leaving the shown month", async () => {
 +    test("§7.58 week steps move the pending day by ±7 civil days and page the grid only when leaving the shown month", () => {
          mount(base({ value: "2026-03-25" }));
@@ -70,7 +70,7 @@
          expect(cursorDate()).toBe("2026-03-18");
          expect(periodText()).toBe("March 2026");
      });
-
+ 
 -    test("§7.59 a step past min/max is refused; a step onto a vetoed day moves the cursor but not the pending selection", async () => {
 +    test("§7.59 a step past min/max is refused; a step onto a vetoed day moves the cursor but not the pending selection", () => {
          mount(base({ value: "2026-03-15", max: "2026-03-16" }), {
@@ -92,7 +92,7 @@
 -        await flush();
          expect(cursorDate()).toBe("2026-03-16");
      });
-
+ 
 -    test("§7.60 the time-zone select renders only with labels.timeZone, lists the runtime's zones by default, and honours timeZones/timeZoneLabels", async () => {
 +    test("§7.60 the time-zone select renders only with labels.timeZone, lists the runtime's zones by default, and honours timeZones/timeZoneLabels", () => {
          mount(base());
@@ -101,23 +101,23 @@
          expect(document.querySelector(".date-time-picker-time-zone")).toBeNull();
          expect(document.querySelector('input[name="date-time-time-zone"]')).toBeNull();
          document.body.replaceChildren();
-
+ 
          mount(base(), { labels: { ...LABELS, timeZone: "Zone" } });
 -        await open();
 +        open();
          const select = document.querySelector(
              ".date-time-picker-time-zone-select",
          ) as HTMLSelectElement;
-@@ -1287,7 +1277,7 @@
+@@ -1289,7 +1279,7 @@
          ).toBeTruthy();
      });
-
+ 
 -    test("§7.61 choosing a zone rides {name}-time-zone, data-time-zone, and onTimeZoneChange — and leaves the value alone", async () => {
 +    test("§7.61 choosing a zone rides {name}-time-zone, data-time-zone, and onTimeZoneChange -- and leaves the value alone", () => {
          const onTimeZoneChange = vi.fn();
          const onChange = vi.fn();
          const el = mount(base({ value: "2026-03-15", name: "when" }), {
-@@ -1298,7 +1288,7 @@
+@@ -1300,7 +1290,7 @@
              onChange,
          });
          el.timeZone = "Europe/London";
@@ -126,18 +126,18 @@
          const select = document.querySelector(
              ".date-time-picker-time-zone-select",
          ) as HTMLSelectElement;
-@@ -1317,7 +1307,6 @@
-
+@@ -1319,7 +1309,6 @@
+ 
          select.value = "Asia/Tokyo";
          select.dispatchEvent(new Event("change", { bubbles: true }));
 -        await flush();
          expect(zoneInput.value).toBe("Asia/Tokyo");
          expect(root().dataset.timeZone).toBe("Asia/Tokyo");
          expect(onTimeZoneChange).toHaveBeenCalledTimes(1);
-@@ -1329,135 +1318,133 @@
+@@ -1331,135 +1320,133 @@
      });
  });
-
+ 
 -describe("<lily-date-time-picker> — tooltip (§7.62–§7.68)", () => {
 +describe("<lily-date-time-picker> — tooltip (§7.62–§7.67)", () => {
      function setup() {
@@ -157,7 +157,7 @@
 +    const enter = (e: Element) => e.dispatchEvent(new MouseEvent("mouseenter"));
 +    const leave = (e: Element) => e.dispatchEvent(new MouseEvent("mouseleave"));
 +    const isHidden = (e: Element) => e.hasAttribute("hidden");
-
+ 
 -    test("§7.62 renders a role=tooltip element holding label, hidden at rest, not aria-describedby-linked", () => {
 -        const { btn, tip } = setup();
 +    test("§7.62 renders a role=tooltip element right after the button holding the label, hidden at rest, not aria-describedby-linked", () => {
@@ -175,7 +175,7 @@
 +        expect(button.hasAttribute("aria-describedby")).toBe(false);
 +        expect(host.hasAttribute("aria-describedby")).toBe(false);
      });
-
+ 
 -    test("§7.62 the tooltip text follows a label change", () => {
 -        setup();
 -        const el = document.body.querySelector<HTMLElement>("lily-date-time-picker")!;
@@ -186,7 +186,7 @@
 -        expect(t2.textContent).toBe("Renamed");
 +        expect(el.querySelector(".date-time-picker-tooltip")!.textContent).toBe("Renamed");
      });
-
+ 
      test("§7.63 pointer over the button shows it; leaving hides it", () => {
 -        const { btn, tip } = setup();
 -        fire(btn, "mouseenter");
@@ -199,7 +199,7 @@
 +        leave(host);
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
      test("§7.64 it stays visible while the pointer is over the tooltip itself", () => {
 -        const { btn, tip } = setup();
 -        fire(btn, "mouseenter");
@@ -216,7 +216,7 @@
 +        leave(tip);
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
      test("§7.65 keyboard focus shows it; blur hides it", () => {
 -        const { btn, tip } = setup();
 +        const { button, tip } = setup();
@@ -232,7 +232,7 @@
 +        button.blur();
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
      test("§7.65 mouse-induced focus (not :focus-visible) does not show it", () => {
 -        const { btn, tip } = setup();
 -        vi.spyOn(btn, "matches").mockReturnValue(false);
@@ -243,7 +243,7 @@
 +        button.focus();
 +        expect(isHidden(tip)).toBe(true);
      });
-
+ 
      test("§7.66 Escape dismisses it without moving focus; re-entering shows it again", () => {
 -        const { btn, tip } = setup();
 -        fire(btn, "mouseenter");
@@ -322,7 +322,7 @@
 +        enter(host);
 +        expect(isHidden(tip)).toBe(false);
      });
-
+ 
 -    test("§7.68 the document Escape listener exists only while the tooltip is visible (no leak, no double-add)", () => {
 -        const { btn, tip } = setup();
 +    test("§7.68 the document keydown listener is added once while visible and removed on hide and on disconnect", () => {
@@ -370,4 +370,4 @@
 +        }
      });
  });
-
+ 

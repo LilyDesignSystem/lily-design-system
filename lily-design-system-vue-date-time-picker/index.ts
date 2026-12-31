@@ -1,6 +1,17 @@
 export {
     default,
     default as DateTimePicker,
+    nextDateTimePickerId,
+    CALENDAR,
+} from "./DateTimePicker.vue";
+export type {
+    Props,
+    SlotArgs,
+    ChildArgs,
+    DateTimeShortcut,
+    DateTimePickerLabels,
+} from "./DateTimePicker.vue";
+export {
     // Civil-date arithmetic. Exported because a consumer wiring `min`,
     // `max`, `shortcuts` or `isDateDisabled` is doing date maths too, and
     // the alternative is that they reach for a `Date` and reintroduce the
@@ -27,16 +38,5 @@ export {
     parseTimeInput,
     normalizeDigits,
     gregorian,
-    nextDateTimePickerId,
-    CALENDAR,
-} from "./DateTimePicker.vue";
-export type {
-    Props,
-    SlotArgs,
-    ChildArgs,
-    CivilDate,
-    CivilTime,
-    DateTimeMode,
-    DateTimeShortcut,
-    DateTimePickerLabels,
-} from "./DateTimePicker.vue";
+} from "./civil-date";
+export type { CivilDate, CivilTime, DateTimeMode } from "./civil-date";

@@ -1,7 +1,6 @@
+export { default, DateTimePicker, CALENDAR, nextDateTimePickerId } from "./DateTimePicker";
+export type { Props, ChildArgs, DateTimeShortcut, DateTimePickerLabels } from "./DateTimePicker";
 export {
-    default,
-    DateTimePicker,
-    CALENDAR,
     pad,
     daysInMonth,
     formatIsoDate,
@@ -25,14 +24,5 @@ export {
     parseTimeInput,
     normalizeDigits,
     gregorian,
-    nextDateTimePickerId,
-} from "./DateTimePicker";
-export type {
-    Props,
-    ChildArgs,
-    CivilDate,
-    CivilTime,
-    DateTimeMode,
-    DateTimeShortcut,
-    DateTimePickerLabels,
-} from "./DateTimePicker";
+} from "./civil-date";
+export type { CivilDate, CivilTime, DateTimeMode } from "./civil-date";

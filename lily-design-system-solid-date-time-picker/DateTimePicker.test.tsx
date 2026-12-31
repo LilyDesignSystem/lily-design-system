@@ -3,7 +3,8 @@ import { act } from "./test-act";
 import { render, screen, fireEvent } from "./test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-import DateTimePicker, {
+import DateTimePicker from "./DateTimePicker";
+import {
     addDays,
     addMonths,
     daysInMonth,
@@ -21,7 +22,7 @@ import DateTimePicker, {
     splitValue,
     toEpochDay,
     weekdayOf,
-} from "./DateTimePicker";
+} from "./civil-date";
 
 /**
  * The six required strings. Deliberately not English-looking placeholders:

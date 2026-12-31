@@ -12,12 +12,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from "@angular/core";
 import {
     DateTimePicker,
-    addDays,
-    weekdayOf,
     type DateTimePickerLabels,
     type DateTimeShortcut,
     type ShortcutEvent,
 } from "../date-time-picker.component";
+import { addDays, weekdayOf } from "../civil-date";
 
 // A real service would take these from its translation bundle. They are
 // inline here so the example is self-contained.

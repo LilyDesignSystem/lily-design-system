@@ -52,6 +52,53 @@ const YEARS_EACH_WAY = 100;
 import { isRtl, logicalKey } from "./direction";
 import { afterFormReset } from "./after-form-reset";
 import { pickerKeyAvailable } from "./date-time-keys";
+import {
+    addDays,
+    addMonths,
+    firstDayOfWeekFor,
+    formatIsoDate,
+    formatIsoTime,
+    gregorian,
+    isoWeek,
+    joinValue,
+    pad,
+    parseDateInput,
+    parseDateTimeInput,
+    parseIsoDate,
+    parseIsoTime,
+    parseTimeInput,
+    splitValue,
+    weekdayOf,
+    withinRange,
+} from "./civil-date";
+
+export {
+    pad,
+    daysInMonth,
+    formatIsoDate,
+    parseIsoDate,
+    toEpochDay,
+    fromEpochDay,
+    addDays,
+    addMonths,
+    weekdayOf,
+    isoWeek,
+    parseIsoTime,
+    formatIsoTime,
+    splitValue,
+    joinValue,
+    withinRange,
+    firstDayOfWeekFor,
+    monthMatrix,
+    monthNames,
+    numericFieldOrder,
+    parseDateInput,
+    parseDisplayDate,
+    gregorian,
+    normalizeDigits,
+    parseDateTimeInput,
+    parseTimeInput,
+} from "./civil-date";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -64,565 +111,10 @@ import { pickerKeyAvailable } from "./date-time-keys";
  */
 export const CALENDAR = "📅︎";
 
-// ---------------------------------------------------------------------
-// Civil-date arithmetic — pure and total, ported from the canonical
-// Svelte helper's <script module> block. No local-midnight `Date`
-// construction anywhere: `new Date(2026, 2, 1)` is an instant at
-// midnight *local time*, and in a zone whose DST transition falls at
-// midnight that instant can resolve to the previous day. All arithmetic
-// here goes through UTC epoch days instead. See spec/index.md §3.
-// ---------------------------------------------------------------------
-
-/** Zero-pad to `width`. */
-export function pad(n, width = 2) {
-    return String(Math.abs(n)).padStart(width, "0");
-}
-
-/** Days in a month. `month` is 1-12. */
-export function daysInMonth(year, month) {
-    // Day 0 of the next month is the last day of this one.
-    return new Date(new Date(0).setUTCFullYear(year, month, 0)).getUTCDate();
-}
-
-/** `{year, month, day}` -> `"YYYY-MM-DD"`. */
-export function formatIsoDate(date) {
-    return `${pad(date.year, 4)}-${pad(date.month)}-${pad(date.day)}`;
-}
-
-/**
- * `"YYYY-MM-DD"` -> `{year, month, day}`, or null.
- *
- * Rejects impossible components rather than rolling them over, so
- * `"2026-02-31"` is null, not the 3rd of March.
- */
-export function parseIsoDate(text) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text ?? "").trim());
-    if (!m) return null;
-    const year = Number(m[1]);
-    const month = Number(m[2]);
-    const day = Number(m[3]);
-    if (month < 1 || month > 12) return null;
-    if (day < 1 || day > daysInMonth(year, month)) return null;
-    return { year, month, day };
-}
-
-/** Days since the Unix epoch. The unit all date arithmetic goes through. */
-export function toEpochDay(date) {
-    return new Date(0).setUTCFullYear(date.year, date.month - 1, date.day) / 86400000;
-}
-
-/** Inverse of `toEpochDay`. */
-export function fromEpochDay(epochDay) {
-    const d = new Date(epochDay * 86400000);
-    return {
-        year: d.getUTCFullYear(),
-        month: d.getUTCMonth() + 1,
-        day: d.getUTCDate(),
-    };
-}
-
-/** Shift an ISO date by whole days. */
-export function addDays(isoDate, days) {
-    const date = parseIsoDate(isoDate);
-    if (!date) return isoDate;
-    return formatIsoDate(fromEpochDay(toEpochDay(date) + days));
-}
-
-/**
- * Shift an ISO date by whole months, clamping the day.
- *
- * 31 January + 1 month is 28 February (29 in a leap year), not 3 March.
- */
-export function addMonths(isoDate, months) {
-    const date = parseIsoDate(isoDate);
-    if (!date) return isoDate;
-    const total = date.year * 12 + (date.month - 1) + months;
-    const year = Math.floor(total / 12);
-    const month = (((total % 12) + 12) % 12) + 1;
-    return formatIsoDate({
-        year,
-        month,
-        day: Math.min(date.day, daysInMonth(year, month)),
-    });
-}
-
-/** Day of week: 0 = Sunday ... 6 = Saturday. */
-export function weekdayOf(isoDate) {
-    const date = parseIsoDate(isoDate);
-    if (!date) return 0;
-    return new Date(new Date(0).setUTCFullYear(date.year, date.month - 1, date.day)).getUTCDay();
-}
-
-/**
- * ISO-8601 week number.
- *
- * Weeks start Monday and week 1 is the one containing the first
- * Thursday, which is why this pivots on Thursday rather than counting
- * from 1 January.
- */
-export function isoWeek(isoDate) {
-    if (!parseIsoDate(isoDate)) return 0;
-    const mondayIndex = (weekdayOf(isoDate) + 6) % 7;
-    const thursday = addDays(isoDate, 3 - mondayIndex);
-    const parsed = parseIsoDate(thursday);
-    if (!parsed) return 0;
-    const jan1 = parseIsoDate(formatIsoDate({ year: parsed.year, month: 1, day: 1 }));
-    if (!jan1) return 0;
-    return Math.floor((toEpochDay(parsed) - toEpochDay(jan1)) / 7) + 1;
-}
-
-/** `"09:30"` -> `{hour, minute}`, or null. */
-export function parseIsoTime(text) {
-    const m = /^(\d{2}):(\d{2})$/.exec(String(text ?? "").trim());
-    if (!m) return null;
-    const hour = Number(m[1]);
-    const minute = Number(m[2]);
-    if (hour > 23 || minute > 59) return null;
-    return { hour, minute };
-}
-
-/** `{hour, minute}` -> `"09:30"`. */
-export function formatIsoTime(time) {
-    return `${pad(time.hour)}:${pad(time.minute)}`;
-}
-
-/** Pull the date and time halves out of a mode-appropriate ISO value. */
-export function splitValue(value, mode) {
-    if (!value) return { date: "", time: "" };
-    if (mode === "time") {
-        return { date: "", time: parseIsoTime(value) ? value : "" };
-    }
-    const parts = String(value).split("T");
-    const datePart = parts[0] || "";
-    const timePart = parts[1] || "";
-    return {
-        date: parseIsoDate(datePart) ? datePart : "",
-        time: mode === "datetime" && parseIsoTime(timePart) ? timePart : "",
-    };
-}
-
-/** Recombine the halves. Returns "" when the value is incomplete. */
-export function joinValue(date, time, mode) {
-    if (mode === "date") return date;
-    if (mode === "time") return time;
-    return date && time ? `${date}T${time}` : "";
-}
-
-/** Is `isoDate` inside the inclusive [min, max] window? Empty bounds pass. */
-export function withinRange(isoDate, min, max) {
-    if (min && isoDate < min) return false;
-    if (max && isoDate > max) return false;
-    return true;
-}
-
-/** Uppercase region subtag of a BCP 47 tag, or "". */
-function regionOf(locale) {
-    if (!locale) return "";
-    for (const part of String(locale).split(/[-_]/).slice(1)) {
-        if (/^[A-Za-z]{2}$/.test(part)) return part.toUpperCase();
-    }
-    return "";
-}
-
-const SUNDAY_FIRST_REGIONS = new Set([
-    "AR",
-    "BR",
-    "CA",
-    "CL",
-    "CO",
-    "DO",
-    "GT",
-    "HK",
-    "IL",
-    "IN",
-    "JP",
-    "KR",
-    "MO",
-    "MX",
-    "PE",
-    "PH",
-    "PK",
-    "TH",
-    "TW",
-    "US",
-    "VE",
-    "ZA",
-]);
-
-const SATURDAY_FIRST_REGIONS = new Set([
-    "AE",
-    "AF",
-    "BH",
-    "DJ",
-    "DZ",
-    "EG",
-    "IQ",
-    "IR",
-    "JO",
-    "KW",
-    "LY",
-    "OM",
-    "QA",
-    "SA",
-    "SD",
-    "SY",
-    "YE",
-]);
-
-/**
- * First day of the week for a locale: 0 = Sunday ... 6 = Saturday.
- *
- * `Intl.Locale.prototype.getWeekInfo` is the right answer where it
- * exists; the fallback is a short region table plus a Monday default.
- */
-export function firstDayOfWeekFor(locale) {
-    if (locale) {
-        try {
-            const loc = new Intl.Locale(locale);
-            const info = typeof loc.getWeekInfo === "function" ? loc.getWeekInfo() : loc.weekInfo;
-            if (info && typeof info.firstDay === "number") {
-                // getWeekInfo reports 1 = Monday ... 7 = Sunday, so Sunday (7)
-                // has to fold to 0.
-                return info.firstDay % 7;
-            }
-        } catch (_e) {
-            // Malformed tag -- fall through to the table.
-        }
-    }
-    const region = regionOf(locale);
-    if (SUNDAY_FIRST_REGIONS.has(region)) return 0;
-    if (SATURDAY_FIRST_REGIONS.has(region)) return 6;
-    return 1;
-}
-
-/**
- * The dates of one month's grid, always six rows of seven.
- *
- * Fixed height on purpose: a grid sized to its month runs four to six
- * rows, which would move the footer vertically as the user pages.
- */
-export function monthMatrix(year, month, firstDayOfWeek) {
-    const first = formatIsoDate({ year, month, day: 1 });
-    const lead = (weekdayOf(first) - firstDayOfWeek + 7) % 7;
-    const start = addDays(first, -lead);
-    const weeks = [];
-    for (let row = 0; row < 6; row++) {
-        const week = [];
-        for (let col = 0; col < 7; col++) {
-            week.push(addDays(start, row * 7 + col));
-        }
-        weeks.push(week);
-    }
-    return weeks;
-}
-
-/** Long and short month names for a locale, index 0 = January. */
-export function monthNames(locale) {
-    const build = (month) => {
-        try {
-            const fmt = new Intl.DateTimeFormat(gregorian(locale), { month, timeZone: "UTC" });
-            return Array.from({ length: 12 }, (_, i) =>
-                fmt.format(new Date(Date.UTC(2021, i, 15))),
-            );
-        } catch (_e) {
-            return [];
-        }
-    };
-    return { long: build("long"), short: build("short") };
-}
-
-/** Match a token against a locale's month names. Returns 1-12, or 0. */
-function matchMonthName(token, names) {
-    const norm = (s) => s.toLocaleLowerCase().replace(/\.$/, "").normalize("NFKD");
-    const t = norm(token);
-    if (!t || /^\d+$/.test(t)) return 0;
-    for (let i = 0; i < 12; i++) {
-        if (norm(names.long[i] || "") === t) return i + 1;
-        if (norm(names.short[i] || "") === t) return i + 1;
-    }
-    // Prefix match, so "Sept" finds September. Three characters minimum:
-    // "Ma" cannot choose between March and May.
-    if (t.length >= 3) {
-        for (let i = 0; i < 12; i++) {
-            const long = norm(names.long[i] || "");
-            if (long && long.startsWith(t)) return i + 1;
-        }
-    }
-    return 0;
-}
-
-/**
- * The order a locale writes a numeric date in -- `["day","month","year"]`
- * for en-GB, `["month","day","year"]` for en-US.
- */
-export function numericFieldOrder(locale) {
-    try {
-        const parts = new Intl.DateTimeFormat(gregorian(locale), {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 4, 6)));
-        const order = parts
-            .map((p) => p.type)
-            .filter((t) => t === "day" || t === "month" || t === "year");
-        if (order.length === 3) return order;
-    } catch (_e) {
-        // Fall through.
-    }
-    return ["day", "month", "year"];
-}
-
-/**
- * Parse typed text into an ISO date.
- *
- * Accepts, in order: ISO `YYYY-MM-DD`; a numeric form whose field order
- * follows the locale; and a form with a written month matched against
- * the locale's own long and short month names.
- */
-/**
- * Parse typed text into an ISO date. The separated forms come first (ISO, a locale-ordered numeric date, a written month);
- * then the picker's own display text, so whatever the field shows can be typed back (tasks.md P72-T6).
- */
-export function parseDateInput(text, locale) {
-    return parseSeparatedDate(text, locale) ?? parseDisplayDate(text, locale);
-}
-
-/**
- * Read a date written the way the picker displays it (`Dec 07, 2026`, `2026年12月07日`, `07 de dez. de 2026`,
- * `07 дек. 2026 г.`). The locale's literals, its month names in the display's own grammatical form (short and long),
- * and the order of day, month and year all come from `formatToParts` of the display format, so no locale is special-cased.
- * The month name is matched first, longest first, then the literals are removed and the rest must be the numbers alone,
- * checked as written like the separated forms (tasks.md P72-T6).
- */
-export function parseDisplayDate(text, locale) {
-    const clean = (s) =>
-        normalizeDigits(s)
-            .replace(/[\u200e\u200f\u061c]/g, "")
-            .toLowerCase();
-    let rest = clean(text).trim();
-    if (!rest) return null;
-    let order = [];
-    const literals = new Set();
-    const months = [];
-    try {
-        for (const month of ["short", "long"]) {
-            const fmt = new Intl.DateTimeFormat(gregorian(locale), {
-                day: "2-digit",
-                month,
-                year: "numeric",
-                timeZone: "UTC",
-            });
-            for (let m = 1; m <= 12; m++) {
-                const parts = fmt.formatToParts(new Date(Date.UTC(2026, m - 1, 15)));
-                if (order.length === 0) {
-                    order = parts
-                        .map((p) => p.type)
-                        .filter((t) => t === "day" || t === "month" || t === "year");
-                }
-                for (const p of parts) {
-                    const value = clean(p.value).trim();
-                    if (!value) continue;
-                    if (p.type === "month" && !/^\d+$/.test(value))
-                        months.push({ name: value, month: m });
-                    else if (p.type === "literal") literals.add(value);
-                }
-            }
-        }
-    } catch {
-        return null;
-    }
-    if (order.length !== 3) return null;
-    let month = 0;
-    for (const entry of months.sort((a, b) => b.name.length - a.name.length)) {
-        const at = rest.indexOf(entry.name);
-        if (at >= 0) {
-            month = entry.month;
-            rest = rest.slice(0, at) + " " + rest.slice(at + entry.name.length);
-            break;
-        }
-    }
-    for (const literal of [...literals].sort((a, b) => b.length - a.length))
-        rest = rest.split(literal).join(" ");
-    const tokens = rest.split(/[\s,./-]+/).filter(Boolean);
-    const fields = order.filter((t) => !(month && t === "month"));
-    if (tokens.length !== fields.length || !tokens.every((t) => /^\d+$/.test(t))) return null;
-    const field = (name) => tokens[fields.indexOf(name)];
-    const dayText = field("day");
-    const yearText = field("year");
-    if (!month) {
-        const monthText = field("month");
-        if (monthText.length > 2) return null;
-        month = Number(monthText);
-    }
-    if (dayText.length > 2 || yearText.length > 4) return null;
-    let year = Number(yearText);
-    if (yearText.length === 2) year += year < 70 ? 2000 : 1900;
-    const day = Number(dayText);
-    if (month < 1 || month > 12 || day < 1 || day > daysInMonth(year, month)) return null;
-    return formatIsoDate({ year, month, day });
-}
-
-function parseSeparatedDate(text, locale) {
-    const trimmed = normalizeDigits(text).trim();
-    if (!trimmed) return null;
-
-    const iso = parseIsoDate(trimmed);
-    if (iso) return formatIsoDate(iso);
-
-    const parts = trimmed.split(/[\s./-]+/).filter(Boolean);
-    if (parts.length !== 3) return null;
-
-    const names = monthNames(locale);
-    let month = 0;
-    let monthIndex = -1;
-    for (let i = 0; i < parts.length; i++) {
-        const found = matchMonthName(parts[i], names);
-        if (found) {
-            month = found;
-            monthIndex = i;
-            break;
-        }
-    }
-
-    let day = 0;
-    let year = 0;
-
-    // Every number is checked as written before it is converted (tasks.md P72-T5): digits only, a day or month of at most
-    // two, a year of at most four. `Number()` alone read `2e3` as 2000 and kept a five-digit year.
-    let yearText = "";
-    if (monthIndex >= 0) {
-        const rest = parts.filter((_, i) => i !== monthIndex);
-        if (!rest.every((p) => /^\d+$/.test(p))) return null;
-        // The year is the one written with more than two digits, else the larger number.
-        const [a, b] = rest;
-        const aIsYear = a.length > 2 || (b.length <= 2 && Number(a) > Number(b));
-        yearText = aIsYear ? a : b;
-        const dayText = aIsYear ? b : a;
-        if (dayText.length > 2) return null;
-        day = Number(dayText);
-    } else {
-        if (!parts.every((p) => /^\d+$/.test(p))) return null;
-        const order = numericFieldOrder(locale);
-        yearText = parts[order.indexOf("year")];
-        const dayText = parts[order.indexOf("day")];
-        const monthText = parts[order.indexOf("month")];
-        if (dayText.length > 2 || monthText.length > 2) return null;
-        day = Number(dayText);
-        month = Number(monthText);
-    }
-    if (yearText.length > 4) return null;
-    year = Number(yearText);
-
-    // Only a two-digit year pivots at 70 (`69` → 2069, `70` → 1970); `0099` is the year 99 as written.
-    if (yearText.length === 2) year += year < 70 ? 2000 : 1900;
-    if (month < 1 || month > 12) return null;
-    if (day < 1 || day > daysInMonth(year, month)) return null;
-    return formatIsoDate({ year, month, day });
-}
-
-/**
- * The locale with the Gregorian calendar forced. The day grid is always Gregorian, so a heading, day label or month name in
- * the locale's own calendar (Solar Hijri for fa-IR, Buddhist years for th-TH, Japanese eras) would name a different date than
- * the cell the user is on. A `calendar` option is planned (P17-T1).
- */
-export function gregorian(locale) {
-    if (!locale) return locale;
-    try {
-        return new Intl.Locale(locale, { calendar: "gregory" }).toString();
-    } catch (_e) {
-        return locale;
-    }
-}
-
-const NATIVE_DIGITS = new Map();
 const NUMBERING_SYSTEMS =
     "adlm ahom arab arabext bali beng bhks brah cakm cham deva fullwide gong gonm gujr guru hanidec hmng hmnp java kali kawi khmr knda lana lanatham laoo lepc limb mathbold mathdbl mathmono mathsanb mathsans mlym modi mong mroo mtei mymr mymrshan mymrtlng nagm newa nkoo olck orya osma rohg saur segment shrd sind sinh sora sund takr talu tamldec telu thai tibt tirh tnsa vaii wara wcho".split(
         " ",
     );
-/** Every Unicode decimal digit that `Intl` knows a numbering system for, mapped to its ASCII digit. */
-function nativeDigits() {
-    if (NATIVE_DIGITS.size > 0) return NATIVE_DIGITS;
-    for (const system of NUMBERING_SYSTEMS) {
-        try {
-            const format = new Intl.NumberFormat(`en-u-nu-${system}`, { useGrouping: false });
-            for (let digit = 0; digit < 10; digit++)
-                NATIVE_DIGITS.set(format.format(digit), String(digit));
-        } catch (_e) {
-            // A numbering system this runtime lacks.
-        }
-    }
-    return NATIVE_DIGITS;
-}
-
-/** Typed text with native digits (Arabic-Indic, Persian, Devanagari, Bengali, Thai, ...) turned into ASCII digits. */
-export function normalizeDigits(text) {
-    const map = nativeDigits();
-    return String(text ?? "").replace(/\p{Nd}/gu, (d) => map.get(d) ?? d);
-}
-
-/** The locale's own words for the morning and afternoon, lower-cased, without dots or spaces. */
-function dayPeriodWords(locale) {
-    try {
-        const word = (hour) =>
-            new Intl.DateTimeFormat(locale, { hour: "numeric", hourCycle: "h12", timeZone: "UTC" })
-                .formatToParts(new Date(Date.UTC(2021, 4, 6, hour)))
-                .find((p) => p.type === "dayPeriod")
-                ?.value.toLowerCase()
-                .replace(/[.\s\u00a0\u202f]/g, "") ?? "";
-        const am = word(9);
-        const pm = word(15);
-        return am && pm && am !== pm ? { am, pm } : null;
-    } catch (_e) {
-        return null;
-    }
-}
-
-/**
- * Parse typed date-and-time text (tasks.md P72-T7). Each split at a run of spaces, or at a literal `T` between digits, is
- * tried from the right, so the time keeps its day period (`4:30 PM`) and the date keeps its own spaces (`Dec 07, 2026`).
- * Both halves must parse; the first split from the right where they do wins.
- */
-export function parseDateTimeInput(text, locale) {
-    const trimmed = normalizeDigits(text).trim();
-    const cuts = [];
-    for (const m of trimmed.matchAll(/\s+|(?<=\d)[Tt](?=\d)/g)) {
-        const start = m.index ?? 0;
-        cuts.push([start, start + m[0].length]);
-    }
-    for (let i = cuts.length - 1; i >= 0; i--) {
-        const [start, end] = cuts[i];
-        const date = parseDateInput(trimmed.slice(0, start).replace(/[,\s]+$/, ""), locale);
-        const time = date ? parseTimeInput(trimmed.slice(end), locale) : null;
-        if (date && time) return `${date}T${time}`;
-    }
-    return null;
-}
-
-/** Accepts `9:30`, `09:30`, `0930`, `9.30`, a trailing am/pm, native digits, and the locale's own day-period words. */
-export function parseTimeInput(text, locale) {
-    let typed = normalizeDigits(text).trim().toLowerCase();
-    // The locale's own day-period words stand in for a/p, which stays accepted in every locale.
-    const words = dayPeriodWords(locale);
-    if (words) {
-        const compact = typed.replace(/[.\s\u00a0\u202f]/g, "");
-        if (compact.endsWith(words.pm)) typed = `${compact.slice(0, -words.pm.length)} pm`;
-        else if (compact.endsWith(words.am)) typed = `${compact.slice(0, -words.am.length)} am`;
-        else if (compact.startsWith(words.pm)) typed = `${compact.slice(words.pm.length)} pm`;
-        else if (compact.startsWith(words.am)) typed = `${compact.slice(words.am.length)} am`;
-    }
-    const m = /^(\d{1,2})[:.]?(\d{2})\s*([ap])\.?m\.?$|^(\d{1,2})[:.]?(\d{2})$/.exec(typed);
-    if (!m) return null;
-    let hour = Number(m[1] ?? m[4]);
-    const minute = Number(m[2] ?? m[5]);
-    const meridiem = m[3];
-    // A 12-hour marker needs a 12-hour hour: "13:00 PM" and "0:30 AM" are malformed, not guessed at (tasks.md P72-T7).
-    if (meridiem && (hour < 1 || hour > 12)) return null;
-    if (meridiem === "p" && hour < 12) hour += 12;
-    if (meridiem === "a" && hour === 12) hour = 0;
-    if (hour > 23 || minute > 59) return null;
-    return formatIsoTime({ hour, minute });
-}
 
 // ---------------------------------------------------------------------
 // Locale-driven formatting -- every visible string comes from Intl or

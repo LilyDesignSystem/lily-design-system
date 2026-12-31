@@ -7,7 +7,8 @@
 -->
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import DateTimePicker, { addDays, weekdayOf } from "../DateTimePicker.vue";
+import DateTimePicker from "../DateTimePicker.vue";
+import { addDays, weekdayOf } from "../civil-date";
 
 const welsh = ref(false);
 const appointment = ref("");
