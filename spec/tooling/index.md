@@ -61,13 +61,13 @@ names a Lily dependency missing from the registry.
 
 ### Sync
 
-| Script                    | Purpose                                                                                                                                 | In `bin/test`    |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `sync`                    | rsync the canonical root `AGENTS/` and `themes/` into subprojects (helper packages keep their own `AGENTS/` set).                       | No               |
-| `sync-special-files`      | Propagate the top-level special files (LICENSE, CONTRIBUTING, SECURITY, GOVERNANCE, MAINTAINERS, …) into every subproject.              | Gate (`--check`) |
-| `sync-shared-modules`     | Copy the pure modules in `shared/` (search, typeahead, listbox machine, zones, label-pack loaders, …) into each package that uses them. | Gate (`--check`) |
-| `sync-example-components` | Mirror each headless library's components (and companion modules) into its example app's copy.                                          | Gate (`--check`) |
-| `update`                  | Drive an end-to-end audit/harmonise/test pass (invokes `claude` over every subproject).                                                 | No               |
+| Script                    | Purpose                                                                                                                                                                                            | In `bin/test`    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `sync`                    | rsync the canonical root `AGENTS/` into subprojects (helper packages keep their own set) and `themes/*.css` into the docs site; check that each example app's themes directory links to `themes/`. | No               |
+| `sync-special-files`      | Propagate the top-level special files (LICENSE, CONTRIBUTING, SECURITY, GOVERNANCE, MAINTAINERS, …) into every subproject.                                                                         | Gate (`--check`) |
+| `sync-shared-modules`     | Copy the pure modules in `shared/` (search, typeahead, listbox machine, zones, label-pack loaders, …) into each package that uses them.                                                            | Gate (`--check`) |
+| `sync-example-components` | Mirror each headless library's components (and companion modules) into its example app's copy.                                                                                                     | Gate (`--check`) |
+| `update`                  | Drive an end-to-end audit/harmonise/test pass (invokes `claude` over every subproject).                                                                                                            | No               |
 
 ### Checks
 

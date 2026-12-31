@@ -2,7 +2,7 @@
 
 <!-- Written by bin/list-open-decisions from tasks.md. Do not edit: change the task. -->
 
-What waits for the maintainer: 11 things that only a person can do, and 34 questions. Each has the advice of whoever wrote
+What waits for the maintainer: 11 things that only a person can do, and 35 questions. Each has the advice of whoever wrote
 the task. The number leads to the whole story in [tasks.md](../tasks.md). To answer, write the choice in the task, or tell
 an agent "P22-T3: no".
 
@@ -108,6 +108,9 @@ an agent "P22-T3: no".
 - **P99-T14** May the Svelte packages require Svelte 5.56 (they accept 5.29 now)?
   - Advice: yes, in the next minor release. It is a small upgrade within Svelte 5, and it ends the warnings in every adopter's build.
   - Unblocks: the last Svelte deprecation warnings.
+- **P107-T4** May subprojects link to the root `AGENTS/` and governance files instead of holding copies?
+  - Advice: yes, for `AGENTS/` and every governance file but `LICENSE.md`. The rule was made when each subproject was a repository of its own, which ended on 2026-10-10. The price: a directory copied out alone has dead links, and Windows needs `core.symlinks`.
+  - Unblocks: about 5,000 fewer files, and one changed file instead of 82 or 279 for each edit.
 
 ## Questions that can wait
 

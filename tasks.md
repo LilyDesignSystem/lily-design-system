@@ -1957,10 +1957,17 @@ and refactoring". Findings, order and recommended decisions: [spec/codebase-revi
 open and needed by it: P22-T13, P90-T1, P93-T1 (themes); P12-T10, P73-T3, P73-T4 (shared code and data); P12-T8 (versions);
 P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components).
 
-- [ ] **P107-T4 (P2) Stop committing copied documents.** `AGENTS/*.md` and the governance files are 7,110 exact copies. Give each
-      subproject a short pointer to the root, and add the files a published package needs when it is packed. Decide first
-      which ones a reader of an installed package uses. Verify: `npm pack` file lists before and after match for the files
-      kept; `bin/test` checks the pointer.
+- [ ] **P107-T4 (P2; needs a decision) Stop committing copied documents.** `AGENTS/` is copied to 82 subprojects and twelve governance
+      files to 279, about 5,000 files. [spec/tooling](spec/tooling/index.md) and [spec/architecture](spec/architecture/index.md) ask for
+      copies, not links, so that a subproject still works when it is copied out on its own. _(2026-12-31: tried and undone. With
+      `AGENTS` as a link to `../AGENTS`, `bin/sync --check` passes and no published package loses a file, except that `npm pack` in the
+      Angular source directory, which is not what is published, leaves it out. The Swift package and the docs site need copies, because
+      each has a repository of its own, and `LICENSE.md` must stay a file, since npm does not pack links. The themes in the example apps
+      are links since P107-T5, for the same reasons; `git revert 70a90520f0` brings those copies back.)_
+      Decision: May subprojects link to the root `AGENTS/` and governance files instead of holding copies?
+      Advice: yes, for `AGENTS/` and every governance file but `LICENSE.md`. The rule was made when each subproject was a repository of its
+      own, which ended on 2026-10-10. The price: a directory copied out alone has dead links, and Windows needs `core.symlinks`.
+      Blocks: about 5,000 fewer files, and one changed file instead of 82 or 279 for each edit.
 - [ ] **P107-T8 (P2) A shorter way in.** The first screen of `index.md`: what Lily is, one install command per framework, and a
       table "I need… / install…" for the usual cases (a form, a themed page, a data table). The rest moves to linked pages.
       Say plainly which components are proven. Verify: under 200 lines, no link lost, and P50-T12's reader test.
