@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+// bin/generate-sbom — a software bill of materials for each published package (tasks.md P41-T5b).
+//
+// Writes one CycloneDX 1.6 JSON file for every npm and NuGet package in subprojects.tsv, read from its package.json or
+// .csproj and docs/third-party-licences.tsv: the package, each package it depends on or is a peer of, the version (exact
+// for a Lily package, the accepted range for another, since the consumer's package manager picks it), and the licence.
+// No Lily package bundles another's code, so what is listed is everything. The files hold no time or random id: the same
+// commit gives the same bytes. SwiftPM and Maven packages are not covered.
+//
+// Usage:
+//   bin/generate-sbom --out DIR [--only NAME]   write DIR/{package}-{version}.cdx.json
+//   bin/generate-sbom --dry-run                   build every document and check it, writing nothing (bin/test runs this)
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const top = path.resolve(__dirname, "..");
+const read = (p) => fs.readFileSync(path.join(top, p), "utf-8");
+const REPOSITORY = "https://github.com/LilyDesignSystem/lily-design-system";
+const NOT_SOURCE = new Set(["bin", "obj", "node_modules", "dist", "tests", "examples", ".svelte-kit"]);
+
+const npmPurl = (name, version) => "pkg:npm/" + name.replace(/^@/, "%40") + (version ? "@" + version : "");
+const nugetPurl = (name, version) => "pkg:nuget/" + name + (version ? "@" + version : "");
+const tag = (text, name) => new RegExp("<" + name + ">([^<]+)</" + name + ">").exec(text)?.[1];
+
+function projects(dir) {
+    return fs.readdirSync(path.join(top, dir), { withFileTypes: true }).flatMap((e) => {
+        if (NOT_SOURCE.has(e.name)) return [];
+        const rel = path.join(dir, e.name);
+        return e.isDirectory() ? projects(rel) : e.name.endsWith(".csproj") ? [rel] : [];
+    });
+}
+
+// Every package: { ecosystem, name, version, licence, needs: [{ name, range, kind, optional }] }.
+function packages() {
+    const out = [];
+    for (const row of read("subprojects.tsv").trim().split("\n").slice(1)) {
+        const [dir, , , registry] = row.split("\t");
+        if (registry === "npm") {
+            const p = JSON.parse(read(path.join(dir, "package.json")));
+            const needs = ["dependencies", "optionalDependencies", "peerDependencies"].flatMap((kind) =>
+                Object.entries(p[kind] ?? {}).map(([name, range]) => ({
+                    name,
+                    range,
+                    kind,
+                    optional: kind === "optionalDependencies" || p.peerDependenciesMeta?.[name]?.optional === true,
+                })),
+            );
+            out.push({ ecosystem: "npm", name: p.name, version: p.version, licence: p.license, needs });
+        } else if (registry === "nuget") {
+            for (const file of projects(dir)) {
+                const text = read(file).replace(/<!--[^]*?-->/g, "");
+                const name = tag(text, "PackageId");
+                if (!name) continue;
+                const needs = [...text.matchAll(/<PackageReference\s+Include="([^"]+)"(?:\s+Version="([^"]+)")?/g)].map((m) => ({
+                    name: m[1],
+                    range: m[2] ?? "",
+                    kind: "PackageReference",
+                    optional: false,
+                }));
+                for (const m of text.matchAll(/<ProjectReference\s+Include="([^"]+)"/g)) {
+                    const other = read(path.join(path.dirname(file), m[1].replaceAll("\\", "/"))).replace(/<!--[^]*?-->/g, "");
+                    needs.push({ name: tag(other, "PackageId"), range: tag(other, "Version"), kind: "ProjectReference", optional: false });
+                }
+                out.push({ ecosystem: "nuget", name, version: tag(text, "Version"), licence: tag(text, "PackageLicenseExpression"), needs });
+            }
+        }
+    }
+    return out;
+}
+
+function thirdPartyLicences() {
+    const rows = read("docs/third-party-licences.tsv").trim().split("\n").slice(1);
+    return new Map(rows.map((r) => r.split("\t")).map(([ecosystem, name, licence]) => [ecosystem + "\t" + name, licence]));
+}
+
+// An SPDX expression, or one SPDX id, as CycloneDX writes it.
+const licences = (text) => (/ (OR|AND|WITH) /.test(text) ? [{ expression: text }] : [{ license: { id: text } }]);
+
+function sbom(p, all, others) {
+    const purl = p.ecosystem === "npm" ? npmPurl : nugetPurl;
+    const ref = purl(p.name, p.version);
+    const seen = new Set();
+    const components = [];
+    for (const need of p.needs) {
+        const own = all.get(p.ecosystem + "\t" + need.name);
+        const licence = own?.licence ?? others.get(p.ecosystem + "\t" + need.name);
+        if (!licence) throw new Error(p.name + " needs " + need.name + ", which has no licence in docs/third-party-licences.tsv");
+        const id = purl(need.name);
+        if (seen.has(id)) continue; // a dependency named again as a peer
+        seen.add(id);
+        components.push({
+            type: "library",
+            "bom-ref": id,
+            name: need.name,
+            scope: need.optional ? "optional" : "required",
+            licenses: licences(licence),
+            purl: id,
+            properties: [
+                { name: "lilydesignsystem:relationship", value: need.kind },
+                { name: "lilydesignsystem:acceptedVersions", value: need.range },
+            ],
+        });
+    }
+    components.sort((a, b) => (a.purl < b.purl ? -1 : 1));
+    return {
+        $schema: "http://cyclonedx.org/schema/bom-1.6.schema.json",
+        bomFormat: "CycloneDX",
+        specVersion: "1.6",
+        version: 1,
+        metadata: {
+            component: {
+                type: "library",
+                "bom-ref": ref,
+                name: p.name,
+                version: p.version,
+                licenses: licences(p.licence),
+                purl: ref,
+                externalReferences: [{ type: "vcs", url: REPOSITORY }],
+            },
+        },
+        components,
+        dependencies: [{ ref, dependsOn: components.map((c) => c["bom-ref"]) }, ...components.map((c) => ({ ref: c["bom-ref"] }))],
+    };
+}
+
+function documents() {
+    const list = packages();
+    const all = new Map(list.map((p) => [p.ecosystem + "\t" + p.name, p]));
+    const others = thirdPartyLicences();
+    return list.map((p) => {
+        if (!p.version || !p.licence) throw new Error(p.name + " names no " + (p.version ? "licence" : "version"));
+        return { name: p.name, file: p.name.replace(/^@/, "").replace("/", "-") + "-" + p.version + ".cdx.json", bom: sbom(p, all, others) };
+    });
+}
+
+module.exports = { sbom, documents };
+
+if (require.main === module) {
+    const value = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined);
+    const out = value("--out");
+    const only = value("--only");
+    if (!out && !process.argv.includes("--dry-run")) {
+        console.error("Usage: bin/generate-sbom --out DIR [--only NAME] | --dry-run");
+        process.exit(2);
+    }
+    try {
+        const docs = documents().filter((d) => !only || d.name === only);
+        if (docs.length === 0) throw new Error("no published package is named " + only);
+        if (out) {
+            fs.mkdirSync(out, { recursive: true });
+            for (const d of docs) fs.writeFileSync(path.join(out, d.file), JSON.stringify(d.bom, null, 2) + "\n");
+        }
+        console.log("generate-sbom: " + docs.length + " packages" + (out ? " written to " + out : ": OK"));
+    } catch (e) {
+        console.error("generate-sbom: " + e.message);
+        process.exit(1);
+    }
+}

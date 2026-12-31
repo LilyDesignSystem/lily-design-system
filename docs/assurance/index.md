@@ -19,39 +19,42 @@ that standard.
 
 ## Evidence available now
 
-| Question                                | Evidence                                                                                                                                                                                                                            |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How do I report a vulnerability?        | [SECURITY.md](../../SECURITY.md): private reporting, response times, safe harbour                                                                                                                                                   |
-| What is the threat model?               | [SECURITY.md § Threat model](../../SECURITY.md): assets, trusted and untrusted input, attackers considered                                                                                                                          |
-| What can I check for myself?            | [SECURITY.md § Structural properties](../../SECURITY.md): no network calls, no telemetry, no raw HTML rendering, `sideEffects: false`                                                                                               |
-| Does it run under a strict CSP?         | [Content Security Policy](../content-security-policy.md): a starting policy, and the ten components that write a `style` attribute                                                                                                  |
-| Are dependencies checked?               | A weekly audit of every lockfile (`bin/security-audit`, `.github/workflows/security-audit.yml`) and a dependency-review workflow                                                                                                    |
-| Are dependencies kept up to date?       | Grouped weekly update pull requests from `.github/dependabot.yml`                                                                                                                                                                   |
-| What licence is it under?               | [LICENSE.md](../../LICENSE.md): a choice of several, including MIT and Apache 2.0                                                                                                                                                   |
-| How well is it tested?                  | [Test coverage](../coverage.md), [benchmarks](../../BENCHMARKS.md), the mutation tests (`bin/mutation-test`), and the per-framework suites                                                                                          |
-| How accessible is it?                   | [Accessibility statement](../accessibility-statement.md), the [self-assessed report](../accessibility-conformance-report.md), [Core](../core.md)                                                                                    |
-| Which themes pass contrast?             | [Theme contrast table](../theme-contrast.md), checked on every build for the light and dark themes                                                                                                                                  |
-| What does it send to a network?         | Nothing: the headless layer has no data fetching. The website loads nothing from third parties, and sets one preference cookie (the theme) only after a visitor chooses a theme.                                                    |
-| What does it keep in the browser?       | Only what a picker you use stores: the choice in `localStorage`, under a name you can change (an empty string switches it off). The theme picker keeps a first-party cookie too only when you give it a `cookieName` (since 0.6.0). |
-| Who maintains it, and how are releases? | [MAINTAINERS.md](../../MAINTAINERS.md) and [releasing](../releasing.md)                                                                                                                                                             |
+| Question                                | Evidence                                                                                                                                                                                                                                                   |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| How do I report a vulnerability?        | [SECURITY.md](../../SECURITY.md): private reporting, response times, safe harbour                                                                                                                                                                          |
+| What is the threat model?               | [SECURITY.md § Threat model](../../SECURITY.md): assets, trusted and untrusted input, attackers considered                                                                                                                                                 |
+| What can I check for myself?            | [SECURITY.md § Structural properties](../../SECURITY.md): no network calls, no telemetry, no raw HTML rendering, `sideEffects: false`                                                                                                                      |
+| Does it run under a strict CSP?         | [Content Security Policy](../content-security-policy.md): a starting policy, and the ten components that write a `style` attribute                                                                                                                         |
+| Are dependencies checked?               | A weekly audit of every lockfile (`bin/security-audit`, `.github/workflows/security-audit.yml`) and a dependency-review workflow                                                                                                                           |
+| Are dependencies kept up to date?       | Grouped weekly update pull requests from `.github/dependabot.yml`                                                                                                                                                                                          |
+| Where was a package built?              | `bin/verify-published --provenance` reads the provenance statement of each npm package's latest version: that it covers the file npm serves and names this repository's `publish.yml`. `npm audit signatures` checks the signatures of what you installed. |
+| What is in a package?                   | `bin/generate-sbom --out DIR` writes a CycloneDX 1.6 bill of materials for each npm and NuGet package; the publish workflow keeps them for 90 days with its run.                                                                                           |
+| What licence is it under?               | [LICENSE.md](../../LICENSE.md): a choice of several, including MIT and Apache 2.0                                                                                                                                                                          |
+| How well is it tested?                  | [Test coverage](../coverage.md), [benchmarks](../../BENCHMARKS.md), the mutation tests (`bin/mutation-test`), and the per-framework suites                                                                                                                 |
+| How accessible is it?                   | [Accessibility statement](../accessibility-statement.md), the [self-assessed report](../accessibility-conformance-report.md), [Core](../core.md)                                                                                                           |
+| Which themes pass contrast?             | [Theme contrast table](../theme-contrast.md), checked on every build for the light and dark themes                                                                                                                                                         |
+| What does it send to a network?         | Nothing: the headless layer has no data fetching. The website loads nothing from third parties, and sets one preference cookie (the theme) only after a visitor chooses a theme.                                                                           |
+| What does it keep in the browser?       | Only what a picker you use stores: the choice in `localStorage`, under a name you can change (an empty string switches it off). The theme picker keeps a first-party cookie too only when you give it a `cookieName` (since 0.6.0).                        |
+| Who maintains it, and how are releases? | [MAINTAINERS.md](../../MAINTAINERS.md) and [releasing](../releasing.md)                                                                                                                                                                                    |
 
 ## Not available yet
 
 Say so in your own assurance record rather than assume.
 
-| Gap                                             | What it means for you                                                                                 | Task                      |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------- |
-| No independent accessibility audit              | The statement is self-assessed. Commission your own audit of your service.                            | [P25-T13](../../tasks.md) |
-| Screen-reader results are mostly not recorded   | Test with the assistive technology your users use.                                                    | [P25-T12](../../tasks.md) |
-| No shipped software bill of materials           | Generate one from your own build (below).                                                             | P41-T5b                   |
-| Release provenance is not uniform across forges | Read what [SECURITY.md](../../SECURITY.md) states for each registry, and verify packages you install. | P41-T5b                   |
-| No penetration test                             | The threat model is a design document, not a test result.                                             |                           |
-| Machine-drafted translations                    | 63 of the 64 label packs are not reviewed by a native speaker. Do not ship one to users unreviewed.   | P41-T1                    |
-| One maintainer, no support contract             | Plan for continuity: pin versions, keep a copy, be ready to fork. The licences allow it.              |                           |
+| Gap                                            | What it means for you                                                                                             | Task                      |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| No independent accessibility audit             | The statement is self-assessed. Commission your own audit of your service.                                        | [P25-T13](../../tasks.md) |
+| Screen-reader results are mostly not recorded  | Test with the assistive technology your users use.                                                                | [P25-T12](../../tasks.md) |
+| A bill of materials is not inside each package | Read the one for the release (below), or generate your own from your build.                                       |                           |
+| NuGet releases have no provenance statement    | nuget.org publishes none. The packages are pushed by the same workflow, with a one-hour key and no stored secret. |                           |
+| No penetration test                            | The threat model is a design document, not a test result.                                                         |                           |
+| Machine-drafted translations                   | 63 of the 64 label packs are not reviewed by a native speaker. Do not ship one to users unreviewed.               | P41-T1                    |
+| One maintainer, no support contract            | Plan for continuity: pin versions, keep a copy, be ready to fork. The licences allow it.                          |                           |
 
 ## Make your own software bill of materials
 
-Your build is what ships, so the useful bill of materials is yours. For an npm project with its dependencies installed,
+Lily's own lists what a package needs, and the versions it accepts; only your build knows which version it got. Your build is what
+ships, so the useful bill of materials is yours. For an npm project with its dependencies installed,
 `npm sbom --sbom-format cyclonedx` writes a CycloneDX document for the whole tree, Lily packages included; use your
 registry's own tooling for NuGet. Keep it with the release it describes.
 

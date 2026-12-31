@@ -9,10 +9,17 @@ Run this after bin/publish-helpers, and before announcing a release, to see whic
   bin/verify-published --wait 900            keep polling for up to 900 seconds (default interval 30)
   bin/verify-published --framework svelte    only one framework, as subprojects.tsv names it
   bin/verify-published --only svelte-filter  only packages whose directory name contains this
+  bin/verify-published --provenance          check where the version npm calls `latest` was built (below)
 
 Exit status: 0 when every checked version is published, 1 otherwise. It never publishes anything and writes nothing.
+With --provenance each npm package's `latest` version must have a SLSA provenance statement that names the file npm
+serves (its SHA-512) and says GitHub Actions built it from this repository's publish.yml. This reads the statement; it
+does not check its signature, which `npm audit signatures` does for the packages a project has installed. nuget.org has no
+such statement, so a NuGet package is listed as "none".
+
 npm packages are checked with `npm view`; the Blazor (NuGet) packages with the nuget.org flat-container index.
 """
+import base64
 import glob
 import json
 import os
@@ -21,7 +28,9 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -69,6 +78,80 @@ def nuget_has(package_id: str, version: str) -> bool:
         return False
 
 
+REPOSITORY = "https://github.com/LilyDesignSystem/lily-design-system"
+SLSA = "https://slsa.dev/provenance/v1"
+
+
+def provenance_problem(name: str, version: str, integrity: str, attestations: list) -> tuple[str, str]:
+    """(problem, commit) for one npm version: an empty problem when its provenance is what publish.yml makes."""
+    found = [a for a in attestations if a.get("predicateType") == SLSA]
+    if not found:
+        return "no provenance statement", ""
+    try:
+        statement = json.loads(base64.b64decode(found[0]["bundle"]["dsseEnvelope"]["payload"]))
+        digests = [s["digest"]["sha512"] for s in statement["subject"]]
+        subjects = [urllib.parse.unquote(s["name"]) for s in statement["subject"]]
+        build = statement["predicate"]["buildDefinition"]
+        workflow = build["externalParameters"]["workflow"]
+        commit = build["resolvedDependencies"][0]["digest"]["gitCommit"]
+        builder = statement["predicate"]["runDetails"]["builder"]["id"]
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        return f"a provenance statement that cannot be read ({type(error).__name__}: {error})", ""
+    algorithm, _, encoded = integrity.partition("-")
+    if algorithm != "sha512" or base64.b64decode(encoded).hex() not in digests:
+        return "the statement is for another file than npm serves", commit
+    if f"pkg:npm/{name}@{version}" not in subjects:
+        return f"the statement is for {', '.join(subjects)}", commit
+    if workflow.get("repository") != REPOSITORY or workflow.get("path") != ".github/workflows/publish.yml":
+        return f"built by {workflow.get('repository')} {workflow.get('path')}", commit
+    if builder != "https://github.com/actions/runner/github-hosted":
+        return f"built on {builder}", commit
+    return "", commit
+
+
+def get_json(url: str):
+    with urllib.request.urlopen(url, timeout=30) as response:
+        return json.load(response)
+
+
+def npm_provenance(name: str) -> tuple[str, str, str]:
+    """(version, problem, commit) of what npm calls latest."""
+    quoted = name.replace("/", "%2f")
+    version = "latest"
+    try:
+        manifest = get_json(f"https://registry.npmjs.org/{quoted}/latest")
+        version = manifest["version"]
+        if "attestations" not in manifest["dist"]:
+            return version, "no provenance statement", ""
+        found = get_json(f"https://registry.npmjs.org/-/npm/v1/attestations/{quoted}@{version}")
+        return version, *provenance_problem(name, version, manifest["dist"]["integrity"], found["attestations"])
+    except urllib.error.HTTPError as error:
+        return version, "not published" if error.code == 404 and version == "latest" else f"not checked ({error})", ""
+    except (OSError, KeyError, ValueError) as error:
+        return version, f"not checked ({error})", ""
+
+
+def report_provenance(todo: list) -> int:
+    npm = [name for _directory, registry, name, _version in todo if registry == "npm"]
+    nuget = [name for _directory, registry, name, _version in todo if registry == "nuget"]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(zip(npm, pool.map(npm_provenance, npm)))
+    for name, (version, problem, commit) in results:
+        state = "none" if problem == "not published" else "FAIL" if problem else "ok"
+        print(f"{state}\tnpm\t{name}@{version}\t{problem or commit}")
+    for name in nuget:
+        print(f"none\tnuget\t{name}\tnuget.org publishes no provenance statement")
+    problems = [problem for _name, (_version, problem, _commit) in results if problem]
+    unpublished = problems.count("not published")
+    bad = len(problems) - unpublished
+    print(
+        f"verify-published: provenance good for {len(npm) - len(problems)} of {len(npm) - unpublished} published npm packages; "
+        f"{len(nuget)} NuGet packages have none",
+        file=sys.stderr,
+    )
+    return 1 if bad else 0
+
+
 def main() -> int:
     only_framework = arg("--framework")
     only = arg("--only")
@@ -79,6 +162,8 @@ def main() -> int:
         for directory, framework, registry, name, version in packages()
         if only_framework in (None, framework) and (only is None or only in directory)
     ]
+    if "--provenance" in sys.argv:
+        return report_provenance(todo)
     deadline = time.time() + wait
     missing = list(todo)
     while True:

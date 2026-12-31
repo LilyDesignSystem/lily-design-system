@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""bin/verify-published.test — what `--provenance` accepts and refuses, with no network (tasks.md P41-T5b)."""
+import base64
+import hashlib
+import json
+import os
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+
+sys.dont_write_bytecode = True
+path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "verify-published")
+spec = spec_from_loader("verify_published", SourceFileLoader("verify_published", path))
+lib = module_from_spec(spec)
+spec.loader.exec_module(lib)
+
+DIGEST = hashlib.sha512(b"the tarball").digest()
+INTEGRITY = "sha512-" + base64.b64encode(DIGEST).decode()
+
+
+def attestation(name="pkg:npm/%40x/y@1.0.0", digest=DIGEST.hex(), repository=lib.REPOSITORY, workflow=".github/workflows/publish.yml",
+                builder="https://github.com/actions/runner/github-hosted"):
+    statement = {
+        "subject": [{"name": name, "digest": {"sha512": digest}}],
+        "predicate": {
+            "buildDefinition": {
+                "externalParameters": {"workflow": {"repository": repository, "path": workflow}},
+                "resolvedDependencies": [{"digest": {"gitCommit": "abc"}}],
+            },
+            "runDetails": {"builder": {"id": builder}},
+        },
+    }
+    payload = base64.b64encode(json.dumps(statement).encode()).decode()
+    return [{"predicateType": lib.SLSA, "bundle": {"dsseEnvelope": {"payload": payload}}}]
+
+
+def problem(attestations):
+    return lib.provenance_problem("@x/y", "1.0.0", INTEGRITY, attestations)[0]
+
+
+CASES = [
+    (attestation(), ""),
+    ([], "no provenance statement"),
+    ([{"predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1"}], "no provenance statement"),
+    (attestation(digest="00"), "another file"),
+    (attestation(name="pkg:npm/%40x/y@0.9.0"), "the statement is for pkg:npm/@x/y@0.9.0"),
+    (attestation(repository="https://github.com/someone/else"), "built by https://github.com/someone/else"),
+    (attestation(workflow=".github/workflows/other.yml"), "other.yml"),
+    (attestation(builder="https://example.com/runner"), "built on https://example.com/runner"),
+    ([{"predicateType": lib.SLSA, "bundle": {}}], "cannot be read"),
+]
+for given, want in CASES:
+    got = problem(given)
+    assert (got == "") if want == "" else (want in got), f"wanted {want!r}, got {got!r}"
+print(f"verify-published.test: {len(CASES)} cases: OK")

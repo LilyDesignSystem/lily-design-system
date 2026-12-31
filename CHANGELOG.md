@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (releases):** a CycloneDX bill of materials for each npm and NuGet package, kept with each publish run, and `bin/verify-published --provenance`, which checks where the npm packages were built.
+
 - **Added (Svelte packages):** each of the 24 ships an agent skill, `skills/lily-svelte-{package}/SKILL.md`, written from its own code, so an assistant gets guidance for the installed version.
 
 - **Fixed (publishing):** `bin/publish-swift` and `bin/publish-kotlin` ask about CI whatever the `CI` variable says, and every workflow names its actions by commit, the site deploy included.

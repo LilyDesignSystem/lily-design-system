@@ -536,15 +536,15 @@ current design system. No person or organisation is named. Order: T1 first (a tr
       expectation of a Welsh public service. Have a Welsh-speaking clinician or translator review it, record who and when, and
       drop the "unreviewed" note for `cy-001` only.
       Verify: `bin/check-label-packs` passes; the label-packs topic records the review.
-- [ ] **P41-T5b Ship an SBOM and check provenance.** A CycloneDX document per published package, generated in the release
-      pipeline and attached to the release; a script that verifies each registry's provenance for the latest version.
-      Verify: `bin/verify-published` reports provenance, and the assurance pack's gap rows are removed.
+- [ ] **P41-T5d Six packages with no provenance.** `alpine-calendar` and the `record-editor` of Angular, React, Solid, Vue and Web
+      Components have only a first version, published by hand. Their next release through `publish.yml` gives them a statement.
+      Verify: `bin/verify-published --provenance` exits 0.
 - [ ] **P41-T8a Translate the three new tile strings.** 51 of 59 languages done 2026-11-22 (unreviewed drafts; the Compare and Accessibility headings are the titles of each language's own pages). Open: Luxembourgish, Javanese, Hausa, Bhojpuri, Scottish Gaelic, Nigerian Pidgin, Khmer, Lao, Wu Chinese, Scots, Cornish and Maltese (English until a speaker supplies them), and a native-speaker review of the 51, as for the label packs. Original description: `styles`, `compare` and `accessibility` have English words only; every other
       language shows them (`homeTile` falls back). Add them to each language in `src/lib/i18n.ts`.
       Verify: `tests/home-tiles.spec.ts` no longer needs the English fallback for a language it lists; a check that every language
       in `i18n.ts` has all six tiles.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P41-T2, P41-T3, P41-T4, P41-T5, P41-T5c, P41-T6, P41-T7, P41-T8, P41-T8b, P41-T9._
+_Done, now in [tasks-archive.md](tasks-archive.md): P41-T2, P41-T3, P41-T4, P41-T5, P41-T5c, P41-T6, P41-T7, P41-T8, P41-T8b, P41-T9, P41-T5b._
 
 ## Phase 43 — Mobile foundations (2026-11-22)
 

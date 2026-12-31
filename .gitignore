@@ -28,3 +28,6 @@ coverage/
 
 # Build output of a Rust or Cargo tool run at the repository root
 target/
+
+# Python's bytecode cache
+__pycache__/

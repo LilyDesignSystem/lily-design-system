@@ -92,6 +92,16 @@ jobs:
         if: steps.opts.outputs.target != 'headless'
         run: bin/publish-helpers --dry-run ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
 
+      - name: Write a bill of materials for each package
+        run: bin/generate-sbom --out sbom
+
+      - name: Keep the bills of materials
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom
+          retention-days: 90
+
   publish:
     if: github.event_name == 'workflow_dispatch' && inputs.real == true
     environment: production
@@ -148,3 +158,13 @@ jobs:
           NPM_CONFIG_PROVENANCE: "true"
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: bin/publish-helpers ${{ steps.opts.outputs.nuget_only }} ${{ steps.opts.outputs.only }} ${{ steps.opts.outputs.tag }}
+
+      - name: Write a bill of materials for each package
+        run: bin/generate-sbom --out sbom
+
+      - name: Keep the bills of materials
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom
+          retention-days: 90

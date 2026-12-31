@@ -4508,6 +4508,8 @@ ng-packagr ...`), matching the other three catalogs' "regenerate then
       on purpose; "Locales" is "Languages" in other languages), and the C# twin of `sortThemes` from P41-T7.
       Verify: the site's picker bar reads its labels from a pack in every language it offers; `bin/check-label-packs` and the
       locale specs pass.
+- [x] P41-T5b **Ship an SBOM and check provenance.** Done 2026-12-31: `bin/generate-sbom` (228 documents, valid against the CycloneDX 1.6
+      schema; `publish.yml` keeps them with its run) and `bin/verify-published --provenance`: good for 196 of 202 published npm packages.
 
 ## From Phase 43 — Mobile foundations (2026-11-22)
 
