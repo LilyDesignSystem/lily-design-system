@@ -59,7 +59,7 @@ public class MotionPickerTests : BunitContext
         Assert.Equal(value, cut.Instance.Value);
     }
 
-        private IRenderedComponent<MotionPicker> RenderDefault()
+    private IRenderedComponent<MotionPicker> RenderDefault()
         => Render<MotionPicker>(p => p
             .Add(x => x.Label, "Motion")
             .Add(x => x.Motions, Motions));

@@ -56,7 +56,7 @@ public class TextSizePickerTests : BunitContext
         Assert.Equal(value, cut.Instance.Value);
     }
 
-        private IRenderedComponent<TextSizePicker> RenderDefault()
+    private IRenderedComponent<TextSizePicker> RenderDefault()
         => Render<TextSizePicker>(p => p
             .Add(x => x.Label, "Text size")
             .Add(x => x.Sizes, Sizes));

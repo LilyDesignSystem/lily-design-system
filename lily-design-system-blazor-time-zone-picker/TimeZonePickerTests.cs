@@ -66,7 +66,7 @@ public class TimeZonePickerTests : BunitContext
         Assert.Equal(value, cut.Instance.Value);
     }
 
-        private IRenderedComponent<TimeZonePicker> Render(
+    private IRenderedComponent<TimeZonePicker> Render(
         Action<ComponentParameterCollectionBuilder<TimeZonePicker>>? more = null,
         string label = "Time zone",
         string[]? zones = null,

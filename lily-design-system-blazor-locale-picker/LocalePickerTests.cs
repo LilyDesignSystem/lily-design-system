@@ -55,7 +55,7 @@ public class LocalePickerTests : BunitContext
         Assert.Equal(value, cut.Instance.Value);
     }
 
-        private IRenderedComponent<LocalePicker> RenderDefault()
+    private IRenderedComponent<LocalePicker> RenderDefault()
         => Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")
             .Add(x => x.Locales, LocalesList));

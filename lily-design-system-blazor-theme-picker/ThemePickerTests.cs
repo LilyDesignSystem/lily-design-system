@@ -58,7 +58,7 @@ public class ThemePickerTests : BunitContext
         Assert.Equal(value, cut.Instance.Value);
     }
 
-        private IRenderedComponent<ThemePicker> RenderDefault()
+    private IRenderedComponent<ThemePicker> RenderDefault()
         => Render<ThemePicker>(p => p
             .Add(x => x.Label, "Theme")
             .Add(x => x.ThemesUrl, UrlTrailing)
