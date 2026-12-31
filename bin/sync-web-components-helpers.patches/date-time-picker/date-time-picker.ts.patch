@@ -29,9 +29,9 @@
  import {
      calendarAddMonths,
      calendarAddYears,
-@@ -57,6 +67,10 @@
-     withinRange,
- } from "./civil-date.js";
+@@ -64,6 +74,10 @@
+     weekdayNames,
+ } from "./date-time-text.js";
  
 +// -----------------------------------------------------------------------
 +// Types
@@ -40,7 +40,7 @@
  /** One quick-pick button in the dialog. */
  export type DateTimeShortcut = {
      /** Stable identifier, passed back on the `shortcut` event. */
-@@ -377,11 +391,73 @@
+@@ -355,11 +369,73 @@
  
      readonly #baseId = nextDateTimePickerId();
  
@@ -115,7 +115,7 @@
      #dialogEl: HTMLDivElement | null = null;
      #hiddenEl: HTMLInputElement | null = null;
      #confirmEl: HTMLButtonElement | null = null;
-@@ -873,7 +949,7 @@
+@@ -851,7 +927,7 @@
          this.#renderController?.abort();
          this.#detachReset?.();
          this.#detachReset = undefined;
@@ -124,7 +124,7 @@
          document.removeEventListener("click", this.#onDocumentClick);
      }
  
-@@ -1673,7 +1749,7 @@
+@@ -1550,7 +1626,7 @@
       */
      #syncState(): void {
          if (!this.#rootEl) return;
@@ -133,7 +133,7 @@
  
          if (this.timeZone) this.#rootEl.setAttribute("data-time-zone", this.timeZone);
          else this.#rootEl.removeAttribute("data-time-zone");
-@@ -1933,32 +2009,121 @@
+@@ -1815,32 +1891,121 @@
          fieldEl.addEventListener("keydown", this.#onFieldKeydown, { signal });
          fieldWrap.appendChild(fieldEl);
  
@@ -216,9 +216,7 @@
 +                this.#syncTooltip();
 +            },
 +            { signal },
-         );
--        fieldWrap.appendChild(tooltip.el);
--        this.#tooltip = tooltip;
++        );
 +        iconButtonHost.addEventListener(
 +            "mouseleave",
 +            () => {
@@ -271,12 +269,14 @@
 +                }
 +            },
 +            { signal },
-+        );
+         );
+-        fieldWrap.appendChild(tooltip.el);
+-        this.#tooltip = tooltip;
 +        fieldWrap.appendChild(tooltip);
  
          root.appendChild(fieldWrap);
  
-@@ -2343,7 +2508,6 @@
+@@ -2225,7 +2390,6 @@
  
          this.#rootEl = root;
          this.#fieldEl = fieldEl;
@@ -284,7 +284,7 @@
          this.#dialogEl = dialogEl;
          this.#hiddenEl = hiddenEl;
          this.#statusEl = statusEl;
-@@ -2365,141 +2529,11 @@
+@@ -2247,141 +2411,11 @@
          this.#yearOptionsKey = "";
  
          this.replaceChildren(root);

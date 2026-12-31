@@ -36,7 +36,6 @@ import {
     calendarAddMonths,
     calendarAddYears,
     calendarDay,
-    calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
@@ -53,7 +52,6 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    gregorian,
     isoWeek,
     joinValue,
     pad,
@@ -66,6 +64,15 @@ import {
     weekdayOf,
     withinRange,
 } from "./civil-date.js";
+import {
+    calendarText,
+    dayLabel,
+    dayPeriodName,
+    defaultFormatValue,
+    localeUsesHour12,
+    monthHeading,
+    weekdayNames,
+} from "./date-time-text.js";
 
 // -----------------------------------------------------------------------
 // Types
@@ -238,35 +245,6 @@ export type DateTimePickerProps = {
     /** Property-only callback; paired with the `timezonechange` event. */
     onTimeZoneChange?: (timeZone: string) => void;
 };
-
-/** Does this locale write times on a 12-hour clock? */
-function localeUsesHour12(locale?: string): boolean {
-    try {
-        const parts = new Intl.DateTimeFormat(locale, {
-            hour: "numeric",
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-        return parts.some((p) => p.type === "dayPeriod");
-    } catch {
-        return false;
-    }
-}
-
-/** The locale's own AM / PM strings, so neither is hardcoded. */
-function dayPeriodName(locale: string | undefined, pm: boolean): string {
-    try {
-        const parts = new Intl.DateTimeFormat(gregorian(locale), {
-            hour: "numeric",
-            hour12: true,
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-        const found = parts.find((p) => p.type === "dayPeriod")?.value;
-        if (found) return found;
-    } catch {
-        // Fall through.
-    }
-    return pm ? "PM" : "AM";
-}
 
 /** A header step button, and the limit that stops it. */
 type StepButton = { button: HTMLButtonElement; limit: "min" | "max"; unit: "month" | "day" };
@@ -1231,15 +1209,8 @@ export class DateTimePicker extends HTMLElement {
 
     // ---- The month and year selects, in the picker's own calendar, limited by `min` and `max` ----
 
-    #calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-        return new Intl.DateTimeFormat(calendarLocale(this.locale, this.calendar), {
-            ...options,
-            timeZone: "UTC",
-        }).format(new Date(`${isoDate}T00:00:00Z`));
-    }
-
     #monthName(start: string): string {
-        return this.#calendarText(start, { month: "long" });
+        return calendarText(start, { month: "long" }, this.locale, this.calendar);
     }
 
     #yearStarts(yearStart: string): string[] {
@@ -1298,7 +1269,10 @@ export class DateTimePicker extends HTMLElement {
                 this.#yearOptionsKey = key;
                 this.#yearSelect.replaceChildren(
                     ...this.#yearStarts(yearStart).map((start) =>
-                        option(start, this.#calendarText(start, { year: "numeric" })),
+                        option(
+                            start,
+                            calendarText(start, { year: "numeric" }, this.locale, this.calendar),
+                        ),
                     ),
                 );
             }
@@ -1618,112 +1592,15 @@ export class DateTimePicker extends HTMLElement {
 
     // ---- Formatting ----
 
-    #formatTimeForDisplay(isoTime: string): string {
-        const parsed = parseIsoTime(isoTime);
-        if (!parsed) return isoTime;
-        try {
-            return new Intl.DateTimeFormat(gregorian(this.locale), {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: this.hour12,
-                timeZone: "UTC",
-            }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-        } catch {
-            return isoTime;
-        }
-    }
-
     /** Render an ISO value the way this locale writes it. */
-    #defaultFormat(isoValue: string): string {
-        if (!isoValue) return "";
-        const { date, time } = splitValue(isoValue, this.mode);
-        const chunks: string[] = [];
-        const parsed = date ? parseIsoDate(date) : null;
-        if (parsed) {
-            try {
-                chunks.push(
-                    new Intl.DateTimeFormat(gregorian(this.locale), {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                    }).format(
-                        new Date(
-                            new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day),
-                        ),
-                    ),
-                );
-            } catch {
-                chunks.push(date);
-            }
-        }
-        if (time) chunks.push(this.#formatTimeForDisplay(time));
-        return chunks.join(" ");
-    }
+    #defaultFormat = (isoValue: string): string =>
+        defaultFormatValue(isoValue, this.mode, this.locale, this.hour12);
 
     /** The text shown in the field. A pending edit wins until resolved. */
     #displayValue(): string {
         if (this.#typed !== null) return this.#typed;
-        const fmt = this.#formatValue ?? ((v: string) => this.#defaultFormat(v));
+        const fmt = this.#formatValue ?? this.#defaultFormat;
         return fmt(this.value);
-    }
-
-    /** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
-    #dayLabel(isoDate: string): string {
-        const parsed = parseIsoDate(isoDate);
-        if (!parsed) return isoDate;
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(this.locale, this.calendar), {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(
-                new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-            );
-        } catch {
-            return isoDate;
-        }
-    }
-
-    /** The "March 2026" heading. */
-    #periodText(): string {
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(this.locale, this.calendar), {
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(new Date(`${this.#viewStart}T00:00:00Z`));
-        } catch {
-            return this.#viewStart.slice(0, 7);
-        }
-    }
-
-    /** Column headings, in this locale, starting on `firstDayOfWeek`. */
-    #weekdays(): { short: string; long: string }[] {
-        const weekStart = this.firstDayOfWeek;
-        const out: { short: string; long: string }[] = [];
-        for (let i = 0; i < 7; i++) {
-            // 2021-08-01 was a Sunday, so this walks the week from
-            // whichever day the locale starts on.
-            const d = new Date(Date.UTC(2021, 7, 1 + ((weekStart + i) % 7)));
-            try {
-                out.push({
-                    short: new Intl.DateTimeFormat(gregorian(this.locale), {
-                        weekday: "short",
-                        timeZone: "UTC",
-                    }).format(d),
-                    long: new Intl.DateTimeFormat(gregorian(this.locale), {
-                        weekday: "long",
-                        timeZone: "UTC",
-                    }).format(d),
-                });
-            } catch {
-                out.push({ short: "", long: "" });
-            }
-        }
-        return out;
     }
 
     #glyphSpan(char: string): HTMLSpanElement {
@@ -1831,9 +1708,14 @@ export class DateTimePicker extends HTMLElement {
         }
 
         if (this.#usesDate()) {
-            if (this.#periodEl) this.#periodEl.textContent = this.#periodText();
+            if (this.#periodEl)
+                this.#periodEl.textContent = monthHeading(
+                    this.#viewStart,
+                    this.locale,
+                    this.calendar,
+                );
 
-            const weekdays = this.#weekdays();
+            const weekdays = weekdayNames(this.firstDayOfWeek, this.locale);
             this.#weekdayThs.forEach((th, i) => {
                 th.setAttribute("abbr", weekdays[i]?.long ?? "");
                 th.textContent = weekdays[i]?.short ?? "";
@@ -1865,7 +1747,7 @@ export class DateTimePicker extends HTMLElement {
                 if (isSelected) button.setAttribute("data-selected", "");
                 else button.removeAttribute("data-selected");
                 button.tabIndex = isoDate === this.#cursor ? 0 : -1;
-                button.setAttribute("aria-label", this.#dayLabel(isoDate));
+                button.setAttribute("aria-label", dayLabel(isoDate, this.locale, this.calendar));
                 if (isToday) button.setAttribute("aria-current", "date");
                 else button.removeAttribute("aria-current");
                 // aria-disabled, not `disabled`: a vetoed day must stay

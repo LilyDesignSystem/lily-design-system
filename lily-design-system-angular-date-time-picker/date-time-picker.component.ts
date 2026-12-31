@@ -38,7 +38,6 @@ import {
     calendarAddMonths,
     calendarAddYears,
     calendarDay,
-    calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
@@ -55,7 +54,6 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    gregorian,
     isoWeek,
     joinValue,
     pad,
@@ -68,6 +66,15 @@ import {
     weekdayOf,
     withinRange,
 } from "./civil-date";
+import {
+    calendarText,
+    dayLabel,
+    dayPeriodName,
+    defaultFormatValue,
+    localeUsesHour12,
+    monthHeading,
+    weekdayNames,
+} from "./date-time-text";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -193,19 +200,6 @@ export type ShortcutEvent = {
     /** The ISO date the shortcut resolved to. */
     isoDate: string;
 };
-
-/** Does this locale write times on a 12-hour clock? */
-function localeUsesHour12(loc?: string): boolean {
-    try {
-        const parts = new Intl.DateTimeFormat(loc, {
-            hour: "numeric",
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-        return parts.some((p) => p.type === "dayPeriod");
-    } catch {
-        return false;
-    }
-}
 
 /** How far the year select goes either side of the year shown, where `min` or `max` does not say. */
 const YEARS_EACH_WAY = 100;
@@ -1025,11 +1019,15 @@ export class DateTimePicker {
                 .join(" ") || null,
     );
 
+    /** Render an ISO value the way this locale writes it. */
+    private readonly defaultFormat = (isoValue: string): string =>
+        defaultFormatValue(isoValue, this.mode(), this.locale() || undefined, this.clock12());
+
     /** The text shown in the field. A pending edit wins until resolved. */
     protected readonly display = computed(() => {
         const t = this.typed();
         if (t !== null) return t;
-        const formatter = this.formatValue() ?? ((v: string) => this.defaultFormat(v));
+        const formatter = this.formatValue() ?? this.defaultFormat;
         return formatter(this.value());
     });
 
@@ -1046,48 +1044,14 @@ export class DateTimePicker {
             : [];
     });
 
-    protected readonly periodText = computed(() => {
-        const viewStart = this.viewStart();
-        try {
-            return new Intl.DateTimeFormat(
-                calendarLocale(this.locale() || undefined, this.calendar()),
-                {
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                },
-            ).format(new Date(`${viewStart}T00:00:00Z`));
-        } catch {
-            return viewStart.slice(0, 7);
-        }
-    });
+    protected readonly periodText = computed(() =>
+        monthHeading(this.viewStart(), this.locale() || undefined, this.calendar()),
+    );
 
     /** Column headings, in this locale, starting on `weekStart`. */
-    protected readonly weekdays = computed(() => {
-        const weekStart = this.weekStart();
-        const locale = this.locale() || undefined;
-        const out: { short: string; long: string }[] = [];
-        for (let i = 0; i < 7; i++) {
-            // 2021-08-01 was a Sunday, so this walks the week from whichever
-            // day the locale starts on.
-            const d = new Date(Date.UTC(2021, 7, 1 + ((weekStart + i) % 7)));
-            try {
-                out.push({
-                    short: new Intl.DateTimeFormat(gregorian(locale), {
-                        weekday: "short",
-                        timeZone: "UTC",
-                    }).format(d),
-                    long: new Intl.DateTimeFormat(gregorian(locale), {
-                        weekday: "long",
-                        timeZone: "UTC",
-                    }).format(d),
-                });
-            } catch {
-                out.push({ short: "", long: "" });
-            }
-        }
-        return out;
-    });
+    protected readonly weekdays = computed(() =>
+        weekdayNames(this.weekStart(), this.locale() || undefined),
+    );
 
     protected readonly weeks = computed(() =>
         calendarMonthMatrix(this.viewStart(), this.weekStart(), this.calendar()),
@@ -1182,7 +1146,7 @@ export class DateTimePicker {
                     this.value.set(initialValue);
                     this.timeZone.set(initialZone);
                     const field = root.querySelector<HTMLInputElement>(".date-time-picker-input");
-                    const formatter = this.formatValue() ?? ((v: string) => this.defaultFormat(v));
+                    const formatter = this.formatValue() ?? this.defaultFormat;
                     if (field) field.value = formatter(initialValue ?? "");
                     this.cdr.markForCheck();
                 },
@@ -1218,83 +1182,12 @@ export class DateTimePicker {
 
     /** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
     protected dayLabel(isoDate: string): string {
-        const parsed = parseIsoDate(isoDate);
-        if (!parsed) return isoDate;
-        try {
-            return new Intl.DateTimeFormat(
-                calendarLocale(this.locale() || undefined, this.calendar()),
-                {
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                },
-            ).format(
-                new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-            );
-        } catch {
-            return isoDate;
-        }
+        return dayLabel(isoDate, this.locale() || undefined, this.calendar());
     }
 
     /** The locale's own AM / PM strings, so neither is hardcoded. */
     protected dayPeriodName(pm: boolean): string {
-        try {
-            const parts = new Intl.DateTimeFormat(gregorian(this.locale() || undefined), {
-                hour: "numeric",
-                hour12: true,
-                timeZone: "UTC",
-            }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-            const found = parts.find((p) => p.type === "dayPeriod")?.value;
-            if (found) return found;
-        } catch {
-            // Fall through.
-        }
-        return pm ? "PM" : "AM";
-    }
-
-    private formatTimeForDisplay(isoTime: string): string {
-        const parsed = parseIsoTime(isoTime);
-        if (!parsed) return isoTime;
-        try {
-            return new Intl.DateTimeFormat(gregorian(this.locale() || undefined), {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: this.clock12(),
-                timeZone: "UTC",
-            }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-        } catch {
-            return isoTime;
-        }
-    }
-
-    /** Render an ISO value the way this locale writes it. */
-    private defaultFormat(isoValue: string): string {
-        if (!isoValue) return "";
-        const { date, time } = splitValue(isoValue, this.mode());
-        const chunks: string[] = [];
-        const parsed = date ? parseIsoDate(date) : null;
-        if (parsed) {
-            try {
-                chunks.push(
-                    new Intl.DateTimeFormat(gregorian(this.locale() || undefined), {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                    }).format(
-                        new Date(
-                            new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day),
-                        ),
-                    ),
-                );
-            } catch {
-                chunks.push(date);
-            }
-        }
-        if (time) chunks.push(this.formatTimeForDisplay(time));
-        return chunks.join(" ");
+        return dayPeriodName(this.locale() || undefined, pm);
     }
 
     // ---------------------------------------------------------------
@@ -1567,15 +1460,8 @@ export class DateTimePicker {
         calendarYearStart(this.viewStart(), this.calendar()),
     );
 
-    private calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-        return new Intl.DateTimeFormat(
-            calendarLocale(this.locale() || undefined, this.calendar()),
-            { ...options, timeZone: "UTC" },
-        ).format(new Date(`${isoDate}T00:00:00Z`));
-    }
-
     private monthName(start: string): string {
-        return this.calendarText(start, { month: "long" });
+        return calendarText(start, { month: "long" }, this.locale() || undefined, this.calendar());
     }
 
     protected readonly monthOptions = computed(() => {
@@ -1608,7 +1494,12 @@ export class DateTimePicker {
         }
         return years.map((start) => ({
             value: start,
-            label: this.calendarText(start, { year: "numeric" }),
+            label: calendarText(
+                start,
+                { year: "numeric" },
+                this.locale() || undefined,
+                this.calendar(),
+            ),
         }));
     });
 

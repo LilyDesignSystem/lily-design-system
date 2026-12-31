@@ -211,7 +211,6 @@ import {
     calendarAddMonths,
     calendarAddYears,
     calendarDay,
-    calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
@@ -228,7 +227,6 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    gregorian,
     isoWeek,
     joinValue,
     pad,
@@ -241,6 +239,15 @@ import {
     weekdayOf,
     withinRange,
 } from "./civil-date";
+import {
+    calendarText,
+    dayLabel,
+    dayPeriodName,
+    defaultFormatValue,
+    localeUsesHour12,
+    monthHeading,
+    weekdayNames,
+} from "./date-time-text";
 // Only the trigger button composes a headless primitive here. Vue's
 // headless `Dialog` renders `v-if="open"<dialog ...>` — the element is
 // unmounted on close, which would invalidate `dialogEl` and every ref
@@ -528,75 +535,9 @@ function todayIso(): string {
 
 const clock12 = computed(() => props.hour12 ?? localeUsesHour12(props.locale));
 
-/** Does this locale write times on a 12-hour clock? */
-function localeUsesHour12(loc?: string): boolean {
-    try {
-        const parts = new Intl.DateTimeFormat(loc, {
-            hour: "numeric",
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-        return parts.some((p) => p.type === "dayPeriod");
-    } catch {
-        return false;
-    }
-}
-
-/** The locale's own AM / PM strings, so neither is hardcoded. */
-function dayPeriodName(pm: boolean): string {
-    try {
-        const parts = new Intl.DateTimeFormat(gregorian(props.locale), {
-            hour: "numeric",
-            hour12: true,
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-        const found = parts.find((p) => p.type === "dayPeriod")?.value;
-        if (found) return found;
-    } catch {
-        // Fall through.
-    }
-    return pm ? "PM" : "AM";
-}
-
-function formatTimeForDisplay(isoTime: string): string {
-    const parsed = parseIsoTime(isoTime);
-    if (!parsed) return isoTime;
-    try {
-        return new Intl.DateTimeFormat(gregorian(props.locale), {
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: clock12.value,
-            timeZone: "UTC",
-        }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-    } catch {
-        return isoTime;
-    }
-}
-
 /** Render an ISO value the way this locale writes it. */
-function defaultFormat(isoValue: string): string {
-    if (!isoValue) return "";
-    const { date, time } = splitValue(isoValue, props.mode ?? "date");
-    const chunks: string[] = [];
-    const parsed = date ? parseIsoDate(date) : null;
-    if (parsed) {
-        try {
-            chunks.push(
-                new Intl.DateTimeFormat(gregorian(props.locale), {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    timeZone: "UTC",
-                }).format(
-                    new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-                ),
-            );
-        } catch {
-            chunks.push(date);
-        }
-    }
-    if (time) chunks.push(formatTimeForDisplay(time));
-    return chunks.join(" ");
-}
+const defaultFormat = (isoValue: string): string =>
+    defaultFormatValue(isoValue, props.mode ?? "date", props.locale, clock12.value);
 
 /** The text shown in the field. A pending edit wins until resolved. */
 const display = computed(() =>
@@ -616,60 +557,11 @@ const fieldDescribedBy = computed(
             .join(" ") || undefined,
 );
 
-/** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
-function dayLabel(isoDate: string): string {
-    const parsed = parseIsoDate(isoDate);
-    if (!parsed) return isoDate;
-    try {
-        return new Intl.DateTimeFormat(calendarLocale(props.locale, props.calendar), {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-        }).format(new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)));
-    } catch {
-        return isoDate;
-    }
-}
-
 /** The "March 2026" heading. */
-const periodText = computed(() => {
-    try {
-        return new Intl.DateTimeFormat(calendarLocale(props.locale, props.calendar), {
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-        }).format(new Date(`${viewStart.value}T00:00:00Z`));
-    } catch {
-        return viewStart.value.slice(0, 7);
-    }
-});
+const periodText = computed(() => monthHeading(viewStart.value, props.locale, props.calendar));
 
 /** Column headings, in this locale, starting on `weekStart`. */
-const weekdays = computed(() => {
-    const out: { short: string; long: string }[] = [];
-    for (let i = 0; i < 7; i++) {
-        // 2021-08-01 was a Sunday, so this walks the week from whichever
-        // day the locale starts on.
-        const d = new Date(Date.UTC(2021, 7, 1 + ((weekStart.value + i) % 7)));
-        try {
-            out.push({
-                short: new Intl.DateTimeFormat(gregorian(props.locale), {
-                    weekday: "short",
-                    timeZone: "UTC",
-                }).format(d),
-                long: new Intl.DateTimeFormat(gregorian(props.locale), {
-                    weekday: "long",
-                    timeZone: "UTC",
-                }).format(d),
-            });
-        } catch {
-            out.push({ short: "", long: "" });
-        }
-    }
-    return out;
-});
+const weekdays = computed(() => weekdayNames(weekStart.value, props.locale));
 
 const weeks = computed(() => calendarMonthMatrix(viewStart.value, weekStart.value, props.calendar));
 /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
@@ -936,13 +828,8 @@ const YEARS_EACH_WAY = 100;
 
 const yearStart = computed(() => calendarYearStart(viewStart.value, props.calendar));
 
-function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-    return new Intl.DateTimeFormat(calendarLocale(props.locale, props.calendar), {
-        ...options,
-        timeZone: "UTC",
-    }).format(new Date(`${isoDate}T00:00:00Z`));
-}
-const monthName = (start: string): string => calendarText(start, { month: "long" });
+const monthName = (start: string): string =>
+    calendarText(start, { month: "long" }, props.locale, props.calendar);
 
 const monthOptions = computed(() =>
     open.value && props.labels.month
@@ -971,7 +858,7 @@ const yearOptions = computed(() => {
     }
     return years.map((start) => ({
         value: start,
-        label: calendarText(start, { year: "numeric" }),
+        label: calendarText(start, { year: "numeric" }, props.locale, props.calendar),
     }));
 });
 
@@ -1779,7 +1666,7 @@ onBeforeUnmount(() => detachReset?.());
                                 :data-selected="isoDate === pendingDate ? '' : undefined"
                                 :data-disabled="dayDisabled(isoDate) ? '' : undefined"
                                 :tabindex="isoDate === cursor ? 0 : -1"
-                                :aria-label="dayLabel(isoDate)"
+                                :aria-label="dayLabel(isoDate, locale, calendar)"
                                 :aria-current="isoDate === today ? 'date' : undefined"
                                 :aria-disabled="dayDisabled(isoDate) ? 'true' : undefined"
                                 @click="selectDay(isoDate)"
@@ -1866,8 +1753,8 @@ onBeforeUnmount(() => detachReset?.());
                     >
                         <!-- Stable values, localised labels: the visible
                              text is the locale's own day-period name. -->
-                        <option value="am">{{ dayPeriodName(false) }}</option>
-                        <option value="pm">{{ dayPeriodName(true) }}</option>
+                        <option value="am">{{ dayPeriodName(locale, false) }}</option>
+                        <option value="pm">{{ dayPeriodName(locale, true) }}</option>
                     </select>
                 </template>
             </div>

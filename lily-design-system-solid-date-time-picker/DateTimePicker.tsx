@@ -15,7 +15,6 @@ import {
     calendarAddMonths,
     calendarAddYears,
     calendarDay,
-    calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
@@ -32,7 +31,6 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    gregorian,
     isoWeek,
     joinValue,
     pad,
@@ -45,6 +43,15 @@ import {
     weekdayOf,
     withinRange,
 } from "./civil-date";
+import {
+    calendarText,
+    dayLabel,
+    dayPeriodName,
+    defaultFormatValue,
+    localeUsesHour12,
+    monthHeading,
+    weekdayNames,
+} from "./date-time-text";
 // Only the trigger button composes a headless primitive here. headless
 // `Dialog` renders `{open && <dialog ...>}` — the element is unmounted
 // on close, which would invalidate `dialogRef` and every ref this
@@ -580,79 +587,11 @@ export function DateTimePicker(props: Props): JSX.Element {
     // Formatting — every visible string comes from Intl or from a prop
     // -------------------------------------------------------------
 
-    /** Does this locale write times on a 12-hour clock? */
-    function localeUsesHour12(loc?: string): boolean {
-        try {
-            const parts = new Intl.DateTimeFormat(loc, {
-                hour: "numeric",
-                timeZone: "UTC",
-            }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-            return parts.some((p) => p.type === "dayPeriod");
-        } catch {
-            return false;
-        }
-    }
-
     const clock12 = () => p.hour12 ?? localeUsesHour12(p.locale);
 
-    /** The locale's own AM / PM strings, so neither is hardcoded. */
-    function dayPeriodName(pm: boolean): string {
-        try {
-            const parts = new Intl.DateTimeFormat(gregorian(p.locale), {
-                hour: "numeric",
-                hour12: true,
-                timeZone: "UTC",
-            }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-            const found = parts.find((p) => p.type === "dayPeriod")?.value;
-            if (found) return found;
-        } catch {
-            // Fall through.
-        }
-        return pm ? "PM" : "AM";
-    }
-
-    function formatTimeForDisplay(isoTime: string): string {
-        const parsed = parseIsoTime(isoTime);
-        if (!parsed) return isoTime;
-        try {
-            return new Intl.DateTimeFormat(gregorian(p.locale), {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: clock12(),
-                timeZone: "UTC",
-            }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-        } catch {
-            return isoTime;
-        }
-    }
-
     /** Render an ISO value the way this locale writes it. */
-    function defaultFormat(isoValue: string): string {
-        if (!isoValue) return "";
-        const { date, time } = splitValue(isoValue, p.mode);
-        const chunks: string[] = [];
-        const parsed = date ? parseIsoDate(date) : null;
-        if (parsed) {
-            try {
-                chunks.push(
-                    new Intl.DateTimeFormat(gregorian(p.locale), {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                    }).format(
-                        new Date(
-                            new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day),
-                        ),
-                    ),
-                );
-            } catch {
-                chunks.push(date);
-            }
-        }
-        if (time) chunks.push(formatTimeForDisplay(time));
-        return chunks.join(" ");
-    }
+    const defaultFormat = (isoValue: string): string =>
+        defaultFormatValue(isoValue, p.mode, p.locale, clock12());
 
     /** The text shown in the field. A pending edit wins until resolved. */
     const display = (): string => typed() ?? (p.formatValue ?? defaultFormat)(currentValue());
@@ -668,62 +607,11 @@ export function DateTimePicker(props: Props): JSX.Element {
             .filter(Boolean)
             .join(" ") || undefined;
 
-    /** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
-    function dayLabel(isoDate: string): string {
-        const parsed = parseIsoDate(isoDate);
-        if (!parsed) return isoDate;
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(p.locale, p.calendar), {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(
-                new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-            );
-        } catch {
-            return isoDate;
-        }
-    }
-
     /** The "March 2026" heading. */
-    const periodText = (): string => {
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(p.locale, p.calendar), {
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(new Date(`${viewStart()}T00:00:00Z`));
-        } catch {
-            return viewStart().slice(0, 7);
-        }
-    };
+    const periodText = (): string => monthHeading(viewStart(), p.locale, p.calendar);
 
     /** Column headings, in this locale, starting on `weekStart`. */
-    const weekdays = (): { short: string; long: string }[] => {
-        const list: { short: string; long: string }[] = [];
-        for (let i = 0; i < 7; i++) {
-            // 2021-08-01 was a Sunday, so this walks the week from whichever
-            // day the locale starts on.
-            const d = new Date(Date.UTC(2021, 7, 1 + ((weekStart() + i) % 7)));
-            try {
-                list.push({
-                    short: new Intl.DateTimeFormat(gregorian(p.locale), {
-                        weekday: "short",
-                        timeZone: "UTC",
-                    }).format(d),
-                    long: new Intl.DateTimeFormat(gregorian(p.locale), {
-                        weekday: "long",
-                        timeZone: "UTC",
-                    }).format(d),
-                });
-            } catch {
-                list.push({ short: "", long: "" });
-            }
-        }
-        return list;
-    };
+    const weekdays = () => weekdayNames(weekStart(), p.locale);
 
     const weeks = () => calendarMonthMatrix(viewStart(), weekStart(), p.calendar);
     /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
@@ -1006,13 +894,8 @@ export function DateTimePicker(props: Props): JSX.Element {
 
     const yearStart = createMemo(() => calendarYearStart(viewStart(), p.calendar));
 
-    function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-        return new Intl.DateTimeFormat(calendarLocale(p.locale, p.calendar), {
-            ...options,
-            timeZone: "UTC",
-        }).format(new Date(`${isoDate}T00:00:00Z`));
-    }
-    const monthName = (start: string): string => calendarText(start, { month: "long" });
+    const monthName = (start: string): string =>
+        calendarText(start, { month: "long" }, p.locale, p.calendar);
 
     const monthOptions = createMemo(() =>
         open() && p.labels.month
@@ -1040,7 +923,7 @@ export function DateTimePicker(props: Props): JSX.Element {
         }
         return years.map((start) => ({
             value: start,
-            label: calendarText(start, { year: "numeric" }),
+            label: calendarText(start, { year: "numeric" }, p.locale, p.calendar),
         }));
     });
 
@@ -1790,7 +1673,11 @@ export function DateTimePicker(props: Props): JSX.Element {
                                                         isDisabled ? "" : undefined,
                                                     )}
                                                     tabindex={isoDate === cursor() ? 0 : -1}
-                                                    aria-label={dayLabel(isoDate)}
+                                                    aria-label={dayLabel(
+                                                        isoDate,
+                                                        p.locale,
+                                                        p.calendar,
+                                                    )}
                                                     aria-current={attr(
                                                         isToday ? "date" : undefined,
                                                     )}
@@ -1888,13 +1775,13 @@ export function DateTimePicker(props: Props): JSX.Element {
                                         value="am"
                                         defaultSelected={pendingHour() < 12}
                                     >
-                                        {dayPeriodName(false)}
+                                        {dayPeriodName(p.locale, false)}
                                     </option>
                                     <option
                                         value="pm"
                                         defaultSelected={pendingHour() >= 12}
                                     >
-                                        {dayPeriodName(true)}
+                                        {dayPeriodName(p.locale, true)}
                                     </option>
                                 </select>
                             </>

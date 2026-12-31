@@ -39,7 +39,6 @@ import {
     calendarAddMonths,
     calendarAddYears,
     calendarDay,
-    calendarLocale,
     calendarMonthLength,
     calendarMonthMatrix,
     calendarMonthStart,
@@ -58,7 +57,6 @@ import {
     firstDayOfWeekFor,
     formatIsoDate,
     formatIsoTime,
-    gregorian,
     isoWeek,
     joinValue,
     pad,
@@ -71,6 +69,15 @@ import {
     weekdayOf,
     withinRange,
 } from "./civil-date";
+import {
+    calendarText,
+    dayLabel,
+    dayPeriodName,
+    defaultFormatValue,
+    localeUsesHour12,
+    monthHeading,
+    weekdayNames,
+} from "./date-time-text";
 
 export {
     pad,
@@ -99,6 +106,7 @@ export {
     parseDateTimeInput,
     parseTimeInput,
 } from "./civil-date";
+export { localeUsesHour12, dayPeriodName, dayLabel, defaultFormatValue } from "./date-time-text";
 
 /**
  * Default button glyph: U+1F4C5 CALENDAR, followed by U+FE0E VARIATION
@@ -115,99 +123,6 @@ const NUMBERING_SYSTEMS =
     "adlm ahom arab arabext bali beng bhks brah cakm cham deva fullwide gong gonm gujr guru hanidec hmng hmnp java kali kawi khmr knda lana lanatham laoo lepc limb mathbold mathdbl mathmono mathsanb mathsans mlym modi mong mroo mtei mymr mymrshan mymrtlng nagm newa nkoo olck orya osma rohg saur segment shrd sind sinh sora sund takr talu tamldec telu thai tibt tirh tnsa vaii wara wcho".split(
         " ",
     );
-
-// ---------------------------------------------------------------------
-// Locale-driven formatting -- every visible string comes from Intl or
-// from a caller-supplied override, never from a baked-in table. See
-// spec/index.md §5.6.
-// ---------------------------------------------------------------------
-
-/** Does this locale write times on a 12-hour clock? */
-export function localeUsesHour12(locale) {
-    try {
-        const parts = new Intl.DateTimeFormat(locale, {
-            hour: "numeric",
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-        return parts.some((p) => p.type === "dayPeriod");
-    } catch (_e) {
-        return false;
-    }
-}
-
-/** The locale's own AM / PM strings, so neither is hardcoded. */
-export function dayPeriodName(locale, pm) {
-    try {
-        const parts = new Intl.DateTimeFormat(gregorian(locale), {
-            hour: "numeric",
-            hour12: true,
-            timeZone: "UTC",
-        }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-        const found = parts.find((p) => p.type === "dayPeriod")?.value;
-        if (found) return found;
-    } catch (_e) {
-        // Fall through.
-    }
-    return pm ? "PM" : "AM";
-}
-
-/** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
-export function dayLabel(isoDate, locale, calendar = "gregory") {
-    const parsed = parseIsoDate(isoDate);
-    if (!parsed) return isoDate;
-    try {
-        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "UTC",
-        }).format(new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)));
-    } catch (_e) {
-        return isoDate;
-    }
-}
-
-function formatTimeForDisplay(isoTime, locale, hour12) {
-    const parsed = parseIsoTime(isoTime);
-    if (!parsed) return isoTime;
-    try {
-        return new Intl.DateTimeFormat(gregorian(locale), {
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12,
-            timeZone: "UTC",
-        }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-    } catch (_e) {
-        return isoTime;
-    }
-}
-
-/** Render an ISO value the way this locale writes it. The default `formatValue`. */
-export function defaultFormatValue(isoValue, mode, locale, hour12) {
-    if (!isoValue) return "";
-    const { date, time } = splitValue(isoValue, mode);
-    const chunks = [];
-    const parsed = date ? parseIsoDate(date) : null;
-    if (parsed) {
-        try {
-            chunks.push(
-                new Intl.DateTimeFormat(gregorian(locale), {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                    timeZone: "UTC",
-                }).format(
-                    new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-                ),
-            );
-        } catch (_e) {
-            chunks.push(date);
-        }
-    }
-    if (time) chunks.push(formatTimeForDisplay(time, locale, hour12));
-    return chunks.join(" ");
-}
 
 let uid = 0;
 /** Stable, incrementing, SSR-safe id prefix for a JS-built root (no Math.random / Date.now). */
@@ -755,24 +670,7 @@ export function initDateTimePicker(root, opts = {}) {
         Array.from(weekdaysRow.querySelectorAll(".date-time-picker-weekday")).forEach((el) =>
             el.remove(),
         );
-        for (let i = 0; i < 7; i++) {
-            // 2021-08-01 was a Sunday, so this walks the week from whichever
-            // day the locale starts on.
-            const d = new Date(Date.UTC(2021, 7, 1 + ((firstDayOfWeek + i) % 7)));
-            let short = "";
-            let long = "";
-            try {
-                short = new Intl.DateTimeFormat(gregorian(locale), {
-                    weekday: "short",
-                    timeZone: "UTC",
-                }).format(d);
-                long = new Intl.DateTimeFormat(gregorian(locale), {
-                    weekday: "long",
-                    timeZone: "UTC",
-                }).format(d);
-            } catch (_e) {
-                // Leave blank rather than throw.
-            }
+        for (const { short, long } of weekdayNames(firstDayOfWeek, locale)) {
             const th = document.createElement("th");
             th.className = "date-time-picker-weekday";
             th.setAttribute("scope", "col");
@@ -781,18 +679,6 @@ export function initDateTimePicker(root, opts = {}) {
             th.setAttribute("abbr", long);
             th.textContent = short;
             weekdaysRow.appendChild(th);
-        }
-    }
-
-    function periodText(viewStart) {
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(new Date(`${viewStart}T00:00:00Z`));
-        } catch (_e) {
-            return viewStart.slice(0, 7);
         }
     }
 
@@ -856,7 +742,7 @@ export function initDateTimePicker(root, opts = {}) {
             }
             gridBody.appendChild(tr);
         }
-        if (periodEl) periodEl.textContent = periodText(state.viewStart);
+        if (periodEl) periodEl.textContent = monthHeading(state.viewStart, locale, calendar);
         for (const [stepButton, limit, unit] of stepButtons) {
             if (!stepButton) continue;
             if (atLimit(limit, unit)) stepButton.setAttribute("aria-disabled", "true");
@@ -923,14 +809,7 @@ export function initDateTimePicker(root, opts = {}) {
     // by `min` and `max`. Nothing is worked out until the dialog is open.
     // -------------------------------------------------------------
 
-    function calendarText(isoDate, options) {
-        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-            ...options,
-            timeZone: "UTC",
-        }).format(new Date(`${isoDate}T00:00:00Z`));
-    }
-
-    const monthName = (start) => calendarText(start, { month: "long" });
+    const monthName = (start) => calendarText(start, { month: "long" }, locale, calendar);
 
     function yearStarts(yearStart) {
         const years = [yearStart];
@@ -975,7 +854,7 @@ export function initDateTimePicker(root, opts = {}) {
                 yearOptionsFor = yearStart;
                 yearSelect.replaceChildren(
                     ...yearStarts(yearStart).map((start) =>
-                        option(start, calendarText(start, { year: "numeric" })),
+                        option(start, calendarText(start, { year: "numeric" }, locale, calendar)),
                     ),
                 );
             }

@@ -230,7 +230,6 @@
         calendarAddMonths,
         calendarAddYears,
         calendarDay,
-        calendarLocale,
         calendarMonthLength,
         calendarMonthMatrix,
         calendarMonthStart,
@@ -246,7 +245,6 @@
         firstDayOfWeekFor,
         formatIsoDate,
         formatIsoTime,
-        gregorian,
         isoWeek,
         joinValue,
         pad,
@@ -259,6 +257,15 @@
         weekdayOf,
         withinRange,
     } from "./civil-date";
+    import {
+        calendarText,
+        dayLabel,
+        dayPeriodName,
+        defaultFormatValue,
+        localeUsesHour12,
+        monthHeading,
+        weekdayNames,
+    } from "./date-time-text";
 
     let {
         class: className = "",
@@ -489,77 +496,9 @@
 
     const clock12 = $derived(hour12 ?? localeUsesHour12(locale));
 
-    /** Does this locale write times on a 12-hour clock? */
-    function localeUsesHour12(loc?: string): boolean {
-        try {
-            const parts = new Intl.DateTimeFormat(loc, {
-                hour: "numeric",
-                timeZone: "UTC",
-            }).formatToParts(new Date(Date.UTC(2021, 0, 1, 13)));
-            return parts.some((p) => p.type === "dayPeriod");
-        } catch {
-            return false;
-        }
-    }
-
-    /** The locale's own AM / PM strings, so neither is hardcoded. */
-    function dayPeriodName(pm: boolean): string {
-        try {
-            const parts = new Intl.DateTimeFormat(gregorian(locale), {
-                hour: "numeric",
-                hour12: true,
-                timeZone: "UTC",
-            }).formatToParts(new Date(Date.UTC(2021, 0, 1, pm ? 13 : 1)));
-            const found = parts.find((p) => p.type === "dayPeriod")?.value;
-            if (found) return found;
-        } catch {
-            // Fall through.
-        }
-        return pm ? "PM" : "AM";
-    }
-
-    function formatTimeForDisplay(isoTime: string): string {
-        const parsed = parseIsoTime(isoTime);
-        if (!parsed) return isoTime;
-        try {
-            return new Intl.DateTimeFormat(gregorian(locale), {
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: clock12,
-                timeZone: "UTC",
-            }).format(new Date(Date.UTC(2021, 0, 1, parsed.hour, parsed.minute)));
-        } catch {
-            return isoTime;
-        }
-    }
-
     /** Render an ISO value the way this locale writes it. */
-    function defaultFormat(isoValue: string): string {
-        if (!isoValue) return "";
-        const { date, time } = splitValue(isoValue, mode);
-        const chunks: string[] = [];
-        const parsed = date ? parseIsoDate(date) : null;
-        if (parsed) {
-            try {
-                chunks.push(
-                    new Intl.DateTimeFormat(gregorian(locale), {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                        timeZone: "UTC",
-                    }).format(
-                        new Date(
-                            new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day),
-                        ),
-                    ),
-                );
-            } catch {
-                chunks.push(date);
-            }
-        }
-        if (time) chunks.push(formatTimeForDisplay(time));
-        return chunks.join(" ");
-    }
+    const defaultFormat = (isoValue: string): string =>
+        defaultFormatValue(isoValue, mode, locale, clock12);
 
     /** The text shown in the field. A pending edit wins until resolved. */
     const display = $derived(typed !== null ? typed : (formatValue ?? defaultFormat)(value ?? ""));
@@ -575,62 +514,11 @@
             undefined,
     );
 
-    /** Accessible name for one day cell, e.g. "Sunday 1 March 2026". */
-    function dayLabel(isoDate: string): string {
-        const parsed = parseIsoDate(isoDate);
-        if (!parsed) return isoDate;
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(
-                new Date(new Date(0).setUTCFullYear(parsed.year, parsed.month - 1, parsed.day)),
-            );
-        } catch {
-            return isoDate;
-        }
-    }
-
     /** The "March 2026" heading. */
-    const periodText = $derived.by(() => {
-        try {
-            return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-                month: "long",
-                year: "numeric",
-                timeZone: "UTC",
-            }).format(new Date(`${viewStart}T00:00:00Z`));
-        } catch {
-            return viewStart.slice(0, 7);
-        }
-    });
+    const periodText = $derived(monthHeading(viewStart, locale, calendar));
 
     /** Column headings, in this locale, starting on `weekStart`. */
-    const weekdays = $derived.by(() => {
-        const out: { short: string; long: string }[] = [];
-        for (let i = 0; i < 7; i++) {
-            // 2021-08-01 was a Sunday, so this walks the week from
-            // whichever day the locale starts on.
-            const d = new Date(Date.UTC(2021, 7, 1 + ((weekStart + i) % 7)));
-            try {
-                out.push({
-                    short: new Intl.DateTimeFormat(gregorian(locale), {
-                        weekday: "short",
-                        timeZone: "UTC",
-                    }).format(d),
-                    long: new Intl.DateTimeFormat(gregorian(locale), {
-                        weekday: "long",
-                        timeZone: "UTC",
-                    }).format(d),
-                });
-            } catch {
-                out.push({ short: "", long: "" });
-            }
-        }
-        return out;
-    });
+    const weekdays = $derived(weekdayNames(weekStart, locale));
 
     const weeks = $derived(calendarMonthMatrix(viewStart, weekStart, calendar));
     /** The ISO week of a row. Its Thursday decides: a row that starts on Sunday starts in the week before. */
@@ -894,13 +782,8 @@
 
     const yearStart = $derived(calendarYearStart(viewStart, calendar));
 
-    function calendarText(isoDate: string, options: Intl.DateTimeFormatOptions): string {
-        return new Intl.DateTimeFormat(calendarLocale(locale, calendar), {
-            ...options,
-            timeZone: "UTC",
-        }).format(new Date(`${isoDate}T00:00:00Z`));
-    }
-    const monthName = (start: string): string => calendarText(start, { month: "long" });
+    const monthName = (start: string): string =>
+        calendarText(start, { month: "long" }, locale, calendar);
 
     const monthOptions = $derived(
         open && labels.month
@@ -928,7 +811,7 @@
         }
         return years.map((start) => ({
             value: start,
-            label: calendarText(start, { year: "numeric" }),
+            label: calendarText(start, { year: "numeric" }, locale, calendar),
         }));
     });
 
@@ -1620,7 +1503,7 @@
                                         data-selected={isSelected ? "" : undefined}
                                         data-disabled={isDisabled ? "" : undefined}
                                         tabindex={isoDate === cursor ? 0 : -1}
-                                        aria-label={dayLabel(isoDate)}
+                                        aria-label={dayLabel(isoDate, locale, calendar)}
                                         aria-current={isToday ? "date" : undefined}
                                         aria-disabled={isDisabled ? "true" : undefined}
                                         onclick={() => selectDay(isoDate)}
@@ -1697,8 +1580,8 @@
                     >
                         <!-- Stable values, localised labels: the visible
                              text is the locale's own day-period name. -->
-                        <option value="am">{dayPeriodName(false)}</option>
-                        <option value="pm">{dayPeriodName(true)}</option>
+                        <option value="am">{dayPeriodName(locale, false)}</option>
+                        <option value="pm">{dayPeriodName(locale, true)}</option>
                     </select>
                 {/if}
             </div>

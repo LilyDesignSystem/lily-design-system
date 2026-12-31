@@ -1976,8 +1976,8 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T10 (P3) Split `DateTimePicker`.** 2,407 lines in Svelte, 2,142 in Blazor. Move parsing, the calendar grid and time
       choice into tested `shared/` modules, Svelte first, as P12-T11 does for the grid. Verify: its tests unchanged and
       green; under 1,500 lines.
-      _(2026-12-31: dates and typed text are `shared/civil-date.ts` in all eight JavaScript catalogs, 5,200 repeated lines fewer; Svelte is at
-      1,730 lines. Left: how a value is shown, and Blazor.)_
+      _(2026-12-31: dates and typed text are `shared/civil-date.ts` and what is shown is `shared/date-time-text.ts`, in all eight JavaScript catalogs; Svelte is at
+      1632 lines. Left: Svelte's cursor and commit logic, and Blazor.)_
 - [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
       packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
       carry no provenance and are not for production. Verify: one adopter installs one and reports.
