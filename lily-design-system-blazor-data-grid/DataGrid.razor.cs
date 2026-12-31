@@ -1301,34 +1301,28 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
                 StateHasChanged();
             }
         }
-        catch
+        finally
         {
-            // ignore quota / privacy errors / prerender
+            if (key == _restoredKey) _reading = false;
         }
         if (key != _restoredKey) return;
-        _reading = false;
         await PersistAsync();
     }
 
+    // The script ignores a full or blocked storage itself, so nothing is caught here: ScriptModule ignores only a missing page,
+    // and any other failure reaches the app (P108-T14).
     private async Task PersistAsync()
     {
         if (_reading || string.IsNullOrEmpty(StorageKey) || StorageKey != _restoredKey) return;
-        try
+        var snapshot = JsonSerializer.Serialize(new
         {
-            var snapshot = JsonSerializer.Serialize(new
-            {
-                version = DataGridViewStates.Version,
-                columnWidths = _columnWidths,
-                hiddenColumnIds = _hiddenColumnIds.ToList(),
-                sort = new { columnId = Sort.ColumnId, direction = Sort.Direction.ToString().ToLowerInvariant() },
-                columnOrder = ColumnOrder,
-            });
-            await Dom.CallVoidAsync("writeStorage", StorageKey, snapshot);
-        }
-        catch
-        {
-            // ignore quota / privacy errors
-        }
+            version = DataGridViewStates.Version,
+            columnWidths = _columnWidths,
+            hiddenColumnIds = _hiddenColumnIds.ToList(),
+            sort = new { columnId = Sort.ColumnId, direction = Sort.Direction.ToString().ToLowerInvariant() },
+            columnOrder = ColumnOrder,
+        });
+        await Dom.CallVoidAsync("writeStorage", StorageKey, snapshot);
     }
 
     // -------------------------------------------------------------------

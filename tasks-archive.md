@@ -7577,6 +7577,8 @@ mobile.yml`, asked by every real `bin/publish-swift` and `bin/publish-kotlin`; `
       and Dependabot updates them.)_
 - [x] **P108-T13 (P2) A missing page fails the layout tests of every example app.** _(Done 2026-12-31: the rest of P2-3. Eight apps
       skipped the reading-order test when the page had no layout, a 404 included.)_
+- [x] **P108-T14 (P2) The Blazor data grid's saved view hides no error.** _(Done 2026-12-31, unreleased: the rest of P0-1's "catch
+      only the prerender and disconnect errors". Two bare catches around the view's read and write stayed after T1.)_
 
 ## Phase 93 — The Roadmaps adoption blueprint, assessed (2026-12-16)
 

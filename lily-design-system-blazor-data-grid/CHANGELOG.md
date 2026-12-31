@@ -10,6 +10,10 @@ and the project follows [Semantic Versioning](https://semver.org/).
   render. A sort, a column hidden, moved or resized before that read came back was replaced by the saved view, on screen and
   in storage. The rest of the saved view is still restored.
 
+- **Fixed: a saved view that cannot be read or written now says so** (tasks.md P108-T14). A script that could not be loaded,
+  or an error in your `OnViewRestore` or `SortChanged` handler, was silently ignored there. It now reaches your app, as other
+  script errors do. A full or blocked storage is still ignored.
+
 ## 0.13.0 — 2026-12-31
 
 - **Fixed:** the grid works under a Content Security Policy without `'unsafe-eval'`. Moving focus, a saved view, virtual scrolling, the mixed select-all box and saving a file run from `grid-dom.js`, a static web asset of this package, not `eval`. A script error now reaches your app; it used to be hidden (tasks.md P108-T1).

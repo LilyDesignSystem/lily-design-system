@@ -659,6 +659,30 @@ public class DataGridTests : BunitContext
         Assert.Contains("\"columnOrder\":[\"b\",\"a\",\"c\"]", Writes.Last());
     }
 
+    // Only a missing page is ignored (P108-T14): a script that cannot run, or an error in the app's handler, reaches the app.
+    [Fact]
+    public void A_Saved_View_That_Cannot_Be_Read_Reaches_The_App()
+    {
+        Dom.Setup<string?>("readStorage", _ => true).SetException(new Microsoft.JSInterop.JSException("404"));
+        Assert.Throws<Microsoft.JSInterop.JSException>(() => Render(configure: p => p.Add(x => x.StorageKey, "lily-dg-broken")));
+    }
+
+    [Fact]
+    public void A_Saved_View_That_Cannot_Be_Written_Reaches_The_App()
+    {
+        Dom.SetupVoid("writeStorage", _ => true).SetException(new Microsoft.JSInterop.JSException("404"));
+        Assert.Throws<Microsoft.JSInterop.JSException>(() => Render(configure: p => p.Add(x => x.StorageKey, "lily-dg-broken")));
+    }
+
+    [Fact]
+    public void An_Error_In_OnViewRestore_Reaches_The_App()
+    {
+        Dom.Setup<string?>("readStorage", _ => true).SetResult("""{"version":1,"columnWidths":{"gone":1}}""");
+        Assert.Throws<System.InvalidCastException>(() => Render(configure: p => p
+            .Add(x => x.StorageKey, "lily-dg-broken")
+            .Add(x => x.OnViewRestore, (DataGridViewStateReport _) => throw new System.InvalidCastException("the app's own"))));
+    }
+
     [Fact]
     public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
     {
