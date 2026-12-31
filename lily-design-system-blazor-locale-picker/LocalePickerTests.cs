@@ -33,6 +33,7 @@ public class LocalePickerTests : BunitContext
     [Fact]
     public async Task A_Choice_Made_While_The_Stored_One_Is_Read_Stands()
     {
+        DefaultWaitTimeout = System.TimeSpan.FromSeconds(60); // bUnit fails a pending read after 1s, under a cold first test
         var read = Module.Setup<string?>("readStorage", _ => true);
         var cut = Render<LocalePicker>(p => p
             .Add(x => x.Label, "Language")

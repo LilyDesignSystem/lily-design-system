@@ -4,6 +4,12 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed: a change made in the first moments is kept** (tasks.md P108-T10). The grid reads its saved view after the first
+  render. A sort, a column hidden, moved or resized before that read came back was replaced by the saved view, on screen and
+  in storage. The rest of the saved view is still restored.
+
 ## 0.13.0 — 2026-12-31
 
 - **Fixed:** the grid works under a Content Security Policy without `'unsafe-eval'`. Moving focus, a saved view, virtual scrolling, the mixed select-all box and saving a file run from `grid-dom.js`, a static web asset of this package, not `eval`. A script error now reaches your app; it used to be hidden (tasks.md P108-T1).

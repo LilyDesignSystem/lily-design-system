@@ -270,6 +270,12 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
     // Set when typing opened the editor (EditOnType), so the caret goes after the typed key instead of selecting it.
     private bool _caretAtEnd;
     private string? _restoredKey; // the key whose view is on screen, so a new key's view is loaded too (P98-T16)
+    // While the saved view is being read, nothing is saved over it, and what the person changes is kept (P108-T10).
+    private bool _reading;
+    private bool _sortChosen;
+    private bool _orderChosen;
+    private readonly HashSet<string> _widthsChosen = new();
+    private readonly HashSet<string> _visibilityChosen = new();
     private bool _indeterminateDirty = true;
     private double _scrollTop;
     private string? _draggingColumnId;
@@ -475,6 +481,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         if (!column.Sortable) return;
         var next = GridState.NextSort(Sort, column.Id);
         Sort = next;
+        _sortChosen = true;
         Recompute();
         Announce(Labels.SortAnnouncement?.Invoke(column.Header, next.Direction));
         await SortChanged.InvokeAsync(next);
@@ -641,6 +648,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         var key = GridMotion.LogicalKey(args.Key, Rtl);
         if (key is not ("ArrowRight" or "ArrowLeft")) return;
         _columnWidths[column.Id] = GridState.Resize(WidthFor(column), key == "ArrowRight");
+        _widthsChosen.Add(column.Id);
         _pinnedOffsets = GridState.PinnedOffsets(_visible, WidthFor);
         await PersistAsync();
     }
@@ -648,6 +656,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
     private async Task ToggleColumnVisibilityAsync(string columnId)
     {
         if (!_hiddenColumnIds.Remove(columnId)) _hiddenColumnIds.Add(columnId);
+        _visibilityChosen.Add(columnId);
         Recompute();
         await PersistAsync();
     }
@@ -673,6 +682,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         if (move is null) return false;
         var column = _resolved.First(c => c.Id == columnId);
         ColumnOrder = move.Order;
+        _orderChosen = true;
         Recompute();
         Announce(Labels.ColumnMoveAnnouncement?.Invoke(column.Header, move.Position, move.Count));
         await ColumnOrderChanged.InvokeAsync(move.Order);
@@ -1259,24 +1269,34 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         if (StorageKey == _restoredKey) return;
         _restoredKey = StorageKey;
         if (string.IsNullOrEmpty(StorageKey)) return;
+        var key = StorageKey;
+        _reading = true;
+        _sortChosen = _orderChosen = false;
+        _widthsChosen.Clear();
+        _visibilityChosen.Clear();
         try
         {
-            var raw = await Dom.CallAsync<string?>("readStorage", StorageKey);
+            var raw = await Dom.CallAsync<string?>("readStorage", key);
+            if (key != _restoredKey) return; // another key has been asked for since; its own read restores it
             // Checked entry by entry (P80-T5): one bad entry no longer costs the whole saved view.
             var hidable = Columns.Count == 0 ? null : Columns.Where(c => c.Hidable && Labels.ColumnVisibility is not null).Select(c => c.Id).ToList();
             var (saved, report) = DataGridViewStates.Check(raw, Columns.Select(c => c.Id).ToList(), hidable, StorageUpgrade);
             if (report is not null) await OnViewRestore.InvokeAsync(report);
             if (saved is not null)
             {
-                _columnWidths.Clear();
-                foreach (var (k, v) in saved.ColumnWidths) _columnWidths[k] = v;
-                if (saved.HiddenColumnIds is not null) { _hiddenColumnIds.Clear(); foreach (var id in saved.HiddenColumnIds) _hiddenColumnIds.Add(id); }
-                if (saved.Sort is { } sort)
+                foreach (var id in _columnWidths.Keys.Where(id => !_widthsChosen.Contains(id)).ToList()) _columnWidths.Remove(id);
+                foreach (var (k, v) in saved.ColumnWidths) if (!_widthsChosen.Contains(k)) _columnWidths[k] = v;
+                if (saved.HiddenColumnIds is not null)
+                {
+                    _hiddenColumnIds.RemoveWhere(id => !_visibilityChosen.Contains(id));
+                    foreach (var id in saved.HiddenColumnIds) if (!_visibilityChosen.Contains(id)) _hiddenColumnIds.Add(id);
+                }
+                if (saved.Sort is { } sort && !_sortChosen)
                 {
                     Sort = sort;
                     await SortChanged.InvokeAsync(Sort);
                 }
-                if (saved.ColumnOrder is not null) ColumnOrder = saved.ColumnOrder;
+                if (saved.ColumnOrder is not null && !_orderChosen) ColumnOrder = saved.ColumnOrder;
                 Recompute();
                 StateHasChanged();
             }
@@ -1285,12 +1305,14 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         {
             // ignore quota / privacy errors / prerender
         }
+        if (key != _restoredKey) return;
+        _reading = false;
         await PersistAsync();
     }
 
     private async Task PersistAsync()
     {
-        if (string.IsNullOrEmpty(StorageKey) || StorageKey != _restoredKey) return;
+        if (_reading || string.IsNullOrEmpty(StorageKey) || StorageKey != _restoredKey) return;
         try
         {
             var snapshot = JsonSerializer.Serialize(new

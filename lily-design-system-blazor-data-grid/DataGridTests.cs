@@ -589,6 +589,76 @@ public class DataGridTests : BunitContext
         Assert.Contains("200", Writes.Last());
     }
 
+    // The saved view is read after the first render; what the person changes before the read comes back stays (P108-T1).
+    // The saved text names a column that is gone, so OnViewRestore reports it: that is how the test knows the read was used.
+    private async Task<IRenderedComponent<DataGrid>> ChangeWhileReading(System.Action<IRenderedComponent<DataGrid>> change, string saved)
+    {
+        DefaultWaitTimeout = System.TimeSpan.FromSeconds(60); // bUnit fails a pending read after 1s, under a cold first test
+        var read = Dom.Setup<string?>("readStorage", _ => true);
+        var used = new TaskCompletionSource();
+        var cut = Render(configure: p => p
+            .Add(x => x.StorageKey, "lily-dg-early")
+            .Add(x => x.Labels, Labels)
+            .Add(x => x.OnViewRestore, (DataGridViewStateReport _) => used.TrySetResult()));
+        change(cut);
+        read.SetResult(saved);
+        await used.Task.WaitAsync(System.TimeSpan.FromSeconds(30));
+        await cut.InvokeAsync(() => { }); // queued behind the rest of the restore
+        return cut;
+    }
+
+    [Fact]
+    public async Task A_Sort_Chosen_While_The_Saved_View_Is_Read_Stands_And_The_Rest_Is_Restored()
+    {
+        var cut = await ChangeWhileReading(
+            c => c.Find(".data-grid-sort-button").Click(),
+            """{"version":1,"columnWidths":{"name":200,"gone":1},"sort":{"columnId":"name","direction":"descending"}}""");
+        Assert.Equal("ascending", cut.Find(".data-table-head .data-table-th[data-col='0']").GetAttribute("aria-sort"));
+        Assert.Equal("alice@example.com", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[1]));
+        Assert.Contains("200px", cut.Markup);
+        Assert.Contains("ascending", Writes.Last());
+        Assert.All(Writes, w => Assert.Contains("\"name\":200", w)); // nothing is saved over the view before it is read
+    }
+
+    [Fact]
+    public async Task A_Column_Hidden_While_The_Saved_View_Is_Read_Stays_Hidden()
+    {
+        var cut = await ChangeWhileReading(
+            c => c.Find(".data-grid-column-visibility input").Change(false),
+            """{"version":1,"columnWidths":{"gone":1},"hiddenColumnIds":[]}""");
+        Assert.False(cut.Find(".data-grid-column-visibility input").HasAttribute("checked"));
+        Assert.DoesNotContain("bob@example.com", cut.Markup);
+        Assert.Contains("\"hiddenColumnIds\":[\"email\"]", Writes.Last());
+    }
+
+    [Fact]
+    public async Task A_Column_Resized_While_The_Saved_View_Is_Read_Keeps_Its_Width()
+    {
+        var cut = await ChangeWhileReading(
+            c => c.Find(".data-grid-resize-handle").KeyDown("ArrowRight"),
+            """{"version":1,"columnWidths":{"name":400,"gone":1}}""");
+        Assert.Equal("136", cut.Find(".data-grid-resize-handle").GetAttribute("aria-valuenow"));
+        Assert.Contains("\"name\":136", Writes.Last());
+    }
+
+    [Fact]
+    public async Task A_Column_Moved_While_The_Saved_View_Is_Read_Stays_Moved()
+    {
+        var read = Dom.Setup<string?>("readStorage", _ => true);
+        DefaultWaitTimeout = System.TimeSpan.FromSeconds(60);
+        var used = new TaskCompletionSource();
+        var cut = Render(MovableColumns, Rows3, p => p
+            .Add(x => x.StorageKey, "lily-dg-early-order")
+            .Add(x => x.OnViewRestore, (DataGridViewStateReport _) => used.TrySetResult()));
+        cut.Find(".data-table-head .data-table-th[data-col='1']").DragStart();
+        cut.Find(".data-table-head .data-table-th[data-col='0']").Drop();
+        read.SetResult("""{"version":1,"columnWidths":{"gone":1},"columnOrder":["c","a","b"]}""");
+        await used.Task.WaitAsync(System.TimeSpan.FromSeconds(30));
+        await cut.InvokeAsync(() => { });
+        Assert.Equal("b1", Text(BodyRows(cut)[0].QuerySelectorAll(".data-table-td")[0]));
+        Assert.Contains("\"columnOrder\":[\"b\",\"a\",\"c\"]", Writes.Last());
+    }
+
     [Fact]
     public void P80_T5_A_Removed_Column_And_A_Bad_Width_Are_Dropped_And_The_Rest_Kept()
     {
