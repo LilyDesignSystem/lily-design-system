@@ -347,6 +347,20 @@ bin/test          # required files across the repo, components, and subprojects
 bin/check-links   # every relative markdown link resolves
 ```
 
+## Try a change before its release
+
+CI keeps the packages whose finished work is not on npm yet for 14 days. You need a GitHub account:
+
+```sh
+gh run list --repo LilyDesignSystem/lily-design-system --workflow CI --branch main --status success
+gh run download <run id> --repo LilyDesignSystem/lily-design-system --name unreleased-packages
+npm install ./lilydesignsystem-themes-0.18.1.tgz
+```
+
+A run has them only when its change reached a package; take the newest that does. The `README.md` beside the files names the commit
+and what is new. They keep the version number of the last release and carry no provenance, so use them to try a change, never in
+production.
+
 ## Upgrading
 
 Lily follows [Semantic Versioning](https://semver.org/) and is pre-1.0, so minor

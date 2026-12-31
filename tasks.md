@@ -1968,6 +1968,8 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
 - [ ] **P107-T13 (P3) Try unreleased packages before npm.** After a green run on `main`, CI keeps the packed tarballs of the
       packages with unreleased changes as artifacts for 14 days, so an adopter can test before a release. Say that they
       carry no provenance and are not for production. Verify: one adopter installs one and reports.
+      _(2026-12-31: `bin/pack-unreleased` runs in `consumer-smoke` on `main`, and INSTALL.md says how to get the files. Left: an adopter's
+      report.)_
 - [ ] **P107-T14 (P1) Move the helpers to core.** Blocked on the maintainer publishing `@lilydesignsystem/core` 0.1.0 once by hand and
       adding its trusted publisher; then remove it from `bin/release-holds.json` and `UNPUBLISHED` in `bin/sync-special-files`.
       Svelte first, then React, then the other TypeScript catalogs, one release each. Verify: each package's tests unchanged and

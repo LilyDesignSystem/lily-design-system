@@ -576,6 +576,18 @@ jobs:
           df -h / | tail -1
       # The headless and helper packages built with plain npm, as a consumer would, then bin/smoke-packages.
       - run: bin/ci --job consumer-smoke
+      # What is finished but not released, for an adopter to try before the release (INSTALL.md; tasks.md P107-T13).
+      - name: Pack the unreleased packages
+        if: github.ref == 'refs/heads/main'
+        run: bin/pack-unreleased "$RUNNER_TEMP/unreleased-packages"
+      - name: Keep the unreleased packages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: unreleased-packages
+          path: ${{ runner.temp }}/unreleased-packages
+          if-no-files-found: error
+          retention-days: 14
 
   shadcn-registry:
     # P16-T5: `npx shadcn add` against Lily's shadcn registry

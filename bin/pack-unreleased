@@ -1,0 +1,79 @@
+#!/usr/bin/env node
+// bin/pack-unreleased <directory> — pack every npm package that has finished work not yet released (tasks.md P107-T13).
+//
+// The CI job consumer-smoke runs this after its own checks and keeps the directory for 14 days as the artifact
+// "unreleased-packages", so that an adopter can try a change before its release (INSTALL.md). A package is taken when its
+// CHANGELOG.md has entries under "## Unreleased" (bin/list-unreleased) and it is not in bin/release-holds.json. The tarballs
+// keep the version of the last release, carry no provenance and are not for production; the README.md beside them says so.
+//
+// A package without its dist/ is built first with bin/build-packages, which installs in the package and then deletes its
+// node_modules. Outside CI it is named instead, and nothing is packed.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const top = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const json = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+/** The npm packages with unreleased entries, each with its directory and those entries. */
+export async function unreleased(root = top) {
+    const { packages, releaseHolds } = await import("./check-registry-versions");
+    const { entries } = await import("./list-unreleased");
+    const held = releaseHolds();
+    return packages()
+        .filter((p) => p.registry === "npm")
+        .map((p) => ({ id: p.id, version: p.version, dir: path.dirname(p.file) }))
+        .filter((p) => !held.has(p.dir) && fs.existsSync(path.join(root, p.dir, "CHANGELOG.md")))
+        .map((p) => ({ ...p, entries: entries(fs.readFileSync(path.join(root, p.dir, "CHANGELOG.md"), "utf8")) }))
+        .filter((p) => p.entries.length > 0);
+}
+
+/** Does the package have a build whose output is not there? */
+export const needsBuild = (dir) => Boolean(json(path.join(dir, "package.json")).scripts?.build) && !fs.existsSync(path.join(dir, "dist"));
+
+/** Where a package is packed: an Angular package is the one ng-packagr writes to dist/. */
+export function packedFrom(dir) {
+    const inner = path.join(dir, "dist", "package.json");
+    return fs.existsSync(inner) && json(inner).name === json(path.join(dir, "package.json")).name ? path.join(dir, "dist") : dir;
+}
+
+/** The note that travels with the tarballs. */
+export function readme(list, commit) {
+    return [
+        "# Unreleased Lily packages",
+        "",
+        `Packed from commit ${commit}. Each package keeps the version number of its last release, so go by the commit, not the`,
+        "version. These files are for trying a change before its release. They carry no provenance: do not use them in production.",
+        "",
+        "Install one from its file, for example `npm install ./lilydesignsystem-themes-0.18.1.tgz`.",
+        "",
+        ...list.flatMap((p) => [`## ${p.id}`, "", `File: ${p.tarball}`, "", ...p.entries.map((e) => `- ${e.text}`), ""]),
+    ].join("\n");
+}
+
+async function main() {
+    const out = process.argv[2];
+    if (process.argv.length !== 3 || out.startsWith("-")) {
+        console.error("usage: bin/pack-unreleased <directory>");
+        process.exit(2);
+    }
+    const list = await unreleased();
+    const unbuilt = list.map((p) => p.dir).filter((dir) => needsBuild(path.join(top, dir)));
+    if (unbuilt.length > 0 && !process.env.CI) {
+        console.error(`pack-unreleased: build these first (in CI they are built here):\n  ${unbuilt.join("\n  ")}`);
+        process.exit(1);
+    }
+    if (unbuilt.length > 0) execFileSync(path.join(top, "bin/build-packages"), unbuilt, { cwd: top, stdio: "inherit" });
+    fs.mkdirSync(out, { recursive: true });
+    for (const p of list) {
+        const args = ["pack", "--json", "--pack-destination", path.resolve(out)];
+        const packed = JSON.parse(execFileSync("npm", args, { cwd: packedFrom(path.join(top, p.dir)), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+        p.tarball = (Array.isArray(packed) ? packed[0] : Object.values(packed)[0]).filename;
+    }
+    const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: top, encoding: "utf8" }).trim();
+    fs.writeFileSync(path.join(out, "README.md"), readme(list, commit));
+    console.log(`pack-unreleased: ${list.length} packages in ${out}`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) await main();

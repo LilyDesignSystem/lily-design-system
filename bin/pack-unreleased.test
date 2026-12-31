@@ -1,0 +1,46 @@
+#!/usr/bin/env node
+// bin/pack-unreleased.test — the right packages are taken, an Angular package is packed from dist/, and CI keeps the result.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { pathToFileURL } = require("node:url");
+
+const top = path.resolve(__dirname, "..");
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pack-unreleased-"));
+const put = (file, data) => {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), typeof data === "string" ? data : JSON.stringify(data));
+};
+(async () => {
+    const { needsBuild, packedFrom, readme, unreleased } = await import(pathToFileURL(path.join(__dirname, "pack-unreleased")).href);
+
+    const held = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, "release-holds.json"), "utf8")));
+    for (const p of await unreleased()) {
+        assert.ok(p.id.startsWith("@lilydesignsystem/"), `${p.id} is not an npm package`);
+        assert.ok(!held.includes(p.dir), `${p.dir} is held`);
+        assert.match(fs.readFileSync(path.join(top, p.dir, "CHANGELOG.md"), "utf8"), /^## \[?Unreleased/im);
+    }
+
+    put("ng/package.json", { name: "@x/ng", scripts: { build: "x" } });
+    assert.ok(needsBuild(path.join(dir, "ng")), "a build without output is needed");
+    put("ng/dist/package.json", { name: "@x/ng" });
+    assert.ok(!needsBuild(path.join(dir, "ng")));
+    assert.equal(packedFrom(path.join(dir, "ng")), path.join(dir, "ng/dist"));
+    put("esm/package.json", { name: "@x/esm" });
+    put("esm/dist/package.json", { type: "module" });
+    assert.ok(!needsBuild(path.join(dir, "esm")), "a package without a build is ready");
+    assert.equal(packedFrom(path.join(dir, "esm")), path.join(dir, "esm"));
+
+    const note = readme([{ id: "@x/esm", tarball: "x-esm-1.0.0.tgz", entries: [{ text: "**Added:** one" }] }], "abc123");
+    assert.match(note, /commit abc123[^]*do not use them in production[^]*x-esm-1\.0\.0\.tgz[^]*- \*\*Added:\*\* one/);
+
+    const job = fs.readFileSync(path.join(top, ".github/workflows/ci.yml"), "utf8").split("\n  consumer-smoke:\n")[1].split(/\n  [a-z-]+:\n/)[0];
+    assert.match(job, /bin\/ci --job consumer-smoke[^]*bin\/pack-unreleased[^]*name: unreleased-packages[^]*retention-days: 14/);
+    console.log("pack-unreleased.test: OK");
+})()
+    .catch((error) => {
+        console.error(error);
+        process.exitCode = 1;
+    })
+    .finally(() => fs.rmSync(dir, { recursive: true, force: true }));
