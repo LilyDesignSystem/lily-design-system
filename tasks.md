@@ -35,7 +35,9 @@ among them (table sorting, and the `dial` and `progress-circle` drawing).
 **Failing.** The weekly browser suites fail in the SvelteKit example app (P110-T1). A push to `main` does not run the
 failing spec, so CI on `main` is green all the same.
 
-**Next, in order:** P110-T1 (no decision needed), then P110-T2 and T3 once the maintainer approves.
+**Also open:** 16 Dependabot alerts (P110-T4).
+
+**Next, in order:** P110-T1 and T4 (no decision needed), then P110-T2 and T3 once the maintainer approves.
 
 ## Release handoff — 2026-12-29
 
@@ -1969,3 +1971,10 @@ What was left after the audit of 31 December 2026 (Phase 108, all done).
       Action: Approve the release of Blazor data grid 0.13.1.
       Advice: release it soon after P110-T2, on its own.
       Blocks: Blazor data grid users getting these three fixes.
+- [ ] **P110-T4 (P2) Settle the 16 Dependabot alerts on `html-minifier-terser`.** Opened 2026-12-30: 4 high and 12 moderate,
+      all on 6.1.0 as a development dependency in `lily-design-system-angular-headless/pnpm-lock.yaml` and
+      `lily-design-system-angular-headless-identifiers/pnpm-lock.yaml`, with no patched version published. Both lockfiles get
+      it through `html-webpack-plugin` 5.6.8 and the webpack minimiser plugins. See whether those can be left out of the
+      install; if not, ask the maintainer whether to dismiss the alerts, saying that no released package ships it.
+      Verify: `gh api 'repos/LilyDesignSystem/lily-design-system/dependabot/alerts?state=open'` is empty, and both packages'
+      tests pass.
