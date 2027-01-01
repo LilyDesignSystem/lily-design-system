@@ -2,7 +2,7 @@
 
 <!-- Written by bin/list-open-decisions from tasks.md. Do not edit: change the task. -->
 
-What waits for the maintainer: 11 things that only a person can do, and 35 questions. Each has the advice of whoever wrote
+What waits for the maintainer: 13 things that only a person can do, and 35 questions. Each has the advice of whoever wrote
 the task. The number leads to the whole story in [tasks.md](../tasks.md). To answer, write the choice in the task, or tell
 an agent "P22-T3: no".
 
@@ -35,6 +35,12 @@ an agent "P22-T3: no".
 - **P107-T14** Publish `@lilydesignsystem/core` 0.1.0 by hand once, then add its trusted publisher on npm.
   - Advice: do this first of all: it unblocks the most work.
   - Unblocks: the move of nine catalogs' helpers to one core.
+- **P110-T2** Approve the production deployment of Publish run 52961028442.
+  - Advice: approve it: it carries the fix for the audit's only P0, and P110-T3's faults are no worse than in 0.12.2.
+  - Unblocks: people with a strict Content Security Policy getting the fix; P110-T3.
+- **P110-T3** Approve the release of Blazor data grid 0.13.1.
+  - Advice: release it soon after P110-T2, on its own.
+  - Unblocks: Blazor data grid users getting these three fixes.
 - **P73-T5** Look at the npm and NuGet publishing settings once and confirm that they name `publish.yml` and `production`.
   - Advice: an agent confirmed on 2026-12-31 that `production` needs your review; the registries' own pages need your login.
 - **P95-T13** Read the two United Nations style pages in a browser, since both refuse automated reading.

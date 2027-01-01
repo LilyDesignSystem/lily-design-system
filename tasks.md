@@ -19,6 +19,24 @@ Rules for the executing agent:
   something the spec claims, update `spec/index.md` (and the relevant
   `spec/{topic}/index.md`) in the same commit.
 
+## Handoff — 2027-01-01
+
+This is the newest handoff. It covers the work after the audit of 31 December 2026
+([docs/audits/2026-12-31.md](docs/audits/2026-12-31.md)); the older sections below are history.
+
+**State.** Every audit finding is fixed on `main` (P108-T1 to T15, in [tasks-archive.md](tasks-archive.md)). CI run
+53110244967 passed for `d8a91a76f6`, the commit this handoff was written on. Nothing of that work is half-edited. More than
+one session commits to this repository: fetch before you start, work in your own worktree and commit only your own changes.
+
+**Not released yet.** The fixes for the audit's P0 wait in a publish run for approval (P110-T2). Three later Blazor data
+grid fixes are in no release (P110-T3). Many other packages have `## Unreleased` changelog entries, `Blazor.Headless`
+among them (table sorting, and the `dial` and `progress-circle` drawing).
+
+**Failing.** The weekly browser suites fail in the SvelteKit example app (P110-T1). A push to `main` does not run the
+failing spec, so CI on `main` is green all the same.
+
+**Next, in order:** P110-T1 (no decision needed), then P110-T2 and T3 once the maintainer approves.
+
 ## Release handoff — 2026-12-29
 
 See Phase 104 for 0.12.0. The maintainer has kept publishing and deployment on hold while local fixes continue. The 17 December notes below are historical.
@@ -1915,3 +1933,39 @@ P73-T2 (smoke tests); P85-T28 (affected-only CI); P50-T27 (pause new components)
       Blocks: the move of nine catalogs' helpers to one core.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P107-T6, P107-T7, P107-T9, P107-T11, P107-T12, P107-T10, P107-T5._
+
+## Phase 110 — Handoff on 1 January 2027
+
+What was left after the audit of 31 December 2026 (Phase 108, all done).
+
+- [ ] **P110-T1 (P1) Fix the SvelteKit example's overflow menu tests.** In
+      [example browser suites run 53104433602](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/53104433602)
+      (`033a026fe5`) two tests of `lily-design-system-svelte-sveltekit-examples/e2e/button-overflow.spec.ts` failed in Chromium,
+      Firefox and WebKit; 6,988 others passed. Line 56: after the window widens from 320 to 1280 pixels, the "More actions"
+      button is still there. Line 68: after End and a narrower window, no "Delete" button is found to hold focus. Page:
+      `src/routes/button-overflow/+page.svelte` in that app; recipe:
+      [docs/patterns/button-overflow](docs/patterns/button-overflow/index.md). The tests came in `d4c7097103` (2026-12-30), after
+      the last passing weekly run (2026-12-28), and `bin/ci`'s push job does not list them. Not yet reproduced locally, and the
+      cause is unknown. In the same run `e2e/report-a-streetlight.spec.ts:78` was flaky in Firefox: the "Check your report"
+      heading did not appear.
+      Verify: `gh workflow run example-browser-suites.yml --ref main` passes, and the overflow spec passed in it.
+- [ ] **P110-T2 (P0) Release the audit fixes: 17 Blazor helpers and 6 Alpine packages.** Versions are in release commit
+      `26bb29a218`. [Publish run 52961028442](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52961028442)
+      (`real=true`, `target=both`, commit `42ce2b98cd`, CI green) has waited for `production` approval since 2026-12-31;
+      GitHub fails a job not approved in 30 days. `GOVERNANCE.md` leaves that approval to a person. Nothing is published yet.
+      After it: check the new versions with `bin/verify-published`, `npm view` and nuget.org (allow 10 minutes or more, and never
+      publish again because a page is missing), then `pnpm install --lockfile-only` and `bin/check-lockfiles`. The changelogs
+      date the versions 2026-12-31. Data grid 0.13.0 says a script error now reaches your app, which is not true of its saved
+      view until P110-T3. MAUI and `core` are held back.
+      Verify: each of the 23 versions is listed on its registry, and the lockfile check passes.
+      Action: Approve the production deployment of Publish run 52961028442.
+      Advice: approve it: it carries the fix for the audit's only P0, and P110-T3's faults are no worse than in 0.12.2.
+      Blocks: people with a strict Content Security Policy getting the fix; P110-T3.
+- [ ] **P110-T3 (P1) Release the Blazor data grid 0.13.1.** It carries P108-T10, T14 and T15, which are on `main` under
+      `## Unreleased` in its `CHANGELOG.md`: an early change is no longer overwritten by the saved view, saved-view errors
+      reach the app, and a replaced `StorageKey` does not show the old key's view. Do it after P110-T2: set the version in the
+      `.csproj`, date the changelog, regenerate, get CI green, dry-run `publish.yml`, then ask for the real run.
+      Verify: `bin/verify-published` finds 0.13.1.
+      Action: Approve the release of Blazor data grid 0.13.1.
+      Advice: release it soon after P110-T2, on its own.
+      Blocks: Blazor data grid users getting these three fixes.
