@@ -15,6 +15,13 @@ const actions = [
 const toolbar = (page: Page) => page.getByRole("toolbar", { name: "Document actions" });
 const more = (page: Page) => page.getByRole("button", { name: "More actions" });
 
+/**
+ * Small button text, so every action fits the bar at 1280px whatever the system's fonts. The page caps the bar's width, and
+ * with Linux's wider fonts the six actions at the theme's size do not fit in it, so "More actions" rightly stays.
+ */
+const smallText = (page: Page) =>
+    page.addStyleTag({ content: ".button-overflow button { font-size: 0.75rem !important; }" });
+
 /** The names in the bar, then the names in the menu, in order. */
 async function names(page: Page) {
     const bar = await toolbar(page).locator(":scope > .tool-bar-button").allTextContents();
@@ -57,6 +64,7 @@ test("the menu appears only when something does not fit, and its items act", asy
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto("/button-overflow");
     await page.waitForLoadState("networkidle");
+    await smallText(page);
     await more(page).click();
     await page.getByRole("menuitem", { name: "Delete" }).click();
     await expect(page.getByRole("status")).toHaveText("You chose: Delete");
@@ -71,6 +79,7 @@ test("arrow keys reach More, and a focused button that moves leaves focus on it"
     await page.setViewportSize({ width: 1280, height: 700 });
     await page.goto("/button-overflow");
     await page.waitForLoadState("networkidle");
+    await smallText(page);
     await toolbar(page).getByRole("button", { name: "Save draft" }).focus();
     await page.keyboard.press("End");
     await expect(toolbar(page).getByRole("button", { name: "Delete" })).toBeFocused();
