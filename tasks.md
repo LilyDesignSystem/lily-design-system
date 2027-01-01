@@ -32,12 +32,10 @@ one session commits to this repository: fetch before you start, work in your own
 grid fixes are in no release (P110-T3). Many other packages have `## Unreleased` changelog entries, `Blazor.Headless`
 among them (table sorting, and the `dial` and `progress-circle` drawing).
 
-**Failing.** The weekly browser suites fail in the SvelteKit example app (P110-T1). A push to `main` does not run the
-failing spec, so CI on `main` is green all the same.
+**Since this was written.** P110-T1 (the weekly browser suites' SvelteKit failure) and P110-T4 (the 16 Dependabot
+alerts) are done.
 
-**Also open:** 16 Dependabot alerts (P110-T4).
-
-**Next, in order:** P110-T1 and T4 (no decision needed), then P110-T2 and T3 once the maintainer approves.
+**Next:** P110-T2 and T3, once the maintainer approves.
 
 ## Release handoff — 2026-12-29
 
@@ -1940,17 +1938,6 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P
 
 What was left after the audit of 31 December 2026 (Phase 108, all done).
 
-- [ ] **P110-T1 (P1) Fix the SvelteKit example's overflow menu tests.** In
-      [example browser suites run 53104433602](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/53104433602)
-      (`033a026fe5`) two tests of `lily-design-system-svelte-sveltekit-examples/e2e/button-overflow.spec.ts` failed in Chromium,
-      Firefox and WebKit; 6,988 others passed. Line 56: after the window widens from 320 to 1280 pixels, the "More actions"
-      button is still there. Line 68: after End and a narrower window, no "Delete" button is found to hold focus. Page:
-      `src/routes/button-overflow/+page.svelte` in that app; recipe:
-      [docs/patterns/button-overflow](docs/patterns/button-overflow/index.md). The tests came in `d4c7097103` (2026-12-30), after
-      the last passing weekly run (2026-12-28), and `bin/ci`'s push job does not list them. Not yet reproduced locally, and the
-      cause is unknown. In the same run `e2e/report-a-streetlight.spec.ts:78` was flaky in Firefox: the "Check your report"
-      heading did not appear.
-      Verify: `gh workflow run example-browser-suites.yml --ref main` passes, and the overflow spec passed in it.
 - [ ] **P110-T2 (P0) Release the audit fixes: 17 Blazor helpers and 6 Alpine packages.** Versions are in release commit
       `26bb29a218`. [Publish run 52961028442](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52961028442)
       (`real=true`, `target=both`, commit `42ce2b98cd`, CI green) has waited for `production` approval since 2026-12-31;
@@ -1971,10 +1958,5 @@ What was left after the audit of 31 December 2026 (Phase 108, all done).
       Action: Approve the release of Blazor data grid 0.13.1.
       Advice: release it soon after P110-T2, on its own.
       Blocks: Blazor data grid users getting these three fixes.
-- [ ] **P110-T4 (P2) Settle the 16 Dependabot alerts on `html-minifier-terser`.** Opened 2026-12-30: 4 high and 12 moderate,
-      all on 6.1.0 as a development dependency in `lily-design-system-angular-headless/pnpm-lock.yaml` and
-      `lily-design-system-angular-headless-identifiers/pnpm-lock.yaml`, with no patched version published. Both lockfiles get
-      it through `html-webpack-plugin` 5.6.8 and the webpack minimiser plugins. See whether those can be left out of the
-      install; if not, ask the maintainer whether to dismiss the alerts, saying that no released package ships it.
-      Verify: `gh api 'repos/LilyDesignSystem/lily-design-system/dependabot/alerts?state=open'` is empty, and both packages'
-      tests pass.
+
+_Done, now in [tasks-archive.md](tasks-archive.md): P110-T1, P110-T4._
