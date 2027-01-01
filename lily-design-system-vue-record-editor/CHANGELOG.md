@@ -5,6 +5,9 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
+  followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
+
 ## 0.1.0 — Unreleased
 
 - `createRecordDraft(fields, values, { baseline })`, `reset(values, { baseline })`, `context.baseline`, `maxItemCodePoints(…, { parse })` and `draft.reject(errors)`, and `draft.accept(values)` for part of a draft saved (P85-T2, P85-T14, from the Roadmaps integration).

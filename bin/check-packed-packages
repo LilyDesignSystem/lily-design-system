@@ -67,14 +67,14 @@ function imports(text) {
 }
 
 /** The file that a relative import means, as Node, a bundler or TypeScript finds it. */
-function resolves(files, from, to, bundled, loose) {
+function resolves(files, from, to, bundled) {
     const at = path.posix.normalize(path.posix.join(path.posix.dirname(from), to));
     if (files.has(at)) return true;
     const types = /\.d\.[mc]?ts$/.test(from) || /\.ts$/.test(from);
     const stem = at.replace(/\.[mc]?js$/, "");
     if (
         types &&
-        (loose || stem !== at) &&
+        stem !== at && // TypeScript's "nodenext" adds no extension (tasks.md P109-T1)
         [".d.ts", ".ts", ".d.mts", "/index.d.ts", "/index.ts"].some((end) => files.has(stem + end))
     )
         return true;
@@ -113,8 +113,6 @@ function problems(manifest, files, read, others = new Map()) {
     for (const entry of new Set(entries.filter(Boolean).map(strip)))
         if (![...files].some((file) => matches(entry, file)))
             found.push(`package.json names ${entry}, which is not in the package`);
-    // vue-tsc writes declarations without file extensions, which TypeScript's "nodenext" cannot follow (tasks.md P73-T2).
-    const loose = declared.has("vue") && !declared.has("react");
     const sources = forBundler(manifest.exports).map(
         (file) => path.posix.dirname(strip(file)) + "/",
     );
@@ -128,7 +126,6 @@ function problems(manifest, files, read, others = new Map()) {
                         file,
                         to,
                         /\.(svelte|vue)$/.test(file) || sources.some((dir) => file.startsWith(dir)),
-                        loose,
                     )
                 )
                     found.push(`${file} imports ${to}, which is not in the package`);

@@ -21,6 +21,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { nameDeclarationImports } from "../shared/declaration-imports.mjs";
+
 const root = path.dirname(fileURLToPath(import.meta.url));
 const componentsDir = path.join(root, "components");
 
@@ -78,6 +80,7 @@ const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: "inherit"
 
 run("npx", ["--no", "--", "vite", "build", "--config", "vite.lib.config.ts"]);
 run("npx", ["--no", "--", "vue-tsc", "-p", "tsconfig.lib.json", "--emitDeclarationOnly"]);
+nameDeclarationImports(path.join(root, "dist"));
 
 // `files` ships only `dist/`, so an empty bundle would publish a package
 // that installs and exports nothing.

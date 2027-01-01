@@ -6,6 +6,9 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
+  followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
+
 ## 0.4.0 — 2026-12-16
 
 - Released to npm `latest` with the changes made in `lily-design-system-vue-share-picker/` since 0.3.2; see the monorepo history for this directory.

@@ -7595,3 +7595,10 @@ P88-T2, P90-T1 and P90-T3.
       a bare `<button>`, is now checked by `bin/check-theme-entries`: a smallest size only, for the reader's target size.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P93-T3, P93-T4, P93-T5, P93-T6, P93-T7._
+
+## Phase 109 — Types that resolve (2026-12-31)
+
+- [x] P109-T1 **Vue and Solid types under `nodenext`.** Done 2027-01-01: the declarations of 36 packages imported files without an
+      extension, which TypeScript's `nodenext` cannot follow, so with `skipLibCheck` their props were `any` and nothing was said.
+      `shared/declaration-imports.mjs` runs in the 46 builds, and `bin/check-packed-packages` fails on such an import. It reaches
+      adopters with each package's next release.

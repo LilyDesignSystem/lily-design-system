@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Vue and Solid packages):** the type declarations name each file they import in full, so TypeScript's `nodenext` can follow them. Without an error, props had been `any` there.
+
 - **Added (releases):** a CycloneDX bill of materials for each npm and NuGet package, kept with each publish run, and `bin/verify-published --provenance`, which checks where the npm packages were built.
 
 - **Added (Svelte packages):** each of the 24 ships an agent skill, `skills/lily-svelte-{package}/SKILL.md`, written from its own code, so an assistant gets guidance for the installed version.

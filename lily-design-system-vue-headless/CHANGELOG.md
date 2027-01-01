@@ -5,6 +5,8 @@ and the package follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
+  followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
 - **Added:** sorting on the five table header cells: `aria-sort`, `data-sort-order` and a sort button.
 
 - **Fixed:** `progress-circle` drew as empty at every value in the reference themes. It now sets `--progress` (0–100, how far through its range), which they draw; a `style` you pass is kept (in Angular, on the host element).

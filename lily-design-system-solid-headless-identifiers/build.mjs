@@ -14,6 +14,7 @@ import { fileURLToPath } from "node:url";
 
 import solid from "@solidjs/vite-plugin";
 import { build } from "vite";
+import { nameDeclarationImports } from "../shared/declaration-imports.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const componentsDir = path.join(root, "components");
@@ -77,6 +78,7 @@ execFileSync("npx", ["--no", "--", "tsc", "-p", "tsconfig.build.json"], {
     cwd: root,
     stdio: "inherit",
 });
+nameDeclarationImports(path.join(root, "dist"));
 
 await build({
     root,

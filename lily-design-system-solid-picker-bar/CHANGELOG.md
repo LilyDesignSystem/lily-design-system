@@ -13,6 +13,11 @@ Release highlights and project news: [NEWS.md](NEWS.md).
 
 Lily™ and Lily Design System™ are trademarks.
 
+## Unreleased
+
+- **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
+  followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
+
 ## 0.6.0 — 2026-12-14
 
 - **Added:** the default `themes` list has 67 entries: it gains "NHS Wales DHCW Light" (`united-kingdom-national-health-service-wales-dhcw-design-system`), the DHCW Design System theme, and "NHS Wales DHCW Dark" (`united-kingdom-national-health-service-wales-dhcw-design-system-dark`), its dark companion from the dark theme of DHCW's roadmaps app, sorted with the rest by the name shown. Their stylesheets are in `@lilydesignsystem/themes` 0.13.0. Pickers: `theme-picker`.
