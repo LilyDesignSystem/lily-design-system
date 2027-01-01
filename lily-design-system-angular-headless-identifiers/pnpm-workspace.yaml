@@ -29,3 +29,6 @@ overrides:
   # Storybook's dev server only; the Angular CLI path already resolves
   # the patched 8.x.
   "@storybook/builder-webpack5>webpack-dev-middleware": "^7.4.6"
+  # Dependabot html-minifier-terser alerts (2027-01-01, P110-T4): every release has them, so it is left out. html-webpack-plugin
+  # loads it only to minify, which .storybook/main.ts turns off.
+  "html-minifier-terser": "-"
