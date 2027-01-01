@@ -1,7 +1,7 @@
 // The imports of a built declaration are named so that TypeScript's "nodenext" can follow them (tasks.md P109-T1).
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { nameImports } from "./declaration-imports.mjs";
+import { nameImports } from "../shared/declaration-imports.mjs";
 
 const there = new Set(["./cells.d.ts", "./Grid.vue.d.ts", "../parts/index.d.ts", "./index.d.ts"]);
 const named = (text) => nameImports(text, (to) => there.has(to));

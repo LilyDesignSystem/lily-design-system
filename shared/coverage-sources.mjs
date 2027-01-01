@@ -8,6 +8,7 @@ const tooling = new Set([
     "blazor-module-page.mjs",
     "clinical-transitions.ts",
     "coverage-sources.mjs",
+    "declaration-imports.mjs",
     "fast-check-seed.setup.ts",
     "stryker.config.mjs",
     "vitest.bench.config.ts",
