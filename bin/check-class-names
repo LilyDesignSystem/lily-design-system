@@ -11,6 +11,8 @@
 // class leads the root's classes). It cannot tell that list is the root element's; that needs a
 // rendered DOM and is covered by the per-component tests.
 //
+// It also compares sub-classes with the Svelte reference (see SUB_PORTS below).
+//
 // A component can be exempted per library in EXEMPT (with the reason): Web Components skips the
 // 35 permanently excluded components, which have no implementation file.
 //
@@ -137,6 +139,65 @@ for (const f of FRAMEWORKS) {
     }
 }
 
+// Sub-classes (tasks.md P96-T76): every "{slug}-part" class the Svelte component renders is also in the frameworks' own
+// implementations, written out or built from the slug and a quoted part. The HTML and Alpine snippets are markup the
+// adopter writes, and show only some of the optional parts, so they are not compared. This reads source, not a rendered page.
+const SUB_PORTS = ["react", "solid", "vue", "angular", "blazor", "nunjucks", "web-components"];
+// "library slug part": why the port does not render it. An entry that no longer differs fails.
+const SUB_EXEMPT = {
+    "web-components alert actions": "the consumer writes the actions row inside the element (P85-T7)",
+    "nunjucks alert-dialog title": "the caller writes the heading, as the macro's usage shows",
+    "nunjucks alert-dialog description": "the caller writes the message, as the macro's usage shows",
+    "nunjucks combobox status": "the consumer filters in the browser, so the consumer writes the count",
+    "nunjucks dropdown-menu trigger": "the macro is the popup alone; the consumer writes the trigger",
+    "nunjucks dropdown-menu popup": "the macro is the popup alone, and keeps the root class",
+    "nunjucks expander actions": "the consumer writes the controls beside the macro's output",
+    "nunjucks field error": "the caller writes the field's parts",
+    "nunjucks field error-prefix": "the caller writes the field's parts",
+    "nunjucks field required": "the caller writes the field's parts",
+    "nunjucks field optional": "the caller writes the field's parts",
+    "nunjucks field label": "the caller writes the field's parts",
+    "nunjucks field description": "the caller writes the field's parts",
+    "nunjucks repeatable-fieldset status": "a server round trip loads a new page, which announces no live region",
+};
+
+const slugs = new Set(components.map((c) => c.slug));
+const byId = Object.fromEntries(FRAMEWORKS.map((f) => [f.id, f]));
+const differing = new Set();
+let subClasses = 0;
+for (const c of components) {
+    const reference = byId.svelte.impl(c);
+    if (!exists(reference)) continue;
+    const svelte = stripComments(read(reference));
+    const named = new RegExp(`(?<![\\w-])${esc(c.slug)}-[a-z0-9]+(?:-[a-z0-9]+)*(?![\\w-])`, "g");
+    const parts = [...new Set(svelte.match(named) ?? [])].filter(
+        (token) =>
+            !slugs.has(token) &&
+            new RegExp(`class[^\\n]{0,120}(?<![\\w-])${token}(?![\\w-])`).test(svelte),
+    );
+    subClasses += parts.length;
+    for (const id of SUB_PORTS) {
+        const p = byId[id].impl(c);
+        if (!parts.length || !exists(p)) continue;
+        const body = stripComments(read(p));
+        const built = new RegExp(`${esc(c.slug)}-(\\$\\{|\\{\\{|" ?[+~]|' ?[+~]|@)`).test(body);
+        for (const token of parts) {
+            const part = token.slice(c.slug.length + 1);
+            if (body.includes(token)) continue;
+            const quoted = [part, part.replace(/-response$/, "")].some((word) =>
+                new RegExp(`["'\`]${word}["'\`]|\\b${word}\\b\\s*[:,]`).test(body),
+            );
+            if (built && quoted) continue;
+            const key = `${id} ${c.slug} ${part}`;
+            differing.add(key);
+            if (!SUB_EXEMPT[key]) gaps.push([id, c.slug, `no \`${token}\`, which Svelte renders, in ${p}`]);
+        }
+    }
+}
+for (const key of Object.keys(SUB_EXEMPT))
+    if (!differing.has(key))
+        gaps.push([key.split(" ")[0], key.split(" ")[1], `"${key}" no longer differs: remove it from SUB_EXEMPT`]);
+
 console.log("library          checked    ok  skipped");
 for (const [id, r] of Object.entries(perLib)) {
     console.log(
@@ -151,4 +212,6 @@ if (gaps.length) {
         console.log(`  … ${gaps.length - 25} more (use --list)`);
     process.exit(1);
 }
-console.log("\nbin/check-class-names: OK — every checked implementation carries its base class.");
+console.log(
+    `\nbin/check-class-names: OK — every checked implementation carries its base class, and the frameworks have Svelte's ${subClasses} sub-classes (${Object.keys(SUB_EXEMPT).length} left to the consumer).`,
+);

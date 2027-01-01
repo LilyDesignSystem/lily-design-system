@@ -7,6 +7,8 @@ The canonical monorepo history is in the root
 
 ## Unreleased
 
+- **Added:** `controlsHtml` on the `videoPlayer` macro, for your own controls in `.video-player-controls` (tasks.md P96-T76).
+
 - **Added:** sorting on the five table header cells: `aria-sort`, `data-sort-order` and a sort button.
 
 - **Fixed:** `progress-circle` drew as empty at every value in the reference themes. It now sets `--progress` (0–100, how far through its range), which they draw; a `style` you pass is kept (in Angular, on the host element).

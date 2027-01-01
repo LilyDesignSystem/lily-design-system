@@ -55,6 +55,17 @@ describe("video-player", () => {
         );
     });
 
+    it("puts controlsHtml in .video-player-controls after the video", () => {
+        const { document } = render("video-player", {
+            src: "/v.mp4",
+            label: "x",
+            controlsHtml: "<button>Play</button>",
+        });
+        const controls = document.querySelector(".video-player-controls");
+        expect(controls.previousElementSibling.tagName).toBe("VIDEO");
+        expect(controls.querySelector("button").textContent).toBe("Play");
+    });
+
     it("omits figcaption when no caption provided", () => {
         const { document } = render("video-player", { src: "/v.mp4", label: "x" });
         expect(document.querySelector("figcaption")).toBeNull();

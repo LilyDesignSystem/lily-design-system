@@ -12,6 +12,7 @@
     muted       boolean
     loop        boolean
     controls    boolean (default true)
+    controlsHtml string  your own controls, in .video-player-controls after the video
     captionText string
     captionHtml string
     classes     string
@@ -41,6 +42,7 @@
     {%- if controls %} controls{% endif %}
     playsinline
   ></video>
+  {%- if params.controlsHtml %}<div class="video-player-controls">{{ params.controlsHtml | safe }}</div>{% endif -%}
   {%- if params.captionHtml %}<figcaption class="video-player-caption">{{ params.captionHtml | safe }}</figcaption>{% elif params.captionText %}<figcaption class="video-player-caption">{{ params.captionText }}</figcaption>{% endif -%}
 </figure>
 {%- endmacro -%}

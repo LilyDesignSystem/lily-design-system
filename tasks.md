@@ -1734,27 +1734,6 @@ only when two applications write the same code.
       Decision: May the three practitioner themes keep 14px text for the whole page?
       Advice: no: set 16px and let staff choose `data-density="high"`, which is the rule for every other theme.
       Blocks: one rule for text size.
-- [ ] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
-      `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
-      render each component and compare with the Svelte catalog's classes.
-      First source scan done 2026-12-27 (45 components differed; most HTML and Alpine gaps are optional parts their snippets
-      do not show). Fixed the same day: `InfoState` had no sub-classes in React and Solid; `MenuGroup` showed no heading in
-      Angular and Blazor; Blazor `StatusLight` with no content was empty; `NewsletterSignup`'s email field had no name with
-      `method="post"` in Vue, Solid and Web Components; `government-banner-headline`, `newsletter-signup-input`,
-      `feature-photo` and Web Components `info-state` parts; Angular's patient summary `meta` and `warning`. Left:
-      Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
-      `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
-      Done since: `lily-byline`'s three parts, Angular `VideoPlayer` controls and caption classes, and `.alert-dialog-content`
-      in Nunjucks and HTML. Nunjucks `dropdown-menu` is the popup alone, so it keeps the root class only (the headless rule).
-      Form names compared too (2026-12-27): `SelectWithExtras` and `MultiSelectWithExtras` in Vue, Solid and Web
-      Components put `name` and `form` on the wrapper, not the `<select>`; fixed. The Nunjucks `selectWithExtras`,
-      `multiSelectWithExtras` and `dateField` had no `form`; added.
-      The HTML, Alpine and Nunjucks `field` parts are optional markup the consumer writes; found 2026-12-28 that their
-      wrapper never got the documented `data-invalid`, so their shared script sets it now.
-      Also fixed 2026-12-28: `go-to-top` and `section-link` had no `href` default in several ports (in React, Vue and
-      Solid an unfocusable `<a>`), and `section-list-item` had no `current` in React, Solid and Nunjucks.
-      Svelte now renders the `description-list` label (P104-T7). `lily-file-upload` reflects `drop-zone` and clears
-      `data-drag-over` when disabled. Its 12 tests and four Storybook stories passed.
 - [ ] P96-T63 Follow-ups to P96-T55 and T57: the Solid `/hidden-text-separators` e2e once a solid-headless release after
       0.7.0 is published; `bin/generate-examples` stops on "blazor check-list-item: `<Description>`"; the Alpine status
       lines still say "583 of 608"; the France component's slug and description say "identification" where INSEE says
@@ -1763,7 +1742,7 @@ only when two applications write the same code.
       components", are corrected. The Solid page and e2e are in
       (2026-12-31). Left: the France slug (a rename, so P87-T5) and the `lang` on labels.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P96-T1, P96-T2, P96-T3, P96-T4, P96-T5, P96-T6, P96-T7, P96-T8, P96-T9, P96-T10, P96-T11, P96-T12, P96-T13, P96-T14, P96-T15, P96-T16, P96-T17, P96-T18, P96-T19, P96-T20, P96-T21, P96-T22, P96-T23, P96-T24, P96-T25, P96-T26, P96-T27, P96-T28, P96-T30, P96-T33, P96-T34, P96-T35, P96-T36, P96-T37, P96-T38, P96-T39, P96-T41, P96-T42, P96-T43, P96-T45, P96-T46, P96-T47, P96-T53, P96-T54, P96-T55, P96-T57, P96-T72, P96-T60, P96-T61, P96-T68, P96-T69, P96-T73, P96-T70, P96-T75, P96-T77, P96-T64, P96-T65, P96-T66, P96-T67, P96-T71._
+_Done, now in [tasks-archive.md](tasks-archive.md): P96-T1, P96-T2, P96-T3, P96-T4, P96-T5, P96-T6, P96-T7, P96-T8, P96-T9, P96-T10, P96-T11, P96-T12, P96-T13, P96-T14, P96-T15, P96-T16, P96-T17, P96-T18, P96-T19, P96-T20, P96-T21, P96-T22, P96-T23, P96-T24, P96-T25, P96-T26, P96-T27, P96-T28, P96-T30, P96-T33, P96-T34, P96-T35, P96-T36, P96-T37, P96-T38, P96-T39, P96-T41, P96-T42, P96-T43, P96-T45, P96-T46, P96-T47, P96-T53, P96-T54, P96-T55, P96-T57, P96-T72, P96-T60, P96-T61, P96-T68, P96-T69, P96-T73, P96-T70, P96-T75, P96-T77, P96-T64, P96-T65, P96-T66, P96-T67, P96-T71, P96-T76._
 
 ## Phase 97 — Lessons from Cally (2026-12-18)
 

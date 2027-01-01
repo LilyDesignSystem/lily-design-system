@@ -6961,6 +6961,30 @@ behaviour, hide-on-scroll as a component feature.
       and `"warning"` were styled only by the four NHS Wales themes, so in the other 70 a Back or a Delete looked the same as
       the primary button; `--lily-success-text` replaces the success fill used as text (1.96:1 in `light`) and joins the
       contrast check; a pressed secondary button in the NHS Wales themes looks pressed.
+- [x] P96-T76 Audit the stable sub-classes of every component against rendered output, per catalog (found by P96-T75:
+      `Expander` had none in six). A source scan over-reports names built at run time (`cookie-banner-${kind}`), so
+      render each component and compare with the Svelte catalog's classes.
+      First source scan done 2026-12-27 (45 components differed; most HTML and Alpine gaps are optional parts their snippets
+      do not show). Fixed the same day: `InfoState` had no sub-classes in React and Solid; `MenuGroup` showed no heading in
+      Angular and Blazor; Blazor `StatusLight` with no content was empty; `NewsletterSignup`'s email field had no name with
+      `method="post"` in Vue, Solid and Web Components; `government-banner-headline`, `newsletter-signup-input`,
+      `feature-photo` and Web Components `info-state` parts; Angular's patient summary `meta` and `warning`. Left:
+      Web Components `byline` parts, Angular `VideoPlayer` controls and caption, Nunjucks `alert-dialog` and
+      `dropdown-menu`, the HTML, Alpine and Nunjucks `field` parts, and a rendered comparison.
+      Done since: `lily-byline`'s three parts, Angular `VideoPlayer` controls and caption classes, and `.alert-dialog-content`
+      in Nunjucks and HTML. Nunjucks `dropdown-menu` is the popup alone, so it keeps the root class only (the headless rule).
+      Form names compared too (2026-12-27): `SelectWithExtras` and `MultiSelectWithExtras` in Vue, Solid and Web
+      Components put `name` and `form` on the wrapper, not the `<select>`; fixed. The Nunjucks `selectWithExtras`,
+      `multiSelectWithExtras` and `dateField` had no `form`; added.
+      The HTML, Alpine and Nunjucks `field` parts are optional markup the consumer writes; found 2026-12-28 that their
+      wrapper never got the documented `data-invalid`, so their shared script sets it now.
+      Also fixed 2026-12-28: `go-to-top` and `section-link` had no `href` default in several ports (in React, Vue and
+      Solid an unfocusable `<a>`), and `section-list-item` had no `current` in React, Solid and Nunjucks.
+      Svelte now renders the `description-list` label (P104-T7). `lily-file-upload` reflects `drop-zone` and clears
+      `data-drag-over` when disabled. Its 12 tests and four Storybook stories passed.
+      Done 2027-01-01: compared from source, not rendered pages, and each difference read. The names built at run time are
+      allowed for; Nunjucks `video-player` had no controls slot and now has `controlsHtml`. The other 14 differences are
+      parts the consumer writes, listed with reasons in `bin/check-class-names`, which now fails on a new one.
 
 ## From Phase 97 — Lessons from Cally (2026-12-18)
 
