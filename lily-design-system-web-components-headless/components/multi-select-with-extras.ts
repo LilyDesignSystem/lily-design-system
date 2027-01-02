@@ -28,10 +28,19 @@ import {
     describeControl,
 } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
-import { defaultValues, followSelect, parseValues, selectValues } from "../lib/list-values.js";
+import {
+    defaultValues,
+    followSelect,
+    parseValues,
+    selectValues,
+    followOptions,
+} from "../lib/list-values.js";
 
 export class MultiSelectWithExtras extends HTMLElement {
     #select: HTMLSelectElement | null = null;
+    // What the host or a script asks to be chosen, for options that arrive later.
+    #want: (values: string[]) => void = () => {};
+    #asked: string[] | null = null;
 
     // A change to label, value (the default choice), size, required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -61,7 +70,10 @@ export class MultiSelectWithExtras extends HTMLElement {
         nameControl(this, select);
         // Only a change to the host's own name or form: one set on the select itself stays.
         if (name === "name" || name === "form") setOrRemove(select, name, this.getAttribute(name));
-        if (name === "value") defaultValues(select, parseValues(this.getAttribute("value")));
+        if (name === "value") {
+            defaultValues(select, parseValues(this.getAttribute("value")));
+            this.#want(parseValues(this.getAttribute("value")));
+        }
     }
 
     connectedCallback(): void {
@@ -92,6 +104,12 @@ export class MultiSelectWithExtras extends HTMLElement {
         if (after) this.appendChild(after);
 
         this.#select = select;
+        const asked = this.getAttribute("value");
+        this.#want = followOptions(
+            this,
+            select,
+            this.#asked ?? (asked === null ? null : parseValues(asked)),
+        );
     }
 
     get value(): string[] {
@@ -100,6 +118,8 @@ export class MultiSelectWithExtras extends HTMLElement {
     }
 
     set value(v: string[]) {
+        this.#asked = v;
+        this.#want(this.#asked);
         if (this.#select) selectValues(this.#select, v);
         else this.setAttribute("value", JSON.stringify(v));
     }

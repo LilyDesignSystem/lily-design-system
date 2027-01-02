@@ -29,10 +29,13 @@ import {
     describeControl,
 } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
-import { defaultValues, followSelect } from "../lib/list-values.js";
+import { defaultValues, followSelect, followOptions } from "../lib/list-values.js";
 
 export class SelectWithExtras extends HTMLElement {
     #select: HTMLSelectElement | null = null;
+    // What the host or a script asks to be chosen, for options that arrive later.
+    #want: (values: string[]) => void = () => {};
+    #asked: string[] | null = null;
 
     // A change to label, value (the default choice), required, disabled or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -62,7 +65,10 @@ export class SelectWithExtras extends HTMLElement {
         // Only a change to the host's own name or form: one set on the select itself stays.
         if (name === "name" || name === "form") setOrRemove(select, name, this.getAttribute(name));
         const value = this.getAttribute("value");
-        if (name === "value") defaultValues(select, value === null ? [] : [value]);
+        if (name === "value") {
+            defaultValues(select, value === null ? [] : [value]);
+            this.#want(value === null ? [] : [value]);
+        }
     }
 
     connectedCallback(): void {
@@ -92,6 +98,12 @@ export class SelectWithExtras extends HTMLElement {
         if (after) this.appendChild(after);
 
         this.#select = select;
+        const asked = this.getAttribute("value");
+        this.#want = followOptions(
+            this,
+            select,
+            this.#asked ?? (asked === null ? null : [asked]),
+        );
     }
 
     get value(): string {
@@ -99,6 +111,8 @@ export class SelectWithExtras extends HTMLElement {
     }
 
     set value(v: string) {
+        this.#asked = [v];
+        this.#want(this.#asked);
         if (this.#select) this.#select.value = v;
         else this.setAttribute("value", v);
     }

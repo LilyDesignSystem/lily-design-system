@@ -21,12 +21,15 @@
 //   - components/theme-select-option.ts (child upgrade timing)
 
 import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
-import { defaultValues } from "../lib/list-values.js";
+import { defaultValues, followOptions } from "../lib/list-values.js";
 
 const HANDLED = new Set(["label", "value"]);
 
 export class ThemeSelect extends HTMLElement {
     #select: HTMLSelectElement | null = null;
+    // What the host or a script asks to be chosen, for options that arrive later.
+    #want: (values: string[]) => void = () => {};
+    #asked: string[] | null = null;
 
     // A change to label, value (the default choice) or class is shown (tasks.md P50-T28).
     static get observedAttributes(): string[] {
@@ -41,7 +44,10 @@ export class ThemeSelect extends HTMLElement {
         if (label) select.setAttribute("aria-label", label);
         else select.removeAttribute("aria-label");
         const value = this.getAttribute("value");
-        if (name === "value") defaultValues(select, value === null ? [] : [value]);
+        if (name === "value") {
+            defaultValues(select, value === null ? [] : [value]);
+            this.#want(value === null ? [] : [value]);
+        }
     }
 
     connectedCallback(): void {
@@ -56,6 +62,12 @@ export class ThemeSelect extends HTMLElement {
         moveChildrenInto(this, select);
         this.appendChild(select);
         this.#select = select;
+        const asked = this.getAttribute("value");
+        this.#want = followOptions(
+            this,
+            select,
+            this.#asked ?? (asked === null ? null : [asked]),
+        );
 
         const value = this.getAttribute("value");
         if (value !== null) defaultValues(select, [value]);
@@ -66,6 +78,8 @@ export class ThemeSelect extends HTMLElement {
     }
 
     set value(v: string) {
+        this.#asked = [v];
+        this.#want(this.#asked);
         if (this.#select) this.#select.value = v;
         else this.setAttribute("value", v);
     }

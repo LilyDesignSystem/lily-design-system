@@ -40,3 +40,35 @@ export function followSelect(host: HTMLElement, select: HTMLSelectElement): void
     select.required = host.hasAttribute("required");
     select.disabled = host.hasAttribute("disabled");
 }
+
+/**
+ * Take the options a page adds after the select is built, such as a list that was loading (tasks.md P96-T58). One appended to
+ * the host is moved into the select, and the value the host or a script asked for is shown again, until the person picks.
+ * Returns how a component says what is asked for now.
+ */
+export function followOptions(
+    host: HTMLElement,
+    select: HTMLSelectElement,
+    asked: string[] | null,
+): (values: string[]) => void {
+    let wanted = asked;
+    let picked = false;
+    select.addEventListener("change", () => (picked = true));
+    new MutationObserver((records) => {
+        const added = records.flatMap((record) => Array.from(record.addedNodes));
+        const isOption = (node: Node): node is HTMLElement =>
+            node.nodeName === "OPTION" || node.nodeName === "OPTGROUP";
+        if (!added.some(isOption)) return;
+        for (const node of added)
+            if (isOption(node) && node.parentNode === host) select.append(node);
+        if (picked || !wanted) return;
+        const matches = Array.from(select.options).filter((option) =>
+            wanted!.includes(option.value),
+        );
+        if (!matches.length) return;
+        if (host.hasAttribute("value")) defaultValues(select, wanted);
+        if (select.multiple) selectValues(select, wanted);
+        else select.value = matches[0].value;
+    }).observe(host, { childList: true, subtree: true });
+    return (values) => (wanted = values);
+}

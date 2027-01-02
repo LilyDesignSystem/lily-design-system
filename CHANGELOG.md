@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Web Components):** the five select elements take options added after they are built, such as a list that was loading, and show the value the page asked for, until the person picks one.
 - **Fixed (Vue and Solid):** `PinInputDiv` now fills its boxes when the page changes `value`; before, only the first value was shown.
 - **Fixed (Angular):** `PinInputDiv` shows the value a form control holds, at first and after `setValue` or `reset`; a native form reset no longer overwrites that value in `PinInputDiv` or `DateField`; and re-enabling a form no longer makes a `SwitchButton` that is off send its name.
 - **Fixed (Angular forms):** `LilyFormControl` no longer enables a control that is disabled in its own markup, such as one disabled radio choice; it enables only what it disabled.
