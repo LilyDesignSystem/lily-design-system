@@ -17,7 +17,8 @@ It reads each headless catalog's shipped component source, comments removed, and
 
 The word list is short and deliberate: words a component would put in a label or status ("of", "selected",
 "files", "step", "remaining", …). A word inside a class name, an id or a CSS property is not counted.
-Developer console warnings (dev-warning) are for developers, and are not counted.
+Developer console warnings (dev-warning) are for developers, and are not counted. Swift and Kotlin keep theirs in
+the component files, so there a line that warns, requires or throws, and a message that starts "Name: ", is not counted.
 
 A finding listed in bin/check-built-english.allow.json, with its reason, is reported but does not fail.
 The list may only shrink: a listed finding that is gone fails too, so remove it.
@@ -53,11 +54,18 @@ CATALOGS = {
     "blazor": "lily-design-system-blazor-headless/src/LilyBlazorHeadless/Components/*.razor",
     "nunjucks": "lily-design-system-nunjucks-headless/components/*/macro.njk",
     "alpine": "lily-design-system-alpine-headless/lily-alpine.js",
+    "swift": "lily-design-system-swift/Sources/*/*.swift",
+    "kotlin": "lily-design-system-kotlin/lily-*/src/*[mM]ain/**/*.kt",
 }
+# Swift and Kotlin write their developer messages in the component files, not in a dev-warning module: a message that
+# starts "Name: ", or a line that warns, requires or throws, is for the developer.
+MOBILE = {"swift": r"\\\([^()]*(?:\([^()]*\))?[^()]*\)", "kotlin": r"\$\{[^}]*\}|\$\w+"}
+DEVELOPER_LINE = re.compile(r"\bwarn\(|\brequire\(|\bthrow\b|Exception\(|Error\(")
+DEVELOPER_TEXT = re.compile(r"(?:[A-Za-z][A-Za-z-]*|§): ")
 # Catalogs whose markup writes a value as {x} or {{ x }}; Razor writes @x, so its doc text's {placeholders}
 # would only be noise.
 MARKUP = {"svelte", "react", "vue", "angular", "nunjucks"}
-SKIP = re.compile(r"\.(test|spec|stories)\.|dev-warning")
+SKIP = re.compile(r"\.(test|spec|stories)\.|dev-warning|Examples?/|-examples|/themes/")
 
 UI = re.compile(
     r"(?<![\w-])(of|selected|files?|steps?|items?|characters?|remaining|results?|stars?|seconds?|minutes?"
@@ -88,7 +96,11 @@ def name_of(path):
 def findings():
     found = {}
     for catalog, pattern in CATALOGS.items():
-        for path in sorted(glob.glob(os.path.join(TOP, pattern)) + glob.glob(os.path.join(TOP, pattern.replace("-headless/", "-headless-identifiers/", 1)))):
+        paths = set(glob.glob(os.path.join(TOP, pattern), recursive=True))
+        paths |= set(glob.glob(os.path.join(TOP, pattern.replace("-headless/", "-headless-identifiers/", 1)), recursive=True))
+        if not paths:
+            sys.exit(f"check-built-english: no {catalog} source matches {pattern}")
+        for path in sorted(paths):
             if SKIP.search(path):
                 continue
             code = strip_comments(open(path, encoding="utf-8").read())
@@ -97,6 +109,18 @@ def findings():
             # An empty literal ("") matches with an empty group, so fall through to "" rather than None.
             literals += [(m.group(0), m.group(1) or m.group(2) or "") for m in re.finditer(r'~\s*"([^"]*)"|"([^"]*)"\s*~', code)]
             hits = []
+            if catalog in MOBILE:
+                value = MOBILE[catalog]
+                # An interpolated value becomes "§" first, so quotes inside it do not end the literal.
+                literals = [
+                    (m.group(0), m.group(1).replace("§", " "))
+                    for line in code.split("\n")
+                    if not DEVELOPER_LINE.search(line)
+                    for m in re.finditer(r'"([^"]*)"', re.sub(value, "§", line))
+                    if "§" in m.group(1) and not DEVELOPER_TEXT.match(m.group(1))
+                ]
+                for m in re.finditer(r'==\s*1\)\s*"([A-Za-z]+)"', code):
+                    hits.append(("plural", m.group(1)))
             for whole, text in literals:
                 if not class_string(whole) and UI.search(text):
                     hits.append(("string", UI.search(text).group(0)))

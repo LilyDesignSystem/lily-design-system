@@ -13,7 +13,7 @@ removed (P17-T5, P17-T6); this check keeps them out:
     the no-hardcoded-strings rule (`label = "Menu"`, `getAttribute("label") ?? "Menu"`, `p.label | default("Menu")`,
     `{%- else -%}Back`).
 
-It scans the shipped source of every top-level package (not the example apps, skills, tests, stories, fixtures,
+It scans the shipped source of every top-level package, Swift and Kotlin included (not the example apps, skills, tests, stories, fixtures,
 build output or documentation), with block comments blanked out so a documented example is not a default. A hit that
 is not a default (an internal parser that needs a fixed locale, say) goes in bin/check-worldwide.allow.json with a
 reason; an allow-list entry that no longer matches fails, so the list stays honest.
@@ -33,9 +33,11 @@ import sys
 TOP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUIET = "--quiet" in sys.argv
 
-EXT = (".ts", ".tsx", ".js", ".mjs", ".svelte", ".vue", ".njk", ".razor", ".cs", ".html")
+EXT = (".ts", ".tsx", ".js", ".mjs", ".svelte", ".vue", ".njk", ".razor", ".cs", ".html", ".swift", ".kt")
 SKIP_DIRS = {"node_modules", "dist", "bin", "obj", "e2e", "test-results", "AGENTS", "docs", "examples", ".svelte-kit",
-             "storybook-static", "build", "test", "tests", "spec", "coverage"}
+             "storybook-static", "build", "test", "tests", "spec", "coverage",
+             # Swift and Kotlin: tests, and the worked examples inside the two packages.
+             "Tests", "commonTest", "jvmTest", "LilyUIExamples", "lily-compose-examples", "lily-compose-examples-app"}
 SKIP_FILE = re.compile(r"\.(test|spec|stories|fixture|browser)\.|Tests\.cs$|\.d\.ts$|vitest|playwright|wdio|\.config\.")
 COMMENT = re.compile(r"/\*[\s\S]*?\*/|<!--[\s\S]*?-->|@\*[\s\S]*?\*@|\{#[\s\S]*?#\}")
 CODES = r"USD|GBP|EUR|JPY|CNY|INR"
@@ -49,9 +51,13 @@ RULES = {
     "weekend default": re.compile(
         r"\[\s*0\s*,\s*6\s*\]|\[\s*6\s*,\s*0\s*\]"
         r"|DayOfWeek\.Saturday\s*,\s*DayOfWeek\.Sunday|DayOfWeek\.Sunday\s*,\s*DayOfWeek\.Saturday"
+        r"|\.saturday\s*,\s*\.sunday|\.sunday\s*,\s*\.saturday|\bSATURDAY\s*,\s*(?:\w+\.)?SUNDAY|\bSUNDAY\s*,\s*(?:\w+\.)?SATURDAY"
     ),
     "English locale default": re.compile(
-        r"(?:\b(?:locale|lang|language)\w*\s*(?:=|\?\?|\|\||:)|default\()\s*[\"']en(?:[-_](?:US|GB))?[\"']",
+        r"(?:\b(?:locale|lang|language)\w*\s*(?:=|\?\?|\?:|\|\||:)|default\()\s*[\"']en(?:[-_](?:US|GB))?[\"']"
+        # Swift and Kotlin: a fixed English locale by name, and a typed default.
+        r"|\bLocale\.(?:US|UK|ENGLISH)\b|Locale\(identifier:\s*\"en[\"_-]"
+        r"|\b(?:locale|lang|language)\w*\s*:\s*String\??\s*=\s*\"en(?:[-_](?:US|GB))?\"",
         re.IGNORECASE,
     ),
     "English text default": re.compile(
@@ -59,6 +65,7 @@ RULES = {
         rf"|getAttribute\(\"[\w-]*(?:label|text|title|value)[\w-]*\"\)\s*(?:\?\?|\|\|)\s*[\"'`][A-Z][a-z]"
         rf"|\b(?:\w*(?:{WORDS})|alt|value)\s*\|\s*default\(\s*[\"'][A-Z][a-z]"
         r"|\{%-?\s*else\s*-?%\}[A-Z][a-z]"
+        rf"|\b\w*(?:{WORDS})\w*\s*:\s*String\??\s*=\s*\"[A-Z][a-z]"
     ),
 }
 

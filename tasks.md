@@ -674,7 +674,8 @@ T3, then T4 and T5 together, then T6 to T8.
       _(2026-11-22, progress: the pattern and `Field`, `ErrorSummary`, `SummaryList`, `SummaryListItem`, `WarningText` and
       `LilyAlert` are in `LilyUI`; each keeps its accessibility outside the style, and the decisions that can be computed are in
       `LilySemantics` with five Swift Testing tests. `Badge`, `Tag`, `Card` (with heading levels) and `InsetText` followed the same day. Not yet: a linked card; the per-clause UI tests (they
-      need the example app, P44-T5); the Swift rule in the string checks. The six AGENTS files gained a "Mobile" section,
+      need the example app, P44-T5). The string checks read Swift and Kotlin since 2027-01-02 (planted violations fail; the
+      libraries had none). The six AGENTS files gained a "Mobile" section,
       Apple and Android together, on 2026-11-22.)_
 - [ ] **P44-T4 Healthcare and identifier views.** `observation-view`, `allergy-record-list`, `medication-view`, `age-view`,
       `duration-view`, `early-warning-score-view` in `LilyUI`; the identifier `-input` / `-view` pairs in `LilyIdentifiers`
