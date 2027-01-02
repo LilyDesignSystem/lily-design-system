@@ -7673,7 +7673,7 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. 2026-12-31: the spec runs in all
       three engines against the published 0.10.3 and passes. Left: a browser check of one more port.
       Done 2027-01-02: the Web Components board, bundled from source into a page 420 pixels wide with the light theme, holds a
-      dragged card at its edge, scrolls to the end and emits `movecard` for the fourth column in Chromium, Firefox and WebKit.
+      dragged card at its edge, scrolls to the end and reports the move to the fourth column in Chromium, Firefox and WebKit.
       With the `edgeScroll` call removed, Firefox and WebKit do not scroll (a one-off harness, not kept).
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-T6, P81-T5._
