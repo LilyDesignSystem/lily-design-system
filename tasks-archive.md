@@ -7654,3 +7654,26 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P93-T3, P93-T4, P93-T5, P93-
       minified, which was its only use. No alert is open; both packages' tests, builds and Storybook builds pass. To keep it
       out of a lockfile, a pnpm override (`"-"`) is not enough where pnpm had resolved it as an optional peer: remove those
       lockfile entries too.
+
+## Phase 81 — Lessons from svelte-board (2026-12-11)
+
+From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priority order. Nothing built yet.
+
+- [x] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
+      `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
+      Progress 2026-12-13: Chromium scrolls the board when a dragged card is held at its edge; WebKit and Firefox do not
+      (measured on `/task-board` at 420 pixels). New `shared/drag-edge-scroll.ts` (4 unit tests) scrolls the nearest
+      scrollable container from each `dragover`; the Svelte board calls it (spec §17). `e2e/task-board-drag.spec.ts`
+      passes in all three engines against the Svelte source (9 runs, through a temporary Vite alias) and fails in WebKit
+      and Firefox without the call; committed, it runs in Chromium against the published 0.8.3. The other nine ports the same day:
+      React, Solid, Vue, Angular, Web Components, HTML, Nunjucks and Alpine call the shared module from their cell
+      `dragover` (each package's tests, type check and build pass; the module's tests run in each). Blazor runs
+      `dragover` on the server, so a new `KanbanBoard.razor.js`, its scrolling generated into it by
+      bin/sync-shared-modules, is attached to the root after the first render; a bUnit test checks the attach and the
+      detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. 2026-12-31: the spec runs in all
+      three engines against the published 0.10.3 and passes. Left: a browser check of one more port.
+      Done 2027-01-02: the Web Components board, bundled from source into a page 420 pixels wide with the light theme, holds a
+      dragged card at its edge, scrolls to the end and emits `movecard` for the fourth column in Chromium, Firefox and WebKit.
+      With the `edgeScroll` call removed, Firefox and WebKit do not scroll (a one-off harness, not kept).
+
+_Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-T6, P81-T5._

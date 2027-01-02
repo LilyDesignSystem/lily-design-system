@@ -1374,26 +1374,6 @@ From [spec/lessons/svelte-sheet](spec/lessons/svelte-sheet/index.md), in priorit
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P80-T1, P80-T2, P80-T3, P80-T3b, P80-T4, P80-T5, P80-T6, P80-T8, P80-T9._
 
-## Phase 81 — Lessons from svelte-board (2026-12-11)
-
-From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priority order. Nothing built yet.
-
-- [ ] **P81-T4 Scrolling while dragging.** A Playwright test drags a card to an out-of-view column inside
-      `.kanban-board-scroll`; add edge scrolling where it fails. Verify: Chromium and WebKit.
-      Progress 2026-12-13: Chromium scrolls the board when a dragged card is held at its edge; WebKit and Firefox do not
-      (measured on `/task-board` at 420 pixels). New `shared/drag-edge-scroll.ts` (4 unit tests) scrolls the nearest
-      scrollable container from each `dragover`; the Svelte board calls it (spec §17). `e2e/task-board-drag.spec.ts`
-      passes in all three engines against the Svelte source (9 runs, through a temporary Vite alias) and fails in WebKit
-      and Firefox without the call; committed, it runs in Chromium against the published 0.8.3. The other nine ports the same day:
-      React, Solid, Vue, Angular, Web Components, HTML, Nunjucks and Alpine call the shared module from their cell
-      `dragover` (each package's tests, type check and build pass; the module's tests run in each). Blazor runs
-      `dragover` on the server, so a new `KanbanBoard.razor.js`, its scrolling generated into it by
-      bin/sync-shared-modules, is attached to the root after the first render; a bUnit test checks the attach and the
-      detach and fails without the attach (105 pass). Only the Svelte port is checked in a real browser. 2026-12-31: the spec runs in all
-      three engines against the published 0.10.3 and passes. Left: a browser check of one more port.
-
-_Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-T6, P81-T5._
-
 ## Phase 84 — A record editor for the Roadmaps staff editor (2026-12-14)
 
 Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily-svelte-editor/index.md`, not yet in the repository), whose
