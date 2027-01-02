@@ -656,3 +656,38 @@ describe("controls that keep their own copy of the value (P96-T58)", () => {
         expect(new FormData(form).has("alerts")).toBe(false);
     });
 });
+
+describe("what is disabled by its own markup stays disabled (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, RadioGroup],
+        template: `<lily-radio-group label="Plan" [formControl]="plan">
+            <input type="radio" name="plan" value="free" />
+            <input type="radio" name="plan" value="paid" disabled />
+        </lily-radio-group>`,
+    })
+    class Own {
+        readonly plan = new FormControl("free");
+    }
+
+    test("when the form control is attached, disabled and enabled again", async () => {
+        const fixture = TestBed.createComponent(Own);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+        };
+        await settle();
+        const radios = () =>
+            [...(fixture.nativeElement as HTMLElement).querySelectorAll("input")].map(
+                (radio) => radio.disabled,
+            );
+        expect(radios()).toEqual([false, true]);
+        const { plan } = fixture.componentInstance;
+        plan.disable();
+        await settle();
+        expect(radios()).toEqual([true, true]);
+        plan.enable();
+        await settle();
+        expect(radios()).toEqual([false, true]);
+    });
+});

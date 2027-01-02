@@ -14,7 +14,8 @@
 // - Touched: when focus leaves the control as a whole (`focusout` to an element outside it), so moving between the
 //   radios of a group or the boxes of a pin input does not count.
 // - Disabled: setDisabledState sets `disabled` on every native control inside (input, select, textarea, button,
-//   fieldset), now and again after the next render, since a form can disable a control before its view exists. Disable
+//   fieldset), now and again after the next render, since a form can disable a control before its view exists; enabling
+//   undoes only that, so what is disabled in its own markup stays so. Disable
 //   through the form control, not the component's `disabled` input, as Angular asks for its own accessors. A control
 //   that provides LILY_FORM_DISABLED (Dial, Editable, ChatComposer) is told instead, and its template does the rest.
 // - Null: `reset()` writes null; a string model gets "", an array model [] and a boolean model false, so a component
@@ -125,6 +126,7 @@ export class LilyFormControl implements ControlValueAccessor {
     private readonly several = this.host.tagName === "LILY-CHECKBOX-GROUP";
     private onChange: (value: unknown) => void = () => {};
     private onTouched: () => void = () => {};
+    private readonly disabledByForm = new Set<HTMLInputElement>();
     // Set while writeValue sets the model, whose change event would otherwise report the form's own value back to it.
     private writing = false;
 
@@ -174,8 +176,17 @@ export class LilyFormControl implements ControlValueAccessor {
             return;
         }
         const apply = () => {
+            if (!isDisabled) {
+                for (const control of this.disabledByForm) control.disabled = false;
+                this.disabledByForm.clear();
+                return;
+            }
+            // Only what this disables is enabled again: a choice disabled in its own markup stays disabled.
             for (const control of this.host.querySelectorAll<HTMLInputElement>(CONTROLS))
-                control.disabled = isDisabled;
+                if (!control.disabled) {
+                    control.disabled = true;
+                    this.disabledByForm.add(control);
+                }
         };
         apply();
         afterNextRender(apply, { injector: this.injector });
