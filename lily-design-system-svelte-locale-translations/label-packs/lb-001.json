@@ -260,7 +260,10 @@
     "normal": "normal",
     "small": "kleng",
     "smaller": "méi kleng",
-    "smallest": "am klengsten"
+    "smallest": "am klengsten",
+    "tiny": "wënzeg",
+    "tinier": "méi wënzeg",
+    "tiniest": "am wënzegsten"
   },
   "date-time-now-input": {
     "date": "Datum",

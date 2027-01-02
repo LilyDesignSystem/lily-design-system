@@ -304,7 +304,10 @@
     "normal": "标准",
     "small": "小",
     "smaller": "较小",
-    "smallest": "最小"
+    "smallest": "最小",
+    "tiny": "极小",
+    "tinier": "更微小",
+    "tiniest": "最微小"
   },
   "date-time-now-input": {
     "date": "日期",

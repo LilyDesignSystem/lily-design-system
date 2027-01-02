@@ -260,7 +260,10 @@
     "normal": "звичайний",
     "small": "малий",
     "smaller": "менший",
-    "smallest": "найменший"
+    "smallest": "найменший",
+    "tiny": "крихітний",
+    "tinier": "ще крихітніший",
+    "tiniest": "найкрихітніший"
   },
   "date-time-now-input": {
     "date": "Дата",

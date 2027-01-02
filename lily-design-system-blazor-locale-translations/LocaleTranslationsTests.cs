@@ -24,20 +24,12 @@ public class LocaleTranslationsTests
     }
 
     [Fact]
-    public void TextSizeLabels_has_all_seven_sizes_in_every_pack()
+    public void TextSizeLabels_has_all_ten_sizes_in_every_pack()
     {
-        string[] seven = ["largest", "larger", "large", "normal", "small", "smaller", "smallest"];
+        string[] ten = ["largest", "larger", "large", "normal", "small", "smaller", "smallest", "tiny", "tinier", "tiniest"];
         Assert.Equal("el más grande", LocaleTranslations.TextSizeLabels("es-001")["largest"]);
-        Assert.All(LocaleTranslations.Locales, l => Assert.All(seven, s => Assert.True(LocaleTranslations.TextSizeLabels(l).ContainsKey(s), $"{l} {s}")));
-    }
-
-    [Fact]
-    public void TextSizeLabels_names_the_user_chosen_steps_in_English()
-    {
-        // tasks.md P96-T40: the three steps below smallest; the other packs await drafts (shared/label-pack.ts AWAITING_DRAFTS).
-        var english = LocaleTranslations.TextSizeLabels("en-001");
-        Assert.Equal(10, english.Count);
-        Assert.Equal("tiniest", english["tiniest"]);
+        Assert.Equal("tiniest", LocaleTranslations.TextSizeLabels("en-001")["tiniest"]);
+        Assert.All(LocaleTranslations.Locales, l => Assert.Equal(ten.Order(), LocaleTranslations.TextSizeLabels(l).Keys.Order()));
     }
 
     [Fact]

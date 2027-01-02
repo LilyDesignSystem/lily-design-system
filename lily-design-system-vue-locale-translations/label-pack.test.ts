@@ -209,30 +209,32 @@ function pickSelect(pack: LabelPack, helper: LabelHelper, key: string): string {
 }
 
 describe("textSizeLabels", () => {
-    const SIZES = ["largest", "larger", "large", "normal", "small", "smaller", "smallest"];
-    // The user-chosen steps below smallest (tasks.md P96-T40); English has them, the other packs await drafts.
-    const USER_CHOSEN = ["tiny", "tinier", "tiniest"];
-    it("gives the seven sizes in every pack, all different, then any user-chosen step it has", () => {
+    // The last three are the user-chosen steps below smallest (tasks.md P96-T40).
+    const SIZES = [
+        "largest",
+        "larger",
+        "large",
+        "normal",
+        "small",
+        "smaller",
+        "smallest",
+        "tiny",
+        "tinier",
+        "tiniest",
+    ];
+    it("gives the ten sizes in every pack, all different", () => {
         for (const [locale, pack] of packs) {
             const labels = textSizeLabels(pack);
-            const keys = Object.keys(labels);
-            expect(keys.slice(0, 7), locale).toEqual(SIZES);
-            expect(keys.slice(7), locale).toEqual(USER_CHOSEN.filter((size) => size in labels));
+            expect(Object.keys(labels), locale).toEqual(SIZES);
             if (locale !== "pcm-001" && locale !== "sco-001")
-                expect(new Set(Object.values(labels)).size, locale).toBe(keys.length);
+                expect(new Set(Object.values(labels)).size, locale).toBe(SIZES.length);
         }
     });
     it("reads English and Spanish as specified", () => {
-        expect(Object.values(textSizeLabels(packs.get("en-001")!))).toEqual([
-            ...SIZES,
-            ...USER_CHOSEN,
-        ]);
+        expect(Object.values(textSizeLabels(packs.get("en-001")!))).toEqual(SIZES);
         expect(textSizeLabels(packs.get("es-001")!).largest).toBe("el más grande");
     });
-    it("lists the user-chosen steps English has as awaiting drafts in the other languages", () => {
-        expect(AWAITING_DRAFTS).toEqual(
-            expect.arrayContaining(USER_CHOSEN.map((size) => `text-size.${size}`)),
-        );
+    it("names only keys English has as awaiting drafts", () => {
         for (const key of AWAITING_DRAFTS) expect(leaves(english).has(key), key).toBe(true);
     });
     it("omits a size the pack lacks", () => {

@@ -260,7 +260,10 @@
     "normal": "karaniwan",
     "small": "maliit",
     "smaller": "mas maliit",
-    "smallest": "pinakamaliit"
+    "smallest": "pinakamaliit",
+    "tiny": "napakaliit",
+    "tinier": "mas napakaliit",
+    "tiniest": "pinakanapakaliit"
   },
   "date-time-now-input": {
     "date": "Petsa",

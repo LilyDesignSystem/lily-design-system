@@ -304,7 +304,10 @@
     "normal": "normală",
     "small": "mică",
     "smaller": "mai mică",
-    "smallest": "cea mai mică"
+    "smallest": "cea mai mică",
+    "tiny": "minusculă",
+    "tinier": "și mai minusculă",
+    "tiniest": "cea mai minusculă"
   },
   "date-time-now-input": {
     "date": "Data",

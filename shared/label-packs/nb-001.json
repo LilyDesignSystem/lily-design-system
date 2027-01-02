@@ -260,7 +260,10 @@
     "normal": "normal",
     "small": "liten",
     "smaller": "mindre",
-    "smallest": "minst"
+    "smallest": "minst",
+    "tiny": "bitte liten",
+    "tinier": "enda mindre",
+    "tiniest": "aller minst"
   },
   "date-time-now-input": {
     "date": "Dato",

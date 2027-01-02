@@ -260,7 +260,10 @@
     "normal": "àbhaisteach",
     "small": "beag",
     "smaller": "nas lugha",
-    "smallest": "as lugha"
+    "smallest": "as lugha",
+    "tiny": "glè bheag",
+    "tinier": "nas lugha buileach",
+    "tiniest": "as lugha buileach"
   },
   "date-time-now-input": {
     "date": "Ceann-latha",

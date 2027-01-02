@@ -52,10 +52,10 @@ the packs as a package (not done yet). The page-header pickers' names are in: se
 
 ## Text size names
 
-Every pack also has a `text-size` section: the text-size-picker's seven names (`largest`, `larger`, `large`, `normal`,
-`small`, `smaller`, `smallest`) in the pack's language, and English has the three user-chosen steps below them (`tiny`,
-`tinier`, `tiniest`, tasks.md P96-T40), which await drafts in the other 63 packs: they are listed in `AWAITING_DRAFTS`
-(`shared/label-pack.ts`), so `bin/check-label-packs` lets a pack lack them, checks them like any key where a pack has them, and
+Every pack also has a `text-size` section: the text-size-picker's ten names (`largest`, `larger`, `large`, `normal`,
+`small`, `smaller`, `smallest`, and the three user-chosen steps `tiny`, `tinier`, `tiniest`, tasks.md P96-T40) in the
+pack's language; the last three were drafted on 2027-01-02. A key English gains before the other packs have drafts is
+listed in `AWAITING_DRAFTS` (`shared/label-pack.ts`, empty today), so `bin/check-label-packs` lets a pack lack it, and
 fails once every pack has one that is still listed. Spanish, for example, reads `el más grande … el más pequeño`. `textSizeLabels(pack)`
 returns them as the picker's `sizeLabels` (Blazor: `LocaleTranslations.TextSizeLabels(locale)` for `SizeLabels`); a size a
 pack lacks is omitted, never filled from another language. Like the rest of the pack they are unreviewed machine drafts

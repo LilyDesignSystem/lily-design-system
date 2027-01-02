@@ -304,7 +304,10 @@
     "normal": "normali",
     "small": "żgħir",
     "smaller": "iżgħar",
-    "smallest": "l-iżgħar"
+    "smallest": "l-iżgħar",
+    "tiny": "ċkejken",
+    "tinier": "aktar ċkejken",
+    "tiniest": "l-aktar ċkejken"
   },
   "date-time-now-input": {
     "date": "Data",

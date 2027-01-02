@@ -304,7 +304,10 @@
     "normal": "عادی",
     "small": "کوچک",
     "smaller": "کوچک‌تر",
-    "smallest": "کوچک‌ترین"
+    "smallest": "کوچک‌ترین",
+    "tiny": "ریز",
+    "tinier": "ریزتر",
+    "tiniest": "ریزترین"
   },
   "date-time-now-input": {
     "date": "تاریخ",

@@ -304,7 +304,10 @@
     "normal": "limrah",
     "small": "alit",
     "smaller": "langkung alit",
-    "smallest": "paling alit"
+    "smallest": "paling alit",
+    "tiny": "alit sanget",
+    "tinier": "langkung alit sanget",
+    "tiniest": "alit piyambak"
   },
   "date-time-now-input": {
     "date": "Tanggal",

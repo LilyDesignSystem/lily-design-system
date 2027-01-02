@@ -260,7 +260,10 @@
     "normal": "正常",
     "small": "細",
     "smaller": "較細",
-    "smallest": "最細"
+    "smallest": "最細",
+    "tiny": "超細",
+    "tinier": "更超細",
+    "tiniest": "超級細"
   },
   "date-time-now-input": {
     "date": "日期",

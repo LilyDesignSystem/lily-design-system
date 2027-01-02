@@ -260,7 +260,10 @@
     "normal": "ធម្មតា",
     "small": "តូច",
     "smaller": "តូចជាង",
-    "smallest": "តូចបំផុត"
+    "smallest": "តូចបំផុត",
+    "tiny": "តូចល្អិត",
+    "tinier": "តូចល្អិតជាង",
+    "tiniest": "តូចល្អិតបំផុត"
   },
   "date-time-now-input": {
     "date": "កាលបរិច្ឆេទ",

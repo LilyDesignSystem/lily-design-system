@@ -304,7 +304,10 @@
     "normal": "عادي",
     "small": "صغير",
     "smaller": "أصغر",
-    "smallest": "الأصغر"
+    "smallest": "الأصغر",
+    "tiny": "ضئيل",
+    "tinier": "أكثر ضآلة",
+    "tiniest": "الأكثر ضآلة"
   },
   "date-time-now-input": {
     "date": "التاريخ",

@@ -304,7 +304,10 @@
     "normal": "સામાન્ય",
     "small": "નાનું",
     "smaller": "વધુ નાનું",
-    "smallest": "સૌથી નાનું"
+    "smallest": "સૌથી નાનું",
+    "tiny": "ઝીણું",
+    "tinier": "વધુ ઝીણું",
+    "tiniest": "સૌથી ઝીણું"
   },
   "date-time-now-input": {
     "date": "તારીખ",

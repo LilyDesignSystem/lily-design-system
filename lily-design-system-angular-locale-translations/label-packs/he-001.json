@@ -260,7 +260,10 @@
     "normal": "רגיל",
     "small": "קטן",
     "smaller": "קטן יותר",
-    "smallest": "הקטן ביותר"
+    "smallest": "הקטן ביותר",
+    "tiny": "זעיר",
+    "tinier": "זעיר יותר",
+    "tiniest": "הזעיר ביותר"
   },
   "date-time-now-input": {
     "date": "תאריך",

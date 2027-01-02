@@ -304,7 +304,10 @@
     "normal": "normál",
     "small": "kicsi",
     "smaller": "kisebb",
-    "smallest": "legkisebb"
+    "smallest": "legkisebb",
+    "tiny": "apró",
+    "tinier": "apróbb",
+    "tiniest": "legapróbb"
   },
   "date-time-now-input": {
     "date": "Dátum",

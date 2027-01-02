@@ -304,7 +304,10 @@
     "normal": "normaali",
     "small": "pieni",
     "smaller": "pienempi",
-    "smallest": "pienin"
+    "smallest": "pienin",
+    "tiny": "pikkuruinen",
+    "tinier": "pikkuruisempi",
+    "tiniest": "pikkuruisin"
   },
   "date-time-now-input": {
     "date": "Päivämäärä",

@@ -304,7 +304,10 @@
     "normal": "normal",
     "small": "pequeño",
     "smaller": "más pequeño",
-    "smallest": "el más pequeño"
+    "smallest": "el más pequeño",
+    "tiny": "diminuto",
+    "tinier": "más diminuto",
+    "tiniest": "el más diminuto"
   },
   "date-time-now-input": {
     "date": "Fecha",

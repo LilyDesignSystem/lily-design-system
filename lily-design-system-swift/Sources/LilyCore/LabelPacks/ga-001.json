@@ -304,7 +304,10 @@
     "normal": "gnáth",
     "small": "beag",
     "smaller": "níos lú",
-    "smallest": "is lú"
+    "smallest": "is lú",
+    "tiny": "bídeach",
+    "tinier": "níos bídí",
+    "tiniest": "is bídí"
   },
   "date-time-now-input": {
     "date": "Dáta",

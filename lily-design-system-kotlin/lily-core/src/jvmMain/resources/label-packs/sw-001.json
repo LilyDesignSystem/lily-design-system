@@ -260,7 +260,10 @@
     "normal": "kawaida",
     "small": "ndogo",
     "smaller": "ndogo zaidi",
-    "smallest": "ndogo kabisa"
+    "smallest": "ndogo kabisa",
+    "tiny": "ndogo sana",
+    "tinier": "ndogo sana zaidi",
+    "tiniest": "ndogo kuliko zote"
   },
   "date-time-now-input": {
     "date": "Tarehe",

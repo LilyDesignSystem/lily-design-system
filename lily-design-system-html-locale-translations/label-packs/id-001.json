@@ -304,7 +304,10 @@
     "normal": "normal",
     "small": "kecil",
     "smaller": "lebih kecil",
-    "smallest": "terkecil"
+    "smallest": "terkecil",
+    "tiny": "mungil",
+    "tinier": "lebih mungil",
+    "tiniest": "paling mungil"
   },
   "date-time-now-input": {
     "date": "Tanggal",

@@ -304,7 +304,10 @@
     "normal": "normal",
     "small": "küçük",
     "smaller": "daha küçük",
-    "smallest": "en küçük"
+    "smallest": "en küçük",
+    "tiny": "minik",
+    "tinier": "daha minik",
+    "tiniest": "en minik"
   },
   "date-time-now-input": {
     "date": "Tarih",

@@ -504,14 +504,9 @@ export function packKeys(helper: LabelHelper, pack: LabelPack): string[] {
 /**
  * Keys the English pack has that the other packs may still lack, until someone drafts them (`section.key`). A pack
  * that has one must fill it like any other key; a key every pack has is taken off this list (`bin/check-label-packs`
- * fails while it stays). The three user-chosen text sizes below `smallest` (tasks.md P96-T40) wait for drafts in the
- * other 63 languages, so `textSizeLabels` omits them there and the app passes its own `sizeLabels` for them.
+ * fails while it stays).
  */
-export const AWAITING_DRAFTS: readonly string[] = [
-    "text-size.tiny",
-    "text-size.tinier",
-    "text-size.tiniest",
-];
+export const AWAITING_DRAFTS: readonly string[] = [];
 
 /**
  * The text-size-picker's `sizeLabels` for a pack: `{ largest: "el más grande", …, smallest: "el más pequeño" }`.

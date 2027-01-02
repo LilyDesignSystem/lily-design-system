@@ -304,7 +304,10 @@
     "normal": "normálna",
     "small": "malá",
     "smaller": "menšia",
-    "smallest": "najmenšia"
+    "smallest": "najmenšia",
+    "tiny": "drobná",
+    "tinier": "drobnejšia",
+    "tiniest": "najdrobnejšia"
   },
   "date-time-now-input": {
     "date": "Dátum",

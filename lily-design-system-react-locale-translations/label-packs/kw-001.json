@@ -260,7 +260,10 @@
     "normal": "normal",
     "small": "byghan",
     "smaller": "byghanna",
-    "smallest": "an byghanna"
+    "smallest": "an byghanna",
+    "tiny": "byghan dres eghen",
+    "tinier": "byghanna hwath",
+    "tiniest": "an byghanna oll"
   },
   "date-time-now-input": {
     "date": "Dydhyas",

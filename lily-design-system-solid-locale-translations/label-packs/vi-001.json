@@ -304,7 +304,10 @@
     "normal": "bình thường",
     "small": "nhỏ",
     "smaller": "nhỏ hơn",
-    "smallest": "nhỏ nhất"
+    "smallest": "nhỏ nhất",
+    "tiny": "tí hon",
+    "tinier": "tí hon hơn",
+    "tiniest": "tí hon nhất"
   },
   "date-time-now-input": {
     "date": "Ngày",

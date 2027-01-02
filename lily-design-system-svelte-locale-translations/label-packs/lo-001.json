@@ -260,7 +260,10 @@
     "normal": "ປົກກະຕິ",
     "small": "ນ້ອຍ",
     "smaller": "ນ້ອຍລົງ",
-    "smallest": "ນ້ອຍທີ່ສຸດ"
+    "smallest": "ນ້ອຍທີ່ສຸດ",
+    "tiny": "ນ້ອຍຫຼາຍ",
+    "tinier": "ນ້ອຍລົງຫຼາຍ",
+    "tiniest": "ນ້ອຍທີ່ສຸດຂອງທີ່ສຸດ"
   },
   "date-time-now-input": {
     "date": "ວັນທີ",

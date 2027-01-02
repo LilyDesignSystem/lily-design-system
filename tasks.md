@@ -1640,6 +1640,8 @@ only when two applications write the same code.
       never-the-default rule in Vue, Angular, Solid, HTML, Web Components, Nunjucks and Blazor; drafts of the three step
       names in the 63 other label packs (then remove them from `AWAITING_DRAFTS`); reconcile staff density's 0.875rem
       `small` text (P96-T6), set by the author, with the rule that the author never sets text below 1rem.
+      Done 2027-01-02: the parity was already in all nine pickers, and the three names are drafted in the 63 packs
+      (unreviewed). Left: the staff density text, which is a design decision (see P96-T74).
 - [ ] P96-T48 Follow-ups to P96-T34: themed density tests in React, Swift and Kotlin; density pages and e2e tests in the
       other examples apps, and `e2e/density.spec.ts` in Firefox and WebKit; whether `bin/generate-mobile-tokens` and the
       native catalogs need the levels; prove the "minimum never lowers the coarse floor" test bites.

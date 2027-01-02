@@ -58,7 +58,7 @@ public static class LocaleTranslations
             .Replace("{item}", item);
     }
 
-    /// <summary>The text-size-picker's seven size names (<c>largest</c> … <c>smallest</c>) for <c>SizeLabels</c>; a size the pack lacks is omitted.</summary>
+    /// <summary>The text-size-picker's ten size names (<c>largest</c> … <c>tiniest</c>) for <c>SizeLabels</c>; a size the pack lacks is omitted.</summary>
     public static IReadOnlyDictionary<string, string> TextSizeLabels(string locale)
     {
         var result = new Dictionary<string, string>();

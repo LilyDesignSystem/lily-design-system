@@ -260,7 +260,10 @@
     "normal": "normal",
     "small": "wee",
     "smaller": "weer",
-    "smallest": "weest"
+    "smallest": "weest",
+    "tiny": "tottie",
+    "tinier": "tottier",
+    "tiniest": "tottiest"
   },
   "date-time-now-input": {
     "date": "Date",

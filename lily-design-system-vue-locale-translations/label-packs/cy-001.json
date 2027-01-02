@@ -339,7 +339,10 @@
     "normal": "arferol",
     "small": "bach",
     "smaller": "llai",
-    "smallest": "lleiaf"
+    "smallest": "lleiaf",
+    "tiny": "bach iawn",
+    "tinier": "llai fyth",
+    "tiniest": "lleiaf oll"
   },
   "date-time-now-input": {
     "date": "Dyddiad",

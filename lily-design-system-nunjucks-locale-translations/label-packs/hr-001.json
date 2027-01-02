@@ -304,7 +304,10 @@
     "normal": "normalna",
     "small": "mala",
     "smaller": "manja",
-    "smallest": "najmanja"
+    "smallest": "najmanja",
+    "tiny": "sićušna",
+    "tinier": "sićušnija",
+    "tiniest": "najsićušnija"
   },
   "date-time-now-input": {
     "date": "Datum",

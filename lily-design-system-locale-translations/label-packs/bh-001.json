@@ -305,7 +305,10 @@
     "normal": "सामान्य",
     "small": "छोट",
     "smaller": "अउरी छोट",
-    "smallest": "सबसे छोट"
+    "smallest": "सबसे छोट",
+    "tiny": "बहुत छोट",
+    "tinier": "अउरी बहुत छोट",
+    "tiniest": "एकदम छोट"
   },
   "date-time-now-input": {
     "date": "तारीख",

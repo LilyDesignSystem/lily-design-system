@@ -139,8 +139,8 @@ The scale has ten steps, exported as `TEXT_SIZE_STEPS` in all nine catalogs (`Te
   Components elements throw when they connect (reported, nothing rendered) and from the `defaultValue` setter; the Nunjucks
   macro fails the render (it calls a name that is never defined, as Nunjucks has no `throw`) and `initTextSizePicker` throws for
   hand-written markup; Blazor throws `ArgumentOutOfRangeException` in `OnParametersSet` (`InitialSize`, `UserChosenSizes`).
-- **Names from the consumer.** `textSizeLabels(pack)` gives `tiny`, `tinier` and `tiniest` in English; the other 63 packs await
-  drafts (`AWAITING_DRAFTS` in `shared/label-pack.ts`), so an app in another language passes its own `sizeLabels` for them.
+- **Names from the consumer.** `textSizeLabels(pack)` gives `tiny`, `tinier` and `tiniest` in all 64 packs (the 63 beside
+  English are unreviewed drafts, added 2027-01-02).
 - **The themes map the steps** as percentages of the browser's size, so browser zoom still enlarges everything, all ten of them
   since 2026-12-17 (`bin/check-theme` rule 13). Each step also sets `--lily-text-scale`, and clinical values keep a floor of 0.75 of
   the browser's size at every step (`bin/check-theme` rule 32; [responsive](../responsive/index.md#user-chosen-small-text-2026-12-17-tasksmd-p96-t40)).

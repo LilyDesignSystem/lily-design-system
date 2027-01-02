@@ -304,7 +304,10 @@
     "normal": "normala",
     "small": "txikia",
     "smaller": "txikiagoa",
-    "smallest": "txikiena"
+    "smallest": "txikiena",
+    "tiny": "ñimiñoa",
+    "tinier": "ñimiñoagoa",
+    "tiniest": "ñimiñoena"
   },
   "date-time-now-input": {
     "date": "Data",

@@ -304,7 +304,10 @@
     "normal": "ਆਮ",
     "small": "ਛੋਟਾ",
     "smaller": "ਹੋਰ ਛੋਟਾ",
-    "smallest": "ਸਭ ਤੋਂ ਛੋਟਾ"
+    "smallest": "ਸਭ ਤੋਂ ਛੋਟਾ",
+    "tiny": "ਬਹੁਤ ਛੋਟਾ",
+    "tinier": "ਹੋਰ ਵੀ ਛੋਟਾ",
+    "tiniest": "ਸਭ ਤੋਂ ਨਿੱਕਾ"
   },
   "date-time-now-input": {
     "date": "ਤਾਰੀਖ਼",

@@ -260,7 +260,10 @@
     "normal": "venjuleg",
     "small": "lítil",
     "smaller": "minni",
-    "smallest": "minnst"
+    "smallest": "minnst",
+    "tiny": "agnarlítil",
+    "tinier": "agnarminni",
+    "tiniest": "agnarminnst"
   },
   "date-time-now-input": {
     "date": "Dagsetning",

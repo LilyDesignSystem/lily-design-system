@@ -304,7 +304,10 @@
     "normal": "parasts",
     "small": "mazs",
     "smaller": "mazāks",
-    "smallest": "mazākais"
+    "smallest": "mazākais",
+    "tiny": "sīks",
+    "tinier": "sīkāks",
+    "tiniest": "sīkākais"
   },
   "date-time-now-input": {
     "date": "Datums",

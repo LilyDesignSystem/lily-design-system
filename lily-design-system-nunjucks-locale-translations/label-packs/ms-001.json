@@ -260,7 +260,10 @@
     "normal": "biasa",
     "small": "kecil",
     "smaller": "lebih kecil",
-    "smallest": "terkecil"
+    "smallest": "terkecil",
+    "tiny": "halus",
+    "tinier": "lebih halus",
+    "tiniest": "paling halus"
   },
   "date-time-now-input": {
     "date": "Tarikh",
