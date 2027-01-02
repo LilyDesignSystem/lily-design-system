@@ -3,6 +3,7 @@
 // click on a shape marked data-region toggles it. Props: BodyMap.md.
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, omit, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { clickedRegion, markRegions, toggleRegion, restoreRegions } from "./body-map-selection";
 import { useFormReset } from "./form-reset";
@@ -69,7 +70,7 @@ export default function BodyMap(props: BodyMapProps) {
     }
 
     createEffect(
-        () => [figure(), current()] as const,
+        followed(() => [figure(), current()] as const),
         ([drawing, chosen]) => {
             if (drawing) return markRegions(drawing, chosen);
         },

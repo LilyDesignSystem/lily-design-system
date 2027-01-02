@@ -56,7 +56,7 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popupTakesEscape, useModalDialog } from "./Dialog";
@@ -81,7 +81,7 @@ export default function Sheet(props: SheetProps) {
     const p = withDefaults({ class: "" as const, open: false, side: "right" as const }, props);
     const restProps = omit(p, "class", "label", "open", "side", "onChange", "children");
     warnMissingName("Sheet", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     // Sync internal state when the prop changes externally.

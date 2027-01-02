@@ -7,7 +7,7 @@
 // Keyboard: Enter / Space on the native <summary> toggles.
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface ToolCallProps {
@@ -28,7 +28,7 @@ export interface ToolCallProps {
 export default function ToolCall(props: ToolCallProps) {
     const p = withDefaults({ class: "" as const, open: false }, props);
     const restProps = omit(p, "class", "status", "open", "summary", "onChange", "children");
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
 
     return (
         <details

@@ -48,6 +48,7 @@
 //   - MDN text-area-input element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
 import { createEffect, omit } from "solid-js";
+import { followed } from "./followed";
 import { attachAutoResize, type AutoResize } from "./auto-resize";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
@@ -97,7 +98,7 @@ export default function TextAreaInput(props: TextAreaInputProps) {
     let node!: HTMLTextAreaElement;
     let resizer: AutoResize | undefined;
     createEffect(
-        () => p.autoResize,
+        followed(() => p.autoResize),
         (on) => {
             if (!on) return;
             const attached = attachAutoResize(node);
@@ -109,7 +110,7 @@ export default function TextAreaInput(props: TextAreaInputProps) {
         },
     );
     createEffect(
-        () => p.value,
+        followed(() => p.value),
         () => resizer?.refit(),
     );
     return (
@@ -120,8 +121,8 @@ export default function TextAreaInput(props: TextAreaInputProps) {
             }}
             class={`text-area-input ${p.class}`}
             aria-label={p.label || undefined}
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             rows={p.rows}
             required={p.required}

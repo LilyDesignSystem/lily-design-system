@@ -27,6 +27,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { createUniqueId, createMemo, createEffect, omit, onSettled, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { attachSplitView, splitterValue } from "./widget-keys";
@@ -80,7 +81,7 @@ export default function SplitView(props: SplitViewProps) {
         }),
     );
     createEffect(
-        () => [percent(), divider()],
+        followed(() => [percent(), divider()]),
         () => binding?.refresh(),
     );
 

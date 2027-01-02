@@ -32,7 +32,7 @@
 //   - HTML command and commandfor: https://html.spec.whatwg.org/multipage/form-elements.html#attr-button-command
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId } from "solid-js";
+import { omit, createSignal, createUniqueId, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popoverSupported, usePopoverState } from "./Popover";
@@ -69,7 +69,7 @@ export default function ContextualHelp(props: ContextualHelpProps) {
     const reactId = createUniqueId();
     const panelId = () => `contextual-help-${reactId}-panel`;
     const panel: { current: HTMLDivElement | null } = { current: null };
-    const [open, setOpen] = createSignal(() => p.expanded);
+    const [open, setOpen] = createSignal(createMemo(() => p.expanded));
 
     function change(value: boolean) {
         setOpen(value);

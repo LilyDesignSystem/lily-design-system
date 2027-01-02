@@ -1,7 +1,7 @@
 // NumericRatingScalePicker: a 0 to 10 rating such as a numeric pain rating scale (spec/healthcare-ui item 12). A fieldset
 // named by its legend, one native radio per number, the consumer's anchor words linked to the end radios. Props:
 // NumericRatingScalePicker.md.
-import { omit, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createSignal, createUniqueId, untrack, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { ratingDescription, restoreRating } from "./rating-scale";
@@ -69,7 +69,10 @@ export default function NumericRatingScalePicker(props: NumericRatingScalePicker
         () => p.form,
     );
     const current = () => p.value ?? inner();
-    const steps = () => Array.from({ length: Math.max(0, p.max - p.min + 1) }, (_, i) => p.min + i);
+    // A memo: the radios are rebuilt, losing focus, only when the range changes.
+    const count = createMemo(() => Math.max(0, p.max - p.min + 1));
+    const low = createMemo(() => p.min);
+    const steps = createMemo(() => Array.from({ length: count() }, (_, i) => low() + i));
     return (
         <fieldset
             ref={(element) => {

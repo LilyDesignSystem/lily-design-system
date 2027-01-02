@@ -7,6 +7,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { createEffect, omit } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { quickExit, watchShiftShortcut } from "./quick-exit";
 
@@ -30,7 +31,7 @@ export default function QuickExitLink(props: QuickExitLinkProps) {
     const restProps = omit(p, "class", "href", "label", "shortcut", "onExit", "children");
     const leave = () => quickExit(p.href, p.onExit);
     createEffect(
-        () => p.shortcut,
+        followed(() => p.shortcut),
         (on) => {
             if (!on) return;
             const watched = watchShiftShortcut(document, leave);

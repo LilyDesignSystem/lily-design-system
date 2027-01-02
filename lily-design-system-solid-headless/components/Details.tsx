@@ -49,7 +49,8 @@
 //   - WAI-ARIA Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, omit } from "solid-js";
+import { createEffect, createSignal, omit, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { keepOpenForPrint } from "./print-open";
 export interface DetailsProps {
@@ -70,13 +71,13 @@ export interface DetailsProps {
 export default function Details(props: DetailsProps) {
     const p = withDefaults({ class: "" as const, open: false, printOpen: true }, props);
     const restProps = omit(p, "class", "summary", "open", "printOpen", "onChange", "children");
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
 
     let element: HTMLDetailsElement | undefined;
 
     // A printed page cannot open a closed disclosure: open it for print and close it again (P42-T9).
     createEffect(
-        () => p.printOpen,
+        followed(() => p.printOpen),
         (enabled) => {
             const target = element;
             if (!enabled || !target) return;

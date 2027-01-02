@@ -5,6 +5,7 @@ import { cardName, cardIdentity, reasonChoices } from "./decision-card";
 import { afterFormReset } from "./after-form-reset";
 import type { JSX } from "@solidjs/web";
 import { omit, createSignal, createEffect, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface DecisionSupportSuggestion {
@@ -83,7 +84,8 @@ export default function DecisionSupportCard(props: DecisionSupportCardProps) {
     };
     let stop: ReturnType<typeof afterFormReset> | undefined;
     createEffect(
-        () => (p.dismissLabel && p.overrideReasons.length ? select()?.form : null),
+        // A memo, so that a new prop does not drop the listener and any reset still waiting for it.
+        createMemo(() => (p.dismissLabel && p.overrideReasons.length ? select()?.form : null)),
         (form) => {
             stop = form ? afterFormReset(form, clear) : undefined;
             return stop;
@@ -97,7 +99,7 @@ export default function DecisionSupportCard(props: DecisionSupportCardProps) {
     createEffect(identity, clear);
     // Keep a current choice through a rerender but forget removed codes.
     createEffect(
-        () => [choices(), reason(), select()] as const,
+        followed(() => [choices(), reason(), select()] as const),
         ([reasons, code, field]) => {
             const kept = reasons.some((option) => option.code === code) ? code : "";
             if (kept !== code) setReason("");

@@ -147,8 +147,8 @@ export default function TagInputDiv(props: TagInputDivProps) {
                 name={p.name}
                 required={p.required}
                 {...p.inputAttributes}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
                 onKeyDown={handleKeyDown}
                 onPaste={handlePaste}

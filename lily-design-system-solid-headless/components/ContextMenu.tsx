@@ -54,6 +54,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createUniqueId } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { ownItems, popupMenuKeydown } from "./menu-keys";
 import { popoverSupported, usePopoverState } from "./Popover";
@@ -100,7 +101,7 @@ export default function ContextMenu(props: ContextMenuProps) {
     // A right-click's own release does not close the menu it opened (macOS fires contextmenu on the press; tasks.md
     // P75-T1). Watched only while the menu is open.
     createEffect(
-        () => p.open,
+        followed(() => p.open),
         (isOpen) => {
             if (isOpen && menuRef.current) return keepOpenThroughOpeningRelease(menuRef.current);
         },
@@ -108,7 +109,7 @@ export default function ContextMenu(props: ContextMenuProps) {
 
     // When the menu opens, focus moves to its first usable item (WAI-ARIA menu pattern), so the arrow keys work at once.
     createEffect(
-        () => p.open,
+        followed(() => p.open),
         (isOpen) => {
             if (isOpen && menuRef.current)
                 (ownItems(menuRef.current)[0] ?? menuRef.current).focus();

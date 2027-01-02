@@ -67,7 +67,8 @@
 //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createSignal, createUniqueId } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { ownItems, popupMenuKeydown } from "./menu-keys";
@@ -144,7 +145,7 @@ export default function DropdownMenu(props: DropdownMenuProps) {
     const reactId = createUniqueId();
     const menuId = () => `dropdown-menu-${reactId}`;
     const subjectId = () => `dropdown-menu-subject-${reactId}`;
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const menuRef: { current: HTMLDivElement | null } = { current: null };
     const triggerRef: { current: HTMLButtonElement | null } = { current: null };
 
@@ -177,7 +178,7 @@ export default function DropdownMenu(props: DropdownMenuProps) {
     }
 
     // When the menu opens, focus moves into it (WAI-ARIA menu button), so the arrow keys work at once.
-    createEffect(open, (isOpen) => {
+    createEffect(followed(open), (isOpen) => {
         if (isOpen) focusOnOpen();
     });
 

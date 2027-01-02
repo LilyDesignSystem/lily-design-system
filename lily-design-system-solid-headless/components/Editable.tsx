@@ -46,7 +46,8 @@
 // References:
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { omit, createEffect, createSignal, untrack, createUniqueId } from "solid-js";
+import { omit, createEffect, createSignal, untrack, createUniqueId, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 import { compositeAria } from "./composite-aria";
@@ -107,8 +108,8 @@ export default function Editable(props: EditableProps) {
         p["aria-label"],
         p["aria-labelledby"],
     );
-    const [internalEditing, setInternalEditing] = createSignal(() => p.editing);
-    const [internalValue, setInternalValue] = createSignal(() => p.value);
+    const [internalEditing, setInternalEditing] = createSignal(createMemo(() => p.editing));
+    const [internalValue, setInternalValue] = createSignal(createMemo(() => p.value));
 
     const editing = () =>
         props.editing !== undefined && p.onEditingChange ? p.editing : internalEditing();
@@ -132,7 +133,7 @@ export default function Editable(props: EditableProps) {
     const buttonRef: { current: HTMLButtonElement | null } = { current: null };
     const focusNext: { current: "input" | "button" | null } = { current: null };
     createEffect(
-        () => [editing()],
+        followed(() => [editing()]),
         () =>
             untrack(() => {
                 if (focusNext.current === "input") inputRef.current?.focus();
@@ -144,8 +145,11 @@ export default function Editable(props: EditableProps) {
     const hiddenRef: { current: HTMLInputElement | null } = { current: null };
     const initial = untrack(() => p.value);
     // A named control joins its form, so a reset restores what it started with, as a native field does.
+    // Memos, so that a new prop does not drop the listener and any reset still waiting for it.
+    const followedEditing = createMemo(() => editing());
+    const followedName = createMemo(() => p.name);
     createEffect(
-        () => [editing(), p.name],
+        followed(() => [followedEditing(), followedName()]),
         () =>
             untrack(() => {
                 const owner = formOwner(editing() ? inputRef.current : hiddenRef.current);

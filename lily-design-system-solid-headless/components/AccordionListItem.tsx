@@ -53,7 +53,7 @@
 //   - HTML details element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 export interface AccordionListItemProps {
     class?: string;
@@ -69,7 +69,7 @@ export interface AccordionListItemProps {
 export default function AccordionListItem(props: AccordionListItemProps) {
     const p = withDefaults({ class: "" as const, open: false }, props);
     const restProps = omit(p, "class", "open", "onChange", "children");
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
 
     const handleToggle = (e: Event & { currentTarget: HTMLDetailsElement }) => {
         const newOpen = (e.currentTarget as HTMLDetailsElement).open;

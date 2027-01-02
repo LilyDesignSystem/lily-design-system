@@ -38,7 +38,8 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import { createEffect, createSignal, omit } from "solid-js";
+import { createEffect, createSignal, omit, createMemo } from "solid-js";
+import { followed } from "./followed";
 import {
     type CurrencyDraft,
     formatAmountText,
@@ -109,8 +110,10 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     const [invalid, setInvalid] = createSignal<"not-a-number" | "decimals" | undefined>(undefined);
     // Only a change of the prop is followed (an app that does not pass `value` back keeps the typed text), and a change back
     // to an earlier value, such as an undo, is one (tasks.md P65-T5).
+    // A memo, because an effect runs again whenever any prop is replaced, even to the value it already had, and that
+    // would put the old value over what the person just typed or chose.
     createEffect(
-        () => p.value,
+        createMemo(() => p.value),
         (value) => {
             if (Object.is(value, read())) return;
             setRead(value);
@@ -119,8 +122,10 @@ export default function CurrencyInput(props: CurrencyInputProps) {
             setDraft(undefined);
         },
     );
+    const followedLocale = createMemo(() => p.locale);
+    const followedCode = createMemo(() => p.currencyCode);
     createEffect(
-        () => [p.locale, p.currencyCode] as const,
+        followed(() => [followedLocale(), followedCode()] as const),
         ([locale, code]) => {
             const typed = draft();
             if (!typed) {
@@ -151,14 +156,14 @@ export default function CurrencyInput(props: CurrencyInputProps) {
     );
     // After the DOM has the text, and again when it or a limit changes.
     createEffect(
-        () => ({
+        followed(() => ({
             text: text(),
             locale: draft() ? draft()!.locale : p.locale,
             min: p.min,
             max: p.max,
             minError: p.minError,
             maxError: p.maxError,
-        }),
+        })),
         (range) => watchAmountRange(field, range),
     );
 

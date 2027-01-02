@@ -102,7 +102,8 @@ export default function Slider(props: SliderProps) {
             max={limits().max}
             step={p.step}
             defaultValue={initial}
-            value={position()}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: position() })}
             onInput={(e) => {
                 if (!e.currentTarget.matches(":disabled"))
                     p.onChange?.(e.currentTarget.valueAsNumber);

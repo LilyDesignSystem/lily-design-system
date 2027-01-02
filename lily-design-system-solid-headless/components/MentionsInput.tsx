@@ -168,8 +168,8 @@ export default function MentionsInput(props: MentionsInputProps) {
                 aria-controls={suggestionsId}
                 aria-expanded={attr(p.expanded)}
                 aria-autocomplete="list"
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 placeholder={p.placeholder}
                 disabled={p.disabled}
             />

@@ -54,7 +54,7 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popupTakesEscape, useModalDialog } from "./Dialog";
@@ -95,7 +95,7 @@ export default function Drawer(props: DrawerProps) {
         "children",
     );
     warnMissingName("Drawer", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     // Sync internal state when the prop changes externally.

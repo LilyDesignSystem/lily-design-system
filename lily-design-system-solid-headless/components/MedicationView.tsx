@@ -24,12 +24,17 @@ export interface MedicationViewProps {
     [key: string]: unknown;
 }
 
-function Part({ name, text }: { name: string; text?: string }) {
-    if (!text) return null;
+// The props are read in the JSX, never taken apart: a Solid component runs once, so a part that is destructured or returns
+// early keeps the words it was first given, and a medicine's strength must never be the last medicine's.
+function Part(props: { name: string; text?: string }) {
     return (
         <>
-            {" "}
-            <span class={`medication-view-${name}`}>{text}</span>
+            {props.text ? (
+                <>
+                    {" "}
+                    <span class={`medication-view-${props.name}`}>{props.text}</span>
+                </>
+            ) : null}
         </>
     );
 }

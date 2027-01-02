@@ -62,8 +62,8 @@ export default function ColorInput(props: ColorInputProps) {
         <input
             class={`color-input ${p.class}`}
             type="color"
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             aria-label={p.label || undefined}
             disabled={p.disabled}

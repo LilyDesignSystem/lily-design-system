@@ -46,6 +46,7 @@
 //   - WAI-ARIA APG combobox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import { omit, createMemo, createSignal, createUniqueId, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
@@ -124,7 +125,7 @@ export default function Autosuggest(props: AutosuggestProps) {
     let list: HTMLUListElement | undefined;
     const [activeValue, setActiveValue] = createSignal<string | undefined>(undefined);
     const active = createMemo(() => suggestionIndex(p.suggestions, activeValue()));
-    createEffect(active, (index) => {
+    createEffect(followed(active), (index) => {
         if (index < 0) setActiveValue(undefined);
         else list?.children[index]?.scrollIntoView?.({ block: "nearest" });
     });

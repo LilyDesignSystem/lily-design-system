@@ -87,8 +87,8 @@ export default function Command(props: CommandProps) {
                 ref={(el) => (inputRef.current = el)}
                 type="search"
                 aria-controls={listId}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
                 aria-label={p.label}
                 placeholder={p.placeholder}

@@ -4,6 +4,7 @@ import { startButtonTimer } from "./timer-fieldset";
 import { buttonCountdown, countdownSeconds } from "./button-countdown";
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createMemo, createSignal, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -52,7 +53,7 @@ export default function TimerButton(props: TimerButtonProps) {
     const seconds = createMemo(() => p.duration);
     const inactive = createMemo(() => p.disabled);
     createEffect(
-        () => [seconds(), inactive()] as const,
+        followed(() => [seconds(), inactive()] as const),
         ([duration, disabled]) => startButtonTimer(button, duration, disabled, countdown.start),
     );
 

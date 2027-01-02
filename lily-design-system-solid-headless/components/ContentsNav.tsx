@@ -59,6 +59,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 export interface ContentsNavProps {
     class?: string;
@@ -114,7 +115,7 @@ export default function ContentsNav(props: ContentsNavProps) {
     };
 
     createEffect(
-        () => [p.spy, p.offset, p.root, p.current],
+        followed(() => [p.spy, p.offset, p.root, p.current]),
         () =>
             untrack(() => {
                 if (!p.spy || !navRef.current) return;

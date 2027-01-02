@@ -63,29 +63,30 @@ export interface TagProps {
 export default function Tag(props: TagProps) {
     const p = withDefaults({ class: "" as const, live: false }, props);
     const restProps = omit(p, "class", "label", "live", "children");
-    if (p.live) {
-        return (
-            <span
-                class={`tag ${p.class}`}
-                role="status"
-                aria-label={p.label}
-                {...restProps}
-            >
-                {p.children}
-            </span>
-        );
-    }
-    // Not a p.live region: aria-label is not allowed on a plain <span>, so the
-    // p.label is screen-reader text appended after the content (the themes hide
-    // .screen-reader-span). The content stays exposed: it may hold a focusable
-    // control, such as a remove button.
+    // A ternary in the JSX, not an early return, so that `live` is followed after the first render.
     return (
-        <span
-            class={`tag ${p.class}`}
-            {...restProps}
-        >
-            {p.children}
-            {p.label ? <span class="screen-reader-span">{p.label}</span> : null}
-        </span>
+        <>
+            {p.live ? (
+                <span
+                    class={`tag ${p.class}`}
+                    role="status"
+                    aria-label={p.label}
+                    {...restProps}
+                >
+                    {p.children}
+                </span>
+            ) : (
+                // Not a live region: aria-label is not allowed on a plain <span>, so the label is screen-reader text
+                // appended after the content (the themes hide .screen-reader-span). The content stays exposed: it may
+                // hold a focusable control, such as a remove button.
+                <span
+                    class={`tag ${p.class}`}
+                    {...restProps}
+                >
+                    {p.children}
+                    {p.label ? <span class="screen-reader-span">{p.label}</span> : null}
+                </span>
+            )}
+        </>
     );
 }

@@ -48,7 +48,7 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI-ARIA Checkbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
@@ -85,7 +85,7 @@ export default function CheckboxInput(props: CheckboxInputProps) {
         "value",
         "onChange",
     );
-    const [internalChecked, setInternalChecked] = createSignal(() => p.checked);
+    const [internalChecked, setInternalChecked] = createSignal(createMemo(() => p.checked));
     const inputRef: { current: HTMLInputElement | null } = { current: null };
     const initialChecked = { current: p.checked };
 

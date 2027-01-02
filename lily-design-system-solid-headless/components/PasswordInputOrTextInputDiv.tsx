@@ -53,6 +53,7 @@
 
 import { useFormReset } from "./form-reset";
 import { omit, createEffect, createSignal } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -115,7 +116,7 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
     let field: HTMLInputElement | undefined;
     const [visible, setVisible] = createSignal(false);
     createEffect(
-        () => p.showToggle && !p.disabled,
+        followed(() => p.showToggle && !p.disabled),
         (canReveal) => {
             if (!canReveal) setVisible(false);
         },
@@ -149,8 +150,8 @@ export default function PasswordInputOrTextInputDiv(props: PasswordInputOrTextIn
                 {...aria().control}
                 // Solid writes a true boolean as an empty attribute, which says "not invalid".
                 aria-invalid={attr(aria().control["aria-invalid"])}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
                 required={p.required}
                 disabled={p.disabled}

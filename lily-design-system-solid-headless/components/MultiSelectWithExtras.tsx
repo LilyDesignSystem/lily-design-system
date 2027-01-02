@@ -16,7 +16,8 @@
 // Keyboard: native <select multiple>.
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { omit, createEffect, createSignal, untrack, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 import { warnMissingName } from "./dev-warning";
@@ -90,7 +91,8 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
         p["aria-labelledby"],
     );
     const [value, setValue] = createSignal<string[]>(untrack(() => p.value));
-    const key = () => p.value.join("\u0000");
+    // A memo, so that the effect below runs when the values change, not whenever any prop is replaced.
+    const key = createMemo(() => p.value.join("\u0000"));
     const selectRef: { current: HTMLSelectElement | null } = { current: null };
     const initialValue = { current: p.value };
 
@@ -102,16 +104,14 @@ export default function MultiSelectWithExtras(props: MultiSelectWithExtrasProps)
             p.onChange?.(initialValue.current);
         },
     );
-    createEffect(
-        () => [key()],
-        () =>
-            untrack(() => {
-                setValue(p.value);
-            }),
+    createEffect(key, () =>
+        untrack(() => {
+            setValue(p.value);
+        }),
     );
 
     // A multiple <select> takes its selection from its options, not from a value: mark each one.
-    createEffect(value, (selected) => {
+    createEffect(followed(value), (selected) => {
         const el = selectRef.current;
         if (!el) return;
         for (const option of Array.from(el.options))

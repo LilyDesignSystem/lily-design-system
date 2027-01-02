@@ -97,16 +97,16 @@ export default function DateRange(props: DateRangeProps) {
                 class="date-input"
                 type="date"
                 aria-label={p.startLabel}
-                value={p.start}
-                defaultValue={p.start}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.start === undefined ? {} : { value: p.start, defaultValue: p.start })}
                 onInput={(e) => p.onStartChange?.(e.currentTarget.value)}
             />
             <input
                 class="date-input"
                 type="date"
                 aria-label={p.endLabel}
-                value={p.end}
-                defaultValue={p.end}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.end === undefined ? {} : { value: p.end, defaultValue: p.end })}
                 onInput={(e) => p.onEndChange?.(e.currentTarget.value)}
             />
         </fieldset>

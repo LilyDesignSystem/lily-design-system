@@ -66,6 +66,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { setupOverflowNavigation } from "./overflow-navigation";
@@ -89,7 +90,7 @@ export default function NavigationMenu(props: NavigationMenuProps) {
     const root: { current: HTMLElement | null } = { current: null };
 
     createEffect(
-        () => [p.overflow],
+        followed(() => [p.overflow]),
         () =>
             untrack(() => {
                 if (!p.overflow || !root.current) return;

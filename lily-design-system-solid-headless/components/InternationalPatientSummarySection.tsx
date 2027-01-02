@@ -6,6 +6,7 @@
 // given, sits in a <details> after the entries. See components/international-patient-summary-section/index.md.
 import { dynamic, type JSX } from "@solidjs/web";
 import { createEffect, createSignal, omit } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingProp } from "./dev-warning";
@@ -115,7 +116,7 @@ export default function InternationalPatientSummarySection(
     const [found, setFound] = createSignal(false);
     const listInConflict = () => (p.status === "none-known" && (p.entryCount ?? 0) > 0) || found();
     createEffect(
-        () => p.status,
+        followed(() => p.status),
         (status) => {
             if (status !== "none-known" || !root) {
                 setFound(false);

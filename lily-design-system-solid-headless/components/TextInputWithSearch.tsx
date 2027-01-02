@@ -117,8 +117,8 @@ export default function TextInputWithSearch(props: TextInputWithSearchProps) {
                 }}
                 type="text"
                 aria-label={p.inputLabel}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 placeholder={p.placeholder}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
                 onKeyDown={handleSearch}

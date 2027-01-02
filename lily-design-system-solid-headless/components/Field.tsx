@@ -66,6 +66,7 @@
 
 import { Dynamic, type JSX } from "@solidjs/web";
 import { omit, createEffect, createUniqueId } from "solid-js";
+import { followed } from "./followed";
 import { attachFieldLink, newFieldLinkMemory } from "./field-control";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -155,7 +156,7 @@ export default function Field(props: FieldProps) {
     let root: HTMLElement | undefined;
     const memory = newFieldLinkMemory();
     createEffect(
-        () => ({ id: fieldId(), describedBy: describedBy(), invalid: Boolean(p.error) }),
+        followed(() => ({ id: fieldId(), describedBy: describedBy(), invalid: Boolean(p.error) })),
         (link) => (root && !grouped() ? attachFieldLink(root, link, memory) : undefined),
     );
 

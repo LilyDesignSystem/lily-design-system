@@ -84,8 +84,8 @@ export default function NumberInput(props: NumberInputProps) {
             class={`number-input ${p.class}`}
             type="number"
             aria-label={p.label || undefined}
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(Number(e.currentTarget.value))}
             min={p.min}
             max={p.max}

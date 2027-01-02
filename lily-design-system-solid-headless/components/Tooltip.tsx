@@ -46,6 +46,7 @@
 //   - MDN aria-describedby: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-describedby
 
 import { createEffect, createSignal, omit } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { usePopoverState } from "./Popover";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
@@ -77,7 +78,7 @@ export default function Tooltip(props: TooltipProps) {
     const [triggered, setTriggered] = createSignal(false);
     usePopoverState(panelRef, () => (p.trigger || p.triggerId ? triggered() : p.visible));
     createEffect(
-        () => [p.trigger, p.triggerId] as const,
+        followed(() => [p.trigger, p.triggerId] as const),
         ([trigger, id]) => {
             if (!trigger && !id) return;
             const target = trigger ?? document.getElementById(id!);

@@ -26,7 +26,7 @@
 //   - Adobe Spectrum ActionGroup: https://spectrum.adobe.com/page/action-group/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId, onSettled, untrack } from "solid-js";
+import { omit, createSignal, createUniqueId, onSettled, untrack, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { attachToolbar } from "./widget-keys";
@@ -69,7 +69,7 @@ export default function ActionGroup(props: ActionGroupProps) {
     const reactId = createUniqueId();
     const menuId = () => `action-group-${reactId}-overflow-menu`;
     const menu: { current: HTMLDivElement | null } = { current: null };
-    const [open, setOpen] = createSignal(() => p.overflowOpen);
+    const [open, setOpen] = createSignal(createMemo(() => p.overflowOpen));
 
     function change(value: boolean) {
         setOpen(value);

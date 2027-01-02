@@ -1,7 +1,7 @@
 // QuantityInputDiv: a quantity entered as a number and a unit, each unit with its own min, max and step (tasks.md P29-T8). A
 // group with a labelled number input and, for more than one unit, a labelled unit <select>; one unit is text linked by
 // aria-describedby. Nothing is converted. Props: QuantityInputDiv.md.
-import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId, untrack, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { acceptQuantityEdit } from "./quantity-edit";
 import { useFormReset } from "./form-reset";
@@ -88,15 +88,17 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
     const [unit, setUnit] = createSignal<string>((previous) =>
         available(previous ?? untrack(() => p.unit)),
     );
+    // A memo, because an effect runs again whenever any prop is replaced, even to the value it already had, and that
+    // would put the old value over what the person just typed or chose.
     createEffect(
-        () => [p.magnitude],
+        createMemo(() => p.magnitude),
         () =>
             untrack(() => {
                 if (p.magnitude !== undefined) setMagnitude(p.magnitude);
             }),
     );
     createEffect(
-        () => [p.unit],
+        createMemo(() => p.unit),
         () =>
             untrack(() => {
                 if (p.unit !== undefined) setUnit(available(p.unit));

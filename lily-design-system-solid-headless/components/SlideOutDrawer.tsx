@@ -60,7 +60,7 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popupTakesEscape, useModalDialog } from "./Dialog";
@@ -83,7 +83,7 @@ export default function SlideOutDrawer(props: SlideOutDrawerProps) {
     const p = withDefaults({ class: "" as const, open: false }, props);
     const restProps = omit(p, "class", "label", "open", "onOpenChange", "children");
     warnMissingName("SlideOutDrawer", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     // Sync internal state when the prop changes externally.

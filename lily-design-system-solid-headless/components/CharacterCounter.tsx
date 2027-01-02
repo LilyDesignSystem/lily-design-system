@@ -49,6 +49,7 @@
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
 import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import type { TextLength } from "./text-length";
@@ -105,7 +106,7 @@ export default function CharacterCounter(props: CharacterCounterProps) {
     // from assistive technology.
     const [announced, setAnnounced] = createSignal(untrack(statusText));
     createEffect(
-        () => [statusText(), p.announceDelay] as const,
+        followed(() => [statusText(), p.announceDelay] as const),
         ([next, delay]) => {
             if (next === untrack(announced)) return;
             const timer = setTimeout(() => setAnnounced(next), delay);

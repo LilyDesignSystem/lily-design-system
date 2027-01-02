@@ -12,6 +12,7 @@
 // References: https://www.w3.org/WAI/ARIA/apg/patterns/slider-multithumb/
 
 import { omit, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { rangeLimits, rangePair, nativeRangePair } from "./range-value";
 import { withDefaults } from "./defaults";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
@@ -95,7 +96,7 @@ export default function RangeFieldset(props: RangeFieldsetProps) {
     const initial = untrack(() => rangePair(p.minimum, p.maximum, limits()));
     let previous = untrack(() => ({ minimum: p.minimum, maximum: p.maximum }));
     createEffect(
-        () => ({ minimum: p.minimum, maximum: p.maximum, scale: limits(), step: p.step }),
+        followed(() => ({ minimum: p.minimum, maximum: p.maximum, scale: limits(), step: p.step })),
         ({ minimum, maximum, scale }) => {
             const low = lower.current;
             const high = upper.current;

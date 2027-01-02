@@ -51,7 +51,7 @@
 //   - WAI-ARIA Menu Button: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId } from "solid-js";
+import { omit, createSignal, createUniqueId, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { popoverSupported, usePopoverState } from "./Popover";
@@ -100,7 +100,7 @@ export default function SplitButton(props: SplitButtonProps) {
     const menuId = () => `split-button-${reactId}-menu`;
     const menu: { current: HTMLDivElement | null } = { current: null };
     let trigger: HTMLButtonElement | undefined;
-    const [open, setOpen] = createSignal(() => p.menuOpen);
+    const [open, setOpen] = createSignal(createMemo(() => p.menuOpen));
 
     function change(value: boolean) {
         setOpen(value);

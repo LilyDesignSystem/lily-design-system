@@ -12,7 +12,8 @@
 //   ...restProps — spread onto the <nav>.
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createSignal, onSettled, untrack } from "solid-js";
+import { omit, createEffect, createSignal, onSettled, untrack, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { nestController, type NestController } from "./nest-nav";
 import { warnMissingName } from "./dev-warning";
@@ -34,7 +35,9 @@ export default function NestNav(props: NestNavProps) {
     const p = withDefaults({ class: "" as const }, props);
     const restProps = omit(p, "class", "label", "path", "onChange", "children");
     warnMissingName("NestNav", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [path, setPath] = createSignal<string[]>(() => p.path ?? []);
+    // A memo: replacing another prop must not send the person back to the first level.
+    const given = createMemo(() => p.path);
+    const [path, setPath] = createSignal<string[]>(() => given() ?? []);
     const ref: { current: HTMLElement | null } = { current: null };
     let controller: NestController | undefined;
 
@@ -51,7 +54,7 @@ export default function NestNav(props: NestNavProps) {
         }),
     );
     createEffect(
-        () => path(),
+        followed(() => path()),
         (next) => controller?.update(next),
     );
 

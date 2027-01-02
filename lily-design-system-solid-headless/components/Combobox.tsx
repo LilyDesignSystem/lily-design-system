@@ -65,7 +65,16 @@
 //   - WAI-ARIA Combobox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/combobox/
 
 import type { JSX } from "@solidjs/web";
-import { omit, createEffect, createSignal, createUniqueId, onSettled, untrack } from "solid-js";
+import {
+    omit,
+    createEffect,
+    createSignal,
+    createUniqueId,
+    onSettled,
+    untrack,
+    createMemo,
+} from "solid-js";
+import { followed } from "./followed";
 import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -178,7 +187,7 @@ export default function Combobox(props: ComboboxProps) {
     }
 
     // The chosen option's value, cleared when the person types; a hidden input sends it with a form (P96-T45).
-    const [selected, setSelectedState] = createSignal(() => p.selected);
+    const [selected, setSelectedState] = createSignal(createMemo(() => p.selected));
     const setSelected = (next: string) => {
         setSelectedState(next);
         p.onSelectedChange?.(next);
@@ -221,7 +230,7 @@ export default function Combobox(props: ComboboxProps) {
               ? (p.noResultsLabel ?? "")
               : (p.resultsLabel?.(p.resultCount) ?? "");
     createEffect(
-        () => [words(), open(), value(), p.statusDelay],
+        followed(() => [words(), open(), value(), p.statusDelay]),
         () =>
             untrack(() => {
                 // Closed is free: the status is cleared at once and no timer waits (spec/headless, unused means free).
@@ -235,7 +244,7 @@ export default function Combobox(props: ComboboxProps) {
     );
 
     // Closed from outside: no highlight survives into the next opening.
-    createEffect(open, () =>
+    createEffect(followed(open), () =>
         untrack(() => {
             if (!open()) setActiveOption(inputRef.current!, listboxRef.current!, null);
         }),

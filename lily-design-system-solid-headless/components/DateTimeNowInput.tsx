@@ -125,8 +125,10 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
             <input
                 type="date"
                 aria-label={p.dateLabel}
-                value={p.dateValue}
-                defaultValue={p.dateValue}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.dateValue === undefined
+                    ? {}
+                    : { value: p.dateValue, defaultValue: p.dateValue })}
                 onInput={(e) => p.onDateChange?.(e.currentTarget.value)}
                 required={p.required}
                 disabled={p.disabled}
@@ -134,8 +136,10 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
             <input
                 type="time"
                 aria-label={p.timeLabel}
-                value={p.timeValue}
-                defaultValue={p.timeValue}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.timeValue === undefined
+                    ? {}
+                    : { value: p.timeValue, defaultValue: p.timeValue })}
                 onInput={(e) => p.onTimeChange?.(e.currentTarget.value)}
                 required={p.required}
                 disabled={p.disabled}

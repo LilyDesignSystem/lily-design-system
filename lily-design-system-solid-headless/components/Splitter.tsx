@@ -48,6 +48,7 @@
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 
 import { createEffect, createMemo, omit } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { attachSplitter, splitterPosition, splitterValue } from "./widget-keys";
@@ -113,7 +114,7 @@ export default function Splitter(props: SplitterProps) {
     const step = createMemo(() => p.step);
     const unitSize = createMemo(() => p.unitSize);
     createEffect(
-        () => [step(), unitSize()] as const,
+        followed(() => [step(), unitSize()] as const),
         ([step, unitSize]) =>
             attachSplitter(separator.current!, {
                 step,
@@ -125,7 +126,7 @@ export default function Splitter(props: SplitterProps) {
 
     // A value set from outside moves the position too.
     createEffect(
-        () => splitterPosition(position(), unitSize()),
+        followed(() => splitterPosition(position(), unitSize())),
         (position) => separator.current!.style.setProperty("--splitter-position", position),
     );
 

@@ -86,8 +86,8 @@ export default function OneTimePasswordInput(props: OneTimePasswordInputProps) {
             aria-label={p.label || undefined}
             data-length={attr(p.length)}
             name={p.name}
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             required={p.required}
             disabled={p.disabled}

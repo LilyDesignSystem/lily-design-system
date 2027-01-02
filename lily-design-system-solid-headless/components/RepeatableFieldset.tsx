@@ -3,6 +3,7 @@
 // item's number. Focus moves to the new item's first field on add, to the add button on remove. Props: RepeatableFieldset.md.
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, omit, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { appendRow, rowChange, finishRowChange, type RowChange } from "./repeatable-focus";
@@ -72,7 +73,7 @@ export default function RepeatableFieldset<T>(props: RepeatableFieldsetProps<T>)
         p.itemKey ? p.itemKey(item, p.items.indexOf(item)) : p.items.indexOf(item);
 
     createEffect(
-        () => p.items.length,
+        followed(() => p.items.length),
         () => {
             const change = pending;
             pending = undefined;

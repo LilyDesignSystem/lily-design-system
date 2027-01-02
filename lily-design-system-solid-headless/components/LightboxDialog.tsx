@@ -7,7 +7,7 @@
 // right-to-left. See components/lightbox-dialog/AGENTS.md.
 
 import type { JSX } from "@solidjs/web";
-import { createSignal, omit, Show } from "solid-js";
+import { createSignal, omit, Show, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useModalDialog } from "./Dialog";
@@ -55,7 +55,7 @@ export default function LightboxDialog(props: LightboxDialogProps) {
         "caption",
     );
     warnMissingName("LightboxDialog", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     // A real modal, by this catalog's one open-and-focus hook (Dialog's useModalDialog; tasks.md P50-T31).

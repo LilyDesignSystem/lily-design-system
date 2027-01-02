@@ -48,7 +48,7 @@
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 //   - WAI-ARIA Switch Role: https://www.w3.org/TR/wai-aria-1.2/#switch
 
-import { omit, createSignal, untrack } from "solid-js";
+import { omit, createSignal, untrack, createMemo } from "solid-js";
 import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
@@ -90,7 +90,7 @@ export default function SwitchButton(props: SwitchButtonProps) {
         "form",
     );
     warnMissingName("SwitchButton", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [checked, setChecked] = createSignal(() => p.checked);
+    const [checked, setChecked] = createSignal(createMemo(() => p.checked));
 
     // Form reset: back to the first state, one tick after `reset`, unless the reset was cancelled (P96-T45).
     let field: HTMLInputElement | undefined;

@@ -52,7 +52,7 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI checkbox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import { omit, createSignal } from "solid-js";
+import { omit, createSignal, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
@@ -73,7 +73,7 @@ export interface TaskListItemProps {
 export default function TaskListItem(props: TaskListItemProps) {
     const p = withDefaults({ class: "" as const, checked: false, disabled: false }, props);
     const restProps = omit(p, "class", "label", "checked", "disabled", "onChange");
-    const [checked, setChecked] = createSignal(() => p.checked);
+    const [checked, setChecked] = createSignal(createMemo(() => p.checked));
     const itemRef: { current: HTMLLIElement | null } = { current: null };
     const initialChecked = { current: p.checked };
 

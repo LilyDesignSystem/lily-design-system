@@ -62,6 +62,7 @@ import {
     createRenderEffect,
     createSignal,
     createUniqueId,
+    createMemo,
 } from "solid-js";
 
 // The controls focusOnOpen looks for, in order (tasks.md P85-T7).
@@ -110,7 +111,7 @@ export default function Expander(props: ExpanderProps) {
     const summary = children(() => p.trigger);
     const actions = children(() => p.actions);
     warnMissingName("Expander", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [expanded, setExpanded] = createSignal(() => p.expanded);
+    const [expanded, setExpanded] = createSignal(createMemo(() => p.expanded));
     const contentId = createUniqueId();
 
     // Closing removes the region, so focus inside it would fall to the body: it returns to the button instead

@@ -89,8 +89,8 @@ export default function DateTimeLocalInput(props: DateTimeLocalInputProps) {
             class={`date-time-local-input ${p.class}`}
             type="datetime-local"
             aria-label={p.label || undefined}
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             min={p.min}
             max={p.max}

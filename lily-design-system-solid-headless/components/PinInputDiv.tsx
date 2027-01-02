@@ -49,7 +49,8 @@
 // References:
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
-import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { omit, createEffect, createSignal, untrack, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { pinEntry, pinKey, pinSlots } from "./pin-keys";
 import { useFormReset } from "./form-reset";
 import { withDefaults } from "./defaults";
@@ -108,6 +109,9 @@ export default function PinInputDiv(props: PinInputDivProps) {
         if (previous === undefined) return pinSlots(initial, p.length);
         return pinSlots(replaced && value !== previous.join("") ? value : previous, p.length);
     });
+    // A memo: the boxes are rebuilt, losing focus, only when the length changes.
+    const length = createMemo(() => p.length);
+    const slots = createMemo(() => Array.from({ length: length() }, (_, index) => index));
     const inputRefs: { current: (HTMLInputElement | null)[] } = { current: [] };
 
     const rootRef: { current: HTMLDivElement | null } = { current: null };
@@ -120,7 +124,7 @@ export default function PinInputDiv(props: PinInputDivProps) {
 
     // Sync combined p.value to parent
     createEffect(
-        () => [digits()],
+        followed(() => [digits()]),
         () =>
             untrack(() => {
                 const combined = digits().join("");
@@ -167,7 +171,7 @@ export default function PinInputDiv(props: PinInputDivProps) {
             aria-label={p.label || undefined}
             {...restProps}
         >
-            {Array.from({ length: p.length }, (_, index) => (
+            {slots().map((index) => (
                 <input
                     ref={(el) => {
                         inputRefs.current[index] = el;

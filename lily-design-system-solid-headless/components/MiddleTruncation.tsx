@@ -24,6 +24,7 @@
 // Keyboard: none.
 
 import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { truncateMiddle, type TruncationStrategy } from "./middle-truncation";
@@ -48,7 +49,7 @@ export default function MiddleTruncation(props: MiddleTruncationProps) {
     const [shown, setShown] = createSignal<string | null>(null);
 
     createEffect(
-        () => [p.text, p.ellipsis, p.strategy, p.end],
+        followed(() => [p.text, p.ellipsis, p.strategy, p.end]),
         () =>
             untrack(() => {
                 const el = root.current;

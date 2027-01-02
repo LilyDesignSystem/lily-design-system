@@ -43,6 +43,7 @@
 //   - MDN text-area-input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/text-area-input
 
 import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 import { compositeAria } from "./composite-aria";
@@ -130,7 +131,7 @@ export default function TextAreaInputWithCharacterCounter(
     // The status takes the text only once typing has paused for p.announceDelay ms; the visible counter is aria-hidden.
     const [announced, setAnnounced] = createSignal(counterText());
     createEffect(
-        () => [counterText(), p.announceDelay],
+        followed(() => [counterText(), p.announceDelay]),
         () =>
             untrack(() => {
                 const timer = setTimeout(() => setAnnounced(counterText()), p.announceDelay);
@@ -159,8 +160,8 @@ export default function TextAreaInputWithCharacterCounter(
                 {...aria().control}
                 // Solid writes a true boolean as an empty attribute, which says "not invalid".
                 aria-invalid={attr(aria().control["aria-invalid"])}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 onInput={(e) => p.onChange?.(e.currentTarget.value)}
                 maxlength={p.maxLength}
                 rows={p.rows}

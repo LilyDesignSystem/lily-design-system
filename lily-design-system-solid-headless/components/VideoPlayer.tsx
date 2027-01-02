@@ -30,6 +30,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 
@@ -78,7 +79,7 @@ export default function VideoPlayer(props: VideoPlayerProps) {
     const videoRef: { current: HTMLVideoElement | null } = { current: null };
 
     createEffect(
-        () => [p.autoplay],
+        followed(() => [p.autoplay]),
         () =>
             untrack(() => {
                 if (!p.autoplay) return;

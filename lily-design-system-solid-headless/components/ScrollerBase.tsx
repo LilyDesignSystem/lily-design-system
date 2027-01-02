@@ -27,6 +27,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 export interface ScrollerBaseProps {
     class?: string;
@@ -57,7 +58,7 @@ export default function ScrollerBase(props: ScrollerBaseProps) {
     const ref: { current: HTMLDivElement | null } = { current: null };
 
     createEffect(
-        () => [p.offset, p.onIndexChange, p.onProgressChange],
+        followed(() => [p.offset, p.onIndexChange, p.onProgressChange]),
         () =>
             untrack(() => {
                 const root = ref.current;

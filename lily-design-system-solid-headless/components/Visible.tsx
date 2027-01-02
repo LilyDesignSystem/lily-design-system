@@ -23,6 +23,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { omit, createEffect, createSignal, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface VisibleProps {
@@ -48,7 +49,7 @@ export default function Visible(props: VisibleProps) {
     const [visible, setVisible] = createSignal(false);
 
     createEffect(
-        () => [p.once, p.threshold, p.rootMargin],
+        followed(() => [p.once, p.threshold, p.rootMargin]),
         () =>
             untrack(() => {
                 const el = ref.current;

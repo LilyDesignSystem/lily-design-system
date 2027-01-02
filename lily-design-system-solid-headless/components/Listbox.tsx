@@ -109,6 +109,7 @@
 
 import { dynamic, type JSX, type ValidComponent } from "@solidjs/web";
 import { createEffect, createSignal, omit } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 
 import { initialListboxState, listboxKeydown } from "./listbox-machine";
@@ -231,7 +232,7 @@ export default function Listbox(props: ListboxProps) {
     // The active option's id, read from the DOM after the options have rendered, whenever the mode or the cursor moves.
     const [activeId, setActiveId] = createSignal<string | undefined>(undefined);
     createEffect(
-        () => [p.navigation, activeIndex()] as const,
+        followed(() => [p.navigation, activeIndex()] as const),
         ([navigation, index]) => {
             setActiveId(
                 navigation !== "active-descendant" || index < 0

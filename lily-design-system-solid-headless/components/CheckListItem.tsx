@@ -53,7 +53,7 @@
 //   - MDN checkbox: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId } from "solid-js";
+import { omit, createSignal, createUniqueId, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { useFormReset } from "./form-reset";
 export interface CheckListItemProps {
@@ -89,7 +89,7 @@ export default function CheckListItem(props: CheckListItemProps) {
         "children",
     );
     // Follows the checked prop when it changes, and the user's ticks in between.
-    const [checked, setChecked] = createSignal(() => p.checked);
+    const [checked, setChecked] = createSignal(createMemo(() => p.checked));
     const itemRef: { current: HTMLLIElement | null } = { current: null };
     const initialChecked = { current: p.checked };
     const descriptionId = `check-list-item-description-${createUniqueId().replace(/:/g, "")}`;

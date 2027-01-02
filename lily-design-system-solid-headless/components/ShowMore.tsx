@@ -15,7 +15,7 @@
 // Accessibility: aria-expanded + aria-controls on the button.
 
 import type { JSX } from "@solidjs/web";
-import { omit, createSignal, createUniqueId } from "solid-js";
+import { omit, createSignal, createUniqueId, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 export interface ShowMoreProps {
@@ -44,7 +44,7 @@ export default function ShowMore(props: ShowMoreProps) {
         "onChange",
         "children",
     );
-    const [expanded, setExpanded] = createSignal(() => p.expanded);
+    const [expanded, setExpanded] = createSignal(createMemo(() => p.expanded));
     const contentId = `show-more-${createUniqueId()}`;
 
     return (

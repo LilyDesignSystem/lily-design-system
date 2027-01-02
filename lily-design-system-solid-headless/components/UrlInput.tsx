@@ -67,8 +67,8 @@ export default function UrlInput(props: UrlInputProps) {
             class={`url-input ${p.class}`}
             type="url"
             aria-label={p.label || undefined}
-            value={p.value}
-            defaultValue={p.value}
+            /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             required={p.required}
             disabled={p.disabled}

@@ -36,6 +36,7 @@
 // middle is chosen; the component's own centring chooses nothing.
 
 import { omit, createMemo, createEffect, createUniqueId, onSettled, untrack } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import {
@@ -167,7 +168,7 @@ export default function WheelPicker(props: WheelPickerProps) {
         else el.scrollTop += row.top + row.height / 2 - (box.top + box.height / 2);
     };
     createEffect(
-        () => [selectedIndex(), p.orientation],
+        followed(() => [selectedIndex(), p.orientation]),
         () => untrack(centre),
     );
 

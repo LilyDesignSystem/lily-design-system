@@ -115,8 +115,8 @@ export default function InputWithMask(props: InputWithMaskProps) {
                 {...aria().control}
                 // Solid writes a true boolean as an empty attribute, which says "not invalid".
                 aria-invalid={attr(aria().control["aria-invalid"])}
-                value={p.value}
-                defaultValue={p.value}
+                /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
+                {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
                 placeholder={p.placeholder}
                 disabled={p.disabled}
                 onInput={p.onInput}

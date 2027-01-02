@@ -53,6 +53,7 @@
 
 import type { JSX } from "@solidjs/web";
 import { createEffect, omit, onSettled } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
 
@@ -90,7 +91,7 @@ export function usePopoverState(
     open: () => boolean,
     onChange?: () => ((value: boolean) => void) | undefined,
 ): void {
-    createEffect(open, (isOpen) => {
+    createEffect(followed(open), (isOpen) => {
         if (ref.current) syncPopover(ref.current, isOpen);
     });
     onSettled(() => {

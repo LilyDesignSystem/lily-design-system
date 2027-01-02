@@ -43,7 +43,8 @@
 // References:
 //   - WAI Forms Tutorial, grouping controls: https://www.w3.org/WAI/tutorials/forms/grouping/
 
-import { omit, createEffect, createSignal, createUniqueId, untrack } from "solid-js";
+import { omit, createEffect, createSignal, createUniqueId, untrack, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { useFormReset } from "./form-reset";
@@ -116,7 +117,12 @@ export default function DateField(props: DateFieldProps) {
         "id",
     );
     warnMissingName("DateField", p.label, p["aria-label"], p["aria-labelledby"]);
-    const shown = () => dateParts(p.precision);
+    // Memos, so that the parts and their inputs change only with the precision or the order: replacing any other prop must
+    // not rebuild the inputs (losing focus) or empty a partly typed date.
+    const shownPrecision = createMemo(() => p.precision);
+    const shownOrder = createMemo(() => p.order);
+    const shown = createMemo(() => dateParts(shownPrecision()));
+    const sequence = createMemo(() => dateSequence(shownOrder(), shown()));
     if (shown().includes("day"))
         warnMissingProp("DateField", "dayLabel", p.dayLabel, "the day part needs a label.");
     if (shown().includes("month"))
@@ -139,8 +145,12 @@ export default function DateField(props: DateFieldProps) {
     );
     let precision = untrack(() => p.precision);
 
+    // A memo, because an effect runs again whenever any prop is replaced, even to the value it already had, and that
+    // would put the old value over what the person just typed or chose.
+    const followedValue = createMemo(() => p.value);
+    const followedPrecision = createMemo(() => p.precision);
     createEffect(
-        () => [p.value, p.precision],
+        followed(() => [followedValue(), followedPrecision()]),
         () =>
             untrack(() => {
                 // Keep a partial edit when the parent echoes the emitted value.
@@ -184,7 +194,7 @@ export default function DateField(props: DateFieldProps) {
             }
         >
             <legend>{p.label}</legend>
-            {dateSequence(p.order, shown()).map((part) => (
+            {sequence().map((part) => (
                 <>
                     <label for={`${baseId()}-${part}`}>{labels()[part]}</label>
                     <input

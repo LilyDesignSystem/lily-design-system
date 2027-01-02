@@ -58,7 +58,8 @@
 //   - WAI-ARIA dialog role: https://www.w3.org/TR/wai-aria-1.2/#dialog
 
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal, omit } from "solid-js";
+import { createEffect, createSignal, omit, createMemo } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -88,7 +89,7 @@ export function useModalDialog(
     backdrop?: () => void,
 ): void {
     createEffect(
-        () => [active(), modal()] as const,
+        followed(() => [active(), modal()] as const),
         ([isActive, isModal]) => {
             const node = ref.current;
             if (!isActive || !node) return;
@@ -175,7 +176,7 @@ export default function Dialog(props: DialogProps) {
         "children",
     );
     warnMissingName("Dialog", p.label, p["aria-label"], p["aria-labelledby"]);
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     const ref: { current: HTMLDialogElement | null } = { current: null };
 
     useModalDialog(

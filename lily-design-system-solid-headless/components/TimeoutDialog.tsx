@@ -23,7 +23,7 @@
 //   - No hardcoded strings: the label and all content are the consumer's
 
 import type { JSX } from "@solidjs/web";
-import { createSignal, omit } from "solid-js";
+import { createSignal, omit, createMemo } from "solid-js";
 import { withDefaults } from "./defaults";
 import { popupTakesEscape, useModalDialog } from "./Dialog";
 
@@ -56,7 +56,7 @@ export default function TimeoutDialog(props: TimeoutDialogProps) {
         "children",
     );
     const ref: { current: HTMLDialogElement | null } = { current: null };
-    const [open, setOpen] = createSignal(() => p.open);
+    const [open, setOpen] = createSignal(createMemo(() => p.open));
     useModalDialog(ref, open);
 
     // An open popup inside takes the first Escape (tasks.md P76-T4); without dismissible, Escape does nothing.

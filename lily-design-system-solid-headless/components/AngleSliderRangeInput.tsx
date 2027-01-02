@@ -63,7 +63,7 @@
 // References:
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { createEffect, createSignal, omit, onSettled, untrack } from "solid-js";
+import { createEffect, createSignal, omit, onSettled, untrack, createMemo } from "solid-js";
 import { afterFieldReset } from "./after-form-reset";
 import { rangeLimits, steppedRangeValue } from "./range-value";
 import { withDefaults } from "./defaults";
@@ -127,8 +127,10 @@ export default function AngleSliderRangeInput(props: AngleSliderRangeInputProps)
     const initial = untrack(() => snap(p.value));
     const [current, setCurrent] = createSignal(initial);
     const position = () => snap(current());
+    // A memo, because an effect runs again whenever any prop is replaced, even to the value it already had, and that
+    // would put the old value over what the person just typed or chose.
     createEffect(
-        () => p.value,
+        createMemo(() => p.value),
         (next) => {
             setCurrent(next);
         },

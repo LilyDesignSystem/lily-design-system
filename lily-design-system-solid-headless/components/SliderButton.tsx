@@ -32,6 +32,7 @@
 import type { JSX } from "@solidjs/web";
 import { slidePosition } from "./slide-keys";
 import { omit, createSignal, createEffect } from "solid-js";
+import { followed } from "./followed";
 import { withDefaults } from "./defaults";
 import { attr } from "./attr";
 import { warnMissingName } from "./dev-warning";
@@ -58,7 +59,7 @@ export default function SliderButton(props: SliderButtonProps) {
     const [position, setPosition] = createSignal(0);
 
     createEffect(
-        () => p.disabled,
+        followed(() => p.disabled),
         (disabled) => {
             if (disabled) setPosition(0);
         },
