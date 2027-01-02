@@ -9,6 +9,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { followOptions, showValue } from "./select-options";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -57,6 +58,7 @@ export class Select implements AfterViewInit {
     readonly value = model<string>("");
     constructor() {
         restoreOnFormReset(this.value);
+        followOptions((select) => showValue(select, this.value()));
     }
 
     // After the view, so a <label for> or a wrapping <label> counts as a name too (tasks.md P85-T24).

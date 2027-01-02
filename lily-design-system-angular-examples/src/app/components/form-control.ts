@@ -126,13 +126,24 @@ export class LilyFormControl implements ControlValueAccessor {
     private readonly several = this.host.tagName === "LILY-CHECKBOX-GROUP";
     private onChange: (value: unknown) => void = () => {};
     private onTouched: () => void = () => {};
+    // The group's value and disabled state, for choices that arrive later.
+    private held: unknown;
+    private isDisabled = false;
     private readonly disabledByForm = new Set<HTMLInputElement>();
     // Set while writeValue sets the model, whose change event would otherwise report the form's own value back to it.
     private writing = false;
 
     constructor() {
         const model = this.model;
-        if (!model) return;
+        if (!model) {
+            // On the server there is no observer, and nothing arrives later.
+            if (typeof MutationObserver === "undefined") return;
+            // Choices that arrive later, such as a list that was loading, take the value and the disabled state.
+            const observer = new MutationObserver((records) => this.adopt(records));
+            observer.observe(this.host, { childList: true, subtree: true });
+            inject(DestroyRef).onDestroy(() => observer.disconnect());
+            return;
+        }
         const subscription = model.subscribe((value) => {
             if (!this.writing) this.onChange(value);
         });
@@ -150,12 +161,9 @@ export class LilyFormControl implements ControlValueAccessor {
             }
             return;
         }
-        const chosen = this.several && Array.isArray(value) ? value.map(String) : [];
+        this.held = value;
         const check = () => {
-            for (const choice of this.choices())
-                choice.checked = this.several
-                    ? chosen.includes(choice.value)
-                    : value != null && choice.value === String(value);
+            for (const choice of this.choices()) choice.checked = this.holds(choice);
         };
         // The choices are projected, so they may not be in the group yet; a choice's own [checked] binding renders later.
         check();
@@ -170,7 +178,35 @@ export class LilyFormControl implements ControlValueAccessor {
         this.onTouched = fn;
     }
 
+    private holds(choice: HTMLInputElement): boolean {
+        const held = this.held;
+        if (this.several) return Array.isArray(held) && held.map(String).includes(choice.value);
+        return held != null && choice.value === String(held);
+    }
+
+    private adopt(records: MutationRecord[]): void {
+        const added = records.flatMap((record) =>
+            Array.from(record.addedNodes).flatMap((node) =>
+                node instanceof Element
+                    ? [node, ...node.querySelectorAll("*")].filter((el) => el.matches(CONTROLS))
+                    : [],
+            ),
+        ) as HTMLInputElement[];
+        // The observer runs after the render, so a choice's own bindings, its value among them, are in place.
+        for (const control of added) {
+            if (control.type === this.choiceType()) control.checked = this.holds(control);
+            if (this.isDisabled) this.disable(control);
+        }
+    }
+
+    private disable(control: HTMLInputElement): void {
+        if (control.disabled) return;
+        control.disabled = true;
+        this.disabledByForm.add(control);
+    }
+
     setDisabledState(isDisabled: boolean): void {
+        this.isDisabled = isDisabled;
         if (this.disabledState) {
             this.disabledState.set(isDisabled);
             return;
@@ -183,10 +219,7 @@ export class LilyFormControl implements ControlValueAccessor {
             }
             // Only what this disables is enabled again: a choice disabled in its own markup stays disabled.
             for (const control of this.host.querySelectorAll<HTMLInputElement>(CONTROLS))
-                if (!control.disabled) {
-                    control.disabled = true;
-                    this.disabledByForm.add(control);
-                }
+                this.disable(control);
         };
         apply();
         afterNextRender(apply, { injector: this.injector });
@@ -204,8 +237,12 @@ export class LilyFormControl implements ControlValueAccessor {
         if (!(target instanceof HTMLInputElement) || target.type !== this.choiceType()) return;
         if (this.several) {
             const checked = this.choices().filter((choice) => choice.checked);
-            this.onChange(checked.map((choice) => choice.value));
-        } else if (target.checked) this.onChange(target.value);
+            this.held = checked.map((choice) => choice.value);
+            this.onChange(this.held);
+        } else if (target.checked) {
+            this.held = target.value;
+            this.onChange(target.value);
+        }
     }
 
     private choiceType(): string {

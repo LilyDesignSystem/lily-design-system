@@ -10,6 +10,7 @@ import {
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
+import { followOptions, showValues } from "./select-options";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -87,6 +88,7 @@ export class MultiSelectWithExtras implements OnInit {
 
     constructor() {
         restoreOnFormReset(this.value, 0, this.form);
+        followOptions((select) => showValues(select, this.value()));
         effect(() => {
             const selected = this.value();
             for (const option of Array.from(this.select().nativeElement.options)) {

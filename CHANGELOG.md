@@ -14,6 +14,7 @@ highlights.
 - **Fixed (Vue and Solid):** `PinInputDiv` now fills its boxes when the page changes `value`; before, only the first value was shown.
 - **Fixed (Angular):** `PinInputDiv` shows the value a form control holds, at first and after `setValue` or `reset`; a native form reset no longer overwrites that value in `PinInputDiv` or `DateField`; and re-enabling a form no longer makes a `SwitchButton` that is off send its name.
 - **Fixed (Angular forms):** `LilyFormControl` no longer enables a control that is disabled in its own markup, such as one disabled radio choice; it enables only what it disabled.
+- **Fixed (Angular):** `Select`, `SelectWithExtras`, `ThemeSelect`, `MultiSelect` and `MultiSelectWithExtras` select the option their value names when the options load after it, and radio and checkbox groups under `LilyFormControl` check choices that arrive later.
 
 - **Added (locale translations):** the three smallest text sizes (`tiny`, `tinier`, `tiniest`) are named in all 64 label packs, so `textSizeLabels` gives all ten sizes in every language. The 63 beside English are unreviewed machine drafts: have a native speaker check them.
 

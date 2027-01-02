@@ -32,6 +32,7 @@ function isComponentSource(name) {
     if (name === "form-reset.ts") return false;
     // Internal token the form controls provide; form-control.ts exports the public LilyFormControl (tasks.md P96-T47).
     if (name === "form-value.ts") return false;
+    if (name === "select-options.ts") return false;
     // Internal shared listbox machine (a copy from shared/); Listbox.ts exports the public ListboxNavigation.
     if (name === "listbox-machine.ts") return false;
     // Internal copies from shared/. widget-keys.ts stays: its TreeSelection and CropRect are public types.

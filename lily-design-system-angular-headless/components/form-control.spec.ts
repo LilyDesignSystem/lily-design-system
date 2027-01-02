@@ -1,5 +1,5 @@
 // LilyFormControl: Lily's form controls with ReactiveFormsModule and FormsModule (tasks.md P96-T47).
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { By } from "@angular/platform-browser";
@@ -22,6 +22,9 @@ import { NumericRatingScalePicker } from "./NumericRatingScalePicker";
 import { RadioGroup } from "./RadioGroup";
 import { RadioInput } from "./RadioInput";
 import { Select } from "./Select";
+import { MultiSelectWithExtras } from "./MultiSelectWithExtras";
+import { ThemeSelect } from "./ThemeSelect";
+import { SelectWithExtras } from "./SelectWithExtras";
 import { Slider } from "./Slider";
 import { WheelPicker } from "./WheelPicker";
 import { SwitchButton } from "./SwitchButton";
@@ -689,5 +692,192 @@ describe("what is disabled by its own markup stays disabled (P96-T58)", () => {
         plan.enable();
         await settle();
         expect(radios()).toEqual([false, true]);
+    });
+});
+
+describe("choices that arrive after the form's value (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, RadioGroup, CheckboxGroup],
+        template: `<lily-radio-group label="Plan" [formControl]="plan">
+                @for (option of options(); track option) {
+                    <input type="radio" name="plan" [value]="option" />
+                }
+            </lily-radio-group>
+            <lily-checkbox-group label="Extras" [formControl]="extras">
+                @for (option of options(); track option) {
+                    <input type="checkbox" [value]="option" />
+                }
+            </lily-checkbox-group>`,
+    })
+    class Late {
+        readonly options = signal<string[]>([]);
+        readonly plan = new FormControl("b");
+        readonly extras = new FormControl<string[]>(["b"]);
+    }
+
+    async function setup() {
+        const fixture = TestBed.createComponent(Late);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((resolve) => setTimeout(resolve));
+        };
+        await settle();
+        const inputs = (type: string) => [
+            ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLInputElement>(
+                `input[type="${type}"]`,
+            ),
+        ];
+        return { ...fixture.componentInstance, inputs, settle };
+    }
+
+    test("they are checked as the value says, and disabled while the control is", async () => {
+        const { options, plan, extras, inputs, settle } = await setup();
+        extras.disable();
+        options.set(["a", "b"]);
+        await settle();
+        expect(inputs("radio").map((input) => input.checked)).toEqual([false, true]);
+        expect(inputs("checkbox").map((input) => input.checked)).toEqual([false, true]);
+        expect(inputs("checkbox").map((input) => input.disabled)).toEqual([true, true]);
+        extras.enable();
+        await settle();
+        expect(inputs("checkbox").map((input) => input.disabled)).toEqual([false, false]);
+        expect(plan.value).toBe("b");
+    });
+
+    test("what the person chose is kept when the choices change", async () => {
+        const { options, inputs, settle } = await setup();
+        options.set(["a", "b"]);
+        await settle();
+        inputs("radio")[0].click();
+        inputs("checkbox")[0].click();
+        options.set(["a", "b", "c"]);
+        await settle();
+        expect(inputs("radio").map((input) => input.checked)).toEqual([true, false, false]);
+        expect(inputs("checkbox").map((input) => input.checked)).toEqual([true, true, false]);
+    });
+});
+
+describe("options that arrive after the form's value (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, Select, MultiSelect],
+        template: `<lily-select label="Plan" [formControl]="plan">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-select>
+            <lily-multi-select label="Extras" [formControl]="extras">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-multi-select>`,
+    })
+    class Late {
+        readonly options = signal<string[]>([]);
+        readonly plan = new FormControl("b");
+        readonly extras = new FormControl<string[]>(["b", "c"]);
+    }
+
+    test("the select shows them selected as the value says", async () => {
+        const fixture = TestBed.createComponent(Late);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((resolve) => setTimeout(resolve));
+        };
+        await settle();
+        const { options, plan, extras } = fixture.componentInstance;
+        options.set(["a", "b", "c"]);
+        await settle();
+        const selected = () =>
+            [...(fixture.nativeElement as HTMLElement).querySelectorAll("select")].map((select) =>
+                [...select.selectedOptions].map((option) => option.value),
+            );
+        expect(selected()).toEqual([["b"], ["b", "c"]]);
+        expect(plan.value).toBe("b");
+        expect(extras.value).toEqual(["b", "c"]);
+    });
+});
+
+describe("a select's options that arrive late, without a form (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [Select, SelectWithExtras, ThemeSelect, MultiSelectWithExtras],
+        template: `<lily-select label="Plan" value="b">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-select>
+            <lily-select-with-extras label="Plan" value="b">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-select-with-extras>
+            <lily-theme-select label="Theme" value="b">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-theme-select>
+            <lily-multi-select-with-extras label="Extras" [value]="['b']">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-multi-select-with-extras>
+            <lily-select label="Default">
+                @for (option of options(); track option) {
+                    <option [value]="option">{{ option }}</option>
+                }
+            </lily-select>`,
+    })
+    class Late {
+        readonly options = signal<string[]>([]);
+    }
+
+    test("each shows its value, and one with none shows the first, as a native select", async () => {
+        const fixture = TestBed.createComponent(Late);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((resolve) => setTimeout(resolve));
+        };
+        await settle();
+        fixture.componentInstance.options.set(["a", "b"]);
+        await settle();
+        expect(
+            [...(fixture.nativeElement as HTMLElement).querySelectorAll("select")].map(
+                (select) => select.value,
+            ),
+        ).toEqual(["b", "b", "b", "b", "a"]);
+    });
+});
+
+describe("where there is no MutationObserver, as on a server (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, RadioGroup, Select],
+        template: `<lily-radio-group label="Plan" [formControl]="plan">
+                <input type="radio" name="plan" value="a" />
+            </lily-radio-group>
+            <lily-select label="Plan" value="a"><option value="a">a</option></lily-select>`,
+    })
+    class Server {
+        readonly plan = new FormControl("a");
+    }
+
+    test("the controls still show their values", async () => {
+        vi.stubGlobal("MutationObserver", undefined);
+        try {
+            const fixture = TestBed.createComponent(Server);
+            fixture.detectChanges();
+            await fixture.whenStable();
+            const root = fixture.nativeElement as HTMLElement;
+            expect(root.querySelector<HTMLInputElement>("input")!.checked).toBe(true);
+            expect(root.querySelector("select")!.value).toBe("a");
+            fixture.destroy();
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 });

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { followOptions, showValue } from "./select-options";
 import { provideFormValue } from "./form-value";
 
 /**
@@ -42,5 +43,6 @@ export class ThemeSelect {
     readonly value = model<string>("");
     constructor() {
         restoreOnFormReset(this.value);
+        followOptions((select) => showValue(select, this.value()));
     }
 }

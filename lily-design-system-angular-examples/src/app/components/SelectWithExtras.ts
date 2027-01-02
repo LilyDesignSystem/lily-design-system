@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
+import { followOptions, showValue } from "./select-options";
 import { warnMissingName } from "./dev-warning";
 import { provideFormValue } from "./form-value";
 
@@ -66,6 +67,7 @@ export class SelectWithExtras implements OnInit {
 
     constructor() {
         restoreOnFormReset(this.value, 0, this.form);
+        followOptions((select) => showValue(select, this.value()));
     }
 
     ngOnInit(): void {
