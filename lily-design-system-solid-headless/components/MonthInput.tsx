@@ -44,6 +44,7 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { liveValue } from "./live-value";
 export interface MonthInputProps {
     class?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
@@ -62,17 +63,19 @@ export default function MonthInput(props: MonthInputProps) {
         props,
     );
     const restProps = omit(p, "class", "label", "value", "required", "disabled", "onChange");
+    const showValue = liveValue(() => (props.value === undefined ? undefined : p.value));
     return (
         <input
             class={`month-input ${p.class}`}
             type="month"
             aria-label={p.label || undefined}
             /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
+            {...(props.value === undefined ? {} : { defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             required={p.required}
             disabled={p.disabled}
             {...restProps}
+            ref={[showValue, (restProps as { ref?: (element: HTMLInputElement) => void }).ref]}
         />
     );
 }

@@ -50,6 +50,7 @@
 
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
+import { liveValue } from "./live-value";
 export interface NumberInputProps {
     class?: string;
     /** Accessible label (optional when aria-labelledby, an associated <label for> or a wrapping <label> names it; an empty label renders no aria-label, so it never overrides visible text; tasks.md P85-T24). */
@@ -79,20 +80,26 @@ export default function NumberInput(props: NumberInputProps) {
         "disabled",
         "onChange",
     );
+    const showValue = liveValue(() => (props.value === undefined ? undefined : p.value));
     return (
         <input
             class={`number-input ${p.class}`}
             type="number"
             aria-label={p.label || undefined}
             /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
-            onInput={(e) => p.onChange?.(Number(e.currentTarget.value))}
+            {...(props.value === undefined ? {} : { defaultValue: p.value })}
+            onInput={(e) =>
+                p.onChange?.(
+                    e.currentTarget.value === "" ? undefined : Number(e.currentTarget.value),
+                )
+            }
             min={p.min}
             max={p.max}
             step={p.step}
             required={p.required}
             disabled={p.disabled}
             {...restProps}
+            ref={[showValue, (restProps as { ref?: (element: HTMLInputElement) => void }).ref]}
         />
     );
 }

@@ -1,3 +1,4 @@
+import { liveValue } from "./live-value";
 import type { JSX } from "@solidjs/web";
 import {
     children as resolveChildren,
@@ -2205,11 +2206,10 @@ export function DataGrid(props: Props) {
                                 )}
                                 aria-describedby={editing()!.error ? errorId : undefined}
                                 onKeyDown={onEditorKeydown}
-                                ref={focusEditor}
+                                ref={[focusEditor, liveValue(() => editing()?.draft)]}
                                 type="time"
                                 step={1}
                                 readonly={!!saving()}
-                                value={editing()!.draft}
                                 defaultValue={editing()!.draft}
                                 onInput={(e) => setDraft(e.currentTarget.value)}
                             />
@@ -2301,7 +2301,7 @@ export function DataGrid(props: Props) {
                     ) : (
                         <input
                             {...common}
-                            ref={focusEditor}
+                            ref={[focusEditor, liveValue(() => editing()?.draft)]}
                             type={
                                 column.editor === "number"
                                     ? numberInputType(editing()!)
@@ -2314,7 +2314,6 @@ export function DataGrid(props: Props) {
                             step={column.editor === "time" ? 1 : undefined}
                             inputmode={column.editor === "number" ? "decimal" : undefined}
                             readonly={!!saving()}
-                            value={editing()!.draft}
                             defaultValue={editing()!.draft}
                             onInput={(e) => setDraft(e.currentTarget.value)}
                         />

@@ -1,3 +1,4 @@
+import { liveValue } from "./live-value";
 import type { JSX } from "@solidjs/web";
 import {
     omit,
@@ -2244,7 +2245,9 @@ export function GanttChart(props: Props) {
                                                                     min={0}
                                                                     max={100}
                                                                     step={1}
-                                                                    value={editPercent()}
+                                                                    ref={liveValue(() =>
+                                                                        editPercent(),
+                                                                    )}
                                                                     defaultValue={editPercent()}
                                                                     onInput={(e) =>
                                                                         setEditPercent(

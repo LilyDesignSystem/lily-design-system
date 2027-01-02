@@ -1,3 +1,4 @@
+import { liveValue } from "./live-value";
 import type { JSX } from "@solidjs/web";
 import {
     createMemo,
@@ -336,7 +337,7 @@ export function Filter(props: FilterProps): JSX.Element {
                                                 : props.labels.value
                                         }
                                         readonly={readonly()}
-                                        value={textOf(rule().value)}
+                                        ref={liveValue(() => textOf(rule().value))}
                                         defaultValue={textOf(rule().value)}
                                         onInput={(e) =>
                                             setRule(rule().id, (r) => ({
@@ -352,7 +353,7 @@ export function Filter(props: FilterProps): JSX.Element {
                                             inputmode={type === "number" ? "decimal" : undefined}
                                             aria-label={props.labels.valueTo}
                                             readonly={readonly()}
-                                            value={textOf(rule().value2)}
+                                            ref={liveValue(() => textOf(rule().value2))}
                                             defaultValue={textOf(rule().value2)}
                                             onInput={(e) =>
                                                 setRule(rule().id, (r) => ({

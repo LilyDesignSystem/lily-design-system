@@ -47,6 +47,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
+import { liveValue } from "./live-value";
 
 export interface DateTimeLocalInputProps {
     class?: string;
@@ -83,20 +84,25 @@ export default function DateTimeLocalInput(props: DateTimeLocalInputProps) {
         "disabled",
         "onChange",
     );
+    const showValue = liveValue(() => (props.value === undefined ? undefined : p.value));
     return (
         <input
-            ref={nameWarning("DateTimeLocalInput", p)}
             class={`date-time-local-input ${p.class}`}
             type="datetime-local"
             aria-label={p.label || undefined}
             /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
+            {...(props.value === undefined ? {} : { defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             min={p.min}
             max={p.max}
             required={p.required}
             disabled={p.disabled}
             {...restProps}
+            ref={[
+                nameWarning("DateTimeLocalInput", p),
+                showValue,
+                (restProps as { ref?: (element: HTMLInputElement) => void }).ref,
+            ]}
         />
     );
 }

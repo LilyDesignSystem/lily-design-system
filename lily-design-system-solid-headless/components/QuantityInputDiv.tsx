@@ -6,6 +6,7 @@ import { withDefaults } from "./defaults";
 import { acceptQuantityEdit } from "./quantity-edit";
 import { useFormReset } from "./form-reset";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
+import { liveValue } from "./live-value";
 
 export interface QuantityUnit {
     value: string;
@@ -108,6 +109,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
 
     // A form reset puts the native controls back; put the state back with them.
     let number: HTMLInputElement | undefined;
+    const live = liveValue(magnitude);
     const initial = untrack(() => ({ magnitude: magnitude(), unit: unit() }));
     // Keep the two resets independent if just one part is edited before the timer.
     const takeMagnitudeReset = useFormReset(
@@ -135,6 +137,7 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
             <label for={`${baseId()}-magnitude`}>{p.magnitudeLabel}</label>
             <input
                 ref={(el) => {
+                    live(el);
                     number = el;
                 }}
                 form={p.form}
@@ -146,7 +149,6 @@ export default function QuantityInputDiv(props: QuantityInputDivProps) {
                 min={chosen()?.min}
                 max={chosen()?.max}
                 step={chosen()?.step}
-                value={magnitude()}
                 defaultValue={magnitude()}
                 onInput={(event) => {
                     if (!acceptQuantityEdit(event.currentTarget, magnitude())) return;

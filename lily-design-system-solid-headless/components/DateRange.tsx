@@ -53,6 +53,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
+import { liveValue } from "./live-value";
 
 export interface DateRangeProps {
     class?: string;
@@ -87,6 +88,8 @@ export default function DateRange(props: DateRangeProps) {
         "onEndChange",
     );
     warnMissingName("DateRange", p.label, p["aria-label"], p["aria-labelledby"]);
+    const liveStart = liveValue(() => (props.start === undefined ? undefined : p.start));
+    const liveEnd = liveValue(() => (props.end === undefined ? undefined : p.end));
     return (
         <fieldset
             class={`date-range ${p.class}`}
@@ -98,7 +101,8 @@ export default function DateRange(props: DateRangeProps) {
                 type="date"
                 aria-label={p.startLabel}
                 /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-                {...(props.start === undefined ? {} : { value: p.start, defaultValue: p.start })}
+                {...(props.start === undefined ? {} : { defaultValue: p.start })}
+                ref={liveStart}
                 onInput={(e) => p.onStartChange?.(e.currentTarget.value)}
             />
             <input
@@ -106,7 +110,8 @@ export default function DateRange(props: DateRangeProps) {
                 type="date"
                 aria-label={p.endLabel}
                 /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-                {...(props.end === undefined ? {} : { value: p.end, defaultValue: p.end })}
+                {...(props.end === undefined ? {} : { defaultValue: p.end })}
+                ref={liveEnd}
                 onInput={(e) => p.onEndChange?.(e.currentTarget.value)}
             />
         </fieldset>

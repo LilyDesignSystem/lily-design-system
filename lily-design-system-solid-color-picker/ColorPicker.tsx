@@ -11,6 +11,7 @@
 // Headless: no CSS. Each swatch carries data-color and the --color-picker-swatch custom property, for the
 // consumer's CSS to paint. The one bundled asset is the Transparent button's decorative icon.
 
+import { liveValue } from "./live-value";
 import type { JSX } from "@solidjs/web";
 import {
     createEffect,
@@ -444,7 +445,7 @@ export function ColorPicker(props: Props): JSX.Element {
                         autocomplete="off"
                         spellcheck="false"
                         disabled={props.disabled ?? false}
-                        value={draftValue("hex")}
+                        ref={liveValue(() => draftValue("hex"))}
                         defaultValue={draftValue("hex")}
                         onInput={onDraftInput("hex")}
                         data-field="hex"
@@ -478,7 +479,7 @@ export function ColorPicker(props: Props): JSX.Element {
                         autocomplete="off"
                         spellcheck="false"
                         disabled={props.disabled ?? false}
-                        value={draftValue("name")}
+                        ref={liveValue(() => draftValue("name"))}
                         defaultValue={draftValue("name")}
                         onInput={onDraftInput("name")}
                         data-field="name"
@@ -524,7 +525,7 @@ export function ColorPicker(props: Props): JSX.Element {
                                             max={max}
                                             step="1"
                                             disabled={props.disabled ?? false}
-                                            value={draftValue(`${model.id}-${key}`)}
+                                            ref={liveValue(() => draftValue(`${model.id}-${key}`))}
                                             defaultValue={draftValue(`${model.id}-${key}`)}
                                             onInput={onDraftInput(`${model.id}-${key}`)}
                                             data-field={model.id}

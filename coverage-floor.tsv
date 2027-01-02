@@ -5,7 +5,7 @@ shared	0	0
 svelte-headless	0	0
 react-headless	34	168
 vue-headless	78	166
-solid-headless	109	225
+solid-headless	108	220
 web-components-headless	174	804
 angular-headless	46	96
 nunjucks-headless	535	843
@@ -109,10 +109,10 @@ vue-theme-picker	1	5
 vue-time-zone-picker	7	15
 solid-calendar	14	97
 solid-color-picker	6	24
-solid-data-grid	15	96
+solid-data-grid	15	95
 solid-date-time-picker	29	105
 solid-filter	2	27
-solid-gantt-chart	10	81
+solid-gantt-chart	10	80
 solid-kanban-board	49	145
 solid-link-picker	7	13
 solid-locale-picker	1	23

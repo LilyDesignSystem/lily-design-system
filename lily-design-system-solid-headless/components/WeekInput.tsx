@@ -44,6 +44,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { nameWarning } from "./name-warning";
+import { liveValue } from "./live-value";
 
 export interface WeekInputProps {
     class?: string;
@@ -66,18 +67,23 @@ export default function WeekInput(props: WeekInputProps) {
         props,
     );
     const restProps = omit(p, "class", "label", "value", "required", "disabled", "onChange");
+    const showValue = liveValue(() => (props.value === undefined ? undefined : p.value));
     return (
         <input
-            ref={nameWarning("WeekInput", p)}
             class={`week-input ${p.class}`}
             type="week"
             aria-label={p.label || undefined}
             /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-            {...(props.value === undefined ? {} : { value: p.value, defaultValue: p.value })}
+            {...(props.value === undefined ? {} : { defaultValue: p.value })}
             onInput={(e) => p.onChange?.(e.currentTarget.value)}
             required={p.required}
             disabled={p.disabled}
             {...restProps}
+            ref={[
+                nameWarning("WeekInput", p),
+                showValue,
+                (restProps as { ref?: (element: HTMLInputElement) => void }).ref,
+            ]}
         />
     );
 }

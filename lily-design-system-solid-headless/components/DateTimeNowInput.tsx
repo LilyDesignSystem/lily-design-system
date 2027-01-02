@@ -57,6 +57,7 @@
 import { omit } from "solid-js";
 import { withDefaults } from "./defaults";
 import { warnMissingName } from "./dev-warning";
+import { liveValue } from "./live-value";
 
 export interface DateTimeNowInputProps {
     class?: string;
@@ -115,6 +116,12 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
         p.onTimeChange?.(`${hours}:${minutes}`);
     }
 
+    const liveDateValue = liveValue(() =>
+        props.dateValue === undefined ? undefined : p.dateValue,
+    );
+    const liveTimeValue = liveValue(() =>
+        props.timeValue === undefined ? undefined : p.timeValue,
+    );
     return (
         <div
             class={`date-time-now-input ${p.class}`}
@@ -126,9 +133,8 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
                 type="date"
                 aria-label={p.dateLabel}
                 /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-                {...(props.dateValue === undefined
-                    ? {}
-                    : { value: p.dateValue, defaultValue: p.dateValue })}
+                {...(props.dateValue === undefined ? {} : { defaultValue: p.dateValue })}
+                ref={liveDateValue}
                 onInput={(e) => p.onDateChange?.(e.currentTarget.value)}
                 required={p.required}
                 disabled={p.disabled}
@@ -137,9 +143,8 @@ export default function DateTimeNowInput(props: DateTimeNowInputProps) {
                 type="time"
                 aria-label={p.timeLabel}
                 /* Only a value the app gave is written: Solid puts it back on every update, which would wipe typed text. */
-                {...(props.timeValue === undefined
-                    ? {}
-                    : { value: p.timeValue, defaultValue: p.timeValue })}
+                {...(props.timeValue === undefined ? {} : { defaultValue: p.timeValue })}
+                ref={liveTimeValue}
                 onInput={(e) => p.onTimeChange?.(e.currentTarget.value)}
                 required={p.required}
                 disabled={p.disabled}
