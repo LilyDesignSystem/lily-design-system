@@ -7683,3 +7683,7 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-
       `42ce2b98cd`, approved and completed 2027-01-02. Checked: `bin/verify-published` lists all 8 Alpine and 23 NuGet
       package versions, `@lilydesignsystem/alpine-calendar` 0.2.0 is `latest` on npm, and `bin/check-lockfiles` passes (214
       lockfiles). MAUI and `core` were held back.
+- [x] **P110-T3 (P1) Release the Blazor data grid 0.13.1.** It carries P108-T10, T14 and T15. Release commit `5fa642cca7`;
+      published 2027-01-02 by [run 53304598426](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/53304598426)
+      at `e40dddd532`, after full CI on that commit (104 jobs, none skipped). `bin/verify-published` finds 0.13.1. An earlier
+      run (53297200093) stopped at the CI gate and published nothing: CI had skipped jobs on the notes-only commit.

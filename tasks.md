@@ -29,13 +29,13 @@ This is the newest handoff. It covers the work after the audit of 31 December 20
 one session commits to this repository: fetch before you start, work in your own worktree and commit only your own changes.
 
 **Released 2027-01-02.** The fixes for the audit's P0 are on npm and NuGet (P110-T2). Three later Blazor data
-grid fixes are in no release (P110-T3). Many other packages have `## Unreleased` changelog entries, `Blazor.Headless`
+grid fixes followed in data grid 0.13.1 (P110-T3). Many other packages have `## Unreleased` changelog entries, `Blazor.Headless`
 among them (table sorting, and the `dial` and `progress-circle` drawing).
 
 **Since this was written.** P110-T1 (the weekly browser suites' SvelteKit failure) and P110-T4 (the 16 Dependabot
 alerts) are done.
 
-**Next:** P110-T3, once the maintainer approves.
+**Next:** nothing is left of this handoff.
 
 ## Release handoff — 2026-12-29
 
@@ -1917,15 +1917,4 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P
 
 What was left after the audit of 31 December 2026 (Phase 108, all done).
 
-- [ ] **P110-T3 (P1) Release the Blazor data grid 0.13.1.** It carries P108-T10, T14 and T15, which are on `main` under
-      `## Unreleased` in its `CHANGELOG.md`: an early change is no longer overwritten by the saved view, saved-view errors
-      reach the app, and a replaced `StorageKey` does not show the old key's view. Do it after P110-T2: set the version in the
-      `.csproj`, date the changelog, regenerate, get CI green, dry-run `publish.yml`, then ask for the real run.
-      _(2027-01-02: version, changelog and CI are done, and the dry run of `publish.yml` passed at `83b0b13e69` (run
-      53294819479). Left: the real run and its approval.)_
-      Verify: `bin/verify-published` finds 0.13.1.
-      Action: Approve the release of Blazor data grid 0.13.1.
-      Advice: release it soon after P110-T2, on its own.
-      Blocks: Blazor data grid users getting these three fixes.
-
-_Done, now in [tasks-archive.md](tasks-archive.md): P110-T1, P110-T2, P110-T4._
+_Done, now in [tasks-archive.md](tasks-archive.md): P110-T1, P110-T2, P110-T3, P110-T4._
