@@ -1389,7 +1389,8 @@ Source: the Roadmaps staff editor specification (draft of 2026-12-14, `spec/lily
       sharing `record-draft.ts` through `shared/` and `bin/sync-shared-modules` as the editors share their formatters.
       Progress: `shared/record-draft.ts` done; React, Vue, Solid, Angular and Web Components done 2026-12-14/15
       (`react-record-editor`, `vue-record-editor`, `solid-record-editor`, `angular-record-editor`,
-      `web-components-record-editor`; no Playwright suite yet). Next: HTML, Nunjucks, Alpine.js, Blazor.
+      `web-components-record-editor`; since P86-T12 the Svelte package's browser specs run against all five,
+      `pnpm run test:e2e:ports`). Next: HTML, Nunjucks, Alpine.js, Blazor.
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P84-T1, P84-T3, P84-T4._
 
