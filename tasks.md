@@ -890,8 +890,8 @@ each was checked against the source on 2026-11-25, not reproduced in a browser h
       _(2027-01-02: Svelte is rendered too (`components/phi-sentinels.test.ts`, a sentinel in every text or number prop, read from
       each component's `$props()`, with and without its `…Label` props). It agrees with the list; a planted `data-note` fails
       it. React,
-      Solid and Vue followed the same day (Vue's own development warnings print a component's props, now said in `PHI.md`),
-      and Angular. Left: Blazor rendered, and the staging deployment.)_
+      Solid and Vue followed the same day (Vue's own development warnings print a component's props, now said in `PHI.md`), Angular and
+      Blazor, none with a leak. Left: the staging deployment.)_
 - [ ] **P50-T10 A real publish needs evidence for its commit, in CI too.** `publish.yml` runs a real publish with no dependency on a
       green CI run, and the scripts skip the receipt when `CI` is set. With P48-T15 and P49-T13: the smoke test covers the transitions,
       and the release note links digest, rule, runtime, job and skips. Verify: a planted failed clinical check stops a publish. _(2026-11-30: `publish.yml` runs `bin/check-ci-green` before a real publish: it stops unless a completed `ci.yml` run for the commit succeeded, so a failed check (the planted failure in `bin/check-ci-green.test`), a run still going, no run, or GitHub not answering each stop it; the `only` input no longer reaches the shell as pasted text. Open: the smoke test over the transitions, and the release note's links.)_

@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <None Update="clinical-transitions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="phi-attributes.tsv" CopyToOutputDirectory="PreserveNewest" />
     <Compile Include="..\..\..\shared\PatternTester.cs" Link="PatternTester.cs" />
   </ItemGroup>
 

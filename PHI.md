@@ -36,8 +36,8 @@ page that shows a record. Corrected 2026-11-24: this page used to answer "No".
   The Web Components ones are also rendered with a synthetic value planted in every attribute they read
   (`lily-design-system-web-components-headless/phi-sentinels.test.ts`): each value reaches only an attribute listed for its
   component, none is left after a switch to another record or after the record is masked, and none is in a warning, a log line
-  or an error. The Svelte, React, Solid, Vue and Angular ones are rendered the same way, with a value in every prop that takes text or a number
-  (`phi-sentinels.test.ts` or `.tsx` or `.spec.ts` in the `components/` of each headless package); a form field's `name` is not counted.
+  or an error. The Svelte, React, Solid, Vue, Angular and Blazor ones are rendered the same way, with a value in every prop that takes text or a number
+  (`phi-sentinels.test.ts` or `.tsx` or `.spec.ts` in the `components/` of each headless package, and `PhiSentinelTests.cs` for Blazor); a form field's `name` is not counted.
   In a development build, Vue's own warnings (a missing or wrongly typed prop) print the component's props, patient values
   included: develop with synthetic records, and ship the production build.
 - **Form inputs.** A value you give an input may be in its `value` attribute, as in any HTML page, and always is when a server
