@@ -25,7 +25,12 @@
 // References:
 //   - components/sticky-promo-banner/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "open", "position", "dismissible", "dismiss-label"]);
 
@@ -76,7 +81,7 @@ export class StickyPromoBanner extends HTMLElement {
         if (!aside) return;
 
         const label = this.getAttribute("label");
-        if (label !== null) aside.setAttribute("aria-label", label);
+        nameFromLabel(aside, label);
 
         const position = this.getAttribute("position") === "top" ? "top" : "bottom";
         aside.setAttribute("data-position", position);

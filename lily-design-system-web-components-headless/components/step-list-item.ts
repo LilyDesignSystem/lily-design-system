@@ -16,7 +16,12 @@
 //   - WAI-ARIA aria-current: https://www.w3.org/TR/wai-aria-1.2/#aria-current
 //   - Ant Design Steps: https://ant.design/components/steps
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["status", "current", "label"]);
 
@@ -29,7 +34,7 @@ export class StepListItem extends HTMLElement {
         li.setAttribute("data-status", this.getAttribute("status") ?? "waiting");
         if (this.hasAttribute("current")) li.setAttribute("data-current", "");
         const label = this.getAttribute("label");
-        if (label !== null) li.setAttribute("aria-label", label);
+        nameFromLabel(li, label);
         passThroughAttributes(this, li, HANDLED);
 
         moveChildrenInto(this, li);

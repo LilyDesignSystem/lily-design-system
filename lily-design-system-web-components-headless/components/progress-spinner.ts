@@ -14,7 +14,7 @@
 //   - components/progress-spinner/index.md (canonical contract)
 //   - WAI-ARIA status role: https://www.w3.org/WAI/ARIA/apd/roles/status/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class ProgressSpinner extends HTMLElement {
@@ -38,6 +38,6 @@ export class ProgressSpinner extends HTMLElement {
         this.setAttribute("role", "status");
         applyLiveRegion(this, this, "polite");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

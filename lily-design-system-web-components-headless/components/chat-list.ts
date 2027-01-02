@@ -15,6 +15,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -35,7 +36,7 @@ export class ChatList extends HTMLElement {
         const ol = document.createElement("ol");
         ol.className = rootClassName(this, "chat-list");
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         passThroughAttributes(this, ol, HANDLED);
 
         moveChildrenInto(this, ol);

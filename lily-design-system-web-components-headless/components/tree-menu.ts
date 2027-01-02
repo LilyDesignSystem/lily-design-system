@@ -22,7 +22,7 @@
 //   - components/tree-menu/index.md (canonical contract)
 //   - WAI-ARIA Tree View Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/treeview/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class TreeMenu extends HTMLElement {
     #built = false;
@@ -43,7 +43,7 @@ export class TreeMenu extends HTMLElement {
         applySelfClassName(this, "tree-menu");
         this.setAttribute("role", "tree");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         this.addEventListener("keydown", this.#onKeydown);
     }
 

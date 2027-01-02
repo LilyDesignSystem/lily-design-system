@@ -20,7 +20,13 @@
 // References:
 //   - components/column-chart/index.md (canonical contract)
 
-import { followChart, nextId, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followChart,
+    nextId,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const HANDLED = new Set(["label", "description", "categories"]);
@@ -72,7 +78,7 @@ export class ColumnChart extends HTMLElement {
         graphic.setAttribute("role", "img");
         figure.appendChild(graphic);
         const label = this.getAttribute("label");
-        if (label !== null) graphic.setAttribute("aria-label", label);
+        nameFromLabel(graphic, label);
 
         const description = this.getAttribute("description");
         if (description !== null) {

@@ -14,7 +14,7 @@
 //   - components/tel-link/index.md (canonical contract)
 //   - MDN tel: links: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#linking_to_telephone_numbers
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["phone", "label"]);
 
@@ -52,7 +52,7 @@ export class TelLink extends HTMLElement {
             a.textContent = phone;
         }
         const label = this.getAttribute("label");
-        if (label !== null) a.setAttribute("aria-label", label);
+        nameFromLabel(a, label);
         passThroughAttributes(this, a, HANDLED);
 
         this.appendChild(a);

@@ -24,7 +24,7 @@
 //   - components/tile-map/index.md (canonical contract)
 //   - Reuters Graphics TileMap component
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class TileMap extends HTMLElement {
     #built = false;
@@ -45,7 +45,7 @@ export class TileMap extends HTMLElement {
         applySelfClassName(this, "tile-map");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         this.setAttribute("aria-roledescription", "tile map");
 
         this.addEventListener("keydown", this.#onKeydown);

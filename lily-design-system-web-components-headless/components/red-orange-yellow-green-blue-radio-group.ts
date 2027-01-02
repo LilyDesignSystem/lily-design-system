@@ -17,6 +17,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -43,7 +44,7 @@ export class RedOrangeYellowGreenBlueRadioGroup extends HTMLElement {
         fieldset.className = rootClassName(this, "red-orange-yellow-green-blue-radio-group");
         fieldset.setAttribute("role", "radiogroup");
         const label = this.getAttribute("label");
-        if (label) fieldset.setAttribute("aria-label", label);
+        nameFromLabel(fieldset, label || null);
         passThroughAttributes(this, fieldset, HANDLED);
 
         moveChildrenInto(this, fieldset);

@@ -18,7 +18,12 @@
 // References:
 //   - components/checkbox-group/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "disabled"]);
@@ -44,7 +49,7 @@ export class CheckboxGroup extends HTMLElement {
         fieldset.className = rootClassName(this, "checkbox-group");
         fieldset.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) fieldset.setAttribute("aria-label", label);
+        nameFromLabel(fieldset, label || null);
         if (this.hasAttribute("disabled")) fieldset.disabled = true;
         passThroughAttributes(this, fieldset, HANDLED);
 

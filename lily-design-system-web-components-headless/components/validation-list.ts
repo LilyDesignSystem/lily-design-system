@@ -18,6 +18,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["atomic", "live", "label"]);
@@ -41,7 +42,7 @@ export class ValidationList extends HTMLElement {
         const ul = document.createElement("ul");
         ul.className = rootClassName(this, "validation-list");
         const label = this.getAttribute("label");
-        if (label !== null) ul.setAttribute("aria-label", label);
+        nameFromLabel(ul, label);
         applyLiveRegion(this, ul, "polite");
         passThroughAttributes(this, ul, HANDLED);
 

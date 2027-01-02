@@ -40,7 +40,7 @@
 //   - WAI-ARIA menu role: https://www.w3.org/TR/wai-aria-1.2/#menu
 //   - WAI-ARIA menuitem role: https://www.w3.org/TR/wai-aria-1.2/#menuitem
 
-import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import { applySelfClassName, moveChildrenInto, nextId, nameFromLabel } from "../lib/dom-utils.js";
 
 /** Keep one non-interactive first part, .dropdown-menu-subject, holding `subject-label`, and name the menu by it. */
 function syncSubject(
@@ -53,7 +53,7 @@ function syncSubject(
     if (!text) {
         subject?.remove();
         menu.removeAttribute("aria-labelledby");
-        if (label !== null) menu.setAttribute("aria-label", label);
+        nameFromLabel(menu, label);
         return;
     }
     if (!subject) {

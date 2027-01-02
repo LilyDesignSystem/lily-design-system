@@ -30,7 +30,7 @@
 //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 //   - MDN time input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 /** aria-label from an attribute, or none: an unnamed control rather than a name in another language. */
 function setLabel(el: HTMLElement, label: string | null): void {
@@ -93,7 +93,7 @@ export class DateTimeNowInput extends HTMLElement {
         applySelfClassName(this, "date-time-now-input");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label || null);
 
         const disabled = this.hasAttribute("disabled");
         const required = this.hasAttribute("required");

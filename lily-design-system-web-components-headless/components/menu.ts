@@ -20,7 +20,7 @@
 //   - components/menu/index.md (canonical contract)
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { attachMenu } from "../lib/menu-keys.js";
 
 export class Menu extends HTMLElement {
@@ -42,7 +42,7 @@ export class Menu extends HTMLElement {
         applySelfClassName(this, "menu");
         this.setAttribute("role", "menu");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         attachMenu(this, "vertical");
     }
 }

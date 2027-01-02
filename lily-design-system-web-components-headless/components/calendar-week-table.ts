@@ -22,6 +22,7 @@ import {
     moveChildrenInto,
     passThroughAttributes,
     rootClassName,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 import { attachGrid } from "../lib/widget-keys.js";
 
@@ -45,7 +46,7 @@ export class CalendarWeekTable extends HTMLElement {
         table.className = rootClassName(this, "calendar-week-table");
         table.setAttribute("role", "grid");
         const label = this.getAttribute("label");
-        if (label !== null) table.setAttribute("aria-label", label);
+        nameFromLabel(table, label);
         table.setAttribute("data-view", "week");
         passThroughAttributes(this, table, HANDLED);
 

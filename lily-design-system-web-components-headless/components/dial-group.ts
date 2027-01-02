@@ -13,7 +13,7 @@
 // References:
 //   - components/dial-group/index.md (canonical contract)
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class DialGroup extends HTMLElement {
     #built = false;
@@ -34,6 +34,6 @@ export class DialGroup extends HTMLElement {
         applySelfClassName(this, "dial-group");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

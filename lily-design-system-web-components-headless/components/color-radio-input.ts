@@ -18,7 +18,7 @@
 // References:
 //   - components/color-radio-input/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["color", "label", "name", "value", "checked", "disabled"]);
@@ -56,7 +56,7 @@ export class ColorRadioInput extends HTMLElement {
         input.type = "radio";
         input.className = rootClassName(this, "color-radio-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         const value = this.getAttribute("value");

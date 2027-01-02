@@ -66,6 +66,8 @@ const HANDLED = new Set([
     "orientation",
     "name",
     "form",
+    // These describe the listbox, not the wrapper around it.
+    ...DESCRIBED,
 ]);
 
 export class WheelPicker extends HTMLElement {

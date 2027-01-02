@@ -26,6 +26,7 @@ import {
     moveChildrenInto,
     passThroughAttributes,
     rootClassName,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 import { setupOverflowNavigation, type OverflowNavigation } from "../lib/overflow-navigation.js";
 
@@ -63,7 +64,7 @@ export class NavigationMenu extends HTMLElement {
         const nav = document.createElement("nav");
         nav.className = rootClassName(this, "navigation-menu");
         const label = this.getAttribute("label");
-        if (label !== null) nav.setAttribute("aria-label", label);
+        nameFromLabel(nav, label);
         passThroughAttributes(this, nav, HANDLED);
 
         if (hasBooleanAttr(this, "overflow")) {

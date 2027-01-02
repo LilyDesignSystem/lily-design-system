@@ -29,7 +29,7 @@
 //   - Ant Design Transfer: https://ant.design/components/transfer
 
 import { attachTransferFocus } from "../lib/transfer-focus.js";
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 function distribute(host: Element, slotName: string, target: Element): void {
@@ -69,7 +69,7 @@ export class TransferList extends HTMLElement {
         applySelfClassName(this, "transfer-list");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
 
         const source = document.createElement("section");
         source.className = "transfer-list-source";

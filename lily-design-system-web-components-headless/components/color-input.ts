@@ -13,7 +13,7 @@
 //   - components/color-input/index.md (canonical contract)
 //   - MDN input type="color": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/color
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "value", "disabled"]);
@@ -42,7 +42,7 @@ export class ColorInput extends HTMLElement {
         input.type = "color";
         input.className = rootClassName(this, "color-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "#000000";
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);

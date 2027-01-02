@@ -19,7 +19,7 @@
 //   - components/success-panel/index.md (canonical contract)
 //   - GOV.UK Confirmation pages pattern: https://design-system.service.gov.uk/patterns/confirmation-pages/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class SuccessPanel extends HTMLElement {
     #built = false;
@@ -40,6 +40,6 @@ export class SuccessPanel extends HTMLElement {
         applySelfClassName(this, "success-panel");
         this.setAttribute("role", "status");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

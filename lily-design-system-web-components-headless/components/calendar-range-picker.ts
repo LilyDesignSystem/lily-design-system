@@ -20,7 +20,7 @@
 //   - components/calendar-range-picker/index.md (canonical contract)
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class CalendarRangePicker extends HTMLElement {
     #built = false;
@@ -41,6 +41,6 @@ export class CalendarRangePicker extends HTMLElement {
         applySelfClassName(this, "calendar-range-picker");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label || null);
     }
 }

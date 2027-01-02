@@ -16,7 +16,12 @@
 //   - components/action-bar-button/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "type", "disabled"]);
@@ -45,7 +50,7 @@ export class ActionBarButton extends HTMLElement {
             (this.getAttribute("type") as "button" | "submit" | "reset" | null) ?? "button";
         if (this.hasAttribute("disabled")) button.disabled = true;
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         passThroughAttributes(this, button, HANDLED);
 
         moveChildrenInto(this, button);

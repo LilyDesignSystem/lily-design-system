@@ -13,7 +13,7 @@
 // References:
 //   - components/mockup-watch/index.md (canonical contract)
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class MockupWatch extends HTMLElement {
     #built = false;
@@ -34,6 +34,6 @@ export class MockupWatch extends HTMLElement {
         applySelfClassName(this, "mockup-watch");
         const label = this.getAttribute("label");
         if (!this.hasAttribute("role")) this.setAttribute("role", "img");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

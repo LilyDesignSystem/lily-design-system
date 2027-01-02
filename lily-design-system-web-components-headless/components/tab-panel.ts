@@ -15,7 +15,7 @@
 // References:
 //   - components/tab-panel/index.md (canonical contract)
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 export class TabPanel extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -48,7 +48,7 @@ export class TabPanel extends HTMLElement {
         } else {
             this.removeAttribute("aria-labelledby");
             const label = this.getAttribute("label");
-            if (label !== null) this.setAttribute("aria-label", label);
+            nameFromLabel(this, label);
         }
 
         this.hidden = !this.hasAttribute("selected");

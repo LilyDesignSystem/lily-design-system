@@ -14,7 +14,12 @@
 //   - components/iban-input/index.md (canonical contract)
 //   - https://en.wikipedia.org/wiki/International_Bank_Account_Number
 
-import { passThroughAttributes, rootClassName, followInput } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followInput,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled", "autocomplete"]);
 
@@ -39,7 +44,7 @@ export class IbanInput extends HTMLElement {
         input.type = "text";
         input.className = rootClassName(this, "iban-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

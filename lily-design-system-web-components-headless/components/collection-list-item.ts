@@ -18,7 +18,12 @@
 //   - components/collection-list-item/index.md (canonical contract)
 //   - US Web Design System Collection: https://designsystem.digital.gov/components/collection/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
     "heading",
@@ -38,7 +43,7 @@ export class CollectionListItem extends HTMLElement {
         const li = document.createElement("li");
         li.className = rootClassName(this, "collection-list-item");
         const label = this.getAttribute("label");
-        if (label !== null) li.setAttribute("aria-label", label);
+        nameFromLabel(li, label);
         passThroughAttributes(this, li, HANDLED);
 
         const imageUrl = this.getAttribute("image-url");

@@ -21,7 +21,7 @@
 //   - components/tool-bar/index.md (canonical contract)
 //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { attachToolbar } from "../lib/widget-keys.js";
 
 export class ToolBar extends HTMLElement {
@@ -43,7 +43,7 @@ export class ToolBar extends HTMLElement {
         applySelfClassName(this, "tool-bar");
         this.setAttribute("role", "toolbar");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         // The shared toolbar keys: one tab stop, arrows that skip a disabled control and swap in right-to-left, Home, End.
         attachToolbar(this);
     }

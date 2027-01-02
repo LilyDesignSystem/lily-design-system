@@ -23,7 +23,7 @@
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog/
 //   - MDN Popover API: https://developer.mozilla.org/en-US/docs/Web/API/Popover_API
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { syncPopover, toggleOpened } from "./popover.js";
 
 export class Popup extends HTMLElement {
@@ -51,7 +51,7 @@ export class Popup extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         syncPopover(this, this.hasAttribute("open"));
     }
 

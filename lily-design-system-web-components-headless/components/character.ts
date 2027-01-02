@@ -14,7 +14,12 @@
 // References:
 //   - components/character/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "decorative"]);
@@ -52,7 +57,7 @@ export class Character extends HTMLElement {
         } else {
             span.setAttribute("role", "img");
             const label = this.getAttribute("label");
-            if (label !== null) span.setAttribute("aria-label", label);
+            nameFromLabel(span, label);
         }
         passThroughAttributes(this, span, HANDLED);
 

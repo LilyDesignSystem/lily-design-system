@@ -24,7 +24,7 @@
 // References:
 //   - components/input-group/index.md (canonical contract)
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class InputGroup extends HTMLElement {
     #built = false;
@@ -45,7 +45,7 @@ export class InputGroup extends HTMLElement {
         applySelfClassName(this, "input-group");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
 
         const prefixContent = this.querySelector(':scope > [slot="prefix"]');
         if (prefixContent) {

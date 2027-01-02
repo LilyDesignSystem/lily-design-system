@@ -18,7 +18,7 @@
 //   - components/scroll-area/index.md (canonical contract)
 //   - WAI-ARIA Region Role: https://www.w3.org/TR/wai-aria-1.2/#region
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class ScrollArea extends HTMLElement {
     #built = false;
@@ -39,7 +39,7 @@ export class ScrollArea extends HTMLElement {
         applySelfClassName(this, "scroll-area");
         this.setAttribute("role", "region");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         this.tabIndex = 0;
     }
 }

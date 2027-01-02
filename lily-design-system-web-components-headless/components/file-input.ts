@@ -15,7 +15,7 @@
 //   - components/file-input/index.md (canonical contract)
 //   - MDN input type="file": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/file
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "accept", "multiple", "required", "disabled"]);
@@ -44,7 +44,7 @@ export class FileInput extends HTMLElement {
         input.type = "file";
         input.className = rootClassName(this, "file-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         const accept = this.getAttribute("accept");
         if (accept !== null) input.accept = accept;
         if (this.hasAttribute("multiple")) input.multiple = true;

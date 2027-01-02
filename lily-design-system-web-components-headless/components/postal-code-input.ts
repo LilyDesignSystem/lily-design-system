@@ -13,7 +13,12 @@
 // References:
 //   - components/postal-code-input/index.md (canonical contract)
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followInput,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled"]);
 
@@ -37,7 +42,7 @@ export class PostalCodeInput extends HTMLElement {
         input.autocomplete = "postal-code";
         input.className = rootClassName(this, "postal-code-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

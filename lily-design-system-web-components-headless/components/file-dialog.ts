@@ -18,7 +18,12 @@
 // References:
 //   - components/file-dialog/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
 
 const HANDLED = new Set(["open", "label"]);
@@ -65,7 +70,7 @@ export class FileDialog extends HTMLElement {
         const dialog = this.#dialog;
         if (!dialog) return;
         const label = this.getAttribute("label");
-        if (label !== null) dialog.setAttribute("aria-label", label);
+        nameFromLabel(dialog, label);
         this.#modal?.sync(this.hasAttribute("open"));
     }
 

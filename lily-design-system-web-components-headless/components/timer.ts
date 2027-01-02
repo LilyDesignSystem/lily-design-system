@@ -27,6 +27,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -48,7 +49,7 @@ export class Timer extends HTMLElement {
         time.className = rootClassName(this, "timer");
         time.setAttribute("role", "timer");
         const label = this.getAttribute("label");
-        if (label !== null) time.setAttribute("aria-label", label);
+        nameFromLabel(time, label);
         passThroughAttributes(this, time, HANDLED);
 
         moveChildrenInto(this, time);

@@ -22,7 +22,7 @@
 //   - WAI-ARIA tooltip role: https://www.w3.org/TR/wai-aria-1.2/#tooltip
 //   - WAI-ARIA Tooltip Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class HoverCard extends HTMLElement {
@@ -51,7 +51,7 @@ export class HoverCard extends HTMLElement {
         if (open) {
             this.setAttribute("role", "tooltip");
             const label = this.getAttribute("label");
-            if (label !== null) this.setAttribute("aria-label", label);
+            nameFromLabel(this, label);
         } else {
             this.removeAttribute("role");
             this.removeAttribute("aria-label");

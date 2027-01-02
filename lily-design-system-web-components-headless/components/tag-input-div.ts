@@ -23,7 +23,12 @@
 //   - components/tag-input-div/index.md (canonical contract)
 //   - WAI-ARIA textbox role (implicit via input type="text"): https://www.w3.org/TR/wai-aria-1.2/#textbox
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { applyPartAttributes, type PartAttributes } from "../lib/part-attributes.js";
 import { isTagEnter, offerTags, pasteTags, tagsIn } from "../lib/tag-entry.js";
@@ -99,7 +104,7 @@ export class TagInputDiv extends HTMLElement {
         root.className = rootClassName(this, "tag-input-div");
         root.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) root.setAttribute("aria-label", label);
+        nameFromLabel(root, label || null);
         passThroughAttributes(this, root, HANDLED);
 
         const input = document.createElement("input");

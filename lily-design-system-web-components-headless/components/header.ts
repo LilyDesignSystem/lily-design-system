@@ -15,6 +15,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -35,7 +36,7 @@ export class Header extends HTMLElement {
         const header = document.createElement("header");
         header.className = rootClassName(this, "header");
         const label = this.getAttribute("label");
-        if (label !== null) header.setAttribute("aria-label", label);
+        nameFromLabel(header, label);
         passThroughAttributes(this, header, HANDLED);
 
         moveChildrenInto(this, header);

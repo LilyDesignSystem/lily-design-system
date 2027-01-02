@@ -15,7 +15,7 @@
 //   - WAI-ARIA Live Regions: https://www.w3.org/TR/wai-aria-1.2/#aria-live
 //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class Sonner extends HTMLElement {
@@ -38,7 +38,7 @@ export class Sonner extends HTMLElement {
         applySelfClassName(this, "sonner");
         this.setAttribute("role", "region");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         applyLiveRegion(this, this, "polite");
     }
 }

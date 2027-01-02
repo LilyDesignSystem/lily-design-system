@@ -25,7 +25,7 @@
 // References:
 //   - components/newsletter-signup/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 const HANDLED = new Set([
     "atomic",
@@ -59,7 +59,7 @@ export class NewsletterSignup extends HTMLElement {
         const form = document.createElement("form");
         form.className = rootClassName(this, "newsletter-signup");
         const label = this.getAttribute("label");
-        if (label !== null) form.setAttribute("aria-label", label);
+        nameFromLabel(form, label);
         passThroughAttributes(this, form, HANDLED);
 
         const heading = this.getAttribute("heading");

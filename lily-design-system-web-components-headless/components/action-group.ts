@@ -34,7 +34,7 @@
 //   - components/action-group/index.md (canonical contract)
 
 import { attachToolbar } from "../lib/widget-keys.js";
-import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { applySelfClassName, nextId, nameFromLabel } from "../lib/dom-utils.js";
 import { popoverSupported, syncPopover, toggleOpened } from "./popover.js";
 
 export class ActionGroup extends HTMLElement {
@@ -92,7 +92,7 @@ export class ActionGroup extends HTMLElement {
 
     #sync(): void {
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
 
         const trigger = this.#trigger;
         const panel = this.#panel;

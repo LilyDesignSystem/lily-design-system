@@ -17,7 +17,7 @@
 //   - components/text-area-input/index.md (canonical contract)
 
 import { attachAutoResize, type AutoResize } from "../lib/auto-resize.js";
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "value", "rows", "required", "disabled", "auto-resize"]);
@@ -72,7 +72,7 @@ export class TextAreaInput extends HTMLElement {
         const textarea = document.createElement("textarea");
         textarea.className = rootClassName(this, "text-area-input");
         const label = this.getAttribute("label");
-        if (label) textarea.setAttribute("aria-label", label);
+        nameFromLabel(textarea, label || null);
         textarea.defaultValue = this.getAttribute("value") ?? "";
         const rows = this.getAttribute("rows");
         if (rows !== null) textarea.rows = Number(rows);

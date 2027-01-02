@@ -20,7 +20,12 @@
 //   - components/tour-list/index.md (canonical contract)
 //   - WAI-ARIA Dialog Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "active"]);
 
@@ -54,7 +59,7 @@ export class TourList extends HTMLElement {
         const ol = this.#ol;
         if (!ol) return;
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         ol.hidden = !this.hasAttribute("active");
     }
 

@@ -28,7 +28,7 @@
 //   - WAI-ARIA Toolbar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/
 
 import { attachToolbar } from "../lib/widget-keys.js";
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class TaskBar extends HTMLElement {
     #built = false;
@@ -49,7 +49,7 @@ export class TaskBar extends HTMLElement {
         applySelfClassName(this, "task-bar");
         this.setAttribute("role", "toolbar");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         attachToolbar(this);
     }
 }

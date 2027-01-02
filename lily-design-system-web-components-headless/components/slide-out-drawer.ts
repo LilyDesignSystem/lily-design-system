@@ -22,7 +22,12 @@
 //   - WAI-ARIA Dialog (Modal) Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["open", "label"]);
 
@@ -68,7 +73,7 @@ export class SlideOutDrawer extends HTMLElement {
         const dialog = this.#dialog;
         if (!dialog) return;
         const label = this.getAttribute("label");
-        if (label !== null) dialog.setAttribute("aria-label", label);
+        nameFromLabel(dialog, label);
         // This catalog's one open-and-focus helper (tasks.md P50-T31). A drawer opens only once it is in the document, so
         // showModal() can run; until then it stays closed rather than falling back to a non-modal `open`.
         this.#modal?.sync(this.hasAttribute("open") && this.isConnected);

@@ -16,7 +16,7 @@
 //   - components/button-input/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["value", "disabled", "label"]);
@@ -47,7 +47,7 @@ export class ButtonInput extends HTMLElement {
         if (value !== null) input.value = value;
         if (this.hasAttribute("disabled")) input.disabled = true;
         const label = this.getAttribute("label");
-        if (label !== null) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label);
         passThroughAttributes(this, input, HANDLED);
 
         this.appendChild(input);

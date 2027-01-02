@@ -13,7 +13,12 @@
 // References:
 //   - components/password-input/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName, followInput } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followInput,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "autocomplete", "required", "disabled"]);
 
@@ -40,7 +45,7 @@ export class PasswordInput extends HTMLElement {
         input.className = rootClassName(this, "password-input");
         input.setAttribute("autocomplete", this.getAttribute("autocomplete") ?? "current-password");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

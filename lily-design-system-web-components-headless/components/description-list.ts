@@ -19,6 +19,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -39,7 +40,7 @@ export class DescriptionList extends HTMLElement {
         const dl = document.createElement("dl");
         dl.className = rootClassName(this, "description-list");
         const label = this.getAttribute("label");
-        if (label !== null) dl.setAttribute("aria-label", label);
+        nameFromLabel(dl, label);
         passThroughAttributes(this, dl, HANDLED);
 
         moveChildrenInto(this, dl);

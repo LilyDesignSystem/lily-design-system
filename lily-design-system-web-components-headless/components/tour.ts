@@ -23,7 +23,7 @@
 //   - components/tour-list.ts (its own active/Escape, as in Svelte)
 //   - WAI-ARIA Practices: https://www.w3.org/WAI/ARIA/apg/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 export class Tour extends HTMLElement {
     static get observedAttributes(): string[] {
@@ -50,7 +50,7 @@ export class Tour extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         this.hidden = !this.hasAttribute("active");
     }
 

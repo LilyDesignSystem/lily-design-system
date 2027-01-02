@@ -12,7 +12,12 @@
 //   - components/time-picker-input/index.md (canonical contract)
 //   - MDN input type="time": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followInput,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled"]);
 
@@ -35,7 +40,7 @@ export class TimePickerInput extends HTMLElement {
         input.type = "time";
         input.className = rootClassName(this, "time-picker-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

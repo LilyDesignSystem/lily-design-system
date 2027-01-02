@@ -20,7 +20,12 @@
 // References:
 //   - components/one-time-password-input/index.md (canonical contract)
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followInput,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set([
@@ -72,7 +77,7 @@ export class OneTimePasswordInput extends HTMLElement {
         input.spellcheck = false;
         input.setAttribute("autocapitalize", "off");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         input.defaultValue = this.getAttribute("value") ?? "";

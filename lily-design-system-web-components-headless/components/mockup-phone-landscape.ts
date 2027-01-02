@@ -16,7 +16,7 @@
 //   - components/mockup-phone-landscape/index.md (canonical contract)
 //   - WAI-ARIA img Role: https://www.w3.org/TR/wai-aria-1.2/#img
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class MockupPhoneLandscape extends HTMLElement {
     #built = false;
@@ -37,6 +37,6 @@ export class MockupPhoneLandscape extends HTMLElement {
         applySelfClassName(this, "mockup-phone-landscape");
         this.setAttribute("role", "img");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

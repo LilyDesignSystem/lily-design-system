@@ -11,7 +11,12 @@
 // References:
 //   - components/contents-link/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["href", "label", "current", "count", "count-label"]);
@@ -54,7 +59,7 @@ export class ContentsLink extends HTMLElement {
         const href = this.getAttribute("href");
         if (href !== null) a.href = href;
         const label = this.getAttribute("label");
-        if (label !== null) a.setAttribute("aria-label", label);
+        nameFromLabel(a, label);
         if (this.hasAttribute("current")) a.setAttribute("aria-current", "true");
         passThroughAttributes(this, a, HANDLED);
 

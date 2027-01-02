@@ -14,7 +14,12 @@
 // References:
 //   - components/input/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName, followInput } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followInput,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "type", "value", "required", "disabled"]);
 
@@ -40,7 +45,7 @@ export class Input extends HTMLElement {
         input.type = this.getAttribute("type") ?? "text";
         input.className = rootClassName(this, "input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

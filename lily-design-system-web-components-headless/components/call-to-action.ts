@@ -23,7 +23,12 @@
 // References:
 //   - components/call-to-action/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["href", "label", "disabled"]);
@@ -72,7 +77,7 @@ export class CallToAction extends HTMLElement {
             (el as HTMLButtonElement).type = "button";
             (el as HTMLButtonElement).disabled = this.hasAttribute("disabled");
         }
-        if (label !== null) el.setAttribute("aria-label", label);
+        nameFromLabel(el, label);
         passThroughAttributes(this, el, HANDLED);
 
         moveChildrenInto(this, el);

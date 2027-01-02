@@ -41,7 +41,7 @@
 //   - lily-design-system-html-headless/components/split-button.html (behaviour idiom)
 //   - WAI-ARIA Menu Button pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/
 
-import { applySelfClassName, moveChildrenInto, nextId } from "../lib/dom-utils.js";
+import { applySelfClassName, moveChildrenInto, nextId, nameFromLabel } from "../lib/dom-utils.js";
 import { popoverSupported, syncPopover, toggleOpened } from "./popover.js";
 
 export class SplitButton extends HTMLElement {
@@ -84,7 +84,7 @@ export class SplitButton extends HTMLElement {
         applySelfClassName(this, "split-button");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
 
         const primary = document.createElement("button");
         primary.type = "button";

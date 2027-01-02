@@ -32,7 +32,12 @@
 //   - components/button/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["type", "disabled", "disabled-focusable", "pressed", "label"]);
 
@@ -82,7 +87,7 @@ export class Button extends HTMLElement {
         if (pressed !== null)
             button.setAttribute("aria-pressed", pressed === "false" ? "false" : "true");
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         passThroughAttributes(this, button, HANDLED);
 
         moveChildrenInto(this, button);

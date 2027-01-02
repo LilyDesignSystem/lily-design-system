@@ -16,7 +16,12 @@
 // References:
 //   - components/red-orange-yellow-green-blue-radio-input/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName, followChoice } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followChoice,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "name", "value", "checked", "disabled"]);
 
@@ -32,6 +37,11 @@ export class RedOrangeYellowGreenBlueRadioInput extends HTMLElement {
             "input.red-orange-yellow-green-blue-radio-input",
             "red-orange-yellow-green-blue-radio-input",
         );
+        const input = this.querySelector<HTMLInputElement>(
+            ":scope > input.red-orange-yellow-green-blue-radio-input",
+        );
+        const value = this.getAttribute("value");
+        if (input && value !== null) input.dataset.value = value;
     }
 
     connectedCallback(): void {
@@ -41,7 +51,7 @@ export class RedOrangeYellowGreenBlueRadioInput extends HTMLElement {
         input.type = "radio";
         input.className = rootClassName(this, "red-orange-yellow-green-blue-radio-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         const name = this.getAttribute("name");
         if (name !== null) input.name = name;
         const value = this.getAttribute("value");

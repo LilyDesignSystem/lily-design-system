@@ -16,6 +16,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -36,7 +37,7 @@ export class Sidebar extends HTMLElement {
         const aside = document.createElement("aside");
         aside.className = rootClassName(this, "sidebar");
         const label = this.getAttribute("label");
-        if (label !== null) aside.setAttribute("aria-label", label);
+        nameFromLabel(aside, label);
         passThroughAttributes(this, aside, HANDLED);
 
         moveChildrenInto(this, aside);

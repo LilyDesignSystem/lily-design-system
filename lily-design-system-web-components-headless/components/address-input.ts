@@ -14,7 +14,12 @@
 //   - components/address-input/index.md (canonical contract)
 //   - HTML autocomplete address tokens: https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
 
@@ -41,7 +46,7 @@ export class AddressInput extends HTMLElement {
         root.className = rootClassName(this, "address-input");
         root.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) root.setAttribute("aria-label", label);
+        nameFromLabel(root, label || null);
         passThroughAttributes(this, root, HANDLED);
 
         moveChildrenInto(this, root);

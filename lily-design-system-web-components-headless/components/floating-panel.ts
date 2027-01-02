@@ -20,7 +20,7 @@
 //   - components/floating-panel/index.md (canonical contract)
 //   - WAI-ARIA Practices - Disclosure Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { syncManualPopover } from "./popover.js";
 
 export class FloatingPanel extends HTMLElement {
@@ -49,7 +49,7 @@ export class FloatingPanel extends HTMLElement {
         if (open) {
             this.setAttribute("role", "region");
             const label = this.getAttribute("label");
-            if (label !== null) this.setAttribute("aria-label", label);
+            nameFromLabel(this, label);
         } else {
             this.removeAttribute("role");
             this.removeAttribute("aria-label");

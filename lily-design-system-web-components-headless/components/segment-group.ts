@@ -27,7 +27,7 @@
 //   - WAI-ARIA Radio Group Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/radio/
 
 import { attachRadioGroup } from "../lib/widget-keys.js";
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class SegmentGroup extends HTMLElement {
     #built = false;
@@ -48,7 +48,7 @@ export class SegmentGroup extends HTMLElement {
         applySelfClassName(this, "segment-group");
         this.setAttribute("role", "radiogroup");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         attachRadioGroup(this);
     }
 }

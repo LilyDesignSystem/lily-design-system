@@ -11,7 +11,12 @@
 //   - WAI-ARIA Separator Role: https://www.w3.org/TR/wai-aria-1.2/#separator
 //   - MDN hr element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/hr
 
-import { passThroughAttributes, rootClassName, followLabel } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followLabel,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
 
@@ -32,7 +37,7 @@ export class Separator extends HTMLElement {
         hr.className = rootClassName(this, "separator");
         hr.setAttribute("role", "separator");
         const label = this.getAttribute("label");
-        if (label !== null) hr.setAttribute("aria-label", label);
+        nameFromLabel(hr, label);
         passThroughAttributes(this, hr, HANDLED);
 
         this.appendChild(hr);

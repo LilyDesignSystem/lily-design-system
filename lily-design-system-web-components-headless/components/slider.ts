@@ -33,7 +33,7 @@
 //   - components/slider/index.md (canonical contract)
 //   - WAI-ARIA Slider Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/slider/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { dialKey } from "../lib/dial-keys.js";
 import { rangeLimits, rangeValue } from "../lib/range-value.js";
 
@@ -92,7 +92,7 @@ export class Slider extends HTMLElement {
         try {
             if (!this.classList.contains("slider")) applySelfClassName(this, "slider");
             const label = this.getAttribute("label");
-            if (label) this.setAttribute("aria-label", label);
+            nameFromLabel(this, label || null);
             const { min, max } = this.#limits;
             this.setAttribute("aria-valuemin", String(min));
             this.setAttribute("aria-valuemax", String(max));

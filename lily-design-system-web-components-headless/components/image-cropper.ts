@@ -15,7 +15,7 @@
 //   - WAI-ARIA application Role: https://www.w3.org/TR/wai-aria-1.2/#application
 
 import { attachCropper } from "../lib/widget-keys.js";
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class ImageCropper extends HTMLElement {
     #built = false;
@@ -36,7 +36,7 @@ export class ImageCropper extends HTMLElement {
         applySelfClassName(this, "image-cropper");
         this.setAttribute("role", "application");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         attachCropper(this);
     }
 }

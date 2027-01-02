@@ -20,7 +20,7 @@
 //   - components/tab-bar/index.md (canonical contract)
 //   - WAI-ARIA Tabs Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/tabs/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { attachTabs } from "../lib/widget-keys.js";
 
 export class TabBar extends HTMLElement {
@@ -42,7 +42,7 @@ export class TabBar extends HTMLElement {
         applySelfClassName(this, "tab-bar");
         this.setAttribute("role", "tablist");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         // The keys are shared (tasks.md P50-T25): arrows swapped in right-to-left, Up and Down when aria-orientation is vertical, a disabled tab passed over.
         attachTabs(this);
     }

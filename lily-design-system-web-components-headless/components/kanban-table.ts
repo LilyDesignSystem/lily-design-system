@@ -32,6 +32,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 import { attachGrid } from "../lib/widget-keys.js";
 
@@ -54,7 +55,7 @@ export class KanbanTable extends HTMLElement {
         table.className = rootClassName(this, "kanban-table");
         table.setAttribute("role", "grid");
         const label = this.getAttribute("label");
-        if (label !== null) table.setAttribute("aria-label", label);
+        nameFromLabel(table, label);
         passThroughAttributes(this, table, HANDLED);
 
         moveChildrenInto(this, table);

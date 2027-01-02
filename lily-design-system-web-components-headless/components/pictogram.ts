@@ -20,7 +20,7 @@
 // References:
 //   - components/pictogram/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["layout", "heading", "description", "label"]);
@@ -80,7 +80,7 @@ export class Pictogram extends HTMLElement {
         figure.className = rootClassName(this, "pictogram");
         figure.setAttribute("data-layout", this.getAttribute("layout") ?? "centered");
         const label = this.getAttribute("label");
-        if (label !== null) figure.setAttribute("aria-label", label);
+        nameFromLabel(figure, label);
         passThroughAttributes(this, figure, HANDLED);
 
         const iconSlot = this.querySelector(':scope > [slot="icon"]');

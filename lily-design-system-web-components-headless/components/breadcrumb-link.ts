@@ -17,6 +17,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLink,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["href", "label"]);
@@ -39,7 +40,7 @@ export class BreadcrumbLink extends HTMLElement {
         const href = this.getAttribute("href");
         if (href !== null) a.href = href;
         const label = this.getAttribute("label");
-        if (label !== null) a.setAttribute("aria-label", label);
+        nameFromLabel(a, label);
         passThroughAttributes(this, a, HANDLED);
 
         moveChildrenInto(this, a);

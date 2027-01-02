@@ -14,6 +14,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -35,7 +36,7 @@ export class InformationCallout extends HTMLElement {
         aside.className = rootClassName(this, "information-callout");
         aside.setAttribute("role", "note");
         const label = this.getAttribute("label");
-        if (label !== null) aside.setAttribute("aria-label", label);
+        nameFromLabel(aside, label);
         passThroughAttributes(this, aside, HANDLED);
 
         moveChildrenInto(this, aside);

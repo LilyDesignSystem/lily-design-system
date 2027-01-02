@@ -14,7 +14,7 @@
 //   - components/emoji/index.md (canonical contract)
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["emoji", "label"]);
 
@@ -41,7 +41,7 @@ export class Emoji extends HTMLElement {
         span.className = rootClassName(this, "emoji");
         span.setAttribute("role", "img");
         const label = this.getAttribute("label");
-        if (label !== null) span.setAttribute("aria-label", label);
+        nameFromLabel(span, label);
         span.textContent = this.getAttribute("emoji") ?? "";
         passThroughAttributes(this, span, HANDLED);
 

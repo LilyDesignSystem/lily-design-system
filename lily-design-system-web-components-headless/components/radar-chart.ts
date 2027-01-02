@@ -26,6 +26,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -51,7 +52,7 @@ export class RadarChart extends HTMLElement {
         graphic.className = "radar-chart-graphic";
         graphic.setAttribute("role", "img");
         const label = this.getAttribute("label");
-        if (label !== null) graphic.setAttribute("aria-label", label);
+        nameFromLabel(graphic, label);
 
         // Pull the slot="data-table" children out before the rest become the graphic.
         const tables = Array.from(this.children).filter(

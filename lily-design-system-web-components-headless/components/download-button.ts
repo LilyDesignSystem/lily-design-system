@@ -25,7 +25,12 @@
 //   - components/download-button/index.md (canonical contract)
 //   - MDN <a> download attribute: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["href", "label", "file-size", "file-format", "download"]);
@@ -70,7 +75,7 @@ export class DownloadButton extends HTMLElement {
         a.className = rootClassName(this, "download-button");
         const href = this.getAttribute("href");
         if (href !== null) a.href = href;
-        if (label !== null) a.setAttribute("aria-label", label);
+        nameFromLabel(a, label);
 
         const fileSize = this.getAttribute("file-size");
         if (fileSize !== null) a.setAttribute("data-file-size", fileSize);

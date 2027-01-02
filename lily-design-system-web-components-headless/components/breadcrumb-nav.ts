@@ -17,6 +17,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -37,7 +38,7 @@ export class BreadcrumbNav extends HTMLElement {
         const nav = document.createElement("nav");
         nav.className = rootClassName(this, "breadcrumb-nav");
         const label = this.getAttribute("label");
-        if (label !== null) nav.setAttribute("aria-label", label);
+        nameFromLabel(nav, label);
         passThroughAttributes(this, nav, HANDLED);
 
         moveChildrenInto(this, nav);

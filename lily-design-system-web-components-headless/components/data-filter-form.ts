@@ -21,6 +21,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -42,7 +43,7 @@ export class DataFilterForm extends HTMLElement {
         form.className = rootClassName(this, "data-filter-form");
         form.setAttribute("role", "search");
         const label = this.getAttribute("label");
-        if (label !== null) form.setAttribute("aria-label", label);
+        nameFromLabel(form, label);
         passThroughAttributes(this, form, HANDLED);
         form.addEventListener("submit", (event) => event.preventDefault());
 

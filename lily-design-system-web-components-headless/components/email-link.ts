@@ -12,7 +12,7 @@
 //   - components/email-link/index.md (canonical contract)
 //   - MDN mailto: links: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#linking_to_an_email_address
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["email", "label"]);
 
@@ -50,7 +50,7 @@ export class EmailLink extends HTMLElement {
             a.textContent = email;
         }
         const label = this.getAttribute("label");
-        if (label !== null) a.setAttribute("aria-label", label);
+        nameFromLabel(a, label);
         passThroughAttributes(this, a, HANDLED);
 
         this.appendChild(a);

@@ -14,7 +14,12 @@
 //   - components/step-list/index.md (canonical contract)
 //   - Ant Design Steps: https://ant.design/components/steps
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "current"]);
@@ -39,7 +44,7 @@ export class StepList extends HTMLElement {
         const ol = document.createElement("ol");
         ol.className = rootClassName(this, "step-list");
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         const current = this.getAttribute("current");
         if (current !== null) ol.setAttribute("data-current", current);
         passThroughAttributes(this, ol, HANDLED);

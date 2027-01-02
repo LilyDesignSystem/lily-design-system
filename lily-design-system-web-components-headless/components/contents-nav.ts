@@ -24,7 +24,12 @@
 //   - WAI-ARIA Navigation Landmark: https://www.w3.org/WAI/ARIA/apg/patterns/landmark-regions/
 //   - MDN nav element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "spy", "offset", "root", "current"]);
 
@@ -62,7 +67,7 @@ export class ContentsNav extends HTMLElement {
             const nav = this.ownerDocument.createElement("nav");
             nav.className = rootClassName(this, "contents-nav");
             const label = this.getAttribute("label");
-            if (label !== null) nav.setAttribute("aria-label", label);
+            nameFromLabel(nav, label);
             passThroughAttributes(this, nav, HANDLED);
 
             moveChildrenInto(this, nav);

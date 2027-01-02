@@ -26,7 +26,7 @@
 //   - components/video-player/index.md (canonical contract)
 //   - AGENTS/headless.md ("VideoPlayer.autoplay" named as a component-owned behaviour)
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["src", "label", "poster", "autoplay", "muted", "loop", "controls"]);
@@ -65,7 +65,7 @@ export class VideoPlayer extends HTMLElement {
         const figure = document.createElement("figure");
         figure.className = rootClassName(this, "video-player");
         const label = this.getAttribute("label");
-        if (label !== null) figure.setAttribute("aria-label", label);
+        nameFromLabel(figure, label);
         passThroughAttributes(this, figure, HANDLED);
 
         const video = document.createElement("video");

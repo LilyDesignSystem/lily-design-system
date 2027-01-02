@@ -15,7 +15,12 @@
 //   - US Web Design System Validation: https://designsystem.digital.gov/components/validation/
 //   - WCAG 1.4.1 Use of Color: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["status", "label"]);
 
@@ -27,7 +32,7 @@ export class ValidationListItem extends HTMLElement {
         li.className = rootClassName(this, "validation-list-item");
         li.setAttribute("data-status", this.getAttribute("status") ?? "pending");
         const label = this.getAttribute("label");
-        if (label !== null) li.setAttribute("aria-label", label);
+        nameFromLabel(li, label);
         passThroughAttributes(this, li, HANDLED);
 
         moveChildrenInto(this, li);

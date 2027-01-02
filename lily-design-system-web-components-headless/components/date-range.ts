@@ -22,7 +22,7 @@
 //   - MDN input type="date": https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 //   - MDN fieldset element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "start-label", "end-label", "start", "end"]);
@@ -56,7 +56,7 @@ export class DateRange extends HTMLElement {
         const span = document.createElement("fieldset");
         span.className = rootClassName(this, "date-range");
         const label = this.getAttribute("label");
-        if (label) span.setAttribute("aria-label", label);
+        nameFromLabel(span, label || null);
         passThroughAttributes(this, span, HANDLED);
 
         const start = document.createElement("input");

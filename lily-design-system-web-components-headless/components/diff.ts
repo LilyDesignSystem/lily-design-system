@@ -12,7 +12,7 @@
 //   - components/diff/index.md (canonical contract)
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class Diff extends HTMLElement {
     #built = false;
@@ -33,6 +33,6 @@ export class Diff extends HTMLElement {
         applySelfClassName(this, "diff");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

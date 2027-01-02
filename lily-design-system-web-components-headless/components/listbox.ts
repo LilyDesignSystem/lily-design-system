@@ -20,7 +20,7 @@
 //   - components/listbox/index.md (canonical contract)
 //   - WAI-ARIA Listbox Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/listbox/
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { initialListboxState, listboxKeydown } from "../lib/listbox-machine.js";
 
 export class Listbox extends HTMLElement {
@@ -47,7 +47,7 @@ export class Listbox extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 
     // Every keyboard decision lives in the framework-free machine (shared/listbox-machine.ts, copied to lib/ by

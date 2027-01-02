@@ -27,7 +27,12 @@
 //   - Intl.NumberFormat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
 //   - ISO 4217 Currency Codes: https://www.iso.org/iso-4217-currency-codes.html
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followInput,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { afterFieldReset } from "../lib/after-form-reset.js";
 import {
@@ -132,7 +137,7 @@ export class CurrencyInput extends HTMLElement {
         input.inputMode = "decimal";
         input.className = rootClassName(this, "currency-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         const value = this.getAttribute("value");
         if (value !== null) input.defaultValue = this.#shown(value);
         const currencyCode = this.getAttribute("currency-code");

@@ -23,7 +23,12 @@
 // References:
 //   - components/heatmap-chart-with-year-of-days/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "year", "week-start"]);
@@ -64,7 +69,7 @@ export class HeatmapChartWithYearOfDays extends HTMLElement {
         graphic.className = "heatmap-chart-with-year-of-days-graphic";
         graphic.setAttribute("role", "img");
         const label = this.getAttribute("label");
-        if (label !== null) graphic.setAttribute("aria-label", label);
+        nameFromLabel(graphic, label);
 
         // Pull the slot="data-table" children out before the rest become the graphic.
         const tables = Array.from(this.children).filter(

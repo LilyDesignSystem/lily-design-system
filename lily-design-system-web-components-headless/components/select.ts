@@ -18,7 +18,12 @@
 // References:
 //   - components/select/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { followOptions } from "../lib/list-values.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -57,7 +62,7 @@ export class Select extends HTMLElement {
         const select = document.createElement("select");
         select.className = rootClassName(this, "select");
         const label = this.getAttribute("label");
-        if (label) select.setAttribute("aria-label", label);
+        nameFromLabel(select, label || null);
         if (this.hasAttribute("required")) select.required = true;
         if (this.hasAttribute("disabled")) select.disabled = true;
         passThroughAttributes(this, select, HANDLED);

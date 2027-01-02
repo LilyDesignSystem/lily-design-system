@@ -16,7 +16,7 @@
 //   - components/beach-ball/index.md (canonical contract)
 //   - WAI-ARIA Status Role: https://www.w3.org/TR/wai-aria-1.2/#status
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove, applyLiveRegion } from "../lib/live-element.js";
 
 export class BeachBall extends HTMLElement {
@@ -48,7 +48,7 @@ export class BeachBall extends HTMLElement {
         this.setAttribute("data-active", active ? "true" : "false");
 
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
 
         let spinner = this.querySelector<HTMLSpanElement>(":scope > span[aria-hidden='true']");
         if (active && !spinner) {

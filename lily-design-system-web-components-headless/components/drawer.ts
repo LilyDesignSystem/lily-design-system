@@ -25,7 +25,12 @@
 
 import { attachBackdropDismiss } from "../lib/dialog-options.js";
 import { ModalDialogState, popupTakesEscape } from "../lib/modal-dialog.js";
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["open", "label", "side", "close-on-backdrop"]);
 
@@ -75,7 +80,7 @@ export class Drawer extends HTMLElement {
         const dialog = this.#dialog;
         if (!dialog) return;
         const label = this.getAttribute("label");
-        if (label !== null) dialog.setAttribute("aria-label", label);
+        nameFromLabel(dialog, label);
         dialog.setAttribute("data-side", this.getAttribute("side") ?? "left");
         // This catalog's one open-and-focus helper (tasks.md P50-T31). A drawer opens only once it is in the document, so
         // showModal() can run; until then it stays closed rather than falling back to a non-modal `open`.

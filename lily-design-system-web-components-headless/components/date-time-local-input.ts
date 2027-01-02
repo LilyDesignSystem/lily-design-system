@@ -17,7 +17,12 @@
 //   - components/date-time-local-input/index.md (canonical contract)
 //   - MDN datetime-local input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/datetime-local
 
-import { passThroughAttributes, rootClassName, followInput } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followInput,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "min", "max", "required", "disabled"]);
 
@@ -40,7 +45,7 @@ export class DateTimeLocalInput extends HTMLElement {
         input.type = "datetime-local";
         input.className = rootClassName(this, "date-time-local-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         const min = this.getAttribute("min");
         if (min !== null) input.min = min;

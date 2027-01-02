@@ -385,3 +385,17 @@ export function nameFormControl(host: Element, control: Element): void {
         else control.setAttribute(attribute, value);
     }
 }
+
+// The elements whose aria-label came from a label attribute, so that only that name is taken back.
+const labelled = new WeakSet<Element>();
+
+/**
+ * Name an element from its host's label (tasks.md P96-T58): null, when there is no label, removes the name a label gave it
+ * before and leaves one that came from anywhere else.
+ */
+export function nameFromLabel(el: Element, label: string | null): void {
+    if (label !== null) {
+        el.setAttribute("aria-label", label);
+        labelled.add(el);
+    } else if (labelled.delete(el)) el.removeAttribute("aria-label");
+}

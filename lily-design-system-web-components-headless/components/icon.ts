@@ -16,7 +16,12 @@
 //   - WAI-ARIA img role: https://www.w3.org/TR/wai-aria-1.2/#img
 //   - WAI-ARIA Practices - Images: https://www.w3.org/WAI/tutorials/images/decorative/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "decorative"]);
@@ -52,7 +57,7 @@ export class Icon extends HTMLElement {
         } else {
             span.setAttribute("role", "img");
             const label = this.getAttribute("label");
-            if (label !== null) span.setAttribute("aria-label", label);
+            nameFromLabel(span, label);
         }
         passThroughAttributes(this, span, HANDLED);
 

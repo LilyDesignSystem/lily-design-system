@@ -28,6 +28,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -49,7 +50,7 @@ export class TreeList extends HTMLElement {
         ol.className = rootClassName(this, "tree-list");
         ol.setAttribute("role", "tree");
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         passThroughAttributes(this, ol, HANDLED);
         ol.addEventListener("keydown", (event) => treeListKey(event, ol, setTreeExpanded));
 

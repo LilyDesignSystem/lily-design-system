@@ -17,6 +17,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -37,7 +38,7 @@ export class PaginationList extends HTMLElement {
         const ol = document.createElement("ol");
         ol.className = rootClassName(this, "pagination-list");
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         passThroughAttributes(this, ol, HANDLED);
 
         moveChildrenInto(this, ol);

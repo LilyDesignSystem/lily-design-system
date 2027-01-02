@@ -13,7 +13,12 @@
 //   - HTML <time> element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time
 //   - WAI-ARIA list role: https://www.w3.org/TR/wai-aria-1.2/#list
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "coverage-label"]);
@@ -49,7 +54,7 @@ export class TimelineList extends HTMLElement {
         const ol = document.createElement("ol");
         ol.className = rootClassName(this, "timeline-list");
         const label = this.getAttribute("label");
-        if (label !== null) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label);
         passThroughAttributes(this, ol, HANDLED);
         // coverage-label: what the timeline is a view of, in the consumer's words; an item of its own, first.
         const coverage = this.getAttribute("coverage-label");

@@ -29,7 +29,12 @@
 // References:
 //   - components/inline-edit-form/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "editing", "close-on-submit"]);
 
@@ -64,7 +69,7 @@ export class InlineEditForm extends HTMLElement {
         const form = this.#form;
         if (!form) return;
         const label = this.getAttribute("label");
-        if (label !== null) form.setAttribute("aria-label", label);
+        nameFromLabel(form, label);
         form.hidden = !this.hasAttribute("editing");
     }
 

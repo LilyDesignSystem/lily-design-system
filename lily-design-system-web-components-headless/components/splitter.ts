@@ -57,6 +57,8 @@ export class Splitter extends HTMLElement {
         if (!this.#built || before === after) return;
         if (name === "step" || name === "unit-size") {
             if (this.isConnected) this.#attach();
+            // The unit also says how the position is written.
+            if (name === "unit-size") this.#sync(false);
         } else this.#sync(name === "value");
     }
 

@@ -20,7 +20,12 @@
 //   - components/theme-select/index.md (canonical contract)
 //   - components/theme-select-option.ts (child upgrade timing)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { defaultValues, followOptions } from "../lib/list-values.js";
 
 const HANDLED = new Set(["label", "value"]);
@@ -56,7 +61,7 @@ export class ThemeSelect extends HTMLElement {
         const select = document.createElement("select");
         select.className = rootClassName(this, "theme-select");
         const label = this.getAttribute("label");
-        if (label) select.setAttribute("aria-label", label);
+        nameFromLabel(select, label || null);
         passThroughAttributes(this, select, HANDLED);
 
         moveChildrenInto(this, select);

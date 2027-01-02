@@ -20,7 +20,7 @@
 //   - components/menu-bar/index.md (canonical contract)
 //   - WAI-ARIA Menu Bar Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menubar/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 import { attachMenu } from "../lib/menu-keys.js";
 
 export class MenuBar extends HTMLElement {
@@ -42,7 +42,7 @@ export class MenuBar extends HTMLElement {
         applySelfClassName(this, "menu-bar");
         this.setAttribute("role", "menubar");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         attachMenu(this, "horizontal");
     }
 }

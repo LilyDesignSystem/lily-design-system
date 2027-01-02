@@ -28,7 +28,12 @@
 //   - components/toggle-button/index.md (canonical contract)
 //   - WAI-ARIA Button Pattern (toggle button): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "pressed", "disabled"]);
 
@@ -62,7 +67,7 @@ export class ToggleButton extends HTMLElement {
         const button = this.#button;
         if (!button) return;
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         button.setAttribute("aria-pressed", this.hasAttribute("pressed") ? "true" : "false");
         button.disabled = this.hasAttribute("disabled");
     }

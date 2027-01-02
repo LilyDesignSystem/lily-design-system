@@ -18,7 +18,12 @@
 //   - components/search-input/index.md (canonical contract)
 //   - WAI-ARIA Search Role: https://www.w3.org/WAI/ARIA/apg/patterns/search/
 
-import { followInput, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    followInput,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { clearOnEscape } from "../lib/search-escape.js";
 
 const HANDLED = new Set(["label", "value", "required", "disabled"]);
@@ -42,7 +47,7 @@ export class SearchInput extends HTMLElement {
         input.type = "search";
         input.className = rootClassName(this, "search-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;

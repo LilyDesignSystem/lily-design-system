@@ -30,7 +30,7 @@
 //   - components/context-menu/index.md (canonical contract)
 //   - WAI-ARIA Menu Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/menu/
 
-import { applySelfClassName, nextId } from "../lib/dom-utils.js";
+import { applySelfClassName, nextId, nameFromLabel } from "../lib/dom-utils.js";
 import { ownItems, popupMenuKeydown } from "../lib/menu-keys.js";
 import { syncPopover, toggleOpened } from "./popover.js";
 import { keepOpenThroughOpeningRelease } from "../lib/context-menu-release.js";
@@ -46,7 +46,7 @@ function syncSubject(
     if (!text) {
         subject?.remove();
         menu.removeAttribute("aria-labelledby");
-        if (label !== null) menu.setAttribute("aria-label", label);
+        nameFromLabel(menu, label);
         return;
     }
     if (!subject) {
@@ -109,7 +109,7 @@ export class ContextMenu extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         // subject-label: whose record or what the menu acts on; a non-interactive first part that names the menu.
         syncSubject(this, this.getAttribute("subject-label"), this.#subjectId, label);
         const open = this.hasAttribute("open");

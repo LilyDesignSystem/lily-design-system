@@ -6,7 +6,12 @@
 // keeps focus, marks the ends aria-disabled and dispatches `move` (detail: {from, to}).
 // Properties: onMove — optional, called with {from, to}.
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { attach, updateEnds, type SortableMove } from "../lib/sortable-list.js";
 
@@ -35,7 +40,7 @@ export class SortableList extends HTMLElement {
             ol = document.createElement("ol");
             ol.className = rootClassName(this, "sortable-list");
             const label = this.getAttribute("label");
-            if (label !== null) ol.setAttribute("aria-label", label);
+            nameFromLabel(ol, label);
             passThroughAttributes(this, ol, HANDLED);
             moveChildrenInto(this, ol);
             this.appendChild(ol);

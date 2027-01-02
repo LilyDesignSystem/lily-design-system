@@ -25,7 +25,7 @@
 //   - WAI-ARIA search role: https://www.w3.org/TR/wai-aria-1.2/#search
 
 import { searchValue } from "../lib/search-action.js";
-import { applySelfClassName, nameFormControl } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFormControl, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class TextInputWithSearch extends HTMLElement {
@@ -77,7 +77,7 @@ export class TextInputWithSearch extends HTMLElement {
         applySelfClassName(this, "text-input-with-search");
         this.setAttribute("role", "search");
         const label = this.getAttribute("label");
-        if (label) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label || null);
 
         const input = document.createElement("input");
         input.type = "text";

@@ -19,7 +19,12 @@
 // References:
 //   - components/multi-select/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import {
     defaultValues,
     followSelect,
@@ -59,7 +64,7 @@ export class MultiSelect extends HTMLElement {
         select.className = rootClassName(this, "multi-select");
         select.multiple = true;
         const label = this.getAttribute("label");
-        if (label) select.setAttribute("aria-label", label);
+        nameFromLabel(select, label || null);
         const size = this.getAttribute("size");
         if (size !== null) select.setAttribute("size", size);
         if (this.hasAttribute("required")) select.required = true;

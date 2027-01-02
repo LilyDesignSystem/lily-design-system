@@ -18,7 +18,12 @@
 // References:
 //   - components/slider-button/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { slideBlocked, slidePosition } from "../lib/slide-keys.js";
 import { setOrRemove } from "../lib/live-element.js";
 
@@ -51,7 +56,7 @@ export class SliderButton extends HTMLElement {
         button.className = rootClassName(this, "slider-button");
         button.setAttribute("role", "slider");
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         button.setAttribute("aria-valuemin", "0");
         button.setAttribute("aria-valuemax", "100");
         button.setAttribute("aria-valuenow", String(this.#value));

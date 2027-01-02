@@ -20,7 +20,12 @@
 //   - components/clipboard-copy-button/index.md (canonical contract)
 //   - Clipboard API: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { createClipboardCopy, checkClipboardDuration } from "../lib/clipboard-copy.js";
 import { selectText } from "../lib/select-text.js";
@@ -63,7 +68,7 @@ export class ClipboardCopyButton extends HTMLElement {
         button.type = "button";
         button.className = rootClassName(this, "clipboard-copy-button");
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         button.setAttribute("data-copied", "false");
         passThroughAttributes(this, button, HANDLED);
         button.addEventListener("click", this.#onClick);

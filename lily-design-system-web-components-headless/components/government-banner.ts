@@ -27,6 +27,7 @@ import {
     nextId,
     passThroughAttributes,
     rootClassName,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "header-text", "expand-label", "expanded"]);
@@ -91,7 +92,7 @@ export class GovernmentBanner extends HTMLElement {
         if (!aside || !this.#headerText || !this.#toggle || !this.#panel) return;
 
         const label = this.getAttribute("label");
-        if (label !== null) aside.setAttribute("aria-label", label);
+        nameFromLabel(aside, label);
 
         this.#headerText.textContent = this.getAttribute("header-text") ?? "";
         this.#toggle.textContent = this.getAttribute("expand-label") ?? "";

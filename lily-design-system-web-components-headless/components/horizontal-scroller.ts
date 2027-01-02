@@ -17,7 +17,7 @@
 //   - WAI-ARIA carousel pattern: https://www.w3.org/WAI/ARIA/apg/patterns/carousel/
 
 import { scrollHorizontal } from "../lib/horizontal-scroll.js";
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 
 const SCROLL_STEP = 40;
 
@@ -46,7 +46,7 @@ export class HorizontalScroller extends HTMLElement {
     #sync(): void {
         if (!this.#built) return;
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 
     #onKeydown = (event: KeyboardEvent): void => {

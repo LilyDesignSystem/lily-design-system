@@ -14,7 +14,7 @@
 //   - components/file-manager/index.md (canonical contract)
 //   - WAI-ARIA region role: https://www.w3.org/TR/wai-aria-1.2/#region
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class FileManager extends HTMLElement {
     #built = false;
@@ -35,6 +35,6 @@ export class FileManager extends HTMLElement {
         applySelfClassName(this, "file-manager");
         this.setAttribute("role", "region");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

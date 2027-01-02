@@ -33,6 +33,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -56,7 +57,7 @@ export class FileTree extends HTMLElement {
             ul.className = rootClassName(this, "file-tree");
             ul.setAttribute("role", "tree");
             const label = this.getAttribute("label");
-            if (label !== null) ul.setAttribute("aria-label", label);
+            nameFromLabel(ul, label);
             passThroughAttributes(this, ul, HANDLED);
 
             moveChildrenInto(this, ul);

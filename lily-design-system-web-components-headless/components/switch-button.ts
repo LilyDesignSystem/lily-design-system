@@ -26,7 +26,12 @@
 //   - components/switch-button/index.md (canonical contract)
 //   - WAI-ARIA Switch Pattern: https://www.w3.org/WAI/ARIA/apg/patterns/switch/
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "checked", "disabled", "name", "value", "form"]);
 
@@ -69,7 +74,7 @@ export class SwitchButton extends HTMLElement {
         const button = this.#button;
         if (!button) return;
         const label = this.getAttribute("label");
-        if (label !== null) button.setAttribute("aria-label", label);
+        nameFromLabel(button, label);
         button.setAttribute("aria-checked", this.hasAttribute("checked") ? "true" : "false");
         const disabled = this.hasAttribute("disabled") || this.#formDisabled;
         button.disabled = disabled;

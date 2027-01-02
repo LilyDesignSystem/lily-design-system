@@ -13,7 +13,7 @@
 //   - components/qr-code-image/index.md (canonical contract)
 //   - WAI-ARIA img Role: https://www.w3.org/TR/wai-aria-1.2/#img
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class QrCodeImage extends HTMLElement {
     #built = false;
@@ -34,6 +34,6 @@ export class QrCodeImage extends HTMLElement {
         applySelfClassName(this, "qr-code-image");
         this.setAttribute("role", "img");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

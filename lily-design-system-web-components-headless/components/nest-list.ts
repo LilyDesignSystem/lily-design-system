@@ -10,6 +10,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED: ReadonlySet<string> = new Set(["label"]);
@@ -30,7 +31,7 @@ export class NestList extends HTMLElement {
         el.className = rootClassName(this, "nest-list");
         passThroughAttributes(this, el, HANDLED);
         const label = this.getAttribute("label");
-        if (label !== null) el.setAttribute("aria-label", label);
+        nameFromLabel(el, label);
 
         moveChildrenInto(this, el);
         this.appendChild(el);

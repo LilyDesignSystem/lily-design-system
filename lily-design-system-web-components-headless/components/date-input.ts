@@ -16,7 +16,12 @@
 //   - components/date-input/index.md (canonical contract)
 //   - MDN date input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date
 
-import { passThroughAttributes, rootClassName, followInput } from "../lib/dom-utils.js";
+import {
+    passThroughAttributes,
+    rootClassName,
+    followInput,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label", "value", "min", "max", "required", "disabled"]);
 
@@ -39,7 +44,7 @@ export class DateInput extends HTMLElement {
         input.type = "date";
         input.className = rootClassName(this, "date-input");
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         input.defaultValue = this.getAttribute("value") ?? "";
         const min = this.getAttribute("min");
         if (min !== null) input.min = min;

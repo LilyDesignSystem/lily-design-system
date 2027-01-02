@@ -21,6 +21,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -41,7 +42,7 @@ export class RelatedContent extends HTMLElement {
         const aside = document.createElement("aside");
         aside.className = rootClassName(this, "related-content");
         const label = this.getAttribute("label");
-        if (label !== null) aside.setAttribute("aria-label", label);
+        nameFromLabel(aside, label);
         passThroughAttributes(this, aside, HANDLED);
 
         moveChildrenInto(this, aside);

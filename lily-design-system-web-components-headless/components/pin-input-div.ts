@@ -32,7 +32,7 @@
 //   - WAI-ARIA Group Role: https://www.w3.org/TR/wai-aria-1.2/#group
 
 import { pinKey } from "../lib/pin-keys.js";
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 import { followReset } from "../lib/after-form-reset.js";
 
@@ -134,7 +134,7 @@ export class PinInputDiv extends HTMLElement {
         applySelfClassName(this, "pin-input-div");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label || null);
         this.#build();
         this.#publish();
     }

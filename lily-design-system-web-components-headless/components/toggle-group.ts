@@ -18,7 +18,7 @@
 //   - WAI-ARIA group role: https://www.w3.org/TR/wai-aria-1.2/#group
 //   - WAI-ARIA Button Pattern (toggle): https://www.w3.org/WAI/ARIA/apg/patterns/button/
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class ToggleGroup extends HTMLElement {
     #built = false;
@@ -39,6 +39,6 @@ export class ToggleGroup extends HTMLElement {
         applySelfClassName(this, "toggle-group");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

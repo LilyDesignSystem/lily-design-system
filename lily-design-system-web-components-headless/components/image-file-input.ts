@@ -12,7 +12,7 @@
 // References:
 //   - components/image-file-input/index.md (canonical contract)
 
-import { passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import { passThroughAttributes, rootClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["label", "accept", "required", "disabled"]);
@@ -43,7 +43,7 @@ export class ImageFileInput extends HTMLElement {
         input.className = rootClassName(this, "image-file-input");
         input.accept = this.getAttribute("accept") ?? "image/*";
         const label = this.getAttribute("label");
-        if (label) input.setAttribute("aria-label", label);
+        nameFromLabel(input, label || null);
         if (this.hasAttribute("required")) input.required = true;
         if (this.hasAttribute("disabled")) input.disabled = true;
         passThroughAttributes(this, input, HANDLED);

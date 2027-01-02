@@ -14,6 +14,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -34,7 +35,7 @@ export class Person extends HTMLElement {
         const article = document.createElement("article");
         article.className = rootClassName(this, "person");
         const label = this.getAttribute("label");
-        if (label !== null) article.setAttribute("aria-label", label);
+        nameFromLabel(article, label);
         passThroughAttributes(this, article, HANDLED);
 
         moveChildrenInto(this, article);

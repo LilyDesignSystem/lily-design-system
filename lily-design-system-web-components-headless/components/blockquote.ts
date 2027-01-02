@@ -10,7 +10,12 @@
 // References:
 //   - components/blockquote/index.md (canonical contract)
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 const HANDLED = new Set(["cite", "citation-text", "label"]);
@@ -48,7 +53,7 @@ export class Blockquote extends HTMLElement {
         const cite = this.getAttribute("cite");
         if (cite !== null) blockquote.setAttribute("cite", cite);
         const label = this.getAttribute("label");
-        if (label !== null) blockquote.setAttribute("aria-label", label);
+        nameFromLabel(blockquote, label);
         passThroughAttributes(this, blockquote, HANDLED);
 
         moveChildrenInto(this, blockquote);

@@ -12,7 +12,7 @@
 // References:
 //   - components/medical-banner-box-for-danger/index.md (canonical contract)
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class MedicalBannerBoxForDanger extends HTMLElement {
     #built = false;
@@ -34,6 +34,6 @@ export class MedicalBannerBoxForDanger extends HTMLElement {
         this.setAttribute("role", "region");
         this.setAttribute("data-type", "danger");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

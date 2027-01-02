@@ -16,6 +16,7 @@ import {
     passThroughAttributes,
     rootClassName,
     followLabel,
+    nameFromLabel,
 } from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
@@ -36,7 +37,7 @@ export class Footer extends HTMLElement {
         const footer = document.createElement("footer");
         footer.className = rootClassName(this, "footer");
         const label = this.getAttribute("label");
-        if (label !== null) footer.setAttribute("aria-label", label);
+        nameFromLabel(footer, label);
         passThroughAttributes(this, footer, HANDLED);
 
         moveChildrenInto(this, footer);

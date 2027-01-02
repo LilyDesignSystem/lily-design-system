@@ -16,7 +16,12 @@
 //   - components/accordion-list/index.md (canonical contract)
 //   - HTML ol element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol
 
-import { moveChildrenInto, passThroughAttributes, rootClassName } from "../lib/dom-utils.js";
+import {
+    moveChildrenInto,
+    passThroughAttributes,
+    rootClassName,
+    nameFromLabel,
+} from "../lib/dom-utils.js";
 
 const HANDLED = new Set(["label"]);
 
@@ -42,7 +47,7 @@ export class AccordionList extends HTMLElement {
         const ol = document.createElement("ol");
         ol.className = rootClassName(this, "accordion-list");
         const label = this.getAttribute("label");
-        if (label) ol.setAttribute("aria-label", label);
+        nameFromLabel(ol, label || null);
         passThroughAttributes(this, ol, HANDLED);
 
         moveChildrenInto(this, ol);

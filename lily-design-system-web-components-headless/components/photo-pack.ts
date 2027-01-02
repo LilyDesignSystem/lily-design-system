@@ -12,7 +12,7 @@
 // References:
 //   - components/photo-pack/index.md (canonical contract)
 
-import { applySelfClassName, followSelf } from "../lib/dom-utils.js";
+import { applySelfClassName, followSelf, nameFromLabel } from "../lib/dom-utils.js";
 
 export class PhotoPack extends HTMLElement {
     #built = false;
@@ -33,6 +33,6 @@ export class PhotoPack extends HTMLElement {
         applySelfClassName(this, "photo-pack");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
     }
 }

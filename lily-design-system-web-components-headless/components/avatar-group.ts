@@ -12,7 +12,7 @@
 // References:
 //   - components/avatar-group/index.md (canonical contract)
 
-import { applySelfClassName } from "../lib/dom-utils.js";
+import { applySelfClassName, nameFromLabel } from "../lib/dom-utils.js";
 import { setOrRemove } from "../lib/live-element.js";
 
 export class AvatarGroup extends HTMLElement {
@@ -51,7 +51,7 @@ export class AvatarGroup extends HTMLElement {
         applySelfClassName(this, "avatar-group");
         this.setAttribute("role", "group");
         const label = this.getAttribute("label");
-        if (label !== null) this.setAttribute("aria-label", label);
+        nameFromLabel(this, label);
         // overflow-label: the consumer's words for the avatars not shown ("and 12 more"), rendered last.
         const overflow = this.getAttribute("overflow-label");
         if (overflow) {
