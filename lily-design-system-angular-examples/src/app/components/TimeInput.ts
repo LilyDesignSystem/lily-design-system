@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -13,6 +14,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-time-input",
     providers: [provideFormValue(() => TimeInput, "value")],
     standalone: true,
+    imports: [LilyValue],
     template: `<input
       [attr.id]="id() ?? null"
       class="time-input {{ className() }}"
@@ -20,7 +22,7 @@ import { provideFormValue } from "./form-value";
       [attr.aria-label]="label() || ariaLabel() || null"
       [attr.aria-labelledby]="ariaLabelledby() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null"
       autocomplete="off"
-      [value]="value()"
+      [lilyValue]="value()"
       (input)="value.set($any($event.target).value)"
       [disabled]="disabled()"
       [required]="required()"

@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
@@ -17,11 +18,12 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-time-now-input",
     standalone: true,
+    imports: [LilyValue],
     template: `<div class="date-time-now-input {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <input
             type="date"
             [attr.aria-label]="dateLabel()"
-            [value]="dateValue()"
+            [lilyValue]="dateValue()"
             (input)="dateValue.set($any($event.target).value)"
             [required]="required()"
             [disabled]="disabled()"
@@ -29,7 +31,7 @@ import { restoreOnFormReset } from "./form-reset";
         <input
             type="time"
             [attr.aria-label]="timeLabel()"
-            [value]="timeValue()"
+            [lilyValue]="timeValue()"
             (input)="timeValue.set($any($event.target).value)"
             [required]="required()"
             [disabled]="disabled()"

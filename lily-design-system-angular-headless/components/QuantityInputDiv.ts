@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import {
     ChangeDetectionStrategy,
     Component,
@@ -32,6 +33,7 @@ export interface QuantityUnit {
 @Component({
     selector: "lily-quantity-input-div",
     standalone: true,
+    imports: [LilyValue],
     template: `<div class="quantity-input-div {{ className() }}" role="group" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
         <label [attr.for]="baseId() + '-magnitude'">{{ magnitudeLabel() }}</label>
         <input
@@ -43,7 +45,7 @@ export interface QuantityUnit {
             [attr.min]="chosen()?.min ?? null"
             [attr.max]="chosen()?.max ?? null"
             [attr.step]="chosen()?.step ?? null"
-            [value]="magnitude()"
+            [lilyValue]="magnitude()"
             (input)="editMagnitude($any($event.target))"
             [attr.aria-describedby]="units().length === 1 ? baseId() + '-unit' : null"
             [required]="required()"

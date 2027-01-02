@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Angular):** a number box no longer drops what was typed when the bound value changes with it (`-5` could become `5`), and `1.0` is no longer rewritten to `1` while it is being typed: the number, date and time inputs, `QuantityInputDiv`, and the data grid, Gantt chart and color picker editors write a value only when it differs from what the box holds.
 - **Fixed (Solid):** typing a negative number, an exponent or a leading decimal point into a number box that the page controls no longer drops what was typed (`-5` could become `5`), in `NumberInput`, the date and time inputs, `QuantityInputDiv` and the number and date editors of the data grid, filter, Gantt chart and color picker. `NumberInput` now reports no number, not `0`, for an empty box.
 - **Fixed (React):** the radio inputs (`RadioInput`, `ColorRadioInput` and the six rating radios) and `TaskListItem` show a `checked` that changes after the first render, such as saved data that arrives later, as the Svelte and Vue components do.
 - **Fixed (Vue):** `Details` and `Collapsible` report the person opening and closing them, so `v-model:open` follows.

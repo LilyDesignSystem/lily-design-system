@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import { ChangeDetectionStrategy, Component, input, model } from "@angular/core";
 import { restoreOnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -13,6 +14,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-number-input",
     providers: [provideFormValue(() => NumberInput, "value")],
     standalone: true,
+    imports: [LilyValue],
     template: `<input
       [attr.id]="id() ?? null"
       class="number-input {{ className() }}"
@@ -23,7 +25,7 @@ import { provideFormValue } from "./form-value";
       [attr.min]="min() ?? null"
       [attr.max]="max() ?? null"
       [attr.step]="step() ?? null"
-      [value]="value()"
+      [lilyValue]="value()"
       (input)="value.set($any($event.target).value)"
       [disabled]="disabled()"
       [required]="required()"

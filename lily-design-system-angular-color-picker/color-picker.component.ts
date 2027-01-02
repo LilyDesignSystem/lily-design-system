@@ -8,6 +8,7 @@
 //
 // Headless: no CSS. Each swatch carries data-color and the --color-picker-swatch custom property, for the
 // consumer's CSS to paint. The one bundled asset is the Transparent button's decorative icon.
+import { LilyValue } from "./live-value";
 import {
     afterNextRender,
     ChangeDetectionStrategy,
@@ -99,6 +100,7 @@ const asHex = (f: unknown) => f as (values: Record<string, number>) => string;
 @Component({
     selector: "lily-color-picker",
     standalone: true,
+    imports: [LilyValue],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
     <div
@@ -200,7 +202,7 @@ const asHex = (f: unknown) => f as (values: Record<string, number>) => string;
             autocomplete="off"
             spellcheck="false"
             [disabled]="disabled()"
-            [value]="hexDraft()"
+            [lilyValue]="hexDraft()"
             [attr.aria-invalid]="hexInvalid() ? 'true' : null"
             [attr.aria-describedby]="hexInvalid() && labels().invalid ? id + '-hex-invalid' : null"
             (input)="hexDraft.set($any($event.target).value)"
@@ -222,7 +224,7 @@ const asHex = (f: unknown) => f as (values: Record<string, number>) => string;
             autocomplete="off"
             spellcheck="false"
             [disabled]="disabled()"
-            [value]="nameDraft()"
+            [lilyValue]="nameDraft()"
             [attr.aria-invalid]="nameInvalid() ? 'true' : null"
             [attr.aria-describedby]="nameInvalid() && labels().invalid ? id + '-name-invalid' : null"
             (input)="nameDraft.set($any($event.target).value)"
@@ -251,7 +253,7 @@ const asHex = (f: unknown) => f as (values: Record<string, number>) => string;
                 min="0"
                 [attr.max]="f.max"
                 step="1"
-                [value]="m.values[f.key]"
+                [lilyValue]="m.values[f.key]"
                 (change)="commitModel(m, f.key, $any($event.target).valueAsNumber)"
               />
             }

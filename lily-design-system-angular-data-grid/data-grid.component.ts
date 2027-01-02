@@ -9,6 +9,7 @@
 // `<table>` with no `role`, so the grid sets `role`, `aria-rowcount` and `aria-busy` on that inner table
 // after each render.
 
+import { LilyValue } from "./live-value";
 import {
     ChangeDetectionStrategy,
     Component,
@@ -473,6 +474,7 @@ export class DataGridAttrs {
     selector: "lily-data-grid",
     standalone: true,
     imports: [
+        LilyValue,
         NgTemplateOutlet,
         DataGridAttrs,
         DataTable,
@@ -794,7 +796,7 @@ export class DataGridAttrs {
               [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
               [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
               [readOnly]="!!saving()"
-              [value]="editing.draft"
+              [lilyValue]="editing.draft"
               (input)="setDraft($event)"
               (keydown)="onEditorKeydown($event)"
             />
@@ -845,7 +847,7 @@ export class DataGridAttrs {
             [attr.aria-invalid]="editing.error || editing.invalid ? 'true' : null"
             [attr.aria-describedby]="editing.error ? gridId + '-editor-error' : null"
             [readOnly]="!!saving()"
-            [value]="editing.draft"
+            [lilyValue]="editing.draft"
             (input)="setDraft($event)"
             (keydown)="onEditorKeydown($event)"
             (blur)="onEditorLeave($event)"

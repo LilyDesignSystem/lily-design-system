@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import {
     AfterViewChecked,
     AfterViewInit,
@@ -306,6 +307,7 @@ type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: 
     selector: "lily-gantt-chart",
     standalone: true,
     imports: [
+        LilyValue,
         DateTimePicker,
         GanttTable,
         GanttTableTD,
@@ -517,7 +519,7 @@ type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: 
                           [attr.aria-describedby]="ed.error ? fieldErrorId(row.task.id, f.id) : null"
                           [type]="kindOf(f) === 'number' ? 'number' : kindOf(f) === 'date' ? 'date' : kindOf(f) === 'time' ? 'time' : 'text'"
                           [attr.inputmode]="kindOf(f) === 'number' ? 'decimal' : null"
-                          [value]="editorValue(ed.draft)"
+                          [lilyValue]="editorValue(ed.draft)"
                           [readOnly]="!!saving()"
                           (input)="onFieldEditorInput($event)"
                           (keydown)="onFieldEditorKeydown($event)"
@@ -612,7 +614,7 @@ type SaveAt = { taskId: string; fieldId: string | null; header: string; error?: 
                         min="0"
                         max="100"
                         step="1"
-                        [value]="editPercent()"
+                        [lilyValue]="editPercent()"
                         (input)="editPercent.set($any($event.target).value)"
                       />
                     </label>

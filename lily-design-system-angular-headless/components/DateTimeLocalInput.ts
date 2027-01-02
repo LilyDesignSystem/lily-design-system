@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import {
     ChangeDetectionStrategy,
     Component,
@@ -22,6 +23,7 @@ import { provideFormValue } from "./form-value";
     selector: "lily-date-time-local-input",
     providers: [provideFormValue(() => DateTimeLocalInput, "value")],
     standalone: true,
+    imports: [LilyValue],
     template: `<input
       [attr.id]="id() ?? null"
       class="date-time-local-input {{ className() }}"
@@ -31,7 +33,7 @@ import { provideFormValue } from "./form-value";
       autocomplete="off"
       [attr.min]="min() ?? null"
       [attr.max]="max() ?? null"
-      [value]="value()"
+      [lilyValue]="value()"
       (input)="value.set($any($event.target).value)"
       [disabled]="disabled()"
       [required]="required()"

@@ -1,3 +1,4 @@
+import { LilyValue } from "./live-value";
 import { ChangeDetectionStrategy, Component, input, model, OnInit } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnFormReset } from "./form-reset";
@@ -13,19 +14,20 @@ import { restoreOnFormReset } from "./form-reset";
 @Component({
     selector: "lily-date-range",
     standalone: true,
+    imports: [LilyValue],
     template: `<fieldset class="date-range {{ className() }}" [attr.aria-label]="label() || ariaLabel() || null" [attr.aria-labelledby]="ariaLabelledby() || null">
     <input
       class="date-input"
       type="date"
       [attr.aria-label]="startLabel() || null"
-      [value]="start()"
+      [lilyValue]="start()"
       (input)="start.set($any($event.target).value)"
     />
     <input
       class="date-input"
       type="date"
       [attr.aria-label]="endLabel() || null"
-      [value]="end()"
+      [lilyValue]="end()"
       (input)="end.set($any($event.target).value)"
     />
   </fieldset>`,

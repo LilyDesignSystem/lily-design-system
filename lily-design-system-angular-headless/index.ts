@@ -493,6 +493,7 @@ export { AutoResize } from "./components/auto-resize";
 export { ScrollspyOptions } from "./components/contents-nav-spy";
 export { FocusTarget, DialogFocus } from "./components/dialog-options";
 export { LilyFormControl } from "./components/form-control";
+export { LilyValue } from "./components/live-value";
 export { TruncationStrategy, TruncateMiddleOptions, TruncateMiddleReason, TruncateMiddleError } from "./components/middle-truncation";
 export { NestDirection, NestOptions, NestController } from "./components/nest-nav";
 export { OverflowNavigation } from "./components/overflow-navigation";
