@@ -10,9 +10,12 @@ import {
     OnInit,
     untracked,
     viewChild,
+    signal,
+    inject,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnOwnFormReset } from "./form-reset";
+import { LILY_FORM_MANAGED, provideFormDisabled, provideFormValue } from "./form-value";
 
 let nextId = 0;
 
@@ -25,6 +28,10 @@ let nextId = 0;
  */
 @Component({
     selector: "lily-editable",
+    providers: [
+        provideFormValue(() => Editable, "value"),
+        provideFormDisabled(() => Editable, "formDisabled"),
+    ],
     standalone: true,
     template: `<div class="editable {{ className() }}">
   @if (editing()) {
@@ -36,7 +43,7 @@ let nextId = 0;
       [attr.id]="inputId() || null" [attr.aria-labelledby]="namedBy() || null" [attr.aria-describedby]="ariaDescribedby() || null" [attr.aria-invalid]="ariaInvalid() ?? null" [attr.aria-errormessage]="ariaErrormessage() || null"
       [attr.name]="name() || null" [attr.form]="form() || null"
       [value]="draft()"
-      [disabled]="disabled()"
+      [disabled]="unavailable()"
       (input)="draft.set($any($event.target).value)"
       (keydown)="onInputKeydown($event)"
     />
@@ -49,11 +56,11 @@ let nextId = 0;
       [attr.aria-label]="value() && label() ? value() + ', ' + label() : label() || ariaLabel() || null"
       [attr.aria-labelledby]="namedBy() ? viewId + ' ' + namedBy() : null"
       [attr.aria-describedby]="ariaDescribedby() || null"
-      [disabled]="disabled()"
+      [disabled]="unavailable()"
       (click)="startEditing()"
     >{{ value() }}</button>
     @if (name()) {
-      <input #hidden type="hidden" [attr.name]="name()" [attr.form]="form() || null" [value]="value()" [disabled]="disabled()" />
+      <input #hidden type="hidden" [attr.name]="name()" [attr.form]="form() || null" [value]="value()" [disabled]="unavailable()" />
     }
   }
 </div>`,
@@ -97,6 +104,11 @@ export class Editable implements OnInit {
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
 
+    /** Set by LilyFormControl when the form control is disabled. */
+    readonly formDisabled = signal(false);
+    protected readonly unavailable = computed(() => this.disabled() || this.formDisabled());
+    private readonly managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
+
     protected readonly namedBy = computed(() => this.labelledBy() || this.ariaLabelledby());
     /** With aria-labelledby, the button's name is its own value, then the visible text. */
     protected readonly viewId = `editable-${++nextId}`;
@@ -123,23 +135,24 @@ export class Editable implements OnInit {
             () =>
                 this.name() ? ((this.field() ?? this.hidden())?.nativeElement.form ?? null) : null,
             () => {
-                this.value.set(this.initial);
-                this.draft.set(this.initial);
+                // Angular Forms already reset its model: writing the first value back would undo that.
+                if (!this.managed) this.value.set(this.initial);
+                this.draft.set(this.value());
                 const field = this.field()?.nativeElement;
-                if (field) field.value = this.initial;
+                if (field) field.value = this.value();
             },
         );
     }
 
     protected startEditing(): void {
-        if (this.disabled()) return;
+        if (this.unavailable()) return;
         this.draft.set(this.value());
         this.focusNext = "field";
         this.editing.set(true);
     }
 
     protected onInputKeydown(event: KeyboardEvent): void {
-        if (this.disabled() || event.defaultPrevented || event.isComposing) return;
+        if (this.unavailable() || event.defaultPrevented || event.isComposing) return;
         if (event.key === "Enter") {
             event.preventDefault();
             this.value.set(this.draft());

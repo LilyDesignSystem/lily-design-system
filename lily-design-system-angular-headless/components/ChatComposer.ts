@@ -10,7 +10,9 @@ import {
     model,
     output,
     viewChild,
+    signal,
 } from "@angular/core";
+import { LILY_FORM_MANAGED, provideFormDisabled, provideFormValue } from "./form-value";
 import { composerEnter, syncComposerSend } from "./composer-enter";
 import { afterFormReset } from "./after-form-reset";
 
@@ -25,6 +27,10 @@ import { afterFormReset } from "./after-form-reset";
  */
 @Component({
     selector: "lily-chat-composer",
+    providers: [
+        provideFormValue(() => ChatComposer, "value"),
+        provideFormDisabled(() => ChatComposer, "formDisabled"),
+    ],
     standalone: true,
     template: `<form class="chat-composer {{ className() }}" (submit)="onSubmit($event, field)"><ng-content /><textarea #field
       class="chat-composer-input"
@@ -33,14 +39,14 @@ import { afterFormReset } from "./after-form-reset";
       [attr.rows]="rows()"
       [attr.placeholder]="placeholder() || null"
       [attr.name]="name() || null"
-      [disabled]="disabled()"
+      [disabled]="unavailable()"
       (input)="onInput(field, button)"
       (keydown)="onKeydown($event, field, button)"
     ></textarea><button #button
       class="chat-composer-button"
       [attr.type]="busy() ? 'button' : 'submit'"
       [attr.data-state]="busy() ? 'stop' : 'send'"
-      [disabled]="disabled() || (!busy() && empty())"
+      [disabled]="unavailable() || (!busy() && empty())"
       (click)="onButtonClick($event, button)"
     ><span class="chat-composer-button-label">{{ busy() ? stopLabel() : sendLabel() }}</span></button></form>`,
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -64,6 +70,11 @@ export class ChatComposer {
     readonly value = model<string>("");
     readonly send = output<string>();
     readonly stop = output<void>();
+
+    /** Set by LilyFormControl when the form control is disabled. */
+    readonly formDisabled = signal(false);
+    protected readonly unavailable = computed(() => this.disabled() || this.formDisabled());
+    private readonly managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
 
     protected readonly empty = computed(() => this.value().trim() === "");
     protected readonly rows = computed(() =>
@@ -91,7 +102,8 @@ export class ChatComposer {
         event.preventDefault();
         // Native reset has already restored the field even if the model is still pending.
         const draft = field.value;
-        if (this.disabled() || this.busy() || !draft.trim() || field.matches(":disabled")) return;
+        if (this.unavailable() || this.busy() || !draft.trim() || field.matches(":disabled"))
+            return;
         this.send.emit(draft);
     }
 
@@ -108,7 +120,15 @@ export class ChatComposer {
             // The form is inside the host and may also contain projected inputs.
             const field = this.field().nativeElement;
             field.defaultValue = this.value();
-            this.reset = afterFormReset(field.form!, () => this.value.set(field.value), field);
+            this.reset = afterFormReset(
+                field.form!,
+                () => {
+                    // Angular Forms has already reset its model; the browser's default is not its value.
+                    if (this.managed) field.value = this.value();
+                    else this.value.set(field.value);
+                },
+                field,
+            );
             destroy.onDestroy(this.reset);
         });
     }

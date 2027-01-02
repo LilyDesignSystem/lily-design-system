@@ -49,8 +49,9 @@ export class MyForm {
 `LilyFormControl` is the forms adapter (`ControlValueAccessor`, tasks.md P96-T47). Import it with `ReactiveFormsModule` or
 `FormsModule` and `formControlName`, `[formControl]` and `ngModel` work on the Lily form controls: every `*Input` with a
 value, `TextAreaInput`, `Select`, `MultiSelect`, `Combobox`, `Autosuggest`, `Slider`, `DateField`, `WheelPicker`,
-`CheckboxInput`, `SwitchButton`, `AccordionCheckbox`, `ToggleButton` and the radio groups. `@angular/forms` is a peer
-dependency.
+`CheckboxInput`, `SwitchButton`, `AccordionCheckbox`, `ToggleButton`, `ChatComposer`, `Dial`, `Editable`, the radio groups,
+and `CheckboxGroup`, whose value is the array of the ticked boxes' `value`s. `DateRange`, `QuantityInputDiv` and
+`RangeFieldset` hold two values each and have no adapter. `@angular/forms` is a peer dependency.
 
 ```ts
 import { ReactiveFormsModule, FormControl, FormGroup } from "@angular/forms";

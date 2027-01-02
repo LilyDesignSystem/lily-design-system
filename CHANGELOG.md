@@ -11,6 +11,8 @@ highlights.
 
 ## Unreleased
 
+- **Added (Angular):** `formControlName`, `[formControl]` and `ngModel` now work on `ChatComposer`, `Dial`, `Editable` and `CheckboxGroup` (an array of the ticked values) with `LilyFormControl` (tasks.md P96-T58).
+
 - **Added (Blazor):** every component with a bound value tells the surrounding `EditForm` when it changes, as Blazor's own inputs do, so `ValidationMessage`, `ValidationSummary` and `IsModified` follow what is typed, not only what is submitted. `@bind-Value` supplies the field; set `aria-invalid` yourself (tasks.md P96-T58).
 
 - **Fixed (Vue and Solid packages):** the type declarations name each file they import in full, so TypeScript's `nodenext` can follow them. Without an error, props had been `any` there.

@@ -1703,7 +1703,10 @@ only when two applications write the same code.
       the light DOM. `PinInputDiv` and `Editable` followed (P103-T8).
       Blazor done 2027-01-02: every component with a bound value notifies the `EditContext` (`ValueExpression` and its
       siblings), checked by a reflection test and an `EditForm` test. They stay plain components, not `InputBase<T>`, and set no
-      `aria-invalid`. Left: the Angular controls.
+      `aria-invalid`.
+      Angular: `ChatComposer`, `Dial`, `Editable` and `CheckboxGroup` done 2027-01-02. Left: `DateRange`,
+      `QuantityInputDiv` and `RangeFieldset` (two values each, so the shape of the form value needs deciding), and the
+      identifier inputs (another package).
 - [ ] P96-T59 Ask the maintainer (added 2026-12-17 at their request): the eight administration compositions
       (PageHeader, StickyFooter, AppShell, SearchableChecklist, PeoplePicker, RecordComparison, UnsavedChanges, LoadingList)
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so

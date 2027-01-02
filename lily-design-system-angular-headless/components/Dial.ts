@@ -1,6 +1,15 @@
 import { rangeLimits } from "./range-value";
 import { dialKey, dialPercent, dialValue } from "./dial-keys";
-import { ChangeDetectionStrategy, Component, computed, input, model, OnInit } from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    Component,
+    computed,
+    input,
+    model,
+    OnInit,
+    signal,
+} from "@angular/core";
+import { provideFormDisabled, provideFormValue } from "./form-value";
 import { warnMissingName } from "./dev-warning";
 
 /**
@@ -12,6 +21,10 @@ import { warnMissingName } from "./dev-warning";
  */
 @Component({
     selector: "lily-dial",
+    providers: [
+        provideFormValue(() => Dial, "value"),
+        provideFormDisabled(() => Dial, "formDisabled"),
+    ],
     standalone: true,
     template: `<div
     class="dial {{ className() }}"
@@ -48,8 +61,14 @@ export class Dial implements OnInit {
     readonly className = input<string>("");
 
     readonly ariaDisabled = input<boolean | string>(false, { alias: "aria-disabled" });
+    /** Set by LilyFormControl when the form control is disabled. */
+    readonly formDisabled = signal(false);
     protected readonly unavailable = computed(
-        () => this.disabled() || this.ariaDisabled() === true || this.ariaDisabled() === "true",
+        () =>
+            this.disabled() ||
+            this.formDisabled() ||
+            this.ariaDisabled() === true ||
+            this.ariaDisabled() === "true",
     );
     protected readonly limits = computed(() => rangeLimits(this.min(), this.max()));
     protected readonly position = computed(() =>

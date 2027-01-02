@@ -10,11 +10,13 @@
 //   for CheckboxInput, SwitchButton and AccordionCheckbox, `pressed` for ToggleButton). writeValue sets the model;
 //   every change the person makes reaches the form through the model's change event. A radio group has no model: its
 //   value is the `value` of the checked radio inside it, read from the `change` event and written to the radios.
+//   A checkbox group is the same with several: its value is the array of the checked boxes' `value`s.
 // - Touched: when focus leaves the control as a whole (`focusout` to an element outside it), so moving between the
 //   radios of a group or the boxes of a pin input does not count.
 // - Disabled: setDisabledState sets `disabled` on every native control inside (input, select, textarea, button,
 //   fieldset), now and again after the next render, since a form can disable a control before its view exists. Disable
-//   through the form control, not the component's `disabled` input, as Angular asks for its own accessors.
+//   through the form control, not the component's `disabled` input, as Angular asks for its own accessors. A control
+//   that provides LILY_FORM_DISABLED (Dial, Editable, ChatComposer) is told instead, and its template does the rest.
 // - Null: `reset()` writes null; a string model gets "", an array model [] and a boolean model false, so a component
 //   that measures its value (a character counter) never sees null.
 
@@ -28,7 +30,7 @@ import {
     Injector,
 } from "@angular/core";
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
-import { LILY_FORM_MANAGED, LILY_FORM_VALUE } from "./form-value";
+import { LILY_FORM_DISABLED, LILY_FORM_MANAGED, LILY_FORM_VALUE } from "./form-value";
 
 const CONTROLS = "input, select, textarea, button, fieldset";
 
@@ -91,6 +93,10 @@ function empty(value: unknown, current: unknown): unknown {
         lily-switch-button[formControlName], lily-switch-button[formControl], lily-switch-button[ngModel],
         lily-accordion-checkbox[formControlName], lily-accordion-checkbox[formControl], lily-accordion-checkbox[ngModel],
         lily-toggle-button[formControlName], lily-toggle-button[formControl], lily-toggle-button[ngModel],
+        lily-chat-composer[formControlName], lily-chat-composer[formControl], lily-chat-composer[ngModel],
+        lily-dial[formControlName], lily-dial[formControl], lily-dial[ngModel],
+        lily-editable[formControlName], lily-editable[formControl], lily-editable[ngModel],
+        lily-checkbox-group[formControlName], lily-checkbox-group[formControl], lily-checkbox-group[ngModel],
         lily-radio-group[formControlName], lily-radio-group[formControl], lily-radio-group[ngModel],
         lily-color-radio-group[formControlName], lily-color-radio-group[formControl], lily-color-radio-group[ngModel],
         lily-emoji-character-radio-group[formControlName], lily-emoji-character-radio-group[formControl], lily-emoji-character-radio-group[ngModel],
@@ -108,12 +114,15 @@ function empty(value: unknown, current: unknown): unknown {
             multi: true,
         },
     ],
-    host: { "(focusout)": "focusOut($event)", "(change)": "radioChange($event)" },
+    host: { "(focusout)": "focusOut($event)", "(change)": "groupChange($event)" },
 })
 export class LilyFormControl implements ControlValueAccessor {
     private readonly host: HTMLElement = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     private readonly injector = inject(Injector);
     private readonly model = inject(LILY_FORM_VALUE, { self: true, optional: true });
+    private readonly disabledState = inject(LILY_FORM_DISABLED, { self: true, optional: true });
+    // A group with no model of its own: its value is what is checked inside it.
+    private readonly several = this.host.tagName === "LILY-CHECKBOX-GROUP";
     private onChange: (value: unknown) => void = () => {};
     private onTouched: () => void = () => {};
     // Set while writeValue sets the model, whose change event would otherwise report the form's own value back to it.
@@ -139,11 +148,14 @@ export class LilyFormControl implements ControlValueAccessor {
             }
             return;
         }
+        const chosen = this.several && Array.isArray(value) ? value.map(String) : [];
         const check = () => {
-            for (const radio of this.radios())
-                radio.checked = value != null && radio.value === String(value);
+            for (const choice of this.choices())
+                choice.checked = this.several
+                    ? chosen.includes(choice.value)
+                    : value != null && choice.value === String(value);
         };
-        // The radios are projected, so they may not be in the group yet; a radio's own [checked] binding renders later.
+        // The choices are projected, so they may not be in the group yet; a choice's own [checked] binding renders later.
         check();
         afterNextRender(check, { injector: this.injector });
     }
@@ -157,6 +169,10 @@ export class LilyFormControl implements ControlValueAccessor {
     }
 
     setDisabledState(isDisabled: boolean): void {
+        if (this.disabledState) {
+            this.disabledState.set(isDisabled);
+            return;
+        }
         const apply = () => {
             for (const control of this.host.querySelectorAll<HTMLInputElement>(CONTROLS))
                 control.disabled = isDisabled;
@@ -171,14 +187,23 @@ export class LilyFormControl implements ControlValueAccessor {
         this.onTouched();
     }
 
-    protected radioChange(event: Event): void {
+    protected groupChange(event: Event): void {
         if (this.model) return;
         const target = event.target;
-        if (target instanceof HTMLInputElement && target.type === "radio" && target.checked)
-            this.onChange(target.value);
+        if (!(target instanceof HTMLInputElement) || target.type !== this.choiceType()) return;
+        if (this.several) {
+            const checked = this.choices().filter((choice) => choice.checked);
+            this.onChange(checked.map((choice) => choice.value));
+        } else if (target.checked) this.onChange(target.value);
     }
 
-    private radios(): HTMLInputElement[] {
-        return Array.from(this.host.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+    private choiceType(): string {
+        return this.several ? "checkbox" : "radio";
+    }
+
+    private choices(): HTMLInputElement[] {
+        return Array.from(
+            this.host.querySelectorAll<HTMLInputElement>(`input[type="${this.choiceType()}"]`),
+        );
     }
 }

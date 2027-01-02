@@ -9,7 +9,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { LilyFormControl } from "./form-control";
+import { ChatComposer } from "./ChatComposer";
+import { CheckboxGroup } from "./CheckboxGroup";
 import { CheckboxInput } from "./CheckboxInput";
+import { MultiSelect } from "./MultiSelect";
+import { Dial } from "./Dial";
+import { Editable } from "./Editable";
 import { Combobox } from "./Combobox";
 import { NumericRatingScalePicker } from "./NumericRatingScalePicker";
 import { RadioGroup } from "./RadioGroup";
@@ -370,7 +375,12 @@ describe("LilyFormControl's selector", () => {
             (name) => /selector: "([^"]+)"/.exec(readFileSync(join(here, name), "utf8"))![1],
         );
         for (const tag of tags)
-            expect(provided.includes(tag) || tag.endsWith("radio-group"), tag).toBe(true);
+            expect(
+                provided.includes(tag) ||
+                    tag.endsWith("radio-group") ||
+                    tag === "lily-checkbox-group",
+                tag,
+            ).toBe(true);
     });
 });
 
@@ -398,4 +408,172 @@ test("a native form reset respects nullable and nonnullable rating controls", as
     fixture.detectChanges();
     expect(fixture.componentInstance.form.value).toEqual({ first: null, second: "3" });
     expect(Object.fromEntries(new FormData(form))).toEqual({ second: "3" });
+});
+
+describe("ChatComposer, Dial, Editable and CheckboxGroup (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [
+            ReactiveFormsModule,
+            LilyFormControl,
+            ChatComposer,
+            Dial,
+            Editable,
+            CheckboxGroup,
+        ],
+        template: `<form [formGroup]="form">
+                <lily-dial label="Level" formControlName="level" />
+                <lily-editable label="Title" name="title" formControlName="title" />
+                <lily-checkbox-group label="Days" formControlName="days">
+                    <label><input type="checkbox" value="mon" /> Monday</label>
+                    <label><input type="checkbox" value="tue" /> Tuesday</label>
+                </lily-checkbox-group>
+                <button type="reset">Reset</button>
+            </form>
+            <form class="plain">
+                <lily-editable label="Note" name="note" [formControl]="note" />
+                <button type="reset">Reset note</button>
+            </form>
+            <lily-chat-composer
+                label="Message"
+                sendLabel="Send"
+                stopLabel="Stop"
+                [formControl]="message"
+            />`,
+    })
+    class More {
+        readonly form = new FormGroup({
+            level: new FormControl(30),
+            title: new FormControl("Draft"),
+            days: new FormControl<string[]>(["tue"]),
+        });
+        readonly message = new FormControl("");
+        readonly note = new FormControl("Keep");
+    }
+
+    async function setup() {
+        const fixture = TestBed.createComponent(More);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((resolve) => setTimeout(resolve));
+            fixture.detectChanges();
+        };
+        await settle();
+        const root = fixture.nativeElement as HTMLElement;
+        const find = <T extends Element>(selector: string) => root.querySelector(selector) as T;
+        const boxes = () => [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+        return { fixture, ...fixture.componentInstance, root, find, boxes, settle };
+    }
+
+    test("the form's values show", async () => {
+        const { find, boxes } = await setup();
+        expect(find('[role="slider"]').getAttribute("aria-valuenow")).toBe("30");
+        expect(find(".editable-button").textContent?.trim()).toBe("Draft");
+        expect(boxes().map((box) => box.checked)).toEqual([false, true]);
+    });
+
+    test("what the person does reaches the form", async () => {
+        const { form, message, find, boxes, settle } = await setup();
+        find<HTMLElement>('[role="slider"]').dispatchEvent(
+            new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }),
+        );
+        find<HTMLButtonElement>(".editable-button").click();
+        await settle();
+        const field = find<HTMLInputElement>(".editable-input");
+        type(field, "Final");
+        field.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        boxes()[0].click();
+        type(find<HTMLTextAreaElement>(".chat-composer-input"), "Hello");
+        await settle();
+        expect(form.value).toEqual({ level: 31, title: "Final", days: ["mon", "tue"] });
+        expect(message.value).toBe("Hello");
+        expect(form.dirty).toBe(true);
+    });
+
+    test("disable() holds through what each draws for itself, and enable() gives it back", async () => {
+        const { form, message, find, boxes, settle } = await setup();
+        form.disable();
+        message.disable();
+        message.setValue("Held");
+        await settle();
+        const dial = find<HTMLElement>('[role="slider"]');
+        const send = () => find<HTMLButtonElement>(".chat-composer-button");
+        expect(dial.getAttribute("aria-disabled")).toBe("true");
+        expect(find<HTMLButtonElement>(".editable-button").disabled).toBe(true);
+        expect(find<HTMLTextAreaElement>(".chat-composer-input").disabled).toBe(true);
+        expect(send().disabled).toBe(true);
+        expect(boxes().every((box) => box.matches(":disabled"))).toBe(true);
+        message.setValue("");
+        form.enable();
+        message.enable();
+        await settle();
+        expect(dial.getAttribute("aria-disabled")).toBe(null);
+        expect(find<HTMLButtonElement>(".editable-button").disabled).toBe(false);
+        // Enabled again, an empty message still cannot be sent.
+        expect(send().disabled).toBe(true);
+    });
+
+    test("an edit box made while the form control is disabled is disabled too", async () => {
+        const { fixture, form, find, settle } = await setup();
+        form.disable();
+        await settle();
+        fixture.debugElement.query(By.directive(Editable)).componentInstance.editing.set(true);
+        await settle();
+        expect(find<HTMLInputElement>(".editable-input").disabled).toBe(true);
+    });
+
+    test("a change of something else inside a group says nothing to the form", async () => {
+        const { form, find, settle } = await setup();
+        const other = document.createElement("input");
+        find("lily-checkbox-group fieldset").append(other);
+        other.value = "typed";
+        other.dispatchEvent(new Event("change", { bubbles: true }));
+        await settle();
+        expect(form.value.days).toEqual(["tue"]);
+    });
+
+    test("a native reset leaves a value its form control holds alone", async () => {
+        const { message, note, find, settle } = await setup();
+        message.setValue("Unsent");
+        await settle();
+        find<HTMLFormElement>("form.plain").reset();
+        find<HTMLFormElement>("form.chat-composer").reset();
+        await settle();
+        expect(note.value).toBe("Keep");
+        expect(find("form.plain .editable-button").textContent?.trim()).toBe("Keep");
+        expect(message.value).toBe("Unsent");
+        expect(find<HTMLTextAreaElement>(".chat-composer-input").value).toBe("Unsent");
+    });
+
+    test("reset() clears, and a native reset does not bring the first values back", async () => {
+        const { form, message, find, boxes, settle } = await setup();
+        form.reset();
+        message.reset();
+        find<HTMLButtonElement>('button[type="reset"]').click();
+        await settle();
+        expect(boxes().map((box) => box.checked)).toEqual([false, false]);
+        // The form holds null, as for any reset control; the components show it as empty.
+        expect(form.value.title).toBeNull();
+        expect(find(".editable-button").textContent?.trim()).toBe("");
+        expect(form.dirty).toBe(false);
+    });
+});
+
+test("reset() gives a list control an empty list, never null", async () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, MultiSelect],
+        template: `<lily-multi-select label="Days" [formControl]="days"><option value="mon">Monday</option></lily-multi-select>`,
+    })
+    class Days {
+        readonly days = new FormControl(["mon"]);
+    }
+    const fixture = TestBed.createComponent(Days);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentInstance.days.reset();
+    fixture.detectChanges();
+    const select = fixture.debugElement.query(By.directive(MultiSelect));
+    expect(select.componentInstance.value()).toEqual([]);
 });
