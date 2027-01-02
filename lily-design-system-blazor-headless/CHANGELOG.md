@@ -15,6 +15,7 @@ Lily™ and Lily Design System™ are trademarks.
 
 ## Unreleased
 
+- **Fixed:** a number, date or time box is no longer written over while you type in it. Removing one part of a date wiped all three, and a half-typed number such as "-5" could leave "5".
 - **Added:** sorting on the five table header cells: `aria-sort`, `data-sort-order` and a sort button.
 
 - **Fixed:** `progress-circle` drew as empty at every value in the reference themes. It now sets `--progress` (0–100, how far through its range), which they draw; a `style` you pass is kept (in Angular, on the host element).

@@ -2,7 +2,7 @@
 
 @*
     DateTimeNowInput component
-    A labelled <div role="group"> holding an <input type="date">, an <input type="time"> and a
+    A labelled <div role="group"> holding an <input type="@("date")">, an <input type="@("time")"> and a
     <button type="button"> that sets both to the current local date and time. DateValue (YYYY-MM-DD)
     and TimeValue (HH:mm) are bindable (@bind-DateValue, @bind-TimeValue).
 
@@ -12,16 +12,18 @@
 *@
 
 <div class="@($"date-time-now-input {CssClass}".Trim())" role="group" aria-label="@(string.IsNullOrEmpty(Label) ? null : Label)" @attributes="AdditionalAttributes">
-    <input type="date"
+    <input type="@("date")"
            aria-label="@DateLabel"
-           value="@DateValue"
-           @oninput="e => SetDate((string?)e.Value ?? string.Empty)"
+           @bind-value:get="DateValue"
+           @bind-value:set="SetDate"
+           @bind-value:event="oninput"
            required="@Required"
            disabled="@Disabled" />
-    <input type="time"
+    <input type="@("time")"
            aria-label="@TimeLabel"
-           value="@TimeValue"
-           @oninput="e => SetTime((string?)e.Value ?? string.Empty)"
+           @bind-value:get="TimeValue"
+           @bind-value:set="SetTime"
+           @bind-value:event="oninput"
            required="@Required"
            disabled="@Disabled" />
     <button type="button" aria-label="@NowLabel" disabled="@Disabled" @onclick="SetNow">@NowLabel</button>
@@ -56,6 +58,7 @@
 
     private async Task SetDate(string value)
     {
+        value ??= string.Empty;
         DateValue = value;
         await DateValueChanged.InvokeAsync(value);
         EditContext.NotifyField(DateValueExpression);
@@ -63,6 +66,7 @@
 
     private async Task SetTime(string value)
     {
+        value ??= string.Empty;
         TimeValue = value;
         await TimeValueChanged.InvokeAsync(value);
         EditContext.NotifyField(TimeValueExpression);

@@ -260,13 +260,14 @@
                                     else if (column.Editor == DataGridEditor.TimeZone)
                                     {
                                         <span class="data-grid-zoned-editor" role="group" aria-label="@(Labels.CellEditor?.Invoke(column.Header) ?? column.Header)">
-                                            <input id="@EditorId" class="data-grid-cell-editor" type="time" step="1"
+                                            <input id="@EditorId" class="data-grid-cell-editor" type="@("time")" step="1"
                                                    aria-label="@(Labels.CellEditor?.Invoke(column.Header) ?? column.Header)"
                                                    aria-invalid="@(editing.Error is not null || editing.Invalid ? "true" : null)"
                                                    aria-describedby="@(editing.Error is not null ? errorId : null)"
                                                    readonly="@(_saving is not null)"
-                                                   value="@editing.Draft"
-                                                   @oninput="@(e => SetDraft(e.Value?.ToString() ?? ""))"
+                                                   @bind-value:get="editing.Draft"
+                                                   @bind-value:set="SetDraft"
+                                                   @bind-value:event="oninput"
                                                    @onkeydown="OnEditorKeyDownAsync" @onkeydown:stopPropagation="true" />
                                             <select class="data-grid-cell-editor data-grid-zone-editor"
                                                     aria-label="@(Labels.TimeZone?.Invoke(column.Header) ?? column.Header)"

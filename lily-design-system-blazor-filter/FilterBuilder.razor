@@ -143,13 +143,15 @@
             {
                 var inputType = type == FilterFieldType.Number ? "number" : type is FilterFieldType.Date or FilterFieldType.PartialDate ? "date" : "text";
                 <input class="filter-value" type="@inputType" inputmode="@(type == FilterFieldType.Number ? "decimal" : null)"
-                       aria-label="@(arity == ValueArity.Two ? Labels.ValueFrom : Labels.Value)" readonly="@Readonly" value="@TextOf(rule.Value)"
-                       @oninput="@(e => SetRuleAsync(ruleId, r => r with { Value = ParseTyped(type, e.Value?.ToString()) }))" />
+                       aria-label="@(arity == ValueArity.Two ? Labels.ValueFrom : Labels.Value)" readonly="@Readonly" @bind-value:get="TextOf(rule.Value)"
+                       @bind-value:set="(string? text) => SetRuleAsync(ruleId, r => r with { Value = ParseTyped(type, text) })"
+                       @bind-value:event="oninput" />
                 @if (arity == ValueArity.Two)
                 {
                     <input class="filter-value filter-value-to" type="@inputType" inputmode="@(type == FilterFieldType.Number ? "decimal" : null)"
-                           aria-label="@Labels.ValueTo" readonly="@Readonly" value="@TextOf(rule.Value2)"
-                           @oninput="@(e => SetRuleAsync(ruleId, r => r with { Value2 = ParseTyped(type, e.Value?.ToString()) }))" />
+                           aria-label="@Labels.ValueTo" readonly="@Readonly" @bind-value:get="TextOf(rule.Value2)"
+                           @bind-value:set="(string? text) => SetRuleAsync(ruleId, r => r with { Value2 = ParseTyped(type, text) })"
+                           @bind-value:event="oninput" />
                 }
             }
         }

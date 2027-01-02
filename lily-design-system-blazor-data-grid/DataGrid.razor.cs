@@ -977,7 +977,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
             return;
         }
         // A half-filled number or date reaches .NET as blank; only the page knows.
-        if (session is null && current.Draft.Length == 0 && column.Editor is DataGridEditor.Number or DataGridEditor.Date or DataGridEditor.Time)
+        if (session is null && current.Draft.Length == 0 && column.Editor is DataGridEditor.Number or DataGridEditor.Date or DataGridEditor.Time or DataGridEditor.TimeZone)
         {
             var half = await Dom.CallAsync<bool>("isHalfFilled", EditorId);
             if (half && _editing?.Session == current.Session) Refuse(column, null);

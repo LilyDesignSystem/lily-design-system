@@ -235,8 +235,9 @@
                                            aria-label="@field.Header"
                                            aria-describedby="@(_fieldEditing is { Error: not null } ? FieldErrorId : null)"
                                            readonly="@(_saves.Saving is not null)"
-                                           value="@draft"
-                                           @oninput="@(e => SetFieldDraft(e.Value?.ToString() ?? ""))"
+                                           @bind-value:get="draft"
+                                           @bind-value:set="SetFieldDraft"
+                                           @bind-value:event="oninput"
                                            @onkeydown="OnFieldEditorKeyDownAsync" @onkeydown:stopPropagation="true"
                                            @onfocus="@(() => _saves.EditorLeft = false)" @onblur="OnFieldEditorBlurAsync" />
                                 }
