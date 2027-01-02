@@ -1921,6 +1921,8 @@ What was left after the audit of 31 December 2026 (Phase 108, all done).
       `## Unreleased` in its `CHANGELOG.md`: an early change is no longer overwritten by the saved view, saved-view errors
       reach the app, and a replaced `StorageKey` does not show the old key's view. Do it after P110-T2: set the version in the
       `.csproj`, date the changelog, regenerate, get CI green, dry-run `publish.yml`, then ask for the real run.
+      _(2027-01-02: version, changelog and CI are done, and the dry run of `publish.yml` passed at `83b0b13e69` (run
+      53294819479). Left: the real run and its approval.)_
       Verify: `bin/verify-published` finds 0.13.1.
       Action: Approve the release of Blazor data grid 0.13.1.
       Advice: release it soon after P110-T2, on its own.
