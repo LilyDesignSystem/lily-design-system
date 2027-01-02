@@ -4,7 +4,7 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.13.1 — 2027-01-02
 
 - **Fixed: a change made in the first moments is kept** (tasks.md P108-T10). The grid reads its saved view after the first
   render. A sort, a column hidden, moved or resized before that read came back was replaced by the saved view, on screen and
