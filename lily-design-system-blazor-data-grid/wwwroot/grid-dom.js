@@ -46,6 +46,11 @@ export function keepEditor(id) {
     return !!editor && document.activeElement === editor;
 }
 
+/** Whether a number or date box is half filled ("12e"), which its value reports as blank. */
+export function isHalfFilled(id) {
+    return !!at(id)?.validity?.badInput;
+}
+
 /** Sets a control's value, which a select keeps when its rendered value has not changed. */
 export function setValue(id, value) {
     const control = at(id);

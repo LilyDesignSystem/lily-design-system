@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** committing a half-typed number, date or time ("12e", a date with its day removed) no longer saves a blank over the value. The editor stays open and marked invalid, with `messages.invalidValue`.
 - **Fixed:** importing the package in Node, where Nunjucks renders, no longer throws `HTMLElement is not defined` (tasks.md P73-T2).
 
 ## 0.12.2 — 2026-12-29

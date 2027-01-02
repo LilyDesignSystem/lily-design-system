@@ -5,6 +5,7 @@ system, with its reasoning.
 
 ## Unreleased
 
+- **Fixed:** committing a half-typed number, date or time ("12e", a date with its day removed) no longer saves a blank over the value. The editor stays open and marked invalid, with `messages.invalidValue`.
 - **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
   followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
 - **Changed:** a step of a column resize updates only that column's cells: widths are a store, not one signal. In a production build in Chromium (Apple M4 Max), a step at 1,000 rows by 50 columns takes 27 ms in place of 234, and 0.8 ms in place of 5.5 virtualized. An app that does not already use Solid stores ships about 8 KB more, gzipped (tasks.md P88-T6c).

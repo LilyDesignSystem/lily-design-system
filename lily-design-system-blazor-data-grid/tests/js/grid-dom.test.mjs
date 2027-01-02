@@ -151,3 +151,13 @@ test("measures each bar in the region's own coordinates", () => {
     });
     assert.equal(module.measureBars("absent"), null);
 });
+
+test("tells a half-filled box from an empty one", () => {
+    assert.equal(module.isHalfFilled("date"), false);
+    assert.equal(module.isHalfFilled("absent"), false);
+    Object.defineProperty(byId("date"), "validity", {
+        configurable: true,
+        value: { badInput: true },
+    });
+    assert.equal(module.isHalfFilled("date"), true);
+});

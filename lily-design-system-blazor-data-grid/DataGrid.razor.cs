@@ -901,9 +901,7 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         var changed = !GridEditing.SameValue(value, previous);
         if (message is not null || GridEditing.IsInvalidEdit(column, value, changed))
         {
-            var text = message ?? Labels.InvalidValue?.Invoke(column.Header, TypeName(column) ?? "") ?? "";
-            if (_editing is not null) _editing = _editing with { Error = text.Length > 0 ? text : null, Invalid = true };
-            Announce(Labels.EditError?.Invoke(column.Header, text));
+            Refuse(column, message);
             return false;
         }
         var edit = new DataGridCellEdit(entry.Id, entry.Row, column.Id, value, previous);
@@ -917,6 +915,14 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
             Announce(Labels.EditAnnouncement?.Invoke(column.Header, column.Format is not null ? column.Format(value, entry.Row) : Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""));
         }
         return true;
+    }
+
+    // Not saved: the editor stays open, marked invalid, and says why.
+    private void Refuse(DataGridColumn column, string? message)
+    {
+        var text = message ?? Labels.InvalidValue?.Invoke(column.Header, TypeName(column) ?? "") ?? "";
+        if (_editing is not null) _editing = _editing with { Error = text.Length > 0 ? text : null, Invalid = true };
+        Announce(Labels.EditError?.Invoke(column.Header, text));
     }
 
     private object? RadioKey(Entry entry, DataGridColumn column)
@@ -969,6 +975,13 @@ public partial class DataGrid : ComponentBase, IAsyncDisposable
         {
             CancelEdit(conflict: true);
             return;
+        }
+        // A half-filled number or date reaches .NET as blank; only the page knows.
+        if (session is null && current.Draft.Length == 0 && column.Editor is DataGridEditor.Number or DataGridEditor.Date or DataGridEditor.Time)
+        {
+            var half = await Dom.CallAsync<bool>("isHalfFilled", EditorId);
+            if (half && _editing?.Session == current.Session) Refuse(column, null);
+            if (half || _editing?.Session != current.Session) return;
         }
         var value = session is null ? GridEditing.ParseDraft(column, entry.Row, current) : choice;
         if (await CommitValueAsync(entry, column, value)) FocusAfterEdit();

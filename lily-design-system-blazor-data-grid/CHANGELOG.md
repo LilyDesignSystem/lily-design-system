@@ -4,6 +4,10 @@ All notable changes to this helper are documented in this file. The
 format is loosely based on [Keep a Changelog](https://keepachangelog.com/)
 and the project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- **Fixed:** in a number editor, typing "12e" wiped the box and Enter saved a blank over the value, and typing "-5" could leave "5". The box is no longer written over as you type, and a half-filled number, date or time is refused with `Labels.InvalidValue`.
+
 ## 0.13.1 — 2027-01-02
 
 - **Fixed: a change made in the first moments is kept** (tasks.md P108-T10). The grid reads its saved view after the first

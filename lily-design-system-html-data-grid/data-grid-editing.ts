@@ -178,6 +178,15 @@ export function parseEdit<Row>(
     return draft;
 }
 
+/**
+ * Whether the open editor is half filled ("12e", a date with its day removed). A browser reports that as blank, so
+ * saving it would erase the value the row holds.
+ */
+export function isHalfFilled(root: ParentNode | null | undefined): boolean {
+    const editor = root?.querySelector<HTMLInputElement>("input.data-grid-cell-editor");
+    return !!editor?.validity?.badInput;
+}
+
 /** Check choices again at commit. A disabled option may still describe an
  * existing value, but it cannot be newly assigned by a pending edit. */
 export function isInvalidEdit(column: TypedColumn, value: unknown, previous?: unknown): boolean {

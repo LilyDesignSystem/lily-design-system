@@ -50,6 +50,7 @@
         usesCellEditor,
         isEditableColumn,
         isInvalidEdit,
+        isHalfFilled,
         parseEdit,
         sameValue,
         isPendingSave,
@@ -908,10 +909,14 @@
     /** Validate and report one new value for a cell. Returns false (and keeps editing, if the editor is open) when it is refused or still being saved. */
     function commitValue(entry: Entry, column: DataGridColumn, value: unknown): boolean {
         if (waitsForSave()) return false;
-        const message = column.validate?.(value, entry.row);
+        // A half-filled number or date reads as blank: it is refused, never saved over the value.
+        const open = editing;
+        const half =
+            open?.rowId === entry.id && open.columnId === column.id && isHalfFilled(rootEl);
+        const message = half ? undefined : column.validate?.(value, entry.row);
         const previous = heldValue(column, entry.row, defaultAccessor);
         const invalidType = isInvalidEdit(column, value, previous);
-        if (message || invalidType) {
+        if (half || message || invalidType) {
             const text = message ?? labels.invalidValue?.(column.header, column.type ?? "") ?? "";
             if (editing) editing = { ...editing, error: text || undefined, invalid: true };
             announce(labels.editError?.(column.header, text));

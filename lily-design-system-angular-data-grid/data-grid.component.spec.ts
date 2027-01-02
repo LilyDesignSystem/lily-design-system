@@ -5458,3 +5458,29 @@ describe("DataGrid — server mode (P88-T1b)", () => {
         });
     });
 });
+
+describe("DataGrid — a half-filled editor", () => {
+    test("a half-filled number keeps the editor open and saves nothing", async () => {
+        const onCellEdit = vi.fn();
+        render(DataGrid, {
+            props: {
+                label: "G",
+                columns: [{ id: "v", header: "V", editable: true, editor: "number" }],
+                rows: [{ v: 12 }],
+                onCellEdit,
+                warnMissingLabels: false,
+            },
+        });
+        await fireEvent.dblClick(document.querySelector('.data-table-body [data-row="0"]')!);
+        const editor = () => document.querySelector<HTMLInputElement>(".data-grid-cell-editor")!;
+        // A browser reports "12e" as blank, with only `validity.badInput` set.
+        Object.defineProperty(editor(), "validity", {
+            configurable: true,
+            get: () => ({ badInput: true }),
+        });
+        await fireEvent.input(editor(), { target: { value: "" } });
+        await fireEvent.keyDown(editor(), { key: "Enter" });
+        expect(onCellEdit).not.toHaveBeenCalled();
+        expect(editor().getAttribute("aria-invalid")).toBe("true");
+    });
+});

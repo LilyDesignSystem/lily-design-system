@@ -6,6 +6,7 @@ and the project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- **Fixed:** committing a half-typed number, date or time ("12e", a date with its day removed) no longer saves a blank over the value. The editor stays open and marked invalid, with `messages.invalidValue`.
 - **Fixed:** the type declarations name each file they import in full. Under TypeScript's `nodenext` or `node16` they could not be
   followed, and with `skipLibCheck` the props were `any` with no error (tasks.md P109-T1).
 

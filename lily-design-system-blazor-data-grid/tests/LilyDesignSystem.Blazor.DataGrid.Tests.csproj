@@ -40,6 +40,7 @@
     <Compile Include="..\DataGridServerTests.cs" />
     <Compile Include="..\DataGridSlowSaveTests.cs" />
     <Compile Include="..\DataGridLeaveEditorTests.cs" />
+    <Compile Include="..\DataGridHalfFilledTests.cs" />
     <Compile Include="..\ColumnFacetsTests.cs" />
     <Compile Include="..\LabelPacksTests.cs" />
     <Compile Include="..\PackFilesTests.cs" />
