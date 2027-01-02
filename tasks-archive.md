@@ -7677,3 +7677,9 @@ From [spec/lessons/svelte-board](spec/lessons/svelte-board/index.md), in priorit
       With the `edgeScroll` call removed, Firefox and WebKit do not scroll (a one-off harness, not kept).
 
 _Done, now in [tasks-archive.md](tasks-archive.md): P81-T1, P81-T2, P81-T3, P81-T6, P81-T5._
+
+- [x] **P110-T2 (P0) Release the audit fixes: 17 Blazor helpers and 6 Alpine packages.** Release commit `26bb29a218`,
+      [publish run 52961028442](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52961028442) at
+      `42ce2b98cd`, approved and completed 2027-01-02. Checked: `bin/verify-published` lists all 8 Alpine and 23 NuGet
+      package versions, `@lilydesignsystem/alpine-calendar` 0.2.0 is `latest` on npm, and `bin/check-lockfiles` passes (214
+      lockfiles). MAUI and `core` were held back.

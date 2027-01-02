@@ -28,14 +28,14 @@ This is the newest handoff. It covers the work after the audit of 31 December 20
 53110244967 passed for `d8a91a76f6`, the commit this handoff was written on. Nothing of that work is half-edited. More than
 one session commits to this repository: fetch before you start, work in your own worktree and commit only your own changes.
 
-**Not released yet.** The fixes for the audit's P0 wait in a publish run for approval (P110-T2). Three later Blazor data
+**Released 2027-01-02.** The fixes for the audit's P0 are on npm and NuGet (P110-T2). Three later Blazor data
 grid fixes are in no release (P110-T3). Many other packages have `## Unreleased` changelog entries, `Blazor.Headless`
 among them (table sorting, and the `dial` and `progress-circle` drawing).
 
 **Since this was written.** P110-T1 (the weekly browser suites' SvelteKit failure) and P110-T4 (the 16 Dependabot
 alerts) are done.
 
-**Next:** P110-T2 and T3, once the maintainer approves.
+**Next:** P110-T3, once the maintainer approves.
 
 ## Release handoff — 2026-12-29
 
@@ -1917,18 +1917,6 @@ _Done, now in [tasks-archive.md](tasks-archive.md): P107-T1, P107-T2, P107-T3, P
 
 What was left after the audit of 31 December 2026 (Phase 108, all done).
 
-- [ ] **P110-T2 (P0) Release the audit fixes: 17 Blazor helpers and 6 Alpine packages.** Versions are in release commit
-      `26bb29a218`. [Publish run 52961028442](https://github.com/LilyDesignSystem/lily-design-system/actions/runs/52961028442)
-      (`real=true`, `target=both`, commit `42ce2b98cd`, CI green) has waited for `production` approval since 2026-12-31;
-      GitHub fails a job not approved in 30 days. `GOVERNANCE.md` leaves that approval to a person. Nothing is published yet.
-      After it: check the new versions with `bin/verify-published`, `npm view` and nuget.org (allow 10 minutes or more, and never
-      publish again because a page is missing), then `pnpm install --lockfile-only` and `bin/check-lockfiles`. The changelogs
-      date the versions 2026-12-31. Data grid 0.13.0 says a script error now reaches your app, which is not true of its saved
-      view until P110-T3. MAUI and `core` are held back.
-      Verify: each of the 23 versions is listed on its registry, and the lockfile check passes.
-      Action: Approve the production deployment of Publish run 52961028442.
-      Advice: approve it: it carries the fix for the audit's only P0, and P110-T3's faults are no worse than in 0.12.2.
-      Blocks: people with a strict Content Security Policy getting the fix; P110-T3.
 - [ ] **P110-T3 (P1) Release the Blazor data grid 0.13.1.** It carries P108-T10, T14 and T15, which are on `main` under
       `## Unreleased` in its `CHANGELOG.md`: an early change is no longer overwritten by the saved view, saved-view errors
       reach the app, and a replaced `StorageKey` does not show the old key's view. Do it after P110-T2: set the version in the
@@ -1938,4 +1926,4 @@ What was left after the audit of 31 December 2026 (Phase 108, all done).
       Advice: release it soon after P110-T2, on its own.
       Blocks: Blazor data grid users getting these three fixes.
 
-_Done, now in [tasks-archive.md](tasks-archive.md): P110-T1, P110-T4._
+_Done, now in [tasks-archive.md](tasks-archive.md): P110-T1, P110-T2, P110-T4._
