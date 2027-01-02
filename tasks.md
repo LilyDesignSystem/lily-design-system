@@ -1703,6 +1703,11 @@ only when two applications write the same code.
       Composite text inputs done 2026-12-27: five had no `name`, so a form post left out what was typed; `name` and `form` now
       go on the inner control in all web catalogs. Web Components need no `ElementInternals` for these: their controls are in
       the light DOM. `PinInputDiv` and `Editable` followed (P103-T8).
+- [ ] P96-T78 Web Components: children added after an element is built stay outside its inner element. 229 components move
+      their children once, in `connectedCallback` (`moveChildrenInto`), so a row appended to a table body, an item to a
+      list or text to a button later is outside the semantic element that should hold it. The five selects now take late
+      options (2027-01-02, `followOptions` in `lib/list-values.ts`). Decide the rule for the rest, say lists, table
+      parts and radio or checkbox groups first; observing a host must leave alone the nodes a component adds itself.
       Blazor done 2027-01-02: every component with a bound value notifies the `EditContext` (`ValueExpression` and its
       siblings), checked by a reflection test and an `EditForm` test. They stay plain components, not `InputBase<T>`, and set no
       `aria-invalid`.
