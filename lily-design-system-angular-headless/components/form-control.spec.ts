@@ -13,6 +13,8 @@ import { ChatComposer } from "./ChatComposer";
 import { CheckboxGroup } from "./CheckboxGroup";
 import { CheckboxInput } from "./CheckboxInput";
 import { MultiSelect } from "./MultiSelect";
+import { PinInputDiv } from "./PinInputDiv";
+import { DateField } from "./DateField";
 import { Dial } from "./Dial";
 import { Editable } from "./Editable";
 import { Combobox } from "./Combobox";
@@ -576,4 +578,81 @@ test("reset() gives a list control an empty list, never null", async () => {
     fixture.detectChanges();
     const select = fixture.debugElement.query(By.directive(MultiSelect));
     expect(select.componentInstance.value()).toEqual([]);
+});
+
+describe("controls that keep their own copy of the value (P96-T58)", () => {
+    @Component({
+        standalone: true,
+        imports: [ReactiveFormsModule, LilyFormControl, PinInputDiv, DateField, SwitchButton],
+        template: `<form class="plain">
+            <lily-pin-input-div label="Code" name="code" [formControl]="code" />
+            <lily-date-field label="Date" dayLabel="Day" monthLabel="Month" yearLabel="Year" [formControl]="date" />
+            <lily-switch-button label="Alerts" name="alerts" [formControl]="alerts" />
+        </form>`,
+    })
+    class Kept {
+        readonly code = new FormControl("1234");
+        readonly date = new FormControl("2026-03-04");
+        readonly alerts = new FormControl(false);
+    }
+
+    async function setup() {
+        const fixture = TestBed.createComponent(Kept);
+        const settle = async () => {
+            fixture.detectChanges();
+            await fixture.whenStable();
+            await new Promise((resolve) => setTimeout(resolve));
+            fixture.detectChanges();
+        };
+        await settle();
+        const root = fixture.nativeElement as HTMLElement;
+        const form = root.querySelector("form")!;
+        const values = (selector: string) =>
+            [...root.querySelectorAll<HTMLInputElement>(selector)].map((input) => input.value);
+        const boxes = () => values('lily-pin-input-div input:not([type="hidden"])');
+        const parts = () => values('lily-date-field input:not([type="hidden"])');
+        return { ...fixture.componentInstance, root, form, boxes, parts, settle };
+    }
+
+    test("the form's value shows, at first and after setValue", async () => {
+        const { code, boxes, parts, settle } = await setup();
+        expect(boxes()).toEqual(["1", "2", "3", "4"]);
+        expect(parts()).toEqual(["2026", "03", "04"]);
+        code.setValue("98");
+        await settle();
+        expect(boxes()).toEqual(["9", "8", "", ""]);
+        expect(code.value).toBe("98");
+        code.reset();
+        await settle();
+        expect(boxes()).toEqual(["", "", "", ""]);
+    });
+
+    test("a native reset leaves what the form controls hold", async () => {
+        const { code, date, form, boxes, parts, settle } = await setup();
+        code.setValue("5678");
+        date.setValue("2027-08-09");
+        await settle();
+        form.reset();
+        await settle();
+        expect(code.value).toBe("5678");
+        expect(date.value).toBe("2027-08-09");
+        expect(boxes()).toEqual(["5", "6", "7", "8"]);
+        expect(parts()).toEqual(["2027", "08", "09"]);
+    });
+
+    test("a switch that is off sends nothing, enabled again too", async () => {
+        const { alerts, form, settle } = await setup();
+        expect(new FormData(form).has("alerts")).toBe(false);
+        alerts.disable();
+        await settle();
+        alerts.enable();
+        await settle();
+        expect(new FormData(form).has("alerts")).toBe(false);
+        alerts.setValue(true);
+        await settle();
+        expect(new FormData(form).get("alerts")).toBe("on");
+        alerts.disable();
+        await settle();
+        expect(new FormData(form).has("alerts")).toBe(false);
+    });
 });

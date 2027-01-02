@@ -337,3 +337,27 @@ test.each(["reset", "cancel", "backspace", "composition", "autofill"])(
         expect(read()).toBe(expected.join(""));
     },
 );
+
+test("a value set by the page fills the boxes, and what is typed after it keeps its place", async () => {
+    const [value, setValue] = createSignal("12");
+    const [length, setLength] = createSignal(4);
+    render(() => (
+        <Subject
+            label="PIN"
+            value={value()}
+            length={length()}
+        />
+    ));
+    const boxes = () => screen.getAllByRole<HTMLInputElement>("textbox");
+    const shown = () => boxes().map((box) => box.value);
+    await act(() => setValue("9876"));
+    expect(shown()).toEqual(["9", "8", "7", "6"]);
+    await act(() => setValue(""));
+    expect(shown()).toEqual(["", "", "", ""]);
+    await act(() => fireEvent.input(boxes()[2], { target: { value: "5" } }));
+    // A gap survives the page echoing the joined digits back, and a change of length.
+    await act(() => setValue("5"));
+    expect(shown()).toEqual(["", "", "5", ""]);
+    await act(() => setLength(5));
+    expect(shown()).toEqual(["", "", "5", "", ""]);
+});

@@ -106,6 +106,11 @@ watch(
     },
 );
 
+// A value set by the page fills the boxes. Digits with a gap join to the same value, so what is typed stays put.
+watch(modelValue, (value) => {
+    if (value !== digits.value.join("")) digits.value = pinSlots(value, props.length);
+});
+
 const root = ref<HTMLElement | null>(null);
 function restore(next: string[]) {
     digits.value = next;

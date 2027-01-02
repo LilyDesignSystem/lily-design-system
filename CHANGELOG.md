@@ -11,6 +11,9 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Vue and Solid):** `PinInputDiv` now fills its boxes when the page changes `value`; before, only the first value was shown.
+- **Fixed (Angular):** `PinInputDiv` shows the value a form control holds, at first and after `setValue` or `reset`; a native form reset no longer overwrites that value in `PinInputDiv` or `DateField`; and re-enabling a form no longer makes a `SwitchButton` that is off send its name.
+
 - **Added (locale translations):** the three smallest text sizes (`tiny`, `tinier`, `tiniest`) are named in all 64 label packs, so `textSizeLabels` gives all ten sizes in every language. The 63 beside English are unreviewed machine drafts: have a native speaker check them.
 
 - **Added (Angular):** `formControlName`, `[formControl]` and `ngModel` now work on `ChatComposer`, `Dial`, `Editable` and `CheckboxGroup` (an array of the ticked values) with `LilyFormControl` (tasks.md P96-T58).

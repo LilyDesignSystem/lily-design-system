@@ -7,9 +7,11 @@ import {
     ElementRef,
     OnInit,
     viewChild,
+    signal,
+    computed,
 } from "@angular/core";
 import { warnMissingName } from "./dev-warning";
-import { LILY_FORM_MANAGED, provideFormValue } from "./form-value";
+import { LILY_FORM_MANAGED, provideFormDisabled, provideFormValue } from "./form-value";
 import { restoreOnOwnFormReset } from "./form-reset";
 
 /**
@@ -21,7 +23,10 @@ import { restoreOnOwnFormReset } from "./form-reset";
  */
 @Component({
     selector: "lily-switch-button",
-    providers: [provideFormValue(() => SwitchButton, "checked")],
+    providers: [
+        provideFormValue(() => SwitchButton, "checked"),
+        provideFormDisabled(() => SwitchButton, "formDisabled"),
+    ],
     standalone: true,
     template: `<button
     class="switch-button {{ className() }}"
@@ -30,7 +35,7 @@ import { restoreOnOwnFormReset } from "./form-reset";
     [attr.aria-checked]="checked()"
     [attr.aria-label]="label() || ariaLabel() || null"
     [attr.aria-labelledby]="ariaLabelledby() || null"
-    [disabled]="disabled()"
+    [disabled]="unavailable()"
     (click)="toggle($event)"
   >@if (name()) {<input
       #field
@@ -38,7 +43,7 @@ import { restoreOnOwnFormReset } from "./form-reset";
       [attr.name]="name()"
       [value]="value()"
       [attr.form]="form() || null"
-      [disabled]="!checked() || disabled()"
+      [disabled]="!checked() || unavailable()"
     />}<ng-content /></button>`,
     host: { "[attr.aria-label]": "null", "[attr.aria-labelledby]": "null" },
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,6 +58,9 @@ export class SwitchButton implements OnInit {
     readonly checked = model<boolean>(false);
     readonly disabled = input<boolean>(false);
     readonly className = input<string>("");
+    /** Set by LilyFormControl when the form control is disabled. */
+    readonly formDisabled = signal(false);
+    protected readonly unavailable = computed(() => this.disabled() || this.formDisabled());
     /**
      * Form field name: with it, a hidden input inside the button sends name=value while the switch is on, and nothing
      * while it is off or disabled, as a checkbox; a form reset puts the switch back to its first state (tasks.md P96-T45).
@@ -89,7 +97,7 @@ export class SwitchButton implements OnInit {
      */
     protected toggle(event: MouseEvent): void {
         if (
-            this.disabled() ||
+            this.unavailable() ||
             event.defaultPrevented ||
             (event.currentTarget as HTMLButtonElement).matches(":disabled")
         )

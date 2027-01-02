@@ -10,7 +10,10 @@ import {
     signal,
     viewChild,
     viewChildren,
+    inject,
+    untracked,
 } from "@angular/core";
+import { LILY_FORM_MANAGED } from "./form-value";
 import { warnMissingName } from "./dev-warning";
 import { restoreOnOwnFormReset } from "./form-reset";
 import { pinEntry, pinKey, pinSlots } from "./pin-keys";
@@ -73,24 +76,40 @@ export class PinInputDiv implements OnInit {
     private readonly inputs = viewChildren<ElementRef<HTMLInputElement>>("digit");
     private readonly hidden = viewChild<ElementRef<HTMLInputElement>>("hidden");
     private initial = "";
+    private readonly managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
     private readonly takeReset: () => boolean;
 
     constructor() {
+        // The model leads: a value set from outside fills the boxes. Digits with a gap join to the same value, so
+        // what is typed stays where it was typed.
         effect(() => {
+            const value = this.value();
             const size = this.indexes().length;
-            const digits = this.digits();
-            if (digits.length !== size) this.digits.set(pinSlots(digits, size));
-            this.value.set(this.digits().join(""));
+            untracked(() => {
+                const digits = this.digits();
+                if (digits.length === size && digits.join("") === value) return;
+                this.commit(pinSlots(digits.join("") === value ? digits : value, size));
+            });
         });
         this.takeReset = restoreOnOwnFormReset(
             // The hidden field knows its owner, which `form` may put elsewhere in the document.
             () => (this.hidden() ?? this.inputs()[0])?.nativeElement.form ?? null,
-            () => this.restore(pinSlots(this.initial, this.length())),
+            () => this.restore(pinSlots(this.kept(), this.length())),
         );
     }
 
-    private restore(next: string[]): void {
+    private commit(next: string[]): void {
         this.digits.set(next);
+        this.value.set(next.join(""));
+    }
+
+    /** What a reset goes back to: Angular Forms has already reset its own value. */
+    private kept(): string {
+        return this.managed ? this.value() : this.initial;
+    }
+
+    private restore(next: string[]): void {
+        this.commit(next);
         this.inputs().forEach((ref, i) => (ref.nativeElement.value = next[i] ?? ""));
     }
 
@@ -107,11 +126,11 @@ export class PinInputDiv implements OnInit {
 
     private enter(index: number, text: string, backspace = false): void {
         const reset = this.takeReset();
-        const base = reset ? pinSlots(this.initial, this.length()) : this.digits();
+        const base = reset ? pinSlots(this.kept(), this.length()) : this.digits();
         const target = backspace && !base[index] && index > 0 ? index - 1 : index;
         const next = pinEntry(base, target, text);
         if (reset) this.restore(next);
-        else this.digits.set(next);
+        else this.commit(next);
         if (text || target !== index)
             this.inputs()[Math.min(target + text.length, this.length() - 1)]?.nativeElement.focus();
     }

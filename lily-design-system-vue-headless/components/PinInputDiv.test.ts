@@ -282,3 +282,17 @@ test.each(["reset", "cancel", "backspace", "composition", "autofill"])(
         }
     },
 );
+
+test("a value set by the page fills the boxes, and what is typed after it keeps its place", async () => {
+    const view = render(Subject, { props: { label: "PIN", modelValue: "12" } });
+    const boxes = screen.getAllByRole<HTMLInputElement>("textbox");
+    const shown = () => boxes.map((box) => box.value);
+    await view.rerender({ modelValue: "9876" });
+    expect(shown()).toEqual(["9", "8", "7", "6"]);
+    await view.rerender({ modelValue: "" });
+    expect(shown()).toEqual(["", "", "", ""]);
+    // A gap survives the page echoing the joined digits back.
+    await fireEvent.input(boxes[2], { target: { value: "5" } });
+    await view.rerender({ modelValue: "5" });
+    expect(shown()).toEqual(["", "", "5", ""]);
+});

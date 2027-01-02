@@ -99,9 +99,15 @@ export default function PinInputDiv(props: PinInputDivProps) {
     warnMissingName("PinInputDiv", p.label, p["aria-label"], p["aria-labelledby"]);
     // Seeded from the initial `value`, which used to be ignored.
     const initial = p.value;
-    const [digits, setDigits] = createSignal<string[]>((previous) =>
-        pinSlots(previous ?? initial, p.length),
-    );
+    // A value set by the page fills the boxes. Digits with a gap join to the same value, so what is typed stays put.
+    let seen = initial;
+    const [digits, setDigits] = createSignal<string[]>((previous) => {
+        const value = p.value;
+        const replaced = value !== seen;
+        seen = value;
+        if (previous === undefined) return pinSlots(initial, p.length);
+        return pinSlots(replaced && value !== previous.join("") ? value : previous, p.length);
+    });
     const inputRefs: { current: (HTMLInputElement | null)[] } = { current: [] };
 
     const rootRef: { current: HTMLDivElement | null } = { current: null };

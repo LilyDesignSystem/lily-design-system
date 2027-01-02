@@ -12,6 +12,7 @@ import {
     signal,
     untracked,
 } from "@angular/core";
+import { LILY_FORM_MANAGED } from "./form-value";
 import { warnMissingName, warnMissingProp } from "./dev-warning";
 import { restoreOnOwnFormReset } from "./form-reset";
 import { provideFormValue } from "./form-value";
@@ -135,6 +136,7 @@ export class DateField implements OnInit {
     protected readonly parts = signal<Parts>({ year: "", month: "", day: "" });
 
     private initial = "";
+    private readonly managed = inject(LILY_FORM_MANAGED, { self: true, optional: true });
     private readonly takeReset: () => boolean;
     private readonly root = () => this.lilyHost.nativeElement.querySelector("fieldset");
 
@@ -157,12 +159,18 @@ export class DateField implements OnInit {
             },
             () => {
                 const shown = this.shown();
-                const restored = split(this.initial, shown);
-                this.value.set(restored.year ? this.initial : "");
+                const restored = split(this.kept(), shown);
+                // Angular Forms has already reset its own value: only the boxes need it again.
+                if (!this.managed) this.value.set(restored.year ? this.initial : "");
                 this.parts.set(restored);
                 restoreDateFields(this.root(), restored, shown);
             },
         );
+    }
+
+    /** What a reset goes back to. */
+    private kept(): string {
+        return this.managed ? this.value() : this.initial;
     }
 
     ngOnInit(): void {
@@ -186,7 +194,7 @@ export class DateField implements OnInit {
     protected update(part: Part, text: string): void {
         const shown = this.shown();
         const reset = this.takeReset();
-        const base = reset ? split(this.initial, shown) : this.parts();
+        const base = reset ? split(this.kept(), shown) : this.parts();
         const next = { ...base, [part]: text };
         if (reset) restoreDateFields(this.root(), next, shown);
         this.parts.set(next);
