@@ -99,4 +99,14 @@ describe("Details", () => {
             expect(det.open).toBe(false);
         });
     });
+
+    test("v-model:open hears the person open and close it", async () => {
+        const view = render(Subject, { props: { summary: "s" } });
+        const details = view.container.querySelector("details")!;
+        for (const open of [true, false]) {
+            details.open = open;
+            await new Promise((resolve) => setTimeout(resolve));
+        }
+        expect(view.emitted("update:open")).toEqual([[true], [false]]);
+    });
 });

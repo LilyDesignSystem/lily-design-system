@@ -11,6 +11,7 @@ highlights.
 
 ## Unreleased
 
+- **Fixed (Vue):** `Details` and `Collapsible` report the person opening and closing them, so `v-model:open` follows.
 - **Fixed (Solid):** changing one prop no longer undoes what a person did. Typed text in an input given no `value`, ticked boxes, open disclosures, popovers and dialogs, chosen options and focus survive an unrelated change such as a new `class`; a pending form reset is no longer dropped; `MedicationView` shows a changed strength, form, route, frequency or dosage text, and `Tag` follows `live`. A text input given no `value` no longer renders `value=""`.
 - **Fixed (Web Components):** removing an element's `label` removes the accessible name it gave; rating radios keep `data-value` in step with `value`; a wheel picker's `aria-describedby` and other description attributes are on its listbox only and follow changes; a splitter rewrites its position when `unit-size` changes.
 - **Fixed (Web Components):** the five select elements take options added after they are built, such as a list that was loading, and show the value the page asked for, until the person picks one.

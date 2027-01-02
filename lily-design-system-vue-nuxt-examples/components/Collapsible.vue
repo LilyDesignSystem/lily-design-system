@@ -50,6 +50,11 @@ defineProps<{
 }>();
 
 const open = defineModel<boolean>("open", { default: false });
+
+// The person opens and closes it natively: say so, or v-model:open never hears of it.
+function ontoggle(event: Event) {
+    open.value = (event.target as HTMLDetailsElement).open;
+}
 </script>
 
 <template>
@@ -57,6 +62,7 @@ const open = defineModel<boolean>("open", { default: false });
     <details
         class="collapsible"
         :open="open"
+        @toggle="ontoggle"
     >
         <summary>
             <slot name="summary">{{ summary }}</slot>

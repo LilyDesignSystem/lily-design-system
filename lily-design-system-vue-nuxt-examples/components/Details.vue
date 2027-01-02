@@ -65,6 +65,11 @@ const props = withDefaults(
 
 const open = defineModel<boolean>("open", { default: false });
 
+// The person opens and closes it natively: say so, or v-model:open never hears of it.
+function ontoggle(event: Event) {
+    open.value = (event.target as HTMLDetailsElement).open;
+}
+
 const element = ref<HTMLDetailsElement | null>(null);
 let stopPrinting: (() => void) | undefined;
 
@@ -83,6 +88,7 @@ onBeforeUnmount(() => stopPrinting?.());
         ref="element"
         class="details"
         :open="open"
+        @toggle="ontoggle"
     >
         <summary>{{ summary }}</summary>
         <slot />
