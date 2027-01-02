@@ -21,7 +21,10 @@
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public bool Checked { get; set; }
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Checked sets it.</summary>
+    [Parameter] public Expression<Func<bool>>? CheckedExpression { get; set; }
     /// <summary>Whether the switch is disabled; a disabled switch sends nothing with its form.</summary>
     [Parameter] public bool Disabled { get; set; }
     /// <summary>Form field name: with it, the form sends Name=Value while the switch is on (tasks.md P96-T45).</summary>
@@ -66,6 +69,7 @@
         if (Checked == _initialChecked) return;
         Checked = _initialChecked;
         await CheckedChanged.InvokeAsync(Checked);
+        EditContext.NotifyField(CheckedExpression);
         StateHasChanged();
     }
 
@@ -74,6 +78,7 @@
         if (Disabled) return;
         Checked = !Checked;
         await CheckedChanged.InvokeAsync(Checked);
+        EditContext.NotifyField(CheckedExpression);
     }
 
     public async ValueTask DisposeAsync()

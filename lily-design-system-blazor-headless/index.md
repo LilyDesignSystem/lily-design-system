@@ -102,6 +102,10 @@ Each component is a Razor component (`.razor` file) in `Components/`:
 | Cascading values    | `CascadingValue` / `CascadingParameter` for shared state                      |
 | Attribute splatting | `[Parameter(CaptureUnmatchedValues = true)]` for rest props                   |
 
+Inside an `EditForm`, a component bound with `@bind-Value`, `@bind-Checked` or `@bind-Selected` tells the form when its value
+changes, so `ValidationMessage` and `ValidationSummary` follow what is typed. Set `aria-invalid` and `aria-describedby`
+yourself, from your `EditContext`: Lily shows no error state on its own.
+
 ### Root Element CSS Class
 
 Every component's first HTML element sets a class combining the kebab-case name with consumer CssClass:

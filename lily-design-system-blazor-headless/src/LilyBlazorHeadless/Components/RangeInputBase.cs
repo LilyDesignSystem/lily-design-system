@@ -1,5 +1,7 @@
 using System.Globalization;
+using System.Linq.Expressions;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 
 namespace LilyBlazorHeadless.Components;
@@ -13,7 +15,10 @@ public abstract class RangeInputBase : ComponentBase, IAsyncDisposable
     [Inject] private IJSRuntime JS { get; set; } = default!;
 
     [Parameter] public double Value { get; set; }
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<double> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<double>>? ValueExpression { get; set; }
     [Parameter] public double Min { get; set; }
     [Parameter] public double Max { get; set; }
     [Parameter] public double Step { get; set; } = 1;
@@ -42,6 +47,7 @@ public abstract class RangeInputBase : ComponentBase, IAsyncDisposable
         if (_reset.Disposed || IsDisabled) return;
         Value = Normalize(value);
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     protected ElementReference Field;
@@ -63,6 +69,7 @@ public abstract class RangeInputBase : ComponentBase, IAsyncDisposable
         if (Value == restored) return;
         Value = restored;
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
         if (!_reset.Disposed) StateHasChanged();
     }
 

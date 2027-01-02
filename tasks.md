@@ -1701,6 +1701,9 @@ only when two applications write the same code.
       Composite text inputs done 2026-12-27: five had no `name`, so a form post left out what was typed; `name` and `form` now
       go on the inner control in all web catalogs. Web Components need no `ElementInternals` for these: their controls are in
       the light DOM. `PinInputDiv` and `Editable` followed (P103-T8).
+      Blazor done 2027-01-02: every component with a bound value notifies the `EditContext` (`ValueExpression` and its
+      siblings), checked by a reflection test and an `EditForm` test. They stay plain components, not `InputBase<T>`, and set no
+      `aria-invalid`. Left: the Angular controls.
 - [ ] P96-T59 Ask the maintainer (added 2026-12-17 at their request): the eight administration compositions
       (PageHeader, StickyFooter, AppShell, SearchableChecklist, PeoplePicker, RecordComparison, UnsavedChanges, LoadingList)
       are in no npm package: they live only in the SvelteKit examples app (`src/lib/compositions/`) and the HTML recipes, so

@@ -38,7 +38,10 @@
     [Parameter, EditorRequired] public string SendLabel { get; set; } = "";
     [Parameter, EditorRequired] public string StopLabel { get; set; } = "";
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? Name { get; set; }
     [Parameter] public int MinRows { get; set; } = 1;
@@ -75,6 +78,7 @@
     {
         Value = e.Value?.ToString() ?? "";
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     private async Task TrySendAsync()

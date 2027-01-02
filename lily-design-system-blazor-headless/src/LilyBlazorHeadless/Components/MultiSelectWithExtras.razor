@@ -40,7 +40,10 @@
     /// <summary>The id of a visible label (a heading, a legend) for the inner control, as its aria-labelledby (tasks.md P85-T24).</summary>
     [Parameter] public string? LabelledBy { get; set; }
     [Parameter] public string[] Value { get; set; } = Array.Empty<string>();
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string[]> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string[]>>? ValueExpression { get; set; }
     [Parameter] public int? Size { get; set; }
     [Parameter] public bool Required { get; set; }
     [Parameter] public bool Disabled { get; set; }
@@ -54,5 +57,6 @@
     {
         Value = next;
         await ValueChanged.InvokeAsync(next);
+        EditContext.NotifyField(ValueExpression);
     }
 }

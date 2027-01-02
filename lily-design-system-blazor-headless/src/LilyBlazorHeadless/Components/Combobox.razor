@@ -102,13 +102,18 @@
     /// <summary>aria-invalid="true" on the inner input while an error is shown.</summary>
     [Parameter] public bool Invalid { get; set; }
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     [Parameter] public bool Open { get; set; }
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
     [Parameter] public EventCallback<string> OnSelect { get; set; }
     /// <summary>The chosen option's value (data-value, else its text); "" while nothing is chosen. Typing clears it.</summary>
     [Parameter] public string Selected { get; set; } = "";
     [Parameter] public EventCallback<string> SelectedChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Selected sets it.</summary>
+    [Parameter] public Expression<Func<string>>? SelectedExpression { get; set; }
     /// <summary>Form field name: a hidden input sends Selected, never the words in the field (tasks.md P96-T45).</summary>
     [Parameter] public string? Name { get; set; }
     /// <summary>The id of the form the editor and hidden input belong to, when the combobox sits outside it.</summary>
@@ -252,6 +257,7 @@
         var revision = ++_revision;
         Value = value;
         await ValueChanged.InvokeAsync(value);
+        EditContext.NotifyField(ValueExpression);
         if (revision != _revision) return;
         await SetSelected(value);
         if (revision != _revision) return;
@@ -272,6 +278,7 @@
         {
             Value = _initialValue;
             await ValueChanged.InvokeAsync(Value);
+            EditContext.NotifyField(ValueExpression);
         }
         if (revision != _revision) return;
         await SetSelected(_initialSelected);
@@ -283,6 +290,7 @@
         if (Selected == next) return;
         Selected = next;
         await SelectedChanged.InvokeAsync(next);
+        EditContext.NotifyField(SelectedExpression);
     }
 
     public async ValueTask DisposeAsync()
@@ -309,6 +317,7 @@
         {
             Value = next;
             await ValueChanged.InvokeAsync(next);
+            EditContext.NotifyField(ValueExpression);
         }
     }
 

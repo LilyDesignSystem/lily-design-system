@@ -28,7 +28,10 @@
     [Parameter] public string? MinLabel { get; set; }
     [Parameter] public string? MaxLabel { get; set; }
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     [Parameter] public string Name { get; set; } = "rating";
     [Parameter] public string? Form { get; set; }
     [Parameter] public bool Required { get; set; }
@@ -76,6 +79,7 @@
         if (_disposed || Value == _initial) return;
         Value = _initial;
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
         StateHasChanged();
     }
 
@@ -93,5 +97,6 @@
     {
         Value = step.ToString();
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 }

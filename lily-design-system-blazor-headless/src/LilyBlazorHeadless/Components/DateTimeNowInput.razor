@@ -38,10 +38,15 @@
     [Parameter, EditorRequired] public string? NowLabel { get; set; }
     /// <summary>The date, YYYY-MM-DD.</summary>
     [Parameter] public string DateValue { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> DateValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-DateValue sets it.</summary>
+    [Parameter] public Expression<Func<string>>? DateValueExpression { get; set; }
     /// <summary>The time, HH:mm.</summary>
     [Parameter] public string TimeValue { get; set; } = "";
     [Parameter] public EventCallback<string> TimeValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-TimeValue sets it.</summary>
+    [Parameter] public Expression<Func<string>>? TimeValueExpression { get; set; }
     /// <summary>Whether both inputs are required for form submission.</summary>
     [Parameter] public bool Required { get; set; }
     /// <summary>Disables both inputs and the button.</summary>
@@ -53,12 +58,14 @@
     {
         DateValue = value;
         await DateValueChanged.InvokeAsync(value);
+        EditContext.NotifyField(DateValueExpression);
     }
 
     private async Task SetTime(string value)
     {
         TimeValue = value;
         await TimeValueChanged.InvokeAsync(value);
+        EditContext.NotifyField(TimeValueExpression);
     }
 
     private async Task SetNow()

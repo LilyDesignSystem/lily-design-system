@@ -95,6 +95,7 @@
         if (Value == _initialValue) return;
         Value = _initialValue;
         await ValueChanged.InvokeAsync(_initialValue);
+        EditContext.NotifyField(ValueExpression);
         StateHasChanged();
     }
 
@@ -113,7 +114,10 @@
     [Parameter, EditorRequired] public IReadOnlyList<WheelPickerOption> Options { get; set; } = [];
     /// <summary>The selected option's value; empty or unknown selects nothing.</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     /// <summary>Arrow keys wrap from the last enabled option to the first and back.</summary>
     [Parameter] public bool Loop { get; set; }
     /// <summary>Enabled options PageUp / PageDown move by.</summary>
@@ -146,6 +150,7 @@
         if (next == Value) return; // applying the selection already held is a no-op
         Value = next;
         await ValueChanged.InvokeAsync(next);
+        EditContext.NotifyField(ValueExpression);
     }
 
     private async Task OnKeyDown(KeyboardEventArgs e)

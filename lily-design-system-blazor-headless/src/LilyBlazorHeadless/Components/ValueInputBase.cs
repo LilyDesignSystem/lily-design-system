@@ -1,4 +1,6 @@
+using System.Linq.Expressions;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 
 namespace LilyBlazorHeadless.Components;
 
@@ -11,13 +13,17 @@ public abstract class ValueInputBase : ComponentBase
 {
     /// <summary>The current text.</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
 
     /// <summary>Takes the text from the browser.</summary>
     protected async Task SetValueAsync(string? value)
     {
         Value = value ?? "";
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     /// <summary>

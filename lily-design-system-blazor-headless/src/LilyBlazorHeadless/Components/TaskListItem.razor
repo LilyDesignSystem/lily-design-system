@@ -21,7 +21,10 @@
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public bool Checked { get; set; }
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Checked sets it.</summary>
+    [Parameter] public Expression<Func<bool>>? CheckedExpression { get; set; }
     [Parameter] public bool Disabled { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
@@ -30,5 +33,6 @@
     {
         Checked = value;
         await CheckedChanged.InvokeAsync(value);
+        EditContext.NotifyField(CheckedExpression);
     }
 }

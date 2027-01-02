@@ -26,7 +26,10 @@
     [Parameter] public string? Form { get; set; }
     /// <summary>The text, bindable.</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     [Parameter] public string TriggerChar { get; set; } = "@";
     /// <summary>Whether the list is open, bindable.</summary>
     [Parameter] public bool Expanded { get; set; }
@@ -51,6 +54,7 @@
     {
         Value = e.Value?.ToString() ?? "";
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     protected override async Task KeyedOpen(bool open)

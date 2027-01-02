@@ -24,7 +24,10 @@
     [Parameter, EditorRequired] public IReadOnlyList<BodyMapRegion> Regions { get; set; } = [];
     /// <summary>The chosen region ids; bind with @bind-Selected.</summary>
     [Parameter] public IReadOnlyList<string> Selected { get; set; } = [];
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<IReadOnlyList<string>> SelectedChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Selected sets it.</summary>
+    [Parameter] public Expression<Func<IReadOnlyList<string>>>? SelectedExpression { get; set; }
     /// <summary>The checkboxes' form name.</summary>
     [Parameter] public string? Name { get; set; }
     [Parameter] public string? Form { get; set; }
@@ -65,6 +68,7 @@
         if (_disposed || Selected.SequenceEqual(_initial)) return;
         Selected = [.. _initial];
         await SelectedChanged.InvokeAsync(Selected);
+        EditContext.NotifyField(SelectedExpression);
         StateHasChanged();
     }
 
@@ -82,5 +86,6 @@
     {
         Selected = Selected.Contains(id) ? Selected.Where(s => s != id).ToList() : [.. Selected, id];
         await SelectedChanged.InvokeAsync(Selected);
+        EditContext.NotifyField(SelectedExpression);
     }
 }

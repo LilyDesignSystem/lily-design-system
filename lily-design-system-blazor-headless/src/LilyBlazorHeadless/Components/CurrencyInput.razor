@@ -38,7 +38,10 @@
     [Parameter, EditorRequired] public string CurrencyCode { get; set; } = "";
     /// <summary>The current number.</summary>
     [Parameter] public double? Value { get; set; }
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<double?> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<double?>>? ValueExpression { get; set; }
     [Parameter] public string CssClass { get; set; } = "";
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
@@ -97,6 +100,7 @@
         {
             Value = _read;
             await ValueChanged.InvokeAsync(_read);
+            EditContext.NotifyField(ValueExpression);
         }
     }
 
@@ -108,5 +112,6 @@
         (_read, _invalid) = AmountText.Read(_text, _textLocale, CurrencyCode);
         Value = _read;
         await ValueChanged.InvokeAsync(_read);
+        EditContext.NotifyField(ValueExpression);
     }
 }

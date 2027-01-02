@@ -45,7 +45,10 @@
     [Parameter] public Func<int, int, string>? DigitLabel { get; set; }
     /// <summary>The digits entered, joined. Bindable.</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     /// <summary>Form field name. A form then submits the whole code, from a hidden field.</summary>
     [Parameter] public string? Name { get; set; }
     /// <summary>The id of the form the code belongs to, when the component is outside it.</summary>
@@ -76,6 +79,7 @@
         _digits[index] = digit;
         Value = string.Join("", _digits);
         await ValueChanged.InvokeAsync(Value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     private async Task OnInput(int index, string? text)

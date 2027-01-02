@@ -40,7 +40,10 @@
     [Parameter] public string? LabelledBy { get; set; }
     /// <summary>The visible text. Bindable. When given, the accessible name is "value, label" so the visible text is part of the name (WCAG 2.5.3).</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     /// <summary>Whether the component is in edit mode. Bindable.</summary>
     [Parameter] public bool Editing { get; set; }
     [Parameter] public EventCallback<bool> EditingChanged { get; set; }
@@ -103,6 +106,7 @@
         {
             Value = _draft;
             await ValueChanged.InvokeAsync(_draft);
+            EditContext.NotifyField(ValueExpression);
             _focusNext = "button";
             await SetEditing(false);
         }

@@ -89,7 +89,10 @@
     [Parameter] public string? LabelledBy { get; set; }
     /// <summary>The input's text.</summary>
     [Parameter] public string Value { get; set; } = "";
+    [CascadingParameter] private EditContext? EditContext { get; set; }
     [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    /// <summary>Names the bound field, so an EditForm hears of a change; @bind-Value sets it.</summary>
+    [Parameter] public Expression<Func<string>>? ValueExpression { get; set; }
     /// <summary>The suggestions to show.</summary>
     [Parameter] public IReadOnlyList<AutosuggestSuggestion> Suggestions { get; set; } = [];
     /// <summary>Raised with the typed text; recompute Suggestions here.</summary>
@@ -129,6 +132,7 @@
         Value = value;
         Close();
         await ValueChanged.InvokeAsync(value);
+        EditContext.NotifyField(ValueExpression);
         if (!_disposed && revision == _revision && Value == value)
             await OnSelect.InvokeAsync(value);
     }
@@ -141,6 +145,7 @@
         _wanted = true;
         Highlight(-1);
         await ValueChanged.InvokeAsync(query);
+        EditContext.NotifyField(ValueExpression);
         if (!_disposed && revision == _revision && Value == query)
             await OnInput.InvokeAsync(query);
     }
@@ -198,6 +203,7 @@
         Value = value;
         StateHasChanged();
         await ValueChanged.InvokeAsync(value);
+        EditContext.NotifyField(ValueExpression);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
