@@ -74,11 +74,7 @@ export class Select extends HTMLElement {
         this.appendChild(select);
         this.#select = select;
         const asked = this.getAttribute("value");
-        this.#want = followOptions(
-            this,
-            select,
-            this.#asked ?? (asked === null ? null : [asked]),
-        );
+        this.#want = followOptions(this, select, this.#asked ?? (asked === null ? null : [asked]));
     }
 
     get value(): string {

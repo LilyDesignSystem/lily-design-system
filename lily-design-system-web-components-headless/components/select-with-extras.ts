@@ -99,11 +99,7 @@ export class SelectWithExtras extends HTMLElement {
 
         this.#select = select;
         const asked = this.getAttribute("value");
-        this.#want = followOptions(
-            this,
-            select,
-            this.#asked ?? (asked === null ? null : [asked]),
-        );
+        this.#want = followOptions(this, select, this.#asked ?? (asked === null ? null : [asked]));
     }
 
     get value(): string {

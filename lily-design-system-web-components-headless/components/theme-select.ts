@@ -63,11 +63,7 @@ export class ThemeSelect extends HTMLElement {
         this.appendChild(select);
         this.#select = select;
         const asked = this.getAttribute("value");
-        this.#want = followOptions(
-            this,
-            select,
-            this.#asked ?? (asked === null ? null : [asked]),
-        );
+        this.#want = followOptions(this, select, this.#asked ?? (asked === null ? null : [asked]));
 
         const value = this.getAttribute("value");
         if (value !== null) defaultValues(select, [value]);
