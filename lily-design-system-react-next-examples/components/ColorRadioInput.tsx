@@ -52,6 +52,7 @@
 
 import React from "react";
 import { resolveLabel } from "./resolve-label";
+import { useFollowedChecked } from "./followed-prop";
 
 export interface ColorRadioInputProps {
     className?: string;
@@ -88,6 +89,8 @@ export default function ColorRadioInput({
     // Uncontrolled: the browser owns the group's selection, so arrow keys, the
     // one-of-a-group rule and form reset (back to the initial `checked`) all
     // work natively. A per-radio copy of the state drifted from the group.
+    const field = useFollowedChecked(checkedProp, restProps.ref as React.Ref<HTMLInputElement>);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         onChange?.(e);
     };
@@ -105,6 +108,7 @@ export default function ColorRadioInput({
             {...restProps}
             type="radio"
             aria-label={resolveLabel(label, restProps["aria-label"])}
+            ref={field}
         />
     );
 }

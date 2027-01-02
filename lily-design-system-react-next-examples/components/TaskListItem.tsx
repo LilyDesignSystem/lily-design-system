@@ -52,7 +52,8 @@
 //   - MDN checkbox input: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox
 //   - WAI checkbox pattern: https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
+import { useFollowedProp } from "./followed-prop";
 import { useFormReset } from "./form-reset";
 
 export interface TaskListItemProps {
@@ -71,14 +72,15 @@ export interface TaskListItemProps {
 export default function TaskListItem({
     className = "",
     label,
-    checked: checkedProp = false,
+    checked: checkedProp,
     disabled = false,
     onChange,
     ...restProps
 }: TaskListItemProps) {
-    const [checked, setChecked] = useState(checkedProp);
+    // Follows a `checked` that changes later, as the other catalogs do.
+    const [checked, setChecked] = useFollowedProp(checkedProp, checkedProp ?? false);
     const itemRef = useRef<HTMLLIElement>(null);
-    const initialChecked = useRef(checkedProp);
+    const initialChecked = useRef(checkedProp ?? false);
 
     // Form reset: restore the initial state and tell the consumer.
     useFormReset(itemRef, () => {

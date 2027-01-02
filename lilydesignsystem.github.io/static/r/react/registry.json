@@ -2436,6 +2436,7 @@
       "description": "A radio input for one choice of a color swatch <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -4181,6 +4182,7 @@
       "description": "A radio input for one choice of an emoji character <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -4661,6 +4663,7 @@
       "description": "A radio input for one choice of a 1-5 satisfaction rating <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -4722,6 +4725,7 @@
       "description": "A radio input for one choice of a 1-5 star rating <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -8134,6 +8138,7 @@
       "description": "A radio input for one choice of a 0-10 Net Promoter Score <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -9662,6 +9667,7 @@
       "description": "A single radio button input <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -9894,6 +9900,7 @@
       "description": "A radio input for one choice of a red/amber/green status <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -9952,6 +9959,7 @@
       "description": "A radio input for one choice of a five-level color status <input type=\"radio\">.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/resolve-label-utils"
       ],
       "categories": [
@@ -12012,6 +12020,7 @@
       "description": "One task item with a checkbox and label.",
       "author": "Lily Design System <https://lilydesignsystem.com>",
       "registryDependencies": [
+        "@lily/followed-prop-utils",
         "@lily/form-reset-utils"
       ],
       "categories": [
