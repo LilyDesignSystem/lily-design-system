@@ -26,8 +26,9 @@ public class PhiSentinelTests : BunitContext
     // Relations between elements, built from the consumer's own id, and form field names are skipped, as
     // bin/check-phi-attributes skips them.
     private static readonly Regex Relation = new("^(id|name|for|aria-labelledby|aria-describedby|aria-controls|commandfor|popovertarget)$");
-    private static readonly Regex Sentinel = new(@"zq[AB]\d+q|9[12]7\d{3}");
-    private static readonly Regex OfTheFirstRecord = new(@"zqA\d+q|917\d{3}");
+    // A planted number stands alone: the same six digits inside a generated id (a GUID) are chance, not a value.
+    private static readonly Regex Sentinel = new(@"zq[AB]\d+q|(?<![0-9a-f])9[12]7\d{3}(?![0-9a-f])");
+    private static readonly Regex OfTheFirstRecord = new(@"zqA\d+q|(?<![0-9a-f])917\d{3}(?![0-9a-f])");
 
     public PhiSentinelTests() => JSInterop.Mode = JSRuntimeMode.Loose;
 
@@ -136,6 +137,15 @@ public class PhiSentinelTests : BunitContext
         // The sweep is not vacuous: listed attributes do carry the planted values.
         Assert.True(reached > 20, $"only {reached} listed attributes carry a planted value");
     }
+
+    [Theory]
+    [InlineData("917004", true)]
+    [InlineData("917004 mg", true)]
+    [InlineData("dose=927004", true)]
+    [InlineData("dropdown-menu-3fa917004bd2", false)]
+    [InlineData("dropdown-menu-9170041", false)]
+    public void A_planted_number_is_not_found_inside_a_generated_id(string text, bool found) =>
+        Assert.Equal(found, Sentinel.IsMatch(text));
 
     [Fact]
     public void A_record_switch_leaves_nothing_of_the_last_record()
