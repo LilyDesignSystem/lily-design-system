@@ -36,7 +36,7 @@ page that shows a record. Corrected 2026-11-24: this page used to answer "No".
   The Web Components ones are also rendered with a synthetic value planted in every attribute they read
   (`lily-design-system-web-components-headless/phi-sentinels.test.ts`): each value reaches only an attribute listed for its
   component, none is left after a switch to another record or after the record is masked, and none is in a warning, a log line
-  or an error. The Svelte and React ones are rendered the same way, with a value in every prop that takes text or a number
+  or an error. The Svelte, React and Solid ones are rendered the same way, with a value in every prop that takes text or a number
   (`phi-sentinels.test.ts` or `.tsx` in the `components/` of each headless package); a form field's `name` is not counted.
 - **Form inputs.** A value you give an input may be in its `value` attribute, as in any HTML page, and always is when a server
   renders it: render identifier inputs empty, or mask them. The Web Components identifier inputs are the exception: they keep
